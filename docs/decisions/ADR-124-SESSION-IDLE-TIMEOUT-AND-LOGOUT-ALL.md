@@ -1,10 +1,10 @@
 ---
 id: ZAI:ADR-124
 title: Authentication sessions get an idle timeout, throttled last-seen writes and a logout-all route
-version: "1.0.1"
+version: "1.0.2"
 status: accepted
 created_at: "2026-11-25"
-last_update: "2026-11-26"
+last_update: "2026-11-29"
 author: Claude Sonnet 5.5
 superseded_by: null
 approval_scope: session-idle-timeout-throttle-logout-all-no-schema-change-no-migration
@@ -126,10 +126,23 @@ Each needs its own decision. Neither is implied by this ADR.
   request; idle expiry is seen by both; concurrent `lastSeenAt` writes do not
   error; store outage fails closed.
 
-**Limit of the evidence.** The multi-instance test runs on the SQLite
-integration database. It proves the logic and the shared-row contract. It does
-not prove PostgreSQL row-lock or isolation behaviour for the conditional
-update; that rests on the statement being a single guarded `UPDATE`.
+- `tests/postgres/session-multi-instance.postgres.test.js` (gap G5, 2026-11-29):
+  two separate `PrismaClient`s, each with its own `createSessionPort`, over one
+  disposable embedded PostgreSQL 17 (`npm run test:postgres`), with an injectable
+  clock. Covers: revoke and logout-all on A refused on B's next request (including the
+  real logout-all handler); idle expiry at 12 h and 72 h identical on both; the 60 s
+  `lastSeenAt` throttle (one write per window under concurrent A/B reads, never moves
+  backwards); fail closed on read, touch and revoke errors and on a disconnected client
+  with a stopped store; audit written atomically with revoke and rolled back with it on
+  audit failure; concurrent revoke of one session from both instances gives one audit
+  and one version increment.
+
+**Limit of the evidence.** The SQLite integration test proves the logic and the
+shared-row contract. The PostgreSQL test adds real-engine evidence for the
+conditional `UPDATE` and the transaction. Still not covered: a production-topology
+deployment (pooler, replicas, read replicas with lag), real network partitions or
+timeouts mid-transaction, load, and clock skew between hosts (the clock is injected,
+so skew is not exercised).
 
 ## Consequences
 
@@ -146,3 +159,4 @@ SYSTEM-DIAGRAM.
 |---|---|---|---|
 | 1.0.0 | 2026-11-25 | Claude Sonnet 5.5 | Initial decision, from owner decision D-D10. |
 | 1.0.1 | 2026-11-26 | Claude Sonnet 5.5 | Gap G10 closed, no new decision: `LOGOUT_ALL` and `IDLE_TIMEOUT` revocations now write an `AuditEvent` in the same transaction as the revoke (audit failure rolls the revoke back; the route returns 503). The profile page gets a "log out of all devices" control. No schema change. |
+| 1.0.2 | 2026-11-29 | Claude Sonnet 5.5 | Gap G5: D7 evidence extended with a real-PostgreSQL multi-instance test; the limit of the evidence is restated. No decision, schema or code change. |
