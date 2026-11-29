@@ -151,6 +151,7 @@ status: generated
 - [apps/server/tests/integration/phase-b-web-recovery.test.js](../../../apps/server/tests/integration/phase-b-web-recovery.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/server-line-jobs.test.js](../../../apps/server/tests/integration/server-line-jobs.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/session-idle-multi-instance.test.js](../../../apps/server/tests/integration/session-idle-multi-instance.test.js) — `verifies` (`test-reference`)
+- [apps/server/tests/postgres/session-multi-instance.postgres.test.js](../../../apps/server/tests/postgres/session-multi-instance.postgres.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/agent-mission-recovery.test.js](../../../apps/server/tests/unit/agent-mission-recovery.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/auth-service.test.js](../../../apps/server/tests/unit/auth-service.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/business-routing-page.test.js](../../../apps/server/tests/unit/business-routing-page.test.js) — `verifies` (`transitive`)

@@ -3435,7 +3435,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 16,
-          "testCount": 95
+          "testCount": 96
         },
         {
           "id": "FR-059",
@@ -3523,7 +3523,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 29,
-          "testCount": 59
+          "testCount": 60
         },
         {
           "id": "FR-096",
@@ -7007,7 +7007,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 95
+          "testCount": 96
         },
         {
           "id": "FR-075",
@@ -7023,7 +7023,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 59
+          "testCount": 60
         },
         {
           "id": "FR-105",
@@ -7813,7 +7813,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 72,
-          "testCount": 95
+          "testCount": 96
         },
         {
           "id": "FR-056",
@@ -8240,7 +8240,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 59
+          "testCount": 60
         },
         {
           "id": "FR-097",
@@ -11538,7 +11538,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 34,
-          "testCount": 59
+          "testCount": 60
         },
         {
           "id": "FR-096",
@@ -11664,6 +11664,7 @@
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
         "apps/server/tests/integration/server-line-jobs.test.js",
         "apps/server/tests/integration/session-idle-multi-instance.test.js",
+        "apps/server/tests/postgres/session-multi-instance.postgres.test.js",
         "apps/server/tests/unit/agent-context-retrieval.test.js",
         "apps/server/tests/unit/agent-line-catalog-command.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
@@ -17982,7 +17983,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 92,
-          "testCount": 95
+          "testCount": 96
         }
       ],
       "evidence": [
@@ -18115,6 +18116,7 @@
         "apps/server/tests/integration/session-idle-multi-instance.test.js",
         "apps/server/tests/integration/work-listing-scope.test.js",
         "apps/server/tests/integration/work-release-gates.test.js",
+        "apps/server/tests/postgres/session-multi-instance.postgres.test.js",
         "apps/server/tests/unit/api-path-reachability.test.js",
         "apps/server/tests/unit/audit-page.test.js",
         "apps/server/tests/unit/auth-service.test.js",
