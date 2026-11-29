@@ -1,6 +1,6 @@
 ---
 status: implementation-plan
-version: "0.1.2"
+version: "0.2.0"
 source_of_truth: false
 ---
 
@@ -42,8 +42,37 @@ them touch `Customer`.
 | Reverse (`DROP` new, `CREATE` old) with no cross-Tenant duplicate | works |
 | Reverse after a cross-Tenant duplicate exists | fails: `could not create unique index … duplicated` |
 
+## What a real-PostgreSQL test now shows (2026-11-29)
+
+[`tests/postgres/customer-code-tenant-scope-migration.test.js`](../../apps/server/tests/postgres/customer-code-tenant-scope-migration.test.js)
+runs in `npm run test:postgres` on the embedded disposable PostgreSQL 17 that the other Postgres
+suites use (own cluster per run, no database URL read from the environment, nothing real touched).
+The schema is the current generated Postgres Prisma schema; the test **reconstructs** the pre-D8
+state by dropping the composite index and creating `Customer_code_key` on `code` alone. It does not
+replay the 136 earlier migrations. The migration file is executed as written, in one simple query.
+Run on 2026-11-29: 5 tests passed.
+
+| Check | Result |
+|---|---|
+| Before: only `Customer_code_key` (unique on `code`); same code in two Tenants | rejected, `23505` on `Customer_code_key` |
+| After: old index gone, `Customer_tenantId_code_key` unique on (`tenantId`, `code`); 200 rows over 3 Tenants | count and md5 of `id‖code‖tenantId` identical |
+| Same Tenant, same code | rejected, `23505` on `Customer_tenantId_code_key` |
+| Different Tenant, same code | accepted |
+| Rollback (recreate `Customer_code_key`) with no cross-Tenant duplicate | works |
+| Rollback after a cross-Tenant duplicate, inside a transaction | fails `23505`; after `ROLLBACK` the composite index is still there and the old one is not |
+| **Deploy-to-apply gap**, section 3: the real `ingestLineMessage` (new code) through a real `PrismaClient`, old global index, two Tenants with the same display name | the first Tenant's customer is created; the second Tenant's ingest fails with Prisma `P2002`, `meta.target = ['code']`, after the service's own retries (three attempts); no `Customer` row is left for the second Tenant and the first is unaffected |
+| Same gap, then apply the migration and send the second Tenant's message again | succeeds with the same generated code |
+| Control: new index from the start, same two Tenants | both succeed with the same code |
+
+So the section 3 warning is **confirmed**: it is no longer only a reading of the code. The failing
+index is the old global `Customer_code_key`, and the customer is lost for that delivery (LINE may
+redeliver, which would succeed only after the migration).
+
 **This does not prove.** Timing on production data, real `tenantId` NULLs, the real table size, or
-anything about Supabase itself. The application test suite was not run against that database; CI
+anything about Supabase itself. The test's pre-migration schema is reconstructed, not replayed from
+the migration history; the Postgres version is the embedded 17, not the production one. It covers
+only the LINE ingest path for the gap, not every `Customer` creator, and it does not exercise
+concurrent writers while the index builds. The application test suite was not run against that database; CI
 (`fresh-postgres` and all test shards on PR #861) covers it. Those are what sections 1–2 below are for.
 
 ## 0. Before starting
@@ -114,10 +143,10 @@ post-check does not insert a test row; the live LINE check in section 5 stays ma
 - [ ] **Keep the gap between deploy and apply short: do both in one window.** Between the two steps
   the new code probes per Tenant (`tenantId_code`) while the database still enforces the global
   `Customer_code_key`. If two Tenants then try to create a customer with the same generated code,
-  the second `create` fails with `P2002` and that customer is not created. This follows from reading
-  `line-ingest-service.js` (the probe and the `create`); it was **not** reproduced by a test. Until a
-  PostgreSQL test covers it, treat the window as unsafe for new customers, deploy during a quiet
-  period, and apply the migration right after the deploy is healthy. Watch for `P2002` on `Customer`
+  the second `create` fails with `P2002` and that customer is not created. This was reproduced on
+  real PostgreSQL through the real `ingestLineMessage` (see the 2026-11-29 table above). Treat the
+  window as unsafe for new customers, deploy during a quiet period, and apply the migration right
+  after the deploy is healthy. Watch for `P2002` on `Customer`
   during the gap, as in section 5.
 
 ## 4. Production, before applying
@@ -143,3 +172,4 @@ post-check does not insert a test row; the live LINE check in section 5 stays ma
 | 0.1.0 | 2026-11-25 | Claude Sonnet 5.5 | Initial owner checklist and synthetic dry-run evidence for the ADR-122 migration. |
 | 0.1.1 | 2026-11-25 | Claude Sonnet 5.5 | Link read-only pre-check and post-check SQL scripts. |
 | 0.1.2 | 2026-11-26 | Claude Sonnet 5.5 | Section 3: warn that the deploy-then-apply gap can fail customer creation with `P2002`; apply in one window. From the 2026-11-26 gap analysis (G3). |
+| 0.2.0 | 2026-11-29 | Claude Sonnet 5.5 | Add real-PostgreSQL test evidence (G4); the section 3 `P2002` gap is now reproduced, not inferred; list what is still not proven. |
