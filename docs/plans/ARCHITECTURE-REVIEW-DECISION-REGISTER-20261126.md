@@ -1,6 +1,6 @@
 ---
 status: implementation-plan
-version: "0.1.1"
+version: "0.1.2"
 source_of_truth: false
 ---
 
@@ -33,7 +33,7 @@ owner's own decisions are marked "owner".
 | D-D9 | Forced-RLS equivalence of a self-hosted production PostgreSQL | **deferred** | none | [evidence note](D9-D10-D12-DEFERRED-DECISIONS-EVIDENCE-20261125.md) | target-specific isolation contract; Compact RLS is `USING (true)` outside six Phase B tables; no authorised-host evidence | none set |
 | D-D10 | Authentication session idle timeout, throttled `lastSeenAt`, logout-all | accepted, implemented (PR #865) | **owner** | [ADR-124](../decisions/ADR-124-SESSION-IDLE-TIMEOUT-AND-LOGOUT-ALL.md) | audit event and profile-page UI for logout-all added (G10, 2026-11-26); real-PostgreSQL multi-instance tests now exist (G5, 2026-11-29); still not covered: production topology (pooler/replicas), network partitions mid-transaction, host clock skew, load | 2026-12-12 |
 | D-D11 | Verified settlement before order completion and stock issue | accepted | delegated | [ADR-120](../decisions/ADR-120-VERIFIED-SETTLEMENT-BEFORE-ORDER-COMPLETION.md) | none recorded | none set |
-| D-D12 | Direct-SQL scripts as an exception to the service boundary | **deferred**, reduced by ADR-119 | none | [evidence note](D9-D10-D12-DEFERRED-DECISIONS-EVIDENCE-20261125.md) | audit evidence, immutable input record and recovery evidence per script; assess `phase-b-recovery.mjs` | none set |
+| D-D12 | Direct-SQL scripts as an exception to the service boundary | **deferred**, reduced by ADR-119 | none | [evidence note](D9-D10-D12-DEFERRED-DECISIONS-EVIDENCE-20261125.md#assessment-of-phase-b-recoverymjs-2026-11-30) | per-script audit, immutable-input, replay and recovery gaps remain; the phase-b-recovery assessment is non-binding and no production apply is approved | owner decision; D12 remains deferred |
 | D-D13 | Stage 9 outbox retention and recovery | accepted as a **decision only** | delegated | [ADR-121](../decisions/ADR-121-STAGE9-OUTBOX-RETENTION-AND-RECOVERY-CONTRACT.md) | ADR-121 edits no code: unbounded `requestJson` retention (F1, F3) and unfiltered reply storage remain; numeric bounds in D4 await confirmation | none set |
 | D14 | no record | unknown | unknown | none | wording needed from the owner | none set |
 | D15 | no record (reported deferred) | deferred | none | none | wording needed from the owner | none set |
@@ -58,3 +58,4 @@ by its own process), and does not claim any migration is applied.
 |---|---|---|---|
 | 0.1.0 | 2026-11-26 | Claude Sonnet 5.5 | Initial register from the 2026-11-26 gap analysis (G8). |
 | 0.1.1 | 2026-11-29 | Claude Sonnet 5.5 | D-D10 line: real-PostgreSQL multi-instance evidence (G5) recorded, remaining gaps named. |
+| 0.1.2 | 2026-11-30 | Claude Sonnet 5.5 + Codex gpt-6-luna | D-D12 row points to the non-binding phase-b-recovery assessment; D12 remains deferred. |

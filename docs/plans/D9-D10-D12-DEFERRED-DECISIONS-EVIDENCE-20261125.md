@@ -1,6 +1,6 @@
 ---
 status: implementation-plan
-version: "0.1.1"
+version: "0.1.2"
 source_of_truth: false
 ---
 
@@ -90,7 +90,193 @@ nothing, `docs/decisions/ADR-119-REMOVE-SMARTGIFT-AND-GOVIBE-FROM-ZURI.md:16`)
 | `backfill-repository-business.mjs` | yes (ownerless rows) | no | yes (default) | **no** | likely (inferred) | no |
 | `backfill-conversation-sessions.mjs` | yes (`--tenant`) | no | yes (default) | **no** | yes | no |
 | `migrate-line-oa-provider.mjs` | yes (`tenantIds`) | no | yes | partial (metadata, not `AuditEvent`) | yes | runbook cited, not read |
-| `phase-b-recovery.mjs` | not assessed | not assessed | not assessed | not assessed | not assessed | not assessed |
+| `phase-b-recovery.mjs` | partial | partial | partial | no | partial | partial |
+
+See the [assessment below](#assessment-of-phase-b-recoverymjs-2026-11-30).
+
+### Assessment of phase-b-recovery.mjs (2026-11-30)
+
+This is a source assessment of worktree HEAD `8a5a7f67c38608579f4330c3ff8a5c4ca96d9297` only.
+It does not approve an exception, restore, production use or change D12's deferred status.
+
+**Behavior, reads and writes.** `phase-b-recovery.mjs` provides a PostgreSQL adapter and the
+clean-target restore and protected-export runners; the two command-line entry points are separate
+files (`apps/server/scripts/phase-b-recovery.mjs:356-712`,
+`apps/server/scripts/phase-b-clean-target-restore.mjs:1-126`,
+`apps/server/scripts/phase-b-protected-export.mjs:1-147`). The pinned application inventory is
+219 tables. The two target-local managed-blob transfer tables are outside that inventory
+(`apps/server/scripts/phase-b-recovery.mjs:29-35,60-63`).
+
+- **Database writes:** the composed restore hook loops over `SNAPSHOT_MODELS` (195 snapshot model
+  delegates) and calls `tx.insertRows`; special row conversions are applied before insertion
+  (`apps/server/scripts/phase-b-recovery-hooks.mjs:91-121`,
+  `apps/server/src/modules/project-manager/application/backup-service.js:209-502,2528-2565`).
+  `insertRows` issues one parameterized `INSERT` per row into an inventory table, with validated
+  and quoted column identifiers (`apps/server/scripts/phase-b-recovery.mjs:502-524`). Thus the
+  composed path can insert the snapshot rows for those 195 delegates; the adapter's lower-level
+  `insertRows` accepts any table in its normalized 219-table inventory
+  (`apps/server/scripts/phase-b-recovery.mjs:116-139,502-524`). No `UPDATE`, `DELETE` or `TRUNCATE`
+  statement is issued by this restore path. It does not call the separate web `importSnapshot`
+  importer, which uses `deleteMany`; the hook states it does not delete
+  (`apps/server/scripts/phase-b-recovery-hooks.mjs:91-121`,
+  `apps/server/src/modules/project-manager/application/backup-service.js:2634-2705`).
+- **Raw execution calls:** the Prisma-shaped facade exposes `$queryRawUnsafe` and
+  `$executeRawUnsafe` as pass-throughs to the transaction client
+  (`apps/server/scripts/phase-b-recovery.mjs:259-272`). The composed Phase B export uses them to
+  read `row_security`, set it locally off while counting the protected family tables, then restore
+  the prior setting. Those are `SELECT` and session-setting statements, not row DML; the table
+  identifiers come from the fixed Phase B delegate map and the prior setting is restricted to
+  `on`/`off` (`apps/server/src/modules/project-manager/application/phase-b-backup.js:798-803,839-870`).
+  The adapter's restore and export transactions also call `SET LOCAL row_security = off` directly
+  through `client.query`; that changes transaction visibility, not table rows
+  (`apps/server/scripts/phase-b-recovery.mjs:395-400,589-590,650-652`).
+  The restore adapter itself uses direct client queries for transaction setup, locks, catalog and
+  privilege checks, full-table counts, row reads and the `INSERT` above
+  (`apps/server/scripts/phase-b-recovery.mjs:371-479,502-534`).
+- **Reads:** export calls the backup service's `extractSnapshot`, which reads every configured
+  snapshot delegate with unfiltered `findMany()` and reads Phase B counts; the adapter also reads
+  catalog/schema and privileges, locks and counts all 219 inventory tables, and reads rows when
+  validating/reconciling protected families
+  (`apps/server/src/modules/project-manager/application/backup-service.js:2072-2133`,
+  `apps/server/src/modules/project-manager/application/phase-b-backup.js:839-870`,
+  `apps/server/scripts/phase-b-recovery.mjs:402-500`). The transfer-job facade separately counts
+  unresolved target-local jobs and parameterizes its optional id exclusion
+  (`apps/server/scripts/phase-b-recovery.mjs:276-300`).
+- **Modes and gates:** the restore CLI accepts `--snapshot`, `--snapshot-sha256`,
+  `--confirm-empty-target`, `--report` and `--help`; it requires
+  `ZURI_PHASE_B_RECOVERY_DATABASE_URL`. Without the exact confirmation string it performs
+  preflight and rolls back with a `READY` result; with `PHASE_B_EMPTY_TARGET` it proceeds to apply
+  (`apps/server/scripts/phase-b-clean-target-restore.mjs:20-46,105-126`,
+  `apps/server/scripts/phase-b-recovery.mjs:586-639`). There is no `--dry-run` or `--apply` flag.
+  The export CLI takes `--output`/`--report` and the same dedicated database URL
+  (`apps/server/scripts/phase-b-protected-export.mjs:22-45,67-147`). No test-only or production-
+  denial environment guard appears in the full restore CLI **(inferred)**; the exact confirmation
+  is an apply gate, not production authorization (`apps/server/scripts/phase-b-clean-target-restore.mjs:1-126`).
+
+**D12 criteria.**
+
+- **Scope — partial.** It enforces a clean target across the frozen application inventory, but
+  there is no tenant/business selector or per-tenant export (`apps/server/scripts/phase-b-clean-target-restore.mjs:20-46`,
+  `apps/server/src/modules/project-manager/application/backup-service.js:2072-2133`,
+  `apps/server/scripts/phase-b-recovery.mjs:460-473`).
+- **Immutable input hash — partial.** It hashes the retained bytes and requires the caller's
+  expected lowercase SHA-256 to match before apply; no signed or separately durable provenance is
+  established in this path (`apps/server/scripts/phase-b-recovery.mjs:315-344,550-574`,
+  `apps/server/scripts/phase-b-clean-target-restore.mjs:20-46`).
+- **Dry-run — partial.** With no confirmation, preflight rolls back and returns `READY`, but there
+  is no named dry-run flag and the target database connection is still required
+  (`apps/server/scripts/phase-b-recovery.mjs:550-639`,
+  `apps/server/scripts/phase-b-clean-target-restore.mjs:105-126`).
+- **Audit event — no.** The clean-target hook does not create a recovery `AuditEvent` or operation
+  receipt. Existing `AuditEvent` rows in the snapshot are restored payload, not an event for this
+  restore (`apps/server/scripts/phase-b-recovery-hooks.mjs:91-121`,
+  `apps/server/src/modules/project-manager/application/backup-service.js:209-502,2634-2705`).
+- **Replay/idempotency — partial.** A repeat against the populated target is refused, so it cannot
+  apply the same rows twice; there is no operation key or receipt to recognize a completed run
+  **(inferred)** (`apps/server/scripts/phase-b-recovery.mjs:586-639`,
+  `apps/server/tests/postgres/phase-b-runtime-role.test.js:328-346`).
+- **Recovery evidence — partial.** The code uses a serializable transaction, locks, pre/post counts,
+  rollback and protected-family identity reconciliation. Reports are optional; there is no durable
+  actor/target-bound recovery receipt, and row-by-row identity reconciliation is limited to the
+  protected Phase B families (`apps/server/scripts/phase-b-recovery.mjs:371-399,485-500,611-639`,
+  `apps/server/scripts/phase-b-clean-target-restore.mjs:20-46`). Disposable PostgreSQL tests do
+  exercise a successful restore and round-trip for selected rows and protected families (details
+  below; `apps/server/tests/postgres/phase-b-runtime-role.test.js:310-346`,
+  `apps/server/tests/postgres/pipeline-handoff-races.test.js:164-187`).
+
+**Raw SQL and interpolation.** `identifier()` accepts only `/^[A-Za-z_][A-Za-z0-9_]*$/` and quotes the
+identifier; inventory normalization checks the frozen schema hash, count and public-table mapping
+(`apps/server/scripts/phase-b-recovery.mjs:83-90,116-139`). Adapter table identifiers in locks,
+counts, reads and `INSERT` come from that normalized inventory. `INSERT` column identifiers come
+from `Object.keys(row)`; they are regex-validated and quoted, but are not checked against a per-table
+column allow-list. Snapshot row values are bound as `$n` parameters
+(`apps/server/scripts/phase-b-recovery.mjs:451-519`). The optional transfer-job id and unresolved
+flag are also bound parameters (`apps/server/scripts/phase-b-recovery.mjs:276-300`). The adapter's
+SQL templates interpolate only the `readOnly` boolean, the `Math.max(1, Math.floor(lockTimeoutMs))`
+expression, normalized table identifiers, and validated column identifiers; the advisory lock
+value is bound as a parameter (`apps/server/scripts/phase-b-recovery.mjs:371-375,451-519`). In
+`phase-b-backup.js`, table identifiers come from the fixed Phase B map and the interpolated
+row-security setting is restricted to `on` or `off`; its `SELECT` statements contain no snapshot
+row data (`apps/server/src/modules/project-manager/application/phase-b-backup.js:798-803,839-870`).
+The facade's `$queryRawUnsafe`/`$executeRawUnsafe` API itself does not validate caller SQL
+(`apps/server/scripts/phase-b-recovery.mjs:259-272`); the observed composed call sites use the
+fixed statements and identifier sources above. I found no snapshot row data value interpolated
+into SQL text; snapshot-derived column identifiers are the noted validated exception **(inferred
+from the complete files read)**.
+
+**Tenant/business scope.** Neither CLI accepts `tenantId` or `businessId`, and `extractSnapshot`
+reads all configured snapshot models without a tenant filter
+(`apps/server/scripts/phase-b-clean-target-restore.mjs:20-46`,
+`apps/server/scripts/phase-b-protected-export.mjs:22-45`,
+`apps/server/src/modules/project-manager/application/backup-service.js:2072-2133`). The Phase B
+family validators check their own tenant/business/project relationships, but do not scope the
+whole snapshot (`apps/server/src/modules/project-manager/application/phase-b-backup.js:286-312,493-641,697-779`).
+**Inference:** a whole-installation snapshot can therefore carry rows from multiple tenants into an
+empty target; any existing row from any tenant in the 219-table inventory causes the clean-target
+check to refuse, rather than deleting or replacing that tenant's rows
+(`apps/server/scripts/phase-b-recovery.mjs:460-473,586-639`). The two target-local transfer tables
+are not part of that 219-table census, so its empty-target proof alone does not establish those
+tables are empty (`apps/server/scripts/phase-b-recovery.mjs:29-35,60-63,460-473`).
+
+**D-D5 and approval boundary.** D-D5 in the Visual Office design selects option C for the Office
+contract, protected export and offline verifier only; it defers Office clean-target restore and
+production recovery (`docs/architecture/2026-10-22-visual-office-zuri-client-design.md:408-410,455-461`).
+The generic Phase B runner exposes a clean-target insert/apply path, beyond an export/verifier-only
+capability (`apps/server/scripts/phase-b-recovery.mjs:618-630`). D-D5 is Office-specific, and this
+runner explicitly refuses Office-design custody in export and restore, so it is not an Office
+recovery route and does not implement Office restore
+(`apps/server/scripts/phase-b-recovery.mjs:574-576,641-658`; refusal tests:
+`apps/server/tests/integration/phase-b-recovery.test.js:199-217`). The separate Phase B decision
+describes an offline clean-target operator command but does not authorize a live or production run
+(`docs/architecture/project-manager-system/26-PHASE-B-RECOVERY-AND-ERASURE-DECISION.md:121-142,688-696`).
+The OR0 managed-blob recovery request remains proposed and `implementation_authorized: false`; it
+also says these JSON hooks do not constitute a managed-blob transfer package
+(`docs/change-requests/project-manager/compact-managed-blob-recovery-or0-20261029.md:1-9,588-605`).
+
+**Tests and workflow evidence reviewed.** The integration test uses a fake adapter and stub
+insertion for its positive confirmation case, and its CLI cases cover help and bounded refusal
+(`apps/server/tests/integration/phase-b-recovery.test.js:607-644,882-887`). Actual PostgreSQL
+acceptance cases also exist: the Phase B runtime-role test exports and restores into a fresh
+embedded target, then checks round-trip rows, six protected families, retained audit linkage and
+nonempty-target refusal (`apps/server/tests/postgres/phase-b-runtime-role.test.js:310-346`; the
+helper creates and owns the embedded cluster and derives the recovery URL from it:
+`apps/server/tests/helpers/pm-role-target.js:19-64`). The pipeline handoff race test also performs
+a process export/restore and checks selected dependency, audit and receipt lineage
+(`apps/server/tests/postgres/pipeline-handoff-races.test.js:164-187`). The managed-blob race test
+checks protected export and refusal before insertion for reserved references
+(`apps/server/tests/postgres/managed-blob-recovery-races.test.js:272-315`). These test definitions
+are positive code evidence, but were not run during this assessment.
+
+The compact PostgreSQL workflow path filters mention the recovery script and integration test,
+but its listed commands run compact baseline, transfer integration and Marketing tests
+(`.github/workflows/compact-postgres.yml:23-24,58-59,99-111`). The general governance workflow has
+a PostgreSQL test step, conditional on its test-selection result
+(`.github/workflows/governance.yml:563-569`). Workflow enumeration found no dedicated Phase B
+workflow **(inferred)**.
+
+**Missing evidence and non-binding recommendation.** Missing: an owner-approved operation scope
+and target profile; a signed, retained input/manifest bound to actor and target; a durable audit
+event or equivalent receipt; an operation key and tested replay contract; evidence that includes
+all target-local tables and records the complete row reconciliation; and an explicit production
+authorization boundary, plus complete row-by-row identity proof across every inserted model. The
+script source and test definitions do not supply those items
+(`apps/server/scripts/phase-b-recovery.mjs:550-712`,
+`apps/server/scripts/phase-b-recovery-hooks.mjs:91-121`,
+`apps/server/tests/integration/phase-b-recovery.test.js:607-644,882-887`,
+`apps/server/tests/postgres/phase-b-runtime-role.test.js:310-346`).
+
+My **non-binding** recommendation is **(b) record any exception with the missing evidence and a
+strictly bounded scope**, if the owner chooses to retain this operator path. Do not treat that as
+production approval. Whether to route it through a service, record an exception or retire it is the
+owner's decision; D12 remains **DEFERRED** and no production apply is approved
+(`docs/architecture/2026-10-22-visual-office-zuri-client-design.md:455-461`,
+`docs/architecture/project-manager-system/26-PHASE-B-RECOVERY-AND-ERASURE-DECISION.md:688-696`).
+
+**Not verified.** The script was not executed; no database was connected or inspected, and no
+schema or migration was changed. The test and workflow definitions cited above were read but not
+run; no live target, production role or recovery receipt was verified. Inspected workflow evidence:
+`.github/workflows/compact-postgres.yml:23-24,58-59,99-111` and
+`.github/workflows/governance.yml:563-569`.
 
 Verified: none of the three backfill scripts mentions "audit", and the drop migration contains no
 `AuditEvent` insert; its counts exist only as `RAISE NOTICE` output.
@@ -100,8 +286,12 @@ Verified: none of the three backfill scripts mentions "audit", and the drop migr
 1. Audit evidence for the drop migration and the two backfills (an `AuditEvent` row or an equivalent manifest).
 2. An immutable input record (hash of the input set) per script.
 3. Recovery evidence beyond "restore from backup", including the untested parts the runbook itself lists (production-volume run, Step 6, Steps 3, 4 and 9, runbook `:229-231`).
-4. An assessment of `phase-b-recovery.mjs`, which uses `$executeRawUnsafe` (`:268`) and a raw `INSERT` (`:518`).
-5. A decision, for each script, between routing it through a service and recording an exception with the evidence above.
+4. The assessment of `phase-b-recovery.mjs` now exists in this note (v0.1.2). Remaining gaps are
+   tenant/target scope, durable audit and replay evidence, complete target/recovery receipts and an
+   owner-approved path. None of the findings approves production apply.
+5. A decision, for each script, between routing it through a service and recording an exception
+   with the evidence above. The assessment is non-binding; the owner decides, and D12 remains
+   deferred.
 
 ## Suggested next step (not a decision)
 
@@ -115,3 +305,4 @@ tests. D9 and D12 need an authorised host and per-script work respectively.
 |---|---|---|---|
 | 0.1.0 | 2026-11-25 | Claude Sonnet 5.5 | Initial evidence collection for deferred D9, D10 and D12; three read-only passes, key claims re-verified against source. |
 | 0.1.1 | 2026-11-26 | Claude Sonnet 5.5 | Add status update (D10 now ADR-124, owner decision, PR #865); correct the FORCE RLS count (73 files, 120 statements, not 137). From the gap analysis (G15). |
+| 0.1.2 | 2026-11-30 | Claude Sonnet 5.5 + Codex gpt-6-luna | Assess phase-b-recovery.mjs against D12 (G7); D12 remains deferred. |
