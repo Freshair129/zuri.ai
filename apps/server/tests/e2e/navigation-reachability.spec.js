@@ -68,7 +68,18 @@ test.describe('navigation reachability', () => {
     ]
 
     for (const [moduleLabel, expectedModulePath, localLabel] of liveModules) {
-      await page.goto(`/projects/${id}`)
+      // Start every iteration somewhere the module link is a REAL navigation.
+      // Project Management's href is the Project overview itself; clicking it
+      // from the overview is a same-URL navigation, so `toHaveURL` below is
+      // already true and proves nothing, while Next's router still has that
+      // navigation fetch in flight. The Import click that follows then raced
+      // it: on the 2026-11-30 scheduled run the in-flight fetch was aborted,
+      // no navigation request for /import was ever issued, and the page body
+      // stayed on the overview for the whole 10s `expect` budget (URL and shell
+      // had already switched). Starting from a different route makes the URL
+      // assertion a real readiness signal for the click.
+      const startPath = expectedModulePath === `/projects/${id}` ? `/projects/${id}/team` : `/projects/${id}`
+      await page.goto(startPath)
       await projectModules(page).getByRole('link', { name: moduleLabel, exact: true }).click()
       await expect(page).toHaveURL(new RegExp(`${expectedModulePath.replaceAll('/', '\\/')}$`))
       if (localLabel) await expect(projectSections(page, localLabel)).toBeVisible()
