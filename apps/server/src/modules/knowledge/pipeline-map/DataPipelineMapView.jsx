@@ -560,7 +560,7 @@ export default function DataPipelineMapView({
     <div className={styles.page} data-testid="data-pipeline-map">
       <div className={styles.headerWrap}>
         <PageHeader
-          eyebrow="KNOWLEDGE (GKS) · DATA PIPELINE MAP"
+          eyebrow="ฐานความรู้ · แผนที่เส้นทางข้อมูล"
           title="แผนที่ Data Pipeline"
           subtitle="ภาพรวมการไหลของข้อมูลจากต้นทาง เข้าสู่แต่ละ Vault และส่งต่อให้ผู้รับ — Static topological stages พร้อม Motion flow"
         />

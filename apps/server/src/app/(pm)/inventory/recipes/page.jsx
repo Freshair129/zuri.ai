@@ -423,7 +423,7 @@ export default function InventoryRecipesPage() {
 
   return <div>
     <PageHeader
-      eyebrow="Inventory · FR-156"
+      eyebrow="คลังสินค้า · สูตรการผลิต"
       title="สูตรการผลิต (BOM)"
       subtitle={'จัดการสูตรตาม Product และขนาด batch' + (business ? ' · ' + business.name : '')}
       actions={<button type="button" className="btn" onClick={() => {
@@ -566,7 +566,7 @@ export default function InventoryRecipesPage() {
           </table>
           {!detail.requirements?.lines?.length && <p className="py-3 text-sm text-muted">สูตรนี้ยังไม่มีบรรทัด BOM ให้แสดง</p>}
         </div>
-        <p className="mt-3 text-xs text-muted">ยอดคงเหลือและจำนวนที่ผลิตได้สูงสุดมาจาก stock ledger ตาม API ของ FR-156; ไม่ใช่ค่า ATP จากระบบจองสินค้า</p>
+        <p className="mt-3 text-xs text-muted">ยอดคงเหลือและจำนวนที่ผลิตได้สูงสุดคำนวณจากประวัติรับ-จ่ายของคลัง; ไม่ใช่ค่า ATP จากระบบจองสินค้า</p>
       </Card>
 
       <div className="grid gap-4 xl:grid-cols-2">

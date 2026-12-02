@@ -178,7 +178,7 @@ export default function CommerceOrdersPage() {
   return <div>
     <ModuleTabs tabs={COMMERCE_TABS} />
     <PageHeader
-      eyebrow="Commerce · FEAT-023"
+      eyebrow="การขาย · ออเดอร์"
       title="ออเดอร์ (Orders)"
       subtitle={`สร้างออเดอร์ รับชำระ ตรวจสลิป — ยอดชำระและยอดคงค้างคำนวณจากการชำระที่ตรวจสอบแล้ว${business ? ` · ${business.name}` : ''}`}
       actions={<button type="button" className="btn" onClick={() => refresh().catch((err) => setError(err.message))} disabled={busy}><RefreshCw size={15} /> โหลดใหม่</button>}

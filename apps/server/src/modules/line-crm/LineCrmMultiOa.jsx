@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { ExternalLink, Radio, RefreshCw, ShieldCheck } from 'lucide-react'
 import { useScope } from '@/context/ScopeContext'
+import { TechnicalDetails } from '@/components/ui'
 
 // @req FR-146, FR-147 — CRM exposes a read-only LINE OA status projection.
 // @spec SDD-050, ADR-060, ADR-061 — LINE OA Studio owns account identity,
@@ -98,9 +99,9 @@ export default function LineCrmMultiOa() {
                   <span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">{status}</span>
                 </div>
                 <div className="mt-4 grid gap-3 border-t border-slate-100 pt-3 text-xs dark:border-slate-800 sm:grid-cols-2">
-                  <div><span className="text-slate-500">Connection</span><p className="font-semibold">{account.health?.connection?.status || 'UNKNOWN'}</p></div>
-                  <div><span className="text-slate-500">Webhook</span><p className="font-mono text-[11px]">/api/line-oa/accounts/{account.id}/webhook</p></div>
+                  <div><span className="text-slate-500">สถานะการเชื่อมต่อ</span><p className="font-semibold">{account.health?.connection?.status || 'UNKNOWN'}</p></div>
                 </div>
+                <TechnicalDetails className="mt-3" items={[['Webhook', `/api/line-oa/accounts/${account.id}/webhook`]]} />
                 <a href="/line-oa/connections" className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline dark:text-emerald-400"><ShieldCheck className="h-3.5 w-3.5" /> จัดการใน LINE OA Studio</a>
               </div>
             )

@@ -319,7 +319,7 @@ function BusinessConsole({ businessId, projects, initialProjectId }) {
   const [projectId, setProjectId] = useState(initialProjectId || '')
   const projectName = (id) => id ? (projects.find((project) => project.id === id)?.name || `Project ${id}`) : 'Business corpus'
   return <div className="space-y-4" data-testid="knowledge-console">
-    <PageHeader eyebrow="KNOWLEDGE" title="Knowledge console" subtitle="ต้นทาง รุ่นเอกสาร งานประมวลผล และหลักฐานที่ค้นพบในคลังความรู้" />
+    <PageHeader eyebrow="ฐานความรู้" title="คลังความรู้" subtitle="ต้นทาง รุ่นเอกสาร งานประมวลผล และหลักฐานที่ค้นพบในคลังความรู้" />
     <Field label="Project scope" hint="All authorized projects includes the Business corpus. Admission without a selected project belongs to the Business corpus."><select className="input max-w-lg" value={projectId} onChange={(event) => setProjectId(event.target.value)}><option value="">All authorized projects</option>{projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}</select></Field>
     <ConsoleBody key={`${businessId}:${projectId}`} businessId={businessId} projectId={projectId || null} projectName={projectName} />
   </div>
