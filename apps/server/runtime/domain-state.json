@@ -16637,13 +16637,14 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 1,
-          "testCount": 2
+          "testCount": 3
         }
       ],
       "evidence": [
         "apps/server/prisma/seed.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
-        "apps/server/tests/e2e/smoke.spec.js"
+        "apps/server/tests/e2e/smoke.spec.js",
+        "apps/server/tests/postgres/demo-seed.test.js"
       ]
     },
     {
@@ -23182,7 +23183,7 @@
       "title": "Seed idempotent / reset ได้ (db:seed, db:reset)",
       "status": "verified",
       "codeCount": 1,
-      "testCount": 2,
+      "testCount": 3,
       "domains": []
     },
     {

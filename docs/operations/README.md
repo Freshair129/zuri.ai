@@ -14,6 +14,7 @@ status: generated
 
 Generated navigation for current source documents in the operations grouping. A path's presence here does not declare ownership or approval.
 
+- [Demo data loader (demo-only)](../deployment/demo-data-seed.md)
 - [Deploying zuri-ai with Docker Compose and optional ngrok](../deployment/docker-ngrok.md)
 - [Private Runtime integration operations](../deployment/private-runtime.md)
 - [Windows ใหม่ → กู้ฐาน Zuri-AI เดิม → deploy Docker](../deployment/windows-recovery-and-docker-handoff.md)
