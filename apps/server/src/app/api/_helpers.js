@@ -1,5 +1,7 @@
+import { randomUUID } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { ZodError } from 'zod'
+import { computeErrorFingerprint, logger, parseStackFrames } from '@/lib/observability/logger'
 
 // @req FR-077, FR-149, FR-151 — the shared route error mapper: a database failure
 //   is reported as a server error, not as the caller's invalid input.
@@ -80,6 +82,38 @@ function prismaErrorStatus(err) {
   return err?.code === 'P2025' ? 404 : 500
 }
 
+/**
+ * The body every unclassified server failure answers with. The real error text can
+ * carry Prisma/SQL fragments, file paths or customer data, so it is logged
+ * server-side (allowlisted fields only) and the caller gets a request id to quote.
+ */
+export const INTERNAL_ERROR_MESSAGE = 'เกิดข้อผิดพลาดภายในระบบ กรุณาลองใหม่อีกครั้ง (Internal server error)'
+
+function internalErrorResponse(err) {
+  const requestId = randomUUID()
+  try {
+    // The fingerprint (name + message + first call site) lets an operator group
+    // recurrences without the message itself ever reaching a log line.
+    const fingerprint = computeErrorFingerprint({
+      name: err?.name,
+      message: err?.message,
+      frames: parseStackFrames(err?.stack),
+    })
+    logger.error('api.unhandled_error', {
+      requestId,
+      stage: 'api.handle',
+      errorCode: [err?.name, err?.code].filter((v) => typeof v === 'string' && v).join(':') || 'Error',
+      eventId: fingerprint.slice(0, 16),
+    })
+  } catch {
+    // Logging must never turn a 500 into a different failure.
+  }
+  return NextResponse.json(
+    { error: INTERNAL_ERROR_MESSAGE, code: 'INTERNAL_ERROR', requestId },
+    { status: 500, headers: { 'Cache-Control': 'no-store', 'X-Request-ID': requestId } },
+  )
+}
+
 export async function handle(fn) {
   try {
     const data = await fn()
@@ -101,6 +135,10 @@ export async function handle(fn) {
     // A refusal may carry a structured list the caller needs to act on (FR-156:
     // which components a recipe build is short of). Passed through only when
     // the service set it deliberately as an array; never the raw error object.
+    // A bare 500 is by definition a failure nobody classified: its message is
+    // internal text, never copy meant for the caller. A status the service chose
+    // (including a deliberate 5xx code such as a 503) keeps its own message.
+    if (status === 500 && !Number(err?.status)) return internalErrorResponse(err)
     const details = Array.isArray(err?.details) ? err.details : undefined
     // @req FR-224 — a rate-limited refusal says when to retry, in the body and in
     // the standard header. Passed through only as a positive integer.

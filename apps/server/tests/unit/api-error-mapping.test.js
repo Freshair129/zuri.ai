@@ -11,9 +11,10 @@
 // "Unknown argument" — so an expired transaction or a malformed query reached the
 // browser as HTTP 400 "with no field to blame" (the phrase used at two call sites
 // that worked around it by raising their transaction timeouts instead).
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { ZodError, z } from 'zod'
-import { handle, httpError } from '@/app/api/_helpers'
+import { handle, httpError, INTERNAL_ERROR_MESSAGE } from '@/app/api/_helpers'
+import { logger } from '@/lib/observability/logger'
 
 // Built by name and code, exactly as Prisma builds them. Constructing the real class
 // would tie this test to one of the two generated clients, which is the very coupling
@@ -124,6 +125,52 @@ describe('handle() error mapping', () => {
       const { status, body } = await statusOf(err)
       expect(status).toBe(409)
       expect(body.details).toEqual([{ component: 'CMP-1', short: 2 }])
+    })
+  })
+
+  // @req SEC-009 — an unclassified 500 never echoes internal text to the caller.
+  describe('a 500 body is generic and carries a request id', () => {
+    it('hides Prisma/internal text, returns a request id, and logs only allowlisted fields', async () => {
+      const spy = vi.spyOn(logger, 'error').mockImplementation(() => ({}))
+      const secret = "Invalid `prisma.user.findMany()` invocation: password_hash at C:\srv\db.js"
+      const { status, body } = await statusOf(prismaError('PrismaClientKnownRequestError', secret, 'P2028'))
+      expect(status).toBe(500)
+      expect(body.error).toBe(INTERNAL_ERROR_MESSAGE)
+      expect(body.code).toBe('INTERNAL_ERROR')
+      expect(body.requestId).toMatch(/^[0-9a-f-]{36}$/)
+      expect(JSON.stringify(body)).not.toContain('prisma')
+      expect(JSON.stringify(body)).not.toContain('password_hash')
+      expect(spy).toHaveBeenCalledTimes(1)
+      const [event, fields] = spy.mock.calls[0]
+      expect(event).toBe('api.unhandled_error')
+      expect(fields.requestId).toBe(body.requestId)
+      expect(fields.errorCode).toBe('PrismaClientKnownRequestError:P2028')
+      expect(JSON.stringify(fields)).not.toContain('password_hash')
+      spy.mockRestore()
+    })
+
+    it('echoes the request id as an X-Request-ID header and forbids caching', async () => {
+      const response = await handle(() => { throw new Error('boom') })
+      const body = await response.json()
+      expect(response.headers.get('X-Request-ID')).toBe(body.requestId)
+      expect(response.headers.get('Cache-Control')).toBe('no-store')
+    })
+
+    it('gives each failure its own request id', async () => {
+      const a = (await statusOf(new Error('boom'))).body.requestId
+      const b = (await statusOf(new Error('boom'))).body.requestId
+      expect(a).not.toBe(b)
+    })
+
+    it('keeps the message of a status the service chose, including a deliberate 5xx', async () => {
+      const { status, body } = await statusOf(httpError(503, 'KNOWLEDGE_DISABLED'))
+      expect(status).toBe(503)
+      expect(body).toEqual({ error: 'KNOWLEDGE_DISABLED' })
+    })
+
+    it('keeps 4xx messages unchanged', async () => {
+      expect((await statusOf(new Error('Project not found'))).body.error).toBe('Project not found')
+      expect((await statusOf(new Error('Access denied'))).body.error).toBe('Access denied')
     })
   })
 })

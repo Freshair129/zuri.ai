@@ -57,22 +57,19 @@ export default function LoginPage() {
           <span className="text-lg font-bold tracking-[0.24em]">ZURI</span>
           <span className="h-2 w-2" style={{ background: 'var(--action-primary)' }} aria-hidden="true" />
         </div>
-        <span className="rounded-[var(--radius-sm)] bg-[var(--bg-subtle)] px-2 py-1 text-[10px] font-bold tracking-[0.14em]" style={{ color: 'var(--action-primary-active)' }}>
-          ETOHGROUP
-        </span>
       </div>
 
       <div className="mt-8">
         <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--action-primary)' }}>
-          Console Sign In
+          เข้าสู่ระบบหลังบ้าน
         </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight">Sign in to Zuri</h1>
-        <p className="mt-2 text-sm leading-6 text-muted">Use your Zuri account credentials to access your workspace and integrations.</p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight">เข้าสู่ระบบ Zuri</h1>
+        <p className="mt-2 text-sm leading-6 text-muted">ใช้บัญชี Zuri ของคุณเพื่อเข้าถึงพื้นที่ทำงานและการเชื่อมต่อต่าง ๆ</p>
       </div>
 
       <form action="/api/auth/login" method="post" onSubmit={submit} className="mt-6 space-y-4">
         <label className="block text-xs font-semibold" htmlFor="username">
-          Email or account code
+          อีเมลหรือรหัสบัญชี
           <input
             id="username"
             name="username"
@@ -87,7 +84,7 @@ export default function LoginPage() {
         <PasswordField
           id="password"
           name="password"
-          label="Password"
+          label="รหัสผ่าน"
           autoComplete="current-password"
           value={password}
           onChange={setPassword}
@@ -120,7 +117,7 @@ export default function LoginPage() {
         {error ? <p role="alert" className="text-xs text-[var(--danger)]">{error}</p> : null}
 
         <button type="submit" disabled={submitting} className="btn btn-primary inline-flex min-h-11 w-full justify-center disabled:cursor-not-allowed disabled:opacity-60">
-          {submitting ? 'Signing in…' : 'Sign in'}
+          {submitting ? 'กำลังเข้าสู่ระบบ…' : 'เข้าสู่ระบบ'}
         </button>
       </form>
 
@@ -134,7 +131,7 @@ export default function LoginPage() {
           สมัครสมาชิก
         </Link>
       </p>
-      <p className="mt-3 text-center text-xs text-muted">EtohGroup Enterprise Operating System</p>
+      <p className="mt-3 text-center text-xs text-muted">Zuri — ระบบปฏิบัติการธุรกิจสำหรับองค์กร</p>
     </EntryShell>
   )
 }

@@ -341,9 +341,9 @@ async function assertNativeRun(runId, label) {
 
 async function enterBusiness(page) {
   await page.goto('/login')
-  await page.getByLabel('Email or account code').fill(E2E_USERNAME)
-  await page.getByLabel('Password', { exact: true }).fill(E2E_PASSWORD)
-  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+  await page.getByLabel('อีเมลหรือรหัสบัญชี').fill(E2E_USERNAME)
+  await page.getByLabel('รหัสผ่าน', { exact: true }).fill(E2E_PASSWORD)
+  await page.getByRole('button', { name: 'เข้าสู่ระบบ', exact: true }).click()
   // This harness restarts Next dev against the isolated database. The Business
   // choice now waits for a fresh, authorized /api/scope read; cold compilation
   // of that route is setup time, not a five-second navigation SLO. Await and

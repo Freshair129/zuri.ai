@@ -50,9 +50,9 @@ async function selectBusiness(page) {
 
 async function loginAs(page, email, password) {
   await page.goto('/login')
-  await page.getByLabel('Email or account code').fill(email)
-  await page.getByLabel('Password', { exact: true }).fill(password)
-  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+  await page.getByLabel('อีเมลหรือรหัสบัญชี').fill(email)
+  await page.getByLabel('รหัสผ่าน', { exact: true }).fill(password)
+  await page.getByRole('button', { name: 'เข้าสู่ระบบ', exact: true }).click()
   await expect(page).toHaveURL(/\/businesses/, { timeout: 15000 })
 }
 

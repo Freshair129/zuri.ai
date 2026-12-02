@@ -12,7 +12,7 @@ test('an anonymous control-route request opens Login', async ({ page }) => {
 
   expect(response.status()).toBe(200)
   await expect(page).toHaveURL(/\/login$/)
-  await expect(page.getByRole('heading', { name: 'Sign in to Zuri' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'เข้าสู่ระบบ Zuri' })).toBeVisible()
 })
 
 test('a signed-in non-operator gets a private 403 and can open Login without a loop', async ({ page }) => {
@@ -40,5 +40,5 @@ test('a signed-in non-operator gets a private 403 and can open Login without a l
 
   await page.getByRole('link', { name: 'เข้าสู่ระบบด้วยบัญชีอื่น' }).click()
   await expect(page).toHaveURL(/\/login$/)
-  await expect(page.getByRole('heading', { name: 'Sign in to Zuri' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'เข้าสู่ระบบ Zuri' })).toBeVisible()
 })
