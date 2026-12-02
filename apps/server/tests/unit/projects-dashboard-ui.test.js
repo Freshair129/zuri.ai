@@ -26,7 +26,7 @@ const codeOnly = (source) => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\
 
 describe('Projects Dashboard surface', () => {
   it('is titled Dashboard and leaves "Overview" to Business Home', () => {
-    expect(page).toContain('title="Dashboard"')
+    expect(page).toContain('title="แดชบอร์ด"')
     // ADR-036 D1 / FR-060: `/overview` is the other surface, and the word is
     // reserved for it. A heading here would give the product two.
     expect(codeOnly(page)).not.toMatch(/title="Overview"/)
@@ -45,7 +45,7 @@ describe('Projects Dashboard surface', () => {
     // answer the reader cannot detect.
     const panel = page.slice(page.indexOf('function TopPriority'), page.indexOf('function ProjectsDashboardInner'))
     expect(panel).toContain("state !== 'READY'")
-    expect(panel).toContain('Nothing to rank')
+    expect(panel).toContain('ยังไม่มีอะไรให้จัดอันดับ')
     expect(codeOnly(panel)).not.toContain('targetAt')
     expect(codeOnly(panel)).not.toContain('sort')
   })
@@ -55,7 +55,7 @@ describe('Projects Dashboard surface', () => {
     // be assigned while belonging to no Team. Neither is derivable from the other.
     expect(page).toContain('data.counts.teams.onProjects')
     expect(page).toContain('data.counts.people.withWorkAssigned')
-    expect(page).toContain('People with work assigned')
+    expect(page).toContain('คนที่มีงานที่ได้รับมอบหมาย')
   })
 
   it('discloses the statuses the band does not highlight instead of dropping them', () => {
@@ -93,14 +93,14 @@ describe('Projects Dashboard surface', () => {
 
     expect(page).toContain('PROJECT_STATUS_HIGHLIGHTS')
     const dashboard = page.slice(page.indexOf('function ProjectsDashboardInner'))
-    const projectsCard = dashboard.slice(dashboard.indexOf('label="Projects"'), dashboard.indexOf('label="Work items"'))
+    const projectsCard = dashboard.slice(dashboard.indexOf('label="โปรเจกต์"'), dashboard.indexOf('label="รายการงาน"'))
     // Wired to the imported constant, not re-spelled out as a literal here.
     expect(projectsCard).toContain('highlight={PROJECT_STATUS_HIGHLIGHTS}')
     expect(codeOnly(projectsCard)).not.toContain("highlight={['PLANNED'")
   })
 
   it('renders every requested column, and unset as unset', () => {
-    for (const label of ['Code', 'Project', 'Size', 'Space', 'Streams', 'Status', 'Progress', 'Target', 'PIC', 'Priority']) {
+    for (const label of ['รหัส', 'โปรเจกต์', 'จำนวนงาน', 'พื้นที่ทำงาน', 'กลุ่มงาน', 'สถานะ', 'ความคืบหน้า', 'วันเป้าหมาย', 'ผู้รับผิดชอบ', 'ความสำคัญ']) {
       expect(page, `column ${label}`).toContain(`label: '${label}'`)
     }
     // ADR-036 D4 — never a guessed name; ADR-036 D3 — never a guessed rank.
@@ -128,7 +128,7 @@ describe('Projects Dashboard surface', () => {
   it('states priority as a word, not as colour alone', () => {
     // WCAG `color-not-only`: the level has to survive greyscale and a screen reader.
     const cell = page.slice(page.indexOf('function PriorityCell'), page.indexOf('function TopPriority'))
-    expect(cell).toContain('titleCase(value)')
+    expect(cell).toContain('priorityLabelTh(value)')
   })
 })
 

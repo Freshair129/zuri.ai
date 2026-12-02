@@ -49,14 +49,14 @@ test.describe('universal routes', () => {
     await projectLink.click()
     await detailResponse
     await expect(page.getByRole('heading', { name: /Transformation Program/ })).toBeVisible()
-    await expect(page.getByText('Project progress')).toBeVisible()
-    await expect(page.getByText('WST-DATA', { exact: false }).first()).toBeVisible()
+    await expect(page.getByText('ความคืบหน้าโปรเจกต์')).toBeVisible()
+    await expect(page.getByText('Legacy Data Migration', { exact: false }).first()).toBeVisible()
   })
 
   test('all work view with filters', async ({ page }) => {
     await page.goto('/work')
-    await expect(page.getByLabel('Search work items')).toBeVisible()
-    await expect(page.getByText('DATA-CUSTOMER', { exact: false }).first()).toBeVisible()
+    await expect(page.getByLabel('ค้นหารายการงาน')).toBeVisible()
+    await expect(page.getByText('Customer records', { exact: false }).first()).toBeVisible()
     // Filter by mode narrows the table.
     await page.getByLabel('Filter by execution mode').selectOption('DATA_MIGRATION')
     await expect(page.getByText('ZURI-421', { exact: false })).toHaveCount(0)
@@ -307,14 +307,14 @@ test.describe('FR-020 adaptive shell', () => {
     await page.getByRole('menuitem', { name: 'Business 01' }).click()
 
     // Landing becomes that business's work, and the shell narrows with it.
-    await expect(page.getByRole('heading', { name: 'Business 01 — Command Center' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Business 01 — ภาพรวมธุรกิจ' })).toBeVisible()
     const workspaceSelect = page.getByLabel('Workspace', { exact: true })
     await expect(workspaceSelect.locator('option')).toHaveCount(3) // all + own + group-level
     await expect(workspaceSelect.locator('option', { hasText: 'WS-B02-MIG' })).toHaveCount(0)
 
     // B2 — the shell remembers the business across a full page load.
     await page.reload()
-    await expect(page.getByRole('heading', { name: 'Business 01 — Command Center' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Business 01 — ภาพรวมธุรกิจ' })).toBeVisible()
 
     // "ทุกธุรกิจ" returns to the read-only group roll-up.
     await switcher.click()
@@ -345,7 +345,7 @@ test.describe('FR-020 adaptive shell', () => {
     await expect(page).toHaveURL(/\/businesses$/)
     await page.getByRole('button', { name: new RegExp(`Open Business ${sole.name}`) }).click()
     // A1/A3 — after explicit selection, identity is static text, no switcher.
-    await expect(page.getByRole('heading', { name: `${sole.name} — Command Center` })).toBeVisible()
+    await expect(page.getByRole('heading', { name: `${sole.name} — ภาพรวมธุรกิจ` })).toBeVisible()
     await expect(page.getByRole('button', { name: 'สลับธุรกิจ' })).toHaveCount(0)
     await expect(page.locator('header').getByText(sole.name)).toBeVisible()
 

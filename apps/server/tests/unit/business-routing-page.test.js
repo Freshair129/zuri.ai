@@ -21,9 +21,11 @@ describe('FR-044 Business Routing page', () => {
     expect(page).toContain("router.push('/overview')")
   })
 
-  it('renders Portfolio and Tenant as context labels rather than selectable shells', () => {
-    expect(page).toContain('Portfolio:')
-    expect(page).toContain('Tenant:')
+  it('renders no Portfolio/Tenant wording or codes, and keeps them non-selectable', () => {
+    expect(page).not.toContain('Portfolio:')
+    expect(page).not.toContain('Tenant:')
+    expect(page).not.toContain('{tenant.code}')
+    expect(page).toContain('ธุรกิจของคุณ')
     expect(page).not.toContain('Select a portfolio')
     expect(page).not.toContain('onClick={() => scope.select({ portfolioId:')
   })
@@ -33,7 +35,7 @@ describe('FR-044 Business Routing page', () => {
     expect(page).toContain("api('/api/scope'")
     expect(page).toContain("entity: 'business'")
     expect(page).toContain('tenantId: tenant.id')
-    expect(page).toContain('Create Business in this Tenant')
+    expect(page).toContain('สร้างธุรกิจใหม่')
     expect(page).not.toContain("entity: 'businessInGroup'")
   })
 })

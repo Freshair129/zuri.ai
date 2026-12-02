@@ -9,7 +9,7 @@ import AllWorkView from '@/modules/project-manager/views/universal/AllWorkView'
 export default function GlobalWorkPage() {
   return (
     <div>
-      <PageHeader eyebrow="All projects" title="All Work" subtitle="Every tracked work item across projects and execution modes." />
+      <PageHeader eyebrow="ทุกโปรเจกต์" title="งานทั้งหมด" subtitle="รายการงานทั้งหมดที่ติดตามอยู่ ทุกโปรเจกต์และทุกรูปแบบการทำงาน" />
       <AllWorkView />
     </div>
   )

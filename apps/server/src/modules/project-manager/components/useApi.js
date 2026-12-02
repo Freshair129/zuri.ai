@@ -115,10 +115,10 @@ export function useFetch(path, deps = [], scopeKey = path) {
 // .js — only .jsx/.tsx — so real JSX here would break any test that imports
 // this module transitively, e.g. `import { api } from './useApi'` elsewhere
 // in project-manager/components). Rendered output is unchanged.
-export function LoadingCard() {
+export function LoadingCard({ label } = {}) {
   return createElement(
     'div',
     { className: 'card grid place-items-center p-10 text-xs text-muted', role: 'status' },
-    'Loading…'
+    label || 'กำลังโหลด…'
   )
 }

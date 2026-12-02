@@ -5,14 +5,14 @@ import { useParams } from 'next/navigation'
 import { Card, EmptyState, ErrorState, Kpi, PageHeader, ProgressBar, SectionTitle, StatusPill, TruncationNotice } from '@/components/ui'
 import { LoadingCard, useFetch } from '@/modules/project-manager/components/useApi'
 import { formatProgressPercent } from '@/modules/project-manager/progress/strategies'
+import { formatDateTh } from '@/lib/presentation/format-th'
 
 // @req FR-077 — Project Inventory is an additive, read-only Project surface.
 // @spec SDD-045, ADR-034, ADR-017
 // @tested tests/e2e/fr077-project-inventory.spec.js, tests/unit/project-inventory-ui.test.js
 
 function dateLabel(value) {
-  if (!value) return '—'
-  return new Date(value).toLocaleDateString()
+  return formatDateTh(value)
 }
 
 function CollectionState({ collection, noun }) {

@@ -7,6 +7,7 @@ import WorkViewTabs from '@/modules/project-manager/components/WorkViewTabs'
 import { MODE_LABELS } from '@/lib/validation/enums'
 import { formatProgressPercent } from '@/modules/project-manager/progress/strategies'
 import { humanizeEnumValue, reasonLabel, resolveContainerLabel, resolveItemLabel } from '@/modules/project-manager/application/project-roadmap-labels'
+import { formatDateTh } from '@/lib/presentation/format-th'
 
 // @req FR-068 — Human-visible Execution Roadmap includes Business Goals and
 // the same Project execution hierarchy used by the other Work views.
@@ -14,8 +15,7 @@ import { humanizeEnumValue, reasonLabel, resolveContainerLabel, resolveItemLabel
 // @tested tests/unit/project-roadmap-ui.test.js
 
 function dateLabel(value) {
-  if (!value) return '—'
-  return new Date(value).toLocaleDateString()
+  return formatDateTh(value)
 }
 
 function Unavailable({ value }) {

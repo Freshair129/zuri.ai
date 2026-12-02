@@ -106,12 +106,12 @@ test('Tenant OWNER creates and switches to Business two while shared CRM stays s
   expect(firstEntry).toMatchObject({ canCreateBusiness: true, tenant: { id: fixture.tenant.id } })
   expect(entry).not.toHaveProperty('ownedTenantIds')
 
-  await expect(page.getByRole('heading', { name: 'Choose a Business' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'ธุรกิจของคุณ' })).toBeVisible()
   await page.locator('#same-tenant-business-tenant').selectOption(fixture.tenant.id)
   await page.locator('#same-tenant-business-name').fill(fixture.businessTwoName)
   const createResponsePromise = page.waitForResponse((response) =>
     response.request().method() === 'POST' && response.url().endsWith('/api/scope'))
-  await page.getByRole('button', { name: 'Create Business in this Tenant', exact: true }).click()
+  await page.getByRole('button', { name: 'สร้างธุรกิจใหม่', exact: true }).click()
   const createResponse = await createResponsePromise
   expect(createResponse.ok()).toBe(true)
   expect(createResponse.request().postDataJSON()).toMatchObject({

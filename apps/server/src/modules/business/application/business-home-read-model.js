@@ -18,6 +18,8 @@
 // "no I/O at all" guarantee this file's own header states below.
 import { keyResultStatus, KEY_RESULT_STATUS } from '@/modules/project-manager/progress/key-result-progress'
 import { BUSINESS_KPI_RESULT_STATUS, kpiStatus } from '@/modules/business/application/business-kpi-status'
+import { perspectiveLabelTh, sessionStepLabelTh } from '@/lib/presentation/labels-th'
+import { formatDateTh } from '@/lib/presentation/format-th'
 
 /**
  * Domain states. `RESERVED` and `NO_SIGNAL` are deliberately distinct: a
@@ -91,13 +93,13 @@ function developmentHealth(projects, now) {
 function domainHealthRows({ domains, projects, peopleCount, now }) {
   return (domains || []).filter((domain) => domain.key !== SELF_KEY).map((domain) => {
     const base = { key: domain.key, label: domain.label }
-    if (domain.soon) return { ...base, state: DOMAIN_STATE.RESERVED, score: null, signal: 'Reserved — no module yet' }
+    if (domain.soon) return { ...base, state: DOMAIN_STATE.RESERVED, score: null, signal: 'ยังไม่เปิดให้ใช้งาน' }
 
     if (domain.key === 'projects') {
       const health = developmentHealth(projects, now)
       return health
         ? { ...base, state: DOMAIN_STATE.SCORED, score: health.score, signal: health.signal }
-        : { ...base, state: DOMAIN_STATE.NO_SIGNAL, score: null, signal: 'No Projects in this Business yet' }
+        : { ...base, state: DOMAIN_STATE.NO_SIGNAL, score: null, signal: 'ยังไม่มีโปรเจกต์ในธุรกิจนี้' }
     }
 
     if (domain.key === 'people') {
@@ -108,12 +110,12 @@ function domainHealthRows({ domains, projects, peopleCount, now }) {
         state: DOMAIN_STATE.NO_SIGNAL,
         score: null,
         signal: typeof peopleCount === 'number'
-          ? `${peopleCount} ${peopleCount === 1 ? 'person' : 'people'} in scope`
-          : 'No health signal yet',
+          ? `${peopleCount} คนในขอบเขตนี้`
+          : 'ยังไม่มีข้อมูลสุขภาพธุรกิจ',
       }
     }
 
-    return { ...base, state: DOMAIN_STATE.NO_SIGNAL, score: null, signal: 'No health signal yet' }
+    return { ...base, state: DOMAIN_STATE.NO_SIGNAL, score: null, signal: 'ยังไม่มีข้อมูลสุขภาพธุรกิจ' }
   })
 }
 
@@ -149,8 +151,8 @@ function attentionQueue({ projects, strategy, now }) {
       items.push({
         id: `gate:${gate.id}`,
         severity: late ? SEVERITY.HIGH : SEVERITY.MED,
-        title: late ? `Required gate overdue — ${gate.title}` : `Required gate open — ${gate.title}`,
-        detail: `Projects & Work · ${project.code}`,
+        title: late ? `ด่านตรวจที่ต้องผ่านเลยกำหนด — ${gate.title}` : `ด่านตรวจที่ต้องผ่านยังเปิดอยู่ — ${gate.title}`,
+        detail: `โปรเจกต์และงาน · ${project.name || project.code}`,
         domainKey: 'projects',
         href: `/projects/${project.id}`,
       })
@@ -160,8 +162,8 @@ function attentionQueue({ projects, strategy, now }) {
       items.push({
         id: `milestone:${milestone.id}`,
         severity: SEVERITY.HIGH,
-        title: `Milestone past target — ${milestone.title}`,
-        detail: `Projects & Work · ${project.code}`,
+        title: `เหตุการณ์สำคัญเลยกำหนด — ${milestone.title}`,
+        detail: `โปรเจกต์และงาน · ${project.name || project.code}`,
         domainKey: 'projects',
         href: `/projects/${project.id}`,
       })
@@ -174,8 +176,8 @@ function attentionQueue({ projects, strategy, now }) {
       items.push({
         id: `goal:${goal.id}`,
         severity: SEVERITY.HIGH,
-        title: `Goal past target — ${goal.title}`,
-        detail: `Strategy · ${goal.code}`,
+        title: `เป้าหมายเลยกำหนด — ${goal.title}`,
+        detail: 'ทิศทางธุรกิจ',
         domainKey: 'projects',
         href: '/overview',
       })
@@ -183,8 +185,8 @@ function attentionQueue({ projects, strategy, now }) {
       items.push({
         id: `goal-unlinked:${goal.id}`,
         severity: SEVERITY.INFO,
-        title: `Goal has no linked Project — ${goal.title}`,
-        detail: 'Strategy · not connected to execution',
+        title: `เป้าหมายยังไม่เชื่อมกับโปรเจกต์ — ${goal.title}`,
+        detail: 'ทิศทางธุรกิจ · ยังไม่มีงานรองรับ',
         domainKey: 'projects',
         href: '/overview',
       })
@@ -200,8 +202,8 @@ function attentionQueue({ projects, strategy, now }) {
       items.push({
         id: `key-result:${keyResult.id}`,
         severity: status === KEY_RESULT_STATUS.BAD ? SEVERITY.HIGH : SEVERITY.MED,
-        title: `${status === KEY_RESULT_STATUS.BAD ? 'Key Result off track' : 'Key Result behind pace'} — ${keyResult.title}`,
-        detail: `Strategy · ${goal.code} · ${keyResult.code}`,
+        title: `${status === KEY_RESULT_STATUS.BAD ? 'ตัวชี้วัดผลลัพธ์หลุดเป้า' : 'ตัวชี้วัดผลลัพธ์ช้ากว่าแผน'} — ${keyResult.title}`,
+        detail: `ทิศทางธุรกิจ · ${goal.title}`,
         domainKey: 'projects',
         href: '/overview',
       })
@@ -216,8 +218,8 @@ function attentionQueue({ projects, strategy, now }) {
     items.push({
       id: `business-kpi:${kpi.id}`,
       severity: status === BUSINESS_KPI_RESULT_STATUS.BAD ? SEVERITY.HIGH : SEVERITY.MED,
-      title: `${status === BUSINESS_KPI_RESULT_STATUS.BAD ? 'KPI off track' : 'KPI warning'} — ${kpi.name}`,
-      detail: `Scorecard · ${kpi.perspective}`,
+      title: `${status === BUSINESS_KPI_RESULT_STATUS.BAD ? 'ตัวชี้วัดหลุดเป้า' : 'ตัวชี้วัดควรจับตา'} — ${kpi.name}`,
+      detail: `ตัวชี้วัดธุรกิจ · ${perspectiveLabelTh(kpi.perspective)}`,
       domainKey: 'projects',
       href: '/overview',
     })
@@ -230,8 +232,8 @@ function attentionQueue({ projects, strategy, now }) {
     items.push({
       id: session.id,
       severity: SEVERITY.MED,
-      title: 'Weekly WIG session incomplete',
-      detail: `4DX · week of ${new Date(session.weekStartAt).toISOString().slice(0, 10)} · missing ${session.missingSteps.join(', ')}`,
+      title: 'ประชุมติดตามเป้าหมายประจำสัปดาห์ยังไม่ครบ',
+      detail: `สัปดาห์ที่เริ่ม ${formatDateTh(session.weekStartAt)} · ยังขาด ${session.missingSteps.map(sessionStepLabelTh).join(', ')}`,
       domainKey: 'projects',
       href: '/overview',
     })
@@ -252,15 +254,15 @@ function briefingLine({ health, attention, projects }) {
 
   parts.push(
     scored.length
-      ? `Health ${health.score}/100 across ${scored.length} of ${health.domains.length} domains.`
-      : `No domain reports a health signal yet (${health.domains.length} slots).`,
+      ? `สุขภาพธุรกิจ ${health.score}/100 (วัดได้ ${scored.length} จาก ${health.domains.length} ด้าน)`
+      : `ยังไม่มีด้านใดรายงานสุขภาพธุรกิจ (${health.domains.length} ด้าน)`,
   )
-  if (high) parts.push(high > 1 ? `${high} items need attention now.` : '1 item needs attention now.')
-  else if (attention.length) parts.push(`${attention.length} item${attention.length > 1 ? 's' : ''} to review, none urgent.`)
-  else parts.push('Nothing is overdue.')
+  if (high) parts.push(`มี ${high} เรื่องที่ต้องดูแลทันที`)
+  else if (attention.length) parts.push(`มี ${attention.length} เรื่องให้ตรวจดู ไม่มีเรื่องเร่งด่วน`)
+  else parts.push('ไม่มีงานค้างเลยกำหนด')
 
   const reserved = health.domains.filter((d) => d.state === DOMAIN_STATE.RESERVED).length
-  if (reserved) parts.push(`${reserved} domains are reserved and report nothing.`)
+  if (reserved) parts.push(`${reserved} ด้านยังไม่เปิดให้ใช้งานจึงไม่มีข้อมูล`)
 
   return { line: parts.join(' '), projectCount: (projects || []).length }
 }
@@ -287,7 +289,7 @@ export function buildBusinessHomeReadModel({ projects, strategy, domains, people
     // The coverage statement is part of the contract, not decoration: a single
     // number over 7 slots when only 1 is measurable would be a lie by omission.
     covers: scored.map((d) => d.key),
-    coverageLabel: `${scored.length} of ${rows.length} domains`,
+    coverageLabel: `${scored.length} จาก ${rows.length} ด้าน`,
     domains: rows,
   }
 

@@ -7,8 +7,8 @@ const overview = readFileSync(resolve(process.cwd(), 'src/app/(pm)/overview/page
 describe('Business-first Overview', () => {
   it('does not render a Group roll-up and includes strategy/domain surfaces', () => {
     expect(overview).not.toContain("scope.shell.landing === 'PORTFOLIO'")
-    expect(overview).toContain('Business Strategy')
-    expect(overview).toContain('Business domains')
+    expect(overview).toContain('ทิศทางธุรกิจ')
+    expect(overview).toContain('ด้านของธุรกิจ')
     // @req FR-060 — the shortcut list still hides reserved domains, and now also
     // excludes Business Home itself, since this page *is* Business Home.
     expect(overview).toContain("DOMAINS.filter((domain) => !domain.soon && domain.key !== 'business-home')")

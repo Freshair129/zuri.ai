@@ -21,7 +21,6 @@ import { api, LoadingCard, useFetch } from '@/modules/project-manager/components
 import { classifyViewerFailure, SESSION_UNAVAILABLE_DETAIL_TH, SESSION_UNAVAILABLE_TITLE_TH } from '@/lib/viewer-failure'
 
 function BusinessChoice({ business, onSelect, openingBusinessId }) {
-  const { tenant, portfolio } = business
   const opening = openingBusinessId === business.id
   return (
     <Card className="group p-0">
@@ -38,10 +37,10 @@ function BusinessChoice({ business, onSelect, openingBusinessId }) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-bold">{business.name}</span>
-          <span className="mt-1 block truncate text-[11px] text-muted">{business.code}</span>
-          <span className="mt-2 block truncate text-[10px] text-muted">
-            Portfolio: {portfolio?.name || portfolio?.code || '—'} · Tenant: {tenant?.name || tenant?.code || '—'}
-          </span>
+          {/* The internal code is not owner-facing copy; it stays in the DOM for
+              assistive tech and for suites that disambiguate two Businesses. */}
+          <span className="sr-only">{business.code}</span>
+          <span className="mt-1 block truncate text-[11px] text-muted">{opening ? 'กำลังเปิด…' : 'กดเพื่อเข้าสู่ธุรกิจนี้'}</span>
         </span>
         <ArrowRight className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5" size={17} aria-hidden />
       </button>
@@ -89,7 +88,7 @@ export default function BusinessesPage() {
   }
 
   if (entry.error) {
-    return <ErrorState title="Unable to load Business Routing" detail={entry.error} retry={entry.reload} />
+    return <ErrorState title="โหลดรายการธุรกิจไม่สำเร็จ" detail={entry.error} retry={entry.reload} />
   }
 
   const enterBusiness = async (business) => {
@@ -130,12 +129,12 @@ export default function BusinessesPage() {
         portfolio: tenant.portfolio,
       })
       if (!entered) {
-        setCreationError('Business created, but its current access could not be confirmed. Refresh the list before opening it.')
+        setCreationError('สร้างธุรกิจแล้ว แต่ยังยืนยันสิทธิ์เข้าใช้ไม่ได้ กรุณารีเฟรชรายการก่อนเปิดธุรกิจ')
         setCreatingBusiness(false)
         await entry.reload()
       }
     } catch (error) {
-      setCreationError(`Unable to create Business: ${error.message}`)
+      setCreationError(`สร้างธุรกิจไม่สำเร็จ: ${error.message}`)
       setCreatingBusiness(false)
     }
   }
@@ -143,19 +142,19 @@ export default function BusinessesPage() {
   return (
     <BusinessRoutingShell>
       <PageHeader
-        eyebrow="Business Routing"
-        title="Choose a Business"
-        subtitle="Select the Business you want to work in. Portfolio and Tenant are context labels only."
+        eyebrow="เริ่มต้นใช้งาน"
+        title="ธุรกิจของคุณ"
+        subtitle="เลือกธุรกิจที่ต้องการเข้าไปทำงาน"
       />
       {entryError ? <p className="mb-3 text-sm text-[var(--danger)]" role="alert">{entryError}</p> : null}
       {openingBusinessId ? <p className="mb-3 text-sm text-muted" role="status">กำลังตรวจสอบสิทธิ์ธุรกิจ…</p> : null}
       {ownedTenants.length > 0 ? (
         <section className="mb-6 max-w-3xl rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-          <h2 className="text-sm font-bold">Add a Business to an owned Tenant</h2>
-          <p className="mt-1 text-xs text-muted">This creates the Business inside the selected Tenant you already own.</p>
+          <h2 className="text-sm font-bold">เพิ่มธุรกิจใหม่</h2>
+          <p className="mt-1 text-xs text-muted">ธุรกิจใหม่จะอยู่ภายใต้บัญชีที่คุณเป็นเจ้าของอยู่แล้ว</p>
           <form className="mt-4 grid gap-3 sm:grid-cols-2" onSubmit={createBusiness}>
             <label className="grid gap-1 text-xs font-semibold" htmlFor="same-tenant-business-tenant">
-              Tenant
+              สร้างภายใต้บัญชี
               <select
                 id="same-tenant-business-tenant"
                 className="input"
@@ -164,12 +163,12 @@ export default function BusinessesPage() {
                 disabled={creatingBusiness || Boolean(openingBusinessId)}
               >
                 {ownedTenants.map((tenant) => (
-                  <option key={tenant.id} value={tenant.id}>{tenant.name} ({tenant.code})</option>
+                  <option key={tenant.id} value={tenant.id}>{tenant.name}</option>
                 ))}
               </select>
             </label>
             <label className="grid gap-1 text-xs font-semibold" htmlFor="same-tenant-business-name">
-              Business name
+              ชื่อธุรกิจ
               <input
                 id="same-tenant-business-name"
                 className="input"
@@ -186,7 +185,7 @@ export default function BusinessesPage() {
                 className="btn btn-primary"
                 disabled={creatingBusiness || Boolean(openingBusinessId) || !newBusinessName.trim()}
               >
-                {creatingBusiness ? 'Creating…' : 'Create Business in this Tenant'}
+                {creatingBusiness ? 'กำลังสร้าง…' : 'สร้างธุรกิจใหม่'}
               </button>
             </div>
           </form>
@@ -195,8 +194,8 @@ export default function BusinessesPage() {
       ) : null}
       {availableBusinesses.length === 0 ? (
         <EmptyState
-          title="No Business is available"
-          hint="Your current viewer does not have access to a Business yet."
+          title="ยังไม่มีธุรกิจที่เข้าใช้ได้"
+          hint="บัญชีของคุณยังไม่ได้รับสิทธิ์เข้าธุรกิจใด ๆ"
         />
       ) : (
         <div className="grid max-w-3xl gap-3 sm:grid-cols-2">

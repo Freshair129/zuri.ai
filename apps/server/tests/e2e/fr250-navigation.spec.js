@@ -50,7 +50,7 @@ test.describe('FR-250 navigation boundaries', () => {
   test('unknown Project scope fails before the PM shell mounts', async ({ page }) => {
     await openProject(page)
     await page.goto('/projects/00000000-0000-4000-8000-000000000247/structure')
-    await expect(page.getByText('Project not found', { exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'ไม่พบโปรเจกต์ที่ต้องการ' })).toBeVisible()
     await expect(page.getByRole('navigation', { name: 'Projects & Work modules' })).toHaveCount(0)
     await expect(page.locator('[data-action-id="pm.import"]')).toHaveCount(0)
   })

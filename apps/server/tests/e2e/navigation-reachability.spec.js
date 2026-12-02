@@ -254,7 +254,7 @@ test.describe('navigation reachability', () => {
 
     // Browse: from the resource list whose rows already carry a Workspace column.
     await page.goto('/projects')
-    await page.getByRole('link', { name: 'Workspaces' }).click()
+    await page.getByRole('link', { name: 'พื้นที่ทำงาน' }).click()
     await expect(page).toHaveURL(/\/workspaces$/)
     await expect(page.getByRole('heading', { name: 'Workspaces' })).toBeVisible()
 

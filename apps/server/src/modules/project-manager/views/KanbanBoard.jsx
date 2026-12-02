@@ -9,19 +9,20 @@ import { ErrorState, TruncationNotice } from '@/components/ui'
 import WorkReleaseNotice from '../components/WorkReleaseNotice'
 import WorkpackageModal from '../components/WorkpackageModal'
 import { WORK_STATUSES } from '@/lib/validation/enums'
+import { workItemTypeLabelTh } from '@/lib/presentation/labels-th'
 
 // @req FR-063 — one column per value of WORK_STATUSES, derived from enums.js
 // rather than a hand-written list, so a status can never render in no column.
 // Presentation-only metadata (label/color/icon) keyed by status; membership and
 // order come from WORK_STATUSES itself, not from this map.
 const COLUMN_META = {
-  PLANNED: { label: 'Backlog', color: '#9CA3AF', Icon: CircleDashed },
-  READY: { label: 'To Do', color: '#3b82f6', Icon: CircleDot },
-  IN_PROGRESS: { label: 'In Progress', color: '#2563eb', Icon: Loader },
-  REVIEW: { label: 'In Review', color: '#f59e0b', Icon: Eye },
-  BLOCKED: { label: 'Blocked', color: '#C84B4B', Icon: Ban },
-  DONE: { label: 'Done', color: '#238553', Icon: CircleCheck },
-  CANCELLED: { label: 'Cancelled', color: '#6B7280', Icon: XCircle },
+  PLANNED: { label: 'รอทำ', color: '#9CA3AF', Icon: CircleDashed },
+  READY: { label: 'พร้อมเริ่ม', color: '#3b82f6', Icon: CircleDot },
+  IN_PROGRESS: { label: 'กำลังทำ', color: '#2563eb', Icon: Loader },
+  REVIEW: { label: 'รอตรวจ', color: '#f59e0b', Icon: Eye },
+  BLOCKED: { label: 'ติดขัด', color: '#C84B4B', Icon: Ban },
+  DONE: { label: 'เสร็จแล้ว', color: '#238553', Icon: CircleCheck },
+  CANCELLED: { label: 'ยกเลิก', color: '#6B7280', Icon: XCircle },
 }
 const COLUMNS = WORK_STATUSES.map((key) => ({
   key,
@@ -36,15 +37,15 @@ function Card({ item, onOpen }) {
       onClick={() => onOpen(item)}
       className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-card)] p-3 text-left shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition hover:-translate-y-px hover:border-[#c3c9d4] hover:shadow-md">
       <div className="flex items-start justify-between gap-2">
-        <span className="text-[8px] font-bold uppercase tracking-wider text-[var(--muted-2)]">Workpackage</span>
+        <span className="text-[10px] font-bold text-[var(--muted-2)]">แพ็กเกจงาน</span>
         <span className="rounded-md bg-[var(--surface-mid)] px-1.5 py-0.5 text-[8.5px] font-semibold text-[var(--muted)]">
-          {item.subtype?.replace(/_/g, ' ')}
+          {workItemTypeLabelTh(item.subtype)}
         </span>
       </div>
       <p className="mt-1 text-[13px] font-bold leading-snug text-[var(--text)]">{item.title}</p>
       <div className="mt-2 flex items-center justify-between text-[9px] text-muted">
-        <span className="font-semibold">{item.workstream?.code || ''}</span>
-        <span>w{item.weight}</span>
+        <span className="font-semibold">{item.workstream?.name || ''}</span>
+        <span>น้ำหนัก {item.weight}</span>
       </div>
     </button>
     <WorkReleaseNotice release={item.release} />
@@ -73,7 +74,7 @@ export default function KanbanBoard({ projectId }) {
         board silently missing cards reads as "there is no such work", which is
         exactly what FR-063 exists to prevent one level down. */}
     {data?.truncated && (
-      <TruncationNotice limit={data.limit} noun="work items" hint="Some cards are not on this board." />
+      <TruncationNotice limit={data.limit} noun="รายการงาน" hint="บางการ์ดยังไม่แสดงบนบอร์ดนี้" />
     )}
     <div className="flex gap-4 overflow-x-auto pb-4">
       {COLUMNS.map(({ key, label, color, Icon }) => {
@@ -89,7 +90,7 @@ export default function KanbanBoard({ projectId }) {
             </div>
             <div className="flex min-h-[120px] flex-col gap-2 rounded-2xl bg-[var(--surface-mid)]/60 p-2">
               {items.length === 0 ? (
-                <p className="grid h-24 place-items-center text-[10px] text-[var(--muted-2)]">No work packages</p>
+                <p className="grid h-24 place-items-center text-[10px] text-[var(--muted-2)]">ยังไม่มีงาน</p>
               ) : (
                 items.map((it) => <Card key={it.id} item={it} onOpen={setSelected} />)
               )}
