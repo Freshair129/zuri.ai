@@ -3455,7 +3455,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 16,
-          "testCount": 97
+          "testCount": 98
         },
         {
           "id": "FR-059",
@@ -3543,7 +3543,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 29,
-          "testCount": 60
+          "testCount": 61
         },
         {
           "id": "FR-096",
@@ -7027,7 +7027,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 97
+          "testCount": 98
         },
         {
           "id": "FR-075",
@@ -7043,7 +7043,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 60
+          "testCount": 61
         },
         {
           "id": "FR-105",
@@ -7833,7 +7833,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 72,
-          "testCount": 97
+          "testCount": 98
         },
         {
           "id": "FR-056",
@@ -8260,7 +8260,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 60
+          "testCount": 61
         },
         {
           "id": "FR-097",
@@ -11593,7 +11593,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 34,
-          "testCount": 60
+          "testCount": 61
         },
         {
           "id": "FR-096",
@@ -11674,6 +11674,7 @@
         "apps/server/src/modules/identity/webauthn.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/backup-service.js",
+        "apps/server/tests/e2e/entry-demo-polish.spec.js",
         "apps/server/tests/e2e/fr044-entry-routing.spec.js",
         "apps/server/tests/integration/agent-action-gate.test.js",
         "apps/server/tests/integration/agent-context.test.js",
@@ -18053,7 +18054,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 93,
-          "testCount": 97
+          "testCount": 98
         }
       ],
       "evidence": [
@@ -18150,6 +18151,7 @@
         "apps/server/src/modules/identity/sign-out.js",
         "apps/server/src/modules/identity/ui/LogoutAllCard.jsx",
         "apps/server/src/modules/project-manager/application/work-read-service.js",
+        "apps/server/tests/e2e/entry-demo-polish.spec.js",
         "apps/server/tests/e2e/fr044-entry-routing.spec.js",
         "apps/server/tests/e2e/fr046-entry-contract.spec.js",
         "apps/server/tests/e2e/fr104-password-reset-redemption.spec.js",

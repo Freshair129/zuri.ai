@@ -1,9 +1,11 @@
 const { test, expect } = require('@playwright/test')
+const { loginAsOwner } = require('./e2e-auth')
 
 // @req FR-120 — signup validates in Thai without the browser's English tooltips.
 // @req FR-066, FR-067, FR-122 — profile setup names what is missing, checks the
 //   phone number, and the waiting room explains a refused invite in plain Thai.
 // @req FR-104 — Login and the reset screen say how password reset works today.
+// @req FR-046, FR-095 — logout-all asks for confirmation in the page, not in a native dialog.
 // @req FR-044 — an unknown /api path answers with JSON, not the HTML 404 page.
 // @spec ADR-015, ADR-027, BR-016
 // @tested tests/e2e/entry-demo-polish.spec.js
@@ -147,5 +149,37 @@ test.describe('unknown /api path', () => {
     expect(response.status()).toBe(404)
     expect(response.headers()['content-type']).toContain('text/html')
     await expect(page.getByRole('heading', { name: 'ไม่พบหน้าที่ต้องการ' })).toBeVisible()
+  })
+})
+
+test.describe('account profile page', () => {
+  test('logout-all confirms in the page (no native dialog), hides internal codes and has its own title', async ({ page }) => {
+    const dialogs = []
+    page.on('dialog', (dialog) => {
+      dialogs.push(dialog.message())
+      return dialog.dismiss()
+    })
+    await loginAsOwner(page)
+    await page.getByRole('button', { name: /^Open Business / }).first().click()
+    await expect(page).toHaveURL(/\/overview$/)
+    await page.goto('/profile')
+
+    await expect(page).toHaveTitle('โปรไฟล์ของฉัน — Zuri')
+    await expect(page.getByRole('heading', { name: 'โปรไฟล์ของฉัน' })).toBeVisible()
+    const body = page.locator('main')
+    await expect(body).not.toContainText(/PSN-/)
+    await expect(body).not.toContainText('Resolved from the viewer gate')
+    await expect(body).not.toContainText('Provider key')
+
+    await page.getByRole('button', { name: 'ออกจากระบบทุกอุปกรณ์', exact: true }).click()
+    const panel = page.getByRole('group', { name: /ต้องการออกจากระบบทุกอุปกรณ์หรือไม่/ })
+    await expect(panel).toBeVisible()
+    await expect(panel.getByRole('button', { name: 'ยืนยันออกจากระบบทุกอุปกรณ์' })).toBeVisible()
+
+    // Cancelling leaves the person signed in and on the page.
+    await panel.getByRole('button', { name: 'ยกเลิก' }).click()
+    await expect(panel).toHaveCount(0)
+    await expect(page).toHaveURL(/\/profile$/)
+    expect(dialogs).toEqual([])
   })
 })

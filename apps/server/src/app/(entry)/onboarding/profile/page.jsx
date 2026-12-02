@@ -132,8 +132,8 @@ export default function OnboardingProfilePage() {
       <Card className="max-w-xl p-5">
         <form onSubmit={save} noValidate className="grid gap-4">
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="grid gap-1 text-sm">
-              <span className="font-semibold">ชื่อ *</span>
+            <div className="grid gap-1 text-sm">
+              <label className="font-semibold" htmlFor="profile-firstName">ชื่อ *</label>
               <input
                 id="profile-firstName"
                 className="input"
@@ -147,9 +147,9 @@ export default function OnboardingProfilePage() {
                 maxLength={100}
               />
               {showProblem('firstName') ? <span id="profile-firstName-error" className="text-xs text-[var(--danger,#b91c1c)]">{problems.firstName}</span> : null}
-            </label>
-            <label className="grid gap-1 text-sm">
-              <span className="font-semibold">นามสกุล *</span>
+            </div>
+            <div className="grid gap-1 text-sm">
+              <label className="font-semibold" htmlFor="profile-lastName">นามสกุล *</label>
               <input
                 id="profile-lastName"
                 className="input"
@@ -163,10 +163,10 @@ export default function OnboardingProfilePage() {
                 maxLength={100}
               />
               {showProblem('lastName') ? <span id="profile-lastName-error" className="text-xs text-[var(--danger,#b91c1c)]">{problems.lastName}</span> : null}
-            </label>
+            </div>
           </div>
-          <label className="grid gap-1 text-sm">
-            <span className="font-semibold">เบอร์โทรศัพท์ *</span>
+          <div className="grid gap-1 text-sm">
+            <label className="font-semibold" htmlFor="profile-phone">เบอร์โทรศัพท์ *</label>
             <input
               id="profile-phone"
               className="input"
@@ -184,7 +184,7 @@ export default function OnboardingProfilePage() {
             {showProblem('phone')
               ? <span id="profile-phone-error" className="text-xs text-[var(--danger,#b91c1c)]">{problems.phone}</span>
               : <span id="profile-phone-hint" className="text-xs text-muted">เบอร์มือถือหรือเบอร์บ้านในประเทศไทย เช่น 081-234-5678 หรือ +66 81 234 5678</span>}
-          </label>
+          </div>
           <label className="grid gap-1 text-sm">
             <span className="font-semibold">ชื่อที่แสดง (ไม่บังคับ)</span>
             <input
