@@ -1743,7 +1743,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 83
+          "testCount": 84
         },
         {
           "id": "FR-079",
@@ -2940,7 +2940,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-078",
@@ -3451,7 +3451,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-062",
@@ -3459,7 +3459,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 6
+          "testCount": 7
         },
         {
           "id": "FR-066",
@@ -4811,7 +4811,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-072",
@@ -4819,7 +4819,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 83
+          "testCount": 84
         },
         {
           "id": "FR-154",
@@ -5980,7 +5980,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-079",
@@ -6508,7 +6508,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-092",
@@ -7861,7 +7861,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-062",
@@ -7869,7 +7869,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 6
+          "testCount": 7
         },
         {
           "id": "FR-063",
@@ -7941,7 +7941,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 31,
-          "testCount": 83
+          "testCount": 84
         },
         {
           "id": "FR-073",
@@ -18723,7 +18723,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 52
+          "testCount": 53
         }
       ],
       "evidence": [
@@ -18750,6 +18750,7 @@
         "apps/server/tests/integration/crm-customer-consent.test.js",
         "apps/server/tests/integration/crm-customer-erasure.test.js",
         "apps/server/tests/integration/domain-visibility-server.test.js",
+        "apps/server/tests/integration/fr061-fr062-two-business-visibility.test.js",
         "apps/server/tests/integration/fr072-file-asset-authorization.test.js",
         "apps/server/tests/integration/fr161-sales-task.test.js",
         "apps/server/tests/integration/fr193-employment-lifecycle.test.js",
@@ -18821,13 +18822,14 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 2,
-          "testCount": 6
+          "testCount": 7
         }
       ],
       "evidence": [
         "apps/server/src/app/(pm)/platform/users/page.jsx",
         "apps/server/src/modules/identity/profile-permission-service.js",
         "apps/server/tests/integration/fr038-business-membership-add.test.js",
+        "apps/server/tests/integration/fr061-fr062-two-business-visibility.test.js",
         "apps/server/tests/integration/fr089-team-scope.test.js",
         "apps/server/tests/unit/fr036-team-authorization.test.js",
         "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
@@ -19190,7 +19192,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 33,
-          "testCount": 83
+          "testCount": 84
         }
       ],
       "evidence": [
@@ -19240,6 +19242,7 @@
         "apps/server/tests/integration/fr001-scope-crud.test.js",
         "apps/server/tests/integration/fr045-managed-files.test.js",
         "apps/server/tests/integration/fr059-business-strategy-mutation.test.js",
+        "apps/server/tests/integration/fr061-fr062-two-business-visibility.test.js",
         "apps/server/tests/integration/fr072-dependency-authorization.test.js",
         "apps/server/tests/integration/fr072-file-asset-authorization.test.js",
         "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
