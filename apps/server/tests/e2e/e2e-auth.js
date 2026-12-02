@@ -25,13 +25,13 @@ async function loginAsOwner(page, { remember = false } = {}) {
   const target = e2eTarget()
   if (new URL(page.url()).origin !== target.baseURL) throw new Error('E2E_LOGIN_TARGET_MISMATCH')
   await prepareOwnerLogin(page.request, E2E_USERNAME)
-  await page.getByLabel('Email or account code').fill(E2E_USERNAME)
-  await page.getByLabel('Password', { exact: true }).fill(E2E_PASSWORD)
+  await page.getByLabel('อีเมลหรือรหัสบัญชี').fill(E2E_USERNAME)
+  await page.getByLabel('รหัสผ่าน', { exact: true }).fill(E2E_PASSWORD)
   if (remember) await page.getByLabel('จดจำฉันไว้').check()
   const [response] = await Promise.all([
     page.waitForResponse((response) => response.url() === `${target.baseURL}/api/auth/login`
       && response.request().method() === 'POST'),
-    page.getByRole('button', { name: 'Sign in', exact: true }).click(),
+    page.getByRole('button', { name: 'เข้าสู่ระบบ', exact: true }).click(),
   ])
   if (!response.ok()) throw new Error(`Owner login fixture failed: HTTP ${response.status()}`)
   await page.waitForURL('**/businesses')

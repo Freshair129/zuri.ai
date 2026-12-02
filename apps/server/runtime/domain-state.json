@@ -3427,7 +3427,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-046",
@@ -7797,7 +7797,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-045",
@@ -17912,15 +17912,18 @@
           "title": "Entry routing is split into a minimal Landing (/), a demo Login stub in the historical routing slice, a Business Routing page (/businesses)…",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 14,
-          "testCount": 25
+          "codeCount": 17,
+          "testCount": 26
         }
       ],
       "evidence": [
         "apps/server/src/app/(entry)/businesses/page.jsx",
         "apps/server/src/app/(pm)/layout.jsx",
+        "apps/server/src/app/error.jsx",
+        "apps/server/src/app/global-error.jsx",
         "apps/server/src/app/layout.jsx",
         "apps/server/src/app/login/page.jsx",
+        "apps/server/src/app/not-found.jsx",
         "apps/server/src/app/page.jsx",
         "apps/server/src/app/reset-password/page.jsx",
         "apps/server/src/app/signup/page.jsx",
@@ -17945,6 +17948,7 @@
         "apps/server/tests/unit/business-shell-guard.test.js",
         "apps/server/tests/unit/entry-routing-boundary.test.js",
         "apps/server/tests/unit/entry-surfaces.test.js",
+        "apps/server/tests/unit/error-pages.test.js",
         "apps/server/tests/unit/fr046-api-ui-contract.test.js",
         "apps/server/tests/unit/fr046-auth-route.test.js",
         "apps/server/tests/unit/fr056-landing.test.js",

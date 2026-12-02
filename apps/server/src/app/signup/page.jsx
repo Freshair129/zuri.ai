@@ -74,9 +74,6 @@ export default function SignupPage() {
           <span className="text-lg font-bold tracking-[0.24em]">ZURI</span>
           <span className="h-2 w-2" style={{ background: 'var(--action-primary)' }} aria-hidden="true" />
         </div>
-        <span className="rounded-[var(--radius-sm)] bg-[var(--bg-subtle)] px-2 py-1 text-[10px] font-bold tracking-[0.14em]" style={{ color: 'var(--action-primary-active)' }}>
-          ETOHGROUP
-        </span>
       </div>
 
       <div className="mt-8">

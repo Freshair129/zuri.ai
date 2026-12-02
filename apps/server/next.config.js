@@ -8,6 +8,8 @@ const standalone = process.env.NEXT_OUTPUT === 'standalone'
 
 const nextConfig = {
   reactStrictMode: true,
+  // Do not advertise the framework on every response.
+  poweredByHeader: false,
   ...(standalone
     ? {
         output: 'standalone',
@@ -65,6 +67,40 @@ const nextConfig = {
   // `permanent: false` (307) on purpose: a 308 is cached by the browser until the
   // user clears site data, so a permanent redirect to a path we might rename again
   // is a decision we could not take back from here.
+  //
+  // Baseline security headers. Conservative on purpose:
+  //  * No Content-Security-Policy: a strict one breaks Next's inline bootstrap
+  //    scripts, and a report-only one has no collector here, so it would be noise.
+  //  * X-Frame-Options SAMEORIGIN, not DENY: the only iframe in the app (Knowledge
+  //    Studio) embeds a *different* origin, so it is unaffected by our own response
+  //    headers, but SAMEORIGIN keeps any same-origin embed working.
+  //  * Permissions-Policy keeps the camera for our own origin: the asset scanner
+  //    uses getUserMedia. Microphone, geolocation and payment are unused.
+  //  * HSTS is ignored by browsers over plain HTTP, so it only bites behind the TLS
+  //    tunnel the app is served through. No includeSubDomains / preload: neither is
+  //    a decision this file can take back.
+  //  * Referrer-Policy and nosniff skip `/api/` and `/oauth/`: file, citation,
+  //    office-design, blob and Notion routes already set these (Notion's is the
+  //    stricter `no-referrer`), and a second value would only fight theirs.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=(), payment=()' },
+          { key: 'Strict-Transport-Security', value: 'max-age=15552000' },
+        ],
+      },
+      {
+        source: '/((?!api/|oauth/).*)',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        ],
+      },
+    ]
+  },
   async redirects() {
     return [
       { source: '/line-oa/edge-connection', destination: '/line-oa/connections', permanent: false },

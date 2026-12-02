@@ -164,9 +164,9 @@ test.describe('FR-120 self-serve signup', () => {
     const returning = await browser.newContext()
     const returningPage = await returning.newPage()
     await returningPage.goto('/login')
-    await returningPage.getByLabel('Email or account code').fill(typed)
-    await returningPage.getByLabel('Password', { exact: true }).fill(PASSWORD)
-    await returningPage.getByRole('button', { name: 'Sign in', exact: true }).click()
+    await returningPage.getByLabel('อีเมลหรือรหัสบัญชี').fill(typed)
+    await returningPage.getByLabel('รหัสผ่าน', { exact: true }).fill(PASSWORD)
+    await returningPage.getByRole('button', { name: 'เข้าสู่ระบบ', exact: true }).click()
 
     // Signed in: a person holding no Business is routed on by the entry
     // contract rather than left on /login, and holds a session to prove it.
