@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { RefreshCw, ScanLine } from 'lucide-react'
-import { Card, DataTable, Kpi, ModuleTabs, PageHeader, SectionTitle } from '@/components/ui'
+import { Card, DataTable, Kpi, ModuleTabs, PageHeader, SectionTitle, TechnicalDetails } from '@/components/ui'
 import { useScope } from '@/context/ScopeContext'
 import { INVENTORY_TABS } from '@/lib/module-tabs'
 import { INVENTORY_MOVEMENT_KINDS, INVENTORY_STOCK_POLICIES, INVENTORY_TRACKING_MODES } from '@/lib/validation/enums'
@@ -186,14 +186,14 @@ export default function InventoryPage() {
     { key: 'status', label: 'สถานะ', render: (r) => <span style={{ color: r.status === 'PHASE_OUT' ? 'var(--warning)' : 'inherit' }}>{STATUS_LABEL[r.status] || r.status}</span> },
     { key: 'trackingMode', label: 'การระบุหน่วย', render: (r) => r.stockPolicy === 'TRACKED' ? (MODE_LABEL[r.trackingMode] || r.trackingMode) : '—' },
     { key: 'onHand', label: 'คงเหลือ', render: (r) => r.onHand === null ? <span className="text-muted">—</span> : <span style={{ color: r.belowSafetyStock ? 'var(--danger)' : 'inherit' }}>{r.onHand} {r.unit}</span> },
-    { key: 'safetyStock', label: 'Safety stock', render: (r) => r.stockPolicy === 'TRACKED' ? r.safetyStock : '—' },
+    { key: 'safetyStock', label: 'สต๊อกขั้นต่ำ', render: (r) => r.stockPolicy === 'TRACKED' ? r.safetyStock : '—' },
   ]
 
   return <div>
     <PageHeader
-      eyebrow="Inventory · FEAT-020"
+      eyebrow="คลังสินค้า"
       title="คลังสินค้า"
-      subtitle={`สินค้าแบบนับสต๊อกและไม่นับสต๊อก · หมวดหมู่ · สินค้าหลัก · SKU · Lot · Serial · Bundle${business ? ` · ${business.name}` : ''}`}
+      subtitle={`สินค้าแบบนับสต๊อกและไม่นับสต๊อก · หมวดหมู่ · สินค้าหลัก · รหัสสินค้า (SKU) · ล็อต · เลขซีเรียล · ชุดสินค้า${business ? ` · ${business.name}` : ''}`}
       actions={<button type="button" className="btn" onClick={() => refresh().catch((err) => setError(err.message))} disabled={busy}><RefreshCw size={15} /> โหลดใหม่</button>}
     />
     <ModuleTabs tabs={INVENTORY_TABS} />
@@ -204,10 +204,10 @@ export default function InventoryPage() {
 
     {summary && <div className="mb-4 grid gap-3 md:grid-cols-5">
       <Kpi label="SKU ทั้งหมด" value={summary.counts.products} meta={summary.counts.phaseOut ? `เลิกขาย ${summary.counts.phaseOut}` : undefined} />
-      <Kpi label="นับสต๊อก" value={summary.counts.tracked} meta="on-hand คำนวณจาก ledger ทุกครั้งที่โหลด" />
+      <Kpi label="นับสต๊อก" value={summary.counts.tracked} meta="ยอดคงเหลือคำนวณใหม่จากประวัติรับ-จ่ายทุกครั้งที่เปิดหน้า" />
       <Kpi label="ไม่นับสต๊อก" value={summary.counts.untracked} meta="สินค้าที่ไม่นับ — สั่งผลิต / วัสดุสิ้นเปลือง" />
       <Kpi label="บริการ" value={summary.counts.services} meta="ไม่ใช่สินค้า — ไม่มีสต๊อกให้นับ" />
-      <Kpi label="ต่ำกว่า safety stock" value={summary.counts.belowSafetyStock} tone={summary.counts.belowSafetyStock ? 'bad' : 'good'} />
+      <Kpi label="ต่ำกว่าสต๊อกขั้นต่ำ" value={summary.counts.belowSafetyStock} tone={summary.counts.belowSafetyStock ? 'bad' : 'good'} />
     </div>}
 
     {business && <Card className="mb-4">
@@ -220,13 +220,13 @@ export default function InventoryPage() {
     </Card>}
 
     {summary && <div className="mb-4">
-      <SectionTitle caption="ยอดคงเหลือคือผลรวมของความเคลื่อนไหวใน ledger — ไม่มีตัวเลขเก็บไว้ในตัวสินค้า · กดรหัสเพื่อจัดการบาร์โค้ดและหน่วยแปลง">สินค้า (SKU)</SectionTitle>
+      <SectionTitle caption="ยอดคงเหลือคือผลรวมของการรับเข้า-จ่ายออกทั้งหมด ไม่ได้เก็บตัวเลขไว้ที่ตัวสินค้า · กดรหัสเพื่อจัดการบาร์โค้ดและหน่วยแปลง">สินค้า (SKU)</SectionTitle>
       <DataTable columns={columns} rows={products} rowKey={(r) => r.productId} />
     </div>}
 
     {business && <div className="grid gap-4 xl:grid-cols-2">
       <Card>
-        <SectionTitle caption="category_id — ชื่อไทย/อังกฤษ รหัสไม่ซ้ำใน Tenant">หมวดหมู่ใหม่</SectionTitle>
+        <SectionTitle caption="ตั้งชื่อไทย/อังกฤษ รหัสต้องไม่ซ้ำกัน">หมวดหมู่ใหม่</SectionTitle>
         <fieldset disabled={busy} className="grid gap-3 md:grid-cols-3">
           <Input label="รหัส" placeholder="eco-friendly" {...bindCategory('code')} />
           <Input label="ชื่อ (ไทย)" {...bindCategory('nameTh')} />
@@ -236,7 +236,7 @@ export default function InventoryPage() {
       </Card>
 
       <Card>
-        <SectionTitle caption="product_master — สินค้าหลักในหมวดหมู่ พร้อมต้นทุนฐาน">สินค้าหลักใหม่</SectionTitle>
+        <SectionTitle caption="สินค้าหลักในหมวดหมู่ พร้อมต้นทุนเริ่มต้น">สินค้าหลักใหม่</SectionTitle>
         <fieldset disabled={busy || !categories.length} className="grid gap-3 md:grid-cols-2">
           <Input label="รหัส" placeholder="PM-001" {...bindMaster('code')} />
           <Select label="หมวดหมู่" options={categories.map((c) => [c.id, `${c.code} · ${c.nameTh}`])} {...bindMaster('categoryId')} />
@@ -251,13 +251,13 @@ export default function InventoryPage() {
       </Card>
 
       <Card>
-        <SectionTitle caption="product_id — SKU ของสินค้าหลัก เลือกนับสต๊อกหรือไม่นับ และวิธีระบุหน่วย">SKU ใหม่</SectionTitle>
+        <SectionTitle caption="รหัสสินค้า (SKU) ของสินค้าหลัก เลือกว่านับสต๊อกหรือไม่ และวิธีระบุหน่วย">SKU ใหม่</SectionTitle>
         <fieldset disabled={busy || !masters.length} className="grid gap-3 md:grid-cols-2">
           <Input label="รหัส SKU" placeholder="SKU-001-RED" {...bindSku('code')} />
           <Select label="สินค้าหลัก" options={masters.map((m) => [m.id, `${m.code} · ${m.nameTh}`])} {...bindSku('productMasterId')} />
           <Input label="ชื่อ SKU" {...bindSku('name')} />
           {masterIsService
-            ? <p className="text-xs text-muted md:col-span-2">สินค้าหลักนี้เป็น<strong>บริการ</strong> — SKU ทุกตัวใต้มันเป็นบริการ ไม่มีสต๊อกให้นับ (FR-201)</p>
+            ? <p className="text-xs text-muted md:col-span-2">สินค้าหลักนี้เป็น<strong>บริการ</strong> — SKU ทุกตัวใต้มันเป็นบริการ ไม่มีสต๊อกให้นับ</p>
             : <Select label="นโยบายสต๊อก" options={GOOD_POLICIES.map((p) => [p, POLICY_LABEL[p]])} {...bindSku('stockPolicy')} />}
           {!masterIsService && sku.stockPolicy === 'TRACKED' && <Select label="การระบุหน่วย" options={INVENTORY_TRACKING_MODES.map((m) => [m, MODE_LABEL[m]])} {...bindSku('trackingMode')} />}
           {!masterIsService && sku.stockPolicy === 'TRACKED' && <Input label="Safety stock" type="number" min="0" {...bindSku('safetyStock')} />}
@@ -268,7 +268,7 @@ export default function InventoryPage() {
       </Card>
 
       <Card>
-        <SectionTitle caption="บันทึกลง ledger — รับเข้า / จ่ายออก / ปรับยอด; สินค้าที่ไม่นับสต๊อกจะถูกปฏิเสธ">ความเคลื่อนไหวสต๊อก</SectionTitle>
+        <SectionTitle caption="บันทึกการรับเข้า / จ่ายออก / ปรับยอด; สินค้าที่ไม่นับสต๊อกบันทึกไม่ได้">ความเคลื่อนไหวสต๊อก</SectionTitle>
         <fieldset disabled={busy || !trackedProducts.length} className="grid gap-3 md:grid-cols-2">
           <Select label="SKU" options={trackedProducts.map((p) => [p.productId, `${p.code}${p.name ? ` · ${p.name}` : ''}`])} {...bindMove('productId')} />
           <Select label="ประเภท" options={INVENTORY_MOVEMENT_KINDS.map((k) => [k, KIND_LABEL[k]])} {...bindMove('kind')} />
@@ -283,5 +283,15 @@ export default function InventoryPage() {
         <div className="mt-3"><button type="button" className="btn btn-primary" onClick={recordMove} disabled={busy || !move.quantity || !trackedProducts.length}>บันทึก</button></div>
       </Card>
     </div>}
+
+    <TechnicalDetails
+      className="mt-4"
+      items={[
+        ['ฟีเจอร์', 'Inventory · FEAT-020 (FR-154, FR-155, FR-201, FR-203, FR-204)'],
+        ['ฟิลด์ข้อมูล', 'category_id (หมวดหมู่) · product_master (สินค้าหลัก) · product_id (SKU)'],
+        ['ยอดคงเหลือ', 'คำนวณจาก stock ledger ทุกครั้งที่โหลด ไม่เก็บตัวเลขไว้ในตัวสินค้า'],
+        ['Safety stock', 'ค่าสต๊อกขั้นต่ำต่อ SKU ที่ใช้เทียบกับ on-hand'],
+      ]}
+    />
   </div>
 }

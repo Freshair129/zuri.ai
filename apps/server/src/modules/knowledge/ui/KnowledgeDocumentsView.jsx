@@ -11,7 +11,7 @@ import {
   ChevronDown, ChevronUp, Copy, BookOpen
 } from 'lucide-react'
 import {
-  PageHeader, Card, SectionTitle, Field, StatusPill, ErrorState, EmptyState
+  PageHeader, Card, SectionTitle, Field, StatusPill, ErrorState, EmptyState, TechnicalDetails
 } from '@/components/ui'
 import { useScope } from '@/context/ScopeContext'
 import { api, useFetch, LoadingCard } from '@/modules/project-manager/components/useApi'
@@ -121,9 +121,9 @@ export default function KnowledgeDocumentsView({ initialTab = 'intake' }) {
     return (
       <div className="space-y-4" data-testid="knowledge-documents-view">
         <PageHeader
-          eyebrow="KNOWLEDGE (GKS)"
-          title="Documents & Intake"
-          subtitle="อัพโหลดและนำเข้าเอกสาร Text/Markdown ของ Business ผ่าน Knowledge admission queue ของ zuri-ai"
+          eyebrow="ฐานความรู้"
+          title="เอกสารความรู้"
+          subtitle="อัพโหลดเอกสารข้อความ (Text/Markdown) ของธุรกิจ เพื่อให้ระบบนำไปใช้ตอบลูกค้า"
         />
         <EmptyState
           title="กรุณาเลือก Business"
@@ -136,9 +136,9 @@ export default function KnowledgeDocumentsView({ initialTab = 'intake' }) {
   return (
     <div className="space-y-5" data-testid="knowledge-documents-view">
       <PageHeader
-        eyebrow="KNOWLEDGE (GKS)"
-        title="Documents & Intake"
-        subtitle={`อัพโหลด นำเข้า และจัดการเอกสาร Text/Markdown สำหรับ ${businessName} ผ่าน Knowledge admission queue (17 stages; local/isolated surface)`}
+        eyebrow="ฐานความรู้"
+        title="เอกสารความรู้"
+        subtitle={`อัพโหลด นำเข้า และจัดการเอกสารข้อความ (Text/Markdown) ของ ${businessName}`}
         actions={
           <div className="flex items-center gap-2">
             <span className="rounded-full bg-[var(--brand-tint)] px-3 py-1 text-xs font-semibold text-[var(--brand-dark)]">
@@ -155,6 +155,7 @@ export default function KnowledgeDocumentsView({ initialTab = 'intake' }) {
           </div>
         }
       />
+      <TechnicalDetails items={[['ระบบ', 'Knowledge (GKS) · Knowledge admission queue ของ zuri-ai'], ['ขั้นตอนนำเข้า', '17 stages; local/isolated surface']]} />
 
       {/* Notification Banner */}
       {message && (

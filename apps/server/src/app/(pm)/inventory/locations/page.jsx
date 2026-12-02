@@ -129,7 +129,7 @@ export default function InventoryLocationsPage() {
 
   return <div>
     <PageHeader
-      eyebrow="Inventory · FEAT-025"
+      eyebrow="คลังสินค้า · จุดจัดเก็บ"
       title="จุดจัดเก็บและการโอนสต็อก"
       subtitle={`เก้าจุดตั้งแต่โรงงานจีนถึงหน้างานลูกค้า · โอนแบบตัดต้นทาง-เพิ่มปลายทางในธุรกรรมเดียว${business ? ` · ${business.name}` : ''}`}
       actions={<button type="button" className="btn" onClick={() => refresh().catch((err) => setError(err.message))} disabled={busy}><RefreshCw size={15} /> โหลดใหม่</button>}
@@ -141,12 +141,12 @@ export default function InventoryLocationsPage() {
     {message && <p role="status" className="mb-3 text-sm" style={{ color: 'var(--success)' }}>{message}</p>}
 
     {business && <div className="mb-4">
-      <SectionTitle caption="จุดจัดเก็บถูก archive ไม่ถูกลบ เพราะแถวใน ledger ชี้มาที่มัน">จุดจัดเก็บ</SectionTitle>
+      <SectionTitle caption="จุดจัดเก็บถูก archive ไม่ถูกลบ เพราะประวัติรับ-จ่ายเดิมอ้างถึงจุดนี้">จุดจัดเก็บ</SectionTitle>
       <DataTable columns={locationColumns} rows={locations} rowKey={(r) => r.id} />
     </div>}
 
     {business && <div className="mb-4">
-      <SectionTitle caption="ยอดที่ยังไม่ระบุจุดคือแถวที่เขียนก่อน ADR-074 — รายงานคู่กับยอดรวม ไม่ยัดรวมเข้าจุดใดจุดหนึ่ง">คงเหลือแยกตามจุด</SectionTitle>
+      <SectionTitle caption="ยอดที่ยังไม่ระบุจุดคือรายการเก่าที่บันทึกก่อนมีระบบจุดจัดเก็บ — แสดงคู่กับยอดรวม ไม่ยัดรวมเข้าจุดใดจุดหนึ่ง">คงเหลือแยกตามจุด</SectionTitle>
       <div className="mb-3 max-w-md">
         <Select
           label="SKU"
@@ -166,7 +166,7 @@ export default function InventoryLocationsPage() {
     </div>}
 
     {business && <Card>
-      <SectionTitle caption="รหัสไม่ซ้ำใน Tenant · isVirtual สำหรับที่ที่ไม่ใช่ของเรา เช่น โรงงานคู่ค้าหรือตู้บนเรือ">จุดจัดเก็บใหม่</SectionTitle>
+      <SectionTitle caption="รหัสต้องไม่ซ้ำกัน · ตั้ง ‘เสมือน’ เป็น ใช่ สำหรับที่ที่ไม่ใช่ของเรา เช่น โรงงานคู่ค้าหรือตู้บนเรือ">จุดจัดเก็บใหม่</SectionTitle>
       <fieldset disabled={busy} className="grid gap-3 md:grid-cols-4">
         <Input label="รหัส" placeholder="LOC-TH-RAW-01" {...bindLocation('code')} />
         <Input label="ชื่อ" placeholder="คลังวัตถุดิบกลาง" {...bindLocation('name')} />

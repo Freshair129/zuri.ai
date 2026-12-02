@@ -34,7 +34,8 @@ describe('Asset Management API/UI foundation', () => {
 
   it('shows conditional/snapshot adapter boundaries and Finance as preview only', () => {
     const page = read('src/app/(pm)/assets/page.jsx')
-    expect(page).toContain('Adapter และขอบเขต runtime')
+    expect(page).toContain('การเชื่อมต่อกับระบบอื่น')
+    expect(page).toContain('Adapter และขอบเขต runtime') // kept inside the collapsed technical panel
     expect(page).toContain('CONFIG_REQUIRED')
     expect(page).toContain('SNAPSHOT_ONLY')
     expect(page).toContain('Finance boundary')
