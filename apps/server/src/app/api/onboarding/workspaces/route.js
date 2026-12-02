@@ -1,6 +1,6 @@
-import { z } from 'zod'
 import { handle } from '@/app/api/_helpers'
 import { resolveRequestViewer } from '@/modules/identity/request-viewer'
+import { zOnboardingWorkspaceBody } from '@/modules/identity/auth-contract'
 import { createOnboardingWorkspace } from '@/modules/identity/onboarding-service'
 
 // @req FR-066 — the owner path: create a top-level Workspace (schema
@@ -12,14 +12,10 @@ import { createOnboardingWorkspace } from '@/modules/identity/onboarding-service
 
 export const dynamic = 'force-dynamic'
 
-const zWorkspaceBody = z.object({
-  name: z.string().trim().min(1).max(200),
-}).strict()
-
 export async function POST(request) {
   return handle(async () => {
     const viewer = await resolveRequestViewer(request)
-    const body = zWorkspaceBody.parse(await request.json().catch(() => ({})))
+    const body = zOnboardingWorkspaceBody.parse(await request.json().catch(() => ({})))
     return createOnboardingWorkspace({ personId: viewer.principal.id, name: body.name })
   })
 }

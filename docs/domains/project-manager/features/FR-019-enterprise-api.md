@@ -9,11 +9,11 @@ source: v2-native
 
 | Field | Value |
 |-------|-------|
-| **Version** | 1.1.0 |
+| **Version** | 1.2.0 |
 | **Status** | Implemented (FR-019) |
 | **Author** | Owen + Claude |
 | **Created** | 2026-08-11 |
-| **Last Updated** | 2026-08-12 |
+| **Last Updated** | 2026-12-03 |
 
 > **สถานะการ implement (2026-08-12):** ครบตามเอกสารนี้ — `ExternalRef` อยู่ใน schema,
 > envelope 1.1 รับ `externalRefs` ได้ทุก entity, upsert เรียง externalRef → code → สร้างใหม่,
@@ -137,3 +137,22 @@ curl -s "http://localhost:3100/api/resolve?system=SAP&value=PS-2026-0042"
 - ไม่ import external ID มาเป็น `code` ตรง ๆ (code = namespace ของเรา,
   external value = namespace ของลูกค้า — แยกกันเสมอ)
 - ไม่มี UI สำหรับ surface นี้ — เอกสาร + ตัวอย่าง curl คือ deliverable
+
+## Version history
+
+| Version | Date | Change |
+|---|---|---|
+| 1.1.0 | 2026-08-12 | ExternalRef mapping, upsert-by-external-id and `GET /api/docs` generated from Zod. |
+| 1.2.0 | 2026-12-03 | **Customer-facing reference.** `/api/docs` already listed every route, but only as a generic route-inventory stub for most of them. 32 customer-facing operations (health, auth/signup/login/logout, viewer/profile, onboarding, workspaces, projects, workstreams and work items, product SKUs, customer consent, LINE OA accounts) now carry their real request body/query, response shape, auth rule, example and error set, generated from the Zod schemas the handlers run (`src/lib/validation/entities.js`, `inventory.js`, `line-oa-account.js`, `identity/auth-contract.js`), with enums from `enums.js`. New `GET /api/docs/reference` renders the same document as dependency-free HTML (Thai/English via `?lang=`), behind the same access rule as `/api/docs` (loopback, session or Enterprise API key). Error bodies document the generic 500 (`INTERNAL_ERROR` + `requestId`) and the Origin/CSRF refusal. |
+
+### API documentation coverage (operations with a named contract rather than a route-inventory stub)
+
+| Measure | Before | After |
+|---|---|---|
+| Operations with a named contract | 63 of 493 | 95 of 494 |
+| Paths with at least one such operation | 53 of 377 | 75 of 378 |
+| Route files documented at all (path + method) | 377 of 377 | 378 of 378 (the new `/api/docs/reference`) |
+
+Drift guards: `tests/unit/api-reference-contracts.test.js` fails when a documented operation has no route handler, when a route handler is undocumented, when a catalog entry cites a requirement its route file does not carry, or when an enum/limit in the document is not the one in `enums.js` / the handler schema.
+
+Not yet documented with fields (still route-inventory stubs): the remaining ~400 operations, notably CRM conversations and retention-consent routes, inventory stock/lots/ledger, commerce, procurement, growth, assets and the platform/operator routes. Their path and method are listed; fields live in Appendix A and the handler.

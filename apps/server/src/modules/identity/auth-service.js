@@ -27,6 +27,7 @@ export const SESSION_LAST_SEEN_THROTTLE_SECONDS = 60
 
 const SESSION_PREFIX = 'zuri_sess'
 const PASSWORD_HASH_PREFIX = 'scrypt'
+export const PASSWORD_MIN_LENGTH = 8
 const PASSWORD_KEY_LENGTH = 64
 const PASSWORD_SALT_BYTES = 16
 const MIN_SESSION_SECRET_LENGTH = 32
@@ -45,7 +46,7 @@ export function requireSessionSecret(env = process.env) {
 }
 
 export function hashPassword(password, salt = randomBytes(PASSWORD_SALT_BYTES).toString('hex')) {
-  if (typeof password !== 'string' || password.length < 8) throw new Error('PASSWORD_INVALID')
+  if (typeof password !== 'string' || password.length < PASSWORD_MIN_LENGTH) throw new Error('PASSWORD_INVALID')
   const derivedKey = scryptSync(password, salt, PASSWORD_KEY_LENGTH).toString('hex')
   return `${PASSWORD_HASH_PREFIX}$${salt}$${derivedKey}`
 }
