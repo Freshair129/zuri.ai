@@ -7,6 +7,12 @@ describe('demo seed CLI', () => {
       .toEqual({ apply: true, ownerEmail: 'owner@example.invalid', confirmTarget: 'localhost:5432/zuri' })
   })
 
+  it('accepts the opt-in --reconcile flag and defaults it off', () => {
+    expect(parseArgs(['--owner-email', 'owner@example.invalid'])).toEqual({ apply: false, ownerEmail: 'owner@example.invalid' })
+    expect(parseArgs(['--owner-email', 'owner@example.invalid', '--reconcile'])).toEqual({ apply: false, ownerEmail: 'owner@example.invalid', reconcile: true })
+    expect(() => parseArgs(['--reconcile=yes'])).toThrow()
+  })
+
   it.each([
     'file:./dev.db',
     'postgresql://u:p@db.pooler.supabase.com:5432/zuri',
@@ -30,6 +36,7 @@ describe('demo seed CLI', () => {
     expect(log.mock.calls[0][0]).toContain('demo-seed.target')
     expect(log.mock.calls[0][0]).toContain('localhost:5432/zuri')
     expect(log.mock.calls[1][0]).toContain('demo-seed.result')
+    expect(log.mock.calls[1][0]).toContain('wouldReconcile')
     expect(log.mock.calls.map(([line]) => line).join('\n')).not.toContain(password)
   })
 

@@ -10,9 +10,9 @@
 // @tested tests/postgres/demo-seed.test.js (the library) and tests/unit/demo-seed-cli.test.js (this guard)
 //
 // NOT RUN against any real or Docker stack by the change that added it.
-import { runDemoSeed, DEMO_ENTITY_KINDS } from './lib/demo-seed.mjs'
+import { runDemoSeed, DEMO_ENTITY_KINDS, DEMO_RECONCILE_KINDS } from './lib/demo-seed.mjs'
 
-const USAGE = 'DEMO_SEED_USAGE — demo-seed.mjs --owner-email <email> [--apply --confirm-target <host:port/database>]; password in ZURI_DEMO_OWNER_PASSWORD'
+const USAGE = 'DEMO_SEED_USAGE — demo-seed.mjs --owner-email <email> [--apply --confirm-target <host:port/database>] [--reconcile]; password in ZURI_DEMO_OWNER_PASSWORD'
 
 class CliError extends Error {
   constructor(code) { super(code); this.code = code }
@@ -24,6 +24,7 @@ export function parseArgs(argv) {
   for (let index = 0; index < list.length; index += 1) {
     const token = list[index]
     if (token === '--apply') { parsed.apply = true; continue }
+    if (token === '--reconcile') { parsed.reconcile = true; continue }
     if (token === '--owner-email' || token === '--confirm-target') {
       const value = list[index + 1]
       if (!value || value.startsWith('--')) throw new CliError(USAGE)
@@ -71,12 +72,13 @@ export async function main(argv = process.argv.slice(2), env = process.env, deps
 
   const db = deps.db ?? (await import('../src/lib/db.js')).default
   try {
-    const result = await runDemoSeed({ db, apply: args.apply, owner: { email, password } })
+    const result = await runDemoSeed({ db, apply: args.apply, reconcile: Boolean(args.reconcile), owner: { email, password } })
     log(JSON.stringify({
       event: 'demo-seed.result',
       mode: result.mode,
       [result.mode === 'apply' ? 'created' : 'wouldCreate']: pick(result.created),
       alreadyPresent: pick(result.existing),
+      [result.mode === 'apply' ? 'reconciled' : 'wouldReconcile']: Object.fromEntries(DEMO_RECONCILE_KINDS.map((kind) => [kind, result.reconciled[kind]])),
       ids: result.ids,
     }))
     return result
