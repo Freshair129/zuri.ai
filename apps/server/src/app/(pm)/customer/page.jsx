@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
-import { Card, EmptyState, ErrorState, Kpi, PageHeader, SectionTitle } from '@/components/ui'
+import { Card, EmptyState, ErrorState, Kpi, PageHeader, SectionTitle, TechnicalDetails } from '@/components/ui'
 import { useScope } from '@/context/ScopeContext'
 import { LoadingCard, useFetch } from '@/modules/project-manager/components/useApi'
 
@@ -27,7 +27,7 @@ export default function CustomerDashboardPage() {
   const path = businessId ? `/api/crm/conversations?businessId=${encodeURIComponent(businessId)}` : null
   const inbox = useFetch(path, [businessId])
 
-  if (!businessId) return <EmptyState title="เลือกธุรกิจก่อน" hint="CRM อ่านตาม tenant ของธุรกิจที่เปิดอยู่" />
+  if (!businessId) return <EmptyState title="เลือกธุรกิจก่อน" hint="ข้อมูลลูกค้าแสดงตามองค์กรของธุรกิจที่เปิดอยู่" />
   if (inbox.error) return <ErrorState title="โหลดข้อมูล CRM ไม่ได้" detail={inbox.error} retry={inbox.reload} />
   // See the inbox page: `loading: false` with no data is a real render, not a
   // theoretical one — the effect that starts the fetch has not run yet.
@@ -40,13 +40,13 @@ export default function CustomerDashboardPage() {
   return (
     <div className="space-y-4">
       <PageHeader
-        eyebrow="CRM"
-        title="Dashboard"
-        subtitle={`ขอบเขต: ${readScope.businessName} (รวมบทสนทนาส่วนกลางของ tenant)`}
+        eyebrow="ลูกค้า"
+        title="ภาพรวมลูกค้า"
+        subtitle={`ขอบเขต: ${readScope.businessName} (รวมบทสนทนาส่วนกลางขององค์กร)`}
         actions={
           <div className="flex items-center gap-2">
             <Link href="/customer/line-crm" className="btn bg-gradient-to-r from-purple-600 to-pink-600 text-white border-0 shadow-sm hover:opacity-90">
-              ✨ เปิด LineCRM-MCP (ครบ 12 เมนู) <ArrowRight className="h-4 w-4 inline ml-1" aria-hidden />
+              ✨ เปิดศูนย์จัดการลูกค้า LINE (ครบ 12 เมนู) <ArrowRight className="h-4 w-4 inline ml-1" aria-hidden />
             </Link>
             <Link href="/customer/conversations" className="btn btn-primary">
               เปิด Inbox <ArrowRight className="h-4 w-4" aria-hidden />
@@ -58,8 +58,8 @@ export default function CustomerDashboardPage() {
       <div className="grid grid-cols-4 gap-3 max-lg:grid-cols-2">
         <Kpi label="ห้องสนทนา" value={counts.conversations} meta="ทุกช่องทาง" />
         <Kpi label="ลูกค้า" value={counts.customers} meta="ที่เคยทักเข้ามา" />
-        <Kpi label="ข้อความจากลูกค้า" value={counts.byDirection.INBOUND} meta="INBOUND" />
-        <Kpi label="ข้อความที่ตอบออกไป" value={counts.byDirection.OUTBOUND} meta="OUTBOUND" />
+        <Kpi label="ข้อความจากลูกค้า" value={counts.byDirection.INBOUND} meta="ลูกค้าทักเข้ามา" />
+        <Kpi label="ข้อความที่ตอบออกไป" value={counts.byDirection.OUTBOUND} meta="ทีมงานตอบกลับ" />
       </div>
 
       <Card>
@@ -81,7 +81,7 @@ export default function CustomerDashboardPage() {
         <SectionTitle caption="เรียงตามข้อความล่าสุด">คุยล่าสุด</SectionTitle>
         {recent.length === 0 ? (
           <p className="mt-2 text-xs text-muted">
-            ยังไม่มีข้อความจากลูกค้า — ข้อความจาก LINE OA จะปรากฏที่นี่ทันทีที่ webhook รับเข้ามา
+            ยังไม่มีข้อความจากลูกค้า — ข้อความจาก LINE OA จะปรากฏที่นี่ทันทีที่ลูกค้าทักเข้ามา
           </p>
         ) : (
           <ul className="mt-2 divide-y divide-[var(--border)]">
@@ -104,6 +104,16 @@ export default function CustomerDashboardPage() {
           </ul>
         )}
       </Card>
+
+      <TechnicalDetails
+        items={[
+          ['ฟีเจอร์', 'CRM · FR-091'],
+          ['แหล่งข้อมูล', 'GET /api/crm/conversations (ชุดเดียวกับ Inbox)'],
+          ['ทิศทางข้อความ', 'INBOUND = ลูกค้าส่งเข้า · OUTBOUND = ตอบออก'],
+          ['การรับข้อความ LINE', 'webhook ของ LINE OA'],
+          ['เมนู', 'LineCRM-MCP'],
+        ]}
+      />
     </div>
   )
 }

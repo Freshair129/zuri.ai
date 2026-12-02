@@ -6,7 +6,7 @@ import KnowledgeDashboard from '@/modules/knowledge/pipeline-map/KnowledgeDashbo
 import { requirePipelineMapViewer } from '@/modules/knowledge/pipeline-map/pipeline-map-access'
 import { getDataPipelineMap } from '@/modules/knowledge/pipeline-map/pipeline-map-read-model'
 
-export const metadata = { title: 'Knowledge (GKS)' }
+export const metadata = { title: 'ฐานความรู้' }
 
 export default async function KnowledgeDashboardPage() {
   await requirePipelineMapViewer()

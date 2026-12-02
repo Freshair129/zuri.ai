@@ -123,7 +123,7 @@ export default function SalesTasksPage() {
 
   return <div>
     <PageHeader
-      eyebrow="CRM · FEAT-022"
+      eyebrow="ลูกค้า · งานติดตาม"
       title="งานขาย (Sales Tasks)"
       subtitle={`งานติดตามลูกค้าที่ทีมขายต้องทำ — โทร ส่ง LINE นัดพบ เดโม ใบเสนอราคา${business ? ` · ${business.name}` : ''}`}
       actions={<button type="button" className="btn" onClick={() => refresh().catch((err) => setError(err.message))} disabled={busy}><RefreshCw size={15} /> โหลดใหม่</button>}
