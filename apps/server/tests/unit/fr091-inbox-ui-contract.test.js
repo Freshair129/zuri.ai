@@ -102,7 +102,7 @@ describe('FR-091 inbox page contract', () => {
   })
 
   it('names the owner of a conversation no Business owns instead of printing a blank', () => {
-    expect(inboxPage()).toMatch(/businessName \|\| 'ทั้ง tenant'/)
+    expect(inboxPage()).toMatch(/businessName \|\| 'ทั้งองค์กร'/)
   })
 
   it('says the page does not update itself rather than implying that it does', () => {

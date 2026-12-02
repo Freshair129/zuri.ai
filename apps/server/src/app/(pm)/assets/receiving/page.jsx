@@ -7,9 +7,9 @@ import AssetReceivingWorkspace from '@/modules/asset-management/components/Asset
 export default function AssetReceivingPage() {
   return <div>
     <PageHeader
-      eyebrow="Asset Management · FR-137..139"
+      eyebrow="ทรัพย์สิน"
       title="ตรวจรับอุปกรณ์และหลักฐาน"
-      subtitle="อัปโหลดหลักฐาน → OCR/Vision candidate → Human review → READY_FOR_REGISTRATION"
+      subtitle="อัปโหลดหลักฐาน → ระบบอ่านข้อมูลจากรูป → คนตรวจทาน → พร้อมขึ้นทะเบียน"
     />
     <AssetReceivingWorkspace />
   </div>
