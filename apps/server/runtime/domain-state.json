@@ -23191,7 +23191,7 @@
       "title": "UI ที่เพิ่มหรือแก้ใน V2 ใช้ semantic/component token, มี state contract และผ่าน WCAG 2.2 AA baseline; V1 module ที่ lift ยังคง parity…",
       "status": "verified",
       "codeCount": 20,
-      "testCount": 31,
+      "testCount": 32,
       "domains": [
         "knowledge",
         "platform-control",

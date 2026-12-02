@@ -43,7 +43,9 @@ describe('Asset evidence route and schema spine', () => {
     const page = read('src/app/(pm)/assets/receiving/page.jsx')
     const dashboard = read('src/app/(pm)/assets/page.jsx')
     expect(page).toContain('FR-137')
-    expect(page).toContain('READY_FOR_REGISTRATION')
+    // The page states the end of the receiving slice in owner wording; the raw status key
+    // READY_FOR_REGISTRATION is no longer shown in the header (it is the stored value, not copy).
+    expect(page).toContain('พร้อมขึ้นทะเบียน')
     expect(dashboard).toContain('/assets/receiving')
     expect(page).not.toMatch(/createRegisteredAsset|FINANCE_POSTING|journal/i)
   })
