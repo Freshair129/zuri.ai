@@ -4,7 +4,7 @@ import {
   authenticateUser,
 } from '@/modules/identity/auth-service'
 import { createAccount } from '@/modules/identity/signup-service'
-import { signupRateLimiter, signupSourceKey } from '@/modules/identity/signup-rate-limit'
+import { signupRateLimiter } from '@/modules/identity/signup-rate-limit'
 import { ONBOARDING_STEP_PATHS } from '@/modules/identity/onboarding-steps'
 
 // @req FR-120 — the public door: an unauthenticated visitor creates their own
@@ -36,11 +36,19 @@ async function readBody(request) {
 }
 
 export async function POST(request) {
-  // Counted before anything is read or written, so a refused caller costs a Map
-  // lookup rather than a password hash — scrypt is deliberately expensive, and
-  // an unauthenticated endpoint that runs it before deciding whether to serve
-  // the request has handed out its own CPU as the attack.
-  const limit = signupRateLimiter.check(signupSourceKey(request.headers))
+  // Counted before anything is read or written, so a refusal costs a shared
+  // rate-limit check rather than a password hash — scrypt is deliberately
+  // expensive, and an unauthenticated endpoint that runs it before deciding
+  // whether to serve the request has handed out its own CPU as the attack.
+  let limit
+  try {
+    limit = await signupRateLimiter.check(request.headers)
+  } catch (error) {
+    // The address budget is fail-closed when its store or proxy configuration
+    // is unavailable. Do not log the error message; it can contain request data.
+    console.error('[signup] rate limit unavailable', JSON.stringify({ name: error?.name, code: error?.code }))
+    return NextResponse.json({ success: false, error: 'SIGNUP_UNAVAILABLE' }, { status: 503 })
+  }
   if (!limit.allowed) {
     return NextResponse.json(
       { success: false, error: 'RATE_LIMITED' },

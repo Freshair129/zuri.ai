@@ -253,6 +253,10 @@ remains in the schema as historical data.
   A Person whose only ACTIVE TOTP secret is unreadable (`MFA_SECRET_UNAVAILABLE`)
   and who has no passkey needs operator recovery because step-up is unreachable.
   Sealing the TOTP secret at rest remains a separate lane.
+- Public signup (FR-120) uses the same primitive: its per-address limit lives in
+  `RateLimitBucket` (shared across instances, fail-closed), no longer in process
+  memory. The passkey challenge store remains per-process; a shared store would
+  need a new table and migration and is not part of this charter's current scope.
 - **Erasure fan-out (FR-232, [ADR-091](../../decisions/ADR-091-CHAT-RECORD-AND-AGENT-MEMORY-SPLIT-AND-THE-CONTEXT-COMPOSER.md) D6).**
   `erasePrincipal` stays the one erasure transaction. It will additionally compose
   the knowledge lane's candidate tombstone writer and leave durable work items for

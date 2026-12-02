@@ -21,11 +21,11 @@ relations:
 
 | Field | Value |
 |-------|-------|
-| **Version** | 1.265.0b |
+| **Version** | 1.266.0b |
 | **Status** | Draft |
 | **Author** | Owen (etohcolsgroup) + Claude (RWANG doc-architect) |
 | **Created** | 2026-08-11 |
-| **Last Updated** | 2026-11-15 |
+| **Last Updated** | 2026-12-03 |
 | **Approved By** | Boss (documentation gate, 2026-08-17) |
 
 ## Capability classification
@@ -41,6 +41,7 @@ This clarification does not change any requirement statement or ID.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.266.0b | 2026-12-03 | Claude Sonnet 5.5 | FR-120 signup rate limit is now shared across server instances: `signup-rate-limit.js` consumes the existing `RateLimitBucket` through `consumeRateLimit` instead of a per-process Map (no model, no migration), keeps 20 per 15 minutes and the 429 `RATE_LIMITED` + `Retry-After` contract, derives the address with `ZURI_TRUSTED_PROXY_HOPS` (rightmost trusted hop, no longer the spoofable leftmost), and fails closed with 503 `SIGNUP_UNAVAILABLE` on a database or hop-configuration error, as login does. This supersedes the "in-process and per-instance" limitation recorded in the FR-120 row, whose pinned source text is left untouched pending writer cutover; current behaviour is stated in the FR-120 feature note. No requirement or id is added, moved or reworded. The passkey challenge store stays per-process: a shared store needs a new table and migration, recorded in the PR for owner decision |
 | 1.265.0b | 2026-11-15 | Claude Sonnet 5.5 | ADR-119 removes SmartGift and GoVibe from Zuri as a delegated product-owner decision (Astra, gpt-6-astra) under owner instruction 2026-11-08, on owner instruction 2026-11-15; it is not human approval. It supersedes ADR-040 and ADR-075 and withdraws FR-187 through a reviewed source-row migration. The FR-187 id and subject anchor are preserved and never reused; no code, data, migration or production state changes. |
 | 1.264.0b | 2026-11-08 | Astra (gpt-6-astra) | ASTRA-D1 reconciles FR-187 and FR-188 as deployed and accepted for the SmartGift structured-record profile on the explicitly cited historical evidence, and supersedes FR-189’s Edge LINE shadow/cutover obligation. Existing IDs, subject anchors, FEAT-026 membership, retained Knowledge/RAG code and historical evidence are preserved. This is a delegated product-owner decision (Astra, gpt-6-astra) under owner instruction 2026-11-08; it does not certify current production state, close TASK-ZAI-050 or TASK-ZAI-095, change runtime pins, or authorize deployment. |
 | 1.263.0b | 2026-10-22 | Codex | ADR-113 retires the developer-only DDC Mission Control and worker-observation requirements FEAT-044, FR-260, FR-261, FR-262, FR-263 and FR-264. Canonical IDs, FEAT membership and subject anchors remain preserved and burned; FR-105/FR-241 roadmap boundaries, product PM approvals, document governance and normal repository CI remain separate and active. No deployment or production action is claimed. |

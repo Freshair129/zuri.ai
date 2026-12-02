@@ -35,7 +35,7 @@ const request = (body = {}, headers = {}) => new Request('http://localhost/api/a
 const VALID = { displayName: 'คนใหม่', email: 'new@example.com', password: 'a-good-enough-password' }
 
 function allowLimit() {
-  mocks.check.mockReturnValue({ allowed: true, remaining: 19, retryAfterSeconds: 900 })
+  mocks.check.mockResolvedValue({ allowed: true, remaining: 19, retryAfterSeconds: 900 })
 }
 
 describe('FR-120 signup route', () => {
@@ -43,6 +43,7 @@ describe('FR-120 signup route', () => {
     mocks.createAccount.mockReset()
     mocks.authenticateUser.mockReset()
     mocks.check.mockReset()
+    vi.restoreAllMocks()
   })
 
   it('creates the account, signs the caller in, and sends them to the profile step', async () => {
@@ -148,7 +149,7 @@ describe('FR-120 signup route', () => {
   })
 
   it('refuses a rate-limited caller with 429 and a Retry-After', async () => {
-    mocks.check.mockReturnValue({ allowed: false, remaining: 0, retryAfterSeconds: 420 })
+    mocks.check.mockResolvedValue({ allowed: false, remaining: 0, retryAfterSeconds: 420 })
 
     const response = await POST(request(VALID))
     expect(response.status).toBe(429)
@@ -160,7 +161,7 @@ describe('FR-120 signup route', () => {
     // scrypt is deliberately expensive. An unauthenticated route that runs it
     // before deciding whether to serve the request has handed out its own CPU
     // as the attack, and the check is worthless once the work is already done.
-    mocks.check.mockReturnValue({ allowed: false, remaining: 0, retryAfterSeconds: 1 })
+    mocks.check.mockResolvedValue({ allowed: false, remaining: 0, retryAfterSeconds: 1 })
 
     await POST(request(VALID))
     expect(mocks.check).toHaveBeenCalledTimes(1)
@@ -168,13 +169,31 @@ describe('FR-120 signup route', () => {
     expect(mocks.authenticateUser).not.toHaveBeenCalled()
   })
 
-  it('keys the limit on the forwarded client address', async () => {
+  it('passes the complete forwarded chain to the durable limiter for trusted-hop resolution', async () => {
     allowLimit()
     mocks.createAccount.mockResolvedValue(PERSON)
     mocks.authenticateUser.mockResolvedValue({ success: true, token: 't', user: PERSON })
 
-    await POST(request(VALID, { 'x-forwarded-for': '203.0.113.7' }))
-    expect(mocks.check).toHaveBeenCalledWith('203.0.113.7')
+    const signupRequest = request(VALID, { 'x-forwarded-for': '198.51.100.99, 10.0.0.1, 10.0.0.2' })
+    await POST(signupRequest)
+    expect(mocks.check).toHaveBeenCalledWith(signupRequest.headers)
+  })
+
+  it('fails closed with a sanitized 503 when the rate-limit store is unavailable', async () => {
+    const failure = Object.assign(new Error('database message with private detail'), { code: 'DB_OFFLINE' })
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    mocks.check.mockRejectedValue(failure)
+
+    const response = await POST(request(VALID))
+
+    expect(response.status).toBe(503)
+    expect(await response.json()).toEqual({ success: false, error: 'SIGNUP_UNAVAILABLE' })
+    expect(mocks.createAccount).not.toHaveBeenCalled()
+    expect(errorSpy).toHaveBeenCalledWith(
+      '[signup] rate limit unavailable',
+      JSON.stringify({ name: 'Error', code: 'DB_OFFLINE' }),
+    )
+    expect(errorSpy.mock.calls.flat().join(' ')).not.toContain('database message with private detail')
   })
 
   it('accepts a plain form post as well as a JSON fetch', async () => {

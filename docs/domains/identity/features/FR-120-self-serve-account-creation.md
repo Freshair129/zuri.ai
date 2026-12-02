@@ -137,19 +137,35 @@ belongs with the two migrations already waiting on exactly that question.
 
 ### The rate limit is the weaker of the two compensating controls
 
-In-process, fixed-window, per-instance. It resets on every restart and deploy,
-it multiplies by the number of replicas, and it keys on a client-supplied
-forwarded header — so an attacker who can set that header rotates it and each
-attempt lands in a fresh bucket. When no proxy sets one at all, every caller
-shares a single bucket and the limit becomes installation-wide, which is why the
-window is generous (20 per 15 minutes) rather than tight: a limit low enough to
-matter against a scanner would lock out an honest office behind one NAT.
+**Updated 2026-12-03 (supersedes the in-process wording of the FR-120 row).** The
+counter is no longer process memory. It is a fixed window in the shared
+`RateLimitBucket` table, consumed through `consumeRateLimit` (the same
+compare-and-set primitive login and TOTP use), so attempts on one server instance
+count against every other and a restart or deploy no longer resets it. No model or
+migration was added. The limits and the response contract are unchanged: 20 per
+15 minutes per address, then 429 `RATE_LIMITED` with `Retry-After`; refused
+attempts are still counted but do not extend the window.
 
-It is a speed bump against a naive scanner and nothing at all against a
-deliberate attacker. The control FR-120 actually leans on is the audit trail,
-which records every account that comes into existence. All of this is written in
-the module's own header for the same reason it is written here: a control
-described more strongly than it is built is worse than one described honestly.
+The client address is now derived with `passwordLoginClientAddress`: the entry
+`ZURI_TRUSTED_PROXY_HOPS` positions from the right of `x-forwarded-for` (default
+1), which must be an IP. The leftmost, caller-supplied hop is no longer trusted,
+so rotating that header no longer rotates the bucket. This is only sound when the
+configured hop count matches the proxies that actually append to the header. When
+no usable address exists, every caller shares one installation-wide `unknown`
+bucket (unlike login, which skips the address bucket), which is why the window is
+generous rather than tight: a limit low enough to matter against a scanner would
+lock out an honest office behind one NAT or a misconfigured proxy.
+
+**Failure mode: fail closed.** A database error, or an invalid
+`ZURI_TRUSTED_PROXY_HOPS`, makes the route answer 503 `SIGNUP_UNAVAILABLE`
+instead of serving unmetered. Login behaves the same way (it rethrows
+non-rate-limit errors). Signup needs the database anyway, so this adds no new
+dependency. Expired signup rows are swept opportunistically, at most once a
+minute per process.
+
+It remains a speed bump: an attacker who controls many distinct addresses spreads
+attempts across buckets. The control FR-120 actually leans on is the audit trail,
+which records every account that comes into existence.
 
 Rate-limit refusals are **not** audited. An unauthenticated caller who could
 write an audit row per attempt would have been handed an unbounded write.
@@ -173,7 +189,7 @@ here so the next person to hit it finds it already known.
 | `src/app/signup/page.jsx` | the screen, on `EntryShell` |
 | `src/app/api/auth/signup/route.js` | the public route |
 | `src/modules/identity/signup-service.js` | Person + PersonCredential + audit, in one transaction |
-| `src/modules/identity/signup-rate-limit.js` | the in-process window, and its limitations |
+| `src/modules/identity/signup-rate-limit.js` | the shared `RateLimitBucket` window, trusted-hop address, fail-closed behaviour and remaining limitations |
 | `src/modules/identity/signup-copy.js` | the refusal sentences |
 | `src/modules/identity/auth-service.js` | the additive lowercased-email arm in `authenticateUser` |
 | `src/components/forms/PasswordField.jsx` | `revealSubject`, so two toggles on one page do not share a name |
@@ -183,7 +199,8 @@ here so the next person to hit it finds it already known.
 | | |
 |---|---|
 | `tests/unit/fr120-signup-service.test.js` | grants nothing · normalization · BR-002 code · in-transaction lookup · audit carries no secret |
-| `tests/unit/fr120-signup-rate-limit.test.js` | injected clock throughout — window reopening, eviction at the cap, the shared fallback bucket |
+| `tests/unit/fr120-signup-rate-limit.test.js` | injected clock and an in-memory bucket store — window reopening, trusted-hop addressing, the shared fallback bucket, fail-closed 503 |
+| `tests/postgres/signup-rate-limit-multi-instance.postgres.test.js` | two limiter instances on separate Prisma clients against one real PostgreSQL: attempts on A count against B, concurrency, spoofed leftmost hop, window reopen, invalid hop config |
 | `tests/unit/fr120-signup-route.test.js` | 429 before any hashing · browser-session cookie · account survives a failed mint |
 | `tests/unit/fr120-signup-page.test.js` | every route error code has a sentence, read from the route's source rather than listed by hand |
 | `tests/e2e/fr120-signup.spec.js` | the stranger's walk: create, be signed in, hold no scope, be refused the second time, and sign back in whatever the casing · plus the two reveal toggles carrying distinct names and each flipping only its own input |

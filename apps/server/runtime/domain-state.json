@@ -3603,7 +3603,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 16
+          "testCount": 17
         },
         {
           "id": "FR-121",
@@ -20465,7 +20465,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 7,
-          "testCount": 16
+          "testCount": 17
         }
       ],
       "evidence": [
@@ -20482,6 +20482,7 @@
         "apps/server/tests/e2e/fr120-signup.spec.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/password-reset-flow.test.js",
+        "apps/server/tests/postgres/signup-rate-limit-multi-instance.postgres.test.js",
         "apps/server/tests/unit/auth-service.test.js",
         "apps/server/tests/unit/entry-surfaces.test.js",
         "apps/server/tests/unit/fr046-api-ui-contract.test.js",
