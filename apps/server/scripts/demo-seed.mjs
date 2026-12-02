@@ -89,8 +89,10 @@ function pick(counts) {
   return Object.fromEntries(DEMO_ENTITY_KINDS.map((kind) => [kind, counts[kind]]))
 }
 
-// Under vite-node argv is [node, vite-node.mjs, ...script args]; the script path is not in it.
-if (!process.env.VITEST && /(vite-node|demo-seed)\.mjs$/.test(process.argv[1] ?? '')) {
+// Under vite-node argv is [node, <vite-node entry>, ...script args]; the script path is not in it. The
+// entry is `vite-node.mjs` when run from the host but `node_modules/.bin/vite-node` (no extension) in the
+// tools image, so the extension is optional: with it required the container run silently did nothing.
+if (!process.env.VITEST && /(vite-node|demo-seed)(\.mjs)?$/.test(process.argv[1] ?? '')) {
   main().catch((error) => {
     // Only a code: a database error message can quote the row it rejected.
     process.stderr.write(`${error?.code ?? 'DEMO_SEED_FAILED'}\n`)
