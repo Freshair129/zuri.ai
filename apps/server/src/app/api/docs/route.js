@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server'
-import { resolveRequestViewer } from '@/modules/identity/request-viewer'
-import { resolveApiAccessViewer } from '@/modules/identity/api-access-auth'
 import { buildOpenApiDocument } from '@/modules/project-manager/api-docs/openapi'
+import { refuseUnlessMayReadDocs } from '@/modules/project-manager/api-docs/docs-access'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,28 +13,14 @@ export const dynamic = 'force-dynamic'
 // session seam and gets the identical refusal an unauthenticated caller gets.
 // @spec SEC-006 — exact loopback hosts may fetch the local contract without a
 // session; every non-loopback request must resolve a trusted identity (ADR-003).
-const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '::1'])
-
-function isLoopbackHost(hostname) {
-  return LOOPBACK_HOSTS.has(hostname.replace(/^\[|\]$/g, ''))
-}
+// The rule itself lives in docs-access.js and is shared with /api/docs/reference.
+// @tested tests/unit/public-read-route-auth.test.js, tests/integration/enterprise-api-auth.test.js
 
 export async function GET(request) {
-  const url = new URL(request.url)
-  if (!isLoopbackHost(url.hostname)) {
-    const keyViewer = await resolveApiAccessViewer(request)
-    if (!keyViewer) {
-      try {
-        await resolveRequestViewer(request)
-      } catch (error) {
-        return NextResponse.json(
-          { error: error?.message || 'AUTH_REQUIRED' },
-          { status: Number(error?.status) || 500 },
-        )
-      }
-    }
-  }
+  const refusal = await refuseUnlessMayReadDocs(request)
+  if (refusal) return refusal
 
+  const url = new URL(request.url)
   const doc = buildOpenApiDocument({ serverUrl: url.origin })
   return NextResponse.json(doc, {
     headers: { 'Cache-Control': 'no-store', 'Content-Type': 'application/json; charset=utf-8' },

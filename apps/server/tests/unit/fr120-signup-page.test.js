@@ -46,7 +46,8 @@ describe('FR-120 signup copy', () => {
 
   it('states the minimum the server actually enforces', () => {
     const authService = read('src/modules/identity/auth-service.js')
-    expect(authService).toContain(`password.length < ${PASSWORD_MIN_LENGTH}`)
+    expect(authService).toContain(`PASSWORD_MIN_LENGTH = ${PASSWORD_MIN_LENGTH}`)
+    expect(authService).toContain("password.length < PASSWORD_MIN_LENGTH")
     expect(SIGNUP_ERROR_PASSWORD).toContain(String(PASSWORD_MIN_LENGTH))
     expect(signupErrorMessage({ error: 'PASSWORD_INVALID' })).toBe(SIGNUP_ERROR_PASSWORD)
   })
