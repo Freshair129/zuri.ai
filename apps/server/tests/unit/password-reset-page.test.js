@@ -52,7 +52,8 @@ describe('FR-104 reset copy keeps the route\'s single generic token failure', ()
     // auth-service.js `hashPassword` throws PASSWORD_INVALID below 8. A screen
     // advertising a different number would send people to a rejection.
     const authService = read('src/modules/identity/auth-service.js')
-    expect(authService).toContain(`password.length < ${PASSWORD_MIN_LENGTH}`)
+    expect(authService).toContain(`PASSWORD_MIN_LENGTH = ${PASSWORD_MIN_LENGTH}`)
+    expect(authService).toContain("password.length < PASSWORD_MIN_LENGTH")
   })
 })
 
