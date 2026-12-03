@@ -42,7 +42,7 @@
     "requirementCount": 282,
     "verifiedRequirementCount": 246,
     "progressPercent": 93.6,
-    "gapCount": 85,
+    "gapCount": 83,
     "gaps": [
       {
         "domain": "agent",
@@ -984,26 +984,6 @@
         "evidence": [
           "/assets/receiving",
           "/projects/[projectId]/domain-view"
-        ]
-      },
-      {
-        "domain": "project-manager",
-        "id": "API-INVENTORY-001",
-        "severity": "high",
-        "check": "httpApi",
-        "summary": "API route is not present in Appendix A",
-        "evidence": [
-          "/api/unknown-route"
-        ]
-      },
-      {
-        "domain": "project-manager",
-        "id": "API-OPENAPI-001",
-        "severity": "high",
-        "check": "httpApi",
-        "summary": "API route is not represented in the machine-readable OpenAPI generator",
-        "evidence": [
-          "/api/unknown-route"
         ]
       },
       {
@@ -2072,7 +2052,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -2786,7 +2766,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -3975,7 +3955,7 @@
           "details": {
             "routes": 33,
             "inventoried": 31,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 1
           }
         },
@@ -4669,7 +4649,7 @@
           "details": {
             "routes": 19,
             "inventoried": 19,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -5142,7 +5122,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -6321,7 +6301,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -6562,7 +6542,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -6814,7 +6794,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -7222,7 +7202,7 @@
           "details": {
             "routes": 6,
             "inventoried": 6,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -7447,7 +7427,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -9594,34 +9574,17 @@
           }
         },
         "httpApi": {
-          "status": "partial",
+          "status": "verified",
           "evidence": [
             "docs/appendices/A-api-spec.md",
             "src/modules/project-manager/api-docs/openapi.js"
           ],
-          "gaps": [
-            {
-              "id": "API-INVENTORY-001",
-              "severity": "high",
-              "summary": "API route is not present in Appendix A",
-              "evidence": [
-                "/api/unknown-route"
-              ]
-            },
-            {
-              "id": "API-OPENAPI-001",
-              "severity": "high",
-              "summary": "API route is not represented in the machine-readable OpenAPI generator",
-              "evidence": [
-                "/api/unknown-route"
-              ]
-            }
-          ],
+          "gaps": [],
           "details": {
             "routes": 200,
-            "inventoried": 199,
-            "openApiPaths": 378,
-            "missingFromOpenApi": 1
+            "inventoried": 200,
+            "openApiPaths": 379,
+            "missingFromOpenApi": 0
           }
         },
         "mcp": {
@@ -9774,24 +9737,6 @@
           "evidence": [
             "/assets/receiving",
             "/projects/[projectId]/domain-view"
-          ]
-        },
-        {
-          "id": "API-INVENTORY-001",
-          "severity": "high",
-          "check": "httpApi",
-          "summary": "API route is not present in Appendix A",
-          "evidence": [
-            "/api/unknown-route"
-          ]
-        },
-        {
-          "id": "API-OPENAPI-001",
-          "severity": "high",
-          "check": "httpApi",
-          "summary": "API route is not represented in the machine-readable OpenAPI generator",
-          "evidence": [
-            "/api/unknown-route"
           ]
         },
         {
