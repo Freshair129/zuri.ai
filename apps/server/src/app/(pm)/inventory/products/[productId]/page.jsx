@@ -212,7 +212,7 @@ export default function InventoryProductPage() {
 
   return <div>
     <PageHeader
-      eyebrow="Inventory · SKU"
+      eyebrow="คลังสินค้า · รายละเอียดสินค้า"
       title={product ? product.code : 'รายละเอียด SKU'}
       subtitle={product ? `${product.name || 'ไม่มีชื่อ'} · ${POLICY_LABEL[product.stockPolicy] || product.stockPolicy} · ${STATUS_LABEL[product.status] || product.status}${business ? ` · ${business.name}` : ''}` : 'บาร์โค้ด รหัสคู่ค้า และหน่วยแปลงของ SKU'}
       actions={<span className="flex gap-2">
@@ -239,7 +239,7 @@ export default function InventoryProductPage() {
       {blocked && product && <Card className="mb-4"><p className="text-sm text-muted">{blocked}</p></Card>}
 
       <Card className="mb-4">
-        <SectionTitle caption="ต้นทุนเฉลี่ยถ่วงน้ำหนักเคลื่อนที่ (Moving Weighted Average) จากบันทึกการรับของใน stock ledger · ดูดซับค่าขนส่งเข้าต้นทุนหน่วย">
+        <SectionTitle caption="ต้นทุนเฉลี่ยถ่วงน้ำหนักเคลื่อนที่ (Moving Weighted Average) จากประวัติการรับของ · ดูดซับค่าขนส่งเข้าต้นทุนหน่วย">
           ต้นทุนและประวัติการรับเข้า (Landed Cost)
         </SectionTitle>
         <div className="mb-3 grid gap-3 md:grid-cols-3">
@@ -340,7 +340,7 @@ export default function InventoryProductPage() {
         </Card>
 
         <Card>
-          <SectionTitle caption="แพ็ก / กล่อง / ลัง เป็นตัวคูณของหน่วยฐาน ไม่ใช่ SKU ใหม่ · ledger นับหน่วยฐานเสมอ">หน่วยแปลง</SectionTitle>
+          <SectionTitle caption="แพ็ก / กล่อง / ลัง เป็นตัวคูณของหน่วยฐาน ไม่ใช่ SKU ใหม่ · ระบบนับเป็นหน่วยฐานเสมอ">หน่วยแปลง</SectionTitle>
           {conversionBlocked
             ? <p className="text-sm text-muted">{conversionBlocked}</p>
             : <>

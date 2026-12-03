@@ -66,7 +66,7 @@ function ConversationRow({ row, active, onSelect }) {
         <span>·</span>
         {/* A conversation with no Business is shared by the tenant (BR-001), not
             missing data — so it is labelled rather than left blank. */}
-        <span>{row.businessName || 'ทั้ง tenant'}</span>
+        <span>{row.businessName || 'ทั้งองค์กร'}</span>
       </div>
     </button>
   )
@@ -352,7 +352,7 @@ function Thread({ businessId, conversationId, isOwner }) {
         <div>
           <p className="text-sm font-bold">{conversation.customer.displayName}</p>
           <p className="mt-0.5 font-mono text-[10px] text-muted">
-            {conversation.customer.code} · {conversation.channel} · {conversation.businessName || 'ทั้ง tenant'}
+            {conversation.customer.code} · {conversation.channel} · {conversation.businessName || 'ทั้งองค์กร'}
           </p>
           <div className="mt-1 flex items-center gap-2">
             <StatusPill status={conversation.customer.lifecycleStage} />
@@ -426,7 +426,7 @@ function Thread({ businessId, conversationId, isOwner }) {
       )}
 
       <p className="mt-3 border-t border-[var(--border)] pt-3 text-[10px] text-muted">
-        ข้อความที่พิมพ์ใน LINE Official Account Manager โดยตรงจะไม่ถูกบันทึกที่นี่ — ตอบจากช่องด้านบนแทน (FR-246)
+        ข้อความที่พิมพ์ใน LINE Official Account Manager โดยตรงจะไม่ถูกบันทึกที่นี่ — ตอบจากช่องด้านบนแทน
       </p>
     </Card>
   )
@@ -513,7 +513,7 @@ export default function ConversationInboxPage() {
     setSelected((current) => (current && rows.some((row) => row.id === current) ? current : rows[0].id))
   }, [rows])
 
-  if (!businessId) return <EmptyState title="เลือกธุรกิจก่อน" hint="Inbox อ่านตาม tenant ของธุรกิจที่เปิดอยู่" />
+  if (!businessId) return <EmptyState title="เลือกธุรกิจก่อน" hint="Inbox แสดงตามองค์กรของธุรกิจที่เปิดอยู่" />
   if (inbox.error) return <ErrorState title="โหลด Inbox ไม่ได้" detail={inbox.error} retry={inbox.reload} />
   if (inbox.loading || !inbox.data) return <LoadingCard />
 
@@ -533,7 +533,7 @@ export default function ConversationInboxPage() {
       {rows.length === 0 ? (
         <EmptyState
           title="ยังไม่มีข้อความจากลูกค้า"
-          hint="ข้อความจาก LINE OA จะปรากฏที่นี่ทันทีที่ webhook รับเข้ามา — หน้านี้ไม่ได้อัปเดตเอง กด รีเฟรช เพื่อดูข้อความใหม่"
+          hint="ข้อความจาก LINE OA จะปรากฏที่นี่ทันทีที่ลูกค้าทักเข้ามา — หน้านี้ไม่ได้อัปเดตเอง กด รีเฟรช เพื่อดูข้อความใหม่"
         />
       ) : (
         <>
@@ -566,7 +566,7 @@ export default function ConversationInboxPage() {
 
       <p className="flex items-center gap-2 text-[10px] text-muted">
         <MessageSquare className="h-3 w-3" aria-hidden />
-        ขอบเขต: {inbox.data.scope.businessName} (รวมบทสนทนาส่วนกลางของ tenant)
+        ขอบเขต: {inbox.data.scope.businessName} (รวมบทสนทนาส่วนกลางขององค์กร)
       </p>
     </div>
   )

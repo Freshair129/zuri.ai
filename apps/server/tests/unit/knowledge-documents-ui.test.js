@@ -50,8 +50,8 @@ describe('KnowledgeDocumentsView UI rendering', () => {
   it('renders page header, tabs, and dropzone in default intake mode', () => {
     const html = renderToStaticMarkup(createElement(KnowledgeDocumentsView, { initialTab: 'intake' }))
     expect(html).toContain('data-testid="knowledge-documents-view"')
-    expect(html).toContain('KNOWLEDGE (GKS)')
-    expect(html).toContain('Documents &amp; Intake')
+    expect(html).toContain('ฐานความรู้')
+    expect(html).toContain('เอกสารความรู้')
     expect(html).toContain('SmartGift Test Co')
     expect(html).toContain('role="tablist"')
     expect(html).toContain('data-testid="tab-intake"')

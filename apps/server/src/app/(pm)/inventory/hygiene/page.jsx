@@ -127,7 +127,7 @@ export default function InventoryHygienePage() {
 
   return <div>
     <PageHeader
-      eyebrow="Inventory · FEAT-031"
+      eyebrow="คลังสินค้า · ตรวจความสะอาดแคตตาล็อก"
       title="SKU Hygiene"
       subtitle={`รายงานความสะอาดของแคตตาล็อก — SKU ซ้ำ บริการที่ปนกับสินค้า SKU นิ่ง และจุดสั่งซื้อ${business ? ` · ${business.name}` : ''}`}
       actions={<button type="button" className="btn" onClick={() => refresh().catch((err) => setError(err.message))} disabled={busy}><RefreshCw size={15} /> โหลดใหม่</button>}
@@ -147,7 +147,7 @@ export default function InventoryHygienePage() {
     </div>}
 
     {report && <div className="mb-4">
-      <SectionTitle caption="คำนวณจากแคตตาล็อกและ ledger ทุกครั้งที่โหลด — รายงานนี้ไม่เขียนอะไร การแก้ไขทำผ่านฟอร์มด้านล่าง">ข้อค้นพบ</SectionTitle>
+      <SectionTitle caption="คำนวณจากแคตตาล็อกและประวัติรับ-จ่ายทุกครั้งที่โหลด — รายงานนี้ไม่เขียนอะไร การแก้ไขทำผ่านฟอร์มด้านล่าง">ข้อค้นพบ</SectionTitle>
       <div className="mb-2 flex items-end gap-3">
         <label className="grid gap-1 text-xs font-semibold">SKU นิ่งเกิน (วัน)<input className={fieldClass} aria-label="SKU นิ่งเกิน (วัน)" type="number" min="1" max="3650" value={dormantDays} onChange={(e) => setDormantDays(e.target.value)} /></label>
       </div>
