@@ -6,6 +6,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { STATUS_LABELS_TH } from '@/lib/presentation/labels-th'
 
 /**
  * @req FR-170 — a sub-domain module with more than one page renders them as
@@ -24,7 +25,7 @@ import { usePathname } from 'next/navigation'
 export function ModuleTabs({ tabs }) {
   const pathname = usePathname()
   return (
-    <nav aria-label="Views" className="mb-4 flex gap-1 border-b border-[var(--border)]">
+    <nav aria-label="Views" className="mb-4 flex gap-1 overflow-x-auto border-b border-[var(--border)] [scrollbar-width:thin]">
       {tabs.map((tab) => {
         const active = pathname === tab.path
         return (
@@ -32,7 +33,7 @@ export function ModuleTabs({ tabs }) {
             key={tab.key}
             href={tab.path}
             aria-current={active ? 'page' : undefined}
-            className={`-mb-px border-b-2 px-3 py-2 text-xs font-semibold transition ${
+            className={`-mb-px shrink-0 whitespace-nowrap border-b-2 px-3 py-2 text-xs font-semibold transition ${
               active
                 ? 'border-[var(--action-primary)] text-[var(--action-primary)]'
                 : 'border-transparent text-muted hover:text-[var(--text)]'
@@ -43,6 +44,32 @@ export function ModuleTabs({ tabs }) {
         )
       })}
     </nav>
+  )
+}
+
+/**
+ * Developer-facing identifiers (ADR / FEAT / FR ids, internal codes, import
+ * definition names, field names) live here, collapsed by default, so an owner
+ * never meets them first and a developer can still open them in one click.
+ *
+ * @param {{ items?: [string, string][], children?: any, title?: string, className?: string }} props
+ */
+export function TechnicalDetails({ items = [], children, title = 'รายละเอียดทางเทคนิค', className = '' }) {
+  return (
+    <details className={`group rounded-lg border border-[var(--border)] bg-white/50 px-3 py-2 text-xs ${className}`} data-testid="technical-details">
+      <summary className="cursor-pointer select-none font-semibold text-muted">{title}</summary>
+      {items.length > 0 && (
+        <dl className="mt-2 grid gap-x-3 gap-y-1 text-[11px] sm:grid-cols-[max-content_1fr]">
+          {items.map(([label, value]) => (
+            <div key={label} className="contents">
+              <dt className="font-semibold text-muted">{label}</dt>
+              <dd className="break-words font-mono">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {children && <div className="mt-2 text-[11px] text-muted">{children}</div>}
+    </details>
   )
 }
 
@@ -116,10 +143,14 @@ const STATUS_PILL = {
   MISCONFIGURED: 'pill-blocked',
 }
 
-export function StatusPill({ status }) {
+export function StatusPill({ status, label }) {
   const cls = STATUS_PILL[status] || 'pill-planned'
-  // Text label means color is never the sole status indicator.
-  return <span className={`pill ${cls}`}>{String(status || '').replace(/_/g, ' ')}</span>
+  // Text label means color is never the sole status indicator. An explicit `label` lets an
+  // owner-facing page show its own plain Thai; otherwise Project Manager statuses show their
+  // Thai label (presentation only — the stored value is untouched) and any other domain's
+  // status keeps its own text.
+  const text = label ?? (STATUS_LABELS_TH[status] || String(status || '').replace(/_/g, ' '))
+  return <span className={`pill ${cls}`}>{text}</span>
 }
 
 export function ProgressBar({ percent, tone, label }) {

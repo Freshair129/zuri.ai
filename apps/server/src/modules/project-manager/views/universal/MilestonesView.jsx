@@ -14,6 +14,7 @@ import { useScope } from '@/context/ScopeContext'
 import { useFetch, LoadingCard } from '../../components/useApi'
 import StatusSelect from '../../components/StatusSelect'
 import { MILESTONE_STATUSES, GATE_STATUSES } from '@/lib/validation/enums'
+import { formatDateTh } from '@/lib/presentation/format-th'
 
 /**
  * The project code in a milestone's or a gate's meta line.
@@ -63,18 +64,18 @@ export default function MilestonesView({ projectId }) {
   return (
     <div className="grid grid-cols-2 gap-4 max-md:grid-cols-1">
       <Card>
-        <SectionTitle caption="Weighted checkpoints toward delivery">Milestones</SectionTitle>
-        {milestones.length === 0 && <EmptyState title="No milestones" hint="Milestones mark weighted checkpoints." />}
+        <SectionTitle caption="จุดตรวจที่มีน้ำหนักต่อการส่งมอบ">เหตุการณ์สำคัญ</SectionTitle>
+        {milestones.length === 0 && <EmptyState title="ยังไม่มีเหตุการณ์สำคัญ" hint="เหตุการณ์สำคัญคือจุดตรวจที่มีน้ำหนักต่อการส่งมอบ" />}
         <div className="space-y-2">
           {milestones.map((m) => (
             <div key={m.id} className="flex items-center gap-3 rounded-xl border border-[#ECEEF1] bg-[#FAFBFC] p-2.5">
               <div className="min-w-0 flex-1">
                 <p className="text-[9px] text-muted">
                   {m.code} · {projectCodeCell(m, { projectId })}
-                  {m.workstream ? ` · ${m.workstream.code}` : ''} · weight {m.weight}
+                  {m.workstream ? ` · ${m.workstream.code}` : ''} · น้ำหนัก {m.weight}
                 </p>
                 <p className="truncate text-xs font-bold">{m.title}</p>
-                {m.targetAt && <p className="text-[9px] text-muted">target {new Date(m.targetAt).toLocaleDateString()}</p>}
+                {m.targetAt && <p className="text-[10px] text-muted">เป้าหมาย {formatDateTh(m.targetAt)}</p>}
               </div>
               <StatusSelect entity="milestone" id={m.id} value={m.status} statuses={MILESTONE_STATUSES} onChanged={reload} />
             </div>
@@ -82,8 +83,8 @@ export default function MilestonesView({ projectId }) {
         </div>
       </Card>
       <Card>
-        <SectionTitle caption="Quality/approval gates that guard progress">Gates</SectionTitle>
-        {gates.length === 0 && <EmptyState title="No gates" hint="Gates guard readiness — required gates cap progress." />}
+        <SectionTitle caption="ด่านตรวจคุณภาพและการอนุมัติที่คุมความคืบหน้า">ด่านตรวจ</SectionTitle>
+        {gates.length === 0 && <EmptyState title="ยังไม่มีด่านตรวจ" hint="ด่านตรวจที่ต้องผ่านจะจำกัดความคืบหน้าไว้จนกว่าจะผ่าน" />}
         <div className="space-y-2">
           {gates.map((g) => (
             <div key={g.id} className={`gate-row ${g.status === 'PASSED' ? 'done' : g.status === 'BLOCKED' ? 'blocked' : ''}`}>
@@ -92,7 +93,7 @@ export default function MilestonesView({ projectId }) {
                   <b className="block truncate text-[11px]">{g.title}</b>
                   <small className="text-muted">
                     {g.code} · {projectCodeCell(g, { projectId })}
-                    {g.workstream ? ` · ${g.workstream.code}` : ''} · {g.required ? 'required' : 'optional'}
+                    {g.workstream ? ` · ${g.workstream.code}` : ''} · {g.required ? 'ต้องผ่าน' : 'ไม่บังคับ'}
                   </small>
                 </div>
                 <StatusSelect entity="gate" id={g.id} value={g.status} statuses={GATE_STATUSES} onChanged={reload} />

@@ -170,7 +170,7 @@ export default function InventoryCatalogIntakePage() {
 
   return <div>
     <PageHeader
-      eyebrow="Inventory · FEAT-032"
+      eyebrow="คลังสินค้า · นำเข้าสินค้า"
       title="นำเข้าสินค้า"
       subtitle={`Excel / JSON / LINE (#sku) — ระบบค้นหา SKU เดิมก่อนสร้างเสมอ และบันทึกทั้งชุดหรือไม่บันทึกเลย${business ? ` · ${business.name}` : ''}`}
       actions={<button type="button" className="btn" onClick={() => refreshRecent().catch((err) => setError(errorText(err)))} disabled={busy}><RefreshCw size={15} /> โหลดใหม่</button>}

@@ -10,6 +10,13 @@
 // as a third required field would be asking the same person for their own name
 // twice. The required marks here are a courtesy; the enforcement is the
 // service's, which is the half a disabled button cannot be trusted for.
+// @req FR-122 — phone stays REQUIRED. Decision (2026-12-03, demo hardening):
+// `completeProfile` throws PHONE_REQUIRED, its unit and integration tests and
+// the e2e flows assert it, and FR-122 states it; making it optional would be a
+// requirement change, not a presentation fix. What changed is the form: the
+// number is now checked as a Thai number before submit, the missing fields are
+// named inline instead of leaving a silently greyed button, and the stored text
+// is still exactly what the person typed (normalising is display-only).
 // @spec ADR-027 D1/D8, BR-016, SDD-038
 // @tested tests/unit/workspace-onboarding-routes.test.js
 import { useEffect, useState } from 'react'
@@ -19,6 +26,21 @@ import BusinessRoutingShell from '@/components/layouts/BusinessRoutingShell'
 import { LoadingCard, api, useFetch } from '@/modules/project-manager/components/useApi'
 import { onboardingPathFor } from '@/modules/identity/onboarding-steps'
 import { classifyViewerFailure, SESSION_UNAVAILABLE_DETAIL_TH, SESSION_UNAVAILABLE_TITLE_TH } from '@/lib/viewer-failure'
+import { describeOnboardingError } from '@/modules/identity/onboarding-error-copy'
+import { validateThaiPhone } from '@/modules/identity/thai-phone'
+import { suggestNamesFromDisplayName } from '@/modules/identity/profile-name-suggestion'
+import OnboardingErrorNote from '@/modules/identity/ui/OnboardingErrorNote'
+
+const FIELD_LABELS = { firstName: 'ชื่อ', lastName: 'นามสกุล', phone: 'เบอร์โทรศัพท์' }
+
+function fieldProblems({ firstName, lastName, phone }) {
+  const problems = {}
+  if (!firstName.trim()) problems.firstName = 'กรุณากรอกชื่อ'
+  if (!lastName.trim()) problems.lastName = 'กรุณากรอกนามสกุล'
+  const phoneResult = validateThaiPhone(phone)
+  if (!phoneResult.ok) problems.phone = phoneResult.message
+  return problems
+}
 
 export default function OnboardingProfilePage() {
   const router = useRouter()
@@ -30,6 +52,7 @@ export default function OnboardingProfilePage() {
   const [phone, setPhone] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
+  const [attempted, setAttempted] = useState(false)
   // @req FR-046 — SESSION_UNAVAILABLE (session store outage) is kept apart
   // from AUTH_REQUIRED (no valid session) so an outage never bounces an
   // already-logged-in person to /login (D1-entry-layers-09).
@@ -45,8 +68,12 @@ export default function OnboardingProfilePage() {
     if (state.data?.profile) {
       setDisplayName((current) => current || state.data.profile.displayName || '')
       setEmail((current) => current || state.data.profile.email || '')
-      setFirstName((current) => current || state.data.profile.firstName || '')
-      setLastName((current) => current || state.data.profile.lastName || '')
+      // Saved names win; only an untouched profile gets the signup-name guess.
+      const suggested = state.data.profile.firstName || state.data.profile.lastName
+        ? { firstName: '', lastName: '' }
+        : suggestNamesFromDisplayName(state.data.profile.displayName)
+      setFirstName((current) => current || state.data.profile.firstName || suggested.firstName)
+      setLastName((current) => current || state.data.profile.lastName || suggested.lastName)
       setPhone((current) => current || state.data.profile.phone || '')
     }
   }, [state.data])
@@ -59,8 +86,18 @@ export default function OnboardingProfilePage() {
     return <ErrorState title="ไม่สามารถโหลดข้อมูลโปรไฟล์" detail={state.error} retry={state.reload} />
   }
 
+  const problems = fieldProblems({ firstName, lastName, phone })
+  const missing = Object.keys(problems)
+  const showProblem = (field) => (attempted ? problems[field] : undefined)
+
   const save = async (event) => {
     event.preventDefault()
+    setAttempted(true)
+    if (missing.length > 0) {
+      // Say what is wrong and put the cursor there, instead of a dead button.
+      document.getElementById(`profile-${missing[0]}`)?.focus()
+      return
+    }
     setBusy(true)
     setError(null)
     try {
@@ -79,7 +116,7 @@ export default function OnboardingProfilePage() {
       const next = await api('/api/onboarding/state')
       router.replace(onboardingPathFor(next.nextStep))
     } catch (err) {
-      setError(err.message)
+      setError(describeOnboardingError(err))
     } finally {
       setBusy(false)
     }
@@ -93,46 +130,61 @@ export default function OnboardingProfilePage() {
         subtitle="บอกให้เรารู้ว่าคุณคือใครก่อน — ยังไม่ต้องสร้างองค์กร ธุรกิจ หรือโปรเจกต์ใด ๆ"
       />
       <Card className="max-w-xl p-5">
-        <form onSubmit={save} className="grid gap-4">
+        <form onSubmit={save} noValidate className="grid gap-4">
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="grid gap-1 text-sm">
-              <span className="font-semibold">ชื่อ *</span>
+            <div className="grid gap-1 text-sm">
+              <label className="font-semibold" htmlFor="profile-firstName">ชื่อ *</label>
               <input
+                id="profile-firstName"
                 className="input"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="วรรณภา"
                 autoComplete="given-name"
-                required
+                aria-required="true"
+                aria-invalid={showProblem('firstName') ? 'true' : undefined}
+                aria-describedby={showProblem('firstName') ? 'profile-firstName-error' : undefined}
                 maxLength={100}
               />
-            </label>
-            <label className="grid gap-1 text-sm">
-              <span className="font-semibold">นามสกุล *</span>
+              {showProblem('firstName') ? <span id="profile-firstName-error" className="text-xs text-[var(--danger,#b91c1c)]">{problems.firstName}</span> : null}
+            </div>
+            <div className="grid gap-1 text-sm">
+              <label className="font-semibold" htmlFor="profile-lastName">นามสกุล *</label>
               <input
+                id="profile-lastName"
                 className="input"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="ใจดี"
                 autoComplete="family-name"
-                required
+                aria-required="true"
+                aria-invalid={showProblem('lastName') ? 'true' : undefined}
+                aria-describedby={showProblem('lastName') ? 'profile-lastName-error' : undefined}
                 maxLength={100}
               />
-            </label>
+              {showProblem('lastName') ? <span id="profile-lastName-error" className="text-xs text-[var(--danger,#b91c1c)]">{problems.lastName}</span> : null}
+            </div>
           </div>
-          <label className="grid gap-1 text-sm">
-            <span className="font-semibold">เบอร์โทรศัพท์ *</span>
+          <div className="grid gap-1 text-sm">
+            <label className="font-semibold" htmlFor="profile-phone">เบอร์โทรศัพท์ *</label>
             <input
+              id="profile-phone"
               className="input"
               type="tel"
+              inputMode="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="08x-xxx-xxxx"
               autoComplete="tel"
-              required
+              aria-required="true"
+              aria-invalid={showProblem('phone') ? 'true' : undefined}
+              aria-describedby={showProblem('phone') ? 'profile-phone-error' : 'profile-phone-hint'}
               maxLength={32}
             />
-          </label>
+            {showProblem('phone')
+              ? <span id="profile-phone-error" className="text-xs text-[var(--danger,#b91c1c)]">{problems.phone}</span>
+              : <span id="profile-phone-hint" className="text-xs text-muted">เบอร์มือถือหรือเบอร์บ้านในประเทศไทย เช่น 081-234-5678 หรือ +66 81 234 5678</span>}
+          </div>
           <label className="grid gap-1 text-sm">
             <span className="font-semibold">ชื่อที่แสดง (ไม่บังคับ)</span>
             <input
@@ -156,17 +208,20 @@ export default function OnboardingProfilePage() {
               maxLength={320}
             />
           </label>
-          {error ? (
-            <p className="text-sm text-[var(--danger,#b91c1c)]" role="alert">บันทึกไม่สำเร็จ: {error}</p>
-          ) : null}
-          <div>
-            <button
-              type="submit"
-              className="btn btn-primary"
-              disabled={busy || !firstName.trim() || !lastName.trim() || !phone.trim()}
-            >
-              {busy ? 'กำลังบันทึก…' : 'บันทึกโปรไฟล์'}
-            </button>
+          {error ? <OnboardingErrorNote prefix="บันทึกไม่สำเร็จ" message={error.message} technical={error.technical} /> : null}
+          <div className="grid gap-2">
+            {/* Replaces the silently greyed-out button: the button stays usable
+                and this line names exactly what is still missing or wrong. */}
+            {missing.length > 0 ? (
+              <p className="text-xs text-muted" role="status" data-testid="profile-missing-hint">
+                ยังต้องกรอกให้ครบ: {missing.map((field) => FIELD_LABELS[field]).join(', ')}
+              </p>
+            ) : null}
+            <div>
+              <button type="submit" className="btn btn-primary" disabled={busy}>
+                {busy ? 'กำลังบันทึก…' : 'บันทึกโปรไฟล์'}
+              </button>
+            </div>
           </div>
         </form>
       </Card>

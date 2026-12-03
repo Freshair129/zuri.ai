@@ -101,6 +101,17 @@ const nextConfig = {
       },
     ]
   },
+  // An unknown /api path must answer as an API (JSON 404), not with the HTML
+  // not-found page. A *fallback* rewrite is consulted only after every route
+  // handler, dynamic segment and static file has had its chance, so it can never
+  // shadow an existing endpoint. Target: src/app/api/unknown-route/route.js.
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      afterFiles: [],
+      fallback: [{ source: '/api/:path*', destination: '/api/unknown-route' }],
+    }
+  },
   async redirects() {
     return [
       { source: '/line-oa/edge-connection', destination: '/line-oa/connections', permanent: false },

@@ -16,9 +16,9 @@ import EntryShell from '@/components/layouts/EntryShell'
 // @tested tests/unit/fr120-signup-page.test.js, tests/e2e/fr120-signup.spec.js
 import {
   PASSWORD_MIN_LENGTH,
-  SIGNUP_ERROR_MISMATCH,
   SIGNUP_ERROR_UNAVAILABLE,
   signupErrorMessage,
+  validateSignupFields,
 } from '@/modules/identity/signup-copy'
 import PasswordField from '@/components/forms/PasswordField'
 
@@ -35,11 +35,15 @@ export default function SignupPage() {
     event.preventDefault()
     setError('')
 
-    // Checked here as well as on the server because a mismatch is a typing slip
-    // rather than a policy decision, and there is no reason to spend a round
-    // trip — or create the account — to report one.
-    if (password !== confirmation) {
-      setError(SIGNUP_ERROR_MISMATCH)
+    // The form is `noValidate`, so the browser's English tooltips never show;
+    // these Thai checks stand in for them. They run here as well as on the
+    // server because a mismatch or a missing field is a typing slip rather than
+    // a policy decision, and there is no reason to spend a round trip — or
+    // create the account — to report one. The server enforces every rule again.
+    const problem = validateSignupFields({ displayName, email, password, confirmation })
+    if (problem) {
+      setError(problem.message)
+      document.getElementById(problem.field)?.focus()
       return
     }
 
@@ -90,7 +94,7 @@ export default function SignupPage() {
         </p>
       </div>
 
-      <form onSubmit={submit} className="mt-6 space-y-4">
+      <form onSubmit={submit} noValidate className="mt-6 space-y-4">
         <label className="block text-xs font-semibold" htmlFor="displayName">
           ชื่อที่ใช้แสดง
           <input

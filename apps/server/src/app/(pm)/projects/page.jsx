@@ -28,6 +28,8 @@ import { useScope } from '@/context/ScopeContext'
 import { useFetch, api, LoadingCard } from '@/modules/project-manager/components/useApi'
 import ProjectModal from '@/modules/project-manager/components/ProjectModal'
 import { formatProgressPercent } from '@/modules/project-manager/progress/strategies'
+import { statusLabelTh, priorityLabelTh } from '@/lib/presentation/labels-th'
+import { formatDateTh } from '@/lib/presentation/format-th'
 
 export default function ProjectsPage() {
   return (
@@ -37,7 +39,6 @@ export default function ProjectsPage() {
   )
 }
 
-const titleCase = (value) => value.replace(/_/g, ' ').toLowerCase().replace(/^./, (c) => c.toUpperCase())
 
 /**
  * One KPI card whose highlighted rows are named up front and whose remainder is
@@ -63,7 +64,7 @@ function CountCard({ label, counts, highlight, statuses }) {
       <dl className="mt-2 space-y-0.5">
         {highlight.map((status) => (
           <div key={status} className="flex items-baseline justify-between gap-3 text-[11px]">
-            <dt className="text-muted">{titleCase(status)}</dt>
+            <dt className="text-muted">{statusLabelTh(status)}</dt>
             <dd className="font-bold tabular-nums">{byStatus[status] || 0}</dd>
           </div>
         ))}
@@ -77,7 +78,7 @@ function CountCard({ label, counts, highlight, statuses }) {
             onClick={() => setOpen((wasOpen) => !wasOpen)}
           >
             <span className="flex items-center gap-1">
-              Other <ChevronDown size={11} aria-hidden className={`transition ${open ? 'rotate-180' : ''}`} />
+              อื่น ๆ <ChevronDown size={11} aria-hidden className={`transition ${open ? 'rotate-180' : ''}`} />
             </span>
             <span className="font-bold tabular-nums">{otherTotal}</span>
           </button>
@@ -85,7 +86,7 @@ function CountCard({ label, counts, highlight, statuses }) {
             <dl className="mt-1 space-y-0.5">
               {rest.filter((status) => (byStatus[status] || 0) > 0).map((status) => (
                 <div key={status} className="flex items-baseline justify-between gap-3 text-[10px]">
-                  <dt className="text-muted">{titleCase(status)}</dt>
+                  <dt className="text-muted">{statusLabelTh(status)}</dt>
                   <dd className="tabular-nums">{byStatus[status]}</dd>
                 </div>
               ))}
@@ -110,7 +111,7 @@ function PriorityCell({ value }) {
   if (!value) return <span className="text-muted">—</span>
   return (
     <span className="text-[11px] font-bold" style={{ color: PRIORITY_TONE[value] || 'var(--ink)' }}>
-      {titleCase(value)}
+      {priorityLabelTh(value)}
     </span>
   )
 }
@@ -126,19 +127,19 @@ function PriorityCell({ value }) {
 function TopPriority({ panel }) {
   if (!panel || panel.state !== 'READY') {
     const hint = panel?.reasonCode === 'NO_PROJECTS_IN_SCOPE'
-      ? 'No Projects in the selected Business or Space yet.'
-      : 'No Project carries a priority yet. Set one from a Project row to rank this panel — it will not guess an order from target dates.'
+      ? 'ยังไม่มีโปรเจกต์ในธุรกิจที่เลือก'
+      : 'ยังไม่มีโปรเจกต์ที่ตั้งระดับความสำคัญ ตั้งค่าที่แถวของโปรเจกต์เพื่อจัดอันดับ ระบบจะไม่เดาลำดับจากวันที่เป้าหมาย'
     return (
       <Card>
-        <SectionTitle caption="Ranked by priority, then by target date">Top 5 Priority Projects</SectionTitle>
-        <EmptyState title="Nothing to rank" hint={hint} />
+        <SectionTitle caption="เรียงตามความสำคัญ แล้วตามวันเป้าหมาย">5 โปรเจกต์ที่สำคัญที่สุด</SectionTitle>
+        <EmptyState title="ยังไม่มีอะไรให้จัดอันดับ" hint={hint} />
       </Card>
     )
   }
   return (
     <Card>
-      <SectionTitle caption={`Ranked by priority, then by target date · ${panel.prioritizedTotal} Project(s) carry one`}>
-        Top 5 Priority Projects
+      <SectionTitle caption={`เรียงตามความสำคัญ แล้วตามวันเป้าหมาย · ตั้งไว้แล้ว ${panel.prioritizedTotal} โปรเจกต์`}>
+        5 โปรเจกต์ที่สำคัญที่สุด
       </SectionTitle>
       <ol className="space-y-1.5">
         {panel.items.map((project, index) => (
@@ -148,7 +149,6 @@ function TopPriority({ panel }) {
               <Link href={`/projects/${project.id}`} className="block truncate text-xs font-bold hover:text-brand-dark">
                 {project.name}
               </Link>
-              <span className="text-[9px] text-muted">{project.code}</span>
             </span>
             <PriorityCell value={project.priority} />
           </li>
@@ -194,16 +194,16 @@ function ProjectsDashboardInner() {
   return (
     <div>
       <PageHeader
-        eyebrow="Projects & Work"
-        title="Dashboard"
-        subtitle="Delivery across the selected scope, and the Projects behind it."
+        eyebrow="โปรเจกต์และงาน"
+        title="แดชบอร์ด"
+        subtitle="ภาพรวมการส่งมอบงานของธุรกิจที่เลือก และโปรเจกต์ทั้งหมดที่อยู่เบื้องหลัง"
         actions={
           <>
             <Link href="/workspaces" className="btn flex items-center gap-1">
-              <LayoutGrid size={13} aria-hidden /> Workspaces
+              <LayoutGrid size={13} aria-hidden /> พื้นที่ทำงาน
             </Link>
             <Link href="/projects/new" className="btn btn-primary flex items-center gap-1">
-              <Plus size={13} aria-hidden /> New project
+              <Plus size={13} aria-hidden /> สร้างโปรเจกต์
             </Link>
           </>
         }
@@ -216,7 +216,7 @@ function ProjectsDashboardInner() {
         <>
           <div className="mb-4 grid grid-cols-4 gap-3 max-lg:grid-cols-2 max-md:grid-cols-1">
             <CountCard
-              label="Projects"
+              label="โปรเจกต์"
               counts={data.counts.projects}
               // ADR-036 Consequences: PROJECT_STATUSES has five values and the
               // ask names three — PLANNED, ACTIVE, DONE. ON_HOLD and ARCHIVED
@@ -230,7 +230,7 @@ function ProjectsDashboardInner() {
               statuses={PROJECT_STATUSES}
             />
             <CountCard
-              label="Work items"
+              label="รายการงาน"
               counts={data.counts.work}
               highlight={['IN_PROGRESS', 'DONE']}
               statuses={WORK_STATUSES}
@@ -240,14 +240,14 @@ function ProjectsDashboardInner() {
                 belonging to no Team — neither is derivable from the other
                 (ADR-037 D4), so each card names what it counts. */}
             <Kpi
-              label="Teams"
+              label="ทีม"
               value={data.counts.teams.onProjects}
-              meta="Teams attached to Projects in scope"
+              meta="ทีมที่ผูกกับโปรเจกต์"
             />
             <Kpi
-              label="People"
+              label="คน"
               value={data.counts.people.withWorkAssigned}
-              meta="People with work assigned"
+              meta="คนที่มีงานที่ได้รับมอบหมาย"
             />
           </div>
 
@@ -264,10 +264,10 @@ function ProjectsDashboardInner() {
           <div className="mb-3">
             <input
               className="input max-w-sm"
-              placeholder="Search projects…"
+              placeholder="ค้นหาโปรเจกต์…"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              aria-label="Search projects"
+              aria-label="ค้นหาโปรเจกต์"
             />
           </div>
 
@@ -275,35 +275,35 @@ function ProjectsDashboardInner() {
             <TruncationNotice
               shown={allRows.length}
               limit={data.rows.limit}
-              noun="projects"
-              hint="The band above counts every Project in scope; this list is capped. Narrow the Space or Business selection to make the two match."
+              noun="โปรเจกต์"
+              hint="ตัวเลขด้านบนนับโปรเจกต์ทั้งหมด แต่รายการนี้แสดงจำนวนจำกัด ลองเลือกพื้นที่ทำงานให้แคบลง"
             />
           )}
 
           <DataTable
             columns={[
-              { key: 'code', label: 'Code' },
+              { key: 'code', label: 'รหัส' },
               {
                 key: 'name',
-                label: 'Project',
+                label: 'โปรเจกต์',
                 render: (p) => (
                   <Link href={`/projects/${p.id}`} className="font-bold hover:text-brand-dark">{p.name}</Link>
                 ),
               },
               // ADR-036 D2 — size is the count of non-deleted WorkItems, and the
               // header says so rather than leaving "size" to mean three things.
-              { key: 'size', label: 'Size', render: (p) => <span className="tabular-nums" title="Work items in this project">{p.size}</span> },
-              { key: 'workspace', label: 'Space', render: (p) => p.workspace?.code || '—' },
-              { key: 'streams', label: 'Streams', render: (p) => <span className="tabular-nums">{p.streams}</span> },
-              { key: 'status', label: 'Status', render: (p) => <StatusPill status={p.status} /> },
+              { key: 'size', label: 'จำนวนงาน', render: (p) => <span className="tabular-nums" title="จำนวนรายการงานในโปรเจกต์นี้">{p.size}</span> },
+              { key: 'workspace', label: 'พื้นที่ทำงาน', render: (p) => p.workspace?.name || p.workspace?.code || '—' },
+              { key: 'streams', label: 'กลุ่มงาน', render: (p) => <span className="tabular-nums">{p.streams}</span> },
+              { key: 'status', label: 'สถานะ', render: (p) => <StatusPill status={p.status} /> },
               {
                 key: 'progress',
-                label: 'Progress',
+                label: 'ความคืบหน้า',
                 // The number rides beside the bar on purpose: a bar alone cannot
                 // be read aloud or compared precisely (NFR-008).
                 render: (p) => (
                   <span className="flex min-w-[110px] items-center gap-2">
-                    <span className="flex-1"><ProgressBar percent={p.progress?.percent || 0} label={`${p.code} progress`} /></span>
+                    <span className="flex-1"><ProgressBar percent={p.progress?.percent || 0} label={`ความคืบหน้า ${p.name}`} /></span>
                     <span className="w-11 shrink-0 text-right text-[10px] font-bold tabular-nums">
                       {formatProgressPercent(p.progress?.percent || 0)}
                     </span>
@@ -312,12 +312,12 @@ function ProjectsDashboardInner() {
               },
               {
                 key: 'target',
-                label: 'Target',
-                render: (p) => (p.targetAt ? new Date(p.targetAt).toLocaleDateString() : '—'),
+                label: 'วันเป้าหมาย',
+                render: (p) => formatDateTh(p.targetAt),
               },
               // Never a guessed name: an unset PIC renders as unset (ADR-036 D4).
-              { key: 'pic', label: 'PIC', render: (p) => p.pic?.displayName || <span className="text-muted">—</span> },
-              { key: 'priority', label: 'Priority', render: (p) => <PriorityCell value={p.priority} /> },
+              { key: 'pic', label: 'ผู้รับผิดชอบ', render: (p) => p.pic?.displayName || <span className="text-muted">—</span> },
+              { key: 'priority', label: 'ความสำคัญ', render: (p) => <PriorityCell value={p.priority} /> },
               {
                 key: 'actions',
                 label: '',
@@ -332,15 +332,15 @@ function ProjectsDashboardInner() {
                         setModalOpen(true)
                       }}
                     >
-                      Edit
+                      แก้ไข
                     </button>
                     <button
                       type="button"
                       className="btn px-2 py-1 text-[10px]"
-                      aria-label={`Archive ${p.code}`}
+                      aria-label={`เก็บถาวร ${p.name}`}
                       onClick={async (e) => {
                         e.stopPropagation()
-                        if (window.confirm(`Archive ${p.code}? It disappears from active lists.`)) {
+                        if (window.confirm(`เก็บถาวร “${p.name}” ใช่หรือไม่? โปรเจกต์จะหายจากรายการที่ใช้งานอยู่`)) {
                           await api(`/api/projects/${p.id}`, { method: 'DELETE' })
                           reload()
                           scope.refresh()
@@ -357,13 +357,13 @@ function ProjectsDashboardInner() {
             onRowClick={(p) => router.push(`/projects/${p.id}`)}
             empty={
               <EmptyState
-                title={query ? 'No projects match' : 'No projects yet'}
+                title={query ? 'ไม่พบโปรเจกต์ที่ตรงกัน' : 'ยังไม่มีโปรเจกต์'}
                 hint={
                   query
-                    ? 'Clear the search to see every Project in scope.'
-                    : 'Start from an objective — the planning flow decomposes workstreams with execution modes. No template picker.'
+                    ? 'ล้างคำค้นเพื่อดูโปรเจกต์ทั้งหมด'
+                    : 'เริ่มจากเป้าหมายที่ต้องการ แล้วระบบจะช่วยแตกเป็นกลุ่มงานให้'
                 }
-                action={!query && <Link href="/projects/new" className="btn btn-primary">Create the first project</Link>}
+                action={!query && <Link href="/projects/new" className="btn btn-primary">สร้างโปรเจกต์แรก</Link>}
               />
             }
           />
@@ -377,7 +377,7 @@ function ProjectsDashboardInner() {
           workspaces={scope.scopedWorkspaces}
           project={editing}
           defaultWorkspaceId={scope.selection.workspaceId}
-          workspaceLabel="Space"
+          workspaceLabel="พื้นที่ทำงาน"
           priorities={PROJECT_PRIORITIES}
           onSaved={() => {
             reload()

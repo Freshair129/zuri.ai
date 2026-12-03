@@ -473,11 +473,13 @@ describe('OpenAPI document', () => {
       // FR-245 adds the CRM archive-expiry trigger: three paths and operations.
       // FR-195 adds four AccessInvite paths and operations: 376 + 4 = 380.
       // ADR-124 adds POST /api/auth/logout-all: one path and operation.
-      pathCount: 377,
+      // FR-019 adds GET /api/docs/reference (the readable HTML page): 377 + 1 = 378.
+      pathCount: 379,
       // FR-085 adds release GET on existing /api/work/{id}; no new path.
       // FR-133/FR-135 add GET to the existing /api/assets/intakes path (the
       // Register page's ready-intake list): one operation, no new path.
-      operationCount: 493,
+      // 494 + 6 (the /api/unknown-route fallback: GET POST PUT PATCH DELETE OPTIONS) = 500.
+      operationCount: 500,
     })
     const archiveExpiry = doc.paths['/api/crm/archive-expiry'].post
     expect(archiveExpiry.security).toEqual([{ RetentionSweepOperator: [] }])
@@ -506,7 +508,8 @@ describe('OpenAPI document', () => {
       expect(operation.responses).toHaveProperty('409')
       expect(operation.responses).toHaveProperty('503')
     }
-    expect(doc.paths['/api/projects'].get['x-zuri-contract']).toBe('route-inventory')
+    expect(doc.paths['/api/milestones'].get['x-zuri-contract']).toBe('route-inventory')
+    expect(doc.paths['/api/projects'].get['x-zuri-contract']).toBe('customer-surface/v1')
     expect(doc.paths['/api/import/dry-run'].post.requestBody).toBeTruthy()
     expect(doc.paths['/api/import/dry-run'].post['x-zuri-contract']).toBeUndefined()
     expect(doc.paths['/api/assets/intakes/validate'].post.requestBody).toBeTruthy()

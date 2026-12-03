@@ -1,7 +1,9 @@
 import React, { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import LogoutAllCard, { LogoutAllButton, logoutAllClientAction } from '@/modules/identity/ui/LogoutAllCard'
+import LogoutAllCard, { LogoutAllButton, LogoutAllConfirmPanel, logoutAllClientAction } from '@/modules/identity/ui/LogoutAllCard'
 
 // @req FR-046, FR-095 — profile logout-all uses session-bound CSRF and refuses to redirect on failure.
 // @spec ADR-124 D5, SEC-018
@@ -17,6 +19,31 @@ describe('LogoutAllCard', () => {
     expect(html).toContain('อุปกรณ์นี้')
     expect(html).toContain('ออกจากระบบทุกอุปกรณ์')
     expect(html).toContain('type="button"')
+    // The in-page confirmation is closed until the person asks to log out.
+    expect(html).not.toContain('role="group"')
+    expect(html).not.toContain('ยืนยันออกจากระบบทุกอุปกรณ์')
+  })
+
+  it('never uses a native confirm() dialog, which embedded app views do not show', () => {
+    const source = readFileSync(resolve(process.cwd(), 'src/modules/identity/ui/LogoutAllCard.jsx'), 'utf8')
+    const executable = source.replace(/\/\/.*$/gm, '')
+    expect(executable).not.toContain('window.confirm')
+  })
+
+  it('renders an in-page confirmation with the warning text, a confirm button and a cancel button', () => {
+    const html = renderToStaticMarkup(createElement(LogoutAllConfirmPanel, { busy: false, onConfirm: vi.fn(), onCancel: vi.fn() }))
+
+    expect(html).toContain('role="group"')
+    expect(html).toContain('ต้องการออกจากระบบทุกอุปกรณ์หรือไม่? อุปกรณ์ทั้งหมดจะต้องเข้าสู่ระบบอีกครั้ง')
+    expect(html).toContain('ยืนยันออกจากระบบทุกอุปกรณ์')
+    expect(html).toContain('ยกเลิก')
+  })
+
+  it('disables both confirmation buttons while the request is in flight', () => {
+    const html = renderToStaticMarkup(createElement(LogoutAllConfirmPanel, { busy: true, onConfirm: vi.fn(), onCancel: vi.fn() }))
+
+    expect(html.match(/disabled=""/g)).toHaveLength(2)
+    expect(html).toContain('กำลังออกจากระบบ…')
   })
 
   it('disables the logout-all button and shows progress while pending', () => {
@@ -45,7 +72,8 @@ describe('LogoutAllCard', () => {
     }
 
     expect(result).toBe(true)
-    expect(windowMock.confirm).toHaveBeenCalledWith('ต้องการออกจากระบบทุกอุปกรณ์หรือไม่? อุปกรณ์ทั้งหมดจะต้องเข้าสู่ระบบอีกครั้ง')
+    // Confirmation is asked in-page before this runs; the action never opens a native dialog.
+    expect(windowMock.confirm).not.toHaveBeenCalled()
     expect(windowMock.location.assign).toHaveBeenCalledWith('/login')
     expect(fetchImpl).toHaveBeenNthCalledWith(1, '/api/auth/csrf', { method: 'GET', cache: 'no-store' })
     expect(fetchImpl).toHaveBeenNthCalledWith(2, '/api/auth/logout-all', {
@@ -80,23 +108,25 @@ describe('LogoutAllCard', () => {
     expect(onPending.mock.calls).toEqual([[true], [false]])
   })
 
-  it('does not send a request when the user cancels confirmation', async () => {
+  it('does not send a request when an optional caller veto declines', async () => {
     const fetchImpl = vi.fn()
     const onPending = vi.fn()
     const originalWindow = globalThis.window
-    const windowMock = { confirm: vi.fn(() => false), location: { assign: vi.fn() } }
+    const confirm = vi.fn(() => false)
+    const windowMock = { confirm: vi.fn(), location: { assign: vi.fn() } }
     globalThis.window = windowMock
 
     let result
     try {
-      result = await logoutAllClientAction({ fetchImpl, onPending })
+      result = await logoutAllClientAction({ fetchImpl, onPending, confirm })
     } finally {
       if (originalWindow === undefined) delete globalThis.window
       else globalThis.window = originalWindow
     }
 
     expect(result).toBe(false)
-    expect(windowMock.confirm).toHaveBeenCalledOnce()
+    expect(confirm).toHaveBeenCalledOnce()
+    expect(windowMock.confirm).not.toHaveBeenCalled()
     expect(fetchImpl).not.toHaveBeenCalled()
     expect(windowMock.location.assign).not.toHaveBeenCalled()
     expect(onPending).not.toHaveBeenCalled()

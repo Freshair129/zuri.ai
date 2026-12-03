@@ -20,6 +20,9 @@ import BusinessRoutingShell from '@/components/layouts/BusinessRoutingShell'
 import { LoadingCard, api, useFetch } from '@/modules/project-manager/components/useApi'
 import { onboardingPathFor } from '@/modules/identity/onboarding-steps'
 import { classifyViewerFailure, SESSION_UNAVAILABLE_DETAIL_TH, SESSION_UNAVAILABLE_TITLE_TH } from '@/lib/viewer-failure'
+import { describeOnboardingError } from '@/modules/identity/onboarding-error-copy'
+import { formatThaiPhoneForDisplay } from '@/modules/identity/thai-phone'
+import OnboardingErrorNote from '@/modules/identity/ui/OnboardingErrorNote'
 
 export default function WaitingRoomPage() {
   const router = useRouter()
@@ -67,7 +70,7 @@ export default function WaitingRoomPage() {
       setNotice(`เข้าร่วม Workspace เรียบร้อยแล้ว (บทบาท: ${result.role})`)
       state.reload()
     } catch (err) {
-      setError(`ใช้รหัสเชิญไม่สำเร็จ: ${err.message}`)
+      setError({ prefix: 'ใช้รหัสเชิญไม่สำเร็จ', ...describeOnboardingError(err) })
     } finally {
       setBusy(false)
     }
@@ -83,7 +86,7 @@ export default function WaitingRoomPage() {
       setWorkspaceName('')
       router.replace(onboardingPathFor('WORKSPACE_HOME'))
     } catch (err) {
-      setError(`สร้าง Workspace ไม่สำเร็จ: ${err.message}`)
+      setError({ prefix: 'สร้าง Workspace ไม่สำเร็จ', ...describeOnboardingError(err) })
     } finally {
       setBusy(false)
     }
@@ -97,7 +100,7 @@ export default function WaitingRoomPage() {
         subtitle="โปรไฟล์ของคุณพร้อมแล้ว คุณสามารถรอคำเชิญจากเจ้าของทีม หรือสร้าง Workspace ของคุณเองได้"
         actions={<Link href="/" className="btn"><Home size={15} /> กลับหน้าแรก</Link>}
       />
-      {error ? <p className="mb-3 text-sm text-[var(--danger)]" role="alert">{error}</p> : null}
+      {error ? <OnboardingErrorNote className="mb-3" prefix={error.prefix} message={error.message} technical={error.technical} /> : null}
       {notice ? <p className="mb-3 text-sm" role="status">{notice}</p> : null}
 
       <div className="grid max-w-3xl gap-4">
@@ -113,7 +116,7 @@ export default function WaitingRoomPage() {
               </p>
               <dl className="mt-1 grid gap-1 text-xs text-muted">
                 <div><dt className="inline font-semibold">อีเมล:</dt> <dd className="inline">{data.profile.email || '—'}</dd></div>
-                <div><dt className="inline font-semibold">โทรศัพท์:</dt> <dd className="inline">{data.profile.phone || '—'}</dd></div>
+                <div><dt className="inline font-semibold">โทรศัพท์:</dt> <dd className="inline">{formatThaiPhoneForDisplay(data.profile.phone) || '—'}</dd></div>
               </dl>
             </div>
           </div>

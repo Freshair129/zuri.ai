@@ -10,7 +10,7 @@ export default function AssetScannerPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Asset Management · AM-RQ-061"
+        eyebrow="ทรัพย์สิน"
         title="สแกนและตรวจนับทรัพย์สิน"
         subtitle="สแกน QR Code เพื่อตรวจสอบสถานะผู้ถือครอง ตำแหน่งที่ตั้ง และบันทึกผลตรวจนับหน้างานทันที"
         actions={

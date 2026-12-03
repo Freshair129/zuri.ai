@@ -1,6 +1,9 @@
 'use client'
 
 // @req FR-046, FR-095 — the authenticated Person can revoke every active session from the profile.
+// The confirmation is an in-page two-step, not window.confirm(): embedded app
+// views never show native dialogs, so a confirm() there silently returns false
+// and the button appears to do nothing.
 // @spec ADR-124 D5, SEC-018
 // @tested tests/unit/logout-all-card.test.js, tests/integration/session-idle-multi-instance.test.js
 import { useState } from 'react'
@@ -12,7 +15,9 @@ const LOGOUT_ALL_CONFIRMATION = 'ต้องการออกจากระ�
 
 export async function logoutAllClientAction({
   fetchImpl = fetch,
-  confirm = (message) => window.confirm(message),
+  // Confirmation is the caller's job (the card asks in-page before calling this);
+  // an optional hook remains for callers that want a final synchronous veto.
+  confirm = () => true,
   navigate = (path) => window.location.assign(path),
   onPending = () => {},
   onError = () => {},
@@ -51,23 +56,43 @@ export function LogoutAllButton({ busy, onClick }) {
   )
 }
 
+export function LogoutAllConfirmPanel({ busy, onConfirm, onCancel }) {
+  return (
+    <div role="group" aria-labelledby="logout-all-confirm-text" className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3">
+      <p id="logout-all-confirm-text" className="text-xs leading-5">{LOGOUT_ALL_CONFIRMATION}</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" className="btn btn-primary" onClick={onConfirm} disabled={busy}>
+          {busy ? 'กำลังออกจากระบบ…' : 'ยืนยันออกจากระบบทุกอุปกรณ์'}
+        </button>
+        <button type="button" className="btn" onClick={onCancel} disabled={busy}>ยกเลิก</button>
+      </div>
+    </div>
+  )
+}
+
 export default function LogoutAllCard({ active = false }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [confirming, setConfirming] = useState(false)
 
   async function logoutEverywhere() {
-    await logoutAllClientAction({
+    const done = await logoutAllClientAction({
       onPending: setBusy,
       onError: setError,
     })
+    // On success the page navigates away; on failure the panel closes so the
+    // error above the button is what the person sees and they can retry.
+    if (!done) setConfirming(false)
   }
 
   return (
     <Card>
-      <SectionTitle caption="คุกกี้ session ที่ลงชื่อไว้สำหรับอุปกรณ์นี้">Sessions</SectionTitle>
-      <div className="flex items-center gap-2 text-xs"><Monitor size={16} aria-hidden /> อุปกรณ์นี้ · {active ? 'session กำลังใช้งาน' : 'ไม่มี session ใช้งาน'}</div>
+      <SectionTitle caption="การเข้าสู่ระบบที่ยังใช้งานอยู่บนอุปกรณ์นี้">Sessions</SectionTitle>
+      <div className="flex items-center gap-2 text-xs"><Monitor size={16} aria-hidden /> อุปกรณ์นี้ · {active ? 'กำลังเข้าสู่ระบบอยู่' : 'ไม่ได้เข้าสู่ระบบ'}</div>
       {error ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-xs text-red-800" role="alert">{error}</p> : null}
-      <LogoutAllButton busy={busy} onClick={logoutEverywhere} />
+      {confirming
+        ? <LogoutAllConfirmPanel busy={busy} onConfirm={logoutEverywhere} onCancel={() => setConfirming(false)} />
+        : <LogoutAllButton busy={busy} onClick={() => { setError(''); setConfirming(true) }} />}
     </Card>
   )
 }

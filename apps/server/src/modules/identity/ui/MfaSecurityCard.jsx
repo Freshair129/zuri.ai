@@ -100,7 +100,7 @@ export default function MfaSecurityCard() {
   return (
     <Card className="md:col-span-2">
       <SectionTitle caption="ตัวช่วยยืนยันตัวตนสำหรับการเขียนข้อมูลสำคัญ">Security & MFA</SectionTitle>
-      <p className="mb-3 text-xs text-muted">ตั้งค่า Authenticator เพื่อยืนยันการบันทึก Provider key และการกระทำที่มีความเสี่ยงสูง</p>
+      <p className="mb-3 text-xs text-muted">ตั้งค่าแอป Authenticator เพื่อยืนยันตัวตนอีกชั้นก่อนบันทึกคีย์เชื่อมต่อบริการ AI และการกระทำที่มีความเสี่ยงสูง</p>
       {error ? <p className="mb-3 rounded-lg bg-red-50 p-3 text-xs text-red-800" role="alert">{error}</p> : null}
       {notice ? <p className="mb-3 rounded-lg bg-emerald-50 p-3 text-xs text-emerald-800" role="status">{notice}</p> : null}
 
@@ -137,10 +137,10 @@ export default function MfaSecurityCard() {
             <ShieldCheck size={18} className={activeFactors.length ? 'text-emerald-700' : 'text-muted'} aria-hidden />
             <div>
               <p className="text-sm font-semibold">{activeFactors.length ? 'Authenticator เปิดใช้งานแล้ว' : 'ยังไม่ได้ตั้งค่า Authenticator'}</p>
-              <p className="mt-1 text-xs text-muted">{activeFactors.length ? `${activeFactors.length} factor พร้อมใช้สำหรับ session step-up` : 'ต้องเปิดใช้งานก่อนจึงจะบันทึก Provider key ได้'}</p>
+              <p className="mt-1 text-xs text-muted">{activeFactors.length ? `มี ${activeFactors.length} อุปกรณ์ยืนยันตัวตนพร้อมใช้งาน` : 'ต้องเปิดใช้งานก่อนจึงจะบันทึกคีย์เชื่อมต่อบริการ AI ได้'}</p>
             </div>
           </div>
-          {activeFactors.length ? <ul className="mt-3 space-y-1 text-xs text-muted">{activeFactors.map((factor) => <li key={factor.id}>• {factor.label || 'Authenticator App'} · Active</li>)}</ul> : null}
+          {activeFactors.length ? <ul className="mt-3 space-y-1 text-xs text-muted">{activeFactors.map((factor) => <li key={factor.id}>• {factor.label || 'Authenticator App'} · เปิดใช้งานอยู่</li>)}</ul> : null}
           {hasPendingFactor ? <p className="mt-3 text-xs text-muted">มีการตั้งค่าที่ค้างอยู่ การเริ่มใหม่จะสร้าง QR ชุดใหม่และแทนที่รายการค้างเดิม</p> : null}
           <button type="button" className="btn btn-primary mt-3" onClick={startEnrollment} disabled={busy}>{busy ? 'กำลังสร้าง QR…' : activeFactors.length ? 'เพิ่ม Authenticator' : 'ตั้งค่า Authenticator'}</button>
         </>

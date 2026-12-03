@@ -30,7 +30,7 @@ test.describe('FR-041/042 Business-first shell', () => {
 
   test('Business Overview shows strategy and Business-owned Projects, not Group cards', async ({ page }) => {
     await chooseBusiness(page)
-    await expect(page.getByRole('heading', { name: 'Business 01 — Command Center' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Business 01 — ภาพรวมธุรกิจ' })).toBeVisible()
     await expect(page.getByTestId('business-strategy')).toBeVisible()
     await expect(page.getByTestId('strategy-horizon-short')).toBeVisible()
     await expect(page.getByTestId('strategy-horizon-medium')).toBeVisible()

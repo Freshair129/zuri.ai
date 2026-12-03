@@ -15,6 +15,8 @@ describe('FR-066 Waiting Room presentation', () => {
     expect(page).toContain('data.profile.displayName')
     expect(page).toContain('data.profile.email')
     expect(page).toContain('data.profile.phone')
+    // Display-only grouping; the stored value is never rewritten.
+    expect(page).toContain('formatThaiPhoneForDisplay(data.profile.phone)')
     expect(page).toContain('โปรไฟล์ของผู้รอ')
     expect(page).not.toContain('/api/people')
   })
@@ -22,5 +24,11 @@ describe('FR-066 Waiting Room presentation', () => {
   it('offers an explicit route back to Home', () => {
     expect(page).toMatch(/<Link[^>]+href="\/"[^>]*>/)
     expect(page).toContain('กลับหน้าแรก')
+  })
+
+  it('explains a failed invite in Thai and keeps the raw code out of the headline', () => {
+    expect(page).toContain('describeOnboardingError(err)')
+    expect(page).toContain('OnboardingErrorNote')
+    expect(page).not.toMatch(/ใช้รหัสเชิญไม่สำเร็จ: \$\{/)
   })
 })

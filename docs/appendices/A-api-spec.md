@@ -1,5 +1,7 @@
 # Appendix A — API Specification
 
+Version diff 1.130.0b to 1.131.0b (2026-12-03; author Claude): add `GET /api/docs/reference`, a dependency-free HTML rendering of the `/api/docs` OpenAPI document (`?lang=th` for Thai), behind the same access rule (loopback, session or Enterprise API key). `/api/docs` now carries real request/response contracts for 32 customer-facing operations (health, auth, viewer/profile, onboarding, workspaces, projects, workstreams and work items, product SKUs, customer consent, LINE OA accounts) generated from the handlers' Zod schemas and `enums.js`; the other operations stay route-inventory entries. Inventory moves from 376 to 377 Next route handlers and from 380 paths / 496 operations to 381 / 497 in this appendix's counting; the OpenAPI test counts 378 paths and 494 operations.
+
 Version diff 1.129.0b to 1.130.0b (2026-11-13; author Codex): expose the FR-195 AccessInvite service through four session-bound, CSRF-protected HTTP operations. Inventory moves from 375 to 379 Next route handlers and from 376 paths / 492 operations to 380 paths / 496 operations. The existing `/api/workspace-invites` routes remain unchanged.
 
 Version diff 1.128.0b to 1.129.0b (2026-11-13; author Codex): add strict count-only `dry_run` handling to the CRM message-retention and archive-expiry routes and enable all four retention calls in the worker's `--dry-run` sequence. Dry-run responses omit archive manifest identifiers; the real CRM response may include manifest metadata in `countsByClass`. No route or `api-spec-counts` marker change; no schedule or production run is evidenced.
@@ -241,7 +243,13 @@ a memory turn whose appended text differs from the committed answer.
 
 The active route inventory removes `/api/agent/heartbeat`, `/api/agent/line-asset-handoff`, `/api/agent/line-delivery`, `/api/agent/line-webhook`, `/api/assets/evidence/{id}/extraction-job`, all `/api/edge/pairing/*` and `/api/edge/extraction-jobs/*` paths, `/api/platform/edge-devices/credentials*`, `/api/platform/harness-pairing/*`, `/api/platform/harness-devices*`, and `/api/platform/programme-usage-reports/whoami`. These are 20 paths and 23 operations. Any later endpoint details for these routes are historical contract records only, not current handlers. Existing device, pairing, extraction-job, harness and usage-report rows remain stored; no migration or cleanup is included. The native signed `/api/line-oa/accounts/[id]/webhook` ingress and write-only PRP model-provider key flow remain active.
 
-<!-- api-spec-counts: route_handlers=376 -->
+### Unknown API paths (FR-044)
+
+| Method | Path | Success | Failure |
+|---|---|---|---|
+| GET, POST, PUT, PATCH, DELETE, OPTIONS | `/api/unknown-route` | none — internal fallback target | `404 { error: 'Not found', code: 'NOT_FOUND' }`, `Cache-Control: no-store`. `next.config.js` rewrites any `/api/*` request that no handler claims to this route; not a client-facing endpoint |
+
+<!-- api-spec-counts: route_handlers=378 -->
 ### CRM legal-hold compatibility (FR-245 / ADR-093 D6)
 
 POST `/api/crm/customers/[customerId]/legal-hold` preserves the approved CRM
@@ -1320,6 +1328,7 @@ acceptance is claimed.
 | POST | `/api/import/xlsx` | อัปโหลด workbook → envelope → dry-run รายแถว (FR-018) |
 | GET | `/api/import/template` | generate Excel template จาก Zod schema (FR-018) |
 | GET | `/api/docs` | OpenAPI 3 spec generated from the live Zod schemas (FR-019) |
+| GET | `/api/docs/reference` | FR-019: readable HTML rendering of the same OpenAPI document — no script, no external asset; `?lang=th` for Thai labels. Same access rule as `/api/docs` (exact loopback host, or a session, or an Enterprise API access key); `403`/`401` refusals are the JSON bodies `/api/docs` returns. `Cache-Control: no-store` |
 | GET | `/api/resolve?system=&value=` | external ID → internal id via ExternalRef; 404 unmapped, 410 dangling (FR-019) |
 | POST | `/api/mcp` | MCP JSON-RPC transport for `initialize`, `notifications/initialized`, `tools/list`, and `tools/call`; resolves the trusted request viewer before any session or tool operation; requires `Mcp-Session-Id` after initialization; exposes `project_manager.plan_dry_run`, `project_manager.plan_commit`, scoped `project_manager.work_read`, and authorized `project_manager.work_status_update`, plus the separate `data_pipeline.*` run/document/event/monitor/replay namespace (FR-069/FR-071) |
 | GET | `/api/health` | FR-142: deployment liveness probe (ADR-058). No session required; runs one trivial `SELECT 1` against the configured database and answers `{status:'ok', db:'ok', uptimeSeconds, dbLatencyMs, checkedAt}` (200) or `{status:'degraded', db:'unreachable', …}` (503), `cache-control: no-store`. Never carries an error message, host or credential (SEC-009). Docker Compose polls it to mark `web` healthy and to start ngrok after it |

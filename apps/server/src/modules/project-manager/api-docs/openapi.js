@@ -25,6 +25,7 @@ import { AUTH_SESSION_COOKIE } from '@/modules/identity/auth-service'
 import { zApiWriteCsrfToken, zApiWriteCsrfError } from '@/modules/identity/api-write-csrf'
 import { knowledgeReplayInput } from '@/modules/knowledge/knowledge-replay-contract'
 import { zAgentMissionSubmission } from '../application/agent-mission-intake'
+import { CUSTOMER_SURFACE_KEYS, CUSTOMER_SURFACE_TAGS, registerCustomerSurface } from './customer-surface'
 
 // @req FR-019 — OpenAPI 3 generated FROM the Zod schemas that actually run at
 // request time, so the integration docs cannot drift from validation.
@@ -324,7 +325,9 @@ export const CURRENT_API_ROUTE_INVENTORY = [
   ['/api/market/translations', ['POST']],
   // ADR-108 D4 draft — private market-core.v1 façade for the Market service.
   ['/api/internal/market-intelligence/v1/{operation}', ['GET', 'POST']],
-  ['/api/dependencies', ['GET', 'POST']], ['/api/dependencies/{id}', ['DELETE']], ['/api/docs', ['GET']], ['/api/entry', ['GET']], ['/api/files', ['GET', 'POST']], ['/api/files/{id}', ['DELETE']],
+  ['/api/dependencies', ['GET', 'POST']], ['/api/dependencies/{id}', ['DELETE']], ['/api/docs', ['GET']],
+  // @req FR-019 — the readable, no-dependency HTML rendering of this same document.
+  ['/api/docs/reference', ['GET']], ['/api/entry', ['GET']], ['/api/files', ['GET', 'POST']], ['/api/files/{id}', ['DELETE']],
   ['/api/files/{id}/content', ['GET']], ['/api/files/{id}/relink', ['POST']], ['/api/files/{id}/reveal', ['POST']], ['/api/files/cache/rebuild', ['POST']], ['/api/files/migrate', ['POST']], ['/api/files/mounts', ['GET', 'POST']], ['/api/files/reconcile', ['POST']],
   // @req FR-292, FR-293 — inventory is discovery, never recovery activation.
   ['/api/files/{id}/recovery-operations', ['POST']],
@@ -351,7 +354,7 @@ export const CURRENT_API_ROUTE_INVENTORY = [
   ['/api/projects/{id}/execution-runs/{executionRunId}/approvals', ['GET']],
   ['/api/projects/{id}/execution-runs/{executionRunId}/approvals/{approvalRequestId}/decision', ['POST']],
   ['/api/projects/{id}/team', ['GET', 'POST', 'PATCH', 'DELETE']], ['/api/projects/{id}/teams', ['GET', 'POST', 'DELETE']], ['/api/projects/{id}/tree', ['GET']], ['/api/projects/overview', ['GET']],
-  ['/api/repositories', ['GET', 'POST']], ['/api/repositories/{id}', ['PATCH']], ['/api/repositories/link', ['POST']], ['/api/repositories/link/{id}', ['DELETE']], ['/api/resolve', ['GET']], ['/api/scope', ['GET', 'POST', 'PATCH', 'DELETE']], ['/api/auth/login', ['POST']], ['/api/auth/logout', ['POST']], ['/api/auth/logout-all', ['POST']], ['/api/auth/reset-password', ['POST']], ['/api/auth/signup', ['POST']], ['/api/onboarding/profile', ['POST']], ['/api/onboarding/state', ['GET']], ['/api/onboarding/workspaces', ['POST']], ['/api/workspace-invites', ['POST']], ['/api/workspace-invites/accept', ['POST']], ['/api/workspace-invites/{id}', ['DELETE']], ['/api/workspace-memberships', ['GET', 'DELETE']], ['/api/platform/users/password-resets', ['POST']],
+  ['/api/repositories', ['GET', 'POST']], ['/api/repositories/{id}', ['PATCH']], ['/api/repositories/link', ['POST']], ['/api/repositories/link/{id}', ['DELETE']], ['/api/resolve', ['GET']], ['/api/scope', ['GET', 'POST', 'PATCH', 'DELETE']], ['/api/auth/login', ['POST']], ['/api/auth/logout', ['POST']], ['/api/auth/logout-all', ['POST']], ['/api/auth/reset-password', ['POST']], ['/api/auth/signup', ['POST']], ['/api/onboarding/profile', ['POST']], ['/api/onboarding/state', ['GET']], ['/api/onboarding/workspaces', ['POST']], ['/api/workspace-invites', ['POST']], ['/api/workspace-invites/accept', ['POST']], ['/api/workspace-invites/{id}', ['DELETE']], ['/api/workspace-memberships', ['GET', 'DELETE']], ['/api/unknown-route', ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']], ['/api/platform/users/password-resets', ['POST']],
   // @req FR-195 — service-backed scoped invitation routes; FR-067 routes above stay unchanged.
   ['/api/access-invites', ['POST']], ['/api/access-invites/accept', ['POST']],
   ['/api/access-invites/decline', ['POST']], ['/api/access-invites/{id}', ['DELETE']],
@@ -752,6 +755,8 @@ function registerInventoryOperations(registry) {
   detailedOperations.add('post /api/integration/local-ollama/selection')
   detailedOperations.add('post /api/agent/memory-retention')
   for (const route of FEATURE_MUTATIONS) detailedOperations.add(`${route.method} ${route.path}`)
+  // The customer-facing slice is registered from customer-surface.js with real schemas.
+  for (const key of CUSTOMER_SURFACE_KEYS) detailedOperations.add(key)
   for (const [path, methods] of CURRENT_API_ROUTE_INVENTORY) {
     for (const method of methods) {
       const methodName = method.toLowerCase()
@@ -1381,6 +1386,7 @@ export function buildOpenApiDocument({ serverUrl = '/' } = {}) {
       400: json(zError, 'Invalid query or recovery body.'), 401: json(zError, 'Maintenance credential required.'),
       503: json(z.record(z.string(), z.unknown()), 'DEFERRED/PARTIAL/UNKNOWN/FAILED or unavailable; not a retention success.') },
   })
+  registerCustomerSurface(registry, { zError, json, pathParameters })
   registerInventoryOperations(registry)
 
   const generator = new OpenApiGeneratorV3(registry.definitions)
@@ -1406,6 +1412,7 @@ export function buildOpenApiDocument({ serverUrl = '/' } = {}) {
     },
     servers: [{ url: serverUrl }],
     tags: [
+      ...CUSTOMER_SURFACE_TAGS,
       { name: 'Intake', description: 'Plan envelope in, work graph out' },
       { name: 'Asset Management', description: 'Evidence-backed physical Asset intake previews' },
       { name: 'Domain view', description: 'Authorized Project Execution Domains projections' },

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ClipboardCheck, RefreshCw } from 'lucide-react'
-import { Card, DataTable, Kpi, ModuleTabs, PageHeader, SectionTitle } from '@/components/ui'
+import { Card, DataTable, Kpi, ModuleTabs, PageHeader, SectionTitle, TechnicalDetails } from '@/components/ui'
 import { COMMERCE_TABS } from '@/lib/module-tabs'
 import { useScope } from '@/context/ScopeContext'
 import { SALES_ORDER_ORIGINS } from '@/lib/validation/enums'
@@ -53,7 +53,7 @@ export default function CommerceDashboardPage() {
   return <div>
     <ModuleTabs tabs={COMMERCE_TABS} />
     <PageHeader
-      eyebrow="Commerce · FEAT-023"
+      eyebrow="การขาย"
       title="ยอดขายและการชำระเงิน"
       subtitle={`รายได้นับจากการชำระที่ตรวจสอบแล้วเท่านั้น แยกตามที่มา${business ? ` · ${business.name}` : ''}`}
       actions={<>
@@ -78,7 +78,7 @@ export default function CommerceDashboardPage() {
       </div>
       <div className="grid gap-4 xl:grid-cols-2">
         <Card>
-          <SectionTitle caption="CHAT = ออเดอร์ที่ผูกกับบทสนทนา (รายได้จากแชท / โฆษณา)">รายได้ตามที่มา</SectionTitle>
+          <SectionTitle caption="‘จากแชท’ = ออเดอร์ที่ผูกกับบทสนทนาในแชท (รายได้จากแชท / โฆษณา)">รายได้ตามที่มา</SectionTitle>
           <DataTable columns={[{ key: 'origin', label: 'ที่มา', render: (r) => ORIGIN_LABEL[r.origin] || r.origin }, { key: 'net', label: 'สุทธิ', render: (r) => baht(r.net) }]}
             rows={SALES_ORDER_ORIGINS.map((origin) => ({ origin, net: revenue.byOrigin[origin] ?? 0 }))} rowKey={(r) => r.origin} />
         </Card>
@@ -88,5 +88,14 @@ export default function CommerceDashboardPage() {
         </Card>
       </div>
     </>}
+
+    <TechnicalDetails
+      className="mt-4"
+      items={[
+        ['ฟีเจอร์', 'Commerce · FEAT-023 (FR-163, FR-166)'],
+        ['ค่าที่มาของออเดอร์', 'CHAT · WALK_IN · ONLINE'],
+        ['การคำนวณ', 'รายได้นับจาก verified payments สุทธิ verified refunds คำนวณใหม่ที่ server ทุกครั้งที่โหลด'],
+      ]}
+    />
   </div>
 }

@@ -45,9 +45,9 @@ test.describe('FR-077 Project Inventory', () => {
   test('missing Project shows a recoverable error state', async ({ page }) => {
     await chooseBusiness(page)
     await page.goto('/projects/does-not-exist/inventory')
-    const errorAlert = page.locator('div[role="alert"]').filter({ hasText: 'Project not found' })
-    await expect(errorAlert).toContainText('Project not found')
-    await expect(errorAlert).toContainText('not present in the current scope')
+    const errorAlert = page.locator('div[role="alert"]').filter({ hasText: 'ไม่พบโปรเจกต์ที่ต้องการ' })
+    await expect(errorAlert).toContainText('ไม่พบโปรเจกต์ที่ต้องการ')
+    await expect(errorAlert).toContainText('ไม่ได้อยู่ในธุรกิจที่คุณเลือก')
   })
 
   test('limit=1 exposes partial/truncated metadata instead of silently shortening the response', async ({ page }) => {

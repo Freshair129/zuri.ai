@@ -1,6 +1,7 @@
 'use client'
 
 import { Suspense, useState } from 'react'
+import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 
 // @req FR-044 — token redemption is an entry surface: it renders before any
@@ -92,6 +93,21 @@ function ResetPasswordForm() {
         <p className="mt-2 text-sm leading-6 text-muted">
           ใช้รหัสรีเซ็ตที่ได้รับจากเจ้าของทีมหรือผู้ดูแลระบบ รหัสใช้ได้ครั้งเดียวและมีอายุ 1 ชั่วโมง
         </p>
+        {/* How reset works TODAY, said plainly (FR-104): there is no mail
+            transport, so nothing is emailed and a sign-up address is never
+            verified. A person who lands here without a code needs to know that
+            the code comes from a human, not from their inbox. */}
+        <div className="mt-4 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] p-3 text-xs leading-5" data-testid="reset-how-it-works">
+          <p className="font-semibold">วิธีขอรีเซ็ตรหัสผ่าน</p>
+          <ol className="mt-1 list-decimal space-y-0.5 pl-4 text-muted">
+            <li>ติดต่อเจ้าของทีมหรือผู้ดูแลระบบของคุณ (เช่น ทาง LINE หรือเจอกันโดยตรง) เพื่อขอรหัสรีเซ็ต</li>
+            <li>นำรหัสที่ได้มากรอกในช่องด้านล่าง แล้วตั้งรหัสผ่านใหม่</li>
+          </ol>
+          <p className="mt-2 text-muted">
+            ตอนนี้ระบบยังไม่ส่งอีเมลรีเซ็ตรหัสผ่าน และไม่มีการยืนยันอีเมลตอนสมัคร
+            จึงไม่มีอีเมลหรือลิงก์ส่งไปที่กล่องจดหมายของคุณ
+          </p>
+        </div>
       </div>
 
       <form onSubmit={submit} className="mt-6 space-y-4">
@@ -145,6 +161,12 @@ function ResetPasswordForm() {
           {submitting ? 'กำลังตั้งรหัสผ่าน…' : 'ตั้งรหัสผ่านใหม่'}
         </button>
       </form>
+
+      <p className="mt-5 text-center text-xs">
+        <Link href="/login" className="font-semibold underline-offset-2 hover:underline" style={{ color: 'var(--action-primary-active)' }}>
+          กลับไปหน้าเข้าสู่ระบบ
+        </Link>
+      </p>
     </>
   )
 }

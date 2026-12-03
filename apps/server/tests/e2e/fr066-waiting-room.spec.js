@@ -31,7 +31,8 @@ test.describe('FR-066 Waiting Room identity', () => {
     await expect(page.getByRole('heading', { name: 'โปรไฟล์ของผู้รอ' })).toBeVisible()
     await expect(page.getByText('อาหวัง ทดสอบ', { exact: true })).toBeVisible()
     await expect(page.getByText(email, { exact: true })).toBeVisible()
-    await expect(page.getByText('0812345678', { exact: true })).toBeVisible()
+    // Display-only grouping: the stored value stays as typed.
+    await expect(page.getByText('081-234-5678', { exact: true })).toBeVisible()
 
     const home = page.getByRole('link', { name: 'กลับหน้าแรก' })
     await expect(home).toHaveAttribute('href', '/')
@@ -82,7 +83,7 @@ test.describe('FR-066 Waiting Room identity', () => {
     await openBusiness.click()
 
     await expect(page).toHaveURL(/\/overview$/)
-    await expect(page.getByRole('heading', { name: `${businessName} — Command Center` })).toBeVisible()
+    await expect(page.getByRole('heading', { name: `${businessName} — ภาพรวมธุรกิจ` })).toBeVisible()
     expect(mainDocumentNavigations).toBe(documentNavigationsAfterSignup)
   })
 })
