@@ -25,7 +25,7 @@ test.describe('FR-044 entry to BusinessShell', () => {
 
     await loginAsOwner(page)
     await expect(page).toHaveURL(/\/businesses$/)
-    await expect(page.getByRole('heading', { name: 'Choose a Business' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'ธุรกิจของคุณ' })).toBeVisible()
     await expect(page.getByRole('button', { name: /Open Business Business 01/i })).toBeVisible()
     await expect(page.getByRole('navigation', { name: 'Domains' })).toHaveCount(0)
   })
@@ -36,12 +36,12 @@ test.describe('FR-044 entry to BusinessShell', () => {
     await expect(page).toHaveURL(/\/login$/)
     await loginAsOwner(page)
     await expect(page).toHaveURL(/\/businesses$/)
-    await expect(page.getByRole('heading', { name: 'Choose a Business' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'ธุรกิจของคุณ' })).toBeVisible()
 
     await page.getByRole('button', { name: /Open Business Business 01/i }).click()
     await expect(page).toHaveURL(/\/overview$/)
     await expect(page.getByRole('navigation', { name: 'Domains' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: /Business 01.*Command Center/ })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Business 01.*ภาพรวมธุรกิจ/ })).toBeVisible()
     // FR-060 — the landing sidebar is Business Home's, a single Dashboard entry.
     await expect(page.locator('aside').getByRole('link', { name: 'Dashboard' })).toHaveCount(1)
     await expect(page.locator('aside').getByRole('link', { name: 'Overview' })).toHaveCount(0)
@@ -57,6 +57,6 @@ test.describe('FR-044 entry to BusinessShell', () => {
     await expect(page.locator('nav[aria-label="Breadcrumb"]').getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/overview')
     await page.getByRole('link', { name: 'Select Business from Organization' }).click()
     await expect(page).toHaveURL(/\/businesses$/)
-    await expect(page.getByRole('heading', { name: 'Choose a Business' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'ธุรกิจของคุณ' })).toBeVisible()
   })
 })

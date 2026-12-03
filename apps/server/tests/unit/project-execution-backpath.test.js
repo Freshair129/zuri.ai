@@ -82,9 +82,9 @@ describe('project-scoped execution mode: back-path', () => {
   })
 
   it('names the destination by project code instead of a bare "Back"', () => {
-    expect(executionView).toContain("const projectLabel = project?.code || project?.name || null")
+    expect(executionView).toContain("const projectLabel = project?.name || project?.code || null")
     expect(executionView).toContain('`Back to project ${projectLabel} workstreams`')
-    expect(executionView).toContain('{projectLabel || \'Project\'}')
+    expect(executionView).toContain('{projectLabel || \'โปรเจกต์\'}')
   })
 
   it('gives the terse crumb an accessible name and hides its decorative glyphs', () => {
@@ -94,7 +94,7 @@ describe('project-scoped execution mode: back-path', () => {
   })
 
   it('sends an empty project scope back to its project, not to the portfolio list', () => {
-    expect(executionView).toContain('Back to {project.data?.code || \'project\'}')
+    expect(executionView).toContain('กลับไป {project.data?.name || \'โปรเจกต์\'}')
   })
 })
 

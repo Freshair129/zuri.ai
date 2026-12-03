@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { ErrorState } from '@/components/ui'
+import ProjectNotFound from '@/components/layouts/ProjectNotFound'
 import { useScope } from '@/context/ScopeContext'
 import { useFetch, LoadingCard } from '@/modules/project-manager/components/useApi'
 import { resolveBusinessShellDecision } from '@/lib/business-shell-guard'
@@ -16,7 +17,7 @@ import { SESSION_UNAVAILABLE_DETAIL_TH, SESSION_UNAVAILABLE_TITLE_TH } from '@/l
 // @tested tests/unit/business-shell-guard.test.js, tests/unit/entry-routing-boundary.test.js, tests/unit/viewer-failure.test.js
 
 function Redirecting({ destination }) {
-  return <LoadingCard label={`Redirecting to ${destination}`} />
+  return <LoadingCard label="กำลังพาไปยังหน้าที่ถูกต้อง…" />
 }
 
 export default function BusinessShellGuard({ children }) {
@@ -54,7 +55,7 @@ export default function BusinessShellGuard({ children }) {
   }
   if (decision.redirect) return <Redirecting destination={decision.redirect} />
   if (decision.state === 'NOT_FOUND') {
-    return <ErrorState title="Project not found" detail="The requested Project is not present in the current scope." />
+    return <ProjectNotFound />
   }
   if (decision.state !== 'READY') return <LoadingCard />
 

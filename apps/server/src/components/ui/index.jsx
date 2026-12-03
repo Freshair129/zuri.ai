@@ -6,6 +6,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { STATUS_LABELS_TH } from '@/lib/presentation/labels-th'
 
 /**
  * @req FR-170 — a sub-domain module with more than one page renders them as
@@ -144,9 +145,12 @@ const STATUS_PILL = {
 
 export function StatusPill({ status, label }) {
   const cls = STATUS_PILL[status] || 'pill-planned'
-  // Text label means color is never the sole status indicator. `label` lets an
-  // owner-facing page show plain Thai while the stored status key stays unchanged.
-  return <span className={`pill ${cls}`}>{label ?? String(status || '').replace(/_/g, ' ')}</span>
+  // Text label means color is never the sole status indicator. An explicit `label` lets an
+  // owner-facing page show its own plain Thai; otherwise Project Manager statuses show their
+  // Thai label (presentation only — the stored value is untouched) and any other domain's
+  // status keeps its own text.
+  const text = label ?? (STATUS_LABELS_TH[status] || String(status || '').replace(/_/g, ' '))
+  return <span className={`pill ${cls}`}>{text}</span>
 }
 
 export function ProgressBar({ percent, tone, label }) {

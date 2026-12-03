@@ -13,13 +13,21 @@ import {
   BUSINESS_KPI_DIRECTIONS,
 } from '@/lib/validation/enums'
 import { api } from './useApi'
+import { PERSPECTIVE_LABELS_TH } from '@/lib/presentation/labels-th'
+import { formatDateTh } from '@/lib/presentation/format-th'
 
-const PERSPECTIVE_LABELS = {
-  FINANCIAL: 'Financial',
-  CUSTOMER: 'Customer',
-  INTERNAL_PROCESS: 'Internal Process',
-  LEARNING_GROWTH: 'Learning & Growth',
+// Perspective names are owner-facing copy: the Thai map is shared with the
+// attention queue. The dialogs below still use the enum value for the field.
+const PERSPECTIVE_LABELS = PERSPECTIVE_LABELS_TH
+
+const RESULT_STATUS_LABEL_TH = {
+  OK: 'ตามเป้า',
+  WARN: 'ควรจับตา',
+  BAD: 'หลุดเป้า',
+  NO_SIGNAL: 'ยังไม่มีข้อมูล',
 }
+const DIRECTION_LABEL_TH = { UP: 'ยิ่งมากยิ่งดี', DOWN: 'ยิ่งน้อยยิ่งดี' }
+const CADENCE_LABEL_TH = { WEEKLY: 'รายสัปดาห์', MONTHLY: 'รายเดือน', QUARTERLY: 'รายไตรมาส', YEARLY: 'รายปี' }
 
 const RESULT_STATUS_PILL = {
   OK: 'pill-active',
@@ -111,14 +119,14 @@ function formatValue(value) {
   if (value === null || value === undefined || value === '') return '—'
   const number = Number(value)
   return Number.isFinite(number)
-    ? new Intl.NumberFormat(undefined, { maximumFractionDigits: 4 }).format(number)
+    ? new Intl.NumberFormat('th-TH', { maximumFractionDigits: 4 }).format(number)
     : String(value)
 }
 
 function formatObservedAt(value) {
   if (!value) return null
   const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleString()
+  return Number.isNaN(date.getTime()) ? String(value) : formatDateTh(date, { withTime: true })
 }
 
 function resultStatusFor(kpi) {
@@ -130,7 +138,8 @@ function resultStatusFor(kpi) {
 
 function StatusBadge({ status }) {
   const pill = RESULT_STATUS_PILL[status] || 'pill-planned'
-  return <span className={`pill ${pill}`} aria-label={`KPI status: ${status.replace(/_/g, ' ')}`}>{status.replace(/_/g, ' ')}</span>
+  const label = RESULT_STATUS_LABEL_TH[status] || status.replace(/_/g, ' ')
+  return <span className={`pill ${pill}`} aria-label={`สถานะตัวชี้วัด: ${label}`}>{label}</span>
 }
 
 function groupedPerspectives(kpiGroups) {
@@ -154,46 +163,46 @@ function KpiRow({ kpi, canManage, onEdit, onObserve, onArchive }) {
         <div className="min-w-0">
           <h4 className="text-xs font-bold">{kpi.name}</h4>
           <p className="mt-0.5 text-[10px] text-muted">
-            {kpi.direction === 'UP' ? 'Higher is better' : kpi.direction === 'DOWN' ? 'Lower is better' : kpi.direction || 'Direction unavailable'}
-            {' · '}{kpi.cadence ? kpi.cadence.replace(/_/g, ' ').toLowerCase() : 'Cadence unavailable'}
+            {DIRECTION_LABEL_TH[kpi.direction] || kpi.direction || 'ไม่ระบุทิศทาง'}
+            {' · '}{CADENCE_LABEL_TH[kpi.cadence] || 'ไม่ระบุรอบเวลา'}
           </p>
         </div>
         <StatusBadge status={status} />
       </div>
 
       <Kpi
-        label="Current"
+        label="ค่าปัจจุบัน"
         value={observation ? `${formatValue(observation.value)}${unit}` : '—'}
-        meta={observedAt ? `Observed ${observedAt}` : 'No observation yet'}
+        meta={observedAt ? `วัดเมื่อ ${observedAt}` : 'ยังไม่มีการบันทึกค่า'}
         tone={RESULT_STATUS_TONE[status]}
       />
 
       <dl className="grid grid-cols-2 gap-2">
         <div className="rounded-lg bg-[var(--surface-muted)] p-2">
-          <dt className="text-[9px] font-semibold text-muted">Target</dt>
+          <dt className="text-[9px] font-semibold text-muted">เป้าหมาย</dt>
           <dd className="mt-0.5 text-xs font-bold">{formatValue(kpi.target)}{unit}</dd>
         </div>
         <div className="rounded-lg bg-[var(--surface-muted)] p-2">
-          <dt className="text-[9px] font-semibold text-muted">Warning threshold</dt>
+          <dt className="text-[9px] font-semibold text-muted">เกณฑ์เตือน</dt>
           <dd className="mt-0.5 text-xs font-bold">{kpi.warningThreshold === null || kpi.warningThreshold === undefined ? '—' : `${formatValue(kpi.warningThreshold)}${unit}`}</dd>
         </div>
       </dl>
 
       {!observation && (
         <p className="mt-2 text-[10px] text-muted" role="status">
-          NO_SIGNAL · Record an observation to show measured status.
+          บันทึกค่าที่วัดได้ เพื่อให้แสดงสถานะ
         </p>
       )}
       {canManage && (
         <div className="mt-2 flex flex-wrap gap-2">
-          <button type="button" className="btn px-2 py-1 text-[10px]" onClick={() => onEdit(kpi)} aria-label={`Edit ${kpi.name}`}>
-            <Pencil size={11} className="mr-1 inline" aria-hidden /> Edit KPI
+          <button type="button" className="btn px-2 py-1 text-[10px]" onClick={() => onEdit(kpi)} aria-label={`แก้ไข ${kpi.name}`}>
+            <Pencil size={11} className="mr-1 inline" aria-hidden /> แก้ไข
           </button>
-          <button type="button" className="btn px-2 py-1 text-[10px]" onClick={() => onObserve(kpi)} aria-label={`Record observation for ${kpi.name}`}>
-            <Activity size={11} className="mr-1 inline" aria-hidden /> Record observation
+          <button type="button" className="btn px-2 py-1 text-[10px]" onClick={() => onObserve(kpi)} aria-label={`บันทึกค่าของ ${kpi.name}`}>
+            <Activity size={11} className="mr-1 inline" aria-hidden /> บันทึกค่า
           </button>
-          <button type="button" className="btn px-2 py-1 text-[10px]" onClick={() => onArchive(kpi)} aria-label={`Archive ${kpi.name}`}>
-            <Archive size={11} className="mr-1 inline" aria-hidden /> Archive KPI
+          <button type="button" className="btn px-2 py-1 text-[10px]" onClick={() => onArchive(kpi)} aria-label={`เก็บถาวร ${kpi.name}`}>
+            <Archive size={11} className="mr-1 inline" aria-hidden /> เก็บถาวร
           </button>
         </div>
       )}
@@ -349,7 +358,7 @@ export default function BusinessKpiScorecard({ businessId, kpiGroups, canManage 
   const hasKpis = groups.some((group) => group.kpis.length > 0)
 
   const archiveKpi = async (kpi) => {
-    if (!window.confirm(`Archive KPI “${kpi.name}”? Existing observations will be retained.`)) return
+    if (!window.confirm(`เก็บถาวรตัวชี้วัด “${kpi.name}” ใช่หรือไม่? ค่าที่เคยบันทึกไว้ยังอยู่`)) return
     setArchiveError(null)
     try {
       await api(`/api/business/kpis/${encodeURIComponent(kpi.id)}`, {
@@ -365,28 +374,28 @@ export default function BusinessKpiScorecard({ businessId, kpiGroups, canManage 
   return (
     <Card className="mb-4" data-testid="business-kpi-scorecard">
       <div className="mb-3 flex items-start justify-between gap-3">
-        <SectionTitle caption="Ongoing Business measures, separate from composite health">Business KPI scorecard</SectionTitle>
+        <SectionTitle caption="ตัวชี้วัดธุรกิจที่ติดตามต่อเนื่อง แยกจากคะแนนสุขภาพธุรกิจ">ตัวชี้วัดธุรกิจ</SectionTitle>
         {canManage && !loading && !error && (
           <button type="button" className="btn px-2 py-1 text-[11px]" onClick={() => setCreating(true)}>
-            <Plus size={12} className="mr-1 inline" aria-hidden /> Add KPI
+            <Plus size={12} className="mr-1 inline" aria-hidden /> เพิ่มตัวชี้วัด
           </button>
         )}
       </div>
-      {loading && <p className="text-xs text-muted" role="status">Loading Business KPIs…</p>}
+      {loading && <p className="text-xs text-muted" role="status">กำลังโหลดตัวชี้วัด…</p>}
       {!loading && error && <ErrorState detail={error} retry={retry} />}
       {!loading && !error && (
         <div className="space-y-4">
           {archiveError ? errorMessage(archiveError) : null}
           {!hasKpis && (
             <p className="rounded-lg border border-dashed border-[var(--border)] px-3 py-2 text-[10px] text-muted" role="status">
-              No Business KPIs yet. No signal is available until KPIs and their observations are recorded.
+              ยังไม่มีตัวชี้วัดธุรกิจ จะแสดงสถานะเมื่อมีการเพิ่มตัวชี้วัดและบันทึกค่า
             </p>
           )}
           {groups.map((group) => (
             <section key={group.perspective} aria-labelledby={`business-kpi-group-${group.perspective}`}>
               <h3 id={`business-kpi-group-${group.perspective}`} className="mb-2 text-[11px] font-bold text-muted">{group.label}</h3>
               {group.kpis.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-[var(--border)] px-3 py-2 text-[10px] text-muted">No KPI in this perspective yet.</p>
+                <p className="rounded-lg border border-dashed border-[var(--border)] px-3 py-2 text-[10px] text-muted">ยังไม่มีตัวชี้วัดในด้านนี้</p>
               ) : (
                 <div className="grid gap-2 md:grid-cols-2">
                   {group.kpis.map((kpi) => (

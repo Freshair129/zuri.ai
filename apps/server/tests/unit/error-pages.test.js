@@ -33,6 +33,20 @@ describe('custom error pages', () => {
   })
 })
 
+describe('unknown Project id', () => {
+  it('renders the styled Thai not-found page with navigation, outside the PM shell', () => {
+    const src = read('src/components/layouts/ProjectNotFound.jsx')
+    expect(src).toMatch(THAI)
+    expect(src).toContain('href="/projects"')
+    expect(src).toContain('href="/overview"')
+    expect(src).toContain('EntryShell')
+    expect(src).not.toContain('Project not found')
+    const guard = read('src/components/layouts/BusinessShellGuard.jsx')
+    expect(guard).toContain('<ProjectNotFound />')
+    expect(guard).not.toContain('not present in the current scope')
+  })
+})
+
 describe('shell copy', () => {
   it('root layout is Thai and has no internal branding', () => {
     const src = read('src/app/layout.jsx')

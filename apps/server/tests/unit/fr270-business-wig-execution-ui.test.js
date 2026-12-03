@@ -16,9 +16,9 @@ describe('FR-270 Business WIG execution UI', () => {
 
   it('provides controls for WIG/lag selection, lead measure corrections, weekly commitments, completion and session steps', () => {
     for (const text of [
-      'Set as WIG', 'Save lag', 'lead-measures', 'Record correction',
-      'weekly-commitments', 'Commitment completed: ${row.title}', 'Weekly WIG session',
-      'business/wig-sessions/steps', 'last five weeks',
+      'ตั้งเป็นเป้าหมายสำคัญ', 'บันทึกตัวชี้วัด', 'lead-measures', 'บันทึกค่า',
+      'weekly-commitments', 'ทำตามคำมั่นแล้ว: ${row.title}', 'ประชุมติดตามเป้าหมายประจำสัปดาห์',
+      'business/wig-sessions/steps', '5 สัปดาห์ล่าสุด',
     ]) {
       // Some labels are composed in JSX; assert the concrete request/behavior
       // token that backs the user-visible control.
@@ -30,8 +30,8 @@ describe('FR-270 Business WIG execution UI', () => {
 
   it('assigns commitments from the direct active Business member DTO, and never asks the People domain for a wider roster', () => {
     expect(component).toContain('const directMembers = execution?.commitmentPeople || []')
-    expect(component).toContain('Choose a Business member')
-    expect(component).toContain('No active direct Business members are available for assignment.')
+    expect(component).toContain('เลือกสมาชิกของธุรกิจ')
+    expect(component).toContain('ยังไม่มีสมาชิกของธุรกิจที่มอบหมายงานได้')
     expect(component).not.toContain('/api/people')
   })
 })

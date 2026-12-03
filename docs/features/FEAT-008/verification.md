@@ -24,6 +24,8 @@ status: generated
 - [apps/server/src/components/layouts/Topbar.jsx](../../../apps/server/src/components/layouts/Topbar.jsx) — `implements` (`annotation`)
 - [apps/server/src/config/domains.js](../../../apps/server/src/config/domains.js) — `implements` (`annotation`)
 - [apps/server/src/config/modules.js](../../../apps/server/src/config/modules.js) — `implements` (`annotation`)
+- [apps/server/src/lib/presentation/format-th.js](../../../apps/server/src/lib/presentation/format-th.js) — `implements` (`annotation`)
+- [apps/server/src/lib/presentation/labels-th.js](../../../apps/server/src/lib/presentation/labels-th.js) — `implements` (`annotation`)
 - [apps/server/src/lib/validation/enums.js](../../../apps/server/src/lib/validation/enums.js) — `implements` (`annotation`)
 - [apps/server/src/modules/project-manager/application/projects-dashboard-read-model.js](../../../apps/server/src/modules/project-manager/application/projects-dashboard-read-model.js) — `implements` (`annotation`)
 
@@ -48,6 +50,8 @@ status: generated
 - [apps/server/tests/unit/marketing-navigation.test.js](../../../apps/server/tests/unit/marketing-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/plan-schema.test.js](../../../apps/server/tests/unit/plan-schema.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/platform-control-entry-link.test.js](../../../apps/server/tests/unit/platform-control-entry-link.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/presentation-format-th.test.js](../../../apps/server/tests/unit/presentation-format-th.test.js) — `verifies` (`test-reference`)
+- [apps/server/tests/unit/presentation-labels-th.test.js](../../../apps/server/tests/unit/presentation-labels-th.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/procurement-routes.test.js](../../../apps/server/tests/unit/procurement-routes.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/project-list-contract.test.js](../../../apps/server/tests/unit/project-list-contract.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/projects-dashboard-read-model.test.js](../../../apps/server/tests/unit/projects-dashboard-read-model.test.js) — `verifies` (`test-reference`)

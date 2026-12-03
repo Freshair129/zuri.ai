@@ -21,7 +21,7 @@ test.describe('FR-046 production-shaped entry boundary', () => {
     await loginAsOwner(page)
     expect(new URL(page.url()).pathname).toBe('/businesses')
     await page.goto('/businesses')
-    await expect(page.getByRole('heading', { name: 'Choose a Business' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'ธุรกิจของคุณ' })).toBeVisible()
   })
 
   test('fails closed without a session and enters through the owner session', async ({ page }) => {
@@ -36,7 +36,7 @@ test.describe('FR-046 production-shaped entry boundary', () => {
     page.on('request', (request) => entryRequests.push(new URL(request.url()).pathname))
     await loginAsOwner(page)
     await expect(page).toHaveURL(/\/businesses$/)
-    await expect(page.getByRole('heading', { name: 'Choose a Business' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'ธุรกิจของคุณ' })).toBeVisible()
 
     expect(entryRequests).toContain('/api/entry')
     expect(entryRequests).not.toContain('/api/viewer')

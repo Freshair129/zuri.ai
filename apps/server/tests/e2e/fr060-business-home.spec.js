@@ -17,16 +17,16 @@ test.describe('FR-060 Business Home', () => {
     // The slot itself: first in the domain bar, and this page belongs to it.
     const bar = page.getByRole('navigation', { name: 'Domains' })
     await expect(bar.getByRole('link', { name: 'Business Home' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: /Business 01 — Command Center/ })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Business 01 — ภาพรวมธุรกิจ/ })).toBeVisible()
 
-    await expect(page.getByRole('heading', { name: 'Zuri briefing' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Business health' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Attention queue' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'สรุปจาก Zuri' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'สุขภาพธุรกิจ' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'เรื่องที่ต้องดูแล' })).toBeVisible()
 
     // Match coverage to the actual rendered domain rows and numeric signals.
     // Registry-to-read-model parity is checked by Vitest, which can load the
     // ESM icon registry; Playwright must not import that UI module in CommonJS.
-    const healthCard = page.locator('.card').filter({ has: page.getByRole('heading', { name: 'Business health', exact: true }) })
+    const healthCard = page.locator('.card').filter({ has: page.getByRole('heading', { name: 'สุขภาพธุรกิจ', exact: true }) })
     const rows = healthCard.locator('.grid > div')
     const scores = await rows.locator(':scope > div > span:last-child').allTextContents()
     const total = await rows.count()
@@ -34,7 +34,7 @@ test.describe('FR-060 Business Home', () => {
     expect(total).toBeGreaterThan(0)
     expect(measured).toBeGreaterThan(0)
     expect(measured).toBeLessThanOrEqual(total)
-    await expect(page.getByText(new RegExp(`across ${measured} of ${total} domains`)).first()).toBeVisible()
+    await expect(page.getByText(new RegExp(`${measured} จาก ${total} ด้าน`)).first()).toBeVisible()
 
     await page.screenshot({ path: 'output/playwright/fr060-business-home.png', fullPage: true })
   })
