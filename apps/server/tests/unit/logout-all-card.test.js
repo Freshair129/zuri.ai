@@ -15,7 +15,7 @@ describe('LogoutAllCard', () => {
   it('renders the session status and Thai logout-all action', () => {
     const html = renderToStaticMarkup(createElement(LogoutAllCard, { active: true }))
 
-    expect(html).toContain('Sessions')
+    expect(html).toContain('เซสชันที่ใช้งานอยู่')
     expect(html).toContain('อุปกรณ์นี้')
     expect(html).toContain('ออกจากระบบทุกอุปกรณ์')
     expect(html).toContain('type="button"')

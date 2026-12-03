@@ -195,9 +195,9 @@ describe('FR-154 / FR-155 Inventory route and persistence contract', () => {
     // list is only on screen while SCM is selected and the old collision with a
     // Project's own Inventory section tab (FR-077) cannot happen. Inventory
     // owns the existing locations, transfers and stocktake surface.
-    expect(domains[0]).toMatchObject({ label: 'Inventory', basePath: '/inventory' })
+    expect(domains[0]).toMatchObject({ label: 'สินค้าคงคลัง', basePath: '/inventory' })
     expect(domains[0].soon).not.toBe(true)
-    expect(domains[0].sub[0]).toMatchObject({ label: 'Dashboard', path: '/inventory' })
+    expect(domains[0].sub[0]).toMatchObject({ label: 'ภาพรวม', path: '/inventory' })
     expect(domainForPath('/inventory').key).toBe('inventory')
     expect(VIEWER_DOMAINS).toContain('inventory')
     expect(isDomainVisible('inventory', ['inventory'])).toBe(true)

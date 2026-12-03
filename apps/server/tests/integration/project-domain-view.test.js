@@ -261,7 +261,7 @@ describe('FR-251 Project Execution Domains', () => {
     expect(body.domains.map(({ domainId }) => domainId)).toEqual(['DOM-COMMERCE', 'DOM-CRM'])
     expect(body.domains[0]).toMatchObject({
       domainId: 'DOM-COMMERCE',
-      label: 'Order Management',
+      label: 'จัดการคำสั่งซื้อ',
       mappingState: 'MAPPED',
       ownership: { primaryWorkstreamCount: 1, supportingWorkstreamCount: 0, technicalOwnerIds: ['TD-PROJECT-MANAGER'] },
       work: { uniqueWorkCount: 1, workstreamCount: 1 },
@@ -275,7 +275,7 @@ describe('FR-251 Project Execution Domains', () => {
     })
     expect(body.domains[1]).toMatchObject({
       domainId: 'DOM-CRM',
-      label: 'Customer',
+      label: 'ลูกค้า',
       ownership: { primaryWorkstreamCount: 0, supportingWorkstreamCount: 1, technicalOwnerIds: ['TD-PROJECT-MANAGER'] },
       work: { uniqueWorkCount: 1, workstreamCount: 1 },
     })

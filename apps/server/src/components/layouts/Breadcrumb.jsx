@@ -31,7 +31,7 @@ export default function Breadcrumb() {
     crumbs.push({ label: view.allLabel, href: shellRoot, switcher: true })
   }
   if (displayTenant) {
-    crumbs.push({ label: displayTenant.name, eyebrow: 'Organization' })
+    crumbs.push({ label: displayTenant.name, eyebrow: 'องค์กร' })
   }
   if (displayBusiness) {
     crumbs.push({ label: displayBusiness.name, eyebrow: 'Business' })

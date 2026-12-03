@@ -109,9 +109,9 @@ describe('FR-164 / FR-165 procurement route and persistence contract', () => {
   it('the Procurement slot is live with a Dashboard and a Purchase Orders page, reachable by Membership grant', () => {
     const procurement = DOMAINS.find((domain) => domain.key === 'procurement')
     expect(procurement.soon).not.toBe(true)
-    expect(procurement.label).toBe('Procurement')
-    expect(procurement.sub[0]).toMatchObject({ label: 'Dashboard', path: '/procurement' })
-    expect(procurement.sub.find((item) => item.path === '/procurement/purchase-orders')).toMatchObject({ label: 'Purchase Orders' })
+    expect(procurement.label).toBe('จัดซื้อ')
+    expect(procurement.sub[0]).toMatchObject({ label: 'ภาพรวม', path: '/procurement' })
+    expect(procurement.sub.find((item) => item.path === '/procurement/purchase-orders')).toMatchObject({ label: 'ใบสั่งซื้อ' })
     expect(domainForPath('/procurement/purchase-orders').key).toBe('procurement')
     expect(VIEWER_DOMAINS).toContain('procurement')
     expect(isDomainVisible('procurement', ['inventory'])).toBe(false)

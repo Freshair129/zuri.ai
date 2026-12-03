@@ -34,7 +34,7 @@ import {
 export const modules = {
   projectManager: {
     key: 'projectManager',
-    label: 'Projects & Work',
+    label: 'โปรเจกต์และงาน',
     icon: BriefcaseBusiness,
     // @req FR-060 — Development bases at its own resource list. `/overview`
     // became the Business Home Dashboard, a cross-domain surface, so it is
@@ -47,7 +47,7 @@ export const modules = {
       // a stale copy of a nav list is exactly the thing that makes the next
       // reader trust the wrong one. `LayoutDashboard` mirrors the registry too:
       // `BriefcaseBusiness` stays the Development *domain* mark above.
-      { label: 'Dashboard', path: '/projects', icon: LayoutDashboard },
+      { label: 'ภาพรวม', path: '/projects', icon: LayoutDashboard },
       { label: 'All Work', path: '/work', icon: ListChecks },
       { label: 'Execution', path: '/execution', icon: Rocket },
       { label: 'Timeline', path: '/timeline', icon: GanttChartSquare },

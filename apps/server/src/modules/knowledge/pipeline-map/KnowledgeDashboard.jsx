@@ -36,7 +36,7 @@ export default function KnowledgeDashboard({ map }) {
           <div className="flex flex-wrap gap-2 mt-2">
             <Link href="/knowledge/console" className="btn btn-primary inline-flex">เปิดคลังความรู้</Link>
             <Link href="/knowledge/documents" className="btn inline-flex items-center gap-1.5 text-xs">
-              <UploadCloud size={13} /> อัพโหลดเอกสาร
+              <UploadCloud size={13} /> อัปโหลดเอกสาร
             </Link>
           </div>
         </Card>

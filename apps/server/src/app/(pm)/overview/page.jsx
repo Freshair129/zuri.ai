@@ -26,7 +26,7 @@ import { Pencil, Plus, Link2 } from 'lucide-react'
 import { PageHeader, Card, Kpi, SectionTitle, StatusPill, ProgressBar, EmptyState, ErrorState } from '@/components/ui'
 import { MODE_LABELS, SLUG_BY_MODE } from '@/lib/validation/enums'
 import { modeLabelTh, domainLabelTh } from '@/lib/presentation/labels-th'
-import { formatDateTh } from '@/lib/presentation/format-th'
+import { formatDateTh, formatNumberTh } from '@/lib/presentation/format-th'
 import { useScope } from '@/context/ScopeContext'
 import { useFetch, LoadingCard } from '@/modules/project-manager/components/useApi'
 import BusinessKpiScorecard from '@/modules/project-manager/components/BusinessKpiScorecard'
@@ -232,7 +232,7 @@ function StrategyCard({ strategy, loading, error, reload, businessId, isOwner, p
                                   <div className="flex-1"><ProgressBar percent={kr.progress} label={`ความคืบหน้า ${kr.title}`} /></div>
                                   <span className="text-[9px] font-bold">{kr.progress}%</span>
                                 </div>
-                                <p className="mt-0.5 text-[9px] text-muted">{kr.current} / {kr.target} {kr.unit}</p>
+                                <p className="mt-0.5 text-[9px] text-muted">{formatNumberTh(kr.current)} / {formatNumberTh(kr.target)} {kr.unit}</p>
                                 {isOwner && (
                                   <div className="mt-1.5 flex gap-1.5">
                                     <button

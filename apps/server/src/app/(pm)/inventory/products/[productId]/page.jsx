@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { ArrowLeft, RefreshCw } from 'lucide-react'
 import { Card, DataTable, Kpi, ModuleTabs, PageHeader, SectionTitle } from '@/components/ui'
+import { unitLabelTh } from '@/lib/presentation/labels-th'
 import { useScope } from '@/context/ScopeContext'
 import { INVENTORY_TABS } from '@/lib/module-tabs'
 import {
@@ -228,7 +229,7 @@ export default function InventoryProductPage() {
     {message && <p role="status" className="mb-3 text-sm" style={{ color: 'var(--success)' }}>{message}</p>}
 
     {product && <div className="mb-4 grid gap-3 md:grid-cols-5">
-      <Kpi label="คงเหลือ" value={product.onHand === null ? '—' : `${product.onHand} ${product.unit}`} meta={product.onHand === null ? 'ไม่มี ledger' : 'คำนวณจาก ledger'} />
+      <Kpi label="คงเหลือ" value={product.onHand === null ? '—' : `${product.onHand} ${unitLabelTh(product.unit)}`} meta={product.onHand === null ? 'ไม่มี ledger' : 'คำนวณจาก ledger'} />
       <Kpi label="ต้นทุนเฉลี่ยถ่วงน้ำหนัก" value={product.costing?.weightedAverageLandedCostSatang != null ? `${(product.costing.weightedAverageLandedCostSatang / 100).toFixed(2)} ฿` : '—'} meta={product.costing?.lastReceiptCostSatang != null ? `ล่าสุด ${(product.costing.lastReceiptCostSatang / 100).toFixed(2)} ฿` : 'ยังไม่มีต้นทุนรับเข้า'} />
       <Kpi label="การระบุหน่วย" value={product.stockPolicy === 'TRACKED' ? (MODE_LABEL[product.trackingMode] || product.trackingMode) : '—'} meta={`หน่วยฐาน ${product.unit}`} />
       <Kpi label="รหัสที่ใช้งาน" value={identifiers.filter((r) => r.status === 'ACTIVE').length} meta="บาร์โค้ด / รหัสคู่ค้า" />

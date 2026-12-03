@@ -8176,7 +8176,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 29
+          "testCount": 30
         },
         {
           "id": "FR-087",
@@ -11303,7 +11303,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 29
+          "testCount": 30
         },
         {
           "id": "FR-087",
@@ -11400,6 +11400,7 @@
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/scope-view-context.test.js",
         "apps/server/tests/unit/sign-out.test.js",
+        "apps/server/tests/unit/thai-nav-labels.test.js",
         "apps/server/tests/unit/topbar-no-dropdown.test.js"
       ]
     },
@@ -23280,7 +23281,7 @@
       "title": "UI ที่เพิ่มหรือแก้ใน V2 ใช้ semantic/component token, มี state contract และผ่าน WCAG 2.2 AA baseline; V1 module ที่ lift ยังคง parity…",
       "status": "verified",
       "codeCount": 29,
-      "testCount": 34,
+      "testCount": 35,
       "domains": [
         "knowledge",
         "platform-control",

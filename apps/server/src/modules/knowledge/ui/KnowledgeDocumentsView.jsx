@@ -123,7 +123,7 @@ export default function KnowledgeDocumentsView({ initialTab = 'intake' }) {
         <PageHeader
           eyebrow="ฐานความรู้"
           title="เอกสารความรู้"
-          subtitle="อัพโหลดเอกสารข้อความ (Text/Markdown) ของธุรกิจ เพื่อให้ระบบนำไปใช้ตอบลูกค้า"
+          subtitle="อัปโหลดเอกสารข้อความ (Text/Markdown) ของธุรกิจ เพื่อให้ระบบนำไปใช้ตอบลูกค้า"
         />
         <EmptyState
           title="กรุณาเลือก Business"
@@ -138,7 +138,7 @@ export default function KnowledgeDocumentsView({ initialTab = 'intake' }) {
       <PageHeader
         eyebrow="ฐานความรู้"
         title="เอกสารความรู้"
-        subtitle={`อัพโหลด นำเข้า และจัดการเอกสารข้อความ (Text/Markdown) ของ ${businessName}`}
+        subtitle={`อัปโหลด นำเข้า และจัดการเอกสารข้อความ (Text/Markdown) ของ ${businessName}`}
         actions={
           <div className="flex items-center gap-2">
             <span className="rounded-full bg-[var(--brand-tint)] px-3 py-1 text-xs font-semibold text-[var(--brand-dark)]">
@@ -197,7 +197,7 @@ export default function KnowledgeDocumentsView({ initialTab = 'intake' }) {
           onClick={() => setActiveTab('intake')}
           data-testid="tab-intake"
         >
-          <UploadCloud size={15} /> อัพโหลดและเพิ่มเอกสาร (Intake)
+          <UploadCloud size={15} /> อัปโหลดและเพิ่มเอกสาร (Intake)
         </button>
         <button
           type="button"
@@ -463,7 +463,7 @@ function IntakeTabPanel({ businessId, businessFiles, onSuccess, onError }) {
           onClick={() => setUploadMode('file')}
           data-testid="mode-file"
         >
-          <UploadCloud size={14} className="mr-1 inline" /> อัพโหลดไฟล์ (.md / .txt)
+          <UploadCloud size={14} className="mr-1 inline" /> อัปโหลดไฟล์ (.md / .txt)
         </button>
         <button
           type="button"
@@ -487,7 +487,7 @@ function IntakeTabPanel({ businessId, businessFiles, onSuccess, onError }) {
       {uploadMode === 'file' && (
         <Card className="space-y-4">
           <SectionTitle caption="รองรับเอกสารข้อความ UTF-8 (.md, .markdown, .txt) ขนาดไม่เกิน 1 MiB">
-            อัพโหลดเอกสารเข้าสู่ระบบความรู้
+            อัปโหลดเอกสารเข้าสู่ระบบความรู้
           </SectionTitle>
 
           {/* Dropzone */}
@@ -693,7 +693,7 @@ function IntakeTabPanel({ businessId, businessFiles, onSuccess, onError }) {
       {/* Mode 3: Existing FileAssets Intake */}
       {uploadMode === 'asset' && (
         <Card className="space-y-3">
-          <SectionTitle caption="เลือกไฟล์ Text/Markdown หรือ structured catalog (.json) ที่เคยอัพโหลดไว้ในระบบ File Manager เพื่อนำเข้าคลังความรู้">
+          <SectionTitle caption="เลือกไฟล์ Text/Markdown หรือ structured catalog (.json) ที่เคยอัปโหลดไว้ในระบบ File Manager เพื่อนำเข้าคลังความรู้">
             ไฟล์ในระบบของ Business นี้
           </SectionTitle>
 

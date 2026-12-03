@@ -59,7 +59,7 @@ describe('Project Manager hierarchical navigation boundary', () => {
     expect(workTabs).toContain('PM_WORK_VIEWS.map')
     expect(workTabs).toContain('view.suffix')
     expect(workTabs).toContain('{v.label}')
-    expect(workTabs).not.toContain("label: 'Import'")
+    expect(workTabs).not.toContain("label: 'นำเข้าข้อมูล'")
   })
 
   it('keeps the Project-local module bars separate from the Work view row', () => {
@@ -81,7 +81,7 @@ describe('Project Manager hierarchical navigation boundary', () => {
     expect(projectTabs).not.toContain('aria-label="Project sections"')
     expect(projectTabs).not.toContain('const TABS = [')
     expect(projectTabs).not.toContain('const PLANNED = [')
-    expect(projectTabs).not.toContain("label: 'Import'")
+    expect(projectTabs).not.toContain("label: 'นำเข้าข้อมูล'")
     expect(projectTabs).not.toContain("key: 'import'")
   })
 
@@ -89,7 +89,7 @@ describe('Project Manager hierarchical navigation boundary', () => {
     const projectManagement = PM_MODULES.find((module) => module.id === 'module.project-management')
     const resources = PM_MODULES.find((module) => module.id === 'module.resource-coordination')
     const deliveryDesign = PM_MODULES.find((module) => module.id === 'module.delivery-design')
-    expect(projectManagement.projectTabs.map((tab) => tab.label)).toEqual(['Project Overview', 'Inventory'])
+    expect(projectManagement.projectTabs.map((tab) => tab.label)).toEqual(['ภาพรวมโปรเจกต์', 'สินค้าคงคลัง'])
     expect(resources.projectTabs.map((tab) => tab.label)).toEqual(['Team', 'Files', 'Repositories'])
     expect(deliveryDesign.projectTabs).toEqual([
       { id: 'dd.domains', label: 'Execution Domains', suffix: '/domain-view', readOnly: true },
@@ -110,7 +110,7 @@ describe('Project Manager hierarchical navigation boundary', () => {
   it('renders the one PM-owned Import action with a current cue and Project return path', () => {
     expect(PM_SHARED_ACTIONS.importPlan).toMatchObject({
       id: 'pm.import',
-      label: 'Import plan',
+      label: 'นำเข้าแผนงาน',
       ownerModuleId: 'module.project-management',
       suffix: '/import',
       returnSuffix: '',

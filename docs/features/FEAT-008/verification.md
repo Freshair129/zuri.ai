@@ -59,6 +59,7 @@ status: generated
 - [apps/server/tests/unit/scm-group-navigation.test.js](../../../apps/server/tests/unit/scm-group-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/scope-view-context.test.js](../../../apps/server/tests/unit/scope-view-context.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/sign-out.test.js](../../../apps/server/tests/unit/sign-out.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/thai-nav-labels.test.js](../../../apps/server/tests/unit/thai-nav-labels.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/topbar-no-dropdown.test.js](../../../apps/server/tests/unit/topbar-no-dropdown.test.js) — `verifies` (`test-reference`)
 
 ## [ZAI:FR-087](requirements/FR-087.md)

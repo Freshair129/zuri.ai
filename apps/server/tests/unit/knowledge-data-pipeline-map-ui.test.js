@@ -21,12 +21,12 @@ const map = getDataPipelineMap()
 describe('FR-214 Knowledge (GKS) slot', () => {
   it('is a flat grantable domain with its own Dashboard, owning /knowledge/**, in no group', () => {
     const knowledge = DOMAINS.find((d) => d.key === 'knowledge')
-    expect(knowledge).toMatchObject({ label: 'Knowledge (GKS)', basePath: '/knowledge' })
+    expect(knowledge).toMatchObject({ label: 'ฐานความรู้', basePath: '/knowledge' })
     expect(knowledge.sub.map((item) => [item.label, item.path])).toEqual([
-      ['Dashboard', '/knowledge'],
+      ['ภาพรวม', '/knowledge'],
       // @req FR-254 — the Knowledge Console is a second surface in the same slot.
-      ['Knowledge console', '/knowledge/console'],
-      ['Documents', '/knowledge/documents'],
+      ['คอนโซลความรู้', '/knowledge/console'],
+      ['เอกสาร', '/knowledge/documents'],
       ['Data Pipeline Map', '/knowledge/data-pipeline'],
       // @req FR-236 — the LINE FAQ candidate review surface (ADR-090 D6).
       ['LINE FAQ candidates', '/knowledge/candidates'],

@@ -46,6 +46,14 @@ export function formatDateRangeTh(start, end) {
   return EMPTY
 }
 
+/** Plain number with thousands separators: formatNumberTh(150000) -> "150,000". Non-numeric input is returned as typed. */
+export function formatNumberTh(value) {
+  if (value == null || value === '') return EMPTY
+  const n = Number(value)
+  if (!Number.isFinite(n)) return String(value)
+  return n.toLocaleString('en-US', { maximumFractionDigits: 2 })
+}
+
 /**
  * Baht with thousands separators: formatMoneyTh(63000) -> "฿63,000".
  * Whole amounts drop the satang; fractional amounts keep two decimals.

@@ -31,7 +31,7 @@ describe('MfaSecurityCard', () => {
     const html = renderToStaticMarkup(createElement(MfaSecurityCard))
 
     expect(h.fetched).toEqual(['/api/auth/mfa/factors'])
-    expect(html).toContain('Security &amp; MFA')
+    expect(html).toContain('ความปลอดภัยและ MFA')
     expect(html).toContain('ตั้งค่า Authenticator')
     expect(html).not.toContain('otpauth://')
     expect(html).not.toContain('secret')

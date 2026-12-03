@@ -8,6 +8,7 @@ import { Card, DataTable, Kpi, ModuleTabs, PageHeader, SectionTitle, TechnicalDe
 import { useScope } from '@/context/ScopeContext'
 import { INVENTORY_TABS } from '@/lib/module-tabs'
 import { INVENTORY_MOVEMENT_KINDS, INVENTORY_STOCK_POLICIES, INVENTORY_TRACKING_MODES } from '@/lib/validation/enums'
+import { unitLabelTh } from '@/lib/presentation/labels-th'
 import { baseQuantityPreview, unitsFor } from '@/modules/inventory/ui/sku-console'
 
 // @req FR-154 — the Inventory dashboard (คลังสินค้า): the Business's SKUs with
@@ -161,7 +162,7 @@ export default function InventoryPage() {
       ...(moveProduct && moveUnit && moveUnit !== moveProduct.unit ? { unit: moveUnit } : {}),
       ...(move.lotCode ? { lotCode: move.lotCode } : {}), ...(serialNos.length ? { serialNos } : {}), ...(move.reference ? { reference: move.reference } : {}),
     })
-    const inUnit = row.unitConversion ? ` (${Math.abs(row.unitConversion.quantityInUnit)} ${row.unitConversion.unit})` : ''
+    const inUnit = row.unitConversion ? ` (${Math.abs(row.unitConversion.quantityInUnit)} ${unitLabelTh(row.unitConversion.unit)})` : ''
     return `${KIND_LABEL[row.kind]} ${Math.abs(row.quantity)} หน่วย${inUnit} · คงเหลือ ${row.onHandBefore} → ${row.onHandAfter}`
   }, resetMove)
 
@@ -185,7 +186,7 @@ export default function InventoryPage() {
     { key: 'stockPolicy', label: 'นโยบายสต๊อก', render: (r) => POLICY_LABEL[r.stockPolicy] || r.stockPolicy },
     { key: 'status', label: 'สถานะ', render: (r) => <span style={{ color: r.status === 'PHASE_OUT' ? 'var(--warning)' : 'inherit' }}>{STATUS_LABEL[r.status] || r.status}</span> },
     { key: 'trackingMode', label: 'การระบุหน่วย', render: (r) => r.stockPolicy === 'TRACKED' ? (MODE_LABEL[r.trackingMode] || r.trackingMode) : '—' },
-    { key: 'onHand', label: 'คงเหลือ', render: (r) => r.onHand === null ? <span className="text-muted">—</span> : <span style={{ color: r.belowSafetyStock ? 'var(--danger)' : 'inherit' }}>{r.onHand} {r.unit}</span> },
+    { key: 'onHand', label: 'คงเหลือ', render: (r) => r.onHand === null ? <span className="text-muted">—</span> : <span style={{ color: r.belowSafetyStock ? 'var(--danger)' : 'inherit' }}>{r.onHand} {unitLabelTh(r.unit)}</span> },
     { key: 'safetyStock', label: 'สต๊อกขั้นต่ำ', render: (r) => r.stockPolicy === 'TRACKED' ? r.safetyStock : '—' },
   ]
 

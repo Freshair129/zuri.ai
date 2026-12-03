@@ -39,10 +39,10 @@ describe('CRM groups the customer-facing domains without becoming one', () => {
     expect(domainForPath('/market').key).toBe('market')
   })
 
-  it('relabels the leaf that used to read "CRM" so the group and the leaf never collide', () => {
+  it('relabels the leaf that used to read "ลูกค้าสัมพันธ์" so the group and the leaf never collide', () => {
     // ADR-071 D2 — the same relabel class as ADR-069 D4 (Inventory/Warehouse).
-    expect(DOMAINS.find((domain) => domain.key === 'customer').label).toBe('Customer')
-    expect(crm().label).toBe('CRM')
+    expect(DOMAINS.find((domain) => domain.key === 'customer').label).toBe('ลูกค้า')
+    expect(crm().label).toBe('ลูกค้าสัมพันธ์')
   })
 
   it('stands in the bar once, beside SCM, where its first child used to be', () => {
@@ -71,14 +71,14 @@ describe('CRM groups the customer-facing domains without becoming one', () => {
         '/customer/sales-tasks',
         '/market',
       ])
-      expect([...new Set(sidebar.sub.map((item) => item.group))]).toEqual(['Customer', 'Market Intelligence'])
+      expect([...new Set(sidebar.sub.map((item) => item.group))]).toEqual(['ลูกค้า', 'ข้อมูลตลาด'])
       // Every domain's first sub-entry is named Dashboard, so a flattened
       // group would carry two links of that name. Each child's is renamed to
       // the child — only the Dashboard entry, not Inbox or Sales Tasks.
       const labels = sidebar.sub.map((item) => item.label)
       expect(new Set(labels).size, `duplicate sidebar labels: ${labels.join(', ')}`).toBe(labels.length)
-      expect(labels).not.toContain('Dashboard')
-      expect(labels).toEqual(['Customer', 'Inbox', 'Sales Tasks', 'Market Intelligence'])
+      expect(labels).not.toContain('ภาพรวม')
+      expect(labels).toEqual(['ลูกค้า', 'กล่องข้อความ', 'งานติดตามลูกค้า', 'ข้อมูลตลาด'])
     }
   })
 

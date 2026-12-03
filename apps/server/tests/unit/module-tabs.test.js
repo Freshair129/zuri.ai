@@ -32,8 +32,8 @@ describe("ModuleTabs — the in-canvas view switcher", () => {
     expect(html).toContain('href="/procurement"')
     expect(html).toContain('href="/procurement/purchase-orders"')
     expect(html).toContain('href="/procurement/cost-sheets"')
-    expect(html).toContain('Dashboard')
-    expect(html).toContain('Purchase Orders')
+    expect(html).toContain('ภาพรวม')
+    expect(html).toContain('ใบสั่งซื้อ')
     expect(html).toContain('Cost Sheets')
   })
 
@@ -65,6 +65,6 @@ describe("ModuleTabs — the in-canvas view switcher", () => {
     const html = renderToStaticMarkup(createElement(ModuleTabs, { tabs: INVENTORY_TABS }))
     const recipesLink = html.match(/<a href="\/inventory\/recipes"[^>]*>/)[0]
     expect(recipesLink).toContain('aria-current="page"')
-    expect(html).toContain('Recipes')
+    expect(html).toContain('สูตรการผลิต')
   })
 })

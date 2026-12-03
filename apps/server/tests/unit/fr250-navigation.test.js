@@ -19,7 +19,7 @@ import {
 } from '@/modules/project-manager/navigation'
 
 const MODULE_LABELS = [
-  'Project Management',
+  'การจัดการโปรเจกต์',
   'Work Management',
   'Delivery Design',
   'Resource Coordination',
@@ -106,8 +106,8 @@ describe('FR-250 Projects & Work navigation registry', () => {
     const deliveryDesign = PM_MODULES.find((module) => module.id === 'module.delivery-design')
 
     expect(projectManagement.projectTabs).toEqual([
-      { id: 'pm.project-overview', label: 'Project Overview', suffix: '' },
-      { id: 'pm.inventory', label: 'Inventory', suffix: '/inventory', readOnly: true },
+      { id: 'pm.project-overview', label: 'ภาพรวมโปรเจกต์', suffix: '' },
+      { id: 'pm.inventory', label: 'สินค้าคงคลัง', suffix: '/inventory', readOnly: true },
     ])
     expect(resources.projectTabs.map((tab) => tab.id)).toEqual([
       'rc.team',
@@ -138,7 +138,7 @@ describe('FR-250 Projects & Work navigation registry', () => {
     expect(PM_SHARED_ACTIONS).toEqual({
       importPlan: {
         id: 'pm.import',
-        label: 'Import plan',
+        label: 'นำเข้าแผนงาน',
         ownerModuleId: 'module.project-management',
         suffix: '/import',
         returnSuffix: '',

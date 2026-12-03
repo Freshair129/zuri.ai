@@ -77,10 +77,10 @@ function developmentHealth(projects, now) {
   const score = Math.max(0, Math.min(100, 100 - penalty))
 
   const signal = overdueGates.length
-    ? `${overdueGates.length} required gate${overdueGates.length > 1 ? 's' : ''} overdue`
+    ? `ด่านตรวจที่ต้องผ่านเลยกำหนด ${overdueGates.length} ด่าน`
     : openGates.length
-      ? `${openGates.length} required gate${openGates.length > 1 ? 's' : ''} open`
-      : `${all.length} project${all.length > 1 ? 's' : ''} on track`
+      ? `ด่านตรวจที่ต้องผ่านยังเปิดอยู่ ${openGates.length} ด่าน`
+      : `${all.length} โปรเจกต์ดำเนินการตามแผน`
 
   return { score, signal }
 }

@@ -84,7 +84,7 @@ export default function ProjectTabs({ projectId, activeModule, authorizedProject
               >
                 <Icon size={15} aria-hidden />
                 {tab.label}
-                {tab.readOnly && <span className="text-[10px] font-medium text-[var(--muted)]">Read only</span>}
+                {tab.readOnly && <span className="text-[10px] font-medium text-[var(--muted)]">อ่านอย่างเดียว</span>}
               </Link>
             )
           })}

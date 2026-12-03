@@ -22,7 +22,7 @@ describe('Breadcrumb scope switcher', () => {
     expect(breadcrumb).toContain('scope.currentTenant')
     expect(breadcrumb).toContain('scope.currentBusiness')
     expect(breadcrumb).toContain("eyebrow: 'Group'")
-    expect(breadcrumb).toContain("eyebrow: 'Organization'")
+    expect(breadcrumb).toContain("eyebrow: 'องค์กร'")
     expect(breadcrumb).toContain("eyebrow: 'Business'")
   })
 

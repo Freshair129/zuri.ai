@@ -49,9 +49,9 @@ describe('FR-146 account route contract', () => {
   it('exposes the implemented LINE OA console while preserving domain grant enforcement', () => {
     const slot = DOMAINS.find((domain) => domain.key === 'line-oa')
     expect(slot).toBeTruthy()
-    expect(slot.label).toBe('LINE OA Studio')
+    expect(slot.label).toBe('สตูดิโอ LINE OA')
     expect(slot.soon).not.toBe(true)
-    expect(slot.sub[0]).toMatchObject({ label: 'Dashboard', path: '/line-oa' })
+    expect(slot.sub[0]).toMatchObject({ label: 'ภาพรวม', path: '/line-oa' })
     expect(domainForPath('/line-oa').key).toBe('line-oa')
     // FR-061: the key must be in the registry for a Membership grant to carry it.
     expect(VIEWER_DOMAINS).toContain('line-oa')

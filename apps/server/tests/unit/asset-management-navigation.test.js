@@ -9,9 +9,9 @@ describe('Asset Management domain registry', () => {
   it('registers one live assets domain with Dashboard first', () => {
     const domains = DOMAINS.filter((domain) => domain.key === 'assets')
     expect(domains).toHaveLength(1)
-    expect(domains[0]).toMatchObject({ label: 'Asset Management', basePath: '/assets' })
+    expect(domains[0]).toMatchObject({ label: 'จัดการทรัพย์สิน', basePath: '/assets' })
     expect(domains[0].soon).not.toBe(true)
-    expect(domains[0].sub[0]).toMatchObject({ label: 'Dashboard', path: '/assets' })
+    expect(domains[0].sub[0]).toMatchObject({ label: 'ภาพรวม', path: '/assets' })
   })
 
   it('maps every assets deep link to the Asset domain', () => {

@@ -20,6 +20,8 @@ import { businessHasCapability } from '@/lib/business-capabilities'
 // @req FR-039 — Business-bound ERP domains use display labels without changing route keys.
 // @spec SDD-018, ADR-011
 // @tested tests/unit/domain-navigation.test.js
+export const DASHBOARD_LABEL = 'ภาพรวม'
+
 // V2 domain registry (SITEMAP-V2-DOMAIN-NAV.md). Tier 2 = domains (the bar under the
 // topbar); Tier 3 = each domain's sub-domains (the left sidebar). The FIRST sub-domain
 // of every operational domain is its `Dashboard` entry — uniformly so since ADR-036 D1
@@ -38,8 +40,8 @@ export const DOMAINS = [
     // `projects` must still be able to land somewhere after choosing a
     // Business; gating this slot on domainKeysJson would hand them a Business
     // they can enter and no page to enter it at.
-    key: 'business-home', label: 'Business Home', icon: Home, basePath: '/overview', alwaysVisible: true,
-    sub: [{ label: 'Dashboard', path: '/overview', icon: LayoutDashboard }],
+    key: 'business-home', label: 'หน้าหลักธุรกิจ', icon: Home, basePath: '/overview', alwaysVisible: true,
+    sub: [{ label: 'ภาพรวม', path: '/overview', icon: LayoutDashboard }],
   },
   {
     // @req FR-166, FR-163 — the slot stops being reserved (ADR-065): sales
@@ -50,9 +52,9 @@ export const DOMAINS = [
     // module the owner's SCM row names, and this lane is the one that
     // implements it. The key stays `commerce` (AGENTS.md §18), and the charter
     // is still DOM-COMMERCE.
-    key: 'commerce', label: 'Order Management', icon: ShoppingCart, basePath: '/commerce',
+    key: 'commerce', label: 'จัดการคำสั่งซื้อ', icon: ShoppingCart, basePath: '/commerce',
     sub: [
-      { label: 'Dashboard', path: '/commerce', icon: LayoutDashboard },
+      { label: 'ภาพรวม', path: '/commerce', icon: LayoutDashboard },
       { label: 'Orders', path: '/commerce/orders', icon: ClipboardCheck },
       { label: 'สูตรคำนวณราคา', path: '/commerce/pricing-rules', icon: Calculator },
     ],
@@ -66,28 +68,28 @@ export const DOMAINS = [
     // over this domain and Market Intelligence, so the leaf and the group
     // cannot both read "CRM" (the same collision ADR-069 D4 fixed for
     // Inventory/Warehouse). The route key stays `customer` (AGENTS.md §18).
-    key: 'customer', label: 'Customer', icon: Users, soon: false,
+    key: 'customer', label: 'ลูกค้า', icon: Users, soon: false,
     sub: [
-      { label: 'Dashboard', path: '/customer', icon: LayoutDashboard },
-      { label: 'Inbox', path: '/customer/conversations', icon: MessagesSquare },
+      { label: 'ภาพรวม', path: '/customer', icon: LayoutDashboard },
+      { label: 'กล่องข้อความ', path: '/customer/conversations', icon: MessagesSquare },
       // @req FR-161 — sales tasks: the follow-ups a salesperson owes customers,
       // a CRM activity record and deliberately not a Development WorkItem
       // (ADR-064). Listed only now that its page exists.
-      { label: 'Sales Tasks', path: '/customer/sales-tasks', icon: ListChecks },
+      { label: 'งานติดตามลูกค้า', path: '/customer/sales-tasks', icon: ListChecks },
     ],
   },
   {
-    key: 'market', label: 'Market Intelligence', icon: TrendingUp, soon: false,
+    key: 'market', label: 'ข้อมูลตลาด', icon: TrendingUp, soon: false,
     sub: [
-      { label: 'Dashboard', path: '/market', icon: LayoutDashboard },
+      { label: 'ภาพรวม', path: '/market', icon: LayoutDashboard },
     ],
   },
   {
     // @req FR-159, FR-160 — expose the functional Strategy and Campaign slices under the existing growth grant.
     // @tested tests/unit/marketing-navigation.test.js
-    key: 'growth', label: 'Marketing', icon: Megaphone, soon: false,
+    key: 'growth', label: 'การตลาด', icon: Megaphone, soon: false,
     sub: [
-      { label: 'Dashboard', path: '/growth', icon: LayoutDashboard, exact: true },
+      { label: 'ภาพรวม', path: '/growth', icon: LayoutDashboard, exact: true },
       { label: 'Strategy', path: '/growth/strategy', icon: Target },
       { label: 'Campaigns', path: '/growth/campaigns', icon: Megaphone },
       // @req FR-157 — Content owns creative intent; Files/PM remain referenced owners.
@@ -101,14 +103,14 @@ export const DOMAINS = [
     // Reserved for future scope; omit its standalone bar slot without removing
     // the registry identity used by grants and domain projections.
     key: 'operations', label: 'Operations', icon: UtensilsCrossed, soon: true, hiddenFromDomainBar: true,
-    sub: [{ label: 'Dashboard', path: '/operations', icon: LayoutDashboard }],
+    sub: [{ label: 'ภาพรวม', path: '/operations', icon: LayoutDashboard }],
   },
   {
     // HR / People is a Business domain peer of Development. The internal key is
     // deliberately `people` so it does not collide with a future `/hr` module.
-    key: 'people', label: 'HR / People', icon: Users, soon: false,
+    key: 'people', label: 'ทีมงานและบุคลากร', icon: Users, soon: false,
     sub: [
-      { label: 'Dashboard', path: '/people', icon: LayoutDashboard },
+      { label: 'ภาพรวม', path: '/people', icon: LayoutDashboard },
       { label: 'People Directory', path: '/people/directory', icon: Users },
     ],
   },
@@ -120,7 +122,7 @@ export const DOMAINS = [
     // queue) and now belongs to Business Home; leaving Development rooted there
     // would have kept one page answering to two domains, which is how the two
     // surfaces would have drifted apart.
-    key: 'projects', label: 'Projects & Work', icon: BriefcaseBusiness, basePath: '/projects',
+    key: 'projects', label: 'โปรเจกต์และงาน', icon: BriefcaseBusiness, basePath: '/projects',
     // Five of these entries are the cross-project halves of views a Project also
     // carries under its Work tab (FR-005/006/007/009/064 global + project-scoped
     // split). `group` renders as a sidebar section header naming that scope —
@@ -151,7 +153,7 @@ export const DOMAINS = [
       // `BriefcaseBusiness` is Development's own icon in the domain bar above —
       // reusing it one level down printed the domain's mark twice for two
       // different things.
-      { label: 'Dashboard', path: '/projects', icon: LayoutDashboard },
+      { label: 'ภาพรวม', path: '/projects', icon: LayoutDashboard },
       { label: 'All Work', path: '/work', icon: ListChecks, group: 'All projects' },
       { label: 'Execution', path: '/execution', icon: Rocket, group: 'All projects' },
       { label: 'Timeline', path: '/timeline', icon: GanttChartSquare, group: 'All projects' },
@@ -166,18 +168,18 @@ export const DOMAINS = [
     // Membership/RBAC route key; `DOM-ASSET-MANAGEMENT` is its stable product id.
     // @spec ADR-055, SDD-078, SEC-023
     // @tested tests/unit/asset-management-navigation.test.js
-    key: 'assets', label: 'Asset Management', icon: PackageCheck, basePath: '/assets',
+    key: 'assets', label: 'จัดการทรัพย์สิน', icon: PackageCheck, basePath: '/assets',
     sub: [
-      { label: 'Dashboard', path: '/assets', icon: LayoutDashboard },
-      { label: 'Receiving & Inspection', path: '/assets/receiving', icon: ClipboardCheck },
-      { label: 'Asset Register', path: '/assets/register', icon: PackageCheck },
-      { label: 'Stocktake Scanner', path: '/assets/scanner', icon: QrCode },
+      { label: 'ภาพรวม', path: '/assets', icon: LayoutDashboard },
+      { label: 'รับของและตรวจสอบ', path: '/assets/receiving', icon: ClipboardCheck },
+      { label: 'ทะเบียนทรัพย์สิน', path: '/assets/register', icon: PackageCheck },
+      { label: 'สแกนตรวจนับ', path: '/assets/scanner', icon: QrCode },
     ],
   },
   {
-    key: 'line-oa', label: 'LINE OA Studio', icon: MessageCircle,
+    key: 'line-oa', label: 'สตูดิโอ LINE OA', icon: MessageCircle,
     sub: [
-      { label: 'Dashboard', path: '/line-oa', icon: LayoutDashboard, exact: true },
+      { label: 'ภาพรวม', path: '/line-oa', icon: LayoutDashboard, exact: true },
       { label: 'บัญชี & กลุ่ม LINE OA', path: '/line-oa/projects', icon: Layers },
       { label: 'Design Studio', path: '/line-oa/design-studio', icon: Bot },
       { label: 'Live CRM & แชทสด', path: '/line-oa/live-crm', icon: MessagesSquare },
@@ -218,19 +220,19 @@ export const DOMAINS = [
     // and reservations join the catalogue dashboard. Listed here for the
     // sidebar and mirrored by `INVENTORY_TABS` for the in-canvas tabs (FR-170),
     // from one source each, so the two cannot drift.
-    key: 'inventory', label: 'Inventory', icon: Warehouse, basePath: '/inventory',
+    key: 'inventory', label: 'สินค้าคงคลัง', icon: Warehouse, basePath: '/inventory',
     sub: [
-      { label: 'Dashboard', path: '/inventory', icon: LayoutDashboard, exact: true },
-      { label: 'Locations', path: '/inventory/locations', icon: LayoutGrid },
-      { label: 'Work Orders', path: '/inventory/work-orders', icon: ClipboardList },
+      { label: 'ภาพรวม', path: '/inventory', icon: LayoutDashboard, exact: true },
+      { label: 'สถานที่เก็บ', path: '/inventory/locations', icon: LayoutGrid },
+      { label: 'ใบสั่งงาน', path: '/inventory/work-orders', icon: ClipboardList },
       // @req FR-156 — recipe (BOM) management, mirrored by INVENTORY_TABS.
-      { label: 'Recipes', path: '/inventory/recipes', icon: ClipboardList },
-      { label: 'Reservations', path: '/inventory/reservations', icon: Bookmark },
-      { label: 'Stocktake', path: '/inventory/stocktakes', icon: ClipboardList },
+      { label: 'สูตรการผลิต', path: '/inventory/recipes', icon: ClipboardList },
+      { label: 'การจองสินค้า', path: '/inventory/reservations', icon: Bookmark },
+      { label: 'ตรวจนับสต็อก', path: '/inventory/stocktakes', icon: ClipboardList },
       // @req FR-206 — the catalogue hygiene report and the merge desk (ADR-083 D6).
-      { label: 'SKU Hygiene', path: '/inventory/hygiene', icon: ClipboardCheck },
+      { label: 'ความสะอาดของ SKU', path: '/inventory/hygiene', icon: ClipboardCheck },
       // @req FR-209 — catalogue intake: Excel / JSON preview and commit (ADR-084 D3).
-      { label: 'Import', path: '/inventory/catalog-intake', icon: PackageCheck },
+      { label: 'นำเข้าข้อมูล', path: '/inventory/catalog-intake', icon: PackageCheck },
     ],
   },
   {
@@ -252,8 +254,8 @@ export const DOMAINS = [
     // Business opted out.
     // @spec ADR-069 D3
     // @tested tests/unit/scm-group-navigation.test.js, tests/unit/business-capability-navigation.test.js
-    key: 'warehouse', label: 'Warehouse', icon: LayoutGrid, soon: true, capability: 'physicalStock',
-    sub: [{ label: 'Dashboard', path: '/warehouse', icon: LayoutDashboard }],
+    key: 'warehouse', label: 'คลังสินค้า', icon: LayoutGrid, soon: true, capability: 'physicalStock',
+    sub: [{ label: 'ภาพรวม', path: '/warehouse', icon: LayoutDashboard }],
   },
   {
     // @req FR-164, FR-165 — Procurement (`DOM-PROCUREMENT`, ADR-066): the buy
@@ -267,10 +269,10 @@ export const DOMAINS = [
     // where it is; the three lanes meet only in the ledger.
     // @spec ADR-025, SEC-001
     // @tested tests/unit/procurement-routes.test.js
-    key: 'procurement', label: 'Procurement', icon: Truck, basePath: '/procurement',
+    key: 'procurement', label: 'จัดซื้อ', icon: Truck, basePath: '/procurement',
     sub: [
-      { label: 'Dashboard', path: '/procurement', icon: LayoutDashboard },
-      { label: 'Purchase Orders', path: '/procurement/purchase-orders', icon: ClipboardList },
+      { label: 'ภาพรวม', path: '/procurement', icon: LayoutDashboard },
+      { label: 'ใบสั่งซื้อ', path: '/procurement/purchase-orders', icon: ClipboardList },
     ],
   },
   {
@@ -282,22 +284,22 @@ export const DOMAINS = [
     // Map (FR-212, FR-213) and the knowledge base console (FR-254).
     // @spec ADR-085, ADR-063 D4, FR-060, FR-061
     // @tested tests/unit/knowledge-data-pipeline-map-ui.test.js
-    key: 'knowledge', label: 'Knowledge (GKS)', icon: Waypoints, basePath: '/knowledge',
+    key: 'knowledge', label: 'ฐานความรู้', icon: Waypoints, basePath: '/knowledge',
     sub: [
-      { label: 'Dashboard', path: '/knowledge', icon: LayoutDashboard, exact: true },
+      { label: 'ภาพรวม', path: '/knowledge', icon: LayoutDashboard, exact: true },
       // @req FR-254 — source history, run evidence, corpus generations and cited query.
       // @tested tests/e2e/fr254-knowledge-console.spec.js
-      { label: 'Knowledge console', path: '/knowledge/console', icon: FolderOpen },
-      { label: 'Documents', path: '/knowledge/documents', icon: FileText },
+      { label: 'คอนโซลความรู้', path: '/knowledge/console', icon: FolderOpen },
+      { label: 'เอกสาร', path: '/knowledge/documents', icon: FileText },
       { label: 'Data Pipeline Map', path: '/knowledge/data-pipeline', icon: Workflow },
       // @req FR-236 — the review surface for LINE FAQ candidates (ADR-090 D6).
       { label: 'LINE FAQ candidates', path: '/knowledge/candidates', icon: MessagesSquare },
     ],
   },
   {
-    key: 'platform', label: 'Platform', icon: ServerCog,
+    key: 'platform', label: 'ระบบแพลตฟอร์ม', icon: ServerCog,
     sub: [
-      { label: 'Dashboard', path: '/settings', icon: LayoutDashboard },
+      { label: 'ภาพรวม', path: '/settings', icon: LayoutDashboard },
       // @req FR-124 — an additional Platform sub-domain, deliberately not a new
       // top-level domain and not a replacement for the Dashboard slot above it.
       { label: 'Product Readiness', path: '/platform/product-readiness', icon: Gauge },
@@ -340,14 +342,14 @@ export const DOMAINS = [
 export const DOMAIN_GROUPS = [
   {
     key: 'scm',
-    label: 'SCM',
+    label: 'ซัพพลายเชน',
     caption: 'ซัพพลายเชน',
     icon: Layers,
     childKeys: ['inventory', 'warehouse', 'procurement', 'commerce'],
   },
   {
     key: 'crm',
-    label: 'CRM',
+    label: 'ลูกค้าสัมพันธ์',
     caption: 'ลูกค้าและตลาด',
     icon: Contact,
     childKeys: ['customer', 'market'],
@@ -440,7 +442,7 @@ export function sidebarDomainForPath(pathname, business) {
     sub: groupChildren(group, business).flatMap((child) =>
       child.sub.map((item) => ({
         ...item,
-        label: item.label === 'Dashboard' ? child.label : item.label,
+        label: item.label === DASHBOARD_LABEL ? child.label : item.label,
         group: child.label,
         soon: child.soon || item.soon,
       })),
