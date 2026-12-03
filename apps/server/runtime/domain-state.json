@@ -2052,7 +2052,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 377,
+            "openApiPaths": 378,
             "missingFromOpenApi": 0
           }
         },
@@ -2766,7 +2766,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 377,
+            "openApiPaths": 378,
             "missingFromOpenApi": 0
           }
         },
@@ -3434,8 +3434,8 @@
           "title": "Production viewer entry contract",
           "declared": "done",
           "status": "verified",
-          "codeCount": 16,
-          "testCount": 96
+          "codeCount": 17,
+          "testCount": 97
         },
         {
           "id": "FR-059",
@@ -3466,8 +3466,8 @@
           "title": "Profile-first onboarding",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 10,
-          "testCount": 15
+          "codeCount": 11,
+          "testCount": 16
         },
         {
           "id": "FR-067",
@@ -3587,7 +3587,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-107",
@@ -3602,8 +3602,8 @@
           "title": "Self-serve account creation",
           "declared": "done",
           "status": "verified",
-          "codeCount": 7,
-          "testCount": 16
+          "codeCount": 8,
+          "testCount": 18
         },
         {
           "id": "FR-121",
@@ -3618,8 +3618,8 @@
           "title": "A Profile states who the person is, not just what to call them",
           "declared": "done",
           "status": "verified",
-          "codeCount": 3,
-          "testCount": 5
+          "codeCount": 4,
+          "testCount": 6
         },
         {
           "id": "FR-123",
@@ -3955,7 +3955,7 @@
           "details": {
             "routes": 33,
             "inventoried": 31,
-            "openApiPaths": 377,
+            "openApiPaths": 378,
             "missingFromOpenApi": 1
           }
         },
@@ -4649,7 +4649,7 @@
           "details": {
             "routes": 19,
             "inventoried": 19,
-            "openApiPaths": 377,
+            "openApiPaths": 378,
             "missingFromOpenApi": 0
           }
         },
@@ -5122,7 +5122,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 377,
+            "openApiPaths": 378,
             "missingFromOpenApi": 0
           }
         },
@@ -6301,7 +6301,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 377,
+            "openApiPaths": 378,
             "missingFromOpenApi": 0
           }
         },
@@ -6542,7 +6542,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 377,
+            "openApiPaths": 378,
             "missingFromOpenApi": 0
           }
         },
@@ -6794,7 +6794,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 377,
+            "openApiPaths": 378,
             "missingFromOpenApi": 0
           }
         },
@@ -7007,7 +7007,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 96
+          "testCount": 97
         },
         {
           "id": "FR-075",
@@ -7202,7 +7202,7 @@
           "details": {
             "routes": 6,
             "inventoried": 6,
-            "openApiPaths": 377,
+            "openApiPaths": 378,
             "missingFromOpenApi": 0
           }
         },
@@ -7427,7 +7427,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 377,
+            "openApiPaths": 378,
             "missingFromOpenApi": 0
           }
         },
@@ -7652,8 +7652,8 @@
           "title": "Enterprise API",
           "declared": "done",
           "status": "verified",
-          "codeCount": 9,
-          "testCount": 15
+          "codeCount": 13,
+          "testCount": 18
         },
         {
           "id": "FR-020",
@@ -7813,7 +7813,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 72,
-          "testCount": 96
+          "testCount": 97
         },
         {
           "id": "FR-056",
@@ -8295,8 +8295,8 @@
           "title": "Enterprise API tenant token authentication",
           "declared": "done",
           "status": "verified",
-          "codeCount": 11,
-          "testCount": 30
+          "codeCount": 12,
+          "testCount": 31
         },
         {
           "id": "FR-107",
@@ -9581,9 +9581,9 @@
           ],
           "gaps": [],
           "details": {
-            "routes": 198,
-            "inventoried": 198,
-            "openApiPaths": 377,
+            "routes": 199,
+            "inventoried": 199,
+            "openApiPaths": 378,
             "missingFromOpenApi": 0
           }
         },
@@ -9650,8 +9650,8 @@
           "details": {
             "mutations": 150,
             "guardedMutations": 149,
-            "reads": 92,
-            "unguardedReads": 12
+            "reads": 93,
+            "unguardedReads": 14
           }
         },
         "tests": {
@@ -10348,8 +10348,8 @@
         }
       ],
       "details": {
-        "routes": 245,
-        "apiRoutes": 198,
+        "routes": 246,
+        "apiRoutes": 199,
         "pageRoutes": 47,
         "ownedModels": 53,
         "featureNotes": 45
@@ -16774,17 +16774,21 @@
           "title": "Enterprise API",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 9,
-          "testCount": 15
+          "codeCount": 13,
+          "testCount": 18
         }
       ],
       "evidence": [
+        "apps/server/src/app/api/docs/reference/route.js",
         "apps/server/src/app/api/docs/route.js",
         "apps/server/src/app/api/import/commit/route.js",
         "apps/server/src/app/api/import/dry-run/route.js",
         "apps/server/src/app/api/resolve/route.js",
+        "apps/server/src/modules/project-manager/api-docs/customer-surface.js",
+        "apps/server/src/modules/project-manager/api-docs/docs-access.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/api-docs/pipeline-contract.js",
+        "apps/server/src/modules/project-manager/api-docs/reference-html.js",
         "apps/server/src/modules/project-manager/import/external-ref.js",
         "apps/server/src/modules/project-manager/import/plan-import-service.js",
         "apps/server/src/modules/project-manager/import/plan-schema.js",
@@ -16800,9 +16804,12 @@
         "apps/server/tests/integration/plan-import.test.js",
         "apps/server/tests/integration/project-business-binding.test.js",
         "apps/server/tests/unit/api-access-auth.test.js",
+        "apps/server/tests/unit/api-reference-contracts.test.js",
+        "apps/server/tests/unit/api-reference-page.test.js",
         "apps/server/tests/unit/authorization-seam-routes.test.js",
         "apps/server/tests/unit/plan-schema.test.js",
-        "apps/server/tests/unit/plan-status-vocabulary.test.js"
+        "apps/server/tests/unit/plan-status-vocabulary.test.js",
+        "apps/server/tests/unit/public-read-route-auth.test.js"
       ]
     },
     {
@@ -18012,8 +18019,8 @@
           "title": "Production viewer entry contract",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 92,
-          "testCount": 96
+          "codeCount": 93,
+          "testCount": 97
         }
       ],
       "evidence": [
@@ -18101,6 +18108,7 @@
         "apps/server/src/lib/business-shell-guard.js",
         "apps/server/src/lib/platform-control-guard.js",
         "apps/server/src/lib/viewer-failure.js",
+        "apps/server/src/modules/identity/auth-contract.js",
         "apps/server/src/modules/identity/auth-service.js",
         "apps/server/src/modules/identity/entry-read-model.js",
         "apps/server/src/modules/identity/login-error-copy.js",
@@ -18148,6 +18156,7 @@
         "apps/server/tests/integration/work-release-gates.test.js",
         "apps/server/tests/postgres/session-multi-instance.postgres.test.js",
         "apps/server/tests/unit/api-path-reachability.test.js",
+        "apps/server/tests/unit/api-reference-contracts.test.js",
         "apps/server/tests/unit/audit-page.test.js",
         "apps/server/tests/unit/auth-service.test.js",
         "apps/server/tests/unit/authorization-seam-list-routes.test.js",
@@ -19013,8 +19022,8 @@
           "title": "Profile-first onboarding",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 10,
-          "testCount": 15
+          "codeCount": 11,
+          "testCount": 16
         }
       ],
       "evidence": [
@@ -19025,6 +19034,7 @@
         "apps/server/src/app/api/onboarding/profile/route.js",
         "apps/server/src/app/api/onboarding/state/route.js",
         "apps/server/src/app/api/onboarding/workspaces/route.js",
+        "apps/server/src/modules/identity/auth-contract.js",
         "apps/server/src/modules/identity/onboarding-service.js",
         "apps/server/src/modules/identity/onboarding-steps.js",
         "apps/server/src/modules/identity/signup-service.js",
@@ -19033,6 +19043,7 @@
         "apps/server/tests/e2e/fr120-signup.spec.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/workspace-onboarding-flow.test.js",
+        "apps/server/tests/unit/api-reference-contracts.test.js",
         "apps/server/tests/unit/business-routing-page.test.js",
         "apps/server/tests/unit/business-routing.test.js",
         "apps/server/tests/unit/fr046-api-ui-contract.test.js",
@@ -20087,8 +20098,8 @@
           "title": "Enterprise API tenant token authentication",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 13,
-          "testCount": 30
+          "codeCount": 14,
+          "testCount": 31
         }
       ],
       "evidence": [
@@ -20101,6 +20112,7 @@
         "apps/server/src/app/api/resolve/route.js",
         "apps/server/src/modules/identity/api-access-auth.js",
         "apps/server/src/modules/identity/platform-users-view.js",
+        "apps/server/src/modules/project-manager/api-docs/docs-access.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/backup-service.js",
         "apps/server/src/modules/project-manager/import/import-authorization.js",
@@ -20134,7 +20146,8 @@
         "apps/server/tests/unit/platform-users-page-render.test.js",
         "apps/server/tests/unit/platform-users-view.test.js",
         "apps/server/tests/unit/pricing-backup.test.js",
-        "apps/server/tests/unit/profile-permission-service.test.js"
+        "apps/server/tests/unit/profile-permission-service.test.js",
+        "apps/server/tests/unit/public-read-route-auth.test.js"
       ]
     },
     {
@@ -20492,14 +20505,15 @@
           "title": "Self-serve account creation",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 7,
-          "testCount": 16
+          "codeCount": 8,
+          "testCount": 18
         }
       ],
       "evidence": [
         "apps/server/src/app/api/auth/signup/route.js",
         "apps/server/src/app/login/page.jsx",
         "apps/server/src/app/signup/page.jsx",
+        "apps/server/src/modules/identity/auth-contract.js",
         "apps/server/src/modules/identity/auth-service.js",
         "apps/server/src/modules/identity/signup-copy.js",
         "apps/server/src/modules/identity/signup-rate-limit.js",
@@ -20510,6 +20524,7 @@
         "apps/server/tests/e2e/fr120-signup.spec.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/password-reset-flow.test.js",
+        "apps/server/tests/unit/api-reference-contracts.test.js",
         "apps/server/tests/unit/auth-service.test.js",
         "apps/server/tests/unit/entry-surfaces.test.js",
         "apps/server/tests/unit/fr046-api-ui-contract.test.js",
@@ -20519,7 +20534,8 @@
         "apps/server/tests/unit/fr120-signup-route.test.js",
         "apps/server/tests/unit/fr120-signup-service.test.js",
         "apps/server/tests/unit/iam-session.test.js",
-        "apps/server/tests/unit/password-reset-service.test.js"
+        "apps/server/tests/unit/password-reset-service.test.js",
+        "apps/server/tests/unit/workspace-onboarding-routes.test.js"
       ]
     },
     {
@@ -20576,15 +20592,17 @@
           "title": "A Profile states who the person is, not just what to call them",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 3,
-          "testCount": 5
+          "codeCount": 4,
+          "testCount": 6
         }
       ],
       "evidence": [
         "apps/server/src/app/(entry)/onboarding/profile/page.jsx",
         "apps/server/src/app/api/onboarding/profile/route.js",
+        "apps/server/src/modules/identity/auth-contract.js",
         "apps/server/src/modules/identity/onboarding-service.js",
         "apps/server/tests/integration/workspace-onboarding-flow.test.js",
+        "apps/server/tests/unit/api-reference-contracts.test.js",
         "apps/server/tests/unit/fr123-plugin-auth-migration.test.js",
         "apps/server/tests/unit/onboarding-service.test.js",
         "apps/server/tests/unit/profile-identity-fields-migration.test.js",

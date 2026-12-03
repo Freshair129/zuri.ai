@@ -1,6 +1,6 @@
-import { z } from 'zod'
 import { handle } from '@/app/api/_helpers'
 import { resolveRequestViewer } from '@/modules/identity/request-viewer'
+import { zProfileBody } from '@/modules/identity/auth-contract'
 import { completeProfile } from '@/modules/identity/onboarding-service'
 
 // @req FR-066 — Profile completion over the session's own Person: the identity
@@ -13,18 +13,6 @@ import { completeProfile } from '@/modules/identity/onboarding-service'
 // @tested tests/unit/workspace-onboarding-routes.test.js
 
 export const dynamic = 'force-dynamic'
-
-const zProfileBody = z.object({
-  // @req FR-122 — display name becomes optional at the contract, and only here:
-  // the service still never writes an empty one, it composes it from the two
-  // names below when the caller omits it. Optional so nobody types their name
-  // twice; never absent in storage, because every surface renders it.
-  displayName: z.string().trim().min(1).max(200).optional(),
-  email: z.string().trim().email().max(320).optional(),
-  firstName: z.string().trim().min(1).max(100),
-  lastName: z.string().trim().min(1).max(100),
-  phone: z.string().trim().min(1).max(32),
-}).strict()
 
 export async function POST(request) {
   return handle(async () => {
