@@ -16,7 +16,7 @@ test('FR-154/FR-155 — the Inventory dashboard creates catalogue rows and recor
   // The domain sits under the SCM slot in the bar since ADR-069; the slot
   // lands on Inventory, its first child that is built.
   const bar = page.getByRole('navigation', { name: 'Domains' })
-  await bar.getByRole('link', { name: 'SCM' }).click()
+  await bar.getByRole('link', { name: 'ซัพพลายเชน' }).click()
   await expect(page).toHaveURL(/\/inventory$/)
   await expect(page.getByRole('heading', { name: 'คลังสินค้า' })).toBeVisible()
 

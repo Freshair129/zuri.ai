@@ -43,13 +43,13 @@ test.describe('FR-044 entry to BusinessShell', () => {
     await expect(page.getByRole('navigation', { name: 'Domains' })).toBeVisible()
     await expect(page.getByRole('heading', { name: /Business 01.*ภาพรวมธุรกิจ/ })).toBeVisible()
     // FR-060 — the landing sidebar is Business Home's, a single Dashboard entry.
-    await expect(page.locator('aside').getByRole('link', { name: 'Dashboard' })).toHaveCount(1)
+    await expect(page.locator('aside').getByRole('link', { name: 'ภาพรวม' })).toHaveCount(1)
     await expect(page.locator('aside').getByRole('link', { name: 'Overview' })).toHaveCount(0)
-    await expect(page.locator('aside').getByText('Business Home', { exact: true })).toHaveCount(1)
-    await expect(page.locator('aside').getByRole('link', { name: 'Business Home' })).toHaveCount(0)
+    await expect(page.locator('aside').getByText('หน้าหลักธุรกิจ', { exact: true })).toHaveCount(1)
+    await expect(page.locator('aside').getByRole('link', { name: 'หน้าหลักธุรกิจ' })).toHaveCount(0)
     // FR-060 / FR-250 — Projects & Work roots at its Project Management
     // surface now.
-    await expect(page.getByRole('link', { name: 'Projects & Work' }).first()).toHaveAttribute('href', '/projects')
+    await expect(page.getByRole('link', { name: 'โปรเจกต์และงาน' }).first()).toHaveAttribute('href', '/projects')
 
     await expect(page.getByRole('link', { name: 'Change Business' })).toHaveCount(0)
     await expect(page.getByRole('link', { name: 'Select Business from Organization' })).toHaveCount(1)

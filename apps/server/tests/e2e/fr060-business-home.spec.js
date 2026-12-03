@@ -16,7 +16,7 @@ test.describe('FR-060 Business Home', () => {
 
     // The slot itself: first in the domain bar, and this page belongs to it.
     const bar = page.getByRole('navigation', { name: 'Domains' })
-    await expect(bar.getByRole('link', { name: 'Business Home' })).toBeVisible()
+    await expect(bar.getByRole('link', { name: 'หน้าหลักธุรกิจ' })).toBeVisible()
     await expect(page.getByRole('heading', { name: /Business 01 — ภาพรวมธุรกิจ/ })).toBeVisible()
 
     await expect(page.getByRole('heading', { name: 'สรุปจาก Zuri' })).toBeVisible()
@@ -71,12 +71,12 @@ test.describe('FR-060 Business Home', () => {
   test('Projects & Work is a separate slot with six logical modules', async ({ page }) => {
     await openBusinessHome(page)
 
-    const projectsWork = page.getByRole('navigation', { name: 'Domains' }).getByRole('link', { name: 'Projects & Work' })
+    const projectsWork = page.getByRole('navigation', { name: 'Domains' }).getByRole('link', { name: 'โปรเจกต์และงาน' })
     await expect(projectsWork).toHaveAttribute('href', '/projects')
     await projectsWork.click()
     await expect(page).toHaveURL(/\/projects$/)
-    const modules = page.getByRole('navigation', { name: 'Projects & Work modules' })
-    await expect(modules.getByRole('link', { name: 'Project Management', exact: true })).toHaveAttribute('href', '/projects')
+    const modules = page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' })
+    await expect(modules.getByRole('link', { name: 'การจัดการโปรเจกต์', exact: true })).toHaveAttribute('href', '/projects')
     await expect(modules.getByRole('link', { name: 'Work Management', exact: true })).toHaveAttribute('href', '/work')
     await expect(modules.getByRole('link', { name: 'Resource Coordination', exact: true })).toHaveAttribute('href', '/files')
     await expect(modules.getByRole('button', { name: /Delivery Design/ })).toBeVisible()

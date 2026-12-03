@@ -50,9 +50,9 @@ test.describe('FR-058 File Manager view switcher', () => {
     await chooseBusiness(page)
     // FR-060 / FR-250 — landing is Business Home; Files is a Resource
     // Coordination Business destination.
-    await page.getByRole('link', { name: 'Projects & Work' }).first().click()
+    await page.getByRole('link', { name: 'โปรเจกต์และงาน' }).first().click()
     await expect(page).toHaveURL(/\/projects$/)
-    await page.getByRole('navigation', { name: 'Projects & Work modules' })
+    await page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' })
       .getByRole('link', { name: 'Resource Coordination', exact: true }).click()
     await expect(page).toHaveURL(/\/files$/)
 

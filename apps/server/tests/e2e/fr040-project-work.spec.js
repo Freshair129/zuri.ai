@@ -24,10 +24,10 @@ test.describe('FR-040 Project Work views', () => {
     const projectId = resolved.id
 
     await page.goto(`/projects/${projectId}/structure`)
-    await expect(page.getByRole('navigation', { name: 'Projects & Work modules' })).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Work Management', exact: true })).toHaveAttribute('aria-current', 'page')
     await expect(page.getByRole('navigation', { name: 'Project work views' })).toBeVisible()
-    await expect(page.getByRole('navigation', { name: 'Project Management project sections' })).toHaveCount(0)
+    await expect(page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' })).toHaveCount(0)
     await expect(page.getByRole('navigation', { name: 'Resource Coordination project sections' })).toHaveCount(0)
     await expect(page.getByRole('navigation', { name: 'Project views' })).toHaveCount(0)
     await expect(page.getByRole('tree', { name: /work breakdown structure/i })).toBeVisible()

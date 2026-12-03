@@ -15,7 +15,7 @@ async function openProject(page) {
   expect(response.ok(), `Project fixture resolution returned HTTP ${response.status()}`).toBe(true)
   const project = await response.json()
   await page.goto(`/projects/${project.id}`)
-  await expect(page.getByRole('navigation', { name: 'Project Management project sections' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' })).toBeVisible()
   return project
 }
 

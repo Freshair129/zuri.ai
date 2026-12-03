@@ -53,7 +53,7 @@ async function projectId(page) {
 // Scoped to the landmark on purpose: the Projects & Work module sidebar is on
 // screen at the same time as the module-local rows.
 const workViews = (page) => page.getByRole('navigation', { name: 'Project work views' })
-const projectModules = (page) => page.getByRole('navigation', { name: 'Projects & Work modules' })
+const projectModules = (page) => page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' })
 const projectSections = (page, moduleLabel) => page.getByRole('navigation', { name: `${moduleLabel} project sections` })
 const importAction = (page) => page.locator('[data-action-id="pm.import"]')
 
@@ -62,7 +62,7 @@ test.describe('navigation reachability', () => {
     await chooseBusiness(page)
     const id = await projectId(page)
     const liveModules = [
-      ['Project Management', `/projects/${id}`, 'Project Management'],
+      ['การจัดการโปรเจกต์', `/projects/${id}`, 'การจัดการโปรเจกต์'],
       ['Work Management', `/projects/${id}/structure`, null],
       ['Resource Coordination', `/projects/${id}/team`, 'Resource Coordination'],
     ]
@@ -148,7 +148,7 @@ test.describe('navigation reachability', () => {
   test('clicks all eight Business destinations through their selected module', async ({ page }) => {
     await chooseBusiness(page)
     const destinations = [
-      ['Project Management', 'Project Management Business sections', 'Projects', /\/projects$/],
+      ['การจัดการโปรเจกต์', 'การจัดการโปรเจกต์ Business sections', 'Projects', /\/projects$/],
       ['Work Management', 'Work Management Business sections', 'All Work', /\/work$/],
       ['Work Management', 'Work Management Business sections', 'Execution', /\/execution$/],
       ['Work Management', 'Work Management Business sections', 'Timeline', /\/timeline$/],
@@ -171,10 +171,10 @@ test.describe('navigation reachability', () => {
     const id = await projectId(page)
     await page.goto(`/projects/${id}`)
 
-    const projectSections = page.getByRole('navigation', { name: 'Project Management project sections' })
-    await projectSections.getByRole('link', { name: 'Inventory', exact: false }).click()
+    const projectSections = page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' })
+    await projectSections.getByRole('link', { name: 'สินค้าคงคลัง', exact: false }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/inventory$`))
-    await expect(page.getByRole('navigation', { name: 'Project Management project sections' }).getByRole('link', { name: /Inventory/ })).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' }).getByRole('link', { name: /สินค้าคงคลัง/ })).toHaveAttribute('aria-current', 'page')
 
     await projectModules(page).getByRole('link', { name: 'Resource Coordination', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/team$`))
@@ -213,7 +213,7 @@ test.describe('navigation reachability', () => {
     await page.getByRole('link', { name: 'All projects', exact: true }).click()
     await expect(page).toHaveURL(/\/projects$/)
     await expect(page.locator(`[data-project-id="${id}"]`)).toHaveCount(0)
-    await expect(page.getByRole('navigation', { name: 'Project Management Business sections' })).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ Business sections' })).toBeVisible()
   })
 
   // A Work sub-view whose page does not itself render the tab bar is a one-way
@@ -294,7 +294,7 @@ test.describe('navigation reachability', () => {
     // the proof is that the reserved slot's own entry is never among them.
     await input.fill('Operations')
     await expect(page.getByRole('button', { name: /Operations view/ })).toBeVisible()
-    await expect(page.getByRole('button', { name: /Operations · Dashboard/ })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /Operations · ภาพรวม/ })).toHaveCount(0)
     // @req FR-160 — Campaigns is delivered (Marketing) and must be reachable by search.
     await input.fill('Campaigns')
     await page.keyboard.press('Enter')
@@ -304,7 +304,7 @@ test.describe('navigation reachability', () => {
     // ADR-069) is offered and opens too.
     await page.goto('/overview')
     await page.getByRole('button', { name: /Open command palette/i }).click()
-    await input.fill('Order Management · Orders')
+    await input.fill('จัดการคำสั่งซื้อ · Orders')
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/commerce\/orders$/)
     await expect(page.getByRole('heading', { name: 'ออเดอร์ (Orders)', exact: true })).toBeVisible()

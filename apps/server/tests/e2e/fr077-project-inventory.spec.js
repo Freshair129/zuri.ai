@@ -21,7 +21,7 @@ test.describe('FR-077 Project Inventory', () => {
     await page.goto(`/projects/${resolved.id}/inventory`)
 
     await expect(page.getByRole('heading', { name: resolved.name || /Transformation Program/ })).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Inventory' })).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByRole('link', { name: 'สินค้าคงคลัง' })).toHaveAttribute('aria-current', 'page')
     await expect(page.getByText('Progress evidence')).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Workstreams' })).toBeVisible()
     await expect(page.getByText('Recent activity')).toBeVisible()
