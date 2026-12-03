@@ -1,139 +1,137 @@
-// @req FR-120 — the per-source rate limit the requirement names as one of two
-//   compensating controls for the enumeration a distinguishable "email taken"
-//   answer permits.
-// @spec SEC-008
+// @req FR-120 — the shared per-address signup budget is a compensating control
+//   for the enumeration a distinguishable "email taken" answer permits.
+// @spec SEC-008, ADR-058
 // @tested tests/unit/fr120-signup-rate-limit.test.js
 
-/**
- * A fixed-window counter held in this Node process's own memory.
- *
- * **Read the limitations before relying on it.** They are written here rather
- * than in a commit message because a control described more strongly than it is
- * built is worse than one described honestly — the FR-120 row states the same
- * limits for the same reason.
- *
- * 1. **Per-process.** Two replicas keep two counters, so the effective limit is
- *    the configured one multiplied by the number of instances. It resets on
- *    every restart and deploy.
- * 2. **Only as trustworthy as the address it is given.** The route keys on the
- *    forwarded client address, which is a client-supplied header unless a proxy
- *    the deployment trusts overwrites it. An attacker who can set that header
- *    rotates it and this counts each attempt against a fresh bucket.
- * 3. **One shared bucket when no proxy sets the header at all** — every caller
- *    then keys on the same fallback, and the limit becomes installation-wide.
- *    That is why the window is generous rather than tight: a limit low enough
- *    to matter against a scanner would lock out an honest office behind one NAT.
- *
- * What it therefore is: a speed bump against a naive scanner, and nothing at all
- * against a deliberate attacker. The control FR-120 actually leans on is the
- * audit trail, which records every account that comes into existence. This is
- * the second one, and it is the weaker of the two.
- */
+import { createHash } from 'node:crypto'
+import prisma from '@/lib/db'
+import {
+  consumeRateLimit,
+  isRateLimitError,
+  passwordLoginClientAddress,
+} from '@/modules/identity/rate-limit'
 
+/**
+ * A fixed-window counter stored in the shared RateLimitBucket table, so every
+ * server instance consumes the same address budget.
+ *
+ * The address still depends on correct proxy trust: configure
+ * ZURI_TRUSTED_PROXY_HOPS to match the proxies that append to
+ * x-forwarded-for. When the configured chain is missing, short, or invalid,
+ * callers share one installation-wide `unknown` bucket. This generous limit
+ * is a speed bump against a naive scanner, not a defence against a deliberate
+ * attacker who can rotate addresses rapidly through one window. Signup checks
+ * opportunistically remove expired rows at most once per minute per process;
+ * idle periods can retain expired rows until the next check. Database and
+ * invalid proxy configuration errors are rethrown so signup fails closed.
+ */
 export const SIGNUP_RATE_LIMIT_MAX = 20
 export const SIGNUP_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000
 
-/**
- * Entries are tiny (a count and a timestamp), so this cap is about refusing to
- * let an unauthenticated caller grow a Map without bound, not about memory.
- *
- * At the cap the oldest window is evicted rather than the new key refused.
- * Fail-closed here would be its own denial of service: anyone able to fill the
- * table could lock every honest caller out of signing up. Eviction means an
- * attacker holding more than this many distinct source keys can push their own
- * entry out and start again — but an attacker with that many addresses defeats
- * a per-address counter by rotating them anyway, so the cap gives away nothing
- * that limitation 2 above had not already given away.
- */
-export const SIGNUP_RATE_LIMIT_MAX_KEYS = 10_000
+const SIGNUP_BUCKET_PREFIX = 'AUTH_RATE_LIMIT:SIGNUP:ADDRESS:'
+const SIGNUP_BUCKET_CLEANUP_INTERVAL_MS = 60 * 1000
+
+const hashAddress = address => createHash('sha256').update(address, 'utf8').digest('hex')
+
+/** Return the stable, PII-minimized shared bucket key for a signup request. */
+export function signupSourceKey(headers, env = process.env) {
+  const address = passwordLoginClientAddress(headers, env) || 'unknown'
+  return `${SIGNUP_BUCKET_PREFIX}${hashAddress(address)}`
+}
 
 /**
  * @param {object} [options]
- * @param {number} [options.max] attempts permitted per key per window
+ * @param {number} [options.max] attempts permitted per address per window
+ * @param {number} [options.windowSeconds] window length in seconds
  * @param {number} [options.windowMs] window length in milliseconds
- * @param {number} [options.maxKeys] distinct keys held before the oldest is evicted
- * @param {() => number} [options.now] clock, injectable so a test need not sleep
+ * @param {object} [options.db] Prisma client or compatible rateLimitBucket store
+ * @param {() => (number|Date)} [options.now] clock, injectable so tests need not sleep
+ * @param {object} [options.env] environment containing ZURI_TRUSTED_PROXY_HOPS
  */
 export function createSignupRateLimiter({
   max = SIGNUP_RATE_LIMIT_MAX,
+  windowSeconds,
   windowMs = SIGNUP_RATE_LIMIT_WINDOW_MS,
-  maxKeys = SIGNUP_RATE_LIMIT_MAX_KEYS,
+  db = prisma,
   now = Date.now,
+  env = process.env,
 } = {}) {
-  /** @type {Map<string, {count: number, resetAt: number}>} */
-  const windows = new Map()
+  const durationSeconds = windowSeconds ?? Math.ceil(windowMs / 1000)
+  let lastCleanupAt = Number.NEGATIVE_INFINITY
+  let cleanupInProgress
 
-  function prune(at) {
-    for (const [key, window] of windows) {
-      if (window.resetAt <= at) windows.delete(key)
+  async function cleanExpiredBuckets(at) {
+    if (at.getTime() - lastCleanupAt < SIGNUP_BUCKET_CLEANUP_INTERVAL_MS) return
+    if (cleanupInProgress) {
+      await cleanupInProgress
+      return
+    }
+
+    cleanupInProgress = db.rateLimitBucket.deleteMany({
+      where: {
+        key: { startsWith: SIGNUP_BUCKET_PREFIX },
+        windowStart: { lte: new Date(at.getTime() - durationSeconds * 1000) },
+      },
+    })
+    try {
+      await cleanupInProgress
+      lastCleanupAt = at.getTime()
+    } finally {
+      cleanupInProgress = undefined
     }
   }
 
   return {
     /**
-     * Counts one attempt against `key` and says whether it is permitted.
+     * Consume one attempt from the durable address bucket.
      *
-     * Counting happens on every call, including refused ones: a caller already
-     * over the limit does not get their window shortened by continuing to try.
-     *
-     * @returns {{allowed: boolean, remaining: number, retryAfterSeconds: number}}
+     * @returns {Promise<{allowed: boolean, remaining: number, retryAfterSeconds: number}>}
      */
-    check(key) {
-      const at = now()
-      const bucket = typeof key === 'string' && key ? key : 'unknown'
-      prune(at)
+    async check(headers) {
+      const key = signupSourceKey(headers, env)
+      const at = new Date(now())
+      await cleanExpiredBuckets(at)
 
-      let window = windows.get(bucket)
-      if (!window) {
-        // Map iteration order is insertion order, so the first key is the
-        // longest-held. Every expired one is already gone by the prune above.
-        if (windows.size >= maxKeys) windows.delete(windows.keys().next().value)
-        window = { count: 0, resetAt: at + windowMs }
-        windows.set(bucket, window)
+      try {
+        const result = await consumeRateLimit({
+          key,
+          limit: max,
+          windowSeconds: durationSeconds,
+          db,
+          now: () => at,
+        })
+        return {
+          allowed: true,
+          remaining: result.remaining,
+          retryAfterSeconds: Math.max(1, Math.ceil((result.resetAt.getTime() - at.getTime()) / 1000)),
+        }
+      } catch (error) {
+        if (!isRateLimitError(error)) throw error
+
+        // Keep rejected attempts counted while preserving the original fixed
+        // window. The shared primitive refuses without writing unless forced.
+        try {
+          await consumeRateLimit({
+            key,
+            limit: max,
+            windowSeconds: durationSeconds,
+            force: true,
+            db,
+            now: () => at,
+          })
+        } catch (countingError) {
+          if (!isRateLimitError(countingError)) throw countingError
+        }
+
+        return {
+          allowed: false,
+          remaining: 0,
+          retryAfterSeconds: error.retryAfterSeconds,
+        }
       }
-
-      window.count += 1
-      const retryAfterSeconds = Math.max(1, Math.ceil((window.resetAt - at) / 1000))
-      return {
-        allowed: window.count <= max,
-        remaining: Math.max(0, max - window.count),
-        retryAfterSeconds,
-      }
-    },
-
-    /** Test seam only — the route never calls this. */
-    reset() {
-      windows.clear()
-    },
-
-    get size() {
-      return windows.size
     },
   }
 }
 
-/**
- * The instance the route uses. Module-level on purpose: a limiter constructed
- * per request would count every attempt as the first one, which is the failure
- * this whole file exists to avoid and would be invisible in every test that
- * built its own instance.
- */
+/** Module-level instance: all requests in this process use the shared DB bucket. */
 export const signupRateLimiter = createSignupRateLimiter()
-
-/**
- * The address a request is counted against.
- *
- * `x-forwarded-for` may carry a proxy chain; the client is its first hop. This
- * trusts the header, which is only sound behind a proxy that overwrites it —
- * see limitation 2 above. When nothing supplies one, every caller shares
- * `'unknown'` and the limit becomes installation-wide, which is stated rather
- * than hidden because a bucket everyone shares is a very different control from
- * one bucket per caller.
- */
-export function signupSourceKey(headers) {
-  const forwarded = headers?.get?.('x-forwarded-for') || ''
-  const firstHop = forwarded.split(',')[0]?.trim()
-  if (firstHop) return firstHop
-  const realIp = headers?.get?.('x-real-ip')?.trim()
-  return realIp || 'unknown'
-}

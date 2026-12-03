@@ -40,8 +40,8 @@ const hashRateLimitKeyPart = value => createHash('sha256').update(value, 'utf8')
  * ZURI_TRUSTED_PROXY_HOPS selects the entry N positions from the right (default
  * 1; production's ngrok proxy appends the client address). Missing or short
  * chains, and entries that are not IPs, return null so login uses only the
- * identifier bucket. Unlike signupSourceKey, this never trusts the leftmost
- * caller-supplied hop or creates a shared `unknown` address bucket.
+ * identifier bucket. Signup uses this same trusted-hop derivation and groups
+ * requests with no usable address into one installation-wide `unknown` bucket.
  */
 export function passwordLoginClientAddress(headers, env = process.env) {
   const rawHops = env?.ZURI_TRUSTED_PROXY_HOPS
