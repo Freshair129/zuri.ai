@@ -2052,7 +2052,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -2766,7 +2766,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -3419,7 +3419,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 18
+          "testCount": 20
         },
         {
           "id": "FR-044",
@@ -3427,7 +3427,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 27
+          "testCount": 30
         },
         {
           "id": "FR-046",
@@ -3435,7 +3435,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 17,
-          "testCount": 97
+          "testCount": 99
         },
         {
           "id": "FR-059",
@@ -3466,16 +3466,16 @@
           "title": "Profile-first onboarding",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 11,
-          "testCount": 16
+          "codeCount": 14,
+          "testCount": 21
         },
         {
           "id": "FR-067",
           "title": "Workspace collaboration boundary",
           "declared": "done",
           "status": "verified",
-          "codeCount": 10,
-          "testCount": 22
+          "codeCount": 12,
+          "testCount": 24
         },
         {
           "id": "FR-074",
@@ -3523,7 +3523,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 29,
-          "testCount": 60
+          "testCount": 61
         },
         {
           "id": "FR-096",
@@ -3571,7 +3571,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 9
+          "testCount": 11
         },
         {
           "id": "FR-105",
@@ -3603,7 +3603,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 18
+          "testCount": 20
         },
         {
           "id": "FR-121",
@@ -3618,8 +3618,8 @@
           "title": "A Profile states who the person is, not just what to call them",
           "declared": "done",
           "status": "verified",
-          "codeCount": 4,
-          "testCount": 6
+          "codeCount": 7,
+          "testCount": 11
         },
         {
           "id": "FR-123",
@@ -3955,7 +3955,7 @@
           "details": {
             "routes": 33,
             "inventoried": 31,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 1
           }
         },
@@ -4649,7 +4649,7 @@
           "details": {
             "routes": 19,
             "inventoried": 19,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -5122,7 +5122,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -6301,7 +6301,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -6542,7 +6542,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -6794,7 +6794,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -7007,7 +7007,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 97
+          "testCount": 99
         },
         {
           "id": "FR-075",
@@ -7023,7 +7023,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 60
+          "testCount": 61
         },
         {
           "id": "FR-105",
@@ -7202,7 +7202,7 @@
           "details": {
             "routes": 6,
             "inventoried": 6,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -7427,7 +7427,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 378,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -7749,7 +7749,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 18
+          "testCount": 20
         },
         {
           "id": "FR-039",
@@ -7796,8 +7796,8 @@
           "title": "Entry routing is split into a minimal Landing (/), a demo Login stub in the historical routing slice, a Business Routing page (/businesses)…",
           "declared": "done",
           "status": "verified",
-          "codeCount": 6,
-          "testCount": 27
+          "codeCount": 7,
+          "testCount": 30
         },
         {
           "id": "FR-045",
@@ -7813,7 +7813,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 72,
-          "testCount": 97
+          "testCount": 99
         },
         {
           "id": "FR-056",
@@ -7901,7 +7901,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 22
+          "testCount": 24
         },
         {
           "id": "FR-068",
@@ -8240,7 +8240,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 60
+          "testCount": 61
         },
         {
           "id": "FR-097",
@@ -8280,7 +8280,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 9
+          "testCount": 11
         },
         {
           "id": "FR-105",
@@ -9581,9 +9581,9 @@
           ],
           "gaps": [],
           "details": {
-            "routes": 199,
-            "inventoried": 199,
-            "openApiPaths": 378,
+            "routes": 200,
+            "inventoried": 200,
+            "openApiPaths": 379,
             "missingFromOpenApi": 0
           }
         },
@@ -10348,8 +10348,8 @@
         }
       ],
       "details": {
-        "routes": 246,
-        "apiRoutes": 199,
+        "routes": 247,
+        "apiRoutes": 200,
         "pageRoutes": 47,
         "ownedModels": 53,
         "featureNotes": 45
@@ -11542,7 +11542,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 34,
-          "testCount": 60
+          "testCount": 61
         },
         {
           "id": "FR-096",
@@ -11623,6 +11623,7 @@
         "apps/server/src/modules/identity/webauthn.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/backup-service.js",
+        "apps/server/tests/e2e/entry-demo-polish.spec.js",
         "apps/server/tests/e2e/fr044-entry-routing.spec.js",
         "apps/server/tests/integration/agent-action-gate.test.js",
         "apps/server/tests/integration/agent-context.test.js",
@@ -17626,12 +17627,13 @@
           "title": "My Profile (/profile) shows the resolved local account, language preference, LINE-link state, and local session",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 11,
-          "testCount": 18
+          "codeCount": 12,
+          "testCount": 20
         }
       ],
       "evidence": [
         "apps/server/src/app/(pm)/platform/users/page.jsx",
+        "apps/server/src/app/(pm)/profile/layout.jsx",
         "apps/server/src/app/(pm)/profile/page.jsx",
         "apps/server/src/app/api/platform/users/memberships/route.js",
         "apps/server/src/app/api/platform/users/route.js",
@@ -17649,12 +17651,14 @@
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/workspace-onboarding-flow.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
+        "apps/server/tests/unit/entry-page-titles.test.js",
         "apps/server/tests/unit/fr036-team-authorization.test.js",
         "apps/server/tests/unit/fr046-api-ui-contract.test.js",
         "apps/server/tests/unit/fr061-per-business-domain-visibility.test.js",
         "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
         "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
         "apps/server/tests/unit/membership-grant-service.test.js",
+        "apps/server/tests/unit/onboarding-profile-page.test.js",
         "apps/server/tests/unit/platform-users-page-render.test.js",
         "apps/server/tests/unit/platform-users-view.test.js",
         "apps/server/tests/unit/profile-permission-service.test.js",
@@ -17934,8 +17938,8 @@
           "title": "Entry routing is split into a minimal Landing (/), a demo Login stub in the historical routing slice, a Business Routing page (/businesses)…",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 26,
-          "testCount": 27
+          "codeCount": 30,
+          "testCount": 30
         }
       ],
       "evidence": [
@@ -17949,13 +17953,17 @@
         "apps/server/src/app/(pm)/projects/layout.jsx",
         "apps/server/src/app/(pm)/timeline/layout.jsx",
         "apps/server/src/app/(pm)/work/layout.jsx",
+        "apps/server/src/app/api/unknown-route/route.js",
         "apps/server/src/app/error.jsx",
         "apps/server/src/app/global-error.jsx",
         "apps/server/src/app/layout.jsx",
+        "apps/server/src/app/login/layout.jsx",
         "apps/server/src/app/login/page.jsx",
         "apps/server/src/app/not-found.jsx",
         "apps/server/src/app/page.jsx",
+        "apps/server/src/app/reset-password/layout.jsx",
         "apps/server/src/app/reset-password/page.jsx",
+        "apps/server/src/app/signup/layout.jsx",
         "apps/server/src/app/signup/page.jsx",
         "apps/server/src/components/layouts/Breadcrumb.jsx",
         "apps/server/src/components/layouts/BusinessRoutingShell.jsx",
@@ -17965,6 +17973,7 @@
         "apps/server/src/components/layouts/Topbar.jsx",
         "apps/server/src/lib/business-routing.js",
         "apps/server/src/lib/business-shell-guard.js",
+        "apps/server/tests/e2e/entry-demo-polish.spec.js",
         "apps/server/tests/e2e/fr044-entry-routing.spec.js",
         "apps/server/tests/e2e/fr046-entry-contract.spec.js",
         "apps/server/tests/e2e/fr104-password-reset-redemption.spec.js",
@@ -17973,10 +17982,12 @@
         "apps/server/tests/e2e/fr130-connector-catalog.spec.js",
         "apps/server/tests/e2e/navigation-reachability.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
+        "apps/server/tests/unit/api-unknown-route.test.js",
         "apps/server/tests/unit/breadcrumb-switcher.test.js",
         "apps/server/tests/unit/business-routing-page.test.js",
         "apps/server/tests/unit/business-routing.test.js",
         "apps/server/tests/unit/business-shell-guard.test.js",
+        "apps/server/tests/unit/entry-page-titles.test.js",
         "apps/server/tests/unit/entry-routing-boundary.test.js",
         "apps/server/tests/unit/entry-surfaces.test.js",
         "apps/server/tests/unit/error-pages.test.js",
@@ -18019,8 +18030,8 @@
           "title": "Production viewer entry contract",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 93,
-          "testCount": 97
+          "codeCount": 94,
+          "testCount": 99
         }
       ],
       "evidence": [
@@ -18096,6 +18107,7 @@
         "apps/server/src/app/api/workspaces/[id]/route.js",
         "apps/server/src/app/api/workstreams/[id]/route.js",
         "apps/server/src/app/api/workstreams/route.js",
+        "apps/server/src/app/login/layout.jsx",
         "apps/server/src/app/login/page.jsx",
         "apps/server/src/components/forms/PasswordField.jsx",
         "apps/server/src/components/layouts/BusinessRoutingShell.jsx",
@@ -18117,6 +18129,7 @@
         "apps/server/src/modules/identity/sign-out.js",
         "apps/server/src/modules/identity/ui/LogoutAllCard.jsx",
         "apps/server/src/modules/project-manager/application/work-read-service.js",
+        "apps/server/tests/e2e/entry-demo-polish.spec.js",
         "apps/server/tests/e2e/fr044-entry-routing.spec.js",
         "apps/server/tests/e2e/fr046-entry-contract.spec.js",
         "apps/server/tests/e2e/fr104-password-reset-redemption.spec.js",
@@ -18166,6 +18179,7 @@
         "apps/server/tests/unit/business-shell-guard.test.js",
         "apps/server/tests/unit/business-strategy-route.test.js",
         "apps/server/tests/unit/e2e-owner-login-isolation.test.js",
+        "apps/server/tests/unit/entry-page-titles.test.js",
         "apps/server/tests/unit/entry-routing-boundary.test.js",
         "apps/server/tests/unit/entry-surfaces.test.js",
         "apps/server/tests/unit/file-content-route-headers.test.js",
@@ -19022,22 +19036,28 @@
           "title": "Profile-first onboarding",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 11,
-          "testCount": 16
+          "codeCount": 16,
+          "testCount": 21
         }
       ],
       "evidence": [
         "apps/server/src/app/(entry)/businesses/page.jsx",
+        "apps/server/src/app/(entry)/onboarding/layout.jsx",
         "apps/server/src/app/(entry)/onboarding/profile/page.jsx",
+        "apps/server/src/app/(entry)/waiting-room/layout.jsx",
         "apps/server/src/app/(entry)/waiting-room/page.jsx",
         "apps/server/src/app/(entry)/workspace-home/page.jsx",
         "apps/server/src/app/api/onboarding/profile/route.js",
         "apps/server/src/app/api/onboarding/state/route.js",
         "apps/server/src/app/api/onboarding/workspaces/route.js",
         "apps/server/src/modules/identity/auth-contract.js",
+        "apps/server/src/modules/identity/onboarding-error-copy.js",
         "apps/server/src/modules/identity/onboarding-service.js",
         "apps/server/src/modules/identity/onboarding-steps.js",
+        "apps/server/src/modules/identity/profile-name-suggestion.js",
         "apps/server/src/modules/identity/signup-service.js",
+        "apps/server/src/modules/identity/ui/OnboardingErrorNote.jsx",
+        "apps/server/tests/e2e/entry-demo-polish.spec.js",
         "apps/server/tests/e2e/fr046-entry-contract.spec.js",
         "apps/server/tests/e2e/fr066-waiting-room.spec.js",
         "apps/server/tests/e2e/fr120-signup.spec.js",
@@ -19046,11 +19066,15 @@
         "apps/server/tests/unit/api-reference-contracts.test.js",
         "apps/server/tests/unit/business-routing-page.test.js",
         "apps/server/tests/unit/business-routing.test.js",
+        "apps/server/tests/unit/entry-page-titles.test.js",
         "apps/server/tests/unit/fr046-api-ui-contract.test.js",
         "apps/server/tests/unit/fr120-signup-route.test.js",
         "apps/server/tests/unit/fr120-signup-service.test.js",
+        "apps/server/tests/unit/onboarding-error-copy.test.js",
+        "apps/server/tests/unit/onboarding-profile-page.test.js",
         "apps/server/tests/unit/onboarding-service.test.js",
         "apps/server/tests/unit/profile-identity-fields-migration.test.js",
+        "apps/server/tests/unit/profile-name-suggestion.test.js",
         "apps/server/tests/unit/waiting-room-page.test.js",
         "apps/server/tests/unit/workspace-collaboration-view.test.js",
         "apps/server/tests/unit/workspace-onboarding-routes.test.js"
@@ -19080,8 +19104,8 @@
           "title": "Workspace collaboration boundary",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 12,
-          "testCount": 22
+          "codeCount": 14,
+          "testCount": 24
         }
       ],
       "evidence": [
@@ -19092,11 +19116,14 @@
         "apps/server/src/app/api/workspace-invites/route.js",
         "apps/server/src/app/api/workspace-memberships/route.js",
         "apps/server/src/modules/identity/access-invite-service.js",
+        "apps/server/src/modules/identity/onboarding-error-copy.js",
         "apps/server/src/modules/identity/resolve-viewer.js",
+        "apps/server/src/modules/identity/ui/OnboardingErrorNote.jsx",
         "apps/server/src/modules/identity/workspace-collaboration-view.js",
         "apps/server/src/modules/identity/workspace-membership-service.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/backup-service.js",
+        "apps/server/tests/e2e/entry-demo-polish.spec.js",
         "apps/server/tests/integration/backup.test.js",
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
         "apps/server/tests/integration/fr075-restore-authorization.test.js",
@@ -19114,6 +19141,7 @@
         "apps/server/tests/unit/fr045-backup-contract.test.js",
         "apps/server/tests/unit/fr061-per-business-domain-visibility.test.js",
         "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+        "apps/server/tests/unit/onboarding-error-copy.test.js",
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/viewer-gate.test.js",
         "apps/server/tests/unit/workspace-collaboration-view.test.js",
@@ -19986,20 +20014,23 @@
           "title": "Owner-assisted password reset",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 6,
-          "testCount": 9
+          "codeCount": 7,
+          "testCount": 11
         }
       ],
       "evidence": [
         "apps/server/src/app/api/auth/reset-password/route.js",
         "apps/server/src/app/api/platform/users/password-resets/route.js",
+        "apps/server/src/app/reset-password/layout.jsx",
         "apps/server/src/app/reset-password/page.jsx",
         "apps/server/src/components/forms/PasswordField.jsx",
         "apps/server/src/modules/identity/auth-service.js",
         "apps/server/src/modules/identity/password-reset-copy.js",
+        "apps/server/tests/e2e/entry-demo-polish.spec.js",
         "apps/server/tests/e2e/fr104-password-reset-redemption.spec.js",
         "apps/server/tests/integration/password-reset-flow.test.js",
         "apps/server/tests/unit/auth-service.test.js",
+        "apps/server/tests/unit/entry-page-titles.test.js",
         "apps/server/tests/unit/entry-surfaces.test.js",
         "apps/server/tests/unit/fr046-auth-route.test.js",
         "apps/server/tests/unit/iam-session.test.js",
@@ -20505,13 +20536,14 @@
           "title": "Self-serve account creation",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 8,
-          "testCount": 18
+          "codeCount": 9,
+          "testCount": 20
         }
       ],
       "evidence": [
         "apps/server/src/app/api/auth/signup/route.js",
         "apps/server/src/app/login/page.jsx",
+        "apps/server/src/app/signup/layout.jsx",
         "apps/server/src/app/signup/page.jsx",
         "apps/server/src/modules/identity/auth-contract.js",
         "apps/server/src/modules/identity/auth-service.js",
@@ -20519,6 +20551,7 @@
         "apps/server/src/modules/identity/signup-rate-limit.js",
         "apps/server/src/modules/identity/signup-service.js",
         "apps/server/tests/e2e/compact-core.spec.js",
+        "apps/server/tests/e2e/entry-demo-polish.spec.js",
         "apps/server/tests/e2e/fr046-entry-contract.spec.js",
         "apps/server/tests/e2e/fr104-password-reset-redemption.spec.js",
         "apps/server/tests/e2e/fr120-signup.spec.js",
@@ -20526,6 +20559,7 @@
         "apps/server/tests/integration/password-reset-flow.test.js",
         "apps/server/tests/unit/api-reference-contracts.test.js",
         "apps/server/tests/unit/auth-service.test.js",
+        "apps/server/tests/unit/entry-page-titles.test.js",
         "apps/server/tests/unit/entry-surfaces.test.js",
         "apps/server/tests/unit/fr046-api-ui-contract.test.js",
         "apps/server/tests/unit/fr046-auth-route.test.js",
@@ -20592,20 +20626,28 @@
           "title": "A Profile states who the person is, not just what to call them",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 4,
-          "testCount": 6
+          "codeCount": 7,
+          "testCount": 11
         }
       ],
       "evidence": [
         "apps/server/src/app/(entry)/onboarding/profile/page.jsx",
         "apps/server/src/app/api/onboarding/profile/route.js",
         "apps/server/src/modules/identity/auth-contract.js",
+        "apps/server/src/modules/identity/onboarding-error-copy.js",
         "apps/server/src/modules/identity/onboarding-service.js",
+        "apps/server/src/modules/identity/profile-name-suggestion.js",
+        "apps/server/src/modules/identity/thai-phone.js",
+        "apps/server/tests/e2e/entry-demo-polish.spec.js",
         "apps/server/tests/integration/workspace-onboarding-flow.test.js",
         "apps/server/tests/unit/api-reference-contracts.test.js",
         "apps/server/tests/unit/fr123-plugin-auth-migration.test.js",
+        "apps/server/tests/unit/onboarding-error-copy.test.js",
+        "apps/server/tests/unit/onboarding-profile-page.test.js",
         "apps/server/tests/unit/onboarding-service.test.js",
         "apps/server/tests/unit/profile-identity-fields-migration.test.js",
+        "apps/server/tests/unit/profile-name-suggestion.test.js",
+        "apps/server/tests/unit/thai-phone.test.js",
         "apps/server/tests/unit/workspace-onboarding-routes.test.js"
       ]
     },

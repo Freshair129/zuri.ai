@@ -58,3 +58,40 @@ export function signupErrorMessage(result) {
       return SIGNUP_ERROR_UNAVAILABLE
   }
 }
+
+// ---------------------------------------------------------------------------
+// Client-side checks. The form is submitted with `noValidate` so the browser's
+// own (English, un-brandable) tooltips never appear; these checks replace them
+// with Thai sentences that name the field. They are a courtesy only — the
+// server (`createAccount`) enforces every one of these rules again and stays the
+// authority, so a caller that skips the form is refused exactly as before.
+// ---------------------------------------------------------------------------
+
+export const SIGNUP_FIELD_NAME_MISSING = 'กรุณากรอกชื่อที่ใช้แสดง'
+export const SIGNUP_FIELD_EMAIL_MISSING = 'กรุณากรอกอีเมล'
+export const SIGNUP_FIELD_EMAIL_INVALID = 'รูปแบบอีเมลไม่ถูกต้อง เช่น name@example.com'
+export const SIGNUP_FIELD_PASSWORD_MISSING = 'กรุณากรอกรหัสผ่าน'
+export const SIGNUP_FIELD_PASSWORD_SHORT = `รหัสผ่านสั้นเกินไป ต้องมีอย่างน้อย ${PASSWORD_MIN_LENGTH} ตัวอักษร`
+export const SIGNUP_FIELD_CONFIRMATION_MISSING = 'กรุณากรอกยืนยันรหัสผ่าน'
+
+// Same shape signup-service.js accepts (`EMAIL_SHAPE`), kept deliberately no
+// stricter: a client rule tighter than the server's would refuse addresses the
+// server is willing to create.
+const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+/**
+ * Returns `{ field, message }` for the first problem in form order, or `null`.
+ * Field names match the input `name` attributes so the page can focus the
+ * offending input.
+ */
+export function validateSignupFields({ displayName = '', email = '', password = '', confirmation = '' } = {}) {
+  if (!String(displayName).trim()) return { field: 'displayName', message: SIGNUP_FIELD_NAME_MISSING }
+  const address = String(email).trim()
+  if (!address) return { field: 'email', message: SIGNUP_FIELD_EMAIL_MISSING }
+  if (!EMAIL_SHAPE.test(address.toLowerCase())) return { field: 'email', message: SIGNUP_FIELD_EMAIL_INVALID }
+  if (!password) return { field: 'password', message: SIGNUP_FIELD_PASSWORD_MISSING }
+  if (password.length < PASSWORD_MIN_LENGTH) return { field: 'password', message: SIGNUP_FIELD_PASSWORD_SHORT }
+  if (!confirmation) return { field: 'confirmation', message: SIGNUP_FIELD_CONFIRMATION_MISSING }
+  if (password !== confirmation) return { field: 'confirmation', message: SIGNUP_ERROR_MISMATCH }
+  return null
+}

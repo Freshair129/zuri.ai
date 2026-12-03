@@ -123,6 +123,7 @@ status: generated
 
 ### Test paths — graph bindings
 
+- [apps/server/tests/e2e/entry-demo-polish.spec.js](../../../apps/server/tests/e2e/entry-demo-polish.spec.js) — `verifies` (`test-reference`)
 - [apps/server/tests/e2e/fr044-entry-routing.spec.js](../../../apps/server/tests/e2e/fr044-entry-routing.spec.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/auth-rate-limit.test.js](../../../apps/server/tests/integration/auth-rate-limit.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/backup.test.js](../../../apps/server/tests/integration/backup.test.js) — `verifies` (`transitive`)

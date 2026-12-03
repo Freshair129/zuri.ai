@@ -7,7 +7,15 @@ import {
   SIGNUP_ERROR_EMAIL_TAKEN,
   SIGNUP_ERROR_PASSWORD,
   SIGNUP_ERROR_UNAVAILABLE,
+  SIGNUP_ERROR_MISMATCH,
+  SIGNUP_FIELD_CONFIRMATION_MISSING,
+  SIGNUP_FIELD_EMAIL_INVALID,
+  SIGNUP_FIELD_EMAIL_MISSING,
+  SIGNUP_FIELD_NAME_MISSING,
+  SIGNUP_FIELD_PASSWORD_MISSING,
+  SIGNUP_FIELD_PASSWORD_SHORT,
   signupErrorMessage,
+  validateSignupFields,
 } from '@/modules/identity/signup-copy'
 
 // @req FR-120 — the signup screen and the copy that decides how much a refusal
@@ -79,9 +87,15 @@ describe('FR-120 signup screen', () => {
     expect(page).toContain("'/api/auth/signup'")
   })
 
-  it('checks the confirmation match before posting', () => {
-    expect(page).toContain('SIGNUP_ERROR_MISMATCH')
-    expect(page.indexOf('SIGNUP_ERROR_MISMATCH')).toBeLessThan(page.indexOf("fetch('/api/auth/signup'"))
+  it('checks every field, including the confirmation match, before posting', () => {
+    expect(page).toContain('validateSignupFields')
+    expect(page.indexOf('validateSignupFields(')).toBeLessThan(page.indexOf("fetch('/api/auth/signup'"))
+  })
+
+  it('turns off the native browser English validation tooltips in favour of Thai messages', () => {
+    // `required`/`minLength` stay on the inputs for assistive technology, but
+    // without noValidate the browser shows "Please fill out this field".
+    expect(page).toMatch(/<form[^>]*\bnoValidate\b/)
   })
 
   it('follows the server\'s redirect rather than deciding where to go itself', () => {
@@ -121,5 +135,40 @@ describe('FR-120 reaches the signup screen from Login', () => {
     // Until FR-120 there was nowhere for a person without an account to go:
     // the only credential writers were the seed and FR-107's bootstrap.
     expect(login).toContain('href="/signup"')
+  })
+})
+
+describe('FR-120 client-side signup validation (Thai, server stays the authority)', () => {
+  const valid = { displayName: 'ผู้ใช้ใหม่', email: 'new@example.com', password: 'longenough1', confirmation: 'longenough1' }
+
+  it('accepts a complete, matching form', () => {
+    expect(validateSignupFields(valid)).toBeNull()
+  })
+
+  it.each([
+    [{ displayName: '   ' }, 'displayName', SIGNUP_FIELD_NAME_MISSING],
+    [{ email: '' }, 'email', SIGNUP_FIELD_EMAIL_MISSING],
+    [{ email: 'not-an-email' }, 'email', SIGNUP_FIELD_EMAIL_INVALID],
+    [{ email: 'a@b' }, 'email', SIGNUP_FIELD_EMAIL_INVALID],
+    [{ password: '', confirmation: '' }, 'password', SIGNUP_FIELD_PASSWORD_MISSING],
+    [{ password: 'short', confirmation: 'short' }, 'password', SIGNUP_FIELD_PASSWORD_SHORT],
+    [{ confirmation: '' }, 'confirmation', SIGNUP_FIELD_CONFIRMATION_MISSING],
+    [{ confirmation: 'different-pass' }, 'confirmation', SIGNUP_ERROR_MISMATCH],
+  ])('reports %j on the %s field in Thai', (patch, field, message) => {
+    const result = validateSignupFields({ ...valid, ...patch })
+    expect(result).toEqual({ field, message })
+    expect(message).toMatch(/[฀-๿]/)
+  })
+
+  it('reports the first problem in form order', () => {
+    expect(validateSignupFields({}).field).toBe('displayName')
+    expect(validateSignupFields({ displayName: 'x' }).field).toBe('email')
+  })
+
+  it('states the same minimum the server enforces and never accepts less than the server would', () => {
+    expect(validateSignupFields({ ...valid, password: 'a'.repeat(PASSWORD_MIN_LENGTH - 1), confirmation: 'a'.repeat(PASSWORD_MIN_LENGTH - 1) }).field).toBe('password')
+    expect(validateSignupFields({ ...valid, password: 'a'.repeat(PASSWORD_MIN_LENGTH), confirmation: 'a'.repeat(PASSWORD_MIN_LENGTH) })).toBeNull()
+    // Mixed-case addresses are valid; the server lowercases them for storage.
+    expect(validateSignupFields({ ...valid, email: 'Mixed.Case@Example.com' })).toBeNull()
   })
 })

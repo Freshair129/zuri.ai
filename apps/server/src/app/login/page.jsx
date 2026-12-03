@@ -121,6 +121,15 @@ export default function LoginPage() {
         </button>
       </form>
 
+      {/* FR-104/FR-120 — said where a person gets stuck, not only on the next
+          screen: there is no emailed reset link and sign-up addresses are not
+          verified, so a forgotten password goes through a person. */}
+      <p className="mt-4 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] p-3 text-xs leading-5 text-muted" data-testid="login-reset-note">
+        <span className="font-semibold text-[var(--text-primary)]">ลืมรหัสผ่าน?</span>{' '}
+        ระบบยังไม่ส่งอีเมลรีเซ็ตรหัสผ่านและไม่ได้ยืนยันอีเมลตอนสมัคร
+        ให้ขอรหัสรีเซ็ตจากเจ้าของทีมหรือผู้ดูแลระบบ แล้วกดลิงก์ “ลืมรหัสผ่าน?” ด้านบนเพื่อกรอกรหัสและตั้งรหัสผ่านใหม่
+      </p>
+
       {/* @req FR-120 — the second way out of Login, and the first that leads
           somewhere a person without an account can go. Until FR-120 there was
           no such destination: the only credential writers were the seed and

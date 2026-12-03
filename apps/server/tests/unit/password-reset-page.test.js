@@ -85,6 +85,27 @@ describe('FR-104 redemption screen', () => {
   })
 })
 
+describe('FR-104 explains how reset works today', () => {
+  it('says on the reset page that the code comes from a person and no email is sent', () => {
+    expect(page).toContain('วิธีขอรีเซ็ตรหัสผ่าน')
+    expect(page).toContain('ระบบยังไม่ส่งอีเมลรีเซ็ตรหัสผ่าน')
+    expect(page).toContain('ไม่มีการยืนยันอีเมลตอนสมัคร')
+    expect(page).toContain('เจ้าของทีมหรือผู้ดูแลระบบ')
+  })
+
+  it('links back to login from the form', () => {
+    expect(page).toMatch(/<Link href="\/login"[^>]*>\s*กลับไปหน้าเข้าสู่ระบบ/)
+  })
+
+  it('says the same thing on Login without adding a third link to it', () => {
+    const loginSource = readFileSync(resolve(process.cwd(), 'src/app/login/page.jsx'), 'utf8')
+    expect(loginSource).toContain('login-reset-note')
+    expect(loginSource).toContain('ระบบยังไม่ส่งอีเมลรีเซ็ตรหัสผ่านและไม่ได้ยืนยันอีเมลตอนสมัคร')
+    // tests/e2e/fr104-password-reset-redemption.spec.js asserts Login has exactly two links.
+    expect((loginSource.match(/<Link\b/g) || [])).toHaveLength(2)
+  })
+})
+
 describe('FR-046/FR-104 shared password field', () => {
   it('keeps the reveal toggle outside the label', () => {
     // A <button> nested inside a <label> forwards its click to the labelled
