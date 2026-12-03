@@ -86,18 +86,18 @@ describe('SCM groups the supply-chain domains without becoming one', () => {
         '/commerce/pricing-rules',
       ])
       expect([...new Set(sidebar.sub.map((item) => item.group))]).toEqual([
-        'Inventory',
-        'Warehouse',
-        'Procurement',
-        'Order Management',
+        'สินค้าคงคลัง',
+        'คลังสินค้า',
+        'จัดซื้อ',
+        'จัดการคำสั่งซื้อ',
       ])
       // Every domain's first sub-entry is named Dashboard, so a flattened group
       // would carry four links of that name. Each child's is renamed to the
       // child, which is what keeps the menu unambiguous.
       const labels = sidebar.sub.map((item) => item.label)
       expect(new Set(labels).size, `duplicate sidebar labels: ${labels.join(', ')}`).toBe(labels.length)
-      expect(labels).not.toContain('Dashboard')
-      expect(labels).toEqual(['Inventory', 'Locations', 'Work Orders', 'Recipes', 'Reservations', 'Stocktake', 'SKU Hygiene', 'Import', 'Warehouse', 'Procurement', 'Purchase Orders', 'Order Management', 'Orders', 'สูตรคำนวณราคา'])
+      expect(labels).not.toContain('ภาพรวม')
+      expect(labels).toEqual(['สินค้าคงคลัง', 'สถานที่เก็บ', 'ใบสั่งงาน', 'สูตรการผลิต', 'การจองสินค้า', 'ตรวจนับสต็อก', 'ความสะอาดของ SKU', 'นำเข้าข้อมูล', 'คลังสินค้า', 'จัดซื้อ', 'ใบสั่งซื้อ', 'จัดการคำสั่งซื้อ', 'Orders', 'สูตรคำนวณราคา'])
     }
   })
 

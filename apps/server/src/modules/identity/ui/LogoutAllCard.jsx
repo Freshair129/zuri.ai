@@ -87,7 +87,7 @@ export default function LogoutAllCard({ active = false }) {
 
   return (
     <Card>
-      <SectionTitle caption="การเข้าสู่ระบบที่ยังใช้งานอยู่บนอุปกรณ์นี้">Sessions</SectionTitle>
+      <SectionTitle caption="การเข้าสู่ระบบที่ยังใช้งานอยู่บนอุปกรณ์นี้">เซสชันที่ใช้งานอยู่</SectionTitle>
       <div className="flex items-center gap-2 text-xs"><Monitor size={16} aria-hidden /> อุปกรณ์นี้ · {active ? 'กำลังเข้าสู่ระบบอยู่' : 'ไม่ได้เข้าสู่ระบบ'}</div>
       {error ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-xs text-red-800" role="alert">{error}</p> : null}
       {confirming

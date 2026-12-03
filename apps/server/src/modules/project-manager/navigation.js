@@ -37,7 +37,7 @@ const EXECUTION_MODES = new Set([
 export const PM_MODULES = [
   {
     id: 'module.project-management',
-    label: 'Project Management',
+    label: 'การจัดการโปรเจกต์',
     status: 'CORE_LIVE',
     icon: BriefcaseBusiness,
     businessPath: '/projects',
@@ -46,8 +46,8 @@ export const PM_MODULES = [
       { id: 'pm.projects', label: 'Projects', legacyBusinessId: 'b.dashboard', path: '/projects' },
     ],
     projectTabs: [
-      { id: 'pm.project-overview', label: 'Project Overview', suffix: '' },
-      { id: 'pm.inventory', label: 'Inventory', suffix: '/inventory', readOnly: true },
+      { id: 'pm.project-overview', label: 'ภาพรวมโปรเจกต์', suffix: '' },
+      { id: 'pm.inventory', label: 'สินค้าคงคลัง', suffix: '/inventory', readOnly: true },
     ],
   },
   {
@@ -155,7 +155,7 @@ export const PM_MODULES = [
 export const PM_SHARED_ACTIONS = {
   importPlan: {
     id: 'pm.import',
-    label: 'Import plan',
+    label: 'นำเข้าแผนงาน',
     ownerModuleId: 'module.project-management',
     suffix: '/import',
     returnSuffix: '',

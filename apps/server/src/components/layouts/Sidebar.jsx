@@ -165,7 +165,7 @@ function ProjectManagerSidebar({ pathname, scope, domain }) {
         </span>
         <div className="min-w-0 flex-1">
           <span className="block whitespace-nowrap text-base font-bold tracking-tight text-white">{domain.label}</span>
-          <span className="mt-0.5 block text-[10px] leading-none text-white/70">{projectContext ? 'Project modules' : 'Business modules'}</span>
+          <span className="mt-0.5 block text-[10px] leading-none text-white/70">{projectContext ? 'โมดูลของโปรเจกต์' : 'โมดูลของธุรกิจ'}</span>
         </div>
         <button
           ref={mobileTriggerRef}

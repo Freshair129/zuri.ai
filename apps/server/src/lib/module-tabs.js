@@ -9,21 +9,21 @@
 // @req FR-156, FR-182 — Inventory's recipe editor and SCM operations console
 //   use FR-170's in-canvas tabs, with each view linked to its real route.
 export const INVENTORY_TABS = [
-  { key: 'dashboard', label: 'Dashboard', path: '/inventory' },
-  { key: 'locations', label: 'Locations', path: '/inventory/locations' },
-  { key: 'work-orders', label: 'Work Orders', path: '/inventory/work-orders' },
-  { key: 'recipes', label: 'Recipes', path: '/inventory/recipes' },
-  { key: 'reservations', label: 'Reservations', path: '/inventory/reservations' },
-  { key: 'stocktakes', label: 'Stocktake', path: '/inventory/stocktakes' },
+  { key: 'dashboard', label: 'ภาพรวม', path: '/inventory' },
+  { key: 'locations', label: 'สถานที่เก็บ', path: '/inventory/locations' },
+  { key: 'work-orders', label: 'ใบสั่งงาน', path: '/inventory/work-orders' },
+  { key: 'recipes', label: 'สูตรการผลิต', path: '/inventory/recipes' },
+  { key: 'reservations', label: 'การจองสินค้า', path: '/inventory/reservations' },
+  { key: 'stocktakes', label: 'ตรวจนับสต็อก', path: '/inventory/stocktakes' },
   // @req FR-206 — the catalogue hygiene report and the merge desk (ADR-083 D6).
-  { key: 'hygiene', label: 'SKU Hygiene', path: '/inventory/hygiene' },
+  { key: 'hygiene', label: 'ความสะอาดของ SKU', path: '/inventory/hygiene' },
   // @req FR-209 — catalogue intake: Excel / JSON preview and commit (ADR-084 D3).
-  { key: 'catalog-intake', label: 'Import', path: '/inventory/catalog-intake' },
+  { key: 'catalog-intake', label: 'นำเข้าข้อมูล', path: '/inventory/catalog-intake' },
 ]
 
 export const PROCUREMENT_TABS = [
-  { key: 'dashboard', label: 'Dashboard', path: '/procurement' },
-  { key: 'purchase-orders', label: 'Purchase Orders', path: '/procurement/purchase-orders' },
+  { key: 'dashboard', label: 'ภาพรวม', path: '/procurement' },
+  { key: 'purchase-orders', label: 'ใบสั่งซื้อ', path: '/procurement/purchase-orders' },
   // @req FR-164, FR-154 — supplier cost-sheet intake maps factory SKUs to Inventory Products.
   // @spec ZAI:PROPOSAL-SMARTGIFT-COST-QUOTE-ENGINE-20260913; TASK-ZAI-053
   { key: 'cost-sheets', label: 'Cost Sheets', path: '/procurement/cost-sheets' },
@@ -31,7 +31,7 @@ export const PROCUREMENT_TABS = [
 ]
 
 export const COMMERCE_TABS = [
-  { key: 'dashboard', label: 'Dashboard', path: '/commerce' },
+  { key: 'dashboard', label: 'ภาพรวม', path: '/commerce' },
   { key: 'orders', label: 'Orders', path: '/commerce/orders' },
   { key: 'billing', label: 'Billing', path: '/commerce/invoices' },
   { key: 'pos', label: 'POS', path: '/commerce/pos' },

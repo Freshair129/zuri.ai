@@ -54,13 +54,13 @@ describe('Project Execution Domains read model', () => {
       { domainId: 'DOM-PLATFORM', routeKey: 'platform' },
     ])
     expect(PROJECT_DOMAIN_CATALOG.map(({ domainId }) => resolveProjectDomain(domainId))).toEqual([
-      { domainId: 'DOM-DEVELOPMENT', label: 'Projects & Work', mappingState: 'MAPPED', routeKey: 'projects' },
-      { domainId: 'DOM-COMMERCE', label: 'Order Management', mappingState: 'MAPPED', routeKey: 'commerce' },
-      { domainId: 'DOM-CRM', label: 'Customer', mappingState: 'MAPPED', routeKey: 'customer' },
-      { domainId: 'DOM-MARKETING', label: 'Marketing', mappingState: 'MAPPED', routeKey: 'growth' },
+      { domainId: 'DOM-DEVELOPMENT', label: 'โปรเจกต์และงาน', mappingState: 'MAPPED', routeKey: 'projects' },
+      { domainId: 'DOM-COMMERCE', label: 'จัดการคำสั่งซื้อ', mappingState: 'MAPPED', routeKey: 'commerce' },
+      { domainId: 'DOM-CRM', label: 'ลูกค้า', mappingState: 'MAPPED', routeKey: 'customer' },
+      { domainId: 'DOM-MARKETING', label: 'การตลาด', mappingState: 'MAPPED', routeKey: 'growth' },
       { domainId: 'DOM-OPERATIONS', label: 'Operations', mappingState: 'MAPPED', routeKey: 'operations' },
-      { domainId: 'DOM-PEOPLE', label: 'HR / People', mappingState: 'MAPPED', routeKey: 'people' },
-      { domainId: 'DOM-PLATFORM', label: 'Platform', mappingState: 'MAPPED', routeKey: 'platform' },
+      { domainId: 'DOM-PEOPLE', label: 'ทีมงานและบุคลากร', mappingState: 'MAPPED', routeKey: 'people' },
+      { domainId: 'DOM-PLATFORM', label: 'ระบบแพลตฟอร์ม', mappingState: 'MAPPED', routeKey: 'platform' },
     ])
     expect(resolveProjectDomain('DOM-IMPORTED-UNKNOWN')).toEqual({
       domainId: 'DOM-IMPORTED-UNKNOWN',

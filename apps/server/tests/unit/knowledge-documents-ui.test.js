@@ -41,7 +41,7 @@ describe('Knowledge Documents route contract', () => {
     expect(knowledge).toBeDefined()
     const docItem = knowledge.sub.find((s) => s.path === '/knowledge/documents')
     expect(docItem).toBeDefined()
-    expect(docItem.label).toBe('Documents')
+    expect(docItem.label).toBe('เอกสาร')
     expect(domainForPath('/knowledge/documents').key).toBe('knowledge')
   })
 })

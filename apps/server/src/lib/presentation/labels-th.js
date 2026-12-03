@@ -103,7 +103,43 @@ export const DOMAIN_LABELS_TH = Object.freeze({
   assets: 'ทรัพย์สิน',
   'line-oa': 'LINE OA',
   inventory: 'สินค้าคงคลัง',
+  warehouse: 'คลังสินค้า',
+  procurement: 'จัดซื้อ',
+  knowledge: 'ฐานความรู้',
+  platform: 'ระบบแพลตฟอร์ม',
 })
+
+// Display names for stock unit codes. Presentation only: the stored unit code
+// (e.g. BAG) is never changed; an unmapped code is shown as typed.
+export const UNIT_LABELS_TH = Object.freeze({
+  BAG: 'ถุง',
+  BOX: 'กล่อง',
+  PCS: 'ชิ้น',
+  PC: 'ชิ้น',
+  EA: 'ชิ้น',
+  PACK: 'แพ็ก',
+  PKG: 'แพ็ก',
+  SET: 'ชุด',
+  BTL: 'ขวด',
+  BOTTLE: 'ขวด',
+  CAN: 'กระป๋อง',
+  CASE: 'ลัง',
+  CTN: 'ลัง',
+  ROLL: 'ม้วน',
+  SHEET: 'แผ่น',
+  KG: 'กก.',
+  G: 'กรัม',
+  L: 'ลิตร',
+  ML: 'มล.',
+  M: 'เมตร',
+  PAIR: 'คู่',
+  DOZEN: 'โหล',
+})
+
+export const unitLabelTh = (unit) => {
+  const code = String(unit ?? '').trim()
+  return UNIT_LABELS_TH[code.toUpperCase()] ?? code
+}
 
 const readable = (key) => String(key ?? '').replace(/_/g, ' ').toLowerCase()
 

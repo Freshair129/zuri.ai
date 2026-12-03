@@ -28,21 +28,21 @@ describe('sidebar sub-domain visibility', () => {
   // module points at `/projects`, since `/overview` belongs to Business Home.
   it('keeps the domain heading static and renders the six Projects & Work modules', () => {
     const projects = DOMAINS.find((domain) => domain.key === 'projects')
-    expect(projects.label).toBe('Projects & Work')
+    expect(projects.label).toBe('โปรเจกต์และงาน')
     expect(PM_MODULES).toHaveLength(6)
     expect(PM_MODULES.map((module) => module.label)).toEqual([
-      'Project Management',
+      'การจัดการโปรเจกต์',
       'Work Management',
       'Delivery Design',
       'Resource Coordination',
       'Delivery Governance',
       'Agent Delivery',
     ])
-    expect(projects.sub[0]).toMatchObject({ label: 'Dashboard', path: '/projects' })
+    expect(projects.sub[0]).toMatchObject({ label: 'ภาพรวม', path: '/projects' })
     expect(projects.sub.map((item) => item.path)).toContain('/work')
     expect(projects.sub.map((item) => item.path)).toContain('/files')
     const businessHome = DOMAINS.find((domain) => domain.key === 'business-home')
-    expect(businessHome.sub[0]).toMatchObject({ label: 'Dashboard', path: '/overview' })
+    expect(businessHome.sub[0]).toMatchObject({ label: 'ภาพรวม', path: '/overview' })
     expect(sidebar).not.toContain('<Link href={domain.basePath || domain.sub[0].path}')
     expect(sidebar).toContain('<div className="flex h-14 shrink-0 items-center')
     expect(sidebar).toContain('PM_MODULES.map')

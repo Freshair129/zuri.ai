@@ -86,11 +86,11 @@ export default function MfaSecurityCard() {
   }
 
   if (factors.loading) {
-    return <Card><SectionTitle caption="ตัวช่วยยืนยันตัวตนสำหรับการเขียนข้อมูลสำคัญ">Security & MFA</SectionTitle><p className="text-xs text-muted" role="status">กำลังตรวจสอบสถานะ Authenticator…</p></Card>
+    return <Card><SectionTitle caption="ตัวช่วยยืนยันตัวตนสำหรับการเขียนข้อมูลสำคัญ">ความปลอดภัยและ MFA</SectionTitle><p className="text-xs text-muted" role="status">กำลังตรวจสอบสถานะ Authenticator…</p></Card>
   }
 
   if (factors.error) {
-    return <Card><SectionTitle caption="ตัวช่วยยืนยันตัวตนสำหรับการเขียนข้อมูลสำคัญ">Security & MFA</SectionTitle><p className="text-xs text-[var(--danger)]" role="alert">โหลดสถานะ MFA ไม่สำเร็จ: {factors.error}</p><button type="button" className="btn mt-3" onClick={factors.reload}>ลองใหม่</button></Card>
+    return <Card><SectionTitle caption="ตัวช่วยยืนยันตัวตนสำหรับการเขียนข้อมูลสำคัญ">ความปลอดภัยและ MFA</SectionTitle><p className="text-xs text-[var(--danger)]" role="alert">โหลดสถานะ MFA ไม่สำเร็จ: {factors.error}</p><button type="button" className="btn mt-3" onClick={factors.reload}>ลองใหม่</button></Card>
   }
 
   const factorList = Array.isArray(factors.data?.factors) ? factors.data.factors : []
@@ -99,7 +99,7 @@ export default function MfaSecurityCard() {
 
   return (
     <Card className="md:col-span-2">
-      <SectionTitle caption="ตัวช่วยยืนยันตัวตนสำหรับการเขียนข้อมูลสำคัญ">Security & MFA</SectionTitle>
+      <SectionTitle caption="ตัวช่วยยืนยันตัวตนสำหรับการเขียนข้อมูลสำคัญ">ความปลอดภัยและ MFA</SectionTitle>
       <p className="mb-3 text-xs text-muted">ตั้งค่าแอป Authenticator เพื่อยืนยันตัวตนอีกชั้นก่อนบันทึกคีย์เชื่อมต่อบริการ AI และการกระทำที่มีความเสี่ยงสูง</p>
       {error ? <p className="mb-3 rounded-lg bg-red-50 p-3 text-xs text-red-800" role="alert">{error}</p> : null}
       {notice ? <p className="mb-3 rounded-lg bg-emerald-50 p-3 text-xs text-emerald-800" role="status">{notice}</p> : null}

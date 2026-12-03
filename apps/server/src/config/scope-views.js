@@ -5,7 +5,7 @@ import { Building2, LayoutGrid } from 'lucide-react'
 // @tested tests/unit/scope-view-context.test.js
 export const BASE_CONTEXT_LEVELS = [
   { schema: 'portfolio', label: 'Group', fallback: 'Select group' },
-  { schema: 'tenant', label: 'Organization', fallback: 'Select organization' },
+  { schema: 'tenant', label: 'องค์กร', fallback: 'เลือกองค์กร' },
   { schema: 'business', label: 'Business', fallback: 'Select business' },
 ]
 

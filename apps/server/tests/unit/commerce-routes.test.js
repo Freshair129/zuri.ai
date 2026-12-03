@@ -91,7 +91,7 @@ describe('FR-166 / FR-163 commerce route and persistence contract', () => {
   it('the Commerce slot is live with a Dashboard and an Orders page, reachable by Membership grant', () => {
     const commerce = DOMAINS.find((domain) => domain.key === 'commerce')
     expect(commerce.soon).not.toBe(true)
-    expect(commerce.sub[0]).toMatchObject({ label: 'Dashboard', path: '/commerce' })
+    expect(commerce.sub[0]).toMatchObject({ label: 'ภาพรวม', path: '/commerce' })
     expect(commerce.sub.find((item) => item.path === '/commerce/orders')).toMatchObject({ label: 'Orders' })
     expect(domainForPath('/commerce/orders').key).toBe('commerce')
     expect(VIEWER_DOMAINS).toContain('commerce')

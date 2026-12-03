@@ -24,8 +24,8 @@ describe('FR-091 CRM domain navigation', () => {
     // the command palette hides it. Leaving it set while shipping the pages would
     // build a surface nobody can navigate to.
     expect(crm().soon).toBe(false)
-    expect(crm().sub).toContainEqual(expect.objectContaining({ label: 'Dashboard', path: '/customer' }))
-    expect(crm().sub).toContainEqual(expect.objectContaining({ label: 'Inbox', path: '/customer/conversations' }))
+    expect(crm().sub).toContainEqual(expect.objectContaining({ label: 'ภาพรวม', path: '/customer' }))
+    expect(crm().sub).toContainEqual(expect.objectContaining({ label: 'กล่องข้อความ', path: '/customer/conversations' }))
   })
 
   it('routes both paths to the CRM domain, not to the Development fallback', () => {
@@ -34,7 +34,7 @@ describe('FR-091 CRM domain navigation', () => {
   })
 
   it('keeps Dashboard first, the shape every peer domain already has', () => {
-    expect(crm().sub[0].label).toBe('Dashboard')
+    expect(crm().sub[0].label).toBe('ภาพรวม')
   })
 })
 

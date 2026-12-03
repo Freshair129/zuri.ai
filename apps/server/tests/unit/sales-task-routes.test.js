@@ -74,7 +74,7 @@ describe('FR-161 sales task route and persistence contract', () => {
 
   it('is a CRM page, not a Development one', () => {
     const crm = DOMAINS.find((domain) => domain.key === 'customer')
-    expect(crm.sub.find((item) => item.path === '/customer/sales-tasks')).toMatchObject({ label: 'Sales Tasks' })
+    expect(crm.sub.find((item) => item.path === '/customer/sales-tasks')).toMatchObject({ label: 'งานติดตามลูกค้า' })
     expect(domainForPath('/customer/sales-tasks').key).toBe('customer')
     expect(DOMAINS.find((domain) => domain.key === 'projects').sub.map((item) => item.path)).not.toContain('/customer/sales-tasks')
     expect(fs.existsSync(path.resolve(process.cwd(), 'src/app/(pm)/customer/sales-tasks/page.jsx'))).toBe(true)

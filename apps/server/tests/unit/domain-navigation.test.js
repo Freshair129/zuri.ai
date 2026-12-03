@@ -10,7 +10,7 @@ import { PM_MODULES } from '@/modules/project-manager/navigation'
 it('reserves Operations identity without exposing its standalone domain-bar slot', () => {
   expect(DOMAINS.find(domain => domain.key === 'operations')).toMatchObject({
     label: 'Operations', soon: true,
-    sub: [{ label: 'Dashboard', path: '/operations' }],
+    sub: [{ label: 'ภาพรวม', path: '/operations' }],
   })
   expect(domainForPath('/operations').key).toBe('operations')
   const barKeys = domainBarSlots().filter(slot => slot.kind === 'domain').map(slot => slot.domain.key)
@@ -25,10 +25,10 @@ describe('Business domain navigation', () => {
   // sidebar's six logical modules are pinned in the PM navigation registry.
   it('uses Projects & Work for the existing projects domain and preserves route entries', () => {
     const projects = DOMAINS.find((domain) => domain.key === 'projects')
-    expect(projects.label).toBe('Projects & Work')
+    expect(projects.label).toBe('โปรเจกต์และงาน')
     expect(projects.basePath).toBe('/projects')
     expect(projects.sub.map((item) => item.label)).toEqual([
-      'Dashboard',
+      'ภาพรวม',
       'All Work',
       'Execution',
       'Timeline',
@@ -58,18 +58,18 @@ describe('Business domain navigation', () => {
   })
 
   it('uses ERP-friendly display labels without changing RBAC route keys', () => {
-    // @req FR-172 — relabelled from "CRM" to "Customer": ADR-071 groups this
+    // @req FR-172 — relabelled from "ลูกค้าสัมพันธ์" to "ลูกค้า": ADR-071 groups this
     // domain with Market Intelligence under a new CRM slot, and the group and
-    // the leaf cannot both read "CRM" in the same bar.
-    expect(DOMAINS.find((domain) => domain.key === 'customer').label).toBe('Customer')
-    expect(DOMAINS.find((domain) => domain.key === 'growth').label).toBe('Marketing')
+    // the leaf cannot both read "ลูกค้าสัมพันธ์" in the same bar.
+    expect(DOMAINS.find((domain) => domain.key === 'customer').label).toBe('ลูกค้า')
+    expect(DOMAINS.find((domain) => domain.key === 'growth').label).toBe('การตลาด')
   })
 
   // @req FR-086 — other domains retain the Dashboard-first rule. Projects &
   // Work is the approved narrow amendment: its first logical module is
   // Project Management, which opens the same `/projects` surface.
   it('keeps Dashboard first for other domains while Project Management opens /projects', () => {
-    expect(DOMAINS.filter((domain) => domain.key !== 'projects').every((domain) => domain.sub[0].label === 'Dashboard')).toBe(true)
+    expect(DOMAINS.filter((domain) => domain.key !== 'projects').every((domain) => domain.sub[0].label === 'ภาพรวม')).toBe(true)
     expect(DOMAINS.find((domain) => domain.key === 'business-home').sub[0].path).toBe('/overview')
     expect(DOMAINS.find((domain) => domain.key === 'projects').sub[0].path).toBe('/projects')
     const dashboardPaths = DOMAINS.map((domain) => domain.sub[0].path)
@@ -78,24 +78,24 @@ describe('Business domain navigation', () => {
 
   it('registers HR / People as a peer domain, not a Development sub-domain', () => {
     const people = DOMAINS.find((domain) => domain.key === 'people')
-    expect(people.label).toBe('HR / People')
+    expect(people.label).toBe('ทีมงานและบุคลากร')
     expect(people.sub.map((item) => item.path)).toEqual(['/people', '/people/directory'])
     expect(DOMAINS.find((domain) => domain.key === 'projects').sub.map((item) => item.path)).not.toContain('/people')
   })
 
   it('registers Market Intelligence as a peer operational domain with route key market', () => {
     const market = DOMAINS.find((domain) => domain.key === 'market')
-    expect(market.label).toBe('Market Intelligence')
+    expect(market.label).toBe('ข้อมูลตลาด')
     expect(market.soon).toBe(false)
-    expect(market.sub[0]).toMatchObject({ label: 'Dashboard', path: '/market' })
+    expect(market.sub[0]).toMatchObject({ label: 'ภาพรวม', path: '/market' })
     expect(domainForPath('/market').key).toBe('market')
   })
 
   it('keeps Space out of the Projects & Work command palette registry', () => {
-    expect(modules.projectManager.label).toBe('Projects & Work')
+    expect(modules.projectManager.label).toBe('โปรเจกต์และงาน')
     expect(modules.projectManager.basePath).toBe('/projects')
     expect(modules.projectManager.nav.map((item) => item.label)).toEqual([
-      'Dashboard',
+      'ภาพรวม',
       'All Work',
       'Execution',
       'Timeline',
