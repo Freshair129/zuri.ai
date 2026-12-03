@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Info } from 'lucide-react'
 import { Card, ProgressBar } from '@/components/ui'
 import { formatProgressPercent } from '@/modules/project-manager/progress/strategies'
+import { formatDateTh } from '@/lib/presentation/format-th'
 
 /**
  * Displays a progress percentage with an expandable explanation of where the
@@ -18,7 +19,7 @@ export default function ProgressExplain({ result, compact }) {
     <div>
       <div className="flex items-center gap-2">
         <div className="flex-1">
-          <ProgressBar percent={percent} label={`${evidence.strategy || progressStrategy || 'progress'} ${formatProgressPercent(percent)}`} />
+          <ProgressBar percent={percent} label={`ความคืบหน้า ${formatProgressPercent(percent)}`} />
         </div>
         <span className="w-14 text-right text-sm font-bold">{formatProgressPercent(percent)}</span>
         <button
@@ -27,17 +28,17 @@ export default function ProgressExplain({ result, compact }) {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
         >
-          <Info size={11} aria-hidden /> {open ? 'Hide' : 'Explain'}
+          <Info size={11} aria-hidden /> {open ? 'ซ่อนคำอธิบาย' : 'อธิบาย'}
         </button>
       </div>
       {open && (
         <Card className="mt-2 bg-surface text-[11px]">
           <p className="font-bold">
-            Strategy: <span className="font-mono">{evidence.strategy || progressStrategy}</span>
+            วิธีคำนวณ: <span className="font-mono">{evidence.strategy || progressStrategy}</span>
           </p>
           {evidence.formula && (
             <p className="mt-1 text-muted">
-              Formula: <span className="font-mono">{evidence.formula}</span>
+              สูตร: <span className="font-mono">{evidence.formula}</span>
             </p>
           )}
           <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 max-md:grid-cols-1">
@@ -54,11 +55,11 @@ export default function ProgressExplain({ result, compact }) {
             <table className="mt-2 w-full text-[10px]">
               <thead>
                 <tr className="text-left text-muted">
-                  <th className="py-1">KPI</th>
-                  <th>Actual</th>
-                  <th>Target</th>
-                  <th>Weight</th>
-                  <th>Attainment</th>
+                  <th className="py-1">ตัวชี้วัด</th>
+                  <th>ผลจริง</th>
+                  <th>เป้าหมาย</th>
+                  <th>น้ำหนัก</th>
+                  <th>ความสำเร็จ</th>
                 </tr>
               </thead>
               <tbody>
@@ -97,7 +98,7 @@ export default function ProgressExplain({ result, compact }) {
             </ul>
           )}
           {!compact && result.calculatedAt && (
-            <p className="mt-2 text-[9px] text-muted">Calculated {new Date(result.calculatedAt).toLocaleString()}</p>
+            <p className="mt-2 text-[9px] text-muted">คำนวณเมื่อ {formatDateTh(result.calculatedAt, { withTime: true })}</p>
           )}
         </Card>
       )}

@@ -34,7 +34,7 @@ describe('reserved domains', () => {
     expect(health.domains.map((domain) => domain.key)).toEqual(operational.map((domain) => domain.key))
     expect(health.domains.filter((domain) => domain.state === DOMAIN_STATE.RESERVED).map((domain) => domain.key))
       .toEqual(operational.filter((domain) => domain.soon).map((domain) => domain.key))
-    expect(health.coverageLabel).toContain(`of ${operational.length} domains`)
+    expect(health.coverageLabel).toContain(`จาก ${operational.length} ด้าน`)
   })
 
   it('render as RESERVED with no score — never zero', () => {
@@ -42,13 +42,13 @@ describe('reserved domains', () => {
     const commerce = health.domains.find((d) => d.key === 'commerce')
     expect(commerce.state).toBe(DOMAIN_STATE.RESERVED)
     expect(commerce.score).toBeNull()
-    expect(commerce.signal).toMatch(/no module/i)
+    expect(commerce.signal).toBe('ยังไม่เปิดให้ใช้งาน')
   })
 
   it('never contribute to the composite score', () => {
     const { health } = build({ projects: [project()] })
     expect(health.covers).toEqual(['projects'])
-    expect(health.coverageLabel).toBe('1 of 5 domains')
+    expect(health.coverageLabel).toBe('1 จาก 5 ด้าน')
   })
 
   it('keeps RESERVED distinct from a live domain with nothing to report', () => {
@@ -68,7 +68,7 @@ describe('reserved domains', () => {
     // that owns nothing.
     const { health } = build()
     expect(health.domains.map((d) => d.key)).not.toContain('business-home')
-    expect(health.coverageLabel).toBe('0 of 5 domains')
+    expect(health.coverageLabel).toBe('0 จาก 5 ด้าน')
   })
 })
 
@@ -116,17 +116,17 @@ describe('composite score', () => {
 describe('people', () => {
   it('reports a headcount as a signal, never as a health score', () => {
     const row = build({ peopleCount: 42 }).health.domains.find((d) => d.key === 'people')
-    expect(row.signal).toBe('42 people in scope')
+    expect(row.signal).toBe('42 คนในขอบเขตนี้')
     expect(row.score).toBeNull()
     expect(row.state).toBe(DOMAIN_STATE.NO_SIGNAL)
   })
 
   it('says "1 person", not "1 people"', () => {
-    expect(build({ peopleCount: 1 }).health.domains.find((d) => d.key === 'people').signal).toBe('1 person in scope')
+    expect(build({ peopleCount: 1 }).health.domains.find((d) => d.key === 'people').signal).toBe('1 คนในขอบเขตนี้')
   })
 
   it('falls back to no signal when the count is unavailable', () => {
-    expect(build().health.domains.find((d) => d.key === 'people').signal).toBe('No health signal yet')
+    expect(build().health.domains.find((d) => d.key === 'people').signal).toBe('ยังไม่มีข้อมูลสุขภาพธุรกิจ')
   })
 })
 
@@ -263,8 +263,8 @@ describe('attention queue', () => {
     expect(attention).toEqual([expect.objectContaining({
       id: session.id,
       severity: SEVERITY.MED,
-      title: 'Weekly WIG session incomplete',
-      detail: expect.stringContaining('missing scoreboard, plan'),
+      title: 'ประชุมติดตามเป้าหมายประจำสัปดาห์ยังไม่ครบ',
+      detail: expect.stringContaining('ยังขาด อัปเดตตารางคะแนน, วางแผนสัปดาห์หน้า'),
       href: '/overview',
     })])
     expect(build({ strategy: { wigExecution: { overdueSessions: [] } } }).attention).toEqual([])
@@ -310,23 +310,23 @@ describe('attention queue', () => {
 describe('briefing', () => {
   it('states coverage rather than implying the score covers everything', () => {
     const { briefing } = build({ projects: [project()] })
-    expect(briefing.line).toContain('1 of 5 domains')
-    expect(briefing.line).toMatch(/reserved/i)
+    expect(briefing.line).toContain('1 จาก 5 ด้าน')
+    expect(briefing.line).toMatch(/ยังไม่เปิดให้ใช้งาน/)
   })
 
   it('says nothing is overdue when the queue is empty', () => {
-    expect(build({ projects: [project()] }).briefing.line).toMatch(/nothing is overdue/i)
+    expect(build({ projects: [project()] }).briefing.line).toMatch(/ไม่มีงานค้างเลยกำหนด/)
   })
 
   it('leads with the count that needs action when there is one', () => {
     const { briefing } = build({
       projects: [project({ gates: [{ id: 'g1', title: 'G', required: true, status: 'OPEN', targetAt: past }] })],
     })
-    expect(briefing.line).toMatch(/1 item needs attention now/i)
+    expect(briefing.line).toMatch(/มี 1 เรื่องที่ต้องดูแลทันที/)
   })
 
   it('does not claim a health figure when nothing is measurable', () => {
-    expect(build().briefing.line).toMatch(/no domain reports a health signal yet/i)
+    expect(build().briefing.line).toMatch(/ยังไม่มีด้านใดรายงานสุขภาพธุรกิจ/)
   })
 })
 
