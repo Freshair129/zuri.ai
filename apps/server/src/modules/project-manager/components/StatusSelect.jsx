@@ -5,6 +5,7 @@
 import { useState } from 'react'
 import { api } from './useApi'
 import {PIPELINE_PROTECTED_WORK_STATUSES} from '@/lib/validation/enums'
+import { statusLabelTh } from '@/lib/presentation/labels-th'
 import WorkReleaseNotice, {useWorkRelease,useBatchedWorkRelease,workReleaseError} from './WorkReleaseNotice'
 
 /**
@@ -52,7 +53,7 @@ export default function StatusSelect({ entity, id, value, statuses, onChanged, i
       >
         {statuses.map((s) => (
           <option key={s} value={s} disabled={entity === 'work' && s !== value && PIPELINE_PROTECTED_WORK_STATUSES.includes(s) && !!(noticeState.loading || noticeState.error)}>
-            {s.replace(/_/g, ' ')}
+            {statusLabelTh(s)}
           </option>
         ))}
       </select>

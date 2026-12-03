@@ -193,7 +193,7 @@ export default function InventoryWorkOrdersPage() {
 
   return <div>
     <PageHeader
-      eyebrow="Inventory · FEAT-025"
+      eyebrow="คลังสินค้า · ใบสั่งงาน"
       title="ใบสั่งงานผลิต"
       subtitle={`สกรีน / ยิงเลเซอร์ และการประกอบชุดของขวัญ · เบิกเผื่อเสียตามที่สูตรประกาศไว้${business ? ` · ${business.name}` : ''}`}
       actions={<button type="button" className="btn" onClick={() => refresh().catch((err) => setError(err.message))} disabled={busy}><RefreshCw size={15} /> โหลดใหม่</button>}

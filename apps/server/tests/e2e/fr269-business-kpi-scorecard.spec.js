@@ -135,20 +135,20 @@ test.describe('FR-269 Business KPI scorecard', () => {
     ])
     await openBusinessHome(page)
 
-    for (const label of ['Financial', 'Customer', 'Internal Process', 'Learning & Growth']) {
+    for (const label of ['การเงิน', 'ลูกค้า', 'กระบวนการภายใน', 'การเรียนรู้และเติบโต']) {
       await expect(page.getByRole('heading', { name: label, exact: true })).toBeVisible()
     }
     await expect(page.locator('[data-testid="business-kpi-scorecard"] section[aria-labelledby^="business-kpi-group-"]')).toHaveCount(4)
 
     const noSignalRow = page.getByTestId('business-kpi-kpi-no-signal')
-    await expect(noSignalRow.getByText('NO SIGNAL', { exact: true })).toBeVisible()
-    await expect(noSignalRow.getByText('No observation yet')).toBeVisible()
+    await expect(noSignalRow.getByText('ยังไม่มีข้อมูล', { exact: true })).toBeVisible()
+    await expect(noSignalRow.getByText('ยังไม่มีการบันทึกค่า')).toBeVisible()
     await expect(noSignalRow.getByText('—', { exact: true })).toBeVisible()
 
     const attentionQueue = page.getByTestId('business-attention-queue')
     await expect(attentionQueue.getByText('Customer churn e2e')).toBeVisible()
-    const kpiAttention = attentionQueue.getByRole('link', { name: /KPI off track/ })
-    await expect(kpiAttention.getByText('HIGH', { exact: true })).toBeVisible()
+    const kpiAttention = attentionQueue.getByRole('link', { name: /ตัวชี้วัดหลุดเป้า/ })
+    await expect(kpiAttention.getByText('เร่งด่วน', { exact: true })).toBeVisible()
   })
 
   test('OWNER creates, updates, observes, then archives a KPI through the API', async ({ page }) => {
@@ -156,7 +156,7 @@ test.describe('FR-269 Business KPI scorecard', () => {
     await openBusinessHome(page)
     const name = `Revenue e2e ${uniqueSuffix()}`
 
-    await page.getByRole('button', { name: 'Add KPI' }).click()
+    await page.getByRole('button', { name: 'เพิ่มตัวชี้วัด' }).click()
     const createDialog = page.getByRole('dialog', { name: 'Create Business KPI' })
     await createDialog.getByLabel('KPI name').fill(name)
     await createDialog.getByLabel('Perspective').selectOption('FINANCIAL')
@@ -169,17 +169,17 @@ test.describe('FR-269 Business KPI scorecard', () => {
 
     const row = page.getByTestId('business-kpi-kpi-e2e-created')
     await expect(row).toBeVisible()
-    await expect(row.getByText('NO SIGNAL', { exact: true })).toBeVisible()
+    await expect(row.getByText('ยังไม่มีข้อมูล', { exact: true })).toBeVisible()
 
-    await row.getByRole('button', { name: 'Record observation for ' + name }).click()
+    await row.getByRole('button', { name: 'บันทึกค่าของ ' + name }).click()
     const observationDialog = page.getByRole('dialog', { name: `Record observation · ${name}` })
     await observationDialog.getByLabel(/Observed value/).fill('95')
     await observationDialog.getByRole('button', { name: 'Record observation' }).click()
     await expect(row.getByText('95 USD')).toBeVisible()
-    await expect(row.getByText('OK', { exact: true })).toBeVisible()
+    await expect(row.getByText('ตามเป้า', { exact: true })).toBeVisible()
     expect(writes[1].body).toEqual({ value: 95 })
 
-    await row.getByRole('button', { name: `Edit ${name}` }).click()
+    await row.getByRole('button', { name: `แก้ไข ${name}` }).click()
     const editDialog = page.getByRole('dialog', { name: `Edit KPI · ${name}` })
     const nameInput = editDialog.getByLabel('KPI name')
     const targetInput = editDialog.getByLabel('Target', { exact: true })
@@ -191,7 +191,7 @@ test.describe('FR-269 Business KPI scorecard', () => {
     expect(writes.at(-1).body).toMatchObject({ name, target: 120 })
 
     page.once('dialog', (dialog) => dialog.accept())
-    await row.getByRole('button', { name: `Archive ${name}` }).click()
+    await row.getByRole('button', { name: `เก็บถาวร ${name}` }).click()
     await expect(row).toHaveCount(0)
 
     expect(writes.map(({ method, pathname }) => [method, pathname])).toEqual([

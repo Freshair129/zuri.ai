@@ -124,28 +124,28 @@ test.describe('FR-270 Business WIG execution', () => {
 
     await expect(page.getByText('Buyer calls', { exact: true })).toBeVisible()
     await expect(page.getByText('Complete buyer interviews')).toBeVisible()
-    await page.getByLabel("This week's Buyer calls value").fill('12')
-    await page.getByRole('button', { name: 'Record correction' }).click()
+    await page.getByLabel("ค่าสัปดาห์นี้ของ Buyer calls").fill('12')
+    await page.getByRole('button', { name: 'บันทึกค่า' }).click()
     await expect(page.getByText('12 calls', { exact: true })).toBeVisible()
 
     // The checkbox is disabled while the async save refreshes the strategy.
     // Click like a user, then wait for the server-backed checked state.
-    await page.getByLabel('Commitment completed: Complete buyer interviews').click()
-    await expect(page.getByLabel('Commitment completed: Complete buyer interviews')).toBeChecked()
+    await page.getByLabel('ทำตามคำมั่นแล้ว: Complete buyer interviews').click()
+    await expect(page.getByLabel('ทำตามคำมั่นแล้ว: Complete buyer interviews')).toBeChecked()
     const commitmentForm = page.getByTestId('business-weekly-commitment-form')
-    await commitmentForm.getByLabel('Person').selectOption('person-e2e')
+    await commitmentForm.getByLabel('ผู้รับผิดชอบ').selectOption('person-e2e')
     await commitmentForm.getByRole('combobox').nth(1).selectOption('next')
-    await commitmentForm.getByLabel('Lead measure (optional)').selectOption('measure-e2e')
-    await commitmentForm.getByLabel('Commitment').fill('Complete ten buyer interviews')
-    await commitmentForm.getByRole('button', { name: 'Add', exact: true }).click()
+    await commitmentForm.getByLabel('ตัวชี้วัดรายสัปดาห์ (ไม่บังคับ)').selectOption('measure-e2e')
+    await commitmentForm.getByLabel('คำมั่นสัญญา', { exact: true }).fill('Complete ten buyer interviews')
+    await commitmentForm.getByRole('button', { name: 'เพิ่ม', exact: true }).click()
     await expect(page.getByText('Complete ten buyer interviews')).toBeVisible()
 
-    await page.getByLabel('Report on last week').click()
-    await expect(page.getByLabel('Report on last week')).toBeChecked()
-    await page.getByLabel('Update the scoreboard').click()
-    await expect(page.getByLabel('Update the scoreboard')).toBeChecked()
-    await page.getByLabel('Plan this week').click()
-    await expect(page.getByLabel('Plan this week')).toBeChecked()
+    await page.getByLabel('สรุปผลสัปดาห์ที่แล้ว').click()
+    await expect(page.getByLabel('สรุปผลสัปดาห์ที่แล้ว')).toBeChecked()
+    await page.getByLabel('อัปเดตตารางคะแนน').click()
+    await expect(page.getByLabel('อัปเดตตารางคะแนน')).toBeChecked()
+    await page.getByLabel('วางแผนสัปดาห์นี้').click()
+    await expect(page.getByLabel('วางแผนสัปดาห์นี้')).toBeChecked()
 
     expect(writes).toEqual([
       { method: 'POST', pathname: '/api/business/lead-measures/measure-e2e/values', body: { weekStartAt: CURRENT_WEEK, value: 12 } },

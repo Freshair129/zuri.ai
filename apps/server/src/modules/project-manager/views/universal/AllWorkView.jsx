@@ -22,6 +22,7 @@ import { Search, Plus, Sparkles, UploadCloud } from 'lucide-react'
 import { DataTable, StatusPill, EmptyState, ErrorState, TruncationNotice } from '@/components/ui'
 import { useScope } from '@/context/ScopeContext'
 import { WORK_STATUSES, ITEM_SUBTYPES, MODE_LABELS } from '@/lib/validation/enums'
+import { statusLabelTh, workItemTypeLabelTh, modeLabelTh } from '@/lib/presentation/labels-th'
 import { useFetch, LoadingCard } from '../../components/useApi'
 import StatusSelect from '../../components/StatusSelect'
 import StandaloneTaskModal from '../../components/StandaloneTaskModal'
@@ -54,7 +55,7 @@ export function projectDrilldownCell(row) {
         className="font-semibold transition hover:underline"
         aria-label={`Filter all work to project ${code}`}
       >
-        {code}
+        {project.name || code}
       </Link>
       {biz?.name && (
         <span className="inline-block w-fit rounded px-1.5 py-0.2 text-[9px] font-medium bg-slate-100 text-slate-700">
@@ -77,15 +78,15 @@ export function projectDrilldownCell(row) {
  */
 export function buildWorkColumns({ projectId, onStatusChanged } = {}) {
   return [
-    { key: 'code', label: 'Code' },
-    { key: 'title', label: 'Work item' },
-    { key: 'subtype', label: 'Type', render: (r) => r.subtype.replace(/_/g, ' ') },
-    { key: 'stream', label: 'Stream', render: (r) => `${r.workstream?.code || ''}` },
-    ...(projectId ? [] : [{ key: 'project', label: 'Project', render: projectDrilldownCell }]),
-    { key: 'mode', label: 'Mode', render: (r) => MODE_LABELS[r.workstream?.executionMode] || '' },
+    { key: 'code', label: 'รหัส' },
+    { key: 'title', label: 'รายการงาน' },
+    { key: 'subtype', label: 'ประเภท', render: (r) => workItemTypeLabelTh(r.subtype) },
+    { key: 'stream', label: 'กลุ่มงาน', render: (r) => `${r.workstream?.name || ''}` },
+    ...(projectId ? [] : [{ key: 'project', label: 'โปรเจกต์', render: projectDrilldownCell }]),
+    { key: 'mode', label: 'รูปแบบ', render: (r) => (r.workstream?.executionMode ? modeLabelTh(r.workstream.executionMode) : '') },
     {
       key: 'actor',
-      label: 'Delegator / Approver',
+      label: 'ผู้มอบหมาย / ผู้อนุมัติ',
       render: (r) => {
         const creator = r.metadata?.createdBy || r.metadata?.delegator || r.assigneeRef || '—'
         const approver = r.metadata?.approver
@@ -99,10 +100,10 @@ export function buildWorkColumns({ projectId, onStatusChanged } = {}) {
         )
       },
     },
-    { key: 'weight', label: 'Weight' },
+    { key: 'weight', label: 'น้ำหนักงาน' },
     {
       key: 'status',
-      label: 'Status',
+      label: 'สถานะ',
       render: (r) => (
         <StatusSelect entity="work" id={r.id} value={r.status} statuses={WORK_STATUSES} initialRelease={r.release} onChanged={onStatusChanged} />
       ),
@@ -155,25 +156,25 @@ export default function AllWorkView({ projectId }) {
             className="btn btn-primary flex items-center gap-1.5 text-xs font-semibold"
             onClick={() => setTaskModalOpen(true)}
           >
-            <Plus size={14} /> + New Task
+            <Plus size={14} /> งานใหม่
           </button>
           <button
             type="button"
             className="btn flex items-center gap-1.5 text-xs font-semibold text-amber-900 border-amber-300 bg-amber-50 hover:bg-amber-100"
             onClick={() => setPlanModalOpen(true)}
           >
-            <Sparkles size={14} className="text-amber-600" /> ✨ Plan Mode (7 Execution Modes)
+            <Sparkles size={14} className="text-amber-600" /> ✨ ช่วยวางแผน (7 รูปแบบการทำงาน)
           </button>
           <button
             type="button"
             className="btn flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             onClick={() => setUploadModalOpen(true)}
           >
-            <UploadCloud size={14} /> 📥 Upload Plan (JSON/Excel)
+            <UploadCloud size={14} /> 📥 อัปโหลดแผนงาน (JSON/Excel)
           </button>
         </div>
         <div className="text-[11px] text-muted">
-          <span>Decoupled Tasks & Multi-Agent Planning</span>
+          <span>เพิ่มงานเดี่ยว หรือนำเข้าแผนงานทั้งชุด</span>
         </div>
       </div>
 
@@ -189,7 +190,7 @@ export default function AllWorkView({ projectId }) {
             }`}
             onClick={() => setSelectedBusinessId('')}
           >
-            🏢 ทุกธุรกิจ (All Businesses)
+            🏢 ทุกธุรกิจ
           </button>
           {businesses.map((biz) => (
             <button
@@ -203,7 +204,6 @@ export default function AllWorkView({ projectId }) {
               onClick={() => setSelectedBusinessId(biz.id)}
             >
               <span>{biz.name}</span>
-              <span className={`text-[10px] opacity-75`}>({biz.code})</span>
             </button>
           ))}
         </div>
@@ -214,28 +214,28 @@ export default function AllWorkView({ projectId }) {
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
           <input
             className="input pl-8"
-            placeholder="Search work items…"
+            placeholder="ค้นหารายการงาน…"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            aria-label="Search work items"
+            aria-label="ค้นหารายการงาน"
           />
         </label>
         <select className="input w-auto" value={mode} onChange={(e) => setMode(e.target.value)} aria-label="Filter by execution mode">
-          <option value="">All modes</option>
-          {Object.entries(MODE_LABELS).map(([k, v]) => (
-            <option key={k} value={k}>{v}</option>
+          <option value="">ทุกรูปแบบ</option>
+          {Object.entries(MODE_LABELS).map(([k]) => (
+            <option key={k} value={k}>{modeLabelTh(k)}</option>
           ))}
         </select>
         <select className="input w-auto" value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Filter by status">
-          <option value="">All statuses</option>
+          <option value="">ทุกสถานะ</option>
           {WORK_STATUSES.map((s) => (
-            <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>
+            <option key={s} value={s}>{statusLabelTh(s)}</option>
           ))}
         </select>
         <select className="input w-auto" value={subtype} onChange={(e) => setSubtype(e.target.value)} aria-label="Filter by type">
-          <option value="">All types</option>
+          <option value="">ทุกประเภท</option>
           {ITEM_SUBTYPES.map((s) => (
-            <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>
+            <option key={s} value={s}>{workItemTypeLabelTh(s)}</option>
           ))}
         </select>
       </div>
@@ -244,15 +244,15 @@ export default function AllWorkView({ projectId }) {
       {!loading && !error && data?.truncated && (
         <TruncationNotice
           limit={data.limit}
-          noun="work items"
-          hint="Narrow the filters above — the search box only searches what is listed here."
+          noun="รายการงาน"
+          hint="ลองกรองให้แคบลง ช่องค้นหาจะค้นเฉพาะรายการที่แสดงอยู่"
         />
       )}
       {!loading && !error && (
         <DataTable
           columns={buildWorkColumns({ projectId, onStatusChanged: reload })}
           rows={rows}
-          empty={<EmptyState title="No work items match" hint="Create a task or generate a custom execution plan above." />}
+          empty={<EmptyState title="ไม่พบรายการงาน" hint="สร้างงานใหม่ หรือให้ระบบช่วยวางแผนจากปุ่มด้านบน" />}
         />
       )}
 

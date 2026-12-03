@@ -35,7 +35,7 @@ test.describe('FR-059 Business Strategy editing', () => {
     await expect(shortHorizon).toBeVisible()
 
     // Create a Goal under the Short term horizon.
-    await shortHorizon.getByRole('button', { name: 'New goal' }).click()
+    await shortHorizon.getByRole('button', { name: 'เพิ่มเป้าหมาย' }).click()
     const goalDialog = page.getByRole('dialog', { name: 'Create Goal' })
     await expect(goalDialog).toBeVisible()
     await goalDialog.getByLabel('Title').fill(goalTitle)
@@ -65,7 +65,7 @@ test.describe('FR-059 Business Strategy editing', () => {
   test('Cancelling RoadmapModal discards the edit instead of persisting it on the next Save (T3b-1 FIX 3)', async ({ page }) => {
     await chooseBusiness(page)
 
-    const editButton = page.getByRole('button', { name: 'Edit roadmap' })
+    const editButton = page.getByRole('button', { name: 'แก้ไขแผน' })
     await editButton.click()
     let dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
@@ -99,7 +99,7 @@ test.describe('FR-059 Business Strategy editing', () => {
     // A brand-new Goal has no linked Projects yet, so the Link modal's
     // project select is guaranteed non-empty regardless of what an earlier
     // spec in this file already linked.
-    await shortHorizon.getByRole('button', { name: 'New goal' }).click()
+    await shortHorizon.getByRole('button', { name: 'เพิ่มเป้าหมาย' }).click()
     const goalDialog = page.getByRole('dialog', { name: 'Create Goal' })
     await goalDialog.getByLabel('Title').fill(goalTitle)
     await goalDialog.getByRole('button', { name: 'Save' }).click()

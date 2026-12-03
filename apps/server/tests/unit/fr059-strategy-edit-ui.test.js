@@ -43,10 +43,10 @@ describe('FR-059 Business Strategy editing UI', () => {
       expect(overview).toContain('{isOwner && goalModalState && (')
       expect(overview).toContain('{isOwner && linkingGoal && (')
       // The three edit entry points: roadmap edit, goal create/edit, project link.
-      expect(overview).toContain('Edit roadmap')
-      expect(overview).toContain('New goal')
-      expect(overview.match(/aria-label=\{`Edit \$\{goal\.title\}`\}/)).toBeTruthy()
-      expect(overview.match(/aria-label=\{`Link Projects to \$\{goal\.title\}`\}/)).toBeTruthy()
+      expect(overview).toContain('แก้ไขแผน')
+      expect(overview).toContain('เพิ่มเป้าหมาย')
+      expect(overview.match(/aria-label=\{`แก้ไข \$\{goal\.title\}`\}/)).toBeTruthy()
+      expect(overview.match(/aria-label=\{`เชื่อมโปรเจกต์กับ \$\{goal\.title\}`\}/)).toBeTruthy()
     })
 
     it('never renders an edit affordance unconditionally next to the read-only strategy content', () => {

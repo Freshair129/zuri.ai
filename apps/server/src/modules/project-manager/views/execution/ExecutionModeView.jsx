@@ -16,22 +16,12 @@ import { useMemo } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, ChevronRight } from 'lucide-react'
 import { PageHeader, Card, StatusPill, EmptyState, ErrorState } from '@/components/ui'
-import { MODE_LABELS } from '@/lib/validation/enums'
+import { modeLabelTh, modeFlowTh } from '@/lib/presentation/labels-th'
 import { useFetch, LoadingCard } from '../../components/useApi'
 import ProgressExplain from '../../components/ProgressExplain'
 import { WorkReleaseBatchContext, useWorkReleaseBatch } from '../../components/WorkReleaseNotice'
 import OperationsBusinessView from './OperationsBusinessView'
 import { MODE_BODIES } from './mode-bodies'
-
-const MODE_VOCAB = {
-  SOFTWARE_SPRINT: 'Release → Sprint → Epic → Task/Bug',
-  DATA_MIGRATION: 'Stage → Batch → Dataset → Validation → Reconciliation',
-  B2B_SALES: 'Pipeline → Stage → Account → Deal → Activity',
-  B2C_CAMPAIGN: 'Campaign → Wave → Channel → Creative/Experiment',
-  PRODUCT_LAUNCH: 'Phase → Milestone → Deliverable → Gate',
-  OPERATIONS: 'Period → Process → Run → Checklist/Issue/SLA',
-  BUSINESS_EXPANSION: 'Initiative → Site → Milestone → Approval → Go-live',
-}
 
 function hydrate(ws) {
   const parse = (s) => {
@@ -59,8 +49,8 @@ function WorkstreamPanel({ workstream, reload }) {
     <Card id={`workstream-${ws.id}`} className="mb-4 scroll-mt-24">
       <div className="mb-3 flex items-start justify-between gap-3 max-md:flex-col">
         <div>
-          <p className="text-[9px] text-muted">
-            {ws.code} · {ws.project ? `${ws.project.code} · ` : ''}strategy {ws.progressStrategy.replace(/_/g, ' ')} · weight {ws.progressWeight}
+          <p className="text-[10px] text-muted">
+            {ws.project?.name ? `${ws.project.name} · ` : ''}น้ำหนัก {ws.progressWeight}
           </p>
           <h2 className="text-sm font-bold">{ws.name}</h2>
         </div>
@@ -70,7 +60,7 @@ function WorkstreamPanel({ workstream, reload }) {
       </div>
       <div className="mb-4">
         {progress.loading ? (
-          <p className="text-[10px] text-muted">Calculating progress…</p>
+          <p className="text-[10px] text-muted">กำลังคำนวณความคืบหน้า…</p>
         ) : progress.error ? (
           <p className="text-[10px]" style={{ color: 'var(--danger)' }}>{progress.error}</p>
         ) : (
@@ -103,7 +93,7 @@ function WorkstreamPanel({ workstream, reload }) {
  * where it goes.
  */
 function ProjectBackPath({ projectId, project, modeLabel }) {
-  const projectLabel = project?.code || project?.name || null
+  const projectLabel = project?.name || project?.code || null
   // "Project path", and neither of the two names it would otherwise collide
   // with. This page already carries a landmark called "Breadcrumb" (the shell's
   // scope path, Portfolio → Tenant → Business → Project) and one called
@@ -122,11 +112,11 @@ function ProjectBackPath({ projectId, project, modeLabel }) {
         aria-label={projectLabel ? `Back to project ${projectLabel} workstreams` : 'Back to project workstreams'}
       >
         <ArrowLeft size={13} aria-hidden />
-        {projectLabel || 'Project'}
+        {projectLabel || 'โปรเจกต์'}
       </Link>
       <ChevronRight size={12} aria-hidden className="shrink-0 opacity-50" />
       <span className="truncate font-semibold text-[var(--text)]" aria-current="page">
-        Execution · {modeLabel}
+        รูปแบบการทำงาน · {modeLabel}
       </span>
     </nav>
   )
@@ -155,19 +145,19 @@ export default function ExecutionModeView({ mode, projectId }) {
   return (
     <div>
       {projectId ? (
-        <ProjectBackPath projectId={projectId} project={project.data} modeLabel={MODE_LABELS[mode]} />
+        <ProjectBackPath projectId={projectId} project={project.data} modeLabel={modeLabelTh(mode)} />
       ) : null}
       <PageHeader
-        eyebrow={`Execution · ${MODE_VOCAB[mode]}`}
-        title={MODE_LABELS[mode]}
-        subtitle={`Workstreams running in ${MODE_LABELS[mode]} mode${projectId ? ' within this project' : ' across your scope'}.`}
+        eyebrow={`รูปแบบการทำงาน · ${modeFlowTh(mode)}`}
+        title={modeLabelTh(mode)}
+        subtitle={`กลุ่มงานที่ทำแบบ “${modeLabelTh(mode)}” ${projectId ? 'ในโปรเจกต์นี้' : 'ในธุรกิจของคุณ'}`}
       />
       {loading && <LoadingCard />}
       {error && <ErrorState detail={error} retry={reload} />}
       {!loading && !error && (!data || data.length === 0) && (
         <EmptyState
-          title={`No ${MODE_LABELS[mode]} workstreams yet`}
-          hint="Import an agent PlanEnvelope with this execution mode."
+          title={`ยังไม่มีกลุ่มงานแบบ “${modeLabelTh(mode)}”`}
+          hint="นำเข้าแผนงานที่ใช้รูปแบบการทำงานนี้"
           action={
             // Scope-aware for the same reason the crumb is: an empty project
             // scope is exactly when the back-path matters most, and sending
@@ -175,11 +165,11 @@ export default function ExecutionModeView({ mode, projectId }) {
             // they were never coming from.
             projectId ? (
               <Link className="btn btn-primary" href={`/projects/${projectId}`}>
-                Back to {project.data?.code || 'project'}
+                กลับไป {project.data?.name || 'โปรเจกต์'}
               </Link>
             ) : (
               <Link className="btn btn-primary" href="/projects">
-                Go to projects
+                ไปที่โปรเจกต์
               </Link>
             )
           }

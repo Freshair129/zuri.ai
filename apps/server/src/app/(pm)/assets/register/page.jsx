@@ -10,7 +10,7 @@ export default function AssetRegisterPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Asset Management · FR-133..135"
+        eyebrow="ทรัพย์สิน"
         title="ทะเบียนทรัพย์สินบริษัท"
         subtitle="ตรวจสอบรายการทรัพย์สินที่ขึ้นทะเบียนแล้ว ค้นหาตามหมวดหมู่/ที่ตั้ง และดูรหัส QR Tag ประจำอุปกรณ์"
         actions={

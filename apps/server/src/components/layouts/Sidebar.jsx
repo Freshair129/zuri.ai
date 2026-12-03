@@ -78,7 +78,7 @@ export default function Sidebar() {
                 <span
                   aria-label={item.label}
                   aria-disabled="true"
-                  title="Reserved — not available yet"
+                  title={`${item.label} — Reserved, not available yet`}
                   className="group relative flex cursor-default items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-white/25 max-md:justify-center"
                 >
                   <Icon className="h-5 w-5 shrink-0" aria-hidden />
@@ -90,6 +90,7 @@ export default function Sidebar() {
               <Link
                 href={item.path}
                 aria-label={item.label}
+                title={item.label}
                 aria-current={active ? 'page' : undefined}
                 className={`group relative flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all duration-300 max-md:justify-center ${
                   active

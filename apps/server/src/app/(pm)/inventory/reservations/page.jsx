@@ -119,9 +119,9 @@ export default function InventoryReservationsPage() {
 
   return <div>
     <PageHeader
-      eyebrow="Inventory · FEAT-025"
+      eyebrow="คลังสินค้า · การจอง"
       title="ของที่ขายได้และการจองสต็อก"
-      subtitle={`ATP = คงเหลือ − ผูกออเดอร์ − ถือให้ใบเสนอราคา · การจองไม่เขียน ledger${business ? ` · ${business.name}` : ''}`}
+      subtitle={`ATP = คงเหลือ − ผูกออเดอร์ − ถือให้ใบเสนอราคา · การจองไม่ตัดยอดคงเหลือ${business ? ` · ${business.name}` : ''}`}
       actions={<button type="button" className="btn" onClick={() => refresh().catch((err) => setError(err.message))} disabled={busy}><RefreshCw size={15} /> โหลดใหม่</button>}
     />
     <ModuleTabs tabs={INVENTORY_TABS} />
@@ -137,7 +137,7 @@ export default function InventoryReservationsPage() {
     </div>}
 
     {atp && <div className="mb-4">
-      <SectionTitle caption="สินค้าไม่นับสต๊อกแสดง — ไม่ใช่ 0 เพราะไม่มี ledger ให้ลบ">ของที่ยังรับปากได้ (ATP)</SectionTitle>
+      <SectionTitle caption="สินค้าไม่นับสต๊อกแสดง — ไม่ใช่ 0 เพราะไม่มียอดให้หัก">ของที่ยังรับปากได้ (ATP)</SectionTitle>
       <DataTable columns={atpColumns} rows={atp.products} rowKey={(r) => r.productId} />
     </div>}
 

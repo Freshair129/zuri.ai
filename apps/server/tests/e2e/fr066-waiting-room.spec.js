@@ -83,7 +83,7 @@ test.describe('FR-066 Waiting Room identity', () => {
     await openBusiness.click()
 
     await expect(page).toHaveURL(/\/overview$/)
-    await expect(page.getByRole('heading', { name: `${businessName} — Command Center` })).toBeVisible()
+    await expect(page.getByRole('heading', { name: `${businessName} — ภาพรวมธุรกิจ` })).toBeVisible()
     expect(mainDocumentNavigations).toBe(documentNavigationsAfterSignup)
   })
 })

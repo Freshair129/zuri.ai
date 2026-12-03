@@ -1763,7 +1763,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 83
+          "testCount": 84
         },
         {
           "id": "FR-079",
@@ -2960,7 +2960,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-078",
@@ -3447,7 +3447,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 29
+          "testCount": 30
         },
         {
           "id": "FR-046",
@@ -3471,7 +3471,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-062",
@@ -3479,7 +3479,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 6
+          "testCount": 7
         },
         {
           "id": "FR-066",
@@ -4831,7 +4831,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-072",
@@ -4839,7 +4839,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 83
+          "testCount": 84
         },
         {
           "id": "FR-154",
@@ -6000,7 +6000,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-079",
@@ -6528,7 +6528,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-092",
@@ -7569,7 +7569,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 15,
-          "testCount": 19
+          "testCount": 21
         },
         {
           "id": "FR-006",
@@ -7601,7 +7601,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 11
+          "testCount": 13
         },
         {
           "id": "FR-010",
@@ -7808,16 +7808,16 @@
           "title": "Project stores a direct nullable businessId owner plus workspaceId as Development Space context",
           "declared": "done",
           "status": "verified",
-          "codeCount": 8,
-          "testCount": 23
+          "codeCount": 9,
+          "testCount": 25
         },
         {
           "id": "FR-044",
           "title": "Entry routing is split into a minimal Landing (/), a demo Login stub in the historical routing slice, a Business Routing page (/businesses)…",
           "declared": "done",
           "status": "verified",
-          "codeCount": 6,
-          "testCount": 29
+          "codeCount": 7,
+          "testCount": 30
         },
         {
           "id": "FR-045",
@@ -7881,7 +7881,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-062",
@@ -7889,7 +7889,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 6
+          "testCount": 7
         },
         {
           "id": "FR-063",
@@ -7961,7 +7961,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 31,
-          "testCount": 83
+          "testCount": 84
         },
         {
           "id": "FR-073",
@@ -8196,7 +8196,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 27
+          "testCount": 29
         },
         {
           "id": "FR-087",
@@ -11357,8 +11357,8 @@
           "title": "Projects Dashboard",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 8,
-          "testCount": 27
+          "codeCount": 10,
+          "testCount": 29
         },
         {
           "id": "FR-087",
@@ -11396,6 +11396,8 @@
         "apps/server/src/components/layouts/Topbar.jsx",
         "apps/server/src/config/domains.js",
         "apps/server/src/config/modules.js",
+        "apps/server/src/lib/presentation/format-th.js",
+        "apps/server/src/lib/presentation/labels-th.js",
         "apps/server/src/lib/validation/entities.js",
         "apps/server/src/lib/validation/enums.js",
         "apps/server/src/modules/project-manager/application/backup-service.js",
@@ -11441,6 +11443,8 @@
         "apps/server/tests/unit/marketing-navigation.test.js",
         "apps/server/tests/unit/plan-schema.test.js",
         "apps/server/tests/unit/platform-control-entry-link.test.js",
+        "apps/server/tests/unit/presentation-format-th.test.js",
+        "apps/server/tests/unit/presentation-labels-th.test.js",
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/project-list-contract.test.js",
@@ -16182,8 +16186,8 @@
           "title": "Neutral work model",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 16,
-          "testCount": 19
+          "codeCount": 18,
+          "testCount": 21
         }
       ],
       "evidence": [
@@ -16195,6 +16199,8 @@
         "apps/server/src/app/api/work/agent-mission-submissions/route.js",
         "apps/server/src/app/api/work/route.js",
         "apps/server/src/components/ui/index.jsx",
+        "apps/server/src/lib/presentation/format-th.js",
+        "apps/server/src/lib/presentation/labels-th.js",
         "apps/server/src/modules/project-manager/application/active-filters.js",
         "apps/server/src/modules/project-manager/application/work-read-service.js",
         "apps/server/src/modules/project-manager/application/work-service.js",
@@ -16215,6 +16221,8 @@
         "apps/server/tests/unit/design-system.test.js",
         "apps/server/tests/unit/global-view-drilldown.test.js",
         "apps/server/tests/unit/module-tabs.test.js",
+        "apps/server/tests/unit/presentation-format-th.test.js",
+        "apps/server/tests/unit/presentation-labels-th.test.js",
         "apps/server/tests/unit/project-manager-mcp.test.js",
         "apps/server/tests/unit/project-roadmap-ui.test.js",
         "apps/server/tests/unit/project-work-route.test.js",
@@ -16386,14 +16394,16 @@
           "title": "Execution views 7 โหมดบนโมเดลกลาง (global + project-scoped)",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 7,
-          "testCount": 11
+          "codeCount": 9,
+          "testCount": 13
         }
       ],
       "evidence": [
         "apps/server/src/app/(pm)/execution/[mode]/page.jsx",
         "apps/server/src/app/(pm)/execution/page.jsx",
         "apps/server/src/app/(pm)/projects/[projectId]/execution/[mode]/page.jsx",
+        "apps/server/src/lib/presentation/format-th.js",
+        "apps/server/src/lib/presentation/labels-th.js",
         "apps/server/src/modules/project-manager/components/PlanModeCustomizerModal.jsx",
         "apps/server/src/modules/project-manager/import/plan-mode-envelope.js",
         "apps/server/src/modules/project-manager/views/execution/ExecutionModeView.jsx",
@@ -16407,6 +16417,8 @@
         "apps/server/tests/unit/fr063-board-columns.test.js",
         "apps/server/tests/unit/pipeline-monitor-ui.test.js",
         "apps/server/tests/unit/plan-intake-flow.test.js",
+        "apps/server/tests/unit/presentation-format-th.test.js",
+        "apps/server/tests/unit/presentation-labels-th.test.js",
         "apps/server/tests/unit/project-execution-backpath.test.js",
         "apps/server/tests/unit/work-surface-scope-inventory.test.js"
       ]
@@ -17907,8 +17919,8 @@
           "title": "Project stores a direct nullable businessId owner plus workspaceId as Development Space context",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 10,
-          "testCount": 23
+          "codeCount": 11,
+          "testCount": 25
         }
       ],
       "evidence": [
@@ -17916,6 +17928,7 @@
         "apps/server/src/app/(pm)/projects/[projectId]/layout.jsx",
         "apps/server/src/app/(pm)/projects/[projectId]/page.jsx",
         "apps/server/src/components/layouts/Breadcrumb.jsx",
+        "apps/server/src/components/layouts/ProjectNotFound.jsx",
         "apps/server/src/components/layouts/Topbar.jsx",
         "apps/server/src/context/ScopeContext.jsx",
         "apps/server/src/modules/business/application/business-strategy-service.js",
@@ -17935,7 +17948,9 @@
         "apps/server/tests/integration/project-core.test.js",
         "apps/server/tests/integration/project-list-contract.test.js",
         "apps/server/tests/unit/breadcrumb-switcher.test.js",
+        "apps/server/tests/unit/business-shell-guard.test.js",
         "apps/server/tests/unit/business-strategy-service.test.js",
+        "apps/server/tests/unit/error-pages.test.js",
         "apps/server/tests/unit/fr046-api-ui-contract.test.js",
         "apps/server/tests/unit/platform-control-entry-link.test.js",
         "apps/server/tests/unit/project-business-context.test.js",
@@ -17971,13 +17986,21 @@
           "title": "Entry routing is split into a minimal Landing (/), a demo Login stub in the historical routing slice, a Business Routing page (/businesses)…",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 21,
-          "testCount": 29
+          "codeCount": 30,
+          "testCount": 30
         }
       ],
       "evidence": [
+        "apps/server/src/app/(entry)/businesses/layout.jsx",
         "apps/server/src/app/(entry)/businesses/page.jsx",
+        "apps/server/src/app/(pm)/dependencies/layout.jsx",
+        "apps/server/src/app/(pm)/execution/layout.jsx",
         "apps/server/src/app/(pm)/layout.jsx",
+        "apps/server/src/app/(pm)/milestones/layout.jsx",
+        "apps/server/src/app/(pm)/overview/layout.jsx",
+        "apps/server/src/app/(pm)/projects/layout.jsx",
+        "apps/server/src/app/(pm)/timeline/layout.jsx",
+        "apps/server/src/app/(pm)/work/layout.jsx",
         "apps/server/src/app/api/unknown-route/route.js",
         "apps/server/src/app/error.jsx",
         "apps/server/src/app/global-error.jsx",
@@ -17994,6 +18017,7 @@
         "apps/server/src/components/layouts/BusinessRoutingShell.jsx",
         "apps/server/src/components/layouts/BusinessShellGuard.jsx",
         "apps/server/src/components/layouts/EntryShell.jsx",
+        "apps/server/src/components/layouts/ProjectNotFound.jsx",
         "apps/server/src/components/layouts/Topbar.jsx",
         "apps/server/src/lib/business-routing.js",
         "apps/server/src/lib/business-shell-guard.js",
@@ -18022,6 +18046,7 @@
         "apps/server/tests/unit/password-reset-page.test.js",
         "apps/server/tests/unit/platform-control-entry-link.test.js",
         "apps/server/tests/unit/route-reachability.test.js",
+        "apps/server/tests/unit/route-titles.test.js",
         "apps/server/tests/unit/scope-view-context.test.js",
         "apps/server/tests/unit/sign-out.test.js",
         "apps/server/tests/unit/topbar-no-dropdown.test.js",
@@ -18792,7 +18817,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 52
+          "testCount": 53
         }
       ],
       "evidence": [
@@ -18819,6 +18844,7 @@
         "apps/server/tests/integration/crm-customer-consent.test.js",
         "apps/server/tests/integration/crm-customer-erasure.test.js",
         "apps/server/tests/integration/domain-visibility-server.test.js",
+        "apps/server/tests/integration/fr061-fr062-two-business-visibility.test.js",
         "apps/server/tests/integration/fr072-file-asset-authorization.test.js",
         "apps/server/tests/integration/fr161-sales-task.test.js",
         "apps/server/tests/integration/fr193-employment-lifecycle.test.js",
@@ -18890,13 +18916,14 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 2,
-          "testCount": 6
+          "testCount": 7
         }
       ],
       "evidence": [
         "apps/server/src/app/(pm)/platform/users/page.jsx",
         "apps/server/src/modules/identity/profile-permission-service.js",
         "apps/server/tests/integration/fr038-business-membership-add.test.js",
+        "apps/server/tests/integration/fr061-fr062-two-business-visibility.test.js",
         "apps/server/tests/integration/fr089-team-scope.test.js",
         "apps/server/tests/unit/fr036-team-authorization.test.js",
         "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
@@ -19273,7 +19300,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 33,
-          "testCount": 83
+          "testCount": 84
         }
       ],
       "evidence": [
@@ -19323,6 +19350,7 @@
         "apps/server/tests/integration/fr001-scope-crud.test.js",
         "apps/server/tests/integration/fr045-managed-files.test.js",
         "apps/server/tests/integration/fr059-business-strategy-mutation.test.js",
+        "apps/server/tests/integration/fr061-fr062-two-business-visibility.test.js",
         "apps/server/tests/integration/fr072-dependency-authorization.test.js",
         "apps/server/tests/integration/fr072-file-asset-authorization.test.js",
         "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
@@ -23287,8 +23315,8 @@
       "id": "NFR-008",
       "title": "UI ที่เพิ่มหรือแก้ใน V2 ใช้ semantic/component token, มี state contract และผ่าน WCAG 2.2 AA baseline; V1 module ที่ lift ยังคง parity…",
       "status": "verified",
-      "codeCount": 20,
-      "testCount": 31,
+      "codeCount": 29,
+      "testCount": 34,
       "domains": [
         "knowledge",
         "platform-control",

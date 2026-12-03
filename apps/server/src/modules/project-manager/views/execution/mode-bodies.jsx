@@ -8,6 +8,8 @@
 import { Card, SectionTitle, StatusPill, ProgressBar, DataTable, EmptyState } from '@/components/ui'
 import { WORK_STATUSES, MILESTONE_STATUSES, GATE_STATUSES } from '@/lib/validation/enums'
 import { activeItems, formatProgressPercent } from '../../progress/strategies'
+import { workItemTypeLabelTh } from '@/lib/presentation/labels-th'
+import { formatDateTh, formatMoneyTh } from '@/lib/presentation/format-th'
 import StatusSelect from '../../components/StatusSelect'
 import { useFetch } from '../../components/useApi'
 
@@ -16,10 +18,9 @@ const fmt = (n) => (n == null ? '—' : Number(n).toLocaleString())
 function ItemCard({ item, reload }) {
   return (
     <div className="mb-2 rounded-xl border border-[#E8EAED] bg-white p-2.5 shadow-sm hover:border-[#F0BE81]">
-      <p className="text-[8px] text-[#9BA4AF]">{item.code}</p>
-      <p className="mt-0.5 text-[11px] font-bold leading-snug">{item.title}</p>
-      <div className="mt-2 flex items-center justify-between gap-1 text-[9px] text-[#8A94A1]">
-        <span>w{item.weight}</span>
+      <p className="text-[11px] font-bold leading-snug">{item.title}</p>
+      <div className="mt-2 flex items-center justify-between gap-1 text-[10px] text-[#8A94A1]">
+        <span>น้ำหนัก {item.weight}</span>
         <StatusSelect entity="work" id={item.id} value={item.status} statuses={WORK_STATUSES} onChanged={reload} />
       </div>
     </div>
@@ -33,15 +34,15 @@ function ItemCard({ item, reload }) {
 // defect class as FR-063 in KanbanBoard.jsx). CANCELLED previously had no
 // column and vanished; it now gets its own terminal column.
 const SPRINT_COLUMN_LABELS = {
-  PLANNED: 'Backlog',
-  READY: 'Backlog',
-  IN_PROGRESS: 'In Progress',
-  REVIEW: 'Review',
-  BLOCKED: 'Review',
-  DONE: 'Done',
-  CANCELLED: 'Cancelled',
+  PLANNED: 'รอทำ',
+  READY: 'รอทำ',
+  IN_PROGRESS: 'กำลังทำ',
+  REVIEW: 'รอตรวจ',
+  BLOCKED: 'รอตรวจ',
+  DONE: 'เสร็จแล้ว',
+  CANCELLED: 'ยกเลิก',
 }
-const SPRINT_COLUMN_ORDER = ['Backlog', 'In Progress', 'Review', 'Done', 'Cancelled']
+const SPRINT_COLUMN_ORDER = ['รอทำ', 'กำลังทำ', 'รอตรวจ', 'เสร็จแล้ว', 'ยกเลิก']
 
 function buildSprintColumns() {
   const byLabel = new Map(SPRINT_COLUMN_ORDER.map((label) => [label, []]))
@@ -63,7 +64,7 @@ export function SprintBoard({ workstream, reload }) {
     <div>
       {sprints.length > 0 && (
         <p className="mb-2 text-[10px] text-muted">
-          Sprint: <b>{sprints.map((s) => s.title).join(', ')}</b>
+          รอบงาน: <b>{sprints.map((s) => s.title).join(', ')}</b>
         </p>
       )}
       <div className="grid grid-cols-5 gap-2.5 overflow-x-auto max-md:grid-cols-1">
@@ -128,7 +129,7 @@ function DocumentIntakePanel({ monitor }) {
   const staged = records.filter((record) => record.processingStatus === 'STAGED').length
   const quarantined = records.filter((record) => record.processingStatus === 'QUARANTINED').length
   const latest = records.slice(0, 8)
-  const formatDate = (value) => value ? new Date(value).toLocaleString() : '—'
+  const formatDate = (value) => formatDateTh(value, { withTime: true })
 
   return (
     <Card>
@@ -219,7 +220,7 @@ function PipelineMonitorPanel({ listMonitor, detailMonitor }) {
   const stages = Array.isArray(pipelineRun.stageTimeline) ? pipelineRun.stageTimeline : []
   const reconciliations = Array.isArray(pipelineRun.reconciliations) ? pipelineRun.reconciliations : []
   const firstFailure = pipelineRun.firstFailure
-  const formatDate = (value) => value ? new Date(value).toLocaleString() : '—'
+  const formatDate = (value) => formatDateTh(value, { withTime: true })
 
   return (
     <Card>
@@ -322,6 +323,8 @@ export function SalesPipeline({ workstream, reload }) {
   // not the raw list: a cancelled deal used to count here and not there.
   const deals = activeItems(workstream.items).filter((i) => i.subtype === 'DEAL' || i.numericValue != null)
   const stages = ['Discovery', 'Proposal', 'Negotiation', 'Won']
+  // Stored stage names stay as-is (they key d.metadata.stage); only the label is Thai.
+  const STAGE_LABEL_TH = { Discovery: 'ทำความรู้จัก', Proposal: 'เสนอราคา', Negotiation: 'เจรจา', Won: 'ปิดการขายได้' }
   const stageOf = (d) =>
     d.status === 'DONE' ? 'Won' : d.metadata.stage && stages.includes(d.metadata.stage) ? d.metadata.stage : 'Discovery'
   const totals = {
@@ -332,9 +335,9 @@ export function SalesPipeline({ workstream, reload }) {
   return (
     <div>
       <div className="mb-3 grid grid-cols-3 gap-3 max-md:grid-cols-1">
-        <Card><p className="text-[10px] text-muted">Pipeline value</p><p className="text-lg font-bold">{fmt(totals.pipeline)}</p></Card>
-        <Card><p className="text-[10px] text-muted">Weighted value</p><p className="text-lg font-bold" style={{ color: 'var(--brand)' }}>{fmt(Math.round(totals.weighted))}</p></Card>
-        <Card><p className="text-[10px] text-muted">Won revenue</p><p className="text-lg font-bold" style={{ color: 'var(--success)' }}>{fmt(totals.won)}</p></Card>
+        <Card><p className="text-[10px] text-muted">มูลค่าดีลทั้งหมด</p><p className="text-lg font-bold">{formatMoneyTh(totals.pipeline)}</p></Card>
+        <Card><p className="text-[10px] text-muted">มูลค่าถ่วงน้ำหนักตามโอกาสปิดการขาย</p><p className="text-lg font-bold" style={{ color: 'var(--brand)' }}>{formatMoneyTh(Math.round(totals.weighted))}</p></Card>
+        <Card><p className="text-[10px] text-muted">รายได้ที่ปิดการขายได้</p><p className="text-lg font-bold" style={{ color: 'var(--success)' }}>{formatMoneyTh(totals.won)}</p></Card>
       </div>
       <div className="grid grid-cols-4 gap-2.5 overflow-x-auto max-md:grid-cols-1">
         {stages.map((stage) => {
@@ -343,14 +346,13 @@ export function SalesPipeline({ workstream, reload }) {
           return (
             <div key={stage} className="min-h-[180px] rounded-xl border border-[#ECEEF1] bg-[#FAFBFC] p-2.5">
               <div className="mb-2 flex justify-between text-[9px] font-extrabold text-[#8A94A1]">
-                <span>{stage}</span><span>{fmt(stageValue)}</span>
+                <span>{STAGE_LABEL_TH[stage] || stage}</span><span>{formatMoneyTh(stageValue)}</span>
               </div>
               {stageDeals.map((d) => (
                 <div key={d.id} className="mb-2 rounded-xl border border-[#E8EAED] bg-white p-2.5">
-                  <p className="text-[8px] text-[#9BA4AF]">{d.code}</p>
                   <p className="text-[11px] font-bold">{d.title}</p>
                   <div className="mt-1.5 flex items-center justify-between text-[9px]">
-                    <span className="font-bold">{fmt(d.numericValue)}</span>
+                    <span className="font-bold">{formatMoneyTh(d.numericValue)}</span>
                     <span className="text-muted">{d.probability != null ? `${Math.round(d.probability * 100)}%` : '—'}</span>
                   </div>
                   <div className="mt-1.5">
@@ -377,33 +379,32 @@ export function CampaignControl({ workstream, reload, progress }) {
             <Card key={k.key}>
               <p className="text-[10px] text-muted">{k.label}</p>
               <p className="text-lg font-bold">{fmt(k.actual)}</p>
-              <p className="text-[9px] text-muted">target {fmt(k.target)} {k.direction === 'down' ? '(lower is better)' : ''}</p>
-              <div className="mt-1.5"><ProgressBar percent={k.attainment * 100} label={`${k.label} attainment`} /></div>
+              <p className="text-[10px] text-muted">เป้าหมาย {fmt(k.target)} {k.direction === 'down' ? '(ยิ่งน้อยยิ่งดี)' : ''}</p>
+              <div className="mt-1.5"><ProgressBar percent={k.attainment * 100} label={`ความสำเร็จของ ${k.label}`} /></div>
             </Card>
           ))}
         </div>
       ) : (
         <p className="mb-3 rounded-lg px-3 py-2 text-[10px]" style={{ background: 'var(--warning-bg)', color: 'var(--warning)' }}>
-          No KPI targets configured for this campaign workstream.
+          ยังไม่ได้ตั้งเป้าหมายตัวชี้วัดให้แคมเปญนี้
         </p>
       )}
-      <SectionTitle caption="Creatives, audiences and experiments in this campaign">Campaign assets</SectionTitle>
+      <SectionTitle caption="งานสร้างสรรค์ กลุ่มเป้าหมาย และการทดลองในแคมเปญนี้">ชิ้นงานของแคมเปญ</SectionTitle>
       <DataTable
         columns={[
-          { key: 'code', label: 'Code' },
-          { key: 'title', label: 'Asset' },
-          { key: 'subtype', label: 'Type', render: (r) => <StatusPill status={r.subtype} /> },
-          { key: 'leads', label: 'Leads', render: (r) => fmt(r.metrics.leads) },
-          { key: 'conversions', label: 'Conv.', render: (r) => fmt(r.metrics.conversions) },
-          { key: 'revenue', label: 'Revenue', render: (r) => fmt(r.metrics.revenue) },
-          { key: 'spend', label: 'Spend', render: (r) => fmt(r.metrics.spend) },
+          { key: 'title', label: 'ชิ้นงาน' },
+          { key: 'subtype', label: 'ประเภท', render: (r) => workItemTypeLabelTh(r.subtype) },
+          { key: 'leads', label: 'ผู้สนใจ', render: (r) => fmt(r.metrics.leads) },
+          { key: 'conversions', label: 'ปิดการขาย', render: (r) => fmt(r.metrics.conversions) },
+          { key: 'revenue', label: 'รายได้', render: (r) => formatMoneyTh(r.metrics.revenue) },
+          { key: 'spend', label: 'ค่าใช้จ่าย', render: (r) => formatMoneyTh(r.metrics.spend) },
           {
-            key: 'status', label: 'Status',
+            key: 'status', label: 'สถานะ',
             render: (r) => <StatusSelect entity="work" id={r.id} value={r.status} statuses={WORK_STATUSES} onChanged={reload} />,
           },
         ]}
         rows={workstream.items}
-        empty={<EmptyState title="No campaign assets yet" hint="Add CREATIVE / AUDIENCE / EXPERIMENT items with KPI metrics." />}
+        empty={<EmptyState title="ยังไม่มีชิ้นงานแคมเปญ" hint="เพิ่มงานสร้างสรรค์ กลุ่มเป้าหมาย หรือการทดลอง พร้อมตัวชี้วัด" />}
       />
     </div>
   )
@@ -417,15 +418,14 @@ export function LaunchTimeline({ workstream, reload }) {
   return (
     <div className="grid grid-cols-[1.5fr_1fr] gap-3 max-md:grid-cols-1">
       <Card>
-        <SectionTitle caption="Weighted milestones drive launch readiness">Milestones</SectionTitle>
-        {milestones.length === 0 && <p className="text-xs text-muted">No milestones yet.</p>}
+        <SectionTitle caption="เหตุการณ์สำคัญมีน้ำหนักต่อความพร้อมในการเปิดตัว">เหตุการณ์สำคัญ</SectionTitle>
+        {milestones.length === 0 && <p className="text-xs text-muted">ยังไม่มีเหตุการณ์สำคัญ</p>}
         <div className="space-y-2">
           {milestones.map((m) => (
             <div key={m.id} className="flex items-center gap-3 rounded-xl border border-[#ECEEF1] bg-[#FAFBFC] p-2.5">
               <div className="flex-1">
-                <p className="text-[9px] text-muted">{m.code} · weight {m.weight}</p>
                 <p className="text-xs font-bold">{m.title}</p>
-                {m.targetAt && <p className="text-[9px] text-muted">target {new Date(m.targetAt).toLocaleDateString()}</p>}
+                <p className="text-[10px] text-muted">น้ำหนัก {m.weight}{m.targetAt ? ` · เป้าหมาย ${formatDateTh(m.targetAt)}` : ''}</p>
               </div>
               <StatusSelect entity="milestone" id={m.id} value={m.status} statuses={MILESTONE_STATUSES} onChanged={reload} />
             </div>
@@ -434,7 +434,7 @@ export function LaunchTimeline({ workstream, reload }) {
       </Card>
       <div>
         <Card>
-          <SectionTitle caption="Required gates cap readiness until passed">Launch gates</SectionTitle>
+          <SectionTitle caption="ด่านตรวจที่ต้องผ่านจะจำกัดความพร้อมไว้จนกว่าจะผ่าน">ด่านตรวจก่อนเปิดตัว</SectionTitle>
           <div className="space-y-2">
             {(workstream.gates || []).map((g) => (
               <div key={g.id} className={`gate-row ${g.status === 'PASSED' ? 'done' : g.status === 'BLOCKED' ? 'blocked' : ''}`}>
@@ -442,21 +442,21 @@ export function LaunchTimeline({ workstream, reload }) {
                   <b className="text-[11px]">{g.title}</b>
                   <StatusSelect entity="gate" id={g.id} value={g.status} statuses={GATE_STATUSES} onChanged={reload} />
                 </div>
-                <small className="text-muted">{g.code} · {g.required ? 'required' : 'optional'}</small>
+                <small className="text-muted">{g.required ? 'ต้องผ่าน' : 'ไม่บังคับ'}</small>
               </div>
             ))}
-            {(workstream.gates || []).length === 0 && <p className="text-xs text-muted">No gates defined.</p>}
+            {(workstream.gates || []).length === 0 && <p className="text-xs text-muted">ยังไม่มีด่านตรวจ</p>}
           </div>
         </Card>
         <Card className="mt-3">
-          <SectionTitle>Deliverables</SectionTitle>
+          <SectionTitle>สิ่งที่ต้องส่งมอบ</SectionTitle>
           {workstream.items.map((i) => (
             <div key={i.id} className="mb-2 flex items-center justify-between gap-2 text-[11px]">
               <span className="font-semibold">{i.title}</span>
               <StatusSelect entity="work" id={i.id} value={i.status} statuses={WORK_STATUSES} onChanged={reload} />
             </div>
           ))}
-          {workstream.items.length === 0 && <p className="text-xs text-muted">No deliverables.</p>}
+          {workstream.items.length === 0 && <p className="text-xs text-muted">ยังไม่มีสิ่งที่ต้องส่งมอบ</p>}
         </Card>
       </div>
     </div>
@@ -476,36 +476,36 @@ export function OperationsBoard({ workstream, reload }) {
   return (
     <div>
       <div className="mb-3 grid grid-cols-3 gap-3 max-md:grid-cols-1">
-        <Card><p className="text-[10px] text-muted">SLA attainment</p><p className="text-lg font-bold">{slaTotal > 0 ? `${Math.round((slaMet / slaTotal) * 100)}%` : '—'}</p><p className="text-[9px] text-muted">{fmt(slaMet)} / {fmt(slaTotal)} checks met</p></Card>
-        <Card><p className="text-[10px] text-muted">Open incidents</p><p className="text-lg font-bold" style={{ color: incidents > 0 ? 'var(--danger)' : 'var(--success)' }}>{incidents}</p></Card>
-        <Card><p className="text-[10px] text-muted">Process items</p><p className="text-lg font-bold">{workstream.items.length}</p></Card>
+        <Card><p className="text-[10px] text-muted">ผ่านเกณฑ์บริการ</p><p className="text-lg font-bold">{slaTotal > 0 ? `${Math.round((slaMet / slaTotal) * 100)}%` : '—'}</p><p className="text-[9px] text-muted">{fmt(slaMet)} / {fmt(slaTotal)} ครั้งที่ผ่าน</p></Card>
+        <Card><p className="text-[10px] text-muted">เหตุขัดข้องที่ยังเปิดอยู่</p><p className="text-lg font-bold" style={{ color: incidents > 0 ? 'var(--danger)' : 'var(--success)' }}>{incidents}</p></Card>
+        <Card><p className="text-[10px] text-muted">รายการงานประจำ</p><p className="text-lg font-bold">{workstream.items.length}</p></Card>
       </div>
       <div className="grid grid-cols-2 gap-3 max-md:grid-cols-1">
         <Card>
-          <SectionTitle>Checklists & runs</SectionTitle>
+          <SectionTitle>รายการตรวจและงานประจำ</SectionTitle>
           {[...checklists, ...others].map((i) => (
             <div key={i.id} className="mb-2 flex items-center justify-between gap-2 text-[11px]">
               <div>
                 <p className="font-semibold">{i.title}</p>
-                {i.metrics.slaTotal > 0 && <p className="text-[9px] text-muted">SLA {i.metrics.slaMet || 0}/{i.metrics.slaTotal}</p>}
+                {i.metrics.slaTotal > 0 && <p className="text-[10px] text-muted">ผ่านเกณฑ์ {i.metrics.slaMet || 0}/{i.metrics.slaTotal}</p>}
               </div>
               <StatusSelect entity="work" id={i.id} value={i.status} statuses={WORK_STATUSES} onChanged={reload} />
             </div>
           ))}
-          {checklists.length + others.length === 0 && <p className="text-xs text-muted">No checklist items.</p>}
+          {checklists.length + others.length === 0 && <p className="text-xs text-muted">ยังไม่มีรายการตรวจ</p>}
         </Card>
         <Card>
-          <SectionTitle>Issues</SectionTitle>
+          <SectionTitle>ประเด็นปัญหา</SectionTitle>
           {issues.map((i) => (
             <div key={i.id} className="mb-2 flex items-center justify-between gap-2 text-[11px]">
               <div>
                 <p className="font-semibold">{i.title}</p>
-                {i.metrics.incidents > 0 && <p className="text-[9px]" style={{ color: 'var(--danger)' }}>{i.metrics.incidents} incident(s)</p>}
+                {i.metrics.incidents > 0 && <p className="text-[9px]" style={{ color: 'var(--danger)' }}>{i.metrics.incidents} เหตุขัดข้อง</p>}
               </div>
               <StatusSelect entity="work" id={i.id} value={i.status} statuses={WORK_STATUSES} onChanged={reload} />
             </div>
           ))}
-          {issues.length === 0 && <p className="text-xs text-muted">No open issues.</p>}
+          {issues.length === 0 && <p className="text-xs text-muted">ไม่มีประเด็นปัญหาที่ค้างอยู่</p>}
         </Card>
       </div>
     </div>
@@ -519,17 +519,17 @@ export function ExpansionPortfolio({ workstream, reload, progress }) {
   return (
     <div>
       {sites.length > 0 && (
-        <p className="mb-2 text-[10px] text-muted">Sites: <b>{sites.map((s) => s.title).join(', ')}</b></p>
+        <p className="mb-2 text-[10px] text-muted">สาขา/โครงการ: <b>{sites.map((s) => s.title).join(', ')}</b></p>
       )}
       <div className="grid grid-cols-[1fr_1.4fr] gap-3 max-md:grid-cols-1">
         <Card>
-          <SectionTitle caption="Weighted readiness per dimension">Readiness</SectionTitle>
-          {dimensions.length === 0 && <p className="text-xs text-muted">No readiness data yet.</p>}
+          <SectionTitle caption="ความพร้อมถ่วงน้ำหนักในแต่ละด้าน">ความพร้อม</SectionTitle>
+          {dimensions.length === 0 && <p className="text-xs text-muted">ยังไม่มีข้อมูลความพร้อม</p>}
           <div className="space-y-2">
             {dimensions.map((d) => (
               <div key={d.name} className="flex items-center gap-2">
                 <span className="w-20 text-[10px] font-bold capitalize">{d.name}</span>
-                <div className="flex-1"><ProgressBar percent={d.percent} tone={d.percent === 100 ? 'green' : undefined} label={`${d.name} readiness`} /></div>
+                <div className="flex-1"><ProgressBar percent={d.percent} tone={d.percent === 100 ? 'green' : undefined} label={`ความพร้อมด้าน ${d.name}`} /></div>
                 <span className="w-10 text-right text-[10px] font-semibold">{formatProgressPercent(d.percent)}</span>
               </div>
             ))}
@@ -546,17 +546,17 @@ export function ExpansionPortfolio({ workstream, reload, progress }) {
           </div>
         </Card>
         <Card>
-          <SectionTitle caption="Approvals and setup actions">Actions</SectionTitle>
+          <SectionTitle caption="การอนุมัติและงานเตรียมการ">งานที่ต้องทำ</SectionTitle>
           {workstream.items.map((i) => (
             <div key={i.id} className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-[#ECEEF1] bg-[#FAFBFC] p-2.5 text-[11px]">
               <div>
                 <p className="font-semibold">{i.title}</p>
-                <p className="text-[9px] capitalize text-muted">{(i.metadata.dimension || 'general')} · {i.subtype.replace(/_/g, ' ')} · w{i.weight}</p>
+                <p className="text-[10px] capitalize text-muted">{(i.metadata.dimension || 'ทั่วไป')} · {workItemTypeLabelTh(i.subtype)} · น้ำหนัก {i.weight}</p>
               </div>
               <StatusSelect entity="work" id={i.id} value={i.status} statuses={WORK_STATUSES} onChanged={reload} />
             </div>
           ))}
-          {workstream.items.length === 0 && <p className="text-xs text-muted">No expansion actions yet.</p>}
+          {workstream.items.length === 0 && <p className="text-xs text-muted">ยังไม่มีงานขยายธุรกิจ</p>}
         </Card>
       </div>
     </div>

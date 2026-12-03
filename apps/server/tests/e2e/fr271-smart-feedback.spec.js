@@ -9,7 +9,7 @@ async function arrange(page) {
   await loginAsOwner(page)
   await page.getByRole('button', { name: /Open Business Business 01/i }).click()
   const title = `SMART ${Date.now()}-${Math.random().toString(36).slice(2)}`
-  await page.getByTestId('strategy-horizon-short').getByRole('button', { name: 'New goal' }).click()
+  await page.getByTestId('strategy-horizon-short').getByRole('button', { name: 'เพิ่มเป้าหมาย' }).click()
   const form = page.getByRole('dialog', { name: 'Create Goal' })
   await form.getByLabel('Title').fill(title)
   const response = page.waitForResponse(r => new URL(r.url()).pathname === '/api/business/goals' && r.request().method() === 'POST')
@@ -20,7 +20,7 @@ async function arrange(page) {
   const card = page.getByTestId(`strategy-goal-${goal.code}`)
   await expect(card).toBeVisible()
   const open = async () => {
-    await card.getByRole('button', { name: 'Key Result', exact: true }).click()
+    await card.getByRole('button', { name: 'ตัวชี้วัดผลลัพธ์', exact: true }).click()
     return page.getByRole('dialog', { name: `New Key Result · ${goal.code}` })
   }
   return { goal, card, open }
