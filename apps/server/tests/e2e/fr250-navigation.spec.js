@@ -15,7 +15,7 @@ async function openProject(page) {
   expect(response.ok()).toBe(true)
   const { id } = await response.json()
   await page.goto(`/projects/${id}`)
-  await expect(page.getByRole('navigation', { name: 'Project Management project sections' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' })).toBeVisible()
   return id
 }
 
@@ -25,8 +25,8 @@ test.describe('FR-250 navigation boundaries', () => {
       const id = await openProject(page)
       await page.locator(`a[href="/projects/${id}/execution/${mode}"]`).click()
       await expect(page).toHaveURL(new RegExp(`/projects/${id}/execution/${mode}$`))
-      const sections = page.getByRole('navigation', { name: 'Project Management project sections' })
-      await expect(sections.getByRole('link', { name: 'Project Overview', exact: true })).toHaveAttribute('aria-current', 'page')
+      const sections = page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' })
+      await expect(sections.getByRole('link', { name: 'ภาพรวมโปรเจกต์', exact: true })).toHaveAttribute('aria-current', 'page')
       await expect(page.getByRole('navigation', { name: 'Project work views' })).toHaveCount(0)
       await expect(page.locator('[data-action-id="pm.import"]')).toHaveCount(1)
       const back = page.getByRole('link', { name: /Back to project .*workstreams/ })
@@ -38,20 +38,20 @@ test.describe('FR-250 navigation boundaries', () => {
 
   test('Inventory links directly to the same Project repositories', async ({ page }) => {
     const id = await openProject(page)
-    await page.getByRole('link', { name: 'Inventory (read only)', exact: true }).click()
+    await page.getByRole('link', { name: 'สินค้าคงคลัง (read only)', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/inventory$`))
     const repositories = page.getByRole('link', { name: 'Open repositories →', exact: true })
     await expect(repositories).toHaveAttribute('href', `/projects/${id}/repositories`)
     await repositories.click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/repositories$`))
-    await expect(page.getByRole('navigation', { name: 'Projects & Work modules' }).getByRole('link', { name: 'Resource Coordination', exact: true })).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' }).getByRole('link', { name: 'Resource Coordination', exact: true })).toHaveAttribute('aria-current', 'page')
   })
 
   test('unknown Project scope fails before the PM shell mounts', async ({ page }) => {
     await openProject(page)
     await page.goto('/projects/00000000-0000-4000-8000-000000000247/structure')
     await expect(page.getByRole('heading', { name: 'ไม่พบโปรเจกต์ที่ต้องการ' })).toBeVisible()
-    await expect(page.getByRole('navigation', { name: 'Projects & Work modules' })).toHaveCount(0)
+    await expect(page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' })).toHaveCount(0)
     await expect(page.locator('[data-action-id="pm.import"]')).toHaveCount(0)
   })
 
@@ -65,7 +65,7 @@ test.describe('FR-250 navigation boundaries', () => {
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/domain-view$`))
     await expect(page.getByRole('group', { name: 'Delivery Design planned capabilities' })).toBeVisible()
     await toggle.click()
-    await page.getByRole('navigation', { name: 'Projects & Work modules' }).getByRole('link', { name: 'Work Management', exact: true }).click()
+    await page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' }).getByRole('link', { name: 'Work Management', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/structure$`))
     await expect(toggle).toHaveAttribute('aria-expanded', 'false')
     await expect(page.locator('[data-module-id="module.delivery-design"]')).toHaveAttribute('href', `/projects/${id}/domain-view`)

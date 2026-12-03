@@ -19,8 +19,8 @@ test('FR-166/FR-163 — an order is created, paid, verified and completed on the
   const bar = page.getByRole('navigation', { name: 'Domains' })
   // ADR-069: the bar holds one SCM slot that opens on Inventory; Order
   // Management is a sibling in the sidebar beside it.
-  await bar.getByRole('link', { name: 'SCM' }).click()
-  await page.getByRole('link', { name: 'Order Management', exact: true }).click()
+  await bar.getByRole('link', { name: 'ซัพพลายเชน' }).click()
+  await page.getByRole('link', { name: 'จัดการคำสั่งซื้อ', exact: true }).click()
   await expect(page).toHaveURL(/\/commerce$/)
   await expect(page.getByRole('heading', { name: /ยอดขายและการชำระเงิน/ })).toBeVisible()
   // Scoped to the sidebar (`<aside>`): FR-170's in-canvas tab bar repeats this
@@ -121,7 +121,7 @@ test('FR-166/FR-163 — an order is created, paid, verified and completed on the
   // The dashboard counts the verified money today. Under SCM each child's
   // Dashboard entry is named after the child, so four of them can share one
   // menu without four links called Dashboard (ADR-069).
-  await page.getByRole('link', { name: 'Order Management', exact: true }).click()
+  await page.getByRole('link', { name: 'จัดการคำสั่งซื้อ', exact: true }).click()
   await expect(page).toHaveURL(/\/commerce$/)
   await page.getByRole('button', { name: 'วันนี้', exact: true }).click()
   await expect(page.getByText('รายได้ที่ตรวจสอบแล้ว (สุทธิ)')).toBeVisible()

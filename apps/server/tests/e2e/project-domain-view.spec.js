@@ -16,7 +16,7 @@ async function openProject(page) {
   expect(response.ok(), `Project fixture resolution returned HTTP ${response.status()}`).toBe(true)
   const project = await response.json()
   await page.goto(`/projects/${project.id}`)
-  await expect(page.getByRole('navigation', { name: 'Project Management project sections' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' })).toBeVisible()
   return project
 }
 
@@ -234,6 +234,6 @@ test.describe('FR-251 Project Execution Domains', () => {
     await page.screenshot({ path: testInfo.outputPath('project-domain-mobile.png'), fullPage: true, animations: 'disabled' })
     await page.goBack()
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}$`))
-    await expect(page.getByRole('navigation', { name: 'Project Management project sections' })).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' })).toBeVisible()
   })
 })

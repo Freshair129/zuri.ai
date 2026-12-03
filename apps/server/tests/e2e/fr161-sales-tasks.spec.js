@@ -15,8 +15,8 @@ test('FR-161 — a sales task is created, started and completed on the CRM page'
   await expect(page).toHaveURL(/\/overview$/)
 
   const bar = page.getByRole('navigation', { name: 'Domains' })
-  await bar.getByRole('link', { name: 'CRM' }).click()
-  await page.getByRole('link', { name: 'Sales Tasks' }).click()
+  await bar.getByRole('link', { name: 'ลูกค้าสัมพันธ์' }).click()
+  await page.getByRole('link', { name: 'งานติดตามลูกค้า' }).click()
   await expect(page).toHaveURL(/\/customer\/sales-tasks$/)
   await expect(page.getByRole('heading', { name: /งานขาย/ })).toBeVisible()
 

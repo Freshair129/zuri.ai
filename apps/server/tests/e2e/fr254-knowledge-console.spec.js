@@ -114,7 +114,7 @@ test.describe('FR-254 fixture-backed knowledge console', () => {
     const admissionError = page.getByRole('alert').filter({ hasText: 'Could not load knowledge admissions' })
     await expect(admissionError).toContainText('Could not load knowledge admissions')
     await expect(admissionError).toContainText('Fixture admission read failed')
-    await expect(page.getByRole('link', { name: 'Knowledge console', exact: true })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'คอนโซลความรู้', exact: true })).toBeVisible()
   })
 
   test('submits explicit text admission without treating queue acceptance as publication', async ({ page }) => {

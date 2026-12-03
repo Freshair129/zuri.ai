@@ -103,7 +103,7 @@ test.describe('universal routes', () => {
     await expect(page.getByText(/No matches for/i)).toBeVisible()
     // Queries the domain, not the page. The existing `projects` grant now
     // displays as Projects & Work while keeping `/projects` as its root.
-    await input.fill('Projects & Work')
+    await input.fill('โปรเจกต์และงาน')
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/projects/)
   })

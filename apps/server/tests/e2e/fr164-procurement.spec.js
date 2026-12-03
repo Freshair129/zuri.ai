@@ -22,7 +22,7 @@ test('FR-164/FR-165 — a supplier, a purchase order and two receipts on the Pro
 
   // A counted SKU to buy, created on the Inventory dashboard (FR-154). The bar
   // holds one SCM slot since ADR-069, and it opens on Inventory.
-  await bar.getByRole('link', { name: 'SCM' }).click()
+  await bar.getByRole('link', { name: 'ซัพพลายเชน' }).click()
   await expect(page).toHaveURL(/\/inventory$/)
   const category = `buy-${tag}`
   const master = `PM-BUY-${tag}`
@@ -46,7 +46,7 @@ test('FR-164/FR-165 — a supplier, a purchase order and two receipts on the Pro
 
   // The supplier, on the Procurement dashboard — a sibling of Inventory in the
   // SCM sidebar rather than its own slot in the bar (ADR-069).
-  await page.getByRole('link', { name: 'Procurement', exact: true }).click()
+  await page.getByRole('link', { name: 'จัดซื้อ', exact: true }).click()
   await expect(page).toHaveURL(/\/procurement$/)
   await expect(page.getByRole('heading', { name: 'จัดซื้อและผู้ขาย', exact: true })).toBeVisible()
   const supplierCode = `SUP-${tag}`
@@ -62,7 +62,7 @@ test('FR-164/FR-165 — a supplier, a purchase order and two receipts on the Pro
   // The purchase order: five boxes at 20 and a freight line at 100. Scoped to
   // the sidebar (`<aside>`): FR-170's in-canvas tab bar repeats this exact
   // label, so an unscoped locator is now ambiguous between the two.
-  await page.locator('aside').getByRole('link', { name: 'Purchase Orders' }).click()
+  await page.locator('aside').getByRole('link', { name: 'ใบสั่งซื้อ' }).click()
   await expect(page).toHaveURL(/\/procurement\/purchase-orders$/)
   await expect(page.getByRole('heading', { name: 'ใบสั่งซื้อ (Purchase Orders)', exact: true })).toBeVisible()
   await page.getByLabel('ผู้ขาย', { exact: true }).selectOption({ label: `${supplierCode} · ผู้ขาย e2e` })
@@ -159,7 +159,7 @@ test('FR-164/FR-165 — a supplier, a purchase order and two receipts on the Pro
 
   // Inventory counts what the two receipts posted, recomputed from the ledger.
   // It is a sibling of Procurement under SCM, so the sidebar reaches it.
-  await page.getByRole('link', { name: 'Inventory', exact: true }).click()
+  await page.getByRole('link', { name: 'สินค้าคงคลัง', exact: true }).click()
   await expect(page).toHaveURL(/\/inventory$/)
   await expect(page.getByRole('row').filter({ hasText: sku })).toContainText('5 EA')
 })

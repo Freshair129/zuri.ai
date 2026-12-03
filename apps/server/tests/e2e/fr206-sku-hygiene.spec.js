@@ -19,7 +19,7 @@ test('FR-201/FR-205/FR-206 — a service master narrows the SKU form, and the SK
   await expect(page).toHaveURL(/\/overview$/)
 
   const bar = page.getByRole('navigation', { name: 'Domains' })
-  await bar.getByRole('link', { name: 'SCM' }).click()
+  await bar.getByRole('link', { name: 'ซัพพลายเชน' }).click()
   await expect(page).toHaveURL(/\/inventory$/)
   await expect(page.getByRole('heading', { name: 'คลังสินค้า' })).toBeVisible()
 
@@ -77,7 +77,7 @@ test('FR-201/FR-205/FR-206 — a service master narrows the SKU form, and the SK
   await expect(page.getByRole('row').filter({ hasText: serviceSku })).toContainText('บริการ')
 
   // The SKU Hygiene tab: the report, the lifecycle form and the replenishment card.
-  await page.getByRole('link', { name: 'SKU Hygiene', exact: true }).first().click()
+  await page.getByRole('link', { name: 'ความสะอาดของ SKU', exact: true }).first().click()
   await expect(page).toHaveURL(/\/inventory\/hygiene$/)
   await expect(page.getByRole('heading', { name: 'SKU Hygiene' })).toBeVisible()
   await expect(page.getByText('ข้อค้นพบทั้งหมด')).toBeVisible()
@@ -101,7 +101,7 @@ test('FR-201/FR-205/FR-206 — a service master narrows the SKU form, and the SK
   await expect(page.getByRole('status')).toContainText(`เลิกขาย (PHASE_OUT) ${goodSku} แล้ว`)
   await expect(page.locator('p[role="alert"]')).toHaveCount(0)
 
-  await page.getByRole('link', { name: 'Dashboard', exact: true }).first().click()
+  await page.getByRole('link', { name: 'ภาพรวม', exact: true }).first().click()
   await expect(page).toHaveURL(/\/inventory$/)
   await expect(page.getByRole('row').filter({ hasText: goodSku })).toContainText('เลิกขาย')
   await page.screenshot({ path: 'output/playwright/fr206-sku-hygiene.png', fullPage: true })

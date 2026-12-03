@@ -23,9 +23,9 @@ test.describe('FR-041/042 Business-first shell', () => {
     await page.getByRole('button', { name: /Open Business Business 01/ }).click()
     await expect(page).toHaveURL(/overview/)
     const bar = page.getByRole('navigation', { name: 'Domains', exact: true })
-    await expect(bar.getByRole('link', { name: 'Marketing', exact: true })).toBeVisible()
+    await expect(bar.getByRole('link', { name: 'การตลาด', exact: true })).toBeVisible()
     await expect(bar.getByText('Operations', { exact: true })).toHaveCount(0)
-    await expect(bar.getByRole('link', { name: 'Projects & Work', exact: true })).toBeVisible()
+    await expect(bar.getByRole('link', { name: 'โปรเจกต์และงาน', exact: true })).toBeVisible()
   })
 
   test('Business Overview shows strategy and Business-owned Projects, not Group cards', async ({ page }) => {
@@ -42,14 +42,14 @@ test.describe('FR-041/042 Business-first shell', () => {
 
   test('HR / People is a peer domain with a separate People Directory', async ({ page }) => {
     await chooseBusiness(page)
-    await page.getByRole('link', { name: 'HR / People' }).first().click()
+    await page.getByRole('link', { name: 'ทีมงานและบุคลากร' }).first().click()
     await expect(page).toHaveURL(/\/people$/)
     await expect(page.getByRole('heading', { name: 'Business 01 People' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Employment', exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: /Members with access/ })).toBeVisible()
     await expect(page.getByRole('listitem').filter({ hasText: 'Local Owner' })).toBeVisible()
     await expect(page.getByText(/Project Team is a separate Project-local view/)).toBeVisible()
-    const projectsWorkLink = page.getByRole('link', { name: 'Projects & Work' }).first()
+    const projectsWorkLink = page.getByRole('link', { name: 'โปรเจกต์และงาน' }).first()
     await expect(projectsWorkLink).toBeVisible()
     // FR-060 / FR-250 — Projects & Work roots at its Project Management
     // surface; `/overview` remains the Business Home Dashboard.
