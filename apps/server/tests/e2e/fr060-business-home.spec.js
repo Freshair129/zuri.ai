@@ -42,30 +42,29 @@ test.describe('FR-060 Business Home', () => {
   test('renders reserved domains as reserved, never as a zero', async ({ page }) => {
     await openBusinessHome(page)
 
-    // 'Order Management' is the Commerce lane's label since ADR-069, and
-    // 'Warehouse' is the reserved SCM sibling it added. 'Customer' is the
-    // customer domain's label since ADR-071 grouped it with Market
-    // Intelligence under the new CRM bar slot.
-    for (const label of ['Order Management', 'Customer', 'Marketing', 'Operations', 'Warehouse']) {
+    // Labels come from domainLabelTh (src/lib/presentation/labels-th.js), the
+    // same function the Business Home health cards render with.
+    for (const label of ['ออเดอร์และการขาย', 'ลูกค้า', 'การตลาด', 'งานปฏิบัติการ', 'คลังสินค้า']) {
       await expect(page.getByText(label, { exact: true }).first()).toBeVisible()
     }
-    // Each currently reserved slot says so in words. The names and count are
-    // pinned together so a slot being added or shipped requires this assertion
-    // to be reviewed alongside the rendered Business Home contract.
-    const reservedDomainLabels = ['Operations', 'Warehouse']
+    // Each reserved slot (`soon: true` in src/config/domains.js) renders as a
+    // dashed card with a dash for its score and the read model's reserved
+    // signal. The names and count are pinned together so a slot being added or
+    // shipped requires this assertion to be reviewed.
+    const reservedSignal = 'ยังไม่เปิดให้ใช้งาน'
+    const reservedDomainLabels = ['งานปฏิบัติการ', 'คลังสินค้า']
     for (const label of reservedDomainLabels) {
-      const row = page.locator('li, div').filter({ hasText: new RegExp(`^${label}`) }).first()
-      await expect(row).toContainText('Reserved — no module yet')
+      const card = page.locator('div.rounded-xl.border-dashed').filter({ hasText: new RegExp(`^${label}`) }).first()
+      await expect(card).toContainText(reservedSignal)
+      await expect(card).toContainText('—')
+      // Never a number: a zero would read as "measured and bad", not "not built".
+      await expect(card).not.toContainText(/\d/)
     }
-    await expect(page.getByText('Reserved — no module yet')).toHaveCount(reservedDomainLabels.length)
+    await expect(page.getByText(reservedSignal, { exact: true })).toHaveCount(reservedDomainLabels.length)
 
     // @req FR-091 — Customer is an available module, not a reserved slot.
-    // And Customer's new sentence is a stated absence, not a zero — the
-    // distinction this whole test exists to hold. Business Home does not yet
-    // read the customer domain for a signal, and says so rather than implying
-    // a measured nothing.
-    const crmRow = page.locator('li, div').filter({ hasText: /^Customer/ }).first()
-    await expect(crmRow).not.toContainText('Reserved — no module yet')
+    const crmCard = page.locator('div.rounded-xl').filter({ hasText: /^ลูกค้า/ }).first()
+    await expect(crmCard).not.toContainText(reservedSignal)
   })
 
   test('Projects & Work is a separate slot with six logical modules', async ({ page }) => {
