@@ -6645,7 +6645,7 @@
           "title": "Marketing Strategy revision and decision",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 17,
+          "codeCount": 19,
           "testCount": 39
         },
         {
@@ -6653,8 +6653,8 @@
           "title": "Marketing Campaign initiatives",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 18,
-          "testCount": 35
+          "codeCount": 20,
+          "testCount": 36
         },
         {
           "id": "FR-162",
@@ -8520,7 +8520,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 35
+          "testCount": 36
         },
         {
           "id": "FR-161",
@@ -13079,7 +13079,7 @@
           "title": "Marketing Strategy revision and decision",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 21,
+          "codeCount": 23,
           "testCount": 39
         },
         {
@@ -13087,8 +13087,8 @@
           "title": "Marketing Campaign initiatives",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 20,
-          "testCount": 35
+          "codeCount": 22,
+          "testCount": 36
         },
         {
           "id": "FR-162",
@@ -13157,6 +13157,7 @@
         "apps/server/src/modules/marketing/components/MarketingPerformance.jsx",
         "apps/server/src/modules/marketing/components/MarketingState.jsx",
         "apps/server/src/modules/marketing/components/MarketingTabs.jsx",
+        "apps/server/src/modules/marketing/components/PhasePill.jsx",
         "apps/server/src/modules/marketing/components/PlanForm.jsx",
         "apps/server/src/modules/marketing/components/PlanHandoff.jsx",
         "apps/server/src/modules/marketing/components/PlanReviewDecision.jsx",
@@ -13180,6 +13181,7 @@
         "apps/server/src/modules/marketing/components/content/content-contract.js",
         "apps/server/src/modules/marketing/components/marketing-broadcast-client-contract.js",
         "apps/server/src/modules/marketing/components/marketing-contract.js",
+        "apps/server/src/modules/marketing/components/marketing-labels-th.js",
         "apps/server/src/modules/marketing/components/operations/OperationsCollection.jsx",
         "apps/server/src/modules/marketing/components/operations/OperationsHandoffDetail.jsx",
         "apps/server/src/modules/marketing/components/operations/OperationsIntakeDetail.jsx",
