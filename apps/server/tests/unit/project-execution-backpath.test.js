@@ -40,7 +40,7 @@ describe('Project-local module classification', () => {
     expect(moduleForProjectPath(`${BASE}/execution/b2c-campaign`, 'p1')).toMatchObject({ id: 'module.project-management' })
   })
 
-  it('maps Work, Resource Coordination, Import, and the Project root to their owners', () => {
+  it('maps Work, การประสานทรัพยากร, Import, and the Project root to their owners', () => {
     for (const suffix of ['/roadmap', '/structure', '/board', '/all-work', '/timeline', '/milestones', '/dependencies']) {
       expect(moduleForProjectPath(`${BASE}${suffix}`, 'p1')).toMatchObject({ id: 'module.work-management' })
     }

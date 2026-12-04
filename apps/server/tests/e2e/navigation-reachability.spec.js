@@ -63,8 +63,8 @@ test.describe('navigation reachability', () => {
     const id = await projectId(page)
     const liveModules = [
       ['การจัดการโปรเจกต์', `/projects/${id}`, 'การจัดการโปรเจกต์'],
-      ['Work Management', `/projects/${id}/structure`, null],
-      ['Resource Coordination', `/projects/${id}/team`, 'Resource Coordination'],
+      ['การจัดการงาน', `/projects/${id}/structure`, null],
+      ['การประสานทรัพยากร', `/projects/${id}/team`, 'การประสานทรัพยากร'],
     ]
 
     for (const [moduleLabel, expectedModulePath, localLabel] of liveModules) {
@@ -101,12 +101,12 @@ test.describe('navigation reachability', () => {
     await chooseBusiness(page)
     await page.goto('/projects')
     const modules = projectModules(page)
-    for (const label of ['Delivery Design', 'Delivery Governance', 'Agent Delivery']) {
+    for (const label of ['การออกแบบการส่งมอบ', 'ธรรมาภิบาลการส่งมอบ', 'การส่งมอบด้วยเอเจนต์']) {
       const trigger = modules.getByRole('button', { name: new RegExp(label) })
       await trigger.click()
       const panel = page.getByRole('group', { name: `${label} planned capabilities` })
       await expect(panel).toBeVisible()
-      await expect(panel).toContainText('Planned — not available yet')
+      await expect(panel).toContainText('วางแผนไว้ — ยังไม่เปิดใช้งาน')
       await expect(panel.getByRole('link')).toHaveCount(0)
       await page.keyboard.press('Escape')
       await expect(panel).toBeHidden()
@@ -120,7 +120,7 @@ test.describe('navigation reachability', () => {
     await page.goto('/projects')
 
     const modules = projectModules(page)
-    const toggle = page.getByRole('button', { name: 'Toggle Projects & Work navigation' })
+    const toggle = page.getByRole('button', { name: 'สลับเมนูโปรเจกต์และงาน' })
     await expect(toggle).toBeVisible()
     await expect(modules).toBeHidden()
 
@@ -129,9 +129,9 @@ test.describe('navigation reachability', () => {
     await expect(modules.getByRole('link')).toHaveCount(3)
     await expect(modules.getByRole('button')).toHaveCount(3)
 
-    const plannedTrigger = modules.getByRole('button', { name: /Delivery Design/ })
+    const plannedTrigger = modules.getByRole('button', { name: /การออกแบบการส่งมอบ/ })
     await plannedTrigger.click()
-    const plannedPanel = page.getByRole('group', { name: 'Delivery Design planned capabilities' })
+    const plannedPanel = page.getByRole('group', { name: 'การออกแบบการส่งมอบ planned capabilities' })
     await expect(plannedPanel).toBeVisible()
     await expect(plannedPanel).toContainText('Requirements')
     await expect(plannedPanel.getByRole('link')).toHaveCount(0)
@@ -148,14 +148,14 @@ test.describe('navigation reachability', () => {
   test('clicks all eight Business destinations through their selected module', async ({ page }) => {
     await chooseBusiness(page)
     const destinations = [
-      ['การจัดการโปรเจกต์', 'การจัดการโปรเจกต์ Business sections', 'Projects', /\/projects$/],
-      ['Work Management', 'Work Management Business sections', 'All Work', /\/work$/],
-      ['Work Management', 'Work Management Business sections', 'Execution', /\/execution$/],
-      ['Work Management', 'Work Management Business sections', 'Timeline', /\/timeline$/],
-      ['Work Management', 'Work Management Business sections', 'Dependencies', /\/dependencies$/],
-      ['Work Management', 'Work Management Business sections', 'Milestones & Gates', /\/milestones$/],
-      ['Resource Coordination', 'Resource Coordination Business sections', 'Files', /\/files$/],
-      ['Resource Coordination', 'Resource Coordination Business sections', 'Repositories', /\/repositories$/],
+      ['การจัดการโปรเจกต์', 'การจัดการโปรเจกต์ Business sections', 'โปรเจกต์', /\/projects$/],
+      ['การจัดการงาน', 'การจัดการงาน Business sections', 'งานทั้งหมด', /\/work$/],
+      ['การจัดการงาน', 'การจัดการงาน Business sections', 'การดำเนินงาน', /\/execution$/],
+      ['การจัดการงาน', 'การจัดการงาน Business sections', 'ไทม์ไลน์', /\/timeline$/],
+      ['การจัดการงาน', 'การจัดการงาน Business sections', 'ความเชื่อมโยง', /\/dependencies$/],
+      ['การจัดการงาน', 'การจัดการงาน Business sections', 'หมุดหมายและเกต', /\/milestones$/],
+      ['การประสานทรัพยากร', 'การประสานทรัพยากร Business sections', 'ไฟล์', /\/files$/],
+      ['การประสานทรัพยากร', 'การประสานทรัพยากร Business sections', 'คลังซอร์สโค้ด', /\/repositories$/],
     ]
     for (const [moduleLabel, navLabel, destinationLabel, expectedUrl] of destinations) {
       await page.goto('/projects')
@@ -176,33 +176,33 @@ test.describe('navigation reachability', () => {
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/inventory$`))
     await expect(page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' }).getByRole('link', { name: /สินค้าคงคลัง/ })).toHaveAttribute('aria-current', 'page')
 
-    await projectModules(page).getByRole('link', { name: 'Resource Coordination', exact: true }).click()
+    await projectModules(page).getByRole('link', { name: 'การประสานทรัพยากร', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/team$`))
-    const resourceSections = page.getByRole('navigation', { name: 'Resource Coordination project sections' })
-    await resourceSections.getByRole('link', { name: 'Files', exact: true }).click()
+    const resourceSections = page.getByRole('navigation', { name: 'การประสานทรัพยากร project sections' })
+    await resourceSections.getByRole('link', { name: 'ไฟล์', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/files$`))
-    await resourceSections.getByRole('link', { name: 'Repositories', exact: true }).click()
+    await resourceSections.getByRole('link', { name: 'คลังซอร์สโค้ด', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/repositories$`))
     await resourceSections.getByRole('link', { name: 'Team', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/team$`))
   })
 
-  test('keeps planned Resources discoverable in Resource Coordination without a fake link', async ({ page }) => {
+  test('keeps planned Resources discoverable in การประสานทรัพยากร without a fake link', async ({ page }) => {
     await chooseBusiness(page)
     const id = await projectId(page)
     await page.goto(`/projects/${id}/team`)
-    const planned = page.getByRole('group', { name: 'Resource Coordination planned capabilities' })
+    const planned = page.getByRole('group', { name: 'การประสานทรัพยากร planned capabilities' })
     await expect(planned).toBeVisible()
     await expect(planned).toContainText('Resources')
     await expect(planned.getByRole('link')).toHaveCount(0)
   })
 
-  test('retains Project context across live module changes and clears it through All projects', async ({ page }) => {
+  test('retains Project context across live module changes and clears it through ทุกโปรเจกต์', async ({ page }) => {
     await chooseBusiness(page)
     const id = await projectId(page)
     await page.goto(`/projects/${id}`)
 
-    await projectModules(page).getByRole('link', { name: 'Work Management', exact: true }).click()
+    await projectModules(page).getByRole('link', { name: 'การจัดการงาน', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/structure$`))
     await expect(page.locator(`[data-project-id="${id}"]`)).toBeVisible()
 
@@ -210,7 +210,7 @@ test.describe('navigation reachability', () => {
     await expect(page).toHaveURL(new RegExp(`/projects/${id}$`))
     await expect(page.locator(`[data-project-id="${id}"]`)).toBeVisible()
 
-    await page.getByRole('link', { name: 'All projects', exact: true }).click()
+    await page.getByRole('link', { name: 'ทุกโปรเจกต์', exact: true }).click()
     await expect(page).toHaveURL(/\/projects$/)
     await expect(page.locator(`[data-project-id="${id}"]`)).toHaveCount(0)
     await expect(page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ Business sections' })).toBeVisible()
@@ -270,7 +270,7 @@ test.describe('navigation reachability', () => {
     await chooseBusiness(page)
     await page.goto('/overview')
     await page.getByRole('button', { name: /Open command palette/i }).click()
-    await page.getByLabel('Command palette search').fill('Audit')
+    await page.getByLabel('Command palette search').fill('บันทึกตรวจสอบ')
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/audit$/)
     await expect(page.getByRole('heading', { name: 'Audit Log' })).toBeVisible()
@@ -294,9 +294,9 @@ test.describe('navigation reachability', () => {
     // the proof is that the reserved slot's own entry is never among them.
     await input.fill('Operations')
     await expect(page.getByRole('button', { name: /Operations view/ })).toBeVisible()
-    await expect(page.getByRole('button', { name: /Operations · ภาพรวม/ })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /ปฏิบัติการ · ภาพรวม/ })).toHaveCount(0)
     // @req FR-160 — Campaigns is delivered (Marketing) and must be reachable by search.
-    await input.fill('Campaigns')
+    await input.fill('การตลาด · แคมเปญ')
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/growth\/campaigns$/)
     await expect(page.getByRole('heading', { name: 'Campaigns', exact: true })).toBeVisible()
@@ -304,7 +304,7 @@ test.describe('navigation reachability', () => {
     // ADR-069) is offered and opens too.
     await page.goto('/overview')
     await page.getByRole('button', { name: /Open command palette/i }).click()
-    await input.fill('จัดการคำสั่งซื้อ · Orders')
+    await input.fill('จัดการคำสั่งซื้อ · คำสั่งซื้อ')
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/commerce\/orders$/)
     await expect(page.getByRole('heading', { name: 'ออเดอร์ (Orders)', exact: true })).toBeVisible()

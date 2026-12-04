@@ -7,7 +7,7 @@ const breadcrumb = readFileSync(resolve(process.cwd(), 'src/components/layouts/B
 describe('Breadcrumb scope switcher', () => {
   it('keeps the Business breadcrumb read-only; only the top context bar changes Business', () => {
     expect(breadcrumb).toContain("href: shellRoot, switcher: true")
-    expect(breadcrumb).toContain("crumbs.push({ label: displayBusiness.name, eyebrow: 'Business' })")
+    expect(breadcrumb).toContain("crumbs.push({ label: displayBusiness.name, eyebrow: 'ธุรกิจ' })")
     expect(breadcrumb).not.toContain("href: '/businesses'")
   })
 
@@ -21,9 +21,9 @@ describe('Breadcrumb scope switcher', () => {
     expect(breadcrumb).toContain('scope.currentPortfolio')
     expect(breadcrumb).toContain('scope.currentTenant')
     expect(breadcrumb).toContain('scope.currentBusiness')
-    expect(breadcrumb).toContain("eyebrow: 'Group'")
+    expect(breadcrumb).toContain("eyebrow: 'กลุ่ม'")
     expect(breadcrumb).toContain("eyebrow: 'องค์กร'")
-    expect(breadcrumb).toContain("eyebrow: 'Business'")
+    expect(breadcrumb).toContain("eyebrow: 'ธุรกิจ'")
   })
 
   it('does not elevate Workspace or Project to a scope switcher', () => {

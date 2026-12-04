@@ -53,7 +53,7 @@ test.describe('FR-058 File Manager view switcher', () => {
     await page.getByRole('link', { name: 'โปรเจกต์และงาน' }).first().click()
     await expect(page).toHaveURL(/\/projects$/)
     await page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' })
-      .getByRole('link', { name: 'Resource Coordination', exact: true }).click()
+      .getByRole('link', { name: 'การประสานทรัพยากร', exact: true }).click()
     await expect(page).toHaveURL(/\/files$/)
 
     // No new route/persistence — the switcher only appears once there is something to switch over.

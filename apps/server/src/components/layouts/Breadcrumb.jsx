@@ -26,7 +26,7 @@ export default function Breadcrumb() {
 
   const crumbs = []
   if (scope.currentPortfolio) {
-    crumbs.push({ label: scope.currentPortfolio.name, eyebrow: 'Group', href: shellRoot, switcher: true })
+    crumbs.push({ label: scope.currentPortfolio.name, eyebrow: 'กลุ่ม', href: shellRoot, switcher: true })
   } else {
     crumbs.push({ label: view.allLabel, href: shellRoot, switcher: true })
   }
@@ -34,7 +34,7 @@ export default function Breadcrumb() {
     crumbs.push({ label: displayTenant.name, eyebrow: 'องค์กร' })
   }
   if (displayBusiness) {
-    crumbs.push({ label: displayBusiness.name, eyebrow: 'Business' })
+    crumbs.push({ label: displayBusiness.name, eyebrow: 'ธุรกิจ' })
   }
   if (project) {
     crumbs.push({ label: project.code || project.name, eyebrow: 'Project' })

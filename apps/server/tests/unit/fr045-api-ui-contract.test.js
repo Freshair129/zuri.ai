@@ -23,7 +23,7 @@ describe('FR-045 API and UI contract', () => {
     ]) expect(fs.existsSync(path), path).toBe(true)
   })
 
-  it('exposes Business Files in Resource Coordination and keeps the Project copy', () => {
+  it('exposes Business Files in การประสานทรัพยากร and keeps the Project copy', () => {
     const navigation = read('src/modules/project-manager/navigation.js')
     expect(navigation).toContain("id: 'rc.files'")
     expect(navigation).toContain("id: 'rc.repositories'")

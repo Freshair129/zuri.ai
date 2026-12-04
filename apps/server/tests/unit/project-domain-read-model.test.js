@@ -58,7 +58,7 @@ describe('Project Execution Domains read model', () => {
       { domainId: 'DOM-COMMERCE', label: 'จัดการคำสั่งซื้อ', mappingState: 'MAPPED', routeKey: 'commerce' },
       { domainId: 'DOM-CRM', label: 'ลูกค้า', mappingState: 'MAPPED', routeKey: 'customer' },
       { domainId: 'DOM-MARKETING', label: 'การตลาด', mappingState: 'MAPPED', routeKey: 'growth' },
-      { domainId: 'DOM-OPERATIONS', label: 'Operations', mappingState: 'MAPPED', routeKey: 'operations' },
+      { domainId: 'DOM-OPERATIONS', label: 'ปฏิบัติการ', mappingState: 'MAPPED', routeKey: 'operations' },
       { domainId: 'DOM-PEOPLE', label: 'ทีมงานและบุคลากร', mappingState: 'MAPPED', routeKey: 'people' },
       { domainId: 'DOM-PLATFORM', label: 'ระบบแพลตฟอร์ม', mappingState: 'MAPPED', routeKey: 'platform' },
     ])

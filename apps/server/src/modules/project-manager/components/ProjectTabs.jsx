@@ -105,17 +105,17 @@ export default function ProjectTabs({ projectId, activeModule, authorizedProject
           aria-label={`${module.label} planned capabilities`}
           data-planned-surface-scope="PROJECT"
         >
-          <span className="px-2 text-[10px] font-bold uppercase tracking-wide text-[var(--muted)]">Planned</span>
+          <span className="px-2 text-[10px] font-bold tracking-wide text-[var(--muted)]">วางแผนไว้</span>
           {plannedTabs.map((tab) => (
             <span
               key={tab.id}
               aria-disabled="true"
-              aria-label={`${tab.label} — Planned — not available yet`}
+              aria-label={`${tab.label} — วางแผนไว้ — ยังไม่เปิดใช้งาน`}
               className="rounded-full border border-[var(--border)] px-2 py-1 text-[10px] font-semibold text-[var(--muted)]"
               data-local-surface-id={tab.id}
             >
               {tab.label}
-              <span className="ml-1 text-[9px]">Planned — not available yet</span>
+              <span className="ml-1 text-[9px]">วางแผนไว้ — ยังไม่เปิดใช้งาน</span>
             </span>
           ))}
         </div>

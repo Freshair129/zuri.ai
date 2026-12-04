@@ -105,13 +105,13 @@ test.describe('FR-252 Project Features read-only view', () => {
     const project = await openProject(page)
     await stubFeatureView(page, project.id, featureView(project.id, [featureRecord(project.id)]))
 
-    await page.getByRole('link', { name: 'Delivery Design', exact: true }).click()
-    await page.getByRole('navigation', { name: 'Delivery Design project sections' }).getByRole('link', { name: /Features/ }).click()
+    await page.getByRole('link', { name: 'การออกแบบการส่งมอบ', exact: true }).click()
+    await page.getByRole('navigation', { name: 'การออกแบบการส่งมอบ project sections' }).getByRole('link', { name: /Features/ }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}/feature-view$`))
 
-    const sections = page.getByRole('navigation', { name: 'Delivery Design project sections' })
+    const sections = page.getByRole('navigation', { name: 'การออกแบบการส่งมอบ project sections' })
     await expect(sections.getByRole('link', { name: /Features/ })).toHaveAttribute('aria-current', 'page')
-    const planned = page.getByRole('group', { name: 'Delivery Design planned capabilities' })
+    const planned = page.getByRole('group', { name: 'การออกแบบการส่งมอบ planned capabilities' })
     await expect(planned).toBeVisible()
     for (const label of ['Requirements', 'Architecture', 'API', 'Docs & Decisions']) {
       await expect(planned).toContainText(label)

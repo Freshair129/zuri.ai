@@ -130,8 +130,8 @@ export default function Topbar({ onOpenPalette }) {
               {level.schema === 'tenant' ? (
                 <Link
                   href="/businesses"
-                  aria-label="Select Business from Organization"
-                  title="Choose a Business in this Organization"
+                  aria-label="เลือกธุรกิจจากองค์กร"
+                  title="เลือกธุรกิจในองค์กรนี้"
                   className="group min-w-0 rounded-md px-1 py-0.5 transition hover:bg-white/10"
                 >
                   {contextContent}

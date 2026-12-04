@@ -40,7 +40,7 @@ describe('Topbar scope boundary', () => {
   })
 
   it('opens Business Routing from Organization while keeping Business read-only', () => {
-    expect(topbar).toContain('Select Business from Organization')
+    expect(topbar).toContain('เลือกธุรกิจจากองค์กร')
     expect(topbar).toContain('href="/businesses"')
     expect(topbar).toContain("level.schema === 'tenant'")
     expect(topbar).not.toContain('Change Business')

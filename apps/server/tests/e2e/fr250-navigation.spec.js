@@ -44,7 +44,7 @@ test.describe('FR-250 navigation boundaries', () => {
     await expect(repositories).toHaveAttribute('href', `/projects/${id}/repositories`)
     await repositories.click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/repositories$`))
-    await expect(page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' }).getByRole('link', { name: 'Resource Coordination', exact: true })).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' }).getByRole('link', { name: 'การประสานทรัพยากร', exact: true })).toHaveAttribute('aria-current', 'page')
   })
 
   test('unknown Project scope fails before the PM shell mounts', async ({ page }) => {
@@ -58,14 +58,14 @@ test.describe('FR-250 navigation boundaries', () => {
   test('Project content and Import stay usable below the compact mobile menu', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 390, height: 844 })
     const id = await openProject(page)
-    const toggle = page.getByRole('button', { name: 'Toggle Projects & Work navigation' })
+    const toggle = page.getByRole('button', { name: 'สลับเมนูโปรเจกต์และงาน' })
     await toggle.click()
-    const deliveryDesign = page.getByRole('link', { name: 'Delivery Design', exact: true })
+    const deliveryDesign = page.getByRole('link', { name: 'การออกแบบการส่งมอบ', exact: true })
     await deliveryDesign.press('Enter')
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/domain-view$`))
-    await expect(page.getByRole('group', { name: 'Delivery Design planned capabilities' })).toBeVisible()
+    await expect(page.getByRole('group', { name: 'การออกแบบการส่งมอบ planned capabilities' })).toBeVisible()
     await toggle.click()
-    await page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' }).getByRole('link', { name: 'Work Management', exact: true }).click()
+    await page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' }).getByRole('link', { name: 'การจัดการงาน', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/structure$`))
     await expect(toggle).toHaveAttribute('aria-expanded', 'false')
     await expect(page.locator('[data-module-id="module.delivery-design"]')).toHaveAttribute('href', `/projects/${id}/domain-view`)

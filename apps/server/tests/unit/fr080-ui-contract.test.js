@@ -14,7 +14,7 @@ describe('FR-080 Platform Integrations UI contract', () => {
 
   it('registers Integrations under Platform and resolves the route there', () => {
     const platform = DOMAINS.find((domain) => domain.key === 'platform')
-    expect(platform.sub).toContainEqual(expect.objectContaining({ label: 'Integrations', path: '/platform/integrations' }))
+    expect(platform.sub).toContainEqual(expect.objectContaining({ label: 'การเชื่อมต่อระบบ', path: '/platform/integrations' }))
     expect(domainForPath('/platform/integrations').key).toBe('platform')
   })
 

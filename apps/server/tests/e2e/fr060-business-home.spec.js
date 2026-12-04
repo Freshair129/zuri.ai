@@ -76,11 +76,11 @@ test.describe('FR-060 Business Home', () => {
     await expect(page).toHaveURL(/\/projects$/)
     const modules = page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' })
     await expect(modules.getByRole('link', { name: 'การจัดการโปรเจกต์', exact: true })).toHaveAttribute('href', '/projects')
-    await expect(modules.getByRole('link', { name: 'Work Management', exact: true })).toHaveAttribute('href', '/work')
-    await expect(modules.getByRole('link', { name: 'Resource Coordination', exact: true })).toHaveAttribute('href', '/files')
-    await expect(modules.getByRole('button', { name: /Delivery Design/ })).toBeVisible()
-    await expect(modules.getByRole('button', { name: /Delivery Governance/ })).toBeVisible()
-    await expect(modules.getByRole('button', { name: /Agent Delivery/ })).toBeVisible()
+    await expect(modules.getByRole('link', { name: 'การจัดการงาน', exact: true })).toHaveAttribute('href', '/work')
+    await expect(modules.getByRole('link', { name: 'การประสานทรัพยากร', exact: true })).toHaveAttribute('href', '/files')
+    await expect(modules.getByRole('button', { name: /การออกแบบการส่งมอบ/ })).toBeVisible()
+    await expect(modules.getByRole('button', { name: /ธรรมาภิบาลการส่งมอบ/ })).toBeVisible()
+    await expect(modules.getByRole('button', { name: /การส่งมอบด้วยเอเจนต์/ })).toBeVisible()
     // Projects & Work must not offer the Business Home page as one of its
     // module-local destinations.
     await expect(page.locator('aside').getByRole('link', { name: 'Overview' })).toHaveCount(0)

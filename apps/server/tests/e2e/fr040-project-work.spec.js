@@ -18,17 +18,17 @@ async function chooseBusiness(page, name = 'Business 01') {
 }
 
 test.describe('FR-040 Project Work views', () => {
-  test('keeps WBS and Dependency Map inside the Work Management module shell', async ({ page }) => {
+  test('keeps WBS and Dependency Map inside the การจัดการงาน module shell', async ({ page }) => {
     await chooseBusiness(page)
     const resolved = await (await api(page.request).get('/api/resolve?type=PROJECT&code=PRJ-B01-TRANSFORM')).json()
     const projectId = resolved.id
 
     await page.goto(`/projects/${projectId}/structure`)
     await expect(page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' })).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Work Management', exact: true })).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByRole('link', { name: 'การจัดการงาน', exact: true })).toHaveAttribute('aria-current', 'page')
     await expect(page.getByRole('navigation', { name: 'Project work views' })).toBeVisible()
     await expect(page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' })).toHaveCount(0)
-    await expect(page.getByRole('navigation', { name: 'Resource Coordination project sections' })).toHaveCount(0)
+    await expect(page.getByRole('navigation', { name: 'การประสานทรัพยากร project sections' })).toHaveCount(0)
     await expect(page.getByRole('navigation', { name: 'Project views' })).toHaveCount(0)
     await expect(page.getByRole('tree', { name: /work breakdown structure/i })).toBeVisible()
 
@@ -43,7 +43,7 @@ test.describe('FR-040 Project Work views', () => {
   // render together on every project Work route. Only the selected module's
   // local views are shown, and the retired full Project row is absent.
   // @spec SDD-019, ADR-012
-  test('names its Work sub-views inside Work Management without the retired Project row', async ({ page }) => {
+  test('names its Work sub-views inside การจัดการงาน without the retired Project row', async ({ page }) => {
     await chooseBusiness(page)
     const resolved = await (await api(page.request).get('/api/resolve?type=PROJECT&code=PRJ-B01-TRANSFORM')).json()
 
@@ -60,7 +60,7 @@ test.describe('FR-040 Project Work views', () => {
     }
 
     await expect(page.getByRole('navigation', { name: 'Project sections' })).toHaveCount(0)
-    await expect(page.getByRole('link', { name: 'Milestones & Gates', exact: true })).toHaveCount(0)
+    await expect(page.getByRole('link', { name: 'หมุดหมายและเกต', exact: true })).toHaveCount(0)
 
     await workViews.getByRole('link', { name: 'Milestones' }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${resolved.id}/milestones$`))

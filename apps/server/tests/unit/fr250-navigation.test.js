@@ -1,6 +1,6 @@
 // @req FR-250, FR-251, FR-252 — Projects & Work keeps one domain identity while
 // presenting six logical modules, scoped Project surfaces, one shared Import
-// action, and the read-only Delivery Design Domains and Features tabs.
+// action, and the read-only การออกแบบการส่งมอบ Domains and Features tabs.
 // @spec ADR-096, docs/architecture/project-manager-system/22-NAVIGATION-IMPLEMENTATION-BASELINE.md
 // @tested tests/unit/fr250-navigation.test.js
 import { describe, expect, it } from 'vitest'
@@ -20,11 +20,11 @@ import {
 
 const MODULE_LABELS = [
   'การจัดการโปรเจกต์',
-  'Work Management',
-  'Delivery Design',
-  'Resource Coordination',
-  'Delivery Governance',
-  'Agent Delivery',
+  'การจัดการงาน',
+  'การออกแบบการส่งมอบ',
+  'การประสานทรัพยากร',
+  'ธรรมาภิบาลการส่งมอบ',
+  'การส่งมอบด้วยเอเจนต์',
 ]
 
 const PROJECT_ID = 'project-01'
@@ -100,7 +100,7 @@ describe('FR-250 Projects & Work navigation registry', () => {
     })
   })
 
-  it('keeps Project Management and Resource Coordination project surfaces distinct', () => {
+  it('keeps Project Management and การประสานทรัพยากร project surfaces distinct', () => {
     const projectManagement = PM_MODULES.find((module) => module.id === 'module.project-management')
     const resources = PM_MODULES.find((module) => module.id === 'module.resource-coordination')
     const deliveryDesign = PM_MODULES.find((module) => module.id === 'module.delivery-design')

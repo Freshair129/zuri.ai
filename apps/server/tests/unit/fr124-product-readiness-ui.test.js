@@ -82,7 +82,7 @@ describe('FR-124 product readiness UI contract', () => {
   it('registers summary and fail-closed domain routes under Platform without moving Dashboard', () => {
     const platform = DOMAINS.find((domain) => domain.key === 'platform')
     expect(platform.sub[0]).toMatchObject({ label: 'ภาพรวม', path: '/settings' })
-    expect(platform.sub[1]).toMatchObject({ label: 'Product Readiness', path: '/platform/product-readiness' })
+    expect(platform.sub[1]).toMatchObject({ label: 'ความพร้อมของผลิตภัณฑ์', path: '/platform/product-readiness' })
     expect(summarySource).toContain('getProductReadinessSnapshot')
     expect(detailSource).toContain('getProductReadinessDomain(domain)')
     expect(detailSource).toContain('notFound()')

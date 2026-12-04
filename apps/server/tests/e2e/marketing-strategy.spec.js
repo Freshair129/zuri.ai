@@ -79,7 +79,7 @@ test.describe('Marketing Strategy first functional slice', () => {
     await expect(page).toHaveURL(/tab=plans/)
     const navigation = page.getByRole('navigation', { name: 'Marketing sections', exact: true })
     await expect(navigation.locator('[aria-current="page"]')).toHaveCount(1)
-    await expect(navigation.getByRole('link', { name: 'Strategy', exact: true })).toHaveAttribute('aria-current', 'page')
+    await expect(navigation.getByRole('link', { name: 'กลยุทธ์', exact: true })).toHaveAttribute('aria-current', 'page')
     await page.getByRole('link', { name: /New plan/i }).click()
     await expect(page.getByLabel('Plan title', { exact: true })).toBeVisible()
     await expect(page.getByRole('checkbox', { name: 'Meta Ads', exact: true })).toBeVisible()
