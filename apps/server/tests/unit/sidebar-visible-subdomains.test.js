@@ -32,11 +32,11 @@ describe('sidebar sub-domain visibility', () => {
     expect(PM_MODULES).toHaveLength(6)
     expect(PM_MODULES.map((module) => module.label)).toEqual([
       'การจัดการโปรเจกต์',
-      'Work Management',
-      'Delivery Design',
-      'Resource Coordination',
-      'Delivery Governance',
-      'Agent Delivery',
+      'การจัดการงาน',
+      'การออกแบบการส่งมอบ',
+      'การประสานทรัพยากร',
+      'ธรรมาภิบาลการส่งมอบ',
+      'การส่งมอบด้วยเอเจนต์',
     ])
     expect(projects.sub[0]).toMatchObject({ label: 'ภาพรวม', path: '/projects' })
     expect(projects.sub.map((item) => item.path)).toContain('/work')
@@ -56,7 +56,7 @@ describe('sidebar sub-domain visibility', () => {
     expect(sidebar).toContain('plannedTriggerRefs.current[openPlannedId]')
     expect(sidebar).toContain("if (event.key !== 'Escape') return")
     expect(sidebar).toContain('trigger?.focus()')
-    expect(sidebar).toContain('Planned — not available yet')
-    expect(sidebar).not.toMatch(/<a[^>]+href=[^>]+>[^<]*(Delivery Design|Delivery Governance|Agent Delivery)/)
+    expect(sidebar).toContain('วางแผนไว้ — ยังไม่เปิดใช้งาน')
+    expect(sidebar).not.toMatch(/<a[^>]+href=[^>]+>[^<]*(การออกแบบการส่งมอบ|ธรรมาภิบาลการส่งมอบ|การส่งมอบด้วยเอเจนต์)/)
   })
 })

@@ -173,7 +173,7 @@ function ProjectManagerSidebar({ pathname, scope, domain }) {
           className="hidden shrink-0 rounded-lg p-2 text-white/70 hover:bg-white/10 hover:text-white max-md:block"
           aria-expanded={mobileOpen}
           aria-controls={`${panelPrefix}-modules`}
-          aria-label="Toggle Projects & Work navigation"
+          aria-label="สลับเมนูโปรเจกต์และงาน"
           onClick={() => {
             if (mobileOpen) navigate()
             else setMobileOpen(true)
@@ -213,18 +213,18 @@ function ProjectManagerSidebar({ pathname, scope, domain }) {
                   <Icon className="h-5 w-5 shrink-0" aria-hidden />
                   <span className="min-w-0 flex-1">
                     <span className="block whitespace-normal font-bold leading-4">{module.label}</span>
-                    <span className="mt-1 inline-block rounded-full border border-white/25 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white/60">Planned</span>
+                    <span className="mt-1 inline-block rounded-full border border-white/25 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-white/60">วางแผนไว้</span>
                   </span>
                   <ChevronDown size={15} aria-hidden className={`shrink-0 transition ${expanded ? 'rotate-180' : ''}`} />
                 </button>
                 {expanded && (
                   <div id={panelId} className="mx-2 mb-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2" role="group" aria-label={`${module.label} planned capabilities`}>
-                    <p className="text-[11px] leading-4 text-white/70">Planned — not available yet. These named capabilities are being prepared.</p>
+                    <p className="text-[11px] leading-4 text-white/70">วางแผนไว้ — ยังไม่เปิดใช้งาน ความสามารถเหล่านี้อยู่ระหว่างเตรียมการ</p>
                     <ul className="mt-2 space-y-1">
                       {module.businessTabs.map((tab) => (
                         <li key={tab.id} className="flex items-center justify-between gap-2 text-xs text-white/60" data-local-surface-id={tab.id}>
                           <span>{tab.label}</span>
-                          <span className="text-right text-[9px] uppercase tracking-wide text-white/45">Planned — not available yet</span>
+                          <span className="text-right text-[9px] tracking-wide text-white/45">วางแผนไว้ — ยังไม่เปิดใช้งาน</span>
                         </li>
                       ))}
                     </ul>
@@ -257,12 +257,12 @@ function ProjectManagerSidebar({ pathname, scope, domain }) {
           <div className="mt-3 border-t border-white/10 pt-3">
             <Link
               href="/projects"
-              aria-label="All projects"
+              aria-label="ทุกโปรเจกต์"
               className="flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-semibold text-white/65 transition hover:bg-white/5 hover:text-white"
               data-scope-navigation="business"
               onClick={clearProjectContext}
             >
-              All projects
+              ทุกโปรเจกต์
             </Link>
           </div>
         )}

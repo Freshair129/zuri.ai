@@ -86,11 +86,11 @@ test('late receipt response cannot populate a newly selected Business', async ({
   await page.getByRole('button', { name: /Open Business Business 01/ }).click()
   await page.goto('/procurement/receipts')
   await requested
-  await page.getByRole('link', { name: 'Select Business from Organization' }).click()
+  await page.getByRole('link', { name: 'เลือกธุรกิจจากองค์กร' }).click()
   await page.getByRole('button', { name: /Open Business Business 02/ }).click()
   await page.getByRole('link', { name: 'ซัพพลายเชน', exact: true }).click()
   await page.getByRole('link', { name: 'จัดซื้อ', exact: true }).click()
-  await page.getByRole('link', { name: 'Goods Receipts', exact: true }).click()
+  await page.getByRole('link', { name: 'ใบรับสินค้า', exact: true }).click()
   await expect(page.getByRole('button', { name: 'GRN-CURRENT-B' })).toBeVisible()
   releaseFirst()
   await delivered

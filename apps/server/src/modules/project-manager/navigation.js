@@ -43,7 +43,7 @@ export const PM_MODULES = [
     businessPath: '/projects',
     projectSuffix: '',
     businessTabs: [
-      { id: 'pm.projects', label: 'Projects', legacyBusinessId: 'b.dashboard', path: '/projects' },
+      { id: 'pm.projects', label: 'โปรเจกต์', legacyBusinessId: 'b.dashboard', path: '/projects' },
     ],
     projectTabs: [
       { id: 'pm.project-overview', label: 'ภาพรวมโปรเจกต์', suffix: '' },
@@ -52,24 +52,24 @@ export const PM_MODULES = [
   },
   {
     id: 'module.work-management',
-    label: 'Work Management',
+    label: 'การจัดการงาน',
     status: 'CORE_LIVE',
     icon: ListChecks,
     businessPath: '/work',
     projectSuffix: '/structure',
     businessTabs: [
-      { id: 'wm.all-work', label: 'All Work', legacyBusinessId: 'b.all-work', path: '/work' },
-      { id: 'wm.execution', label: 'Execution', legacyBusinessId: 'b.execution', path: '/execution' },
-      { id: 'wm.timeline', label: 'Timeline', legacyBusinessId: 'b.timeline', path: '/timeline' },
-      { id: 'wm.dependencies', label: 'Dependencies', legacyBusinessId: 'b.dependencies', path: '/dependencies' },
-      { id: 'wm.milestones', label: 'Milestones & Gates', legacyBusinessId: 'b.milestones', path: '/milestones' },
+      { id: 'wm.all-work', label: 'งานทั้งหมด', legacyBusinessId: 'b.all-work', path: '/work' },
+      { id: 'wm.execution', label: 'การดำเนินงาน', legacyBusinessId: 'b.execution', path: '/execution' },
+      { id: 'wm.timeline', label: 'ไทม์ไลน์', legacyBusinessId: 'b.timeline', path: '/timeline' },
+      { id: 'wm.dependencies', label: 'ความเชื่อมโยง', legacyBusinessId: 'b.dependencies', path: '/dependencies' },
+      { id: 'wm.milestones', label: 'หมุดหมายและเกต', legacyBusinessId: 'b.milestones', path: '/milestones' },
     ],
     // The existing seven-view row is the only Work local view surface.
     projectTabs: [],
   },
   {
     id: 'module.delivery-design',
-    label: 'Delivery Design',
+    label: 'การออกแบบการส่งมอบ',
     status: 'PLANNED_MODULE',
     icon: FileText,
     businessPath: null,
@@ -97,14 +97,14 @@ export const PM_MODULES = [
   },
   {
     id: 'module.resource-coordination',
-    label: 'Resource Coordination',
+    label: 'การประสานทรัพยากร',
     status: 'CORE_LIVE_WITH_PLANNED_WORKFORCE',
     icon: Users,
     businessPath: '/files',
     projectSuffix: '/team',
     businessTabs: [
-      { id: 'rc.files', label: 'Files', legacyBusinessId: 'b.files', path: '/files' },
-      { id: 'rc.repositories', label: 'Repositories', legacyBusinessId: 'b.repositories', path: '/repositories' },
+      { id: 'rc.files', label: 'ไฟล์', legacyBusinessId: 'b.files', path: '/files' },
+      { id: 'rc.repositories', label: 'คลังซอร์สโค้ด', legacyBusinessId: 'b.repositories', path: '/repositories' },
     ],
     plannedBusinessTabs: [
       { id: 'rc.resources', label: 'Resources' },
@@ -122,7 +122,7 @@ export const PM_MODULES = [
   },
   {
     id: 'module.delivery-governance',
-    label: 'Delivery Governance',
+    label: 'ธรรมาภิบาลการส่งมอบ',
     status: 'PLANNED_MODULE',
     icon: Network,
     businessPath: null,
@@ -137,7 +137,7 @@ export const PM_MODULES = [
   },
   {
     id: 'module.agent-delivery',
-    label: 'Agent Delivery',
+    label: 'การส่งมอบด้วยเอเจนต์',
     status: 'PLANNED_MODULE',
     icon: Rocket,
     businessPath: null,

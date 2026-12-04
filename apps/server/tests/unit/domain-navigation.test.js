@@ -9,7 +9,7 @@ import { PM_MODULES } from '@/modules/project-manager/navigation'
 
 it('reserves Operations identity without exposing its standalone domain-bar slot', () => {
   expect(DOMAINS.find(domain => domain.key === 'operations')).toMatchObject({
-    label: 'Operations', soon: true,
+    label: 'ปฏิบัติการ', soon: true,
     sub: [{ label: 'ภาพรวม', path: '/operations' }],
   })
   expect(domainForPath('/operations').key).toBe('operations')
@@ -29,13 +29,13 @@ describe('Business domain navigation', () => {
     expect(projects.basePath).toBe('/projects')
     expect(projects.sub.map((item) => item.label)).toEqual([
       'ภาพรวม',
-      'All Work',
-      'Execution',
-      'Timeline',
-      'Dependencies',
-      'Milestones & Gates',
-      'Files',
-      'Repositories',
+      'งานทั้งหมด',
+      'การดำเนินงาน',
+      'ไทม์ไลน์',
+      'ความเชื่อมโยง',
+      'หมุดหมายและเกต',
+      'ไฟล์',
+      'คลังซอร์สโค้ด',
     ])
     expect(projects.sub).toHaveLength(8)
     expect(projects.sub[0].path).toBe('/projects')
@@ -96,13 +96,13 @@ describe('Business domain navigation', () => {
     expect(modules.projectManager.basePath).toBe('/projects')
     expect(modules.projectManager.nav.map((item) => item.label)).toEqual([
       'ภาพรวม',
-      'All Work',
-      'Execution',
-      'Timeline',
-      'Dependencies',
-      'Milestones & Gates',
-      'Files',
-      'Repositories',
+      'งานทั้งหมด',
+      'การดำเนินงาน',
+      'ไทม์ไลน์',
+      'ความเชื่อมโยง',
+      'หมุดหมายและเกต',
+      'ไฟล์',
+      'คลังซอร์สโค้ด',
     ])
     expect(modules.projectManager.nav.map((item) => item.path)).toEqual([
       '/projects', '/work', '/execution', '/timeline', '/dependencies',

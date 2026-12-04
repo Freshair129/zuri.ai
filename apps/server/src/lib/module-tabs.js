@@ -26,13 +26,13 @@ export const PROCUREMENT_TABS = [
   { key: 'purchase-orders', label: 'ใบสั่งซื้อ', path: '/procurement/purchase-orders' },
   // @req FR-164, FR-154 — supplier cost-sheet intake maps factory SKUs to Inventory Products.
   // @spec ZAI:PROPOSAL-SMARTGIFT-COST-QUOTE-ENGINE-20260913; TASK-ZAI-053
-  { key: 'cost-sheets', label: 'Cost Sheets', path: '/procurement/cost-sheets' },
-  { key: 'receipts', label: 'Goods Receipts', path: '/procurement/receipts' },
+  { key: 'cost-sheets', label: 'ใบต้นทุนซัพพลายเออร์', path: '/procurement/cost-sheets' },
+  { key: 'receipts', label: 'ใบรับสินค้า', path: '/procurement/receipts' },
 ]
 
 export const COMMERCE_TABS = [
   { key: 'dashboard', label: 'ภาพรวม', path: '/commerce' },
-  { key: 'orders', label: 'Orders', path: '/commerce/orders' },
-  { key: 'billing', label: 'Billing', path: '/commerce/invoices' },
+  { key: 'orders', label: 'คำสั่งซื้อ', path: '/commerce/orders' },
+  { key: 'billing', label: 'การเรียกเก็บเงิน', path: '/commerce/invoices' },
   { key: 'pos', label: 'POS', path: '/commerce/pos' },
 ]

@@ -92,7 +92,7 @@ describe('FR-166 / FR-163 commerce route and persistence contract', () => {
     const commerce = DOMAINS.find((domain) => domain.key === 'commerce')
     expect(commerce.soon).not.toBe(true)
     expect(commerce.sub[0]).toMatchObject({ label: 'ภาพรวม', path: '/commerce' })
-    expect(commerce.sub.find((item) => item.path === '/commerce/orders')).toMatchObject({ label: 'Orders' })
+    expect(commerce.sub.find((item) => item.path === '/commerce/orders')).toMatchObject({ label: 'คำสั่งซื้อ' })
     expect(domainForPath('/commerce/orders').key).toBe('commerce')
     expect(VIEWER_DOMAINS).toContain('commerce')
     expect(isDomainVisible('commerce', ['projects'])).toBe(false)

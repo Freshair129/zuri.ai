@@ -97,7 +97,7 @@ describe('SCM groups the supply-chain domains without becoming one', () => {
       const labels = sidebar.sub.map((item) => item.label)
       expect(new Set(labels).size, `duplicate sidebar labels: ${labels.join(', ')}`).toBe(labels.length)
       expect(labels).not.toContain('ภาพรวม')
-      expect(labels).toEqual(['สินค้าคงคลัง', 'สถานที่เก็บ', 'ใบสั่งงาน', 'สูตรการผลิต', 'การจองสินค้า', 'ตรวจนับสต็อก', 'ความสะอาดของ SKU', 'นำเข้าข้อมูล', 'คลังสินค้า', 'จัดซื้อ', 'ใบสั่งซื้อ', 'จัดการคำสั่งซื้อ', 'Orders', 'สูตรคำนวณราคา'])
+      expect(labels).toEqual(['สินค้าคงคลัง', 'สถานที่เก็บ', 'ใบสั่งงาน', 'สูตรการผลิต', 'การจองสินค้า', 'ตรวจนับสต็อก', 'ความสะอาดของ SKU', 'นำเข้าข้อมูล', 'คลังสินค้า', 'จัดซื้อ', 'ใบสั่งซื้อ', 'จัดการคำสั่งซื้อ', 'คำสั่งซื้อ', 'สูตรคำนวณราคา'])
     }
   })
 

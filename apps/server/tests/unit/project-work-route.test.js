@@ -1,6 +1,6 @@
 // @req FR-006, FR-012, FR-040, FR-068, FR-250, FR-251, FR-252 — Project Work owns one
-// seven-view local row; Project Management and Resource Coordination own their
-// own local tabs; Delivery Design owns read-only Domains and Features tabs; and
+// seven-view local row; Project Management and การประสานทรัพยากร own their
+// own local tabs; การออกแบบการส่งมอบ owns read-only Domains and Features tabs; and
 // Import is one shared Project action.
 // @spec SDD-019, SDD-039, ADR-012, ADR-028, ADR-096
 // @tested tests/unit/project-work-route.test.js
@@ -85,7 +85,7 @@ describe('Project Manager hierarchical navigation boundary', () => {
     expect(projectTabs).not.toContain("key: 'import'")
   })
 
-  it('keeps Project Management and Resource Coordination local ownership explicit', () => {
+  it('keeps Project Management and การประสานทรัพยากร local ownership explicit', () => {
     const projectManagement = PM_MODULES.find((module) => module.id === 'module.project-management')
     const resources = PM_MODULES.find((module) => module.id === 'module.resource-coordination')
     const deliveryDesign = PM_MODULES.find((module) => module.id === 'module.delivery-design')
@@ -139,7 +139,7 @@ describe('Project Manager hierarchical navigation boundary', () => {
     expect(planned.every((tab) => !tab.path)).toBe(true)
     expect(businessNav).toContain('aria-disabled="true"')
     expect(businessNav).toContain('data-local-surface-scope="BUSINESS"')
-    expect(businessNav).toContain('Planned')
+    expect(businessNav).toContain('วางแผนไว้')
     expect(businessNav).not.toMatch(/<a[^>]+href=[^>]+>[^<]*(Requirements|Risks|Resources)/)
   })
 

@@ -4,9 +4,9 @@ import { Building2, LayoutGrid } from 'lucide-react'
 // @spec SDD-018, ADR-011, ADR-076 — IDs and tenant isolation are unchanged.
 // @tested tests/unit/scope-view-context.test.js
 export const BASE_CONTEXT_LEVELS = [
-  { schema: 'portfolio', label: 'Group', fallback: 'Select group' },
+  { schema: 'portfolio', label: 'กลุ่ม', fallback: 'เลือกกลุ่ม' },
   { schema: 'tenant', label: 'องค์กร', fallback: 'เลือกองค์กร' },
-  { schema: 'business', label: 'Business', fallback: 'Select business' },
+  { schema: 'business', label: 'ธุรกิจ', fallback: 'เลือกธุรกิจ' },
 ]
 
 // Two lenses over the SAME scope entities (Portfolio → Business → Workspace → Project) —
@@ -43,10 +43,10 @@ export const SCOPE_VIEWS = {
     allLabel: 'ทุกธุรกิจ',
     addLabel: 'เพิ่มธุรกิจ',
     levels: [
-      { schema: 'portfolio', label: 'Group', placeholder: 'All groups', hero: true },
-      { schema: 'business', label: 'Business', placeholder: 'All businesses' },
-      { schema: 'workspace', label: 'Workspace', placeholder: 'All workspaces' },
-      { schema: 'project', label: 'Project', placeholder: 'Select project' },
+      { schema: 'portfolio', label: 'กลุ่ม', placeholder: 'ทุกกลุ่ม', hero: true },
+      { schema: 'business', label: 'ธุรกิจ', placeholder: 'ทุกธุรกิจ' },
+      { schema: 'workspace', label: 'พื้นที่ทำงาน', placeholder: 'ทุกพื้นที่ทำงาน' },
+      { schema: 'project', label: 'โปรเจกต์', placeholder: 'เลือกโปรเจกต์' },
     ],
   },
 }

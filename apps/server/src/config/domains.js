@@ -55,7 +55,7 @@ export const DOMAINS = [
     key: 'commerce', label: 'จัดการคำสั่งซื้อ', icon: ShoppingCart, basePath: '/commerce',
     sub: [
       { label: 'ภาพรวม', path: '/commerce', icon: LayoutDashboard },
-      { label: 'Orders', path: '/commerce/orders', icon: ClipboardCheck },
+      { label: 'คำสั่งซื้อ', path: '/commerce/orders', icon: ClipboardCheck },
       { label: 'สูตรคำนวณราคา', path: '/commerce/pricing-rules', icon: Calculator },
     ],
   },
@@ -90,19 +90,19 @@ export const DOMAINS = [
     key: 'growth', label: 'การตลาด', icon: Megaphone, soon: false,
     sub: [
       { label: 'ภาพรวม', path: '/growth', icon: LayoutDashboard, exact: true },
-      { label: 'Strategy', path: '/growth/strategy', icon: Target },
-      { label: 'Campaigns', path: '/growth/campaigns', icon: Megaphone },
+      { label: 'กลยุทธ์', path: '/growth/strategy', icon: Target },
+      { label: 'แคมเปญ', path: '/growth/campaigns', icon: Megaphone },
       // @req FR-157 — Content owns creative intent; Files/PM remain referenced owners.
-      { label: 'Content & Creative', path: '/growth/content', icon: FolderOpen },
+      { label: 'คอนเทนต์และงานสร้างสรรค์', path: '/growth/content', icon: FolderOpen },
       // @req FR-161 — Operations composes Marketing intake, approvals and
       // owner projections without opening a second work system.
-      { label: 'Operations', path: '/growth/operations', icon: ClipboardCheck },
+      { label: 'งานปฏิบัติการ', path: '/growth/operations', icon: ClipboardCheck },
     ],
   },
   {
     // Reserved for future scope; omit its standalone bar slot without removing
     // the registry identity used by grants and domain projections.
-    key: 'operations', label: 'Operations', icon: UtensilsCrossed, soon: true, hiddenFromDomainBar: true,
+    key: 'operations', label: 'ปฏิบัติการ', icon: UtensilsCrossed, soon: true, hiddenFromDomainBar: true,
     sub: [{ label: 'ภาพรวม', path: '/operations', icon: LayoutDashboard }],
   },
   {
@@ -111,7 +111,7 @@ export const DOMAINS = [
     key: 'people', label: 'ทีมงานและบุคลากร', icon: Users, soon: false,
     sub: [
       { label: 'ภาพรวม', path: '/people', icon: LayoutDashboard },
-      { label: 'People Directory', path: '/people/directory', icon: Users },
+      { label: 'รายชื่อบุคลากร', path: '/people/directory', icon: Users },
     ],
   },
   {
@@ -154,13 +154,13 @@ export const DOMAINS = [
       // reusing it one level down printed the domain's mark twice for two
       // different things.
       { label: 'ภาพรวม', path: '/projects', icon: LayoutDashboard },
-      { label: 'All Work', path: '/work', icon: ListChecks, group: 'All projects' },
-      { label: 'Execution', path: '/execution', icon: Rocket, group: 'All projects' },
-      { label: 'Timeline', path: '/timeline', icon: GanttChartSquare, group: 'All projects' },
-      { label: 'Dependencies', path: '/dependencies', icon: Network, group: 'All projects' },
-      { label: 'Milestones & Gates', path: '/milestones', icon: Flag, group: 'All projects' },
-      { label: 'Files', path: '/files', icon: FolderOpen, group: 'Business' },
-      { label: 'Repositories', path: '/repositories', icon: GitBranch, group: 'Business' },
+      { label: 'งานทั้งหมด', path: '/work', icon: ListChecks, group: 'ทุกโปรเจกต์' },
+      { label: 'การดำเนินงาน', path: '/execution', icon: Rocket, group: 'ทุกโปรเจกต์' },
+      { label: 'ไทม์ไลน์', path: '/timeline', icon: GanttChartSquare, group: 'ทุกโปรเจกต์' },
+      { label: 'ความเชื่อมโยง', path: '/dependencies', icon: Network, group: 'ทุกโปรเจกต์' },
+      { label: 'หมุดหมายและเกต', path: '/milestones', icon: Flag, group: 'ทุกโปรเจกต์' },
+      { label: 'ไฟล์', path: '/files', icon: FolderOpen, group: 'ธุรกิจ' },
+      { label: 'คลังซอร์สโค้ด', path: '/repositories', icon: GitBranch, group: 'ธุรกิจ' },
     ],
   },
   {
@@ -193,9 +193,9 @@ export const DOMAINS = [
       // and the graph would count each of their navigation tests as evidence for
       // the LINE OA requirement. The rename's own anchor is the connections page.
       { label: 'การเชื่อมต่อ & API key', path: '/line-oa/connections', icon: KeyRound },
-      { label: 'Templates', path: '/line-oa/templates', icon: Bookmark },
+      { label: 'เทมเพลต', path: '/line-oa/templates', icon: Bookmark },
       { label: 'ทีม', path: '/line-oa/team', icon: Users },
-      { label: 'Settings', path: '/line-oa/settings', icon: Settings },
+      { label: 'ตั้งค่า', path: '/line-oa/settings', icon: Settings },
     ],
   },
   {
@@ -291,9 +291,9 @@ export const DOMAINS = [
       // @tested tests/e2e/fr254-knowledge-console.spec.js
       { label: 'คอนโซลความรู้', path: '/knowledge/console', icon: FolderOpen },
       { label: 'เอกสาร', path: '/knowledge/documents', icon: FileText },
-      { label: 'Data Pipeline Map', path: '/knowledge/data-pipeline', icon: Workflow },
+      { label: 'แผนผังไปป์ไลน์ข้อมูล', path: '/knowledge/data-pipeline', icon: Workflow },
       // @req FR-236 — the review surface for LINE FAQ candidates (ADR-090 D6).
-      { label: 'LINE FAQ candidates', path: '/knowledge/candidates', icon: MessagesSquare },
+      { label: 'ตัวเลือก FAQ จาก LINE', path: '/knowledge/candidates', icon: MessagesSquare },
     ],
   },
   {
@@ -302,13 +302,13 @@ export const DOMAINS = [
       { label: 'ภาพรวม', path: '/settings', icon: LayoutDashboard },
       // @req FR-124 — an additional Platform sub-domain, deliberately not a new
       // top-level domain and not a replacement for the Dashboard slot above it.
-      { label: 'Product Readiness', path: '/platform/product-readiness', icon: Gauge },
-      { label: 'Users', path: '/platform/users', icon: Users },
-      { label: 'Integrations', path: '/platform/integrations', icon: PlugZap },
+      { label: 'ความพร้อมของผลิตภัณฑ์', path: '/platform/product-readiness', icon: Gauge },
+      { label: 'ผู้ใช้งาน', path: '/platform/users', icon: Users },
+      { label: 'การเชื่อมต่อระบบ', path: '/platform/integrations', icon: PlugZap },
       { label: 'SoT Pipeline', path: '/platform/sot-pipeline', icon: Workflow },
-      { label: 'Audit', path: '/audit', icon: ScrollText },
-      { label: 'Backup', path: '/backup', icon: DatabaseBackup },
-      { label: 'Settings', path: '/settings', icon: Settings },
+      { label: 'บันทึกตรวจสอบ', path: '/audit', icon: ScrollText },
+      { label: 'สำรองข้อมูล', path: '/backup', icon: DatabaseBackup },
+      { label: 'ตั้งค่า', path: '/settings', icon: Settings },
     ],
   },
 ]

@@ -66,20 +66,20 @@ async function stubDomainView(page, projectId, bodyOrResponse) {
 }
 
 test.describe('FR-251 Project Execution Domains', () => {
-  test('activates Delivery Design only in Project context and keeps Import reversible', async ({ page }, testInfo) => {
+  test('activates การออกแบบการส่งมอบ only in Project context and keeps Import reversible', async ({ page }, testInfo) => {
     const project = await openProject(page)
     const domainResponse = page.waitForResponse((response) => {
       return response.url().endsWith(`/api/projects/${project.id}/domain-view`) && response.request().method() === 'GET'
     })
 
-    await page.getByRole('link', { name: 'Delivery Design', exact: true }).click()
+    await page.getByRole('link', { name: 'การออกแบบการส่งมอบ', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}/domain-view$`))
     expect((await domainResponse).status()).toBe(200)
 
-    const projectSections = page.getByRole('navigation', { name: 'Delivery Design project sections' })
+    const projectSections = page.getByRole('navigation', { name: 'การออกแบบการส่งมอบ project sections' })
     await expect(projectSections).toBeVisible()
     await expect(projectSections.getByRole('link', { name: /Execution Domains/ })).toHaveAttribute('aria-current', 'page')
-    const planned = page.getByRole('group', { name: 'Delivery Design planned capabilities' })
+    const planned = page.getByRole('group', { name: 'การออกแบบการส่งมอบ planned capabilities' })
     await expect(planned).toBeVisible()
     for (const label of ['Requirements', 'Architecture', 'API', 'Docs & Decisions']) {
       await expect(planned.locator(`[data-local-surface-id="dd.${label === 'Docs & Decisions' ? 'docs-decisions' : label.toLowerCase()}"]`)).toContainText(label)
@@ -212,20 +212,20 @@ test.describe('FR-251 Project Execution Domains', () => {
       technicalOwnerIds: ['TD-OWNER-WITH-A-LONG-IDENTIFIER-FOR-MOBILE-WRAPPING-001', 'TD-SECOND-LONG-IDENTIFIER-002'],
     })]))
 
-    const toggle = page.getByRole('button', { name: 'Toggle Projects & Work navigation' })
+    const toggle = page.getByRole('button', { name: 'สลับเมนูโปรเจกต์และงาน' })
     await toggle.click()
-    const deliveryDesign = page.getByRole('link', { name: 'Delivery Design', exact: true })
+    const deliveryDesign = page.getByRole('link', { name: 'การออกแบบการส่งมอบ', exact: true })
     await deliveryDesign.focus()
     await expect(deliveryDesign).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}/domain-view$`))
     await expect(page.getByRole('heading', { name: 'Execution Domains', exact: true })).toBeVisible()
 
-    const projectSections = page.getByRole('navigation', { name: 'Delivery Design project sections' })
+    const projectSections = page.getByRole('navigation', { name: 'การออกแบบการส่งมอบ project sections' })
     const executionDomainsTab = projectSections.getByRole('link', { name: /Execution Domains/ })
     await executionDomainsTab.focus()
     await expect(executionDomainsTab).toBeFocused()
-    await expect(page.getByRole('group', { name: 'Delivery Design planned capabilities' })).toBeVisible()
+    await expect(page.getByRole('group', { name: 'การออกแบบการส่งมอบ planned capabilities' })).toBeVisible()
     await expect(page.getByTestId('project-domain-view')).toBeVisible()
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

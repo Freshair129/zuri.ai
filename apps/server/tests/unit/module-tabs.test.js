@@ -34,7 +34,7 @@ describe("ModuleTabs — the in-canvas view switcher", () => {
     expect(html).toContain('href="/procurement/cost-sheets"')
     expect(html).toContain('ภาพรวม')
     expect(html).toContain('ใบสั่งซื้อ')
-    expect(html).toContain('Cost Sheets')
+    expect(html).toContain('ใบต้นทุนซัพพลายเออร์')
   })
 
   it('marks the tab matching the current path active, via aria-current — not local state', () => {

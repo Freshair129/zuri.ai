@@ -136,7 +136,7 @@ test.describe('FR-080 Platform Integrations Business scope', () => {
       // existing ScopeContext mounted while its pathname effect requests a
       // fresh copy of the same authorized inventory.
       await page.goto('/settings')
-      await expect(page.getByRole('link', { name: 'Integrations', exact: true })).toBeVisible()
+      await expect(page.getByRole('link', { name: 'การเชื่อมต่อระบบ', exact: true })).toBeVisible()
 
     let resolveASeen
     let resolveBSeen
@@ -207,7 +207,7 @@ test.describe('FR-080 Platform Integrations Business scope', () => {
       const url = new URL(response.url())
       return response.request().method() === 'GET' && url.pathname === '/api/scope'
     })
-    await page.getByRole('link', { name: 'Integrations', exact: true }).click()
+    await page.getByRole('link', { name: 'การเชื่อมต่อระบบ', exact: true }).click()
     await expect(page).toHaveURL(/platform\/integrations/)
     await scopeRefreshSeen
     const businessSelect = page.getByLabel('Business', { exact: true })
@@ -254,7 +254,7 @@ test.describe('FR-080 Platform Integrations Business scope', () => {
       await page.getByRole('button', { name: new RegExp(`Open Business ${businessA.name}`) }).click()
       await expect(page).toHaveURL(/overview/)
       await page.goto('/settings')
-      await expect(page.getByRole('link', { name: 'Integrations', exact: true })).toBeVisible()
+      await expect(page.getByRole('link', { name: 'การเชื่อมต่อระบบ', exact: true })).toBeVisible()
 
       let resolveScopeRefreshSeen
       let resolveScopeRefreshSettled
@@ -291,7 +291,7 @@ test.describe('FR-080 Platform Integrations Business scope', () => {
         const url = new URL(response.url())
         return response.request().method() === 'GET' && url.pathname === '/api/scope'
       })
-      await page.getByRole('link', { name: 'Integrations', exact: true }).click()
+      await page.getByRole('link', { name: 'การเชื่อมต่อระบบ', exact: true }).click()
       await expect(page).toHaveURL(/platform\/integrations/)
       await scopeRefreshSeen
 

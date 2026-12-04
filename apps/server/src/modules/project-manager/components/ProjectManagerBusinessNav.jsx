@@ -38,7 +38,7 @@ export default function ProjectManagerBusinessNav() {
               data-local-surface-id={tab.id}
             >
               {tab.label}
-              <span className="rounded-full border border-[var(--border)] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide">Planned</span>
+              <span className="rounded-full border border-[var(--border)] px-1.5 py-0.5 text-[9px] font-bold tracking-wide">วางแผนไว้</span>
             </span>
           )
         }
@@ -63,12 +63,12 @@ export default function ProjectManagerBusinessNav() {
         <span
           key={tab.id}
           aria-disabled="true"
-          aria-label={`${tab.label} — Planned — not available yet`}
+          aria-label={`${tab.label} — วางแผนไว้ — ยังไม่เปิดใช้งาน`}
           className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-[var(--muted)] opacity-65"
           data-local-surface-id={tab.id}
         >
           {tab.label}
-          <span className="rounded-full border border-[var(--border)] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide">Planned — not available yet</span>
+          <span className="rounded-full border border-[var(--border)] px-1.5 py-0.5 text-[9px] font-bold tracking-wide">วางแผนไว้ — ยังไม่เปิดใช้งาน</span>
         </span>
       ))}
     </nav>

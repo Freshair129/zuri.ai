@@ -26,7 +26,7 @@ test('FR-166/FR-163 — an order is created, paid, verified and completed on the
   // Scoped to the sidebar (`<aside>`): FR-170's in-canvas tab bar repeats this
   // exact label too, so `exact: true` alone (which only rules out a substring
   // match against `Purchase Orders`, ADR-069) is no longer enough on its own.
-  await page.locator('aside').getByRole('link', { name: 'Orders', exact: true }).click()
+  await page.locator('aside').getByRole('link', { name: 'คำสั่งซื้อ', exact: true }).click()
   await expect(page).toHaveURL(/\/commerce\/orders$/)
   await expect(page.getByRole('heading', { name: 'ออเดอร์ (Orders)', exact: true })).toBeVisible()
 

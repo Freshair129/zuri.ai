@@ -27,9 +27,9 @@ describe('FR-214 Knowledge (GKS) slot', () => {
       // @req FR-254 — the Knowledge Console is a second surface in the same slot.
       ['คอนโซลความรู้', '/knowledge/console'],
       ['เอกสาร', '/knowledge/documents'],
-      ['Data Pipeline Map', '/knowledge/data-pipeline'],
+      ['แผนผังไปป์ไลน์ข้อมูล', '/knowledge/data-pipeline'],
       // @req FR-236 — the LINE FAQ candidate review surface (ADR-090 D6).
-      ['LINE FAQ candidates', '/knowledge/candidates'],
+      ['ตัวเลือก FAQ จาก LINE', '/knowledge/candidates'],
     ])
     expect(VIEWER_DOMAINS).toContain('knowledge')
     expect(domainForPath('/knowledge/data-pipeline').key).toBe('knowledge')

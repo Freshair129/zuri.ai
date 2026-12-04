@@ -48,13 +48,13 @@ export const modules = {
       // reader trust the wrong one. `LayoutDashboard` mirrors the registry too:
       // `BriefcaseBusiness` stays the Development *domain* mark above.
       { label: 'ภาพรวม', path: '/projects', icon: LayoutDashboard },
-      { label: 'All Work', path: '/work', icon: ListChecks },
-      { label: 'Execution', path: '/execution', icon: Rocket },
-      { label: 'Timeline', path: '/timeline', icon: GanttChartSquare },
-      { label: 'Dependencies', path: '/dependencies', icon: Network },
-      { label: 'Milestones & Gates', path: '/milestones', icon: Flag },
-      { label: 'Files', path: '/files', icon: FolderOpen },
-      { label: 'Repositories', path: '/repositories', icon: GitBranch },
+      { label: 'งานทั้งหมด', path: '/work', icon: ListChecks },
+      { label: 'การดำเนินงาน', path: '/execution', icon: Rocket },
+      { label: 'ไทม์ไลน์', path: '/timeline', icon: GanttChartSquare },
+      { label: 'ความเชื่อมโยง', path: '/dependencies', icon: Network },
+      { label: 'หมุดหมายและเกต', path: '/milestones', icon: Flag },
+      { label: 'ไฟล์', path: '/files', icon: FolderOpen },
+      { label: 'คลังซอร์สโค้ด', path: '/repositories', icon: GitBranch },
     ],
   },
 }
