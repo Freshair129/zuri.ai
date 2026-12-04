@@ -55,7 +55,9 @@ status: generated
 - [apps/server/src/config/modules.js](../../../apps/server/src/config/modules.js) — `implements` (`annotation`)
 - [apps/server/src/lib/business-shell-guard.js](../../../apps/server/src/lib/business-shell-guard.js) — `implements` (`annotation`)
 - [apps/server/src/modules/business/application/business-home-read-model.js](../../../apps/server/src/modules/business/application/business-home-read-model.js) — `implements` (`annotation`)
+- [apps/server/src/modules/business/application/first-run-checklist.js](../../../apps/server/src/modules/business/application/first-run-checklist.js) — `implements` (`annotation`)
 - [apps/server/src/modules/project-manager/application/project-service.js](../../../apps/server/src/modules/project-manager/application/project-service.js) — `implements` (`annotation`)
+- [apps/server/src/modules/project-manager/components/FirstRunChecklistCard.jsx](../../../apps/server/src/modules/project-manager/components/FirstRunChecklistCard.jsx) — `implements` (`annotation`)
 
 ### Test paths — graph bindings
 
@@ -77,6 +79,7 @@ status: generated
 - [apps/server/tests/unit/business-shell-guard.test.js](../../../apps/server/tests/unit/business-shell-guard.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/crm-group-navigation.test.js](../../../apps/server/tests/unit/crm-group-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/domain-navigation.test.js](../../../apps/server/tests/unit/domain-navigation.test.js) — `verifies` (`test-reference`)
+- [apps/server/tests/unit/first-run-checklist.test.js](../../../apps/server/tests/unit/first-run-checklist.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/fr045-api-ui-contract.test.js](../../../apps/server/tests/unit/fr045-api-ui-contract.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/fr059-strategy-edit-ui.test.js](../../../apps/server/tests/unit/fr059-strategy-edit-ui.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/fr060-business-home-read-model.test.js](../../../apps/server/tests/unit/fr060-business-home-read-model.test.js) — `verifies` (`test-reference`)

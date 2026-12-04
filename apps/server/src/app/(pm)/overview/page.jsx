@@ -29,6 +29,8 @@ import { modeLabelTh, domainLabelTh } from '@/lib/presentation/labels-th'
 import { formatDateTh, formatNumberTh } from '@/lib/presentation/format-th'
 import { useScope } from '@/context/ScopeContext'
 import { useFetch, LoadingCard } from '@/modules/project-manager/components/useApi'
+import FirstRunChecklistCard from '@/modules/project-manager/components/FirstRunChecklistCard'
+import { buildFirstRunChecklist } from '@/modules/business/application/first-run-checklist'
 import BusinessKpiScorecard from '@/modules/project-manager/components/BusinessKpiScorecard'
 import BusinessWigExecution from '@/modules/project-manager/components/BusinessWigExecution'
 import { RoadmapModal, GoalModal, LinkProjectModal, KeyResultModal, CheckInModal } from '@/modules/project-manager/components/StrategyEditModals'
@@ -418,6 +420,18 @@ function BusinessOverview({ scope }) {
     [businessId],
   )
 
+  // First-run checklist inputs: cheap existing GET reads. A failed read (e.g. a
+  // viewer without the inventory/line-oa domain) leaves the count undefined and
+  // buildFirstRunChecklist omits that step.
+  const products = useFetch(
+    businessId ? `/api/inventory/products?businessId=${encodeURIComponent(businessId)}` : null,
+    [businessId],
+  )
+  const lineAccounts = useFetch(
+    businessId ? `/api/line-oa/accounts?businessId=${encodeURIComponent(businessId)}` : null,
+    [businessId],
+  )
+
   const workstreamCount = (projects || []).reduce((s, p) => s + (p.workstreams?.length || 0), 0)
   const openGates = (projects || []).reduce((s, p) => s + (p.gates || []).filter((g) => g.required && !['PASSED', 'WAIVED'].includes(g.status)).length, 0)
   const milestonesDone = (projects || []).reduce((s, p) => s + (p.milestones || []).filter((m) => m.status === 'DONE').length, 0)
@@ -427,6 +441,14 @@ function BusinessOverview({ scope }) {
     projects: projects || [],
     strategy: strategy.data,
     domains: DOMAINS,
+    peopleCount: Array.isArray(people.data) ? people.data.length : people.data?.people?.length,
+  })
+
+  const arrayLength = (r) => (!r.error && Array.isArray(r.data) ? r.data.length : undefined)
+  const firstRun = buildFirstRunChecklist({
+    projectCount: projects ? projects.length : undefined,
+    productCount: arrayLength(products),
+    lineAccountCount: arrayLength(lineAccounts),
     peopleCount: Array.isArray(people.data) ? people.data.length : people.data?.people?.length,
   })
 
@@ -441,6 +463,7 @@ function BusinessOverview({ scope }) {
       {error && <ErrorState detail={error} retry={reload} />}
       {!loading && !error && (
         <>
+          <FirstRunChecklistCard checklist={firstRun} />
           <BriefingCard briefing={home.briefing} />
           <div className="mb-4 grid grid-cols-4 gap-3 max-md:grid-cols-2">
             <Kpi label="โปรเจกต์ที่กำลังดำเนินการ" value={(projects || []).filter((p) => p.status === 'ACTIVE').length} meta={`ทั้งหมด ${(projects || []).length} โปรเจกต์ในธุรกิจนี้`} />
