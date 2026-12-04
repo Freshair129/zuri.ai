@@ -156,3 +156,29 @@ export const modeFlowTh = (mode) => MODE_FLOW_TH[mode] || ''
 export const domainLabelTh = (key, fallback) => DOMAIN_LABELS_TH[key] ?? fallback ?? String(key ?? '')
 export const perspectiveLabelTh = (perspective) => labelFrom(PERSPECTIVE_LABELS_TH, perspective)
 export const sessionStepLabelTh = (step) => SESSION_STEP_LABELS_TH[step] ?? String(step ?? '')
+
+// People / Employment display names. Stored enum values never change.
+export const EMPLOYMENT_TYPE_LABELS_TH = Object.freeze({
+  EMPLOYEE: 'พนักงานประจำ',
+  CONTRACTOR: 'ผู้รับจ้าง',
+  INTERN: 'นักศึกษาฝึกงาน',
+  OWNER_OPERATOR: 'เจ้าของกิจการ',
+})
+
+export const EMPLOYMENT_STATUS_LABELS_TH = Object.freeze({
+  ACTIVE: 'ทำงานอยู่',
+  ON_LEAVE: 'ลาพัก',
+  ENDED: 'สิ้นสุดแล้ว',
+})
+
+export const ROLE_LABELS_TH = Object.freeze({
+  OWNER: 'เจ้าของ',
+  ADMIN: 'ผู้ดูแล',
+  MANAGER: 'ผู้จัดการ',
+  MEMBER: 'สมาชิก',
+  VIEWER: 'ผู้ดูข้อมูล',
+})
+
+export const employmentTypeLabelTh = (type) => labelFrom(EMPLOYMENT_TYPE_LABELS_TH, type)
+export const employmentStatusLabelTh = (status) => labelFrom(EMPLOYMENT_STATUS_LABELS_TH, status)
+export const roleLabelTh = (role) => ROLE_LABELS_TH[role] ?? String(role ?? '')

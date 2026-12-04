@@ -34,6 +34,8 @@ import { EXECUTION_NAV } from '@/config/modules'
 import { domainsForBusiness } from '@/modules/identity/viewer-domains'
 import { useScope } from '@/context/ScopeContext'
 import { useFetch } from '@/modules/project-manager/components/useApi'
+import { modeLabelTh } from '@/lib/presentation/labels-th'
+import { MODE_SLUGS } from '@/lib/validation/enums'
 
 // Resource lists that are not domain capabilities and so are not in `DOMAINS`,
 // each tagged with the domain the route guard will actually evaluate for it.
@@ -44,9 +46,11 @@ import { useFetch } from '@/modules/project-manager/components/useApi'
 // `domainForPath('/workspaces')` falls through to `projects`, and `/profile` is
 // special-cased to `platform` by `business-shell-guard.js` — mirrored here so
 // search never offers a route the guard is about to refuse.
+const KIND_LABELS_TH = { Route: 'เมนู', Execution: 'รูปแบบการทำงาน', Project: 'โปรเจกต์', Space: 'พื้นที่ทำงาน' }
+
 const RESOURCE_ROUTES = [
-  { label: 'Workspaces', path: '/workspaces', domainKey: 'projects' },
-  { label: 'My Profile', path: '/profile', domainKey: 'platform' },
+  { label: 'พื้นที่ทำงาน', path: '/workspaces', domainKey: 'projects' },
+  { label: 'โปรไฟล์ของฉัน', path: '/profile', domainKey: 'platform' },
 ]
 
 /**
@@ -88,7 +92,7 @@ export default function CommandPalette({ open, onClose }) {
     const routes = buildRouteEntries(granted)
     const execs = EXECUTION_NAV.map((e) => ({
       kind: 'Execution',
-      label: `${e.label} view`,
+      label: `มุมมอง${modeLabelTh(MODE_SLUGS[e.slug])}`,
       path: `/execution/${e.slug}`,
     }))
     // Search stays inside the active business scope (FR-020).
@@ -145,7 +149,7 @@ export default function CommandPalette({ open, onClose }) {
           <input
             ref={inputRef}
             className="flex-1 text-sm outline-none"
-            placeholder="Search routes, projects, spaces…"
+            placeholder="ค้นหาเมนู โปรเจกต์ พื้นที่ทำงาน…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
@@ -173,7 +177,7 @@ export default function CommandPalette({ open, onClose }) {
               onClick={() => go(r)}
             >
               <span className="truncate font-semibold">{r.label}</span>
-              <span className="pill pill-planned ml-2">{r.kind}</span>
+              <span className="pill pill-planned ml-2">{KIND_LABELS_TH[r.kind] ?? r.kind}</span>
             </button>
           ))}
         </div>

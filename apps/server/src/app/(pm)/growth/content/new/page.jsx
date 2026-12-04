@@ -33,7 +33,7 @@ export default function NewMarketingContentPage() {
     try {
       const result = await api(CONTENT_API_PATH, { method: 'POST', body: { businessId, title, payload } })
       const created = result?.brief || result?.contentBrief || result
-      if (!created?.id) throw new Error('Creative brief creation did not return an identity.')
+      if (!created?.id) throw new Error('สร้างบรีฟแล้วแต่ไม่ได้รหัสบรีฟกลับมา')
       router.replace(contentBriefPagePath(created.id))
     } catch (requestError) {
       setError(requestError.message)
@@ -43,9 +43,9 @@ export default function NewMarketingContentPage() {
   }
 
   return <main className="mx-auto max-w-6xl p-5 max-md:p-3">
-    <PageHeader eyebrow="MARKETING / CONTENT & CREATIVE" title="New creative brief" subtitle="Capture intent, evidence and owner references before production begins." actions={<Link href="/growth/content?tab=briefs" className="btn">Back to briefs</Link>} />
+    <PageHeader eyebrow="การตลาด / คอนเทนต์และงานสร้างสรรค์" title="สร้างบรีฟงานสร้างสรรค์ใหม่" subtitle="บันทึกเจตนา หลักฐาน และข้อมูลอ้างอิงจากเจ้าของข้อมูล ก่อนเริ่มงานผลิต" actions={<Link href="/growth/content?tab=briefs" className="btn">กลับไปรายการบรีฟ</Link>} />
     <MarketingDataState loading={capability.loading} error={capability.error} retry={capability.reload}>
-      {!canWrite ? <InlineNotice>Creating a Content brief requires Business owner access.</InlineNotice> : <ContentBriefForm businessId={businessId} busy={busy} onSubmit={create} onCancel={() => router.replace('/growth/content?tab=briefs')} />}
+      {!canWrite ? <InlineNotice>การสร้างบรีฟคอนเทนต์ต้องมีสิทธิ์เจ้าของธุรกิจ</InlineNotice> : <ContentBriefForm businessId={businessId} busy={busy} onSubmit={create} onCancel={() => router.replace('/growth/content?tab=briefs')} />}
       {error && <div className="mt-3"><InlineNotice tone="error">{error}</InlineNotice></div>}
     </MarketingDataState>
   </main>

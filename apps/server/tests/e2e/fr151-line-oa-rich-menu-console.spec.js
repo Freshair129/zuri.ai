@@ -59,7 +59,7 @@ test('authoring a rich menu persists it and freezing waits on the image the serv
   await expect(page.getByRole('heading', { name: tag })).toBeVisible()
 
   await page.goto('/line-oa/rich-menus')
-  await expect(page.getByRole('heading', { name: 'Rich Menu' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'ริชเมนู' })).toBeVisible()
   await expect(page.getByLabel('บัญชี LINE OA', { exact: true })).toBeVisible()
   await expect(page.getByText('ยังไม่มีเมนูสำหรับบัญชีนี้', { exact: true })).toBeVisible()
 

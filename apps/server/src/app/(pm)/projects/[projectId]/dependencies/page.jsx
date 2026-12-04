@@ -19,10 +19,10 @@ export default function ProjectDependenciesPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Project Work"
-        title="Dependency Map"
-        subtitle="See the dependency edges whose endpoints belong to this project."
-        actions={<Link className="btn" href="/dependencies" aria-label="Open the dependency register across all projects">All projects</Link>}
+        eyebrow="งานโปรเจกต์"
+        title="แผนผังความเชื่อมโยง"
+        subtitle="ดูความเชื่อมโยงที่ต้นทางและปลายทางอยู่ในโปรเจกต์นี้"
+        actions={<Link className="btn" href="/dependencies" aria-label="เปิดทะเบียนความเชื่อมโยงของทุกโปรเจกต์">ทุกโปรเจกต์</Link>}
       />
       <WorkViewTabs projectId={projectId} />
 

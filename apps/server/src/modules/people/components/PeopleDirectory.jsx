@@ -20,6 +20,7 @@ import { api, LoadingCard, useFetch } from '@/modules/project-manager/components
 // hand-copied list is a preflight CRITICAL precisely because it drifts from
 // the validator silently (CLAUDE.md).
 import { EMPLOYMENT_TYPES } from '@/lib/validation/enums'
+import { employmentTypeLabelTh, employmentStatusLabelTh, roleLabelTh } from '@/lib/presentation/labels-th'
 
 export default function PeopleDirectory({ directoryOnly = false }) {
   const scope = useScope()
@@ -93,31 +94,31 @@ export default function PeopleDirectory({ directoryOnly = false }) {
   return (
     <div>
       <PageHeader
-        eyebrow="HR / People"
-        title={directoryOnly ? 'People Directory' : `${scope.shell.activeBusiness?.name || 'Business'} People`}
-        subtitle="Members with access to this Business and their separate employment records."
+        eyebrow="ทีมงาน"
+        title={directoryOnly ? 'รายชื่อทีมงาน' : `${scope.shell.activeBusiness?.name || 'ธุรกิจ'} · ทีมงาน`}
+        subtitle="สมาชิกที่เข้าถึงธุรกิจนี้ได้ และข้อมูลการจ้างงานซึ่งแยกต่างหาก"
       />
       {loading && <LoadingCard />}
       {error && <ErrorState detail={error} retry={reload} />}
       {!loading && !error && data && (
         <>
           <div className="mb-4 grid grid-cols-4 gap-3 max-md:grid-cols-2">
-            <Kpi label="Employment" value={data.summary.peopleCount} meta="employment records in this Business" />
-            <Kpi label="Active" value={data.summary.activeCount} meta="currently working" />
-            <Kpi label="On leave" value={data.summary.onLeaveCount} meta="temporarily away" />
+            <Kpi label="การจ้างงาน" value={data.summary.peopleCount} meta="รายการจ้างงานในธุรกิจนี้" />
+            <Kpi label="ทำงานอยู่" value={data.summary.activeCount} meta="กำลังทำงาน" />
+            <Kpi label="ลาพัก" value={data.summary.onLeaveCount} meta="หยุดชั่วคราว" />
             <Kpi
-              label="Members with access"
+              label="สมาชิกที่เข้าถึงได้"
               value={data.summary.accessMemberCount}
-              meta="via organization or Business membership"
+              meta="ผ่านสิทธิ์ขององค์กรหรือของธุรกิจ"
             />
           </div>
 
             <Card>
-              <SectionTitle caption="Members with organization-wide access or access to this Business. Employment can be added separately when needed.">
-                Members with access ({data.summary.accessMemberCount})
+              <SectionTitle caption="สมาชิกที่มีสิทธิ์ทั้งองค์กรหรือเฉพาะธุรกิจนี้ เพิ่มข้อมูลการจ้างงานแยกได้เมื่อจำเป็น">
+                สมาชิกที่เข้าถึงได้ ({data.summary.accessMemberCount})
               </SectionTitle>
               {data.accessMembers.length === 0 ? (
-                <EmptyState title="No members with access" hint="Members granted access to this Business or its organization will appear here." />
+                <EmptyState title="ยังไม่มีสมาชิกที่เข้าถึงได้" hint="สมาชิกที่ได้รับสิทธิ์ในธุรกิจนี้หรือองค์กรจะแสดงที่นี่" />
               ) : <ul className="divide-y divide-[var(--border)]">
                 {data.accessMembers.map(({ person, hasOpenEmployment, employmentStatus, grants }) => (
                   <li key={person.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
@@ -126,26 +127,26 @@ export default function PeopleDirectory({ directoryOnly = false }) {
                       <span className="block text-muted">{person.email || person.code}</span>
                     </span>
                     <span className="flex items-center gap-3 text-xs">
-                      <span className="text-muted">{hasOpenEmployment ? `Employment: ${employmentStatus}` : 'No open Employment'}</span>
+                      <span className="text-muted">{hasOpenEmployment ? `การจ้างงาน: ${employmentStatusLabelTh(employmentStatus)}` : 'ยังไม่มีการจ้างงาน'}</span>
                       {!hasOpenEmployment && data.canManageEmployment && (
                         <button
                           type="button"
                           disabled={busy}
                           className="btn btn-ghost text-xs"
-                          aria-label={`Add Employment for ${person.displayName}`}
+                          aria-label={`เพิ่มการจ้างงานให้ ${person.displayName}`}
                           onClick={() => setDraft({ personId: person.id, displayName: person.displayName, employmentType: 'EMPLOYEE', title: '', employeeNo: '' })}
                         >
-                          <UserPlus size={12} aria-hidden /> Add Employment
+                          <UserPlus size={12} aria-hidden /> เพิ่มการจ้างงาน
                         </button>
                       )}
                       {grants.some((grant) => grant.canRemove) && (
                         <button type="button" disabled={busy} className="btn btn-ghost text-xs"
-                          aria-label={`Remove access for ${person.displayName}`}
+                          aria-label={`ถอนสิทธิ์ของ ${person.displayName}`}
                           onClick={() => {
                             setActionError(null)
                             setRemoval({ kind: 'membership', displayName: person.displayName, grants, grantId: grants.find((grant) => grant.canRemove).id, reason: '' })
                           }}>
-                          Remove
+                          นำออก
                         </button>
                       )}
                     </span>
@@ -157,8 +158,8 @@ export default function PeopleDirectory({ directoryOnly = false }) {
           {actionError && <ErrorState detail={actionError} retry={() => setActionError(null)} />}
 
           <Card>
-            <SectionTitle caption="Open employment records. Removed records are retained in history. Changes here do not change a member's system access.">
-              Employment
+            <SectionTitle caption="รายการจ้างงานที่เปิดอยู่ รายการที่นำออกจะเก็บไว้ในประวัติ การแก้ไขที่นี่ไม่เปลี่ยนสิทธิ์เข้าระบบของสมาชิก">
+              การจ้างงาน
             </SectionTitle>
             {data.summary.endedCount > 0 && (
               <label className="mb-3 flex items-center gap-2 text-xs">
@@ -180,13 +181,13 @@ export default function PeopleDirectory({ directoryOnly = false }) {
                 <table className="w-full min-w-[820px] text-left text-xs">
                   <thead className="border-b border-[var(--border)] text-[10px] uppercase tracking-wide text-muted">
                     <tr>
-                      <th className="px-2 py-2">Person</th>
-                      <th className="px-2 py-2">Title</th>
-                      <th className="px-2 py-2">Type</th>
-                      <th className="px-2 py-2">Status</th>
-                      <th className="px-2 py-2">Branch</th>
-                      <th className="px-2 py-2">System access</th>
-                      <th className="px-2 py-2">Employment</th>
+                      <th className="px-2 py-2">บุคคล</th>
+                      <th className="px-2 py-2">ตำแหน่ง</th>
+                      <th className="px-2 py-2">ประเภท</th>
+                      <th className="px-2 py-2">สถานะ</th>
+                      <th className="px-2 py-2">สาขา</th>
+                      <th className="px-2 py-2">สิทธิ์เข้าระบบ</th>
+                      <th className="px-2 py-2">การจ้างงาน</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -204,37 +205,37 @@ export default function PeopleDirectory({ directoryOnly = false }) {
                           </div>
                         </td>
                         <td className="px-2 py-3">{entry.title || '—'}</td>
-                        <td className="px-2 py-3">{entry.employmentType}</td>
-                        <td className="px-2 py-3"><span className="pill pill-planned">{entry.status}</span></td>
+                        <td className="px-2 py-3">{employmentTypeLabelTh(entry.employmentType)}</td>
+                        <td className="px-2 py-3"><span className="pill pill-planned">{employmentStatusLabelTh(entry.status)}</span></td>
                         <td className="px-2 py-3">{entry.branch?.name || '—'}</td>
-                        <td className="px-2 py-3">{entry.hasSystemAccess ? 'Yes' : 'No'}</td>
+                        <td className="px-2 py-3">{entry.hasSystemAccess ? 'มี' : 'ไม่มี'}</td>
                         <td className="px-2 py-3">
                           {entry.status === 'ENDED' ? (
                             // Terminal on purpose: a re-hire is a new row, not a
                             // reopened one (ADR-078 D1).
-                            <span className="text-muted">ended</span>
+                            <span className="text-muted">สิ้นสุดแล้ว</span>
                           ) : (
                             <span className="flex gap-1">
                               {data.canManageEmployment && (entry.status === 'ACTIVE' ? (
                                 <button type="button" disabled={busy} className="btn btn-ghost text-[11px]" onClick={() => transition(entry.employmentId, 'on_leave')}>
-                                  On leave
+                                  ลาพัก
                                 </button>
                               ) : (
                                 <button type="button" disabled={busy} className="btn btn-ghost text-[11px]" onClick={() => transition(entry.employmentId, 'reinstate')}>
-                                  Reinstate
+                                  กลับมาทำงาน
                                 </button>
                               ))}
                               {data.canRemoveEmployment && <button
                                 type="button"
                                 disabled={busy}
                                 className="btn btn-ghost text-[11px]"
-                                aria-label={`Remove Employment for ${entry.person.displayName}`}
+                                aria-label={`นำการจ้างงานของ ${entry.person.displayName} ออก`}
                                 onClick={() => {
                                   setActionError(null)
                                   setRemoval({ kind: 'employment', employmentId: entry.employmentId, displayName: entry.person.displayName, reason: '' })
                                 }}
                               >
-                                Remove
+                                นำออก
                               </button>}
                             </span>
                           )}
@@ -246,42 +247,42 @@ export default function PeopleDirectory({ directoryOnly = false }) {
               </div>
             )}
           </Card>
-          <p className="mt-3 flex items-center gap-1 text-[10px] text-muted"><Users size={12} aria-hidden /> Project Team is a separate Project-local view.</p>
+          <p className="mt-3 flex items-center gap-1 text-[10px] text-muted"><Users size={12} aria-hidden /> ทีมโปรเจกต์เป็นมุมมองแยกต่างหากในแต่ละโปรเจกต์</p>
 
-          <Modal open={Boolean(removal)} title={removal?.kind === 'membership' ? 'Remove member access' : 'Remove Employment'} onClose={() => { if (!busy) setRemoval(null) }}>
+          <Modal open={Boolean(removal)} title={removal?.kind === 'membership' ? 'ถอนสิทธิ์สมาชิก' : 'นำการจ้างงานออก'} onClose={() => { if (!busy) setRemoval(null) }}>
             {removal && <form onSubmit={(event) => { event.preventDefault(); remove() }}>
               <p className="mb-3 text-sm font-bold">{removal.displayName}</p>
               {removal.kind === 'membership' ? <>
-                <Field label="Access grant">
-                  <select aria-label="Access grant" className="input" value={removal.grantId} disabled={busy}
+                <Field label="สิทธิ์ที่ให้ไว้">
+                  <select aria-label="สิทธิ์ที่ให้ไว้" className="input" value={removal.grantId} disabled={busy}
                     onChange={(event) => setRemoval({ ...removal, grantId: event.target.value })}>
                     {removal.grants.map((grant) => <option key={grant.id} value={grant.id} disabled={!grant.canRemove}>
-                      {grant.scopeType === 'TENANT' ? 'Organization — all businesses' : 'This Business'} · {grant.role}{!grant.canRemove ? ' (organization owner required)' : ''}
+                      {grant.scopeType === 'TENANT' ? 'องค์กร — ทุกธุรกิจ' : 'ธุรกิจนี้'} · {roleLabelTh(grant.role)}{!grant.canRemove ? ' (ต้องเป็นเจ้าขององค์กร)' : ''}
                     </option>)}
                   </select>
                 </Field>
                 <p className="mb-3 text-xs text-muted">
                   {removal.grants.find((grant) => grant.id === removal.grantId)?.scopeType === 'TENANT'
-                    ? 'This withdraws the selected organization-wide membership across all businesses in this organization.'
-                    : 'This withdraws the selected membership for this Business.'}
-                  {' '}Dependent access roles are also withdrawn. Other memberships or platform grants may still provide access. Employment stays unchanged.
+                    ? 'การถอนนี้จะยกเลิกสิทธิ์ระดับองค์กรที่เลือก ซึ่งมีผลกับทุกธุรกิจในองค์กรนี้'
+                    : 'การถอนนี้จะยกเลิกสิทธิ์ที่เลือกเฉพาะธุรกิจนี้'}
+                  {' '}บทบาทที่ต่อเนื่องกันจะถูกถอนด้วย สิทธิ์อื่นหรือสิทธิ์ของแพลตฟอร์มอาจยังให้เข้าถึงได้ ข้อมูลการจ้างงานไม่เปลี่ยน
                 </p>
               </> : <p className="mb-3 text-xs text-muted">
-                This ends the Employment and moves it to history. Membership and system access stay unchanged. A later re-hire creates a new record.
+                การจ้างงานจะสิ้นสุดและย้ายไปประวัติ สิทธิ์สมาชิกและสิทธิ์เข้าระบบไม่เปลี่ยน หากจ้างใหม่จะสร้างรายการใหม่
               </p>}
-              <Field label="Reason">
+              <Field label="เหตุผล">
                 <textarea className="input" required maxLength={500} disabled={busy} value={removal.reason}
                   onChange={(event) => setRemoval({ ...removal, reason: event.target.value })} />
               </Field>
               {actionError && <ErrorState detail={actionError} retry={() => setActionError(null)} />}
               <div className="mt-4 flex justify-end gap-2">
-                <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => setRemoval(null)}>Cancel</button>
-                <button type="submit" className="btn btn-primary" disabled={busy || !removal.reason.trim()}>{busy ? 'Removing…' : 'Confirm Remove'}</button>
+                <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => setRemoval(null)}>ยกเลิก</button>
+                <button type="submit" className="btn btn-primary" disabled={busy || !removal.reason.trim()}>{busy ? 'กำลังนำออก…' : 'ยืนยันนำออก'}</button>
               </div>
             </form>}
           </Modal>
 
-          <Modal open={Boolean(draft)} title="New employment record" onClose={() => setDraft(null)}>
+          <Modal open={Boolean(draft)} title="เพิ่มรายการจ้างงาน" onClose={() => setDraft(null)}>
             {draft && (
               <form
                 onSubmit={(event) => {
@@ -290,25 +291,25 @@ export default function PeopleDirectory({ directoryOnly = false }) {
                 }}
               >
                 <p className="mb-3 text-xs text-muted">
-                  Creating an employment record for <b>{draft.displayName}</b>. This records that they work
-                  here; it grants no access of its own, and changes nothing about the Membership they already hold.
+                  สร้างรายการจ้างงานให้ <b>{draft.displayName}</b> เพื่อบันทึกว่าทำงานที่นี่
+                  ไม่ได้ให้สิทธิ์เข้าระบบ และไม่เปลี่ยนสิทธิ์สมาชิกที่มีอยู่
                 </p>
-                <Field label="Title">
+                <Field label="ตำแหน่ง">
                   <input className="input" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} placeholder="เช่น ผู้จัดการร้าน" />
                 </Field>
-                <Field label="Employee number" hint="Optional. The HR identifier this Business already uses.">
+                <Field label="รหัสพนักงาน" hint="ไม่บังคับ ใช้รหัสที่ธุรกิจนี้ใช้อยู่แล้ว">
                   <input className="input" value={draft.employeeNo} onChange={(e) => setDraft({ ...draft, employeeNo: e.target.value })} />
                 </Field>
-                <Field label="Employment type">
+                <Field label="ประเภทการจ้างงาน">
                   <select className="input" value={draft.employmentType} onChange={(e) => setDraft({ ...draft, employmentType: e.target.value })}>
                     {EMPLOYMENT_TYPES.map((type) => (
-                      <option key={type} value={type}>{type}</option>
+                      <option key={type} value={type}>{employmentTypeLabelTh(type)}</option>
                     ))}
                   </select>
                 </Field>
                 <div className="mt-4 flex justify-end gap-2">
-                  <button type="button" className="btn btn-ghost" onClick={() => setDraft(null)}>Cancel</button>
-                  <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Create record'}</button>
+                  <button type="button" className="btn btn-ghost" onClick={() => setDraft(null)}>ยกเลิก</button>
+                  <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'กำลังบันทึก…' : 'สร้างรายการ'}</button>
                 </div>
               </form>
             )}

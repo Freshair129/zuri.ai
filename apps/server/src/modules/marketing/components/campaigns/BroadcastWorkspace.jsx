@@ -6,9 +6,10 @@
 // @tested tests/e2e/marketing-p5.spec.js
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Card, PageHeader, StatusPill } from '@/components/ui'
+import { Card, PageHeader } from '@/components/ui'
 import { api } from '@/modules/project-manager/components/useApi'
 import { ScopeNotice } from '../MarketingState'
+import { PhasePill } from '../PhasePill'
 import { broadcastPayloadTemplate } from '../marketing-broadcast-client-contract'
 
 const CRITERIA_HASH = '40a2ec2eb918a1ac9ba76e6a0f811b8b3e38eec32f0fe654388123122b780268'
@@ -73,7 +74,7 @@ export default function BroadcastWorkspace({ businessId }) {
     try {
       const result = await api(`/api/growth/broadcast-intents/${encodeURIComponent(id)}?businessId=${encodeURIComponent(businessId)}`)
       if (!alive.current || generation !== detailGeneration.current) return
-      if (result.businessId !== businessId) throw new Error('รายการไม่ตรงกับ Business ที่เลือก')
+      if (result.businessId !== businessId) throw new Error('รายการไม่ตรงกับธุรกิจที่เลือก')
       setDetail(result); setEditing(false)
     } catch (requestError) {
       if (alive.current && generation === detailGeneration.current) setError(requestError.message)
@@ -119,7 +120,7 @@ export default function BroadcastWorkspace({ businessId }) {
   }
 
   return <main className="mx-auto max-w-6xl p-5 max-md:p-3">
-    <PageHeader eyebrow="MARKETING" title="Broadcast planning" subtitle="วางแผนจากเนื้อหาจริงเพื่อทบทวน · Dispatch is unavailable" />
+    <PageHeader eyebrow="การตลาด" title="วางแผนบรอดแคสต์" subtitle="วางแผนจากเนื้อหาจริงเพื่อทบทวน · ยังไม่เปิดให้ส่งจริง" />
     <p className="mb-4 text-sm text-muted">ยังไม่เปิดการส่ง LINE การคัดผู้รับ และการตรวจความยินยอม ณ เวลาส่ง</p>
     {error && <p role="alert" className="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
     {message && <p role="status" className="mb-3 rounded-lg bg-green-50 p-3 text-sm text-green-800">{message}</p>}
@@ -132,12 +133,12 @@ export default function BroadcastWorkspace({ businessId }) {
         <label className="text-sm">บัญชี LINE OA<select aria-label="บัญชี LINE OA" value={accountId} disabled={locked || !catalog?.accounts} onChange={event => setAccountId(event.target.value)} className={inputClass}><option value="">ยังไม่เลือกบัญชี</option>{accounts.filter(row => row.status !== 'ARCHIVED').map(row => <option key={row.id} value={row.id}>{row.displayName} · {row.code}</option>)}</select></label>
         <button type={uncertain ? 'button' : 'submit'} onClick={uncertain ? () => submit(editing ? 'revise' : 'create') : undefined} className={buttonClass} disabled={submitting || (!uncertain && !selectedContent)}>{submitting ? 'กำลังบันทึก…' : uncertain ? 'ลองคำขอเดิมอีกครั้ง' : 'บันทึกแผน'}</button>
       </form>
-      {!catalog?.content && <p className="mt-3 text-sm">อ่านรายการ Content ไม่ได้ <button className="btn" onClick={refresh} disabled={locked}>โหลดรายการใหม่</button></p>}
-      {catalog?.content && !briefs.length && <p className="mt-3 text-sm">ยังไม่มีเนื้อหาใน Business นี้ <a className="underline" href="/growth/content">เปิด Content</a></p>}
+      {!catalog?.content && <p className="mt-3 text-sm">อ่านรายการคอนเทนต์ไม่ได้ <button className="btn" onClick={refresh} disabled={locked}>โหลดรายการใหม่</button></p>}
+      {catalog?.content && !briefs.length && <p className="mt-3 text-sm">ยังไม่มีเนื้อหาในธุรกิจนี้ <a className="underline" href="/growth/content">เปิดคอนเทนต์</a></p>}
       {!catalog?.accounts && <p className="mt-3 text-sm">อ่านบัญชี LINE ไม่ได้ สามารถเก็บแผนโดยยังไม่เลือกบัญชี</p>}
-      {selectedContent && <p className="mt-3 text-sm text-muted">ใช้เวอร์ชัน {selectedContent.currentRevision} · {selectedContent.approval?.valid ? 'Content อนุมัติแล้ว' : 'Content ยังไม่พร้อมเผยแพร่'} · การเก็บแผนไม่ใช่การอนุมัติส่ง</p>}
+      {selectedContent && <p className="mt-3 text-sm text-muted">ใช้เวอร์ชัน {selectedContent.currentRevision} · {selectedContent.approval?.valid ? 'คอนเทนต์อนุมัติแล้ว' : 'คอนเทนต์ยังไม่พร้อมเผยแพร่'} · การเก็บแผนไม่ใช่การอนุมัติส่ง</p>}
     </Card>}
-    {detail && <Card className="mb-5 p-4" data-testid="broadcast-detail"><div className="flex items-start justify-between gap-3"><h2 className="font-semibold">{detail.code}</h2><StatusPill status={detail.status} /></div>
+    {detail && <Card className="mb-5 p-4" data-testid="broadcast-detail"><div className="flex items-start justify-between gap-3"><h2 className="font-semibold">{detail.code}</h2><PhasePill status={detail.status} /></div>
       <p className="mt-2 text-sm">เวอร์ชันแผน {detail.currentRevision} · {detail.referenceState?.state === 'READY' ? 'ข้อมูลอ้างอิงตรงกับเวอร์ชันปัจจุบัน' : 'ข้อมูลอ้างอิงบางส่วนไม่พร้อมใช้ ต้องตรวจทานก่อนดำเนินการต่อ'}</p>
       <h3 className="mt-4 text-sm font-semibold">ประวัติเวอร์ชัน</h3><ul className="mt-2 space-y-2 text-sm">{detail.revisions?.map(row => <li key={row.id} className="rounded-lg border border-[var(--border)] p-2">เวอร์ชัน {row.revision} · {new Date(row.createdAt).toLocaleString('th-TH')} · {briefs.find(brief => brief.id === row.payload?.content?.briefId)?.title || 'อ่านชื่อเนื้อหาไม่ได้'}</li>)}</ul>
       <div className="mt-4 flex flex-wrap gap-2">{detail.canWrite && <><button className="btn" disabled={locked || detail.currentVersion?.state !== 'READY' || !detail.currentVersion?.payload?.content?.briefId} onClick={() => { setBriefId(detail.currentVersion.payload.content.briefId); setAccountId(detail.currentVersion.payload.account?.lineOaAccountId ?? ''); setEditing(true); setError('') }}>แก้ไขแผน</button><button className="btn" disabled={locked} onClick={() => submit('archive')}>เก็บแผนเข้าคลัง</button></>}
@@ -145,6 +146,6 @@ export default function BroadcastWorkspace({ businessId }) {
         {uncertain && !showForm && <button className={buttonClass} disabled={submitting} onClick={() => submit('archive')}>ลองคำขอเดิมอีกครั้ง</button>}
       </div>
     </Card>}
-    {catalog?.intents && <Card className="p-4"><h2 className="mb-3 font-semibold">แผนที่บันทึกไว้</h2>{catalog.intents.intents.length ? <div className="space-y-2">{catalog.intents.intents.map(intent => <button key={intent.id} className="flex w-full items-center justify-between gap-3 rounded-lg border border-[var(--border)] p-3 text-left text-sm disabled:opacity-50" disabled={locked} onClick={() => openIntent(intent.id)}><span>{intent.code} · เวอร์ชัน {intent.currentRevision}</span><StatusPill status={intent.status} /></button>)}</div> : <p className="text-sm text-muted">ยังไม่มีแผนใน Business นี้</p>}</Card>}
+    {catalog?.intents && <Card className="p-4"><h2 className="mb-3 font-semibold">แผนที่บันทึกไว้</h2>{catalog.intents.intents.length ? <div className="space-y-2">{catalog.intents.intents.map(intent => <button key={intent.id} className="flex w-full items-center justify-between gap-3 rounded-lg border border-[var(--border)] p-3 text-left text-sm disabled:opacity-50" disabled={locked} onClick={() => openIntent(intent.id)}><span>{intent.code} · เวอร์ชัน {intent.currentRevision}</span><PhasePill status={intent.status} /></button>)}</div> : <p className="text-sm text-muted">ยังไม่มีแผนในธุรกิจนี้</p>}</Card>}
   </main>
 }

@@ -550,7 +550,7 @@ export default function InventoryRecipesPage() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead><tr className="border-b text-xs text-muted">
-              <th className="p-2">Component</th><th className="p-2">ตาม BOM</th><th className="p-2">ต้องเบิก</th><th className="p-2">คงเหลือ</th><th className="p-2">ขาด</th><th className="p-2">สถานะ</th>
+              <th className="p-2">ส่วนประกอบ</th><th className="p-2">ตาม BOM</th><th className="p-2">ต้องเบิก</th><th className="p-2">คงเหลือ</th><th className="p-2">ขาด</th><th className="p-2">สถานะ</th>
             </tr></thead>
             <tbody>{(detail.requirements?.lines ?? []).map((line) => {
               const component = activeProducts.find((product) => product.id === line.componentProductId)

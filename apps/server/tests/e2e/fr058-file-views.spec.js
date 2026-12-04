@@ -62,10 +62,10 @@ test.describe('FR-058 File Manager view switcher', () => {
 
     const switcher = page.getByRole('group', { name: 'File view' })
     await expect(switcher).toBeVisible()
-    const gridButton = switcher.getByRole('button', { name: 'Grid' })
-    const timelineButton = switcher.getByRole('button', { name: 'Timeline' })
-    const byProjectButton = switcher.getByRole('button', { name: 'By project' })
-    const previewButton = switcher.getByRole('button', { name: 'Preview' })
+    const gridButton = switcher.getByRole('button', { name: 'ตาราง' })
+    const timelineButton = switcher.getByRole('button', { name: 'ไทม์ไลน์' })
+    const byProjectButton = switcher.getByRole('button', { name: 'ตามโปรเจกต์' })
+    const previewButton = switcher.getByRole('button', { name: 'ตัวอย่าง' })
 
     // Grid is the default, unchanged behaviour.
     await expect(gridButton).toHaveAttribute('aria-pressed', 'true')
@@ -132,8 +132,8 @@ test.describe('FR-058 File Manager view switcher', () => {
 
     const switcher = page.getByRole('group', { name: 'File view' })
     await expect(switcher).toBeVisible()
-    await switcher.getByRole('button', { name: 'By project' }).click()
-    await expect(switcher.getByRole('button', { name: 'By project' })).toHaveAttribute('aria-pressed', 'true')
+    await switcher.getByRole('button', { name: 'ตามโปรเจกต์' }).click()
+    await expect(switcher.getByRole('button', { name: 'ตามโปรเจกต์' })).toHaveAttribute('aria-pressed', 'true')
 
     // The group heading must show the project's human code AND name (wired end-to-end
     // through listManagedFileAssets' Prisma `select` in file-asset-service.js, which now

@@ -124,7 +124,7 @@ export default function DependenciesView({ projectId }) {
       {loading && <LoadingCard />}
       {error && <ErrorState detail={error} retry={reload} />}
       {!loading && !error && (!data || data.length === 0) && (
-        <EmptyState title="No dependencies" hint="Link projects, streams, milestones, gates, containers or items to model blocking relations." />
+        <EmptyState title="ยังไม่มีความเชื่อมโยง" hint="เชื่อมโปรเจกต์ กลุ่มงาน หมุดหมาย ด่านตรวจ หรือรายการงาน เพื่อระบุว่างานใดต้องรองาน" />
       )}
       <div className="space-y-2">
         {(data || []).map((d) => (

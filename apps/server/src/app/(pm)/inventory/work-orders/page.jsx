@@ -228,8 +228,8 @@ export default function InventoryWorkOrdersPage() {
           <Select label="SKU วัตถุดิบ" options={products.map((p) => [p.productId, `${p.code}${p.name ? ` · ${p.name}` : ''}`])} {...bindCwo('rawProductId')} />
           <Select label="เทคนิค" options={CUSTOMIZATION_TECHNIQUES.map((t) => [t, TECHNIQUE_LABEL[t] || t])} {...bindCwo('technique')} />
           <Input label="จำนวนสุทธิ" type="number" min="1" {...bindCwo('netQuantity')} />
-          <Input label="Customer id" {...bindCwo('customerId')} />
-          <Input label="Sales order id" {...bindCwo('salesOrderId')} />
+          <Input label="รหัสลูกค้า" {...bindCwo('customerId')} />
+          <Input label="รหัสคำสั่งซื้อ" {...bindCwo('salesOrderId')} />
           <Select label="จากจุด" options={[['', '(ไม่ระบุ)'], ...locations.map((l) => [l.id, l.code])]} {...bindCwo('sourceLocationId')} />
           <Select label="ห้องผลิต" options={[['', '(ไม่ระบุ)'], ...locations.map((l) => [l.id, l.code])]} {...bindCwo('wipLocationId')} />
         </fieldset>
@@ -242,7 +242,7 @@ export default function InventoryWorkOrdersPage() {
         <fieldset disabled={busy || !recipes.length} className="grid gap-3 md:grid-cols-2">
           <Select label="สูตร (BOM)" options={recipes.map((r) => [r.id, `${r.code} · batch ${r.batchSize}`])} {...bindKwo('recipeId')} />
           <Input label="จำนวนชุดที่วางแผน" type="number" min="1" {...bindKwo('plannedQty')} />
-          <Input label="Sales order id" {...bindKwo('salesOrderId')} />
+          <Input label="รหัสคำสั่งซื้อ" {...bindKwo('salesOrderId')} />
           <Input label="Lot ผลลัพธ์ (ถ้าจำเป็น)" {...bindKwo('outputLotCode')} />
           <Input label="ค่าแรงประกอบ (สตางค์)" type="number" min="0" {...bindKwo('laborCostSatang')} />
           <Select label="จากจุด" options={[['', '(ไม่ระบุ)'], ...locations.map((l) => [l.id, l.code])]} {...bindKwo('sourceLocationId')} />

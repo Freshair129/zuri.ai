@@ -87,17 +87,17 @@ function AreaAction({ index, action, onChange, area }) {
     {label}
     {action.type === 'MESSAGE' && <Field label="ข้อความที่ส่งแทนผู้ใช้" required maxLength={300} value={action.text ?? ''} onChange={e => onChange({ ...action, text: e.target.value })} />}
     {action.type === 'POSTBACK' && <>
-      <Field label="Postback data" required maxLength={300} value={action.data ?? ''} onChange={e => onChange({ ...action, data: e.target.value })} />
+      <Field label="ข้อมูล Postback" required maxLength={300} value={action.data ?? ''} onChange={e => onChange({ ...action, data: e.target.value })} />
       <Field label="ข้อความที่แสดงในห้องแชท (ถ้ามี)" maxLength={300} value={action.displayText ?? ''} onChange={e => onChange({ ...action, displayText: e.target.value || undefined })} />
     </>}
     {action.type === 'URI' && <Field label="ลิงก์" required maxLength={1000} placeholder="https://…" hint="รับเฉพาะ https:// หรือ tel:" value={action.uri ?? ''} onChange={e => onChange({ ...action, uri: e.target.value })} />}
     {action.type === 'LIFF' && <>
-      <Field label="LIFF app code" required maxLength={200} value={action.liffAppCode ?? ''} onChange={e => onChange({ ...action, liffAppCode: e.target.value })} />
+      <Field label="รหัสแอป LIFF" required maxLength={200} value={action.liffAppCode ?? ''} onChange={e => onChange({ ...action, liffAppCode: e.target.value })} />
       <Field label="Path (ถ้ามี)" maxLength={500} value={action.path ?? ''} onChange={e => onChange({ ...action, path: e.target.value || undefined })} />
     </>}
     {action.type === 'RICHMENU_SWITCH' && <>
       <Field label="Alias ของเมนูปลายทาง" required maxLength={32} value={action.richMenuAlias ?? ''} onChange={e => onChange({ ...action, richMenuAlias: e.target.value })} />
-      <Field label="Postback data" required maxLength={300} value={action.data ?? ''} onChange={e => onChange({ ...action, data: e.target.value })} />
+      <Field label="ข้อมูล Postback" required maxLength={300} value={action.data ?? ''} onChange={e => onChange({ ...action, data: e.target.value })} />
     </>}
   </div>
 }
@@ -134,11 +134,11 @@ function useDraft(initial) {
     body, areas,
     controls: <>
       <div className="grid gap-3 md:grid-cols-2">
-        <Select label="Layout" value={layout} onChange={e => setLayout(e.target.value)} options={LINE_OA_RICH_MENU_LAYOUTS.map(value => ({ value, label: value }))} />
+        <Select label="รูปแบบเลย์เอาต์" value={layout} onChange={e => setLayout(e.target.value)} options={LINE_OA_RICH_MENU_LAYOUTS.map(value => ({ value, label: value }))} />
         <Select label="ขนาดภาพ" value={size} onChange={e => setSize(e.target.value)} options={RICH_MENU_IMAGE_SIZES.map(s => ({ value: sizeKey(s), label: sizeKey(s) }))} />
       </div>
       <Field label="ข้อความบนแถบแชท" required maxLength={RICH_MENU_CHAT_BAR_MAX} hint={`สูงสุด ${RICH_MENU_CHAT_BAR_MAX} ตัวอักษร`} value={chatBarText} onChange={e => setChatBarText(e.target.value)} />
-      <Field label="Image FileAsset ID" value={imageFileAssetId} onChange={e => setImageFileAssetId(e.target.value)} hint="อัปโหลดภาพผ่านคลังไฟล์ก่อน แล้ววางรหัสที่นี่ — ต้องมีก่อนจึงจะ Freeze ได้" />
+      <Field label="รหัสไฟล์ภาพ" value={imageFileAssetId} onChange={e => setImageFileAssetId(e.target.value)} hint="อัปโหลดภาพผ่านคลังไฟล์ก่อน แล้ววางรหัสที่นี่ — ต้องมีก่อนจึงจะ Freeze ได้" />
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={selected} onChange={e => setSelected(e.target.checked)} />เปิดเมนูค้างไว้เมื่อผู้ใช้เข้าห้องแชท</label>
       <p className="text-xs text-muted">พื้นที่แตะถูกจัดเป็นตารางเท่ากันตาม layout ที่เลือก หน้านี้ยังไม่มีตัวลากปรับขอบเขตทีละช่อง</p>
       <div className="grid gap-2">{areas.map((area, index) => <AreaAction key={index} index={index} area={area} action={area.action} onChange={next => setActions(previous => previous.map((value, i) => (i === index ? next : value)))} />)}</div>
@@ -434,8 +434,8 @@ export function RichMenusWorkspace({ initialAccountId = '', onAccountChange } = 
 
   return <div>
     <PageHeader
-      eyebrow="LINE OA Studio"
-      title="Rich Menu"
+      eyebrow="สตูดิโอ LINE OA"
+      title="ริชเมนู"
       subtitle={business ? business.name : 'เลือก Business ก่อนจัดการเมนู'}
       actions={<button className="btn" disabled={busy || !visibleAccountId} onClick={() => run(loadMenus)}><RefreshCw size={15} />รีเฟรช</button>}
     />

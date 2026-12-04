@@ -5,9 +5,12 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { DOMAINS, DOMAIN_GROUPS } from '@/config/domains'
 import { INVENTORY_TABS, PROCUREMENT_TABS, COMMERCE_TABS } from '@/lib/module-tabs'
-import { PM_MODULES } from '@/modules/project-manager/navigation'
+import { PM_MODULES, PM_WORK_VIEWS } from '@/modules/project-manager/navigation'
 import { BASE_CONTEXT_LEVELS, SCOPE_VIEWS } from '@/config/scope-views'
-import { unitLabelTh } from '@/lib/presentation/labels-th'
+import { MODE_LABELS } from '@/lib/validation/enums'
+import {
+  unitLabelTh, modeLabelTh, employmentTypeLabelTh, employmentStatusLabelTh, roleLabelTh,
+} from '@/lib/presentation/labels-th'
 import { formatNumberTh } from '@/lib/presentation/format-th'
 
 const FORBIDDEN = [
@@ -65,6 +68,79 @@ describe('Projects & Work navigation, scope bar and sidebar copy', () => {
     expect(topbar).toContain('aria-label="เลือกธุรกิจจากองค์กร"')
     expect(sidebar).not.toContain('Toggle Projects & Work navigation')
     expect(topbar).not.toContain('Select Business from Organization')
+  })
+})
+
+describe('project work views, child tabs and execution modes', () => {
+  const thai = /[฀-๿]/
+  const isEnglishOnly = (text) => !thai.test(text)
+  const tabLabels = () => PM_MODULES.flatMap((m) => [
+    m.label,
+    ...(m.businessTabs || []).map((t) => t.label),
+    ...(m.projectTabs || []).map((t) => t.label),
+    ...(m.plannedBusinessTabs || []).map((t) => t.label),
+    ...(m.plannedProjectTabs || []).map((t) => t.label),
+  ])
+  it('project work view tabs are Thai', () => {
+    expect(PM_WORK_VIEWS.map((v) => v.label)).toEqual([
+      'แผนการดำเนินงาน', 'โครงสร้างงาน', 'บอร์ด', 'รายการงาน', 'ตารางเวลา', 'หมุดหมาย', 'แผนผังความเชื่อมโยง',
+    ])
+  })
+  it('every module, business tab, project tab and planned tab label is Thai except API', () => {
+    const english = tabLabels().filter((label) => isEnglishOnly(label) && label !== 'API')
+    expect(english).toEqual([])
+  })
+  it('keeps tab ids and routes untouched', () => {
+    expect(PM_WORK_VIEWS.map((v) => v.suffix)).toEqual([
+      '/roadmap', '/structure', '/board', '/all-work', '/timeline', '/milestones', '/dependencies',
+    ])
+    expect(PM_MODULES.find((m) => m.id === 'module.delivery-design').projectTabs.map((t) => t.id)).toEqual(['dd.domains', 'dd.features'])
+  })
+  it('execution mode names are Thai while stored values stay English enums', () => {
+    for (const mode of ['SOFTWARE_SPRINT', 'DATA_MIGRATION', 'B2B_SALES', 'B2C_CAMPAIGN', 'PRODUCT_LAUNCH', 'OPERATIONS', 'BUSINESS_EXPANSION']) {
+      expect(modeLabelTh(mode)).toMatch(thai)
+    }
+    expect(MODE_LABELS.SOFTWARE_SPRINT).toBe('Software Sprint')
+  })
+  it('owner pages no longer render the raw English mode label', () => {
+    for (const file of [
+      'src/app/(pm)/projects/new/page.jsx',
+      'src/app/(pm)/projects/[projectId]/roadmap/page.jsx',
+      'src/app/(pm)/workspaces/[workspaceId]/page.jsx',
+      'src/modules/project-manager/components/HumanPlanBuilderModal.jsx',
+      'src/modules/project-manager/components/WorkstreamModal.jsx',
+    ]) {
+      expect(readFileSync(file, 'utf8'), file).not.toMatch(/\{MODE_LABELS\[/)
+    }
+  })
+  it('project-scoped page headings, eyebrows and empty states are Thai', () => {
+    const forbidden = {
+      'src/app/(pm)/projects/[projectId]/all-work/page.jsx': ['eyebrow="Project Work"', 'title="All Work"', '>All projects<'],
+      'src/app/(pm)/projects/[projectId]/timeline/page.jsx': ['title="Schedule"'],
+      'src/app/(pm)/projects/[projectId]/dependencies/page.jsx': ['title="Dependency Map"'],
+      'src/app/(pm)/projects/[projectId]/milestones/page.jsx': ['title="Milestones & Gates"'],
+      'src/app/(pm)/projects/[projectId]/board/page.jsx': ['Work Execution'],
+      'src/app/(pm)/projects/[projectId]/team/page.jsx': ['title="Team"', 'Add team member', '>Choose a person<'],
+      'src/app/(pm)/projects/[projectId]/files/page.jsx': ['title="Files"'],
+      'src/app/(pm)/projects/[projectId]/repositories/page.jsx': ['title="Linked repositories"', 'No repositories linked'],
+      'src/app/(pm)/projects/[projectId]/structure/page.jsx': ['Project Structure Plan'],
+      'src/app/(pm)/projects/[projectId]/roadmap/page.jsx': ['title="Project not found"', 'No work recorded.'],
+      'src/app/(pm)/projects/[projectId]/inventory/page.jsx': ['title="Recent activity"', 'label="Work items"'],
+      'src/modules/project-manager/components/ProjectTabs.jsx': ['Seven Work views below', 'Back to Project'],
+      'src/modules/project-manager/views/universal/TimelineView.jsx': ['Nothing scheduled'],
+      'src/modules/people/components/PeopleDirectory.jsx': ['eyebrow="HR / People"', 'Members with access', 'Add Employment'],
+      'src/components/ui/index.jsx': ['Nothing here yet'],
+    }
+    for (const [file, bad] of Object.entries(forbidden)) {
+      const src = readFileSync(file, 'utf8')
+      for (const text of bad) expect(src.includes(text), `${file} still has ${text}`).toBe(false)
+    }
+  })
+  it('employment and role helpers map known values and pass unknown ones through', () => {
+    expect(employmentTypeLabelTh('EMPLOYEE')).toBe('พนักงานประจำ')
+    expect(employmentStatusLabelTh('ON_LEAVE')).toBe('ลาพัก')
+    expect(roleLabelTh('OWNER')).toBe('เจ้าของ')
+    expect(roleLabelTh('CUSTOM_ROLE')).toBe('CUSTOM_ROLE')
   })
 })
 

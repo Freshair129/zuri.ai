@@ -16,7 +16,7 @@ function WaitingCard({ label, help }) {
     <Card>
       <p className="text-[10px] font-semibold text-muted">{label}</p>
       <p className="mt-1 inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold" style={{ background: 'var(--brand-tint)', color: 'var(--brand-dark)' }}>
-        <PlugZap size={12} aria-hidden /> Not connected
+        <PlugZap size={12} aria-hidden /> ยังไม่ได้เชื่อมต่อ
       </p>
       <p className="mt-1 text-[10px] text-muted">{help}</p>
     </Card>
@@ -29,7 +29,7 @@ function WaitingPanel({ label, help }) {
       <p className="text-xs font-bold">{label}</p>
       <div className="mt-2 grid min-h-40 place-items-center rounded-xl border border-dashed border-[var(--border)] p-6 text-center">
         <p className="inline-flex items-center gap-1 text-[11px] font-semibold" style={{ color: 'var(--brand-dark)' }}>
-          <PlugZap size={12} aria-hidden /> Not connected
+          <PlugZap size={12} aria-hidden /> ยังไม่ได้เชื่อมต่อ
         </p>
         <p className="text-[10px] text-muted">{help}</p>
       </div>
@@ -43,19 +43,18 @@ function WaitingPanel({ label, help }) {
 export default function MarketingPerformance({ source = null }) {
   const connected = providerReaderConnected(source)
   return (
-    <section aria-label="Measured provider performance" className="mb-5">
+    <section aria-label="ผลงานที่วัดได้จากผู้ให้บริการ" className="mb-5">
       <Card className="mb-3">
-        <SectionTitle caption={connected ? `Reader: ${source.providerName}` : 'No ad, analytics, or SEO provider reader is connected to this first slice'}>
-          Measured provider performance
+        <SectionTitle caption={connected ? `แหล่งอ่านข้อมูล: ${source.providerName}` : 'ยังไม่ได้เชื่อมต่อผู้ให้บริการโฆษณา วิเคราะห์ข้อมูล หรือ SEO'}>
+          ผลงานที่วัดได้จากผู้ให้บริการ
         </SectionTitle>
         {!connected && (
           <p className="mt-2 text-[11px] text-muted">
-            Provider metrics are unavailable. Connect an approved provider reader before showing spend, reach,
-            conversions, or return. Plan intent is not a performance observation, so these cards stay empty rather
-            than reporting zero.
+            ยังไม่มีตัวเลขจากผู้ให้บริการ ต้องเชื่อมต่อผู้ให้บริการที่อนุมัติแล้วก่อนจึงจะแสดงค่าโฆษณา การเข้าถึง
+            ยอดเปลี่ยนเป็นลูกค้า หรือผลตอบแทน เจตนาในแผนไม่ใช่ผลที่วัดได้ การ์ดเหล่านี้จึงว่างไว้แทนที่จะแสดงเป็นศูนย์
           </p>
         )}
-        <SourceNote>Integration provider readers. Marketing never computes a measurement from planning intent.</SourceNote>
+        <SourceNote>ตัวอ่านข้อมูลจากผู้ให้บริการ (Integration) ระบบการตลาดไม่คำนวณค่าที่วัดได้จากเจตนาในแผน</SourceNote>
       </Card>
       <div className="mb-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {PROVIDER_METRICS.map((metric) => (

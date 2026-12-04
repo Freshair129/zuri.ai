@@ -50,22 +50,22 @@ function extractDeadlineStates(src) {
 describe('Execution Roadmap UI boundary', () => {
   it('uses one Project Roadmap response and renders Business Goals', () => {
     expect(page).toContain("/api/projects/${projectId}/roadmap")
-    expect(page).toContain('Business Goals')
-    expect(page).toContain('No Business Goals linked')
-    expect(page).toContain('aria-label="Roadmap dependency list"')
+    expect(page).toContain('เป้าหมายธุรกิจ')
+    expect(page).toContain('ยังไม่ได้เชื่อมเป้าหมายธุรกิจ')
+    expect(page).toContain('aria-label="รายการความเชื่อมโยง"')
     expect(page).toContain('<WorkViewTabs projectId={projectId} />')
   })
 
   it('renders the roadmap contract fields and explicit unavailable states', () => {
-    expect(page).toContain('Linked Business Goal IDs')
-    expect(page).toContain('Project risk IDs')
-    expect(page).toContain('Active source')
-    expect(page).toContain('Identity references')
+    expect(page).toContain('รหัสเป้าหมายธุรกิจที่เชื่อมไว้')
+    expect(page).toContain('รหัสความเสี่ยงของโปรเจกต์')
+    expect(page).toContain('แหล่งข้อมูลที่ใช้อยู่')
+    expect(page).toContain('ข้อมูลอ้างอิงรหัส')
     expect(page).toContain('Execution plan identities')
-    expect(page).toContain('Progress evidence')
-    expect(page).toContain('Completion evidence')
-    expect(page).toContain('Blocker owner')
-    expect(page).toContain('carry-over')
+    expect(page).toContain('หลักฐานความคืบหน้า')
+    expect(page).toContain('หลักฐานการเสร็จงาน')
+    expect(page).toContain('ผู้ดูแลสิ่งที่ติดขัด')
+    expect(page).toContain('ยกไป')
     expect(page).toContain('<ul')
   })
 
@@ -96,14 +96,14 @@ describe('Execution Roadmap UI boundary', () => {
   })
 
   it('distinguishes "not modeled" from "modeled but unresolved" reason codes', () => {
-    expect(REASON_CODE_LABELS.TAGS_NOT_MODELED).toMatch(/not modeled/i)
-    expect(REASON_CODE_LABELS.NO_ASSIGNEE).not.toMatch(/not modeled/i)
-    expect(REASON_CODE_LABELS.ASSIGNEE_NOT_RESOLVED).not.toMatch(/not modeled/i)
+    expect(REASON_CODE_LABELS.TAGS_NOT_MODELED).toMatch(/ยังไม่รองรับ/)
+    expect(REASON_CODE_LABELS.NO_ASSIGNEE).not.toMatch(/ยังไม่รองรับ/)
+    expect(REASON_CODE_LABELS.ASSIGNEE_NOT_RESOLVED).not.toMatch(/ยังไม่รองรับ/)
     expect(REASON_CODE_LABELS.TAGS_NOT_MODELED).not.toBe(REASON_CODE_LABELS.NO_ASSIGNEE)
   })
 
   it('falls back to a human sentence for a reason code the label map does not know yet', () => {
-    expect(reasonLabel('SOME_FUTURE_CODE_NOBODY_MAPPED')).toMatch(/[a-z]/)
+    expect(reasonLabel('SOME_FUTURE_CODE_NOBODY_MAPPED')).toMatch(/[฀-๿]/)
     expect(reasonLabel('SOME_FUTURE_CODE_NOBODY_MAPPED')).not.toBe('SOME_FUTURE_CODE_NOBODY_MAPPED')
   })
 
@@ -145,11 +145,11 @@ describe('Execution Roadmap UI boundary', () => {
     const containers = [{ containerId: 'c-1', code: 'SPR-1' }, { containerId: 'c-2', code: 'REL-2' }]
     expect(resolveContainerLabel(containers, 'c-2')).toBe('REL-2')
     expect(resolveContainerLabel(containers, null)).toBe(null)
-    expect(resolveContainerLabel(containers, 'missing')).toBe('Unresolved container')
+    expect(resolveContainerLabel(containers, 'missing')).toBe('ไม่พบกลุ่มงาน')
 
     const items = [{ workItemId: 'i-1', code: 'TASK-1' }]
     expect(resolveItemLabel(items, 'i-1')).toBe('TASK-1')
     expect(resolveItemLabel(items, null)).toBe(null)
-    expect(resolveItemLabel(items, 'missing')).toBe('Unresolved item')
+    expect(resolveItemLabel(items, 'missing')).toBe('ไม่พบรายการงาน')
   })
 })

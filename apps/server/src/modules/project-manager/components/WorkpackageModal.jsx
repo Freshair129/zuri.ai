@@ -8,11 +8,13 @@ import { Modal } from '@/components/ui'
 import { WORK_STATUSES, ITEM_SUBTYPES, PIPELINE_PROTECTED_WORK_STATUSES } from '@/lib/validation/enums'
 import { api } from './useApi'
 import WorkReleaseNotice, {useWorkRelease,workReleaseError} from './WorkReleaseNotice'
+import { statusLabelTh, workItemTypeLabelTh } from '@/lib/presentation/labels-th'
 
 // Indest-style workpackage detail/editor. Persists via PATCH /api/work/[id] — core
 // fields on the WorkItem, everything Indest-extra (description, cost, effort, result,
 // to-dos) rides in the metrics JSON, so no schema change is needed.
 const TABS = ['General', 'Cost & Effort', 'Result']
+const TAB_LABELS_TH = { General: 'ทั่วไป', 'Cost & Effort': 'ต้นทุนและแรงงาน', Result: 'ผลลัพธ์' }
 const STATUS_DOT = {
   PLANNED: '#9CA3AF', READY: '#3b82f6', IN_PROGRESS: '#2563eb', REVIEW: '#f59e0b',
   BLOCKED: '#C84B4B', DONE: '#238553', CANCELLED: '#C0C4CC',
@@ -97,12 +99,12 @@ export default function WorkpackageModal({ open, item, onClose, onSaved }) {
   if (!open || !item) return null
 
   return (
-    <Modal open={open} onClose={onClose} wide title={form.title || 'Workpackage'}>
+    <Modal open={open} onClose={onClose} wide title={form.title || 'ชุดงาน'}>
       <WorkReleaseNotice {...releaseState} onReload={releaseState.reload} />
       <div className="mb-3 flex items-center gap-2">
         <span className="flex items-center gap-1.5 rounded-full bg-[var(--surface-mid)] px-2.5 py-1 text-[10px] font-bold">
           <span className="h-2 w-2 rounded-full" style={{ background: STATUS_DOT[form.status] }} />
-          {form.status.replace(/_/g, ' ')}
+          {statusLabelTh(form.status)}
         </span>
         <span className="text-[10px] text-muted">{item.workstream?.code}</span>
       </div>
@@ -118,7 +120,7 @@ export default function WorkpackageModal({ open, item, onClose, onSaved }) {
                 onClick={() => setTab(t)}
                 className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${tab === t ? 'bg-white text-[var(--text)] shadow-sm' : 'text-muted'}`}
               >
-                {t}
+                {TAB_LABELS_TH[t] ?? t}
               </button>
             ))}
           </div>
@@ -126,24 +128,24 @@ export default function WorkpackageModal({ open, item, onClose, onSaved }) {
           {tab === 'General' && (
             <div className="space-y-3">
               <label className="block">
-                <span className="mb-1 block text-[10px] font-semibold text-muted">Title</span>
+                <span className="mb-1 block text-[10px] font-semibold text-muted">ชื่องาน</span>
                 <input className="input" value={form.title} onChange={(e) => set('title', e.target.value)} />
               </label>
               <label className="block">
-                <span className="mb-1 block text-[10px] font-semibold text-muted">Description</span>
+                <span className="mb-1 block text-[10px] font-semibold text-muted">รายละเอียด</span>
                 <textarea className="input min-h-[72px]" value={form.description} onChange={(e) => set('description', e.target.value)} />
               </label>
               <div className="grid grid-cols-2 gap-3">
                 <label className="block">
-                  <span className="mb-1 block text-[10px] font-semibold text-muted">Status</span>
+                  <span className="mb-1 block text-[10px] font-semibold text-muted">สถานะ</span>
                   <select className="input" value={form.status} onChange={(e) => set('status', e.target.value)}>
-                    {WORK_STATUSES.map((s) => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
+                    {WORK_STATUSES.map((s) => <option key={s} value={s}>{statusLabelTh(s)}</option>)}
                   </select>
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-[10px] font-semibold text-muted">Type</span>
+                  <span className="mb-1 block text-[10px] font-semibold text-muted">ประเภท</span>
                   <select className="input" value={form.subtype} onChange={(e) => set('subtype', e.target.value)}>
-                    {ITEM_SUBTYPES.map((s) => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
+                    {ITEM_SUBTYPES.map((s) => <option key={s} value={s}>{workItemTypeLabelTh(s)}</option>)}
                   </select>
                 </label>
               </div>
@@ -153,19 +155,19 @@ export default function WorkpackageModal({ open, item, onClose, onSaved }) {
           {tab === 'Cost & Effort' && (
             <div className="grid grid-cols-2 gap-3">
               <label className="block">
-                <span className="mb-1 block text-[10px] font-semibold text-muted">Weight</span>
+                <span className="mb-1 block text-[10px] font-semibold text-muted">น้ำหนัก</span>
                 <input className="input" type="number" step="0.1" value={form.weight} onChange={(e) => set('weight', e.target.value)} />
               </label>
               <label className="block">
-                <span className="mb-1 block text-[10px] font-semibold text-muted">Value / metric</span>
+                <span className="mb-1 block text-[10px] font-semibold text-muted">มูลค่า / ตัวชี้วัด</span>
                 <input className="input" type="number" value={form.numericValue} onChange={(e) => set('numericValue', e.target.value)} />
               </label>
               <label className="block">
-                <span className="mb-1 block text-[10px] font-semibold text-muted">Estimated Cost</span>
+                <span className="mb-1 block text-[10px] font-semibold text-muted">ต้นทุนโดยประมาณ</span>
                 <input className="input" type="number" value={form.estCost} onChange={(e) => set('estCost', e.target.value)} />
               </label>
               <label className="block">
-                <span className="mb-1 block text-[10px] font-semibold text-muted">Estimated Effort (h)</span>
+                <span className="mb-1 block text-[10px] font-semibold text-muted">แรงงานโดยประมาณ (ชม.)</span>
                 <input className="input" type="number" value={form.estEffort} onChange={(e) => set('estEffort', e.target.value)} />
               </label>
             </div>
@@ -173,7 +175,7 @@ export default function WorkpackageModal({ open, item, onClose, onSaved }) {
 
           {tab === 'Result' && (
             <label className="block">
-              <span className="mb-1 block text-[10px] font-semibold text-muted">Result / notes</span>
+              <span className="mb-1 block text-[10px] font-semibold text-muted">ผลลัพธ์ / หมายเหตุ</span>
               <textarea className="input min-h-[140px]" value={form.result} onChange={(e) => set('result', e.target.value)} />
             </label>
           )}
@@ -182,7 +184,7 @@ export default function WorkpackageModal({ open, item, onClose, onSaved }) {
         {/* Right: To-Do's */}
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-bold">To Do&apos;s <span className="text-muted">{form.todos.length}</span></span>
+            <span className="text-xs font-bold">สิ่งที่ต้องทำ <span className="text-muted">{form.todos.length}</span></span>
             <span className="text-[10px] text-muted">{pct}%</span>
           </div>
           <div className="mb-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-mid)]">
@@ -195,12 +197,12 @@ export default function WorkpackageModal({ open, item, onClose, onSaved }) {
                   type="button"
                   onClick={() => toggleTodo(i)}
                   className={`grid h-4 w-4 shrink-0 place-items-center rounded border ${t.done ? 'border-[var(--brand)] bg-[var(--brand)] text-white' : 'border-[var(--border)]'}`}
-                  aria-label={t.done ? 'Mark not done' : 'Mark done'}
+                  aria-label={t.done ? 'ทำเครื่องหมายว่ายังไม่เสร็จ' : 'ทำเครื่องหมายว่าเสร็จ'}
                 >
                   {t.done && <Check size={11} />}
                 </button>
                 <span className={`min-w-0 flex-1 truncate text-[11px] ${t.done ? 'text-muted line-through' : ''}`}>{t.text}</span>
-                <button type="button" onClick={() => removeTodo(i)} className="text-muted opacity-0 transition group-hover:opacity-100" aria-label="Remove">
+                <button type="button" onClick={() => removeTodo(i)} className="text-muted opacity-0 transition group-hover:opacity-100" aria-label="ลบ">
                   <Trash2 size={12} />
                 </button>
               </div>
@@ -209,12 +211,12 @@ export default function WorkpackageModal({ open, item, onClose, onSaved }) {
           <div className="flex gap-1.5">
             <input
               className="input flex-1"
-              placeholder="Add to do"
+              placeholder="เพิ่มสิ่งที่ต้องทำ"
               value={todoText}
               onChange={(e) => setTodoText(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addTodo())}
             />
-            <button type="button" className="btn flex items-center gap-1 px-2" onClick={addTodo} aria-label="Add to do">
+            <button type="button" className="btn flex items-center gap-1 px-2" onClick={addTodo} aria-label="เพิ่มสิ่งที่ต้องทำ">
               <Plus size={13} />
             </button>
           </div>
@@ -223,8 +225,8 @@ export default function WorkpackageModal({ open, item, onClose, onSaved }) {
 
       {error && <p role="alert" className="mt-3 text-xs" style={{ color: 'var(--danger)' }}>{error}</p>}
       <div className="mt-4 flex justify-end gap-2">
-        <button type="button" className="btn" onClick={onClose}>Cancel</button>
-        <button type="button" className="btn btn-primary" onClick={save} disabled={busy || (protectedEntry && !!(releaseState.loading || releaseState.error))}>{busy ? 'Saving…' : 'Save'}</button>
+        <button type="button" className="btn" onClick={onClose}>ยกเลิก</button>
+        <button type="button" className="btn btn-primary" onClick={save} disabled={busy || (protectedEntry && !!(releaseState.loading || releaseState.error))}>{busy ? 'กำลังบันทึก…' : 'บันทึก'}</button>
       </div>
     </Modal>
   )

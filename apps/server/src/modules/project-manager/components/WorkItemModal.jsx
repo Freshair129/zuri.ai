@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Modal, Field } from '@/components/ui'
 import { ITEM_SUBTYPES, WORK_STATUSES } from '@/lib/validation/enums'
 import { api } from './useApi'
+import { statusLabelTh, workItemTypeLabelTh } from '@/lib/presentation/labels-th'
 
 /**
  * Create/edit a WorkItem. Neutral core model: subtype + optional numeric
@@ -59,45 +60,45 @@ export default function WorkItemModal({ open, onClose, workstream, containers = 
   if (!item) return null
 
   return (
-    <Modal open={open} onClose={onClose} title={`Edit ${item.code}`}>
+    <Modal open={open} onClose={onClose} title={`แก้ไข ${item.code}`}>
       <form onSubmit={submit}>
-        <Field label="Title">
+        <Field label="ชื่องาน">
           <input className="input" value={form.title} onChange={(e) => set('title', e.target.value)} required />
         </Field>
         <div className="grid grid-cols-2 gap-3 max-md:grid-cols-1">
-          <Field label="Type">
+          <Field label="ประเภท">
             <select className="input" value={form.subtype} onChange={(e) => set('subtype', e.target.value)}>
               {ITEM_SUBTYPES.map((s) => (
-                <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>
+                <option key={s} value={s}>{workItemTypeLabelTh(s)}</option>
               ))}
             </select>
           </Field>
-          <Field label="Status">
+          <Field label="สถานะ">
             <select className="input" value={form.status} onChange={(e) => set('status', e.target.value)}>
               {WORK_STATUSES.map((s) => (
-                <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>
+                <option key={s} value={s}>{statusLabelTh(s)}</option>
               ))}
             </select>
           </Field>
-          <Field label="Container">
+          <Field label="กลุ่มงาน">
             <select className="input" value={form.containerId} onChange={(e) => set('containerId', e.target.value)}>
-              <option value="">(none)</option>
+              <option value="">(ไม่มี)</option>
               {containers.map((c) => (
                 <option key={c.id} value={c.id}>{c.title}</option>
               ))}
             </select>
           </Field>
-          <Field label="Weight">
+          <Field label="น้ำหนัก">
             <input className="input" type="number" step="0.1" value={form.weight} onChange={(e) => set('weight', e.target.value)} />
           </Field>
-          <Field label="Value (e.g. deal size)">
+          <Field label="มูลค่า (เช่น ขนาดดีล)">
             <input className="input" type="number" step="0.01" value={form.numericValue} onChange={(e) => set('numericValue', e.target.value)} />
           </Field>
-          <Field label="Probability (0–1)">
+          <Field label="โอกาสสำเร็จ (0–1)">
             <input className="input" type="number" min="0" max="1" step="0.05" value={form.probability} onChange={(e) => set('probability', e.target.value)} />
           </Field>
         </div>
-        <Field label="Metrics (JSON)" hint="Mode-specific evidence, e.g. {'recordsTotal': 100, 'validated': 40}">
+        <Field label="ตัวชี้วัด (JSON)" hint="หลักฐานเฉพาะรูปแบบการทำงาน เช่น {'recordsTotal': 100, 'validated': 40}">
           <textarea className="input font-mono text-[10px]" rows={4} value={form.metricsText} onChange={(e) => set('metricsText', e.target.value)} />
         </Field>
         {error && (
@@ -106,9 +107,9 @@ export default function WorkItemModal({ open, onClose, workstream, containers = 
           </p>
         )}
         <div className="flex justify-end gap-2">
-          <button type="button" className="btn" onClick={onClose}>Cancel</button>
+          <button type="button" className="btn" onClick={onClose}>ยกเลิก</button>
           <button type="submit" className="btn btn-primary" disabled={busy}>
-            {busy ? 'Saving…' : 'Save'}
+            {busy ? 'กำลังบันทึก…' : 'บันทึก'}
           </button>
         </div>
       </form>

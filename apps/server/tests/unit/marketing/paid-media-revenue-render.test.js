@@ -50,29 +50,29 @@ describe('Paid Media verified Commerce revenue rendering contract', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it.each([
-    [50, '50.00 THB'],
-    [0, '0.00 THB'],
-    [0.5, '0.50 THB'],
-    [50.05, '50.05 THB'],
-    [-50.05, '-50.05 THB'],
+    [50, '50.00 บาท'],
+    [0, '0.00 บาท'],
+    [0.5, '0.50 บาท'],
+    [50.05, '50.05 บาท'],
+    [-50.05, '-50.05 บาท'],
   ])('renders owner DTO baht value %s as %s', (verifiedNet, expected) => {
     const html = renderPaidMedia(ownerRevenue(verifiedNet))
 
-    expect(html).toContain(`Verified Commerce revenue: ${expected}`)
-    if (verifiedNet === 50) expect(html).not.toContain('Verified Commerce revenue: 0.50 THB')
+    expect(html).toContain(`รายได้จากการขายที่ยืนยันแล้ว: ${expected}`)
+    if (verifiedNet === 50) expect(html).not.toContain('รายได้จากการขายที่ยืนยันแล้ว: 0.50 บาท')
   })
 
   it('keeps an absent owner revenue projection unavailable', () => {
     const html = renderPaidMedia(undefined, { includeRevenue: false })
 
-    expect(html).toContain('Verified Commerce revenue is unavailable in this scope.')
-    expect(html).not.toContain('Verified Commerce revenue: 0.00 THB')
+    expect(html).toContain('ยังไม่มีรายได้จากการขายที่ยืนยันแล้วในขอบเขตนี้')
+    expect(html).not.toContain('รายได้จากการขายที่ยืนยันแล้ว: 0.00 บาท')
   })
 
   it('keeps a revenue DTO with a missing verifiedNet unavailable', () => {
     const html = renderPaidMedia({ businessId: 'business-1', from: null, to: null })
 
-    expect(html).toContain('Verified Commerce revenue: UNAVAILABLE')
+    expect(html).toContain('รายได้จากการขายที่ยืนยันแล้ว: ไม่มีข้อมูล')
   })
 
   it.each([
@@ -85,7 +85,7 @@ describe('Paid Media verified Commerce revenue rendering contract', () => {
   ])('keeps invalid %s verifiedNet unavailable', (_label, verifiedNet) => {
     const html = renderPaidMedia(ownerRevenue(verifiedNet))
 
-    expect(html).toContain('Verified Commerce revenue: UNAVAILABLE')
-    expect(html).not.toContain('Verified Commerce revenue: 0.00 THB')
+    expect(html).toContain('รายได้จากการขายที่ยืนยันแล้ว: ไม่มีข้อมูล')
+    expect(html).not.toContain('รายได้จากการขายที่ยืนยันแล้ว: 0.00 บาท')
   })
 })

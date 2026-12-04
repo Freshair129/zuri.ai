@@ -17,6 +17,7 @@ import { Modal, Field } from '@/components/ui'
 import { useScope } from '@/context/ScopeContext'
 import { visibleWorkspaces } from '@/lib/shell-mode'
 import { EXECUTION_MODES, MODE_LABELS } from '@/lib/validation/enums'
+import { modeLabelTh } from '@/lib/presentation/labels-th'
 import { buildPlanModeEnvelope } from '../import/plan-mode-envelope'
 import { useFetch } from './useApi'
 import { usePlanIntake } from './usePlanIntake'
@@ -321,7 +322,7 @@ export default function PlanModeCustomizerModal({ open, onClose, onGenerated }) 
                   >
                     {EXECUTION_MODES.map((m) => (
                       <option key={m} value={m}>
-                        {MODE_LABELS[m]}
+                        {modeLabelTh(m)}
                       </option>
                     ))}
                   </select>

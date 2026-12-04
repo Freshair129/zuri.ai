@@ -17,7 +17,7 @@ export default function ProjectExecutionModePage() {
   const { projectId, mode } = useParams()
   const executionMode = MODE_SLUGS[mode]
   if (!executionMode) {
-    return <EmptyState title="Unknown execution mode" hint={`"${mode}" is not one of the seven canonical modes.`} />
+    return <EmptyState title="ไม่รู้จักรูปแบบการทำงานนี้" hint={`"${mode}" ไม่ใช่หนึ่งใน 7 รูปแบบการทำงานมาตรฐาน`} />
   }
   return <ExecutionModeView mode={executionMode} projectId={projectId} />
 }

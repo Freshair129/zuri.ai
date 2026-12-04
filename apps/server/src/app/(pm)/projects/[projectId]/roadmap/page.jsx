@@ -4,7 +4,7 @@ import { useParams } from 'next/navigation'
 import { Card, EmptyState, ErrorState, Kpi, PageHeader, ProgressBar, SectionTitle, StatusPill } from '@/components/ui'
 import { LoadingCard, useFetch } from '@/modules/project-manager/components/useApi'
 import WorkViewTabs from '@/modules/project-manager/components/WorkViewTabs'
-import { MODE_LABELS } from '@/lib/validation/enums'
+import { modeLabelTh } from '@/lib/presentation/labels-th'
 import { formatProgressPercent } from '@/modules/project-manager/progress/strategies'
 import { humanizeEnumValue, reasonLabel, resolveContainerLabel, resolveItemLabel } from '@/modules/project-manager/application/project-roadmap-labels'
 import { formatDateTh } from '@/lib/presentation/format-th'
@@ -33,7 +33,7 @@ function ContractValue({ label, value }) {
 
 function EvidenceKeys({ evidence }) {
   const keys = Object.keys(evidence || {})
-  return <span>{keys.length ? keys.join(', ') : 'No progress evidence recorded.'}</span>
+  return <span>{keys.length ? keys.join(', ') : 'ยังไม่มีหลักฐานความคืบหน้า'}</span>
 }
 
 function GoalCard({ goal }) {
@@ -41,17 +41,17 @@ function GoalCard({ goal }) {
     <Card>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[10px] text-muted">{goal.code} · Business Goal</p>
+          <p className="text-[10px] text-muted">{goal.code} · เป้าหมายธุรกิจ</p>
           <h3 className="truncate text-sm font-bold">{goal.title}</h3>
           {goal.description && <p className="mt-1 text-xs text-muted">{goal.description}</p>}
         </div>
         <StatusPill status={goal.status} />
       </div>
       <div className="mt-3 flex items-center gap-3">
-        <ProgressBar percent={goal.progress} label="Business Goal progress" />
+        <ProgressBar percent={goal.progress} label="ความคืบหน้าเป้าหมายธุรกิจ" />
         <span className="shrink-0 text-xs font-bold">{goal.progress}%</span>
       </div>
-      <p className="mt-2 text-[10px] text-muted">Target: {dateLabel(goal.targetAt)}</p>
+      <p className="mt-2 text-[10px] text-muted">เป้าหมาย: {dateLabel(goal.targetAt)}</p>
     </Card>
   )
 }
@@ -67,14 +67,14 @@ function WorkItemRow({ item }) {
         <StatusPill status={item.status} />
       </div>
       <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted">
-        <span>Target: {dateLabel(item.targetAt)}</span>
-        <span>Start: {dateLabel(item.startAt)}</span>
-        {item.assignee.status === 'READY' ? <span>Owner: {item.assignee.displayName}</span> : <Unavailable value={item.assignee} />}
+        <span>กำหนดเสร็จ: {dateLabel(item.targetAt)}</span>
+        <span>เริ่ม: {dateLabel(item.startAt)}</span>
+        {item.assignee.status === 'READY' ? <span>ผู้รับผิดชอบ: {item.assignee.displayName}</span> : <Unavailable value={item.assignee} />}
       </div>
-      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted" aria-label="Work item contract fields">
-        <ContractValue label="Tags" value={item.tags} />
-        <ContractValue label="Criteria" value={item.criteria} />
-        <ContractValue label="Completion evidence" value={item.evidence} />
+      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted" aria-label="รายละเอียดรายการงาน">
+        <ContractValue label="แท็ก" value={item.tags} />
+        <ContractValue label="เกณฑ์" value={item.criteria} />
+        <ContractValue label="หลักฐานการเสร็จงาน" value={item.evidence} />
       </div>
     </div>
   )
@@ -87,7 +87,7 @@ function PlanSection({ plan, containers, items }) {
     <Card>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[10px] text-muted" title={`Plan ID: ${plan.planId}`}>{plan.planCode} · {MODE_LABELS[plan.executionModeId] || plan.executionModeId}</p>
+          <p className="text-[10px] text-muted" title={`Plan ID: ${plan.planId}`}>{plan.planCode} · {modeLabelTh(plan.executionModeId)}</p>
           <h3 className="text-sm font-bold">{plan.name}</h3>
           <p className="mt-1 text-[10px] text-muted">{plan.displayVocabulary.containers.join(' → ')} → {plan.displayVocabulary.items.join(' / ')}</p>
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted" aria-label="Execution plan identities">
@@ -103,7 +103,7 @@ function PlanSection({ plan, containers, items }) {
         <ProgressBar percent={plan.progress.percent} label={`${plan.name} progress`} />
         <span className="shrink-0 text-xs font-bold">{formatProgressPercent(plan.progress.percent)}</span>
       </div>
-      <p className="mt-2 text-[10px] text-muted">Progress evidence: <EvidenceKeys evidence={plan.progress.evidence} /></p>
+      <p className="mt-2 text-[10px] text-muted">หลักฐานความคืบหน้า: <EvidenceKeys evidence={plan.progress.evidence} /></p>
       <div className="mt-3 space-y-2">
         {planContainers.map((container) => (
           <div key={container.containerId} className="rounded-lg bg-[var(--surface-mid)] px-3 py-2">
@@ -114,14 +114,14 @@ function PlanSection({ plan, containers, items }) {
               </div>
               <StatusPill status={container.status} />
             </div>
-            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted" aria-label="Execution container contract fields">
+            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted" aria-label="รายละเอียดกลุ่มงาน">
               <span title={container.parentContainerId ? `Parent container ID: ${container.parentContainerId}` : undefined}>
-                Parent: {resolveContainerLabel(containers, container.parentContainerId) || '—'}
+                กลุ่มหลัก: {resolveContainerLabel(containers, container.parentContainerId) || '—'}
               </span>
-              <span>Start: {dateLabel(container.startAt)}</span>
-              <span>Target: {dateLabel(container.targetAt)}</span>
-              <ContractValue label="Progress evidence" value={container.progressEvidence} />
-              <span>Closure: {container.closure.completed} completed · {container.closure.open} open · {container.closure.blocked} blocked · {container.closure.carryOver ?? '—'} carry-over</span>
+              <span>เริ่ม: {dateLabel(container.startAt)}</span>
+              <span>กำหนดเสร็จ: {dateLabel(container.targetAt)}</span>
+              <ContractValue label="หลักฐานความคืบหน้า" value={container.progressEvidence} />
+              <span>ปิดงาน: เสร็จ {container.closure.completed} · เปิดอยู่ {container.closure.open} · ติดขัด {container.closure.blocked} · ยกไป {container.closure.carryOver ?? '—'}</span>
             </div>
             <div className="mt-2 space-y-2">
               {planItems.filter((item) => item.containerId === container.containerId).map((item) => <WorkItemRow key={item.workItemId} item={item} />)}
@@ -129,7 +129,7 @@ function PlanSection({ plan, containers, items }) {
           </div>
         ))}
         {planItems.filter((item) => item.containerId === null).map((item) => <WorkItemRow key={item.workItemId} item={item} />)}
-        {!planContainers.length && !planItems.length && <p className="text-xs text-muted">No work recorded.</p>}
+        {!planContainers.length && !planItems.length && <p className="text-xs text-muted">ยังไม่มีงานที่บันทึกไว้</p>}
       </div>
     </Card>
   )
@@ -140,104 +140,104 @@ export default function ProjectRoadmapPage() {
   const roadmap = useFetch(projectId ? `/api/projects/${projectId}/roadmap` : null)
 
   if (roadmap.loading) return <LoadingCard />
-  if (roadmap.error) return <ErrorState title="Execution Roadmap unavailable" detail={roadmap.error} retry={roadmap.reload} />
-  if (!roadmap.data) return <ErrorState title="Project not found" />
+  if (roadmap.error) return <ErrorState title="ยังแสดงแผนการดำเนินงานไม่ได้" detail={roadmap.error} retry={roadmap.reload} />
+  if (!roadmap.data) return <ErrorState title="ไม่พบโปรเจกต์" />
 
   const data = roadmap.data
   return (
     <div>
       <PageHeader
-        eyebrow="Project Work · Execution Roadmap"
+        eyebrow="งานโปรเจกต์ · แผนการดำเนินงาน"
         title={data.project.name}
-        subtitle={`${data.project.code} · one read model over the Project execution graph`}
+        subtitle={`${data.project.code} · ภาพรวมการดำเนินงานของโปรเจกต์`}
         actions={<StatusPill status={data.project.status} />}
       />
       <WorkViewTabs projectId={projectId} />
 
       <div className="mb-4 grid grid-cols-5 gap-3 max-xl:grid-cols-3 max-md:grid-cols-2">
-        <Kpi label="Total work" value={data.summary.total} />
-        <Kpi label="Backlog" value={data.summary.backlog} />
-        <Kpi label="Open" value={data.summary.open} />
-        <Kpi label="Completed" value={data.summary.completed} tone="good" />
-        <Kpi label="Blocked" value={data.summary.blocked} tone={data.summary.blocked ? 'warn' : 'good'} />
+        <Kpi label="งานทั้งหมด" value={data.summary.total} />
+        <Kpi label="งานค้าง" value={data.summary.backlog} />
+        <Kpi label="เปิดอยู่" value={data.summary.open} />
+        <Kpi label="เสร็จแล้ว" value={data.summary.completed} tone="good" />
+        <Kpi label="ติดขัด" value={data.summary.blocked} tone={data.summary.blocked ? 'warn' : 'good'} />
       </div>
 
       <div className="mb-4 grid grid-cols-2 gap-3 max-lg:grid-cols-1">
         <Card warm>
-          <SectionTitle caption="Strategy-based Project roll-up">Project progress</SectionTitle>
+          <SectionTitle caption="สรุปความคืบหน้าตามกลยุทธ์ของโปรเจกต์">ความคืบหน้าโปรเจกต์</SectionTitle>
           <div className="flex items-center gap-3">
-            <ProgressBar percent={data.project.progress.percent} label="Project progress" />
+            <ProgressBar percent={data.project.progress.percent} label="ความคืบหน้าโปรเจกต์" />
             <span className="shrink-0 text-sm font-bold">{formatProgressPercent(data.project.progress.percent)}</span>
           </div>
           {data.project.progress.warnings.length > 0 && <p className="mt-2 text-[10px] text-muted">{data.project.progress.warnings.join(' ')}</p>}
-          <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted" aria-label="Project roadmap references">
-            <ContractValue label="Linked Business Goal IDs" value={data.project.goalIds} />
-            <ContractValue label="Project risk IDs" value={data.project.riskIds} />
-            <ContractValue label="Active source" value={data.sources} />
+          <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted" aria-label="ข้อมูลอ้างอิงของแผนโปรเจกต์">
+            <ContractValue label="รหัสเป้าหมายธุรกิจที่เชื่อมไว้" value={data.project.goalIds} />
+            <ContractValue label="รหัสความเสี่ยงของโปรเจกต์" value={data.project.riskIds} />
+            <ContractValue label="แหล่งข้อมูลที่ใช้อยู่" value={data.sources} />
           </div>
         </Card>
         <Card>
-          <SectionTitle caption={`Deadline: ${humanizeEnumValue(data.summary.deadlineState)}`}>Project outcome</SectionTitle>
-          <p className="text-sm font-semibold">{data.project.outcome || 'No project outcome recorded.'}</p>
-          <p className="mt-2 text-[10px] text-muted">Target: {dateLabel(data.project.targetAt)}</p>
+          <SectionTitle caption={`กำหนดส่ง: ${humanizeEnumValue(data.summary.deadlineState)}`}>ผลลัพธ์ของโปรเจกต์</SectionTitle>
+          <p className="text-sm font-semibold">{data.project.outcome || 'ยังไม่ได้บันทึกผลลัพธ์ของโปรเจกต์'}</p>
+          <p className="mt-2 text-[10px] text-muted">กำหนดเสร็จ: {dateLabel(data.project.targetAt)}</p>
           <div className="mt-2"><Unavailable value={data.project.accountableOwner} /></div>
         </Card>
       </div>
 
       <section aria-labelledby="business-goals-heading" className="mb-4">
-        <div id="business-goals-heading"><SectionTitle caption="Read-only projections owned by Business Strategy">Business Goals</SectionTitle></div>
+        <div id="business-goals-heading"><SectionTitle caption="ดูได้อย่างเดียว เป็นข้อมูลจากกลยุทธ์ธุรกิจ">เป้าหมายธุรกิจ</SectionTitle></div>
         {data.goals.length === 0 ? (
-          <EmptyState title="No Business Goals linked" hint="The Project outcome remains independent; link an existing Business Goal from Business Strategy." />
+          <EmptyState title="ยังไม่ได้เชื่อมเป้าหมายธุรกิจ" hint="ผลลัพธ์ของโปรเจกต์ยังแยกอิสระ เชื่อมเป้าหมายธุรกิจที่มีอยู่จากกลยุทธ์ธุรกิจได้" />
         ) : (
           <div className="grid grid-cols-2 gap-3 max-lg:grid-cols-1">{data.goals.map((goal) => <GoalCard key={goal.id} goal={goal} />)}</div>
         )}
       </section>
 
       <section aria-labelledby="plans-heading" className="mb-4">
-        <div id="plans-heading"><SectionTitle caption="One neutral hierarchy with mode-specific vocabulary">Execution Plans</SectionTitle></div>
-        {data.plans.length === 0 ? <EmptyState title="No execution plans" hint="Import an Agent PlanEnvelope to populate the Roadmap." /> : (
+        <div id="plans-heading"><SectionTitle caption="โครงสร้างเดียว ใช้คำเรียกตามรูปแบบการทำงาน">แผนการดำเนินงาน</SectionTitle></div>
+        {data.plans.length === 0 ? <EmptyState title="ยังไม่มีแผนการดำเนินงาน" hint="นำเข้าแผนงานจากเอเจนต์เพื่อแสดงในแผนการดำเนินงาน" /> : (
           <div className="space-y-3">{data.plans.map((plan) => <PlanSection key={plan.planId} plan={plan} containers={data.containers} items={data.items} />)}</div>
         )}
       </section>
 
       <div className="grid grid-cols-2 gap-3 max-lg:grid-cols-1">
         <Card>
-          <SectionTitle caption={`${data.dependencies.items.length} project-contained edges`}>Dependencies and blockers</SectionTitle>
-          <ul aria-label="Roadmap dependency list" className="space-y-2">
-            {data.dependencies.items.length === 0 ? <li className="text-xs text-muted">No project-contained dependencies.</li> : data.dependencies.items.map((edge) => (
+          <SectionTitle caption={`${data.dependencies.items.length} ความเชื่อมโยงภายในโปรเจกต์`}>ความเชื่อมโยงและสิ่งที่ติดขัด</SectionTitle>
+          <ul aria-label="รายการความเชื่อมโยง" className="space-y-2">
+            {data.dependencies.items.length === 0 ? <li className="text-xs text-muted">ยังไม่มีความเชื่อมโยงภายในโปรเจกต์</li> : data.dependencies.items.map((edge) => (
               <li
                 key={edge.id}
                 className="rounded-lg bg-[var(--surface-mid)] px-3 py-2 text-xs"
                 title={`${edge.source.endpointType}:${edge.source.endpointId} → ${edge.target.endpointType}:${edge.target.endpointId}`}
               >
                 <p><span className="font-semibold">{edge.source.code || edge.source.title}</span> → <span className="font-semibold">{edge.target.code || edge.target.title}</span> <span className="ml-2 text-muted">{edge.dependencyType}</span></p>
-                <p className="mt-1 text-[10px] text-muted">Blocked reason: {edge.blockedReason || '—'} · Affected item: {resolveItemLabel(data.items, edge.affectedItemId) || '—'}</p>
-                <p className="text-[10px] text-muted">Blocker owner: {edge.blockingOwner?.status === 'UNAVAILABLE' ? <Unavailable value={edge.blockingOwner} /> : edge.blockingOwner?.displayName || '—'}</p>
+                <p className="mt-1 text-[10px] text-muted">สาเหตุที่ติดขัด: {edge.blockedReason || '—'} · งานที่ได้รับผลกระทบ: {resolveItemLabel(data.items, edge.affectedItemId) || '—'}</p>
+                <p className="text-[10px] text-muted">ผู้ดูแลสิ่งที่ติดขัด: {edge.blockingOwner?.status === 'UNAVAILABLE' ? <Unavailable value={edge.blockingOwner} /> : edge.blockingOwner?.displayName || '—'}</p>
               </li>
             ))}
           </ul>
         </Card>
         <Card>
-          <SectionTitle caption="Required gates and close decision">Closure</SectionTitle>
-          <p className="text-xs">Completed: {data.closure.summary.completed} · Open: {data.closure.summary.open} · Blocked: {data.closure.summary.blocked}</p>
-          <p className="mt-1 text-xs">Carry-over: {data.closure.summary.carryOver ?? '—'}</p>
+          <SectionTitle caption="ด่านที่ต้องผ่านและการตัดสินใจปิดงาน">การปิดงาน</SectionTitle>
+          <p className="text-xs">เสร็จ: {data.closure.summary.completed} · เปิดอยู่: {data.closure.summary.open} · ติดขัด: {data.closure.summary.blocked}</p>
+          <p className="mt-1 text-xs">ยกไปรอบถัดไป: {data.closure.summary.carryOver ?? '—'}</p>
           <div className="mt-2"><Unavailable value={data.closure.decision} /></div>
           <div className="mt-3 space-y-1 text-xs">
-            {data.closure.gates.length === 0 ? <p className="text-muted">No gates recorded.</p> : data.closure.gates.map((gate) => (
-              <p key={gate.id} title={`Gate ID: ${gate.id}`}>{gate.code} · {gate.title} · {gate.status} · Evidence: {gate.evidencePresent ? 'present' : 'unavailable'}</p>
+            {data.closure.gates.length === 0 ? <p className="text-muted">ยังไม่มีด่านตรวจที่บันทึกไว้</p> : data.closure.gates.map((gate) => (
+              <p key={gate.id} title={`Gate ID: ${gate.id}`}>{gate.code} · {gate.title} · {gate.status} · หลักฐาน: {gate.evidencePresent ? 'มี' : 'ยังไม่มี'}</p>
             ))}
           </div>
         </Card>
       </div>
 
       <Card>
-        <SectionTitle caption="Supporting references remain read-only and explicit">Identity references</SectionTitle>
-        <div aria-label="Roadmap identity references" className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
-          <ContractValue label="Identity references" value={data.identityRefs} />
+        <SectionTitle caption="ข้อมูลอ้างอิงประกอบ ดูได้อย่างเดียว">ข้อมูลอ้างอิงรหัส</SectionTitle>
+        <div aria-label="ข้อมูลอ้างอิงรหัส" className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+          <ContractValue label="ข้อมูลอ้างอิงรหัส" value={data.identityRefs} />
         </div>
       </Card>
 
-      <p className="mt-4 text-[10px] text-muted">Business Goals remain owned by Business Strategy. Risks, tags, criteria, source and closure decision fields are explicit unavailable data until their owning contracts exist.</p>
+      <p className="mt-4 text-[10px] text-muted">เป้าหมายธุรกิจเป็นของกลยุทธ์ธุรกิจ ส่วนความเสี่ยง แท็ก เกณฑ์ แหล่งข้อมูล และการตัดสินใจปิดงาน จะแสดงว่า "ยังไม่มีข้อมูล" จนกว่าระบบที่เกี่ยวข้องจะพร้อม</p>
     </div>
   )
 }

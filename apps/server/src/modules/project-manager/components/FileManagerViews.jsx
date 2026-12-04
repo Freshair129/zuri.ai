@@ -12,10 +12,10 @@ import { Download, ExternalLink, Eye, FolderTree, History, LayoutGrid } from 'lu
 import { compareAssetsByTimeline } from '@/modules/project-manager/application/file-manager-read-model'
 
 export const FILE_MANAGER_VIEWS = [
-  { key: 'grid', label: 'Grid', icon: LayoutGrid },
-  { key: 'timeline', label: 'Timeline', icon: History },
-  { key: 'by-project', label: 'By project', icon: FolderTree },
-  { key: 'preview', label: 'Preview', icon: Eye },
+  { key: 'grid', label: 'ตาราง', icon: LayoutGrid },
+  { key: 'timeline', label: 'ไทม์ไลน์', icon: History },
+  { key: 'by-project', label: 'ตามโปรเจกต์', icon: FolderTree },
+  { key: 'preview', label: 'ตัวอย่าง', icon: Eye },
 ]
 
 /**
@@ -108,13 +108,13 @@ function GridView({ assets, renderAsset }) {
 
 function TimelineView({ assets, renderAsset }) {
   const ordered = timelineOrderedAssets(assets)
-  if (!ordered.length) return <p className="text-xs text-muted">No files yet.</p>
+  if (!ordered.length) return <p className="text-xs text-muted">ยังไม่มีไฟล์</p>
   return <div className="grid gap-3 md:grid-cols-2">{ordered.map(renderAsset)}</div>
 }
 
 function ByProjectView({ assets, groups, renderAsset }) {
   const resolved = resolveProjectGroups(groups, assets)
-  if (!resolved.length) return <p className="text-xs text-muted">No files yet.</p>
+  if (!resolved.length) return <p className="text-xs text-muted">ยังไม่มีไฟล์</p>
   return (
     <div className="grid gap-5">
       {resolved.map((group) => (
@@ -194,7 +194,7 @@ function PreviewCard({ asset }) {
 }
 
 function PreviewView({ assets }) {
-  if (!assets.length) return <p className="text-xs text-muted">No files yet.</p>
+  if (!assets.length) return <p className="text-xs text-muted">ยังไม่มีไฟล์</p>
   return (
     <div className="grid gap-3 md:grid-cols-2">
       {assets.map((asset) => <PreviewCard key={asset.id} asset={asset} />)}

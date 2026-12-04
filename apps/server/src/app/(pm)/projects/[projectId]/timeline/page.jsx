@@ -23,10 +23,10 @@ export default function ProjectTimelinePage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Project Work"
-        title="Schedule"
-        subtitle="Project window and milestone targets."
-        actions={<Link className="btn" href="/timeline" aria-label="View the schedule across all projects">All projects</Link>}
+        eyebrow="งานโปรเจกต์"
+        title="ตารางเวลา"
+        subtitle="ช่วงเวลาโปรเจกต์และเป้าหมายของหมุดหมาย"
+        actions={<Link className="btn" href="/timeline" aria-label="ดูตารางเวลาของทุกโปรเจกต์">ทุกโปรเจกต์</Link>}
       />
       <WorkViewTabs projectId={projectId} />
       <TimelineView projectId={projectId} />

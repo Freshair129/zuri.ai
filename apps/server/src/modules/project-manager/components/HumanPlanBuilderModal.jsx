@@ -8,7 +8,8 @@
 import { useEffect, useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import { Field, Modal } from '@/components/ui'
-import { EXECUTION_MODES, MODE_LABELS } from '@/lib/validation/enums'
+import { EXECUTION_MODES } from '@/lib/validation/enums'
+import { modeLabelTh } from '@/lib/presentation/labels-th'
 import { buildHumanPlan } from '../import/human-plan-builder'
 
 const EMPTY_STREAM = { name: '', mode: 'SOFTWARE_SPRINT', itemsText: '' }
@@ -136,7 +137,7 @@ export default function HumanPlanBuilderModal({
                   </Field>
                   <Field label="ลักษณะงานของสายงาน">
                     <select className="input" value={stream.mode} onChange={(event) => patchStream(index, { mode: event.target.value })} aria-label={`ลักษณะงานของสายงานที่ ${index + 1}`}>
-                      {EXECUTION_MODES.map((mode) => <option key={mode} value={mode}>{MODE_LABELS[mode]} ({mode})</option>)}
+                      {EXECUTION_MODES.map((mode) => <option key={mode} value={mode}>{modeLabelTh(mode)}</option>)}
                     </select>
                   </Field>
                 </div>

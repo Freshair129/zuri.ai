@@ -42,7 +42,7 @@ function render(Page, { selection = {} } = {}) {
 describe('the SKU hygiene tab', () => {
   it('renders the report frame, the lifecycle form and the replenishment card for the active Business', () => {
     const html = render(InventoryHygienePage, { selection: { businessId: 'biz-1' } })
-    expect(html).toContain('SKU Hygiene')
+    expect(html).toContain('ความสะอาดของ SKU')
     expect(html).toContain('href="/inventory/hygiene"')
     expect(html).toContain('href="/inventory/stocktakes"')
     expect(html).toContain('จัดการวงจรชีวิต SKU')

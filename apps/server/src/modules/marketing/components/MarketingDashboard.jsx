@@ -10,11 +10,12 @@
 
 import Link from 'next/link'
 import { ArrowRight, Plus } from 'lucide-react'
-import { Card, Kpi, PageHeader, SectionTitle, StatusPill, EmptyState, ProgressBar, TruncationNotice } from '@/components/ui'
+import { Card, Kpi, PageHeader, SectionTitle, EmptyState, ProgressBar, TruncationNotice } from '@/components/ui'
 import { useScope } from '@/context/ScopeContext'
 import { useFetch } from '@/modules/project-manager/components/useApi'
 import { growthPlansPath, strategyTabHref } from './marketing-contract'
 import { MarketingDataState, ScopeNotice, SourceNote } from './MarketingState'
+import { PhasePill } from './PhasePill'
 import MarketingPerformance from './MarketingPerformance'
 
 function planStatus(plan) {
@@ -32,56 +33,56 @@ export default function MarketingDashboard({ businessId }) {
     return result
   }, {})
   const strategyHref = strategyTabHref('/growth/strategy', 'plans')
-  const businessName = scope.shell.activeBusiness?.name || 'selected Business'
+  const businessName = scope.shell.activeBusiness?.name || 'ธุรกิจที่เลือก'
 
   if (!businessId) return <ScopeNotice />
   return (
     <main className="mx-auto max-w-6xl p-5 max-md:p-3">
       <PageHeader
-        eyebrow="MARKETING"
-        title="Growth dashboard"
-        subtitle={`Plan activity for ${businessName}. Provider performance is shown only when a measured source exists.`}
-        actions={data?.canWrite && <Link href={strategyTabHref('/growth/strategy', 'plans', { newPlan: true })} className="btn btn-primary"><Plus size={14} aria-hidden /> New plan</Link>}
+        eyebrow="การตลาด"
+        title="แดชบอร์ดการตลาด"
+        subtitle={`ความเคลื่อนไหวของแผนใน ${businessName} ผลงานจากผู้ให้บริการจะแสดงเมื่อมีแหล่งข้อมูลที่วัดได้เท่านั้น`}
+        actions={data?.canWrite && <Link href={strategyTabHref('/growth/strategy', 'plans', { newPlan: true })} className="btn btn-primary"><Plus size={14} aria-hidden /> สร้างแผนใหม่</Link>}
       />
       <MarketingDataState loading={loading} error={error} retry={reload}>
         <div className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Kpi label="Plans" value={plans.length} meta="Persisted Marketing plans" />
-          <Kpi label="Draft" value={counts.DRAFT || 0} meta="Needs review or decision" tone={counts.DRAFT ? 'warn' : undefined} />
-          <Kpi label="Approved" value={counts.APPROVED || 0} meta="Current plan state" tone={counts.APPROVED ? 'good' : undefined} />
-          <Kpi label="Archived" value={counts.ARCHIVED || 0} meta="Retained history" />
+          <Kpi label="แผนทั้งหมด" value={plans.length} meta="แผนการตลาดที่บันทึกไว้" />
+          <Kpi label="ฉบับร่าง" value={counts.DRAFT || 0} meta="รอตรวจทานหรือตัดสินใจ" tone={counts.DRAFT ? 'warn' : undefined} />
+          <Kpi label="อนุมัติแล้ว" value={counts.APPROVED || 0} meta="สถานะปัจจุบันของแผน" tone={counts.APPROVED ? 'good' : undefined} />
+          <Kpi label="เก็บถาวร" value={counts.ARCHIVED || 0} meta="ประวัติที่เก็บไว้" />
         </div>
-        <nav className="mb-5 flex flex-wrap gap-2" aria-label="Marketing planning tools">
-          <Link href="/growth/paid-media" className="btn text-[11px]">Paid Media</Link>
-          <Link href="/growth/broadcast" className="btn text-[11px]">Broadcast Planning</Link>
-          <Link href="/growth/ask-marketing" className="btn text-[11px]">Ask Marketing</Link>
-          <Link href="/growth/line-sales" className="btn text-[11px]">LINE OA Sales KPIs</Link>
+        <nav className="mb-5 flex flex-wrap gap-2" aria-label="เครื่องมือวางแผนการตลาด">
+          <Link href="/growth/paid-media" className="btn text-[11px]">สื่อโฆษณา (Paid Media)</Link>
+          <Link href="/growth/broadcast" className="btn text-[11px]">วางแผนบรอดแคสต์</Link>
+          <Link href="/growth/ask-marketing" className="btn text-[11px]">ถามข้อมูลการตลาด</Link>
+          <Link href="/growth/line-sales" className="btn text-[11px]">KPI ยอดขาย LINE OA</Link>
         </nav>
         <MarketingPerformance />
         {plans.length === 0 ? (
           <EmptyState
-            title="No Marketing plans yet"
-            hint="Create a plan to capture objective, audience, channels, budget, and actions as an immutable revision."
-            action={data?.canWrite && <Link href={strategyHref} className="btn btn-primary"><Plus size={13} aria-hidden /> Create first plan</Link>}
+            title="ยังไม่มีแผนการตลาด"
+            hint="สร้างแผนเพื่อบันทึกวัตถุประสงค์ กลุ่มเป้าหมาย ช่องทาง งบประมาณ และกิจกรรมเป็นฉบับที่แก้ย้อนหลังไม่ได้"
+            action={data?.canWrite && <Link href={strategyHref} className="btn btn-primary"><Plus size={13} aria-hidden /> สร้างแผนแรก</Link>}
           />
         ) : (
           <Card>
             <div className="mb-3 flex items-center justify-between gap-2">
-              <SectionTitle caption="Real plan records in the active Business">Recent plans</SectionTitle>
-              <Link href={strategyHref} className="btn text-[11px]">View Strategy <ArrowRight size={13} aria-hidden /></Link>
+              <SectionTitle caption="รายการแผนจริงในธุรกิจที่เลือก">แผนล่าสุด</SectionTitle>
+              <Link href={strategyHref} className="btn text-[11px]">ดูกลยุทธ์ <ArrowRight size={13} aria-hidden /></Link>
             </div>
-            {truncated && <TruncationNotice shown={plans.length} limit={100} noun="plans" hint="Open Strategy to work with the records currently returned." />}
+            {truncated && <TruncationNotice shown={plans.length} limit={100} noun="แผน" hint="เปิดหน้ากลยุทธ์เพื่อทำงานกับรายการที่ได้รับ" />}
             <div className="space-y-2">
               {plans.map((plan) => (
                 <Link key={plan.id} href={strategyTabHref('/growth/strategy', 'plans', { planId: plan.id })} className="block rounded-xl border border-[var(--border)] p-3 hover:bg-[var(--brand-surface)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--action-primary)]">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0"><p className="truncate text-xs font-bold">{plan.title || 'Untitled plan'}</p><p className="mt-1 text-[10px] text-muted">{plan.code || plan.id} · revision {plan.currentRevision || 1}</p></div>
-                    <StatusPill status={planStatus(plan)} />
+                    <div className="min-w-0"><p className="truncate text-xs font-bold">{plan.title || 'แผนไม่มีชื่อ'}</p><p className="mt-1 text-[10px] text-muted">{plan.code || plan.id} · ฉบับที่ {plan.currentRevision || 1}</p></div>
+                    <PhasePill status={planStatus(plan)} />
                   </div>
-                  {plan.progress !== undefined && <div className="mt-2"><ProgressBar percent={plan.progress} label={`${plan.title || 'Plan'} progress`} /></div>}
+                  {plan.progress !== undefined && <div className="mt-2"><ProgressBar percent={plan.progress} label={`ความคืบหน้าของ ${plan.title || 'แผน'}`} /></div>}
                 </Link>
               ))}
             </div>
-            <SourceNote>Marketing plan records. Progress is not inferred from action completion.</SourceNote>
+            <SourceNote>รายการแผนการตลาด ความคืบหน้าไม่ได้คำนวณจากการทำกิจกรรมเสร็จ</SourceNote>
           </Card>
         )}
       </MarketingDataState>

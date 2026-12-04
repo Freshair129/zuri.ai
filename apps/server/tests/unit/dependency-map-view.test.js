@@ -18,8 +18,8 @@ describe('Dependency Map view', () => {
   })
 
   it('handles empty project graphs without rendering a blank canvas', () => {
-    expect(view).toContain('No project dependencies')
-    expect(view).toContain('The project has nodes but no dependency edges yet.')
+    expect(view).toContain('ยังไม่มีความเชื่อมโยงในโปรเจกต์')
+    expect(view).toContain('โปรเจกต์นี้มีรายการแล้ว แต่ยังไม่มีความเชื่อมโยง')
   })
 
   it('keeps the visualization scrollable and motion-safe', () => {

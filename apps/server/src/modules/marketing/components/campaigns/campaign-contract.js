@@ -65,7 +65,7 @@ export function campaignExecutionReceipt(campaign) {
   if (!handoff) return null
   const version = (campaignPlan(campaign)?.versions || []).find((item) => item.id === handoff.planVersionId)
   return {
-    revision: version?.revision || handoff.revision || 'unavailable',
+    revision: version?.revision || handoff.revision || 'ไม่มีข้อมูล',
     isCurrentRevision: handoff.isCurrentRevision !== false,
     workspaceId: handoff.workspaceId || null,
     projectId: handoff.projectId || null,
@@ -80,18 +80,18 @@ export function campaignChannelLabel(value) {
     GA4: 'Google Analytics 4',
     SEO: 'SEO',
   }
-  return labels[value] || value || 'Unknown channel'
+  return labels[value] || value || 'ไม่ทราบช่องทาง'
 }
 
 export function campaignDateWindow(campaign) {
   const brief = campaign?.campaignBrief || campaignCurrentBrief(campaign)
-  if (!brief?.startDate && !brief?.endDate) return 'Dates unavailable'
-  return `${brief.startDate || 'Start unavailable'} → ${brief.endDate || 'End unavailable'}`
+  if (!brief?.startDate && !brief?.endDate) return 'ไม่มีข้อมูลวันที่'
+  return `${brief.startDate || 'ไม่มีวันเริ่ม'} → ${brief.endDate || 'ไม่มีวันสิ้นสุด'}`
 }
 
 export function campaignBudget(campaign) {
   const budget = campaign?.budget
-  if (budget === null || budget === undefined || budget === '') return 'Budget unavailable'
+  if (budget === null || budget === undefined || budget === '') return 'ไม่มีข้อมูลงบประมาณ'
   return `${budget} ${campaign.currency || ''}`.trim()
 }
 

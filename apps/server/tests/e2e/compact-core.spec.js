@@ -59,9 +59,9 @@ test('fresh Compact operator, signup, Business/PM scope, seven views and restart
     const project = await checked(await request(page, 'POST', '/api/projects', { workspaceId: a.workspace.id, name: 'Compact durable project' }))
     await checked(await request(page, 'PATCH', `/api/projects/${project.id}`, { name: 'Compact updated project', version: project.version }))
     const modes = [
-      ['SOFTWARE_SPRINT', 'sprint', 'Software Sprint'], ['DATA_MIGRATION', 'migration', 'Data Migration'],
-      ['B2B_SALES', 'b2b-sales', 'B2B Sales'], ['B2C_CAMPAIGN', 'b2c-campaign', 'B2C Campaign'],
-      ['PRODUCT_LAUNCH', 'product-launch', 'Product Launch'], ['OPERATIONS', 'operations', 'Operations'], ['BUSINESS_EXPANSION', 'expansion', 'Business Expansion'],
+      ['SOFTWARE_SPRINT', 'sprint', 'พัฒนาซอฟต์แวร์'], ['DATA_MIGRATION', 'migration', 'ย้ายข้อมูล'],
+      ['B2B_SALES', 'b2b-sales', 'ขายองค์กร'], ['B2C_CAMPAIGN', 'b2c-campaign', 'แคมเปญลูกค้าทั่วไป'],
+      ['PRODUCT_LAUNCH', 'product-launch', 'เปิดตัวสินค้า'], ['OPERATIONS', 'operations', 'งานประจำ'], ['BUSINESS_EXPANSION', 'expansion', 'ขยายธุรกิจ'],
     ]
     for (const [mode] of modes) await checked(await request(page, 'POST', '/api/workstreams', { projectId: project.id, name: mode, code: `COMPACT-${mode}`, executionMode: mode }))
     await page.goto('/businesses')

@@ -11,7 +11,8 @@ import { useRouter } from 'next/navigation'
 import { Plus, Trash2, ArrowRight, ArrowLeft } from 'lucide-react'
 import { PageHeader, Card, SectionTitle, Field, EmptyState } from '@/components/ui'
 import { useScope } from '@/context/ScopeContext'
-import { EXECUTION_MODES, MODE_LABELS, MODE_DEFAULT_STRATEGY } from '@/lib/validation/enums'
+import { EXECUTION_MODES, MODE_DEFAULT_STRATEGY } from '@/lib/validation/enums'
+import { modeLabelTh } from '@/lib/presentation/labels-th'
 import { api } from '@/modules/project-manager/components/useApi'
 
 // Plain-language framing: the user picks what kind of WORK each stream is —
@@ -216,7 +217,7 @@ export default function ProjectWizardPage() {
           </Field>
           <div className="grid grid-cols-2 gap-3 max-md:grid-cols-1">
             <Field
-              label="Space"
+              label="พื้นที่ทำงาน"
               hint={destinationBusiness ? `ปลายทาง: ${destinationBusiness.name}` : 'ปลายทาง: งานระดับเครือ'}
             >
               <select
@@ -285,7 +286,7 @@ export default function ProjectWizardPage() {
                     >
                       {EXECUTION_MODES.map((m) => (
                         <option key={m} value={m}>
-                          {MODE_QUESTIONS[m]} ({MODE_LABELS[m]})
+                          {MODE_QUESTIONS[m]} ({modeLabelTh(m)})
                         </option>
                       ))}
                     </select>
@@ -356,7 +357,7 @@ export default function ProjectWizardPage() {
               <ul className="mb-3 space-y-1 text-[11px]">
                 {envelope.workstreams.map((ws) => (
                   <li key={ws.code} className="rounded-lg border border-[#ECEEF1] bg-[#FAFBFC] px-3 py-2">
-                    <b>{ws.name}</b> — {MODE_LABELS[ws.executionMode]} · {ws.items.length} งานเริ่มต้น
+                    <b>{ws.name}</b> — {modeLabelTh(ws.executionMode)} · {ws.items.length} งานเริ่มต้น
                   </li>
                 ))}
               </ul>

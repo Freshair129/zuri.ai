@@ -9,17 +9,17 @@ import { Card, EmptyState, ErrorState } from '@/components/ui'
 
 export function MarketingDataState({ loading, error, retry, children }) {
   if (loading) {
-    return <div className="card grid min-h-28 place-items-center p-6 text-xs text-muted" role="status">Loading Marketing data…</div>
+    return <div className="card grid min-h-28 place-items-center p-6 text-xs text-muted" role="status">กำลังโหลดข้อมูลการตลาด…</div>
   }
-  if (error) return <ErrorState title="Marketing data is unavailable" detail={error} retry={retry} />
+  if (error) return <ErrorState title="ไม่สามารถโหลดข้อมูลการตลาดได้" detail={error} retry={retry} />
   return children
 }
 
-export function UnavailableState({ title = 'Not available yet', hint }) {
-  return <EmptyState title={title} hint={hint || 'This capability has no connected source in the current slice.'} />
+export function UnavailableState({ title = 'ยังไม่พร้อมใช้งาน', hint }) {
+  return <EmptyState title={title} hint={hint || 'ความสามารถนี้ยังไม่มีแหล่งข้อมูลที่เชื่อมต่อ'} />
 }
 
-export function ScopeNotice({ children = 'Choose a Business in the shell to view Marketing.' }) {
+export function ScopeNotice({ children = 'เลือกธุรกิจที่เมนูด้านบนเพื่อดูข้อมูลการตลาด' }) {
   return <div className="card p-4 text-xs text-muted" role="status">{children}</div>
 }
 
@@ -31,5 +31,5 @@ export function InlineNotice({ children, tone = 'info' }) {
 }
 
 export function SourceNote({ children }) {
-  return <p className="mt-2 text-[10px] text-muted">Source: {children}</p>
+  return <p className="mt-2 text-[10px] text-muted">แหล่งที่มา: {children}</p>
 }

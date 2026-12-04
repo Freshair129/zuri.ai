@@ -6,8 +6,8 @@ const view = readFileSync(resolve(process.cwd(), 'src/modules/people/components/
 
 describe('HR / People directory boundary', () => {
   it('keeps People distinct from Project Team', () => {
-    expect(view).toContain('People Directory')
-    expect(view).toContain('Project Team is a separate Project-local view')
+    expect(view).toContain('รายชื่อทีมงาน')
+    expect(view).toContain('ทีมโปรเจกต์เป็นมุมมองแยกต่างหาก')
     expect(view).toContain('/api/people?businessId=')
   })
 })

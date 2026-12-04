@@ -8,18 +8,18 @@
 export const GROWTH_PLANS_PATH = '/api/growth/plans'
 
 export const STRATEGY_TABS = [
-  { key: 'situation', label: 'Situation' },
-  { key: 'objectives', label: 'Objectives' },
-  { key: 'plans', label: 'Plans' },
-  { key: 'scenarios', label: 'Scenarios' },
+  { key: 'situation', label: 'สถานการณ์' },
+  { key: 'objectives', label: 'วัตถุประสงค์' },
+  { key: 'plans', label: 'แผน' },
+  { key: 'scenarios', label: 'สถานการณ์จำลอง' },
 ]
 
 export const CAMPAIGN_TABS = [
-  { key: 'brief', label: 'Brief' },
-  { key: 'plan', label: 'Plan' },
-  { key: 'timeline', label: 'Timeline' },
-  { key: 'results', label: 'Results' },
-  { key: 'decisions', label: 'Decisions' },
+  { key: 'brief', label: 'บรีฟ' },
+  { key: 'plan', label: 'แผนงาน' },
+  { key: 'timeline', label: 'ไทม์ไลน์' },
+  { key: 'results', label: 'ผลลัพธ์' },
+  { key: 'decisions', label: 'การตัดสินใจ' },
 ]
 
 export const PLAN_CHANNELS = [
@@ -35,22 +35,22 @@ export const PLAN_CHANNELS = [
 // and no zero. A number may only ever come from a connected provider reader
 // owned by Integration, so the shape of this list cannot express a measurement.
 export const PROVIDER_METRICS = [
-  { key: 'spend', label: 'Ad spend', help: 'Billed by the ad provider' },
-  { key: 'revenue', label: 'Revenue (attributed)', help: 'Attributed by the analytics provider' },
-  { key: 'roas', label: 'ROAS', help: 'Return on ad spend' },
-  { key: 'cpl', label: 'Cost per lead', help: 'Spend divided by qualified leads' },
-  { key: 'ctr', label: 'CTR', help: 'Clicks divided by served views' },
-  { key: 'served', label: 'Served views', help: 'Counted by the ad provider' },
-  { key: 'clicks', label: 'Clicks', help: 'Counted by the ad provider' },
-  { key: 'leads', label: 'Leads', help: 'Qualified by CRM, not by the ad provider' },
+  { key: 'spend', label: 'ค่าโฆษณา', help: 'ยอดที่ผู้ให้บริการโฆษณาเรียกเก็บ' },
+  { key: 'revenue', label: 'รายได้ (ที่ระบุที่มา)', help: 'ระบุที่มาโดยผู้ให้บริการวิเคราะห์ข้อมูล' },
+  { key: 'roas', label: 'ROAS', help: 'ผลตอบแทนจากค่าโฆษณา' },
+  { key: 'cpl', label: 'ต้นทุนต่อลีด', help: 'ค่าโฆษณาหารด้วยจำนวนลีดที่ผ่านเกณฑ์' },
+  { key: 'ctr', label: 'CTR', help: 'จำนวนคลิกหารด้วยจำนวนที่แสดงผล' },
+  { key: 'served', label: 'จำนวนที่แสดงผล', help: 'นับโดยผู้ให้บริการโฆษณา' },
+  { key: 'clicks', label: 'จำนวนคลิก', help: 'นับโดยผู้ให้บริการโฆษณา' },
+  { key: 'leads', label: 'ลีด', help: 'คัดกรองโดย CRM ไม่ใช่โดยผู้ให้บริการโฆษณา' },
 ]
 
 // Trend panels reserved by the same approved layout. A panel renders a chart
 // only when its provider reader exists; this slice has none, so no chart
 // library is a dependency yet.
 export const PROVIDER_PANELS = [
-  { key: 'spend-vs-revenue', label: 'Ad spend vs revenue', help: 'Needs an ad provider and an attribution source' },
-  { key: 'ctr-trend', label: 'CTR trend', help: 'Needs an ad provider reader' },
+  { key: 'spend-vs-revenue', label: 'ค่าโฆษณาเทียบกับรายได้', help: 'ต้องมีผู้ให้บริการโฆษณาและแหล่งระบุที่มา' },
+  { key: 'ctr-trend', label: 'แนวโน้ม CTR', help: 'ต้องเชื่อมต่อผู้ให้บริการโฆษณา' },
 ]
 
 // The single place that decides whether a measurement may be displayed.
@@ -152,26 +152,26 @@ export function normalizePlanPayload(payload = {}) {
 export function validatePlanPayload(payload, title = '', options = {}) {
   const value = normalizePlanPayload(payload)
   const errors = []
-  if (!String(title).trim()) errors.push('Give this plan a title.')
-  if (!value.objective.trim()) errors.push('Describe the objective.')
-  if (!value.situation.trim()) errors.push('Describe the situation.')
-  if (!value.audience.trim()) errors.push('Describe the audience.')
-  if (!value.channels.length) errors.push('Choose at least one channel.')
-  if (!Number.isFinite(value.budget) || value.budget < 0) errors.push('Budget must be zero or more.')
-  if (!/^[A-Z]{3}$/.test(value.currency)) errors.push('Currency must be a three-letter code.')
-  if (!value.successMetric.trim()) errors.push('Describe the success metric intent.')
+  if (!String(title).trim()) errors.push('ตั้งชื่อแผนนี้')
+  if (!value.objective.trim()) errors.push('ระบุวัตถุประสงค์')
+  if (!value.situation.trim()) errors.push('ระบุสถานการณ์')
+  if (!value.audience.trim()) errors.push('ระบุกลุ่มเป้าหมาย')
+  if (!value.channels.length) errors.push('เลือกช่องทางอย่างน้อยหนึ่งช่องทาง')
+  if (!Number.isFinite(value.budget) || value.budget < 0) errors.push('งบประมาณต้องเป็น 0 หรือมากกว่า')
+  if (!/^[A-Z]{3}$/.test(value.currency)) errors.push('สกุลเงินต้องเป็นรหัสตัวอักษร 3 ตัว')
+  if (!value.successMetric.trim()) errors.push('ระบุเจตนาของตัวชี้วัดความสำเร็จ')
   if (!value.actions.length || value.actions.some((action) => !action.title.trim())) {
-    errors.push('Every action needs a title.')
+    errors.push('ทุกกิจกรรมต้องมีชื่อ')
   }
   if (options.campaignBriefRequired || value.campaignBrief) {
     const brief = value.campaignBrief || emptyCampaignBrief()
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(brief.startDate)) errors.push('Start date must use YYYY-MM-DD.')
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(brief.endDate)) errors.push('End date must use YYYY-MM-DD.')
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(brief.startDate)) errors.push('วันเริ่มต้องอยู่ในรูปแบบ YYYY-MM-DD')
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(brief.endDate)) errors.push('วันสิ้นสุดต้องอยู่ในรูปแบบ YYYY-MM-DD')
     if (/^\d{4}-\d{2}-\d{2}$/.test(brief.startDate) && /^\d{4}-\d{2}-\d{2}$/.test(brief.endDate) && brief.endDate < brief.startDate) {
-      errors.push('End date must be on or after the start date.')
+      errors.push('วันสิ้นสุดต้องไม่ก่อนวันเริ่ม')
     }
-    if (!brief.offer.trim()) errors.push('Describe the offer.')
-    if (!brief.conditions.trim()) errors.push('Describe the campaign conditions.')
+    if (!brief.offer.trim()) errors.push('ระบุข้อเสนอ')
+    if (!brief.conditions.trim()) errors.push('ระบุเงื่อนไขของแคมเปญ')
   }
   return errors
 }
@@ -222,7 +222,7 @@ export function diffPlanPayload(before = {}, after = {}) {
 }
 
 export function formatMarketingDate(value) {
-  if (!value) return 'Unknown date'
+  if (!value) return 'ไม่ทราบวันที่'
   const date = new Date(value)
-  return Number.isFinite(date.getTime()) ? date.toLocaleString() : 'Unknown date'
+  return Number.isFinite(date.getTime()) ? date.toLocaleString() : 'ไม่ทราบวันที่'
 }

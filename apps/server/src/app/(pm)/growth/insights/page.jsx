@@ -35,8 +35,8 @@ function InsightsPageBody() {
     return (
       <p className="card p-4 text-sm" role="status" data-testid="insights-unavailable">
         {brands.code === 'INSIGHTS_NOT_CONFIGURED'
-          ? 'Insights ยังไม่เปิดใช้ในรุ่นนี้: ยังไม่มีแหล่งข้อมูลรายงาน'
-          : `โหลด Insights ไม่สำเร็จ (${brands.code})`}
+          ? 'ข้อมูลเชิงลึกยังไม่เปิดใช้ในรุ่นนี้: ยังไม่มีแหล่งข้อมูลรายงาน'
+          : `โหลดข้อมูลเชิงลึกไม่สำเร็จ (${brands.code})`}
       </p>
     )
   }

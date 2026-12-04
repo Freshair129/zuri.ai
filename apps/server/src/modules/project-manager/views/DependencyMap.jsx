@@ -138,8 +138,8 @@ export default function DependencyMap({ graph: initialGraph }) {
   if (nodes.length === 0) {
     return (
       <EmptyState
-        title="No project dependencies"
-        hint="Add a dependency between work items, workstreams, milestones, gates, or containers to see the map."
+        title="ยังไม่มีความเชื่อมโยงในโปรเจกต์"
+        hint="เพิ่มความเชื่อมโยงระหว่างรายการงาน กลุ่มงาน หมุดหมาย ด่านตรวจ หรือกลุ่มย่อย เพื่อดูแผนผัง"
       />
     )
   }
@@ -235,7 +235,7 @@ export default function DependencyMap({ graph: initialGraph }) {
           <h2 className="text-sm font-bold">Dependency edges</h2>
         </div>
         {edges.length === 0 ? (
-          <p className="text-xs text-muted">The project has nodes but no dependency edges yet.</p>
+          <p className="text-xs text-muted">โปรเจกต์นี้มีรายการแล้ว แต่ยังไม่มีความเชื่อมโยง</p>
         ) : (
           <ol className="space-y-2">
             {edges.map((edge) => {

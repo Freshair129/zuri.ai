@@ -21,10 +21,10 @@ export default function ProjectAllWorkPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Project Work"
-        title="All Work"
-        subtitle="Every tracked work item in this project, across all execution modes."
-        actions={<Link className="btn" href="/work" aria-label="View all work across all projects">All projects</Link>}
+        eyebrow="งานโปรเจกต์"
+        title="งานทั้งหมด"
+        subtitle="งานทุกรายการที่ติดตามในโปรเจกต์นี้ ทุกรูปแบบการทำงาน"
+        actions={<Link className="btn" href="/work" aria-label="ดูงานทั้งหมดของทุกโปรเจกต์">ทุกโปรเจกต์</Link>}
       />
       <WorkViewTabs projectId={projectId} />
       <AllWorkView projectId={projectId} />

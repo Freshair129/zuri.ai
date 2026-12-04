@@ -15,7 +15,7 @@ function LinkRepoModal({ open, onClose, projectId, repos, onSaved }) {
   const [error, setError] = useState(null)
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }))
   return (
-    <Modal open={open} onClose={onClose} title="Link repository">
+    <Modal open={open} onClose={onClose} title="เชื่อมคลังซอร์สโค้ด">
       <form
         onSubmit={async (e) => {
           e.preventDefault()
@@ -32,7 +32,7 @@ function LinkRepoModal({ open, onClose, projectId, repos, onSaved }) {
           }
         }}
       >
-        <Field label="Repository">
+        <Field label="คลังซอร์สโค้ด">
           <select className="input" value={form.repoId} onChange={(e) => set('repoId', e.target.value)} required>
             {repos.map((r) => (
               <option key={r.id} value={r.id}>{r.code} · {r.fullName || r.provider}</option>
@@ -40,18 +40,18 @@ function LinkRepoModal({ open, onClose, projectId, repos, onSaved }) {
           </select>
         </Field>
         <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
-          <Field label="Role">
+          <Field label="บทบาท">
             <select className="input" value={form.role} onChange={(e) => set('role', e.target.value)}>
               {['PRIMARY', 'REFERENCE', 'INFRA', 'DOCS'].map((r) => <option key={r}>{r}</option>)}
             </select>
           </Field>
-          <Field label="Path scope"><input className="input" value={form.pathScope} onChange={(e) => set('pathScope', e.target.value)} placeholder="src/" /></Field>
-          <Field label="Branch"><input className="input" value={form.branch} onChange={(e) => set('branch', e.target.value)} placeholder="main" /></Field>
+          <Field label="ขอบเขตโฟลเดอร์"><input className="input" value={form.pathScope} onChange={(e) => set('pathScope', e.target.value)} placeholder="src/" /></Field>
+          <Field label="สาขา"><input className="input" value={form.branch} onChange={(e) => set('branch', e.target.value)} placeholder="main" /></Field>
         </div>
         {error && <p className="mb-2 text-[11px]" style={{ color: 'var(--danger)' }} role="alert">{error}</p>}
         <div className="flex justify-end gap-2">
-          <button type="button" className="btn" onClick={onClose}>Cancel</button>
-          <button type="submit" className="btn btn-primary">Link</button>
+          <button type="button" className="btn" onClick={onClose}>ยกเลิก</button>
+          <button type="submit" className="btn btn-primary">เชื่อม</button>
         </div>
       </form>
     </Modal>
@@ -72,17 +72,17 @@ export default function ProjectRepositoriesPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Project"
-        title="Linked repositories"
-        subtitle="Many-to-many links. A project is never identified by its repository — repositories are local metadata."
+        eyebrow="โปรเจกต์"
+        title="คลังซอร์สโค้ดที่เชื่อมไว้"
+        subtitle="เชื่อมได้หลายต่อหลายรายการ โปรเจกต์ไม่ได้ถูกระบุด้วยคลังซอร์สโค้ด ข้อมูลคลังเก็บไว้ในระบบนี้เท่านั้น"
         actions={
           <button type="button" className="btn btn-primary flex items-center gap-1" onClick={() => setLinkOpen(true)}>
-            <Plus size={12} aria-hidden /> Link repository
+            <Plus size={12} aria-hidden /> เชื่อมคลังซอร์สโค้ด
           </button>
         }
       />
       {links.length === 0 ? (
-        <EmptyState title="No repositories linked" hint="Register repositories under the Repos module, then link them here with a role." />
+        <EmptyState title="ยังไม่ได้เชื่อมคลังซอร์สโค้ด" hint="ลงทะเบียนคลังซอร์สโค้ดในโมดูลคลังก่อน แล้วมาเชื่อมที่นี่พร้อมระบุบทบาท" />
       ) : (
         <div className="grid grid-cols-2 gap-3 max-md:grid-cols-1">
           {links.map((link) => (
@@ -102,7 +102,7 @@ export default function ProjectRepositoriesPage() {
                 <button
                   type="button"
                   className="btn px-2 py-1"
-                  aria-label="Unlink"
+                  aria-label="ยกเลิกการเชื่อม"
                   onClick={async () => {
                     await api(`/api/repositories/link/${link.id}`, { method: 'DELETE' })
                     project.reload()

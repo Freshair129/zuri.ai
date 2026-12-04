@@ -32,9 +32,9 @@ test.describe('FR-040 Project Work views', () => {
     await expect(page.getByRole('navigation', { name: 'Project views' })).toHaveCount(0)
     await expect(page.getByRole('tree', { name: /work breakdown structure/i })).toBeVisible()
 
-    await page.getByRole('navigation', { name: 'Project work views' }).getByRole('link', { name: 'Dependency Map' }).click()
+    await page.getByRole('navigation', { name: 'Project work views' }).getByRole('link', { name: 'แผนผังความเชื่อมโยง' }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${projectId}/dependencies$`))
-    await expect(page.getByRole('heading', { name: 'Dependency Map' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'แผนผังความเชื่อมโยง' })).toBeVisible()
     await expect(page.getByRole('region', { name: 'Dependency edge list' })).toBeVisible()
     await expect(page.getByRole('navigation', { name: 'Project work views' })).toBeVisible()
   })
@@ -53,7 +53,7 @@ test.describe('FR-040 Project Work views', () => {
     const workViews = page.getByRole('navigation', { name: 'Project work views' })
     await expect(workViews).toBeVisible()
 
-    for (const label of ['Execution Roadmap', 'Structure Plan', 'Board', 'Work Items', 'Schedule', 'Milestones', 'Dependency Map']) {
+    for (const label of ['แผนการดำเนินงาน', 'โครงสร้างงาน', 'บอร์ด', 'รายการงาน', 'ตารางเวลา', 'หมุดหมาย', 'แผนผังความเชื่อมโยง']) {
       await expect(workViews.getByRole('link', { name: label, exact: true })).toBeVisible()
       // Unscoped: exactly one link on the whole page answers to this name.
       await expect(page.getByRole('link', { name: label, exact: true })).toHaveCount(1)
@@ -62,9 +62,9 @@ test.describe('FR-040 Project Work views', () => {
     await expect(page.getByRole('navigation', { name: 'Project sections' })).toHaveCount(0)
     await expect(page.getByRole('link', { name: 'หมุดหมายและเกต', exact: true })).toHaveCount(0)
 
-    await workViews.getByRole('link', { name: 'Milestones' }).click()
+    await workViews.getByRole('link', { name: 'หมุดหมาย' }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${resolved.id}/milestones$`))
-    await expect(page.getByRole('heading', { name: 'Milestones & Gates' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'หมุดหมายและเกต' })).toBeVisible()
   })
 
   test('renders the read-only Execution Roadmap over the same Project graph', async ({ page }) => {
@@ -72,12 +72,12 @@ test.describe('FR-040 Project Work views', () => {
     const resolved = await (await api(page.request).get('/api/resolve?type=PROJECT&code=PRJ-B01-TRANSFORM')).json()
 
     await page.goto(`/projects/${resolved.id}/roadmap`)
-    await expect(page.getByRole('heading', { name: 'Project outcome' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Business Goals' })).toBeVisible()
-    await expect(page.getByText('Execution Plans')).toBeVisible()
-    await expect(page.getByText('Dependencies and blockers')).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Closure' })).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Execution Roadmap' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'ผลลัพธ์ของโปรเจกต์' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'เป้าหมายธุรกิจ' })).toBeVisible()
+    await expect(page.getByText('แผนการดำเนินงาน', { exact: true }).first()).toBeVisible()
+    await expect(page.getByText('ความเชื่อมโยงและสิ่งที่ติดขัด')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'การปิดงาน' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'แผนการดำเนินงาน' })).toBeVisible()
   })
 
   test('clicks every Work view and keeps one current destination', async ({ page }) => {
@@ -85,13 +85,13 @@ test.describe('FR-040 Project Work views', () => {
     const resolved = await (await api(page.request).get('/api/resolve?type=PROJECT&code=PRJ-B01-TRANSFORM')).json()
     const projectId = resolved.id
     const views = [
-      ['Execution Roadmap', 'roadmap'],
-      ['Structure Plan', 'structure'],
-      ['Board', 'board'],
-      ['Work Items', 'all-work'],
-      ['Schedule', 'timeline'],
-      ['Milestones', 'milestones'],
-      ['Dependency Map', 'dependencies'],
+      ['แผนการดำเนินงาน', 'roadmap'],
+      ['โครงสร้างงาน', 'structure'],
+      ['บอร์ด', 'board'],
+      ['รายการงาน', 'all-work'],
+      ['ตารางเวลา', 'timeline'],
+      ['หมุดหมาย', 'milestones'],
+      ['แผนผังความเชื่อมโยง', 'dependencies'],
     ]
 
     await page.goto(`/projects/${projectId}/structure`)

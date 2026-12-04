@@ -65,7 +65,7 @@ export default function TimelineView({ projectId }) {
     }
   }
   if (dated.length === 0) {
-    return <EmptyState title="Nothing scheduled" hint="Set start/target dates on projects and milestones to see the timeline." />
+    return <EmptyState title="ยังไม่มีงานที่กำหนดเวลา" hint="ตั้งวันเริ่มและวันกำหนดเสร็จของโปรเจกต์และหมุดหมาย เพื่อดูไทม์ไลน์" />
   }
   const rangeStart = min(dated.map((d) => d.start))
   const rangeEnd = max(dated.map((d) => d.end))

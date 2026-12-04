@@ -14,7 +14,7 @@ export default function ProjectFilesPage() {
   if (project.loading) return <LoadingCard />
   if (project.error) return <ErrorState detail={project.error} retry={project.reload} />
   return <div>
-    <PageHeader eyebrow={project.data?.code || 'Project'} title="Files" subtitle="Managed Project files with local, external and portable metadata storage modes." />
+    <PageHeader eyebrow={project.data?.code || 'โปรเจกต์'} title="ไฟล์" subtitle="ไฟล์ของโปรเจกต์ที่จัดการไว้ เก็บได้ทั้งในเครื่อง ภายนอก และแบบพกพา" />
     <ManagedFilesPanel businessId={project.data.businessId} projectId={projectId} />
   </div>
 }

@@ -85,7 +85,7 @@ export default function InsightsLayout({ selection, brands = [], today, load, ap
   const exportHref = apiBase ? (metricKey, snapshot) => insightsApiPath('export', selection, { apiBase, metricKey, snapshot }) : null
 
   return (
-    <section className="grid gap-3" aria-label="Insights">
+    <section className="grid gap-3" aria-label="ข้อมูลเชิงลึก">
       <div className="card flex flex-wrap items-end gap-3 p-4">
         <label className="grid gap-1 text-[10px] font-semibold">
           แบรนด์

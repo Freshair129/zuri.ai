@@ -20,22 +20,22 @@
 // means the data is modeled but this particular row has no value.
 export const REASON_CODE_LABELS = Object.freeze({
   // Structural — the capability is not modeled yet.
-  TAGS_NOT_MODELED: 'Tags are not modeled yet.',
-  CRITERIA_NOT_MODELED: 'Completion criteria are not modeled yet.',
-  ITEM_EVIDENCE_NOT_MODELED: 'Completion evidence is not modeled yet.',
-  CONTAINER_PROGRESS_NOT_MODELED: 'Progress evidence is not modeled yet.',
-  CLOSURE_DECISION_NOT_MODELED: 'The closure decision is not modeled yet.',
-  PROJECT_ACCOUNTABILITY_NOT_MODELED: 'Project accountability is not modeled yet.',
-  SUPPORTING_IDENTITIES_NOT_MODELED: 'Supporting identity references are not modeled yet.',
-  RISK_MODEL_NOT_AVAILABLE: 'The risk model is not available yet.',
-  NO_APPROVED_SOURCE: 'No approved data source is configured yet.',
+  TAGS_NOT_MODELED: 'ระบบยังไม่รองรับแท็ก',
+  CRITERIA_NOT_MODELED: 'ระบบยังไม่รองรับเกณฑ์การเสร็จงาน',
+  ITEM_EVIDENCE_NOT_MODELED: 'ระบบยังไม่รองรับหลักฐานการเสร็จงาน',
+  CONTAINER_PROGRESS_NOT_MODELED: 'ระบบยังไม่รองรับหลักฐานความคืบหน้า',
+  CLOSURE_DECISION_NOT_MODELED: 'ระบบยังไม่รองรับการตัดสินใจปิดงาน',
+  PROJECT_ACCOUNTABILITY_NOT_MODELED: 'ระบบยังไม่รองรับผู้รับผิดชอบโปรเจกต์',
+  SUPPORTING_IDENTITIES_NOT_MODELED: 'ระบบยังไม่รองรับข้อมูลอ้างอิงประกอบ',
+  RISK_MODEL_NOT_AVAILABLE: 'ระบบยังไม่รองรับความเสี่ยง',
+  NO_APPROVED_SOURCE: 'ยังไม่ได้ตั้งค่าแหล่งข้อมูลที่อนุมัติ',
   // Per-row — the field is modeled, but this row has no resolved value.
-  BLOCKER_OWNER_NOT_RESOLVED: 'The blocker owner could not be resolved.',
-  ASSIGNEE_NOT_RESOLVED: 'The assignee could not be resolved.',
-  NO_ASSIGNEE: 'No assignee is set.',
+  BLOCKER_OWNER_NOT_RESOLVED: 'ระบุผู้ดูแลสิ่งที่ติดขัดไม่ได้',
+  ASSIGNEE_NOT_RESOLVED: 'ระบุผู้รับผิดชอบไม่ได้',
+  NO_ASSIGNEE: 'ยังไม่ได้กำหนดผู้รับผิดชอบ',
 })
 
-const FALLBACK_REASON_LABEL = 'Not available yet.'
+const FALLBACK_REASON_LABEL = 'ยังไม่มีข้อมูล'
 
 // Renders a value's UNAVAILABLE reason code as a short human sentence. Falls
 // back to a generic (still human) message for a code this map does not know
@@ -69,12 +69,12 @@ export function humanizeEnumValue(value) {
 export function resolveContainerLabel(containers, containerId) {
   if (!containerId) return null
   const match = (containers || []).find((container) => container.containerId === containerId)
-  return match ? match.code : 'Unresolved container'
+  return match ? match.code : 'ไม่พบกลุ่มงาน'
 }
 
 // Resolves a WorkItem id to its human code, searching the full items list.
 export function resolveItemLabel(items, workItemId) {
   if (!workItemId) return null
   const match = (items || []).find((item) => item.workItemId === workItemId)
-  return match ? match.code : 'Unresolved item'
+  return match ? match.code : 'ไม่พบรายการงาน'
 }

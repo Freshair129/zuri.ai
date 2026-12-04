@@ -128,7 +128,7 @@ export default function InventoryHygienePage() {
   return <div>
     <PageHeader
       eyebrow="คลังสินค้า · ตรวจความสะอาดแคตตาล็อก"
-      title="SKU Hygiene"
+      title="ความสะอาดของ SKU"
       subtitle={`รายงานความสะอาดของแคตตาล็อก — SKU ซ้ำ บริการที่ปนกับสินค้า SKU นิ่ง และจุดสั่งซื้อ${business ? ` · ${business.name}` : ''}`}
       actions={<button type="button" className="btn" onClick={() => refresh().catch((err) => setError(err.message))} disabled={busy}><RefreshCw size={15} /> โหลดใหม่</button>}
     />

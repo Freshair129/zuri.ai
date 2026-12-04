@@ -9,6 +9,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Card, Field, SectionTitle, TruncationNotice } from '@/components/ui'
 import { useFetch } from '@/modules/project-manager/components/useApi'
+import { statusLabelTh } from '@/lib/presentation/labels-th'
 import { growthCampaignsPath } from '../campaigns/campaign-contract'
 import { PLAN_CHANNELS } from '../marketing-contract'
 import { InlineNotice } from '../MarketingState'
@@ -65,7 +66,7 @@ function unwrapReferences(data, businessId, projectId) {
 }
 
 function optionLabel(row) {
-  return row?.name || row?.title || row?.code || 'Unnamed reference'
+  return row?.name || row?.title || row?.code || 'รายการอ้างอิงไม่มีชื่อ'
 }
 
 function idFor(row, fallback = '') {
@@ -78,8 +79,8 @@ export default function ContentBriefForm({
   busy = false,
   onSubmit,
   onCancel,
-  submitLabel = 'Save draft & preview',
-  titleLabel = 'New creative brief',
+  submitLabel = 'บันทึกฉบับร่างและดูตัวอย่าง',
+  titleLabel = 'บรีฟงานสร้างสรรค์ใหม่',
 }) {
   const [form, setForm] = useState(() => initialState(brief))
   const [errors, setErrors] = useState([])
@@ -96,7 +97,7 @@ export default function ContentBriefForm({
     const itemProjectId = item?.projectId || item?.project?.id
     return !itemProjectId || itemProjectId === projectId
   })
-  const currentOwner = brief?.createdBy?.displayName || brief?.createdBy || 'Authenticated creator'
+  const currentOwner = brief?.createdBy?.displayName || brief?.createdBy || 'ผู้สร้างที่เข้าสู่ระบบ'
 
   useEffect(() => {
     setForm(initialState(brief))
@@ -177,22 +178,22 @@ export default function ContentBriefForm({
     <form className="space-y-4" data-testid="marketing-content-brief-form" onSubmit={submit}>
       <Card warm>
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <SectionTitle caption="Capture intent and evidence before production work begins">{titleLabel}</SectionTitle>
-          <p className="text-[10px] text-muted">Owner: {currentOwner}</p>
+          <SectionTitle caption="บันทึกเจตนาและหลักฐานก่อนเริ่มงานผลิต">{titleLabel}</SectionTitle>
+          <p className="text-[10px] text-muted">เจ้าของ: {currentOwner}</p>
         </div>
         <div className="grid gap-x-4 md:grid-cols-2">
-          <Field label="Brief title"><input className="input" value={form.title} onChange={(event) => setForm((current) => ({ ...current, title: event.target.value }))} maxLength={200} required /></Field>
-          <Field label="Format"><select className="input" value={form.payload.format} onChange={(event) => updatePayload({ format: event.target.value })}>{CONTENT_FORMATS.map((format) => <option key={format.value} value={format.value}>{format.label}</option>)}</select></Field>
-          <Field label="Objective"><textarea className="input min-h-24" value={form.payload.objective} onChange={(event) => updatePayload({ objective: event.target.value })} maxLength={4000} required /></Field>
-          <Field label="Audience"><textarea className="input min-h-24" value={form.payload.audience} onChange={(event) => updatePayload({ audience: event.target.value })} maxLength={4000} required /></Field>
-          <Field label="Primary message"><textarea className="input min-h-24" value={form.payload.message} onChange={(event) => updatePayload({ message: event.target.value })} maxLength={4000} required /></Field>
-          <Field label="Claims to verify"><textarea className="input min-h-24" value={form.payload.claims} onChange={(event) => updatePayload({ claims: event.target.value })} maxLength={4000} required /></Field>
-          <Field label="Shot list or content outline"><textarea className="input min-h-24" value={form.payload.shotList} onChange={(event) => updatePayload({ shotList: event.target.value })} maxLength={4000} required /></Field>
-          <Field label="Acceptance criteria"><textarea className="input min-h-24" value={form.payload.acceptanceCriteria} onChange={(event) => updatePayload({ acceptanceCriteria: event.target.value })} maxLength={4000} required /></Field>
-          <Field label="Evidence reference"><textarea className="input min-h-24" value={form.payload.evidenceReference} onChange={(event) => updatePayload({ evidenceReference: event.target.value })} maxLength={4000} required /></Field>
+          <Field label="ชื่อบรีฟ"><input className="input" value={form.title} onChange={(event) => setForm((current) => ({ ...current, title: event.target.value }))} maxLength={200} required /></Field>
+          <Field label="รูปแบบ"><select className="input" value={form.payload.format} onChange={(event) => updatePayload({ format: event.target.value })}>{CONTENT_FORMATS.map((format) => <option key={format.value} value={format.value}>{format.label}</option>)}</select></Field>
+          <Field label="วัตถุประสงค์"><textarea className="input min-h-24" value={form.payload.objective} onChange={(event) => updatePayload({ objective: event.target.value })} maxLength={4000} required /></Field>
+          <Field label="กลุ่มเป้าหมาย"><textarea className="input min-h-24" value={form.payload.audience} onChange={(event) => updatePayload({ audience: event.target.value })} maxLength={4000} required /></Field>
+          <Field label="ข้อความหลัก"><textarea className="input min-h-24" value={form.payload.message} onChange={(event) => updatePayload({ message: event.target.value })} maxLength={4000} required /></Field>
+          <Field label="ข้อกล่าวอ้างที่ต้องตรวจสอบ"><textarea className="input min-h-24" value={form.payload.claims} onChange={(event) => updatePayload({ claims: event.target.value })} maxLength={4000} required /></Field>
+          <Field label="รายการช็อตหรือโครงเนื้อหา"><textarea className="input min-h-24" value={form.payload.shotList} onChange={(event) => updatePayload({ shotList: event.target.value })} maxLength={4000} required /></Field>
+          <Field label="เกณฑ์การตรวจรับ"><textarea className="input min-h-24" value={form.payload.acceptanceCriteria} onChange={(event) => updatePayload({ acceptanceCriteria: event.target.value })} maxLength={4000} required /></Field>
+          <Field label="หลักฐานอ้างอิง"><textarea className="input min-h-24" value={form.payload.evidenceReference} onChange={(event) => updatePayload({ evidenceReference: event.target.value })} maxLength={4000} required /></Field>
         </div>
         <fieldset className="mt-2">
-          <legend className="mb-1 text-[11px] font-bold text-muted">Channels</legend>
+          <legend className="mb-1 text-[11px] font-bold text-muted">ช่องทาง</legend>
           <div className="flex flex-wrap gap-2">
             {PLAN_CHANNELS.map((channel) => <label key={channel.value} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2 py-1.5 text-xs"><input type="checkbox" checked={form.payload.channels.includes(channel.value)} onChange={() => toggleChannel(channel.value)} />{channel.label}</label>)}
           </div>
@@ -200,39 +201,39 @@ export default function ContentBriefForm({
       </Card>
 
       <Card data-testid="marketing-content-references">
-        <SectionTitle caption="References are selected from the active Business scope and resolved by owner services">Owner references</SectionTitle>
-        {(references.error || campaigns.error) && <InlineNotice tone="error">Reference choices are unavailable. Refresh before saving a linked brief.</InlineNotice>}
-        {referenceData?.truncated && Object.values(referenceData.truncated).some(Boolean) && <TruncationNotice shown={100} limit={100} noun="reference choices" hint="Only the bounded owner-managed choices are shown." />}
+        <SectionTitle caption="เลือกข้อมูลอ้างอิงจากธุรกิจที่ใช้งานอยู่ และระบบของเจ้าของข้อมูลเป็นผู้ยืนยัน">ข้อมูลอ้างอิงจากเจ้าของข้อมูล</SectionTitle>
+        {(references.error || campaigns.error) && <InlineNotice tone="error">ไม่มีตัวเลือกข้อมูลอ้างอิง โหลดใหม่ก่อนบันทึกบรีฟที่เชื่อมไว้</InlineNotice>}
+        {referenceData?.truncated && Object.values(referenceData.truncated).some(Boolean) && <TruncationNotice shown={100} limit={100} noun="ตัวเลือกข้อมูลอ้างอิง" hint="แสดงเฉพาะตัวเลือกที่เจ้าของข้อมูลจัดการภายในขอบเขตที่กำหนด" />}
         <div className="grid gap-x-4 md:grid-cols-2">
-          <Field label="Campaign (optional)"><select className="input" value={form.payload.initiativeId || ''} onChange={(event) => updatePayload({ initiativeId: event.target.value || null })}><option value="">No Campaign reference</option>{campaignRows.map((campaign) => <option key={campaign.id} value={campaign.id}>{optionLabel(campaign)}</option>)}</select>{campaigns.loading && <span className="mt-1 block text-[10px] text-muted">Loading Campaign choices…</span>}</Field>
-          <Field label="Source file (optional)"><select className="input" value={form.payload.asset?.fileId || ''} onChange={(event) => chooseAsset(event.target.value)}><option value="">No source file reference yet</option>{files.map((file) => <option key={idFor(file)} value={idFor(file)} disabled={file.state && file.state !== 'ACTIVE'}>{optionLabel(file)} · v{file.version || 1} · {file.state || 'state unavailable'} · {file.sha256 || file.fingerprint ? 'fingerprint ready' : 'fingerprint unavailable'}</option>)}</select><span className="mt-1 block text-[10px] text-muted">Files owns bytes, state and fingerprints; this brief stores only the reference.</span></Field>
-          <Field label="Production Project (optional)"><select className="input" value={projectId} onChange={(event) => updateProduction({ projectId: event.target.value || null, workItemId: null })}><option value="">No PM Project reference yet</option>{projects.map((project) => <option key={idFor(project)} value={idFor(project)}>{optionLabel(project)}</option>)}</select>{references.loading && <span className="mt-1 block text-[10px] text-muted">Loading Project choices…</span>}</Field>
-          <Field label="Production task (optional)"><select className="input" value={form.payload.production?.workItemId || ''} onChange={(event) => updateProduction({ workItemId: event.target.value || null })} disabled={!projectId}><option value="">No WorkItem reference yet</option>{scopedWorkItems.map((item) => <option key={idFor(item)} value={idFor(item)}>{optionLabel(item)} · {item.status || 'status unavailable'}</option>)}</select><span className="mt-1 block text-[10px] text-muted">A production reference requires both a Project and a task from that Project roadmap.</span></Field>
+          <Field label="แคมเปญ (ไม่บังคับ)"><select className="input" value={form.payload.initiativeId || ''} onChange={(event) => updatePayload({ initiativeId: event.target.value || null })}><option value="">ไม่อ้างอิงแคมเปญ</option>{campaignRows.map((campaign) => <option key={campaign.id} value={campaign.id}>{optionLabel(campaign)}</option>)}</select>{campaigns.loading && <span className="mt-1 block text-[10px] text-muted">กำลังโหลดตัวเลือกแคมเปญ…</span>}</Field>
+          <Field label="ไฟล์ต้นฉบับ (ไม่บังคับ)"><select className="input" value={form.payload.asset?.fileId || ''} onChange={(event) => chooseAsset(event.target.value)}><option value="">ยังไม่อ้างอิงไฟล์ต้นฉบับ</option>{files.map((file) => <option key={idFor(file)} value={idFor(file)} disabled={file.state && file.state !== 'ACTIVE'}>{optionLabel(file)} · v{file.version || 1} · {file.state || 'ไม่มีข้อมูลสถานะ'} · {file.sha256 || file.fingerprint ? 'มีลายนิ้วมือไฟล์แล้ว' : 'ไม่มีลายนิ้วมือไฟล์'}</option>)}</select><span className="mt-1 block text-[10px] text-muted">ระบบไฟล์ดูแลตัวไฟล์ สถานะ และลายนิ้วมือไฟล์ บรีฟนี้เก็บเฉพาะข้อมูลอ้างอิง</span></Field>
+          <Field label="โปรเจกต์การผลิต (ไม่บังคับ)"><select className="input" value={projectId} onChange={(event) => updateProduction({ projectId: event.target.value || null, workItemId: null })}><option value="">ยังไม่อ้างอิงโปรเจกต์ PM</option>{projects.map((project) => <option key={idFor(project)} value={idFor(project)}>{optionLabel(project)}</option>)}</select>{references.loading && <span className="mt-1 block text-[10px] text-muted">กำลังโหลดตัวเลือกโปรเจกต์…</span>}</Field>
+          <Field label="งานการผลิต (ไม่บังคับ)"><select className="input" value={form.payload.production?.workItemId || ''} onChange={(event) => updateProduction({ workItemId: event.target.value || null })} disabled={!projectId}><option value="">ยังไม่อ้างอิงงาน</option>{scopedWorkItems.map((item) => <option key={idFor(item)} value={idFor(item)}>{optionLabel(item)} · {item.status ? statusLabelTh(item.status) : 'ไม่มีข้อมูลสถานะ'}</option>)}</select><span className="mt-1 block text-[10px] text-muted">การอ้างอิงงานผลิตต้องมีทั้งโปรเจกต์และงานจากแผนงานของโปรเจกต์นั้น</span></Field>
         </div>
       </Card>
 
       {form.payload.asset && <Card data-testid="marketing-content-rights">
-        <SectionTitle caption="A linked output requires explicit rights covering every intended channel">Usage rights</SectionTitle>
+        <SectionTitle caption="ผลงานที่เชื่อมไว้ต้องมีสิทธิ์ที่ระบุชัดเจนและครอบคลุมทุกช่องทางที่ตั้งใจใช้">สิทธิ์การใช้งาน</SectionTitle>
         <div className="grid gap-x-4 md:grid-cols-2">
-          <Field label="Rights holder"><input className="input" value={form.payload.rights?.holder || ''} onChange={(event) => updateRights({ holder: event.target.value })} required /></Field>
-          <Field label="License"><input className="input" value={form.payload.rights?.license || ''} onChange={(event) => updateRights({ license: event.target.value })} required /></Field>
-          <Field label="Valid from"><input className="input" type="datetime-local" value={form.payload.rights?.validFrom || ''} onChange={(event) => updateRights({ validFrom: event.target.value })} required /></Field>
-          <Field label="Valid until"><input className="input" type="datetime-local" value={form.payload.rights?.validUntil || ''} onChange={(event) => updateRights({ validUntil: event.target.value })} required /></Field>
-          <Field label="Rights proof reference"><input className="input" value={form.payload.rights?.proof || ''} onChange={(event) => updateRights({ proof: event.target.value })} required /></Field>
+          <Field label="เจ้าของสิทธิ์"><input className="input" value={form.payload.rights?.holder || ''} onChange={(event) => updateRights({ holder: event.target.value })} required /></Field>
+          <Field label="ใบอนุญาต"><input className="input" value={form.payload.rights?.license || ''} onChange={(event) => updateRights({ license: event.target.value })} required /></Field>
+          <Field label="มีผลตั้งแต่"><input className="input" type="datetime-local" value={form.payload.rights?.validFrom || ''} onChange={(event) => updateRights({ validFrom: event.target.value })} required /></Field>
+          <Field label="มีผลถึง"><input className="input" type="datetime-local" value={form.payload.rights?.validUntil || ''} onChange={(event) => updateRights({ validUntil: event.target.value })} required /></Field>
+          <Field label="หลักฐานอ้างอิงของสิทธิ์"><input className="input" value={form.payload.rights?.proof || ''} onChange={(event) => updateRights({ proof: event.target.value })} required /></Field>
         </div>
         <fieldset className="mt-2">
-          <legend className="mb-1 text-[11px] font-bold text-muted">Rights cover</legend>
+          <legend className="mb-1 text-[11px] font-bold text-muted">สิทธิ์ครอบคลุม</legend>
           <div className="flex flex-wrap gap-2">
             {PLAN_CHANNELS.map((channel) => <label key={channel.value} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2 py-1.5 text-xs"><input type="checkbox" checked={form.payload.rights?.channels?.includes(channel.value) || false} onChange={() => toggleRightsChannel(channel.value)} />{contentChannelLabel(channel.value)}</label>)}
           </div>
         </fieldset>
       </Card>}
 
-      {errors.length > 0 && <InlineNotice tone="error"><span className="font-bold">Check this brief:</span> {errors.join(' ')}</InlineNotice>}
+      {errors.length > 0 && <InlineNotice tone="error"><span className="font-bold">ตรวจสอบบรีฟนี้:</span> {errors.join(' ')}</InlineNotice>}
       {submitError && <InlineNotice tone="error">{submitError}</InlineNotice>}
       <div className="flex flex-wrap justify-end gap-2">
-        {onCancel && <button type="button" className="btn" onClick={onCancel} disabled={busy}>Cancel</button>}
-        <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : submitLabel}</button>
+        {onCancel && <button type="button" className="btn" onClick={onCancel} disabled={busy}>ยกเลิก</button>}
+        <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'กำลังบันทึก…' : submitLabel}</button>
       </div>
     </form>
   )
