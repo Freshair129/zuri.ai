@@ -6,10 +6,10 @@
 // @tested tests/unit/marketing/marketing-operations-ui.test.js
 
 export const OPERATIONS_TABS = Object.freeze([
-  { key: 'intake', label: 'Intake' },
-  { key: 'calendar', label: 'Calendar' },
-  { key: 'approvals', label: 'Approvals' },
-  { key: 'handoffs', label: 'Handoffs' },
+  { key: 'intake', label: 'คำของาน' },
+  { key: 'calendar', label: 'ปฏิทิน' },
+  { key: 'approvals', label: 'การอนุมัติ' },
+  { key: 'handoffs', label: 'การส่งมอบ' },
 ])
 
 export const OPERATIONS_STATES = Object.freeze(['READY', 'EMPTY', 'PARTIAL', 'STALE', 'UNAVAILABLE', 'FORBIDDEN'])
@@ -41,11 +41,11 @@ export function handoffPagePath(id) {
 }
 
 export function sectionFor(data, key) {
-  return data?.sections?.[key] || { state: 'UNAVAILABLE', source: 'MARKETING_OPERATIONS', rows: [], warnings: ['Operations section is unavailable.'], truncated: false }
+  return data?.sections?.[key] || { state: 'UNAVAILABLE', source: 'MARKETING_OPERATIONS', rows: [], warnings: ['ส่วนงานปฏิบัติการนี้ยังไม่พร้อมใช้งาน'], truncated: false }
 }
 
 export function formatOperationsDate(value) {
-  if (!value) return 'No date'
+  if (!value) return 'ไม่มีวันที่'
   const date = new Date(value)
-  return Number.isFinite(date.getTime()) ? date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Invalid date'
+  return Number.isFinite(date.getTime()) ? date.toLocaleDateString('th-TH', { day: '2-digit', month: 'short', year: 'numeric' }) : 'วันที่ไม่ถูกต้อง'
 }

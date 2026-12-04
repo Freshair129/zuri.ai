@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react'
 import { Card, ErrorState, Field, PageHeader, SectionTitle, StatusPill } from '@/components/ui'
 import { api, LoadingCard, useFetch } from '@/modules/project-manager/components/useApi'
 import { MarketingDataState, InlineNotice, ScopeNotice } from '../MarketingState'
+import { PhasePill } from '../PhasePill'
 import {
   contentAssetPagePath,
   contentBriefApiPath,
@@ -42,7 +43,7 @@ function latestPassReview(brief, version) {
 }
 
 function actorLabel(value) {
-  return value?.displayName || value || 'Actor unavailable'
+  return value?.displayName || value || 'ไม่มีข้อมูลผู้ดำเนินการ'
 }
 
 function ReferenceRow({ label, children, status }) {
@@ -59,29 +60,29 @@ function BriefRead({ brief }) {
   const assetVersionId = payload.asset ? version?.id : null
   return <div className="space-y-4" data-testid="marketing-content-brief">
     <Card warm>
-      <div className="flex flex-wrap items-start justify-between gap-3"><SectionTitle caption="Saved content from the current immutable revision">Brief intent</SectionTitle><StatusPill status={brief.phase || brief.status || 'DRAFT'} /></div>
+      <div className="flex flex-wrap items-start justify-between gap-3"><SectionTitle caption="เนื้อหาที่บันทึกจากฉบับปัจจุบันซึ่งแก้ย้อนหลังไม่ได้">เจตนาของบรีฟ</SectionTitle><PhasePill status={brief.phase || brief.status || 'DRAFT'} /></div>
       <dl className="grid gap-x-4 gap-y-3 text-xs sm:grid-cols-2">
-        <div><dt className="text-[10px] text-muted">Objective</dt><dd className="mt-1 whitespace-pre-wrap">{payload.objective || 'Objective unavailable'}</dd></div>
-        <div><dt className="text-[10px] text-muted">Audience</dt><dd className="mt-1 whitespace-pre-wrap">{payload.audience || 'Audience unavailable'}</dd></div>
-        <div><dt className="text-[10px] text-muted">Primary message</dt><dd className="mt-1 whitespace-pre-wrap">{payload.message || 'Message unavailable'}</dd></div>
-        <div><dt className="text-[10px] text-muted">Format</dt><dd className="mt-1 font-semibold">{contentFormatLabel(payload.format)}</dd></div>
-        <div><dt className="text-[10px] text-muted">Claims</dt><dd className="mt-1 whitespace-pre-wrap">{payload.claims || 'Claims unavailable'}</dd></div>
-        <div><dt className="text-[10px] text-muted">Shot list or outline</dt><dd className="mt-1 whitespace-pre-wrap">{payload.shotList || 'Shot list unavailable'}</dd></div>
-        <div><dt className="text-[10px] text-muted">Acceptance criteria</dt><dd className="mt-1 whitespace-pre-wrap">{payload.acceptanceCriteria || 'Acceptance criteria unavailable'}</dd></div>
-        <div><dt className="text-[10px] text-muted">Evidence reference</dt><dd className="mt-1 whitespace-pre-wrap">{payload.evidenceReference || 'Evidence reference unavailable'}</dd></div>
-        <div className="sm:col-span-2"><dt className="text-[10px] text-muted">Intended channels</dt><dd className="mt-1 font-semibold">{(payload.channels || []).map(contentChannelLabel).join(' · ') || 'Channels unavailable'}</dd></div>
+        <div><dt className="text-[10px] text-muted">วัตถุประสงค์</dt><dd className="mt-1 whitespace-pre-wrap">{payload.objective || 'ไม่มีข้อมูลวัตถุประสงค์'}</dd></div>
+        <div><dt className="text-[10px] text-muted">กลุ่มเป้าหมาย</dt><dd className="mt-1 whitespace-pre-wrap">{payload.audience || 'ไม่มีข้อมูลกลุ่มเป้าหมาย'}</dd></div>
+        <div><dt className="text-[10px] text-muted">ข้อความหลัก</dt><dd className="mt-1 whitespace-pre-wrap">{payload.message || 'ไม่มีข้อมูลข้อความหลัก'}</dd></div>
+        <div><dt className="text-[10px] text-muted">รูปแบบ</dt><dd className="mt-1 font-semibold">{contentFormatLabel(payload.format)}</dd></div>
+        <div><dt className="text-[10px] text-muted">ข้อกล่าวอ้าง</dt><dd className="mt-1 whitespace-pre-wrap">{payload.claims || 'ไม่มีข้อมูลข้อกล่าวอ้าง'}</dd></div>
+        <div><dt className="text-[10px] text-muted">รายการช็อตหรือโครงเนื้อหา</dt><dd className="mt-1 whitespace-pre-wrap">{payload.shotList || 'ไม่มีข้อมูลรายการช็อต'}</dd></div>
+        <div><dt className="text-[10px] text-muted">เกณฑ์การตรวจรับ</dt><dd className="mt-1 whitespace-pre-wrap">{payload.acceptanceCriteria || 'ไม่มีข้อมูลเกณฑ์การตรวจรับ'}</dd></div>
+        <div><dt className="text-[10px] text-muted">หลักฐานอ้างอิง</dt><dd className="mt-1 whitespace-pre-wrap">{payload.evidenceReference || 'ไม่มีข้อมูลหลักฐานอ้างอิง'}</dd></div>
+        <div className="sm:col-span-2"><dt className="text-[10px] text-muted">ช่องทางที่ตั้งใจใช้</dt><dd className="mt-1 font-semibold">{(payload.channels || []).map(contentChannelLabel).join(' · ') || 'ไม่มีข้อมูลช่องทาง'}</dd></div>
       </dl>
     </Card>
     <Card>
-      <SectionTitle caption="References resolve through the owning Marketing, Files and Project Manager services">Owner references</SectionTitle>
+      <SectionTitle caption="ข้อมูลอ้างอิงมาจากระบบของเจ้าของข้อมูล ได้แก่ การตลาด ไฟล์ และ Project Manager">ข้อมูลอ้างอิงจากเจ้าของข้อมูล</SectionTitle>
       <div className="grid gap-2 sm:grid-cols-2">
-        <ReferenceRow label="Campaign">{initiative?.title || initiative?.name || (payload.initiativeId ? 'Campaign reference unavailable' : 'No Campaign reference')}</ReferenceRow>
-        <ReferenceRow label="Output source file" status={assetReference?.status === 'READY' ? 'ACTIVE' : assetReference?.status || undefined}>{assetReference?.file?.name || assetReference?.name || (payload.asset ? 'File reference unavailable' : 'No output linked')}</ReferenceRow>
-        <ReferenceRow label="Production Project" status={productionReference?.status}>{productionReference?.project?.name || productionReference?.project?.title || (payload.production ? 'Project reference unavailable' : 'No PM Project linked')}</ReferenceRow>
-        <ReferenceRow label="Production task">{productionReference?.workItem?.title || (payload.production?.workItemId ? 'Task reference unavailable' : 'No task linked')}</ReferenceRow>
+        <ReferenceRow label="แคมเปญ">{initiative?.title || initiative?.name || (payload.initiativeId ? 'ไม่มีข้อมูลอ้างอิงแคมเปญ' : 'ไม่ได้อ้างอิงแคมเปญ')}</ReferenceRow>
+        <ReferenceRow label="ไฟล์ต้นฉบับของผลงาน" status={assetReference?.status === 'READY' ? 'ACTIVE' : assetReference?.status || undefined}>{assetReference?.file?.name || assetReference?.name || (payload.asset ? 'ไม่มีข้อมูลอ้างอิงไฟล์' : 'ยังไม่ได้เชื่อมผลงาน')}</ReferenceRow>
+        <ReferenceRow label="โปรเจกต์การผลิต" status={productionReference?.status}>{productionReference?.project?.name || productionReference?.project?.title || (payload.production ? 'ไม่มีข้อมูลอ้างอิงโปรเจกต์' : 'ยังไม่ได้เชื่อมโปรเจกต์ PM')}</ReferenceRow>
+        <ReferenceRow label="งานการผลิต">{productionReference?.workItem?.title || (payload.production?.workItemId ? 'ไม่มีข้อมูลอ้างอิงงาน' : 'ยังไม่ได้เชื่อมงาน')}</ReferenceRow>
       </div>
-      {assetVersionId && <Link className="btn mt-3 inline-flex items-center gap-1 text-[11px]" href={contentAssetPagePath(assetVersionId)}><FileText size={13} aria-hidden /> Open asset revision</Link>}
-      {productionReference?.project?.id && <Link className="btn ml-2 mt-3 inline-flex text-[11px]" href={`/projects/${encodeURIComponent(productionReference.project.id)}/roadmap`}>Open PM roadmap</Link>}
+      {assetVersionId && <Link className="btn mt-3 inline-flex items-center gap-1 text-[11px]" href={contentAssetPagePath(assetVersionId)}><FileText size={13} aria-hidden /> เปิดฉบับของผลงาน</Link>}
+      {productionReference?.project?.id && <Link className="btn ml-2 mt-3 inline-flex text-[11px]" href={`/projects/${encodeURIComponent(productionReference.project.id)}/roadmap`}>เปิดแผนงาน PM</Link>}
     </Card>
   </div>
 }
@@ -92,16 +93,16 @@ function ReviewForm({ version, busy, viewerId, onSubmit }) {
   const [rightsConfirmed, setRightsConfirmed] = useState(false)
   const [brandConfirmed, setBrandConfirmed] = useState(false)
   const independent = Boolean(viewerId && version?.createdBy && viewerId !== version.createdBy)
-  if (!independent) return <InlineNotice>Independent review requires another real user. The revision owner cannot supply this review.</InlineNotice>
+  if (!independent) return <InlineNotice>การตรวจทานอิสระต้องทำโดยผู้ใช้จริงอีกคน เจ้าของฉบับนี้ตรวจทานเองไม่ได้</InlineNotice>
   return <Card data-testid="marketing-content-review">
-    <SectionTitle caption="Review the exact current revision before a human decision">Record review</SectionTitle>
+    <SectionTitle caption="ตรวจทานฉบับปัจจุบันก่อนการตัดสินใจโดยผู้ใช้">บันทึกผลการตรวจทาน</SectionTitle>
     <div className="grid gap-x-4 md:grid-cols-2">
-      <Field label="Review verdict"><select className="input" value={verdict} onChange={(event) => setVerdict(event.target.value)}><option value="PASS">Pass</option><option value="CHANGES_REQUIRED">Changes required</option></select></Field>
-      <div className="text-[10px] text-muted">Revision {version?.revision || 'unavailable'} · {formatContentDateTime(version?.createdAt)}</div>
+      <Field label="ผลการตรวจทาน"><select className="input" value={verdict} onChange={(event) => setVerdict(event.target.value)}><option value="PASS">ผ่าน</option><option value="CHANGES_REQUIRED">ต้องแก้ไข</option></select></Field>
+      <div className="text-[10px] text-muted">ฉบับที่ {version?.revision || 'ไม่มีข้อมูล'} · {formatContentDateTime(version?.createdAt)}</div>
     </div>
-    <Field label="Rationale"><textarea className="input min-h-24" value={rationale} onChange={(event) => setRationale(event.target.value)} required /></Field>
-    {verdict === 'PASS' && <div className="mb-3 flex flex-wrap gap-3 text-xs"><label className="inline-flex items-center gap-1.5"><input type="checkbox" checked={rightsConfirmed} onChange={(event) => setRightsConfirmed(event.target.checked)} /> Rights confirmed</label><label className="inline-flex items-center gap-1.5"><input type="checkbox" checked={brandConfirmed} onChange={(event) => setBrandConfirmed(event.target.checked)} /> Brand claims confirmed</label></div>}
-    <button type="button" className="btn btn-primary" disabled={busy || !rationale.trim() || (verdict === 'PASS' && (!rightsConfirmed || !brandConfirmed))} onClick={() => onSubmit({ contentVersionId: version.id, payloadHash: version.payloadHash, verdict, rationale, rightsConfirmed, brandConfirmed })}>{busy ? 'Saving…' : 'Record review'}</button>
+    <Field label="เหตุผล"><textarea className="input min-h-24" value={rationale} onChange={(event) => setRationale(event.target.value)} required /></Field>
+    {verdict === 'PASS' && <div className="mb-3 flex flex-wrap gap-3 text-xs"><label className="inline-flex items-center gap-1.5"><input type="checkbox" checked={rightsConfirmed} onChange={(event) => setRightsConfirmed(event.target.checked)} /> ยืนยันสิทธิ์แล้ว</label><label className="inline-flex items-center gap-1.5"><input type="checkbox" checked={brandConfirmed} onChange={(event) => setBrandConfirmed(event.target.checked)} /> ยืนยันข้อกล่าวอ้างของแบรนด์แล้ว</label></div>}
+    <button type="button" className="btn btn-primary" disabled={busy || !rationale.trim() || (verdict === 'PASS' && (!rightsConfirmed || !brandConfirmed))} onClick={() => onSubmit({ contentVersionId: version.id, payloadHash: version.payloadHash, verdict, rationale, rightsConfirmed, brandConfirmed })}>{busy ? 'กำลังบันทึก…' : 'บันทึกผลการตรวจทาน'}</button>
   </Card>
 }
 
@@ -114,15 +115,15 @@ function DecisionForm({ brief, version, busy, onSubmit }) {
   const passReviews = passReview ? [passReview] : []
   useEffect(() => { setReviewId(passReview?.id || '') }, [passReview?.id])
   return <Card data-testid="marketing-content-decision">
-    <SectionTitle caption="A human decision binds the current revision, matching review and rights window">Record decision</SectionTitle>
+    <SectionTitle caption="การตัดสินใจของผู้ใช้ผูกกับฉบับปัจจุบัน ผลตรวจทานที่ตรงกัน และช่วงเวลาสิทธิ์">บันทึกการตัดสินใจ</SectionTitle>
     <div className="grid gap-x-4 md:grid-cols-2">
-      <Field label="Decision"><select className="input" value={verdict} onChange={(event) => setVerdict(event.target.value)}><option value="APPROVE">Approve</option><option value="REJECT">Reject</option><option value="REVOKE">Revoke approval</option></select></Field>
-      <Field label="Matching review"><select className="input" value={reviewId} onChange={(event) => setReviewId(event.target.value)} disabled={verdict !== 'APPROVE'}><option value="">No matching PASS review</option>{passReviews.map((review) => <option key={review.id} value={review.id}>Pass · {actorLabel(review.reviewerId)} · {formatContentDateTime(review.createdAt)}</option>)}</select></Field>
-      {verdict === 'APPROVE' && <Field label="Approval expires"><input className="input" type="datetime-local" value={expiresAt} onChange={(event) => setExpiresAt(event.target.value)} required /></Field>}
+      <Field label="การตัดสินใจ"><select className="input" value={verdict} onChange={(event) => setVerdict(event.target.value)}><option value="APPROVE">อนุมัติ</option><option value="REJECT">ไม่อนุมัติ</option><option value="REVOKE">ถอนการอนุมัติ</option></select></Field>
+      <Field label="ผลตรวจทานที่ตรงกัน"><select className="input" value={reviewId} onChange={(event) => setReviewId(event.target.value)} disabled={verdict !== 'APPROVE'}><option value="">ไม่มีผลตรวจ "ผ่าน" ที่ตรงกัน</option>{passReviews.map((review) => <option key={review.id} value={review.id}>ผ่าน · {actorLabel(review.reviewerId)} · {formatContentDateTime(review.createdAt)}</option>)}</select></Field>
+      {verdict === 'APPROVE' && <Field label="วันหมดอายุของการอนุมัติ"><input className="input" type="datetime-local" value={expiresAt} onChange={(event) => setExpiresAt(event.target.value)} required /></Field>}
     </div>
-    <Field label="Rationale"><textarea className="input min-h-24" value={rationale} onChange={(event) => setRationale(event.target.value)} required /></Field>
-    {!passReviews.length && verdict === 'APPROVE' && <InlineNotice>Approval requires a current independent PASS review and an active rights window.</InlineNotice>}
-    <button type="button" className="btn btn-primary" disabled={busy || !rationale.trim() || (verdict === 'APPROVE' && (!reviewId || !expiresAt))} onClick={() => onSubmit(contentDecisionInput(version, { reviewId, verdict, rationale, expiresAt: expiresAt ? new Date(expiresAt).toISOString() : '' }))}>{busy ? 'Saving…' : 'Record decision'}</button>
+    <Field label="เหตุผล"><textarea className="input min-h-24" value={rationale} onChange={(event) => setRationale(event.target.value)} required /></Field>
+    {!passReviews.length && verdict === 'APPROVE' && <InlineNotice>การอนุมัติต้องมีผลตรวจทานอิสระ "ผ่าน" ที่เป็นปัจจุบัน และสิทธิ์ต้องยังไม่หมดอายุ</InlineNotice>}
+    <button type="button" className="btn btn-primary" disabled={busy || !rationale.trim() || (verdict === 'APPROVE' && (!reviewId || !expiresAt))} onClick={() => onSubmit(contentDecisionInput(version, { reviewId, verdict, rationale, expiresAt: expiresAt ? new Date(expiresAt).toISOString() : '' }))}>{busy ? 'กำลังบันทึก…' : 'บันทึกการตัดสินใจ'}</button>
   </Card>
 }
 
@@ -154,19 +155,19 @@ export default function ContentBriefDetail({ businessId, briefId }) {
 
   if (!businessId) return <ScopeNotice />
   if (detail.loading && !brief) return <main className="mx-auto max-w-6xl p-5 max-md:p-3"><LoadingCard /></main>
-  if (detail.error) return <main className="mx-auto max-w-6xl p-5 max-md:p-3"><ErrorState title="Creative brief unavailable" detail={detail.error} retry={detail.reload} /></main>
-  if (!brief) return <main className="mx-auto max-w-6xl p-5 max-md:p-3"><ErrorState title="Creative brief unavailable" detail="The requested brief does not belong to the active Business scope." retry={detail.reload} /></main>
+  if (detail.error) return <main className="mx-auto max-w-6xl p-5 max-md:p-3"><ErrorState title="ไม่พบบรีฟงานสร้างสรรค์" detail={detail.error} retry={detail.reload} /></main>
+  if (!brief) return <main className="mx-auto max-w-6xl p-5 max-md:p-3"><ErrorState title="ไม่พบบรีฟงานสร้างสรรค์" detail="บรีฟที่ขอไม่อยู่ในธุรกิจที่เลือก" retry={detail.reload} /></main>
 
   return <main className="mx-auto max-w-6xl p-5 max-md:p-3">
-    <PageHeader eyebrow="MARKETING / CONTENT & CREATIVE" title={brief.title || 'Creative brief'} subtitle={`Owner ${contentOwnerLabel(brief)} · revision ${brief.currentRevision || version?.revision || 1}`} actions={<StatusPill status={brief.phase || brief.status || 'DRAFT'} />} />
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><Link href="/growth/content?tab=briefs" className="btn text-[11px]"><ArrowLeft size={13} aria-hidden /> Back to briefs</Link><div className="flex flex-wrap gap-2">{canWrite && <button type="button" className="btn text-[11px]" onClick={() => mutate('archive')} disabled={busy}><Archive size={13} aria-hidden /> Archive brief</button>}</div></div>
-    {mutationError && <div className="mb-4"><InlineNotice tone="error">{mutationError} Refresh the brief before retrying a stale write.</InlineNotice></div>}
-    {brief.status === 'ARCHIVED' && <div className="mb-4"><InlineNotice>Archived briefs are read-only. Historical revisions and decisions remain visible.</InlineNotice></div>}
+    <PageHeader eyebrow="การตลาด / คอนเทนต์และงานสร้างสรรค์" title={brief.title || 'บรีฟงานสร้างสรรค์'} subtitle={`เจ้าของ ${contentOwnerLabel(brief)} · ฉบับที่ ${brief.currentRevision || version?.revision || 1}`} actions={<PhasePill status={brief.phase || brief.status || 'DRAFT'} />} />
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><Link href="/growth/content?tab=briefs" className="btn text-[11px]"><ArrowLeft size={13} aria-hidden /> กลับไปรายการบรีฟ</Link><div className="flex flex-wrap gap-2">{canWrite && <button type="button" className="btn text-[11px]" onClick={() => mutate('archive')} disabled={busy}><Archive size={13} aria-hidden /> เก็บบรีฟถาวร</button>}</div></div>
+    {mutationError && <div className="mb-4"><InlineNotice tone="error">{mutationError} โหลดบรีฟใหม่ก่อนลองบันทึกอีกครั้ง หากข้อมูลล้าสมัย</InlineNotice></div>}
+    {brief.status === 'ARCHIVED' && <div className="mb-4"><InlineNotice>บรีฟที่เก็บถาวรแล้วอ่านได้อย่างเดียว ยังดูฉบับเดิมและการตัดสินใจย้อนหลังได้</InlineNotice></div>}
     <MarketingDataState loading={detail.loading && !brief} error={null} retry={detail.reload}>
       <BriefRead brief={brief} />
       <div className="mt-4 space-y-4">
-        {canWrite && <ContentBriefForm key={`revise-${brief.id}-${version?.id || brief.version}`} businessId={businessId} brief={brief} busy={busy} submitLabel="Save new revision" titleLabel="Revise creative brief" onSubmit={({ title, payload }) => mutate('revise', { title, payload })} />}
-        {!canWrite && brief.status !== 'ARCHIVED' && <InlineNotice>This brief is read-only for the current Business grant.</InlineNotice>}
+        {canWrite && <ContentBriefForm key={`revise-${brief.id}-${version?.id || brief.version}`} businessId={businessId} brief={brief} busy={busy} submitLabel="บันทึกฉบับใหม่" titleLabel="แก้ไขบรีฟงานสร้างสรรค์" onSubmit={({ title, payload }) => mutate('revise', { title, payload })} />}
+        {!canWrite && brief.status !== 'ARCHIVED' && <InlineNotice>บรีฟนี้อ่านได้อย่างเดียวตามสิทธิ์ธุรกิจปัจจุบัน</InlineNotice>}
         <ContentVersionHistory key={`history-${brief.id}`} brief={brief} />
         {canWrite && version && <ReviewForm key={`review-${brief.id}-${version.id}`} version={version} viewerId={viewerId} busy={busy} onSubmit={(input) => mutate('review', input)} />}
         {canWrite && version && <DecisionForm key={`decision-${brief.id}-${version.id}`} brief={brief} version={version} busy={busy} onSubmit={(input) => mutate('decide', input)} />}

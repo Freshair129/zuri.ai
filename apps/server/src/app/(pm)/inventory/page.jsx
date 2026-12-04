@@ -261,7 +261,7 @@ export default function InventoryPage() {
             ? <p className="text-xs text-muted md:col-span-2">สินค้าหลักนี้เป็น<strong>บริการ</strong> — SKU ทุกตัวใต้มันเป็นบริการ ไม่มีสต๊อกให้นับ</p>
             : <Select label="นโยบายสต๊อก" options={GOOD_POLICIES.map((p) => [p, POLICY_LABEL[p]])} {...bindSku('stockPolicy')} />}
           {!masterIsService && sku.stockPolicy === 'TRACKED' && <Select label="การระบุหน่วย" options={INVENTORY_TRACKING_MODES.map((m) => [m, MODE_LABEL[m]])} {...bindSku('trackingMode')} />}
-          {!masterIsService && sku.stockPolicy === 'TRACKED' && <Input label="Safety stock" type="number" min="0" {...bindSku('safetyStock')} />}
+          {!masterIsService && sku.stockPolicy === 'TRACKED' && <Input label="สต็อกสำรอง" type="number" min="0" {...bindSku('safetyStock')} />}
           {!masterIsService && axes.map((axis) => <Input key={axis} label={`variant: ${axis}`} {...bindSku(`variant:${axis}`)} />)}
         </fieldset>
         {!masters.length && <p className="mt-2 text-xs text-muted">สร้างสินค้าหลักก่อน</p>}

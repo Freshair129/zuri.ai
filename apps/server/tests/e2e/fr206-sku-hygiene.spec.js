@@ -79,7 +79,7 @@ test('FR-201/FR-205/FR-206 — a service master narrows the SKU form, and the SK
   // The SKU Hygiene tab: the report, the lifecycle form and the replenishment card.
   await page.getByRole('link', { name: 'ความสะอาดของ SKU', exact: true }).first().click()
   await expect(page).toHaveURL(/\/inventory\/hygiene$/)
-  await expect(page.getByRole('heading', { name: 'SKU Hygiene' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'ความสะอาดของ SKU' })).toBeVisible()
   await expect(page.getByText('ข้อค้นพบทั้งหมด')).toBeVisible()
   await expect(page.getByText('ควรสั่งซื้อ').first()).toBeVisible()
   // The counted SKU has two independent findings: missing carton attributes

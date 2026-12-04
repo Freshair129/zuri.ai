@@ -5,35 +5,37 @@
 // @spec SDD-086, ADR-065
 // @tested tests/unit/marketing/paid-media-revenue-render.test.js, tests/e2e/marketing-p5.spec.js
 
-import { Card, EmptyState, PageHeader, SectionTitle, StatusPill } from '@/components/ui'
+import { Card, EmptyState, PageHeader, SectionTitle } from '@/components/ui'
+import { marketingStatusLabelTh } from '../marketing-labels-th'
 import { useFetch } from '@/modules/project-manager/components/useApi'
 import { MarketingDataState, ScopeNotice, SourceNote } from '../MarketingState'
+import { PhasePill } from '../PhasePill'
 
 function metricValue(metric) {
-  if (metric?.state !== 'READY' || metric.value === null || metric.value === undefined) return 'UNAVAILABLE'
+  if (metric?.state !== 'READY' || metric.value === null || metric.value === undefined) return 'ไม่มีข้อมูล'
   return String(metric.value)
 }
 
 // Commerce's revenue DTO already exposes baht (FR-163), so display without rescaling.
 function formatThb(value) {
-  if (value === null || value === undefined || value === '') return 'UNAVAILABLE'
+  if (value === null || value === undefined || value === '') return 'ไม่มีข้อมูล'
   const baht = typeof value === 'number'
     ? value
     : typeof value === 'string' && value.trim() !== ''
       ? Number(value)
       : Number.NaN
-  if (!Number.isFinite(baht)) return 'UNAVAILABLE'
-  return `${baht.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} THB`
+  if (!Number.isFinite(baht)) return 'ไม่มีข้อมูล'
+  return `${baht.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} บาท`
 }
 
 function measurementWindowLabel(window) {
-  if (!window || typeof window !== 'object') return 'UNAVAILABLE (no window evidence)'
+  if (!window || typeof window !== 'object') return 'ไม่มีข้อมูล (ไม่มีหลักฐานช่วงเวลา)'
   const from = window.from ?? null
   const to = window.to ?? null
-  if (from === null && to === null) return 'All time (from/to unbounded)'
-  if (from === null) return `From all available history through ${to}`
-  if (to === null) return `From ${from} onward (unbounded end)`
-  return `${from} to ${to}`
+  if (from === null && to === null) return 'ตลอดช่วงเวลา (ไม่จำกัดวันเริ่มและสิ้นสุด)'
+  if (from === null) return `ตั้งแต่ข้อมูลแรกสุดจนถึง ${to}`
+  if (to === null) return `ตั้งแต่ ${from} เป็นต้นไป (ไม่จำกัดวันสิ้นสุด)`
+  return `${from} ถึง ${to}`
 }
 
 export default function PaidMediaWorkspace({ businessId }) {
@@ -45,20 +47,20 @@ export default function PaidMediaWorkspace({ businessId }) {
   const revenue = data?.verifiedRevenue
   return (
     <main className="mx-auto max-w-6xl p-5 max-md:p-3">
-      <PageHeader eyebrow="MARKETING" title="Paid Media" subtitle="Measured provider metrics appear only when an owner source supplies them." />
+      <PageHeader eyebrow="การตลาด" title="สื่อโฆษณา (Paid Media)" subtitle="ตัวเลขที่วัดได้จากผู้ให้บริการจะแสดงเมื่อมีแหล่งข้อมูลของเจ้าของข้อมูลส่งมาเท่านั้น" />
       <MarketingDataState loading={loading} error={error} retry={reload}>
         <div className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {metrics.map((metric) => <Card key={metric.key}><p className="break-words text-[10px] font-semibold text-muted">{metric.key}</p><p className="mt-1 text-lg font-bold">{metricValue(metric)}</p><p className="mt-1 break-all text-[10px] text-muted">{metric.reasonCode || 'No measurement source'}</p></Card>)}
+          {metrics.map((metric) => <Card key={metric.key}><p className="break-words text-[10px] font-semibold text-muted">{metric.key}</p><p className="mt-1 text-lg font-bold">{metricValue(metric)}</p><p className="mt-1 break-all text-[10px] text-muted">{metric.reasonCode || 'ไม่มีแหล่งวัดผล'}</p></Card>)}
         </div>
         <Card className="mb-5">
-          <SectionTitle caption="Provider metrics are outside the approved source contract">Measurement status</SectionTitle>
-          <p className="break-words rounded-lg bg-[var(--brand-tint)] p-3 text-xs" role="status">{data?.state || 'UNKNOWN'} — Paid metrics are unavailable; this view never substitutes zeros.</p>
-          {revenue ? <div className="mt-3 min-w-0 text-xs"><p className="break-words">Verified Commerce revenue: {formatThb(revenue.verifiedNet)}</p><p className="mt-1 break-words text-muted">Measurement window: {measurementWindowLabel(revenue)}</p></div> : <p className="mt-3 break-words text-xs text-muted">Verified Commerce revenue is unavailable in this scope.</p>}
-          <SourceNote>Owner DTOs: Marketing, Integration and Commerce. CRM audience and ad providers are not called.</SourceNote>
+          <SectionTitle caption="ตัวเลขจากผู้ให้บริการอยู่นอกสัญญาแหล่งข้อมูลที่อนุมัติ">สถานะการวัดผล</SectionTitle>
+          <p className="break-words rounded-lg bg-[var(--brand-tint)] p-3 text-xs" role="status">{marketingStatusLabelTh(data?.state || 'UNKNOWN')} — ยังไม่มีตัวเลขสื่อโฆษณา หน้านี้ไม่ใช้เลขศูนย์แทนค่าที่ไม่มี</p>
+          {revenue ? <div className="mt-3 min-w-0 text-xs"><p className="break-words">รายได้จากการขายที่ยืนยันแล้ว: {formatThb(revenue.verifiedNet)}</p><p className="mt-1 break-words text-muted">ช่วงเวลาที่วัดผล: {measurementWindowLabel(revenue)}</p></div> : <p className="mt-3 break-words text-xs text-muted">ยังไม่มีรายได้จากการขายที่ยืนยันแล้วในขอบเขตนี้</p>}
+          <SourceNote>ข้อมูลจากเจ้าของข้อมูล: การตลาด Integration และการขาย ไม่ได้เรียกกลุ่มลูกค้าจาก CRM หรือผู้ให้บริการโฆษณา</SourceNote>
         </Card>
         <Card>
-          <SectionTitle caption="Each source retains its own state and evidence reference">Owner sources</SectionTitle>
-          {sources.length === 0 ? <EmptyState title="No owner sources" hint="No permitted owner read returned a source in this Business." /> : <div className="space-y-2">{sources.map((item) => <div key={`${item.owner}-${item.source}`} className="flex items-start justify-between gap-3 rounded-lg border border-[var(--border)] p-3"><div className="min-w-0 flex-1"><p className="break-words text-xs font-bold">{item.owner} · {item.source}</p><p className="mt-1 break-all text-[10px] text-muted">{item.reasonCode || item.ref || 'No additional reference'}</p><p className="mt-1 break-words text-[10px] text-muted">Measurement window: {measurementWindowLabel(item.window)}</p></div><StatusPill status={item.state || 'UNKNOWN'} /></div>)}</div>}
+          <SectionTitle caption="แต่ละแหล่งเก็บสถานะและหลักฐานอ้างอิงของตัวเอง">แหล่งข้อมูลของเจ้าของข้อมูล</SectionTitle>
+          {sources.length === 0 ? <EmptyState title="ไม่มีแหล่งข้อมูล" hint="ไม่มีการอ่านข้อมูลที่ได้รับอนุญาตส่งแหล่งข้อมูลกลับมาในธุรกิจนี้" /> : <div className="space-y-2">{sources.map((item) => <div key={`${item.owner}-${item.source}`} className="flex items-start justify-between gap-3 rounded-lg border border-[var(--border)] p-3"><div className="min-w-0 flex-1"><p className="break-words text-xs font-bold">{item.owner} · {item.source}</p><p className="mt-1 break-all text-[10px] text-muted">{item.reasonCode || item.ref || 'ไม่มีข้อมูลอ้างอิงเพิ่มเติม'}</p><p className="mt-1 break-words text-[10px] text-muted">ช่วงเวลาที่วัดผล: {measurementWindowLabel(item.window)}</p></div><PhasePill status={item.state || 'UNKNOWN'} /></div>)}</div>}
         </Card>
       </MarketingDataState>
     </main>

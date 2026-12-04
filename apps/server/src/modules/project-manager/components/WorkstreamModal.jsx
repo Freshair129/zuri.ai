@@ -6,10 +6,10 @@ import {
   EXECUTION_MODES,
   PROGRESS_STRATEGIES,
   MODE_DEFAULT_STRATEGY,
-  MODE_LABELS,
   WORKSTREAM_STATUSES,
 } from '@/lib/validation/enums'
 import { api } from './useApi'
+import { statusLabelTh, modeLabelTh } from '@/lib/presentation/labels-th'
 
 export default function WorkstreamModal({ open, onClose, projectId, workstream, onSaved }) {
   const [form, setForm] = useState(() => ({
@@ -48,13 +48,13 @@ export default function WorkstreamModal({ open, onClose, projectId, workstream, 
   if (!workstream) return null
 
   return (
-    <Modal open={open} onClose={onClose} title={`Edit ${workstream.code}`}>
+    <Modal open={open} onClose={onClose} title={`แก้ไข ${workstream.code}`}>
       <form onSubmit={submit}>
-        <Field label="Name">
+        <Field label="ชื่อ">
           <input className="input" value={form.name} onChange={(e) => set('name', e.target.value)} required />
         </Field>
         <div className="grid grid-cols-2 gap-3 max-md:grid-cols-1">
-          <Field label="Execution mode">
+          <Field label="รูปแบบการทำงาน">
             <select
               className="input"
               value={form.executionMode}
@@ -64,24 +64,24 @@ export default function WorkstreamModal({ open, onClose, projectId, workstream, 
               }}
             >
               {EXECUTION_MODES.map((m) => (
-                <option key={m} value={m}>{MODE_LABELS[m]}</option>
+                <option key={m} value={m}>{modeLabelTh(m)}</option>
               ))}
             </select>
           </Field>
-          <Field label="Progress strategy" hint="Defaults to the mode's canonical strategy">
+          <Field label="วิธีคำนวณความคืบหน้า" hint="ค่าเริ่มต้นตามรูปแบบการทำงาน">
             <select className="input" value={form.progressStrategy} onChange={(e) => set('progressStrategy', e.target.value)}>
               {PROGRESS_STRATEGIES.map((s) => (
                 <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>
               ))}
             </select>
           </Field>
-          <Field label="Progress weight" hint="Weight in the project roll-up">
+          <Field label="น้ำหนักความคืบหน้า" hint="น้ำหนักในการรวมความคืบหน้าของโปรเจกต์">
             <input className="input" type="number" min="0.1" step="0.1" value={form.progressWeight} onChange={(e) => set('progressWeight', e.target.value)} />
           </Field>
-          <Field label="Status">
+          <Field label="สถานะ">
             <select className="input" value={form.status} onChange={(e) => set('status', e.target.value)}>
               {WORKSTREAM_STATUSES.map((s) => (
-                <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>
+                <option key={s} value={s}>{statusLabelTh(s)}</option>
               ))}
             </select>
           </Field>
@@ -92,8 +92,8 @@ export default function WorkstreamModal({ open, onClose, projectId, workstream, 
           </p>
         )}
         <div className="flex justify-end gap-2">
-          <button type="button" className="btn" onClick={onClose}>Cancel</button>
-          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
+          <button type="button" className="btn" onClick={onClose}>ยกเลิก</button>
+          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'กำลังบันทึก…' : 'บันทึก'}</button>
         </div>
       </form>
     </Modal>

@@ -96,7 +96,7 @@ export default function DomainBar() {
         }`
         if (d.soon) {
           return (
-            <span key={d.key} className={`${cls} cursor-default text-white/30 hover:bg-transparent hover:text-white/30`} title="Reserved — not available yet">
+            <span key={d.key} className={`${cls} cursor-default text-white/30 hover:bg-transparent hover:text-white/30`} title="สงวนไว้ — ยังไม่เปิดใช้งาน">
               <Icon size={15} aria-hidden /> {d.label}
             </span>
           )

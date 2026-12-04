@@ -210,14 +210,14 @@ export function EmptyState({ title, hint, action }) {
  * capped silently (500 and 200). Rendered as a notice above the table rather
  * than a row inside it, so it survives client-side filtering of the rows.
  */
-export function TruncationNotice({ shown, limit, noun = 'rows', hint }) {
+export function TruncationNotice({ shown, limit, noun = 'แถว', hint }) {
   return (
     <p
       className="mb-2 rounded-lg px-3 py-2 text-[11px]"
       style={{ background: 'var(--warn-bg, var(--brand-tint))', color: 'var(--warn, var(--brand-dark))' }}
       role="status"
     >
-      Showing the most recent {shown ?? limit} {noun} — there are more than this limit of {limit}.
+      แสดง{noun}ล่าสุด {shown ?? limit} รายการ — มีมากกว่าจำนวนสูงสุดที่แสดง ({limit} รายการ)
       {hint ? ` ${hint}` : ''}
     </p>
   )
@@ -277,7 +277,7 @@ export function Field({ label, children, hint }) {
 
 export function DataTable({ columns, rows, empty, rowKey, onRowClick }) {
   if (!rows || rows.length === 0) {
-    return empty || <EmptyState title="Nothing here yet" />
+    return empty || <EmptyState title="ยังไม่มีข้อมูล" />
   }
   return (
     <div className="card overflow-x-auto p-0">

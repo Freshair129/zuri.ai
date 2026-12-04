@@ -41,12 +41,12 @@ describe('Project Inventory — Workstreams card tells the truth about what it s
   const page = src('src/app/(pm)/projects/[projectId]/inventory/page.jsx')
 
   it('gives the Workstreams card the same disclosure the Work items card already has', () => {
-    const start = page.indexOf('title="Workstreams"')
+    const start = page.indexOf('title="กลุ่มงาน"')
     const section = page.slice(start, page.indexOf('</InventorySection>', start))
     expect(section).toContain('previewCount={5}')
     // Same escape hatch pattern as the sibling Work items card's "Open all work →".
     expect(section).toContain('moreHref=')
-    expect(section).toContain('Open all workstreams')
+    expect(section).toContain('ดูกลุ่มงานทั้งหมด')
   })
 
   it('every card that previews a slice of its collection declares that preview count', () => {

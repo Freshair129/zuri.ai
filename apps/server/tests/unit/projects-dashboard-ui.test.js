@@ -150,8 +150,8 @@ describe('the editing path FR-087 and FR-088 need', () => {
   it('offers both fields in the modal, sourced from the enum and the project team', () => {
     // A column nobody can fill is a column that teaches the page is broken.
     expect(modal).toContain('PROJECT_PRIORITIES.map')
-    expect(modal).toContain("label=\"PIC\"")
-    expect(modal).toContain('<option value="">Unset</option>')
+    expect(modal).toContain("label=\"ผู้รับผิดชอบหลัก\"")
+    expect(modal).toContain('<option value="">ไม่กำหนด</option>')
     // Candidates come from the Project's own team, not every Person in the
     // tenant — that read leak is `.brain/rca/2026-08-17-read-scope-outran-the-write-scope.md`.
     expect(modal).toContain('/team`')

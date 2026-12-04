@@ -51,10 +51,10 @@ describe('FR-159 Marketing Strategy UI contracts', () => {
 
   it('validates the strict form payload without manufacturing KPI observations', () => {
     expect(validatePlanPayload(validPayload, 'Launch plan')).toEqual([])
-    expect(validatePlanPayload({ ...validPayload, channels: [] }, 'Launch plan')).toContain('Choose at least one channel.')
-    expect(validatePlanPayload({ ...validPayload, budget: -1 }, 'Launch plan')).toContain('Budget must be zero or more.')
-    expect(validatePlanPayload({ ...validPayload, currency: 'baht' }, 'Launch plan')).toContain('Currency must be a three-letter code.')
-    expect(validatePlanPayload({ ...validPayload, actions: [{ title: '' }] }, 'Launch plan')).toContain('Every action needs a title.')
+    expect(validatePlanPayload({ ...validPayload, channels: [] }, 'Launch plan')).toContain('เลือกช่องทางอย่างน้อยหนึ่งช่องทาง')
+    expect(validatePlanPayload({ ...validPayload, budget: -1 }, 'Launch plan')).toContain('งบประมาณต้องเป็น 0 หรือมากกว่า')
+    expect(validatePlanPayload({ ...validPayload, currency: 'baht' }, 'Launch plan')).toContain('สกุลเงินต้องเป็นรหัสตัวอักษร 3 ตัว')
+    expect(validatePlanPayload({ ...validPayload, actions: [{ title: '' }] }, 'Launch plan')).toContain('ทุกกิจกรรมต้องมีชื่อ')
     expect(normalizePlanPayload({ ...validPayload, channels: ['SEO', 'SEO'] }).channels).toEqual(['SEO'])
     expect(normalizePlanPayload(validPayload)).not.toHaveProperty('kpiTarget')
     expect(normalizePlanPayload(validPayload)).not.toHaveProperty('observations')
@@ -113,12 +113,12 @@ describe('FR-159/FR-158 Marketing UI integration seams', () => {
     expect(handoff).toContain('previewHash: preview.previewHash')
     expect(handoff).toContain('preview.envelope')
     expect(handoff).toContain('ChangeGroup')
-    expect(handoff).toContain('Open PM Project')
-    expect(handoff).toContain('KPI progress needs PM metric targets and observations')
-    expect(handoff).toContain('action completion alone does not indicate Marketing success')
+    expect(handoff).toContain('เปิดโปรเจกต์ PM')
+    expect(handoff).toContain('ความคืบหน้า KPI ต้องมีเป้าหมายและค่าที่วัดได้จาก PM')
+    expect(handoff).toContain('การทำกิจกรรมเสร็จอย่างเดียวไม่ได้แปลว่าการตลาดสำเร็จ')
     expect(handoff).toContain('const pmPreview = pmState?.preview')
     expect(handoff).toContain('marketing-handoff-history')
-    expect(handoff).toContain('PM preview and commit require Business owner access')
+    expect(handoff).toContain('การดูตัวอย่างและยืนยันส่งมอบไป PM ต้องมีสิทธิ์เจ้าของธุรกิจ')
     expect(handoff).not.toContain('successMetric')
     expect(reviewDecision).toContain('canWrite = false')
     expect(reviewDecision).toContain("plan.status !== 'ARCHIVED'")
@@ -158,8 +158,8 @@ describe('FR-159/FR-158 Marketing UI integration seams', () => {
   })
 
   it('renders unavailable provider metrics without zeros or fabricated charts', () => {
-    expect(performance).toContain('Provider metrics are unavailable')
-    expect(performance).toContain('Not connected')
+    expect(performance).toContain('ยังไม่มีตัวเลขจากผู้ให้บริการ')
+    expect(performance).toContain('ยังไม่ได้เชื่อมต่อ')
     expect(performance).toContain('providerReaderConnected(source)')
     expect(performance).toContain('source = null')
     // No number formatting exists in the waiting state, so no metric can be
@@ -173,8 +173,8 @@ describe('FR-159/FR-158 Marketing UI integration seams', () => {
 
   it('keeps raw scope ids and hashes out of primary Marketing copy', () => {
     expect(workspace).not.toContain('Plan list is scoped to Business {businessId}')
-    expect(handoff).toContain('Technical preview details')
-    expect(handoff).toContain('Technical receipt details')
+    expect(handoff).toContain('รายละเอียดทางเทคนิคของตัวอย่าง')
+    expect(handoff).toContain('รายละเอียดทางเทคนิคของใบส่งมอบ')
   })
 
   it('uses one accessible tab bar with keyboard navigation and no nested tabs', () => {

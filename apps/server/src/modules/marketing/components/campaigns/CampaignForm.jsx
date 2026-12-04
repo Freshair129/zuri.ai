@@ -8,5 +8,5 @@
 import { PlanForm } from '../PlanForm'
 
 export default function CampaignForm({ plan, onSubmit, onCancel, busy = false }) {
-  return <PlanForm plan={plan} mode="campaign" titleLabel="Campaign name" submitLabel={plan ? 'Save campaign revision' : 'Save campaign'} onSubmit={onSubmit} onCancel={onCancel} busy={busy} />
+  return <PlanForm plan={plan} mode="campaign" titleLabel="ชื่อแคมเปญ" submitLabel={plan ? 'บันทึกแคมเปญฉบับใหม่' : 'บันทึกแคมเปญ'} onSubmit={onSubmit} onCancel={onCancel} busy={busy} />
 }

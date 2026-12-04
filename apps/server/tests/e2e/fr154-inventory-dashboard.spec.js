@@ -42,7 +42,7 @@ test('FR-154/FR-155 — the Inventory dashboard creates catalogue rows and recor
   await page.getByLabel('รหัส SKU', { exact: true }).fill(counted)
   await page.getByLabel('สินค้าหลัก', { exact: true }).selectOption({ label: `${master} · สินค้าหลัก e2e` })
   await page.getByLabel('ชื่อ SKU', { exact: true }).fill('Counted item')
-  await page.getByLabel('Safety stock', { exact: true }).fill('3')
+  await page.getByLabel('สต็อกสำรอง', { exact: true }).fill('3')
   await page.getByRole('button', { name: 'สร้าง SKU', exact: true }).click()
   await expect(page.getByRole('status')).toContainText(`สร้าง SKU ${counted} (นับสต๊อก) แล้ว`)
 

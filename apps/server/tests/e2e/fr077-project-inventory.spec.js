@@ -22,9 +22,9 @@ test.describe('FR-077 Project Inventory', () => {
 
     await expect(page.getByRole('heading', { name: resolved.name || /Transformation Program/ })).toBeVisible()
     await expect(page.getByRole('link', { name: 'สินค้าคงคลัง' })).toHaveAttribute('aria-current', 'page')
-    await expect(page.getByText('Progress evidence')).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Workstreams' })).toBeVisible()
-    await expect(page.getByText('Recent activity')).toBeVisible()
+    await expect(page.getByText('หลักฐานความคืบหน้า')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'กลุ่มงาน' })).toBeVisible()
+    await expect(page.getByText('กิจกรรมล่าสุด')).toBeVisible()
   })
 
   test('empty Project shows an empty section without treating it as an error', async ({ page }) => {

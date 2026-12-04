@@ -8,6 +8,8 @@
 
 import { useMemo } from 'react'
 import { Card, SectionTitle, StatusPill } from '@/components/ui'
+import {  } from '../MarketingState'
+import { PhasePill } from '../PhasePill'
 import {
   contentChannelLabel,
   contentVersionDiff,
@@ -16,19 +18,19 @@ import {
 } from './content-contract'
 
 const FIELD_LABELS = {
-  objective: 'Objective',
-  audience: 'Audience',
-  message: 'Primary message',
-  claims: 'Claims',
-  shotList: 'Shot list',
-  acceptanceCriteria: 'Acceptance criteria',
-  evidenceReference: 'Evidence reference',
-  format: 'Format',
-  channels: 'Channels',
-  initiativeId: 'Campaign reference',
-  asset: 'File reference',
-  rights: 'Usage rights',
-  production: 'Production reference',
+  objective: 'วัตถุประสงค์',
+  audience: 'กลุ่มเป้าหมาย',
+  message: 'ข้อความหลัก',
+  claims: 'ข้อกล่าวอ้าง',
+  shotList: 'รายการช็อต',
+  acceptanceCriteria: 'เกณฑ์การตรวจรับ',
+  evidenceReference: 'หลักฐานอ้างอิง',
+  format: 'รูปแบบ',
+  channels: 'ช่องทาง',
+  initiativeId: 'อ้างอิงแคมเปญ',
+  asset: 'อ้างอิงไฟล์',
+  rights: 'สิทธิ์การใช้งาน',
+  production: 'อ้างอิงงานผลิต',
 }
 
 function fieldLabel(key) {
@@ -36,26 +38,26 @@ function fieldLabel(key) {
 }
 
 function valueText(key, value) {
-  if (value === null || value === undefined || value === '') return 'Not recorded'
-  if (key === 'channels') return Array.isArray(value) ? value.map(contentChannelLabel).join(' · ') || 'Not recorded' : String(value)
-  if (key === 'asset') return value?.fileId ? `File ${value.fileId}` : 'No file linked'
+  if (value === null || value === undefined || value === '') return 'ไม่ได้บันทึก'
+  if (key === 'channels') return Array.isArray(value) ? value.map(contentChannelLabel).join(' · ') || 'ไม่ได้บันทึก' : String(value)
+  if (key === 'asset') return value?.fileId ? `ไฟล์ ${value.fileId}` : 'ยังไม่ได้เชื่อมไฟล์'
   if (key === 'rights') {
-    if (!value) return 'No usage rights recorded'
+    if (!value) return 'ไม่ได้บันทึกสิทธิ์การใช้งาน'
     return [
-      value.holder && `Holder: ${value.holder}`,
-      value.license && `License: ${value.license}`,
-      value.channels?.length && `Channels: ${value.channels.map(contentChannelLabel).join(' · ')}`,
-      value.validFrom && `From: ${formatContentDateTime(value.validFrom)}`,
-      value.validUntil && `Until: ${formatContentDateTime(value.validUntil)}`,
-      value.proof && `Proof: ${value.proof}`,
-    ].filter(Boolean).join(' · ') || 'No usage rights recorded'
+      value.holder && `เจ้าของสิทธิ์: ${value.holder}`,
+      value.license && `ใบอนุญาต: ${value.license}`,
+      value.channels?.length && `ช่องทาง: ${value.channels.map(contentChannelLabel).join(' · ')}`,
+      value.validFrom && `ตั้งแต่: ${formatContentDateTime(value.validFrom)}`,
+      value.validUntil && `ถึง: ${formatContentDateTime(value.validUntil)}`,
+      value.proof && `หลักฐาน: ${value.proof}`,
+    ].filter(Boolean).join(' · ') || 'ไม่ได้บันทึกสิทธิ์การใช้งาน'
   }
-  if (key === 'production') return value?.projectId ? `Project ${value.projectId}${value.workItemId ? ` · WorkItem ${value.workItemId}` : ''}` : 'No PM work linked'
+  if (key === 'production') return value?.projectId ? `โปรเจกต์ ${value.projectId}${value.workItemId ? ` · งาน ${value.workItemId}` : ''}` : 'ยังไม่ได้เชื่อมงานใน PM'
   return String(value)
 }
 
 function actorLabel(row, primaryKey) {
-  return row?.[primaryKey]?.displayName || row?.[primaryKey] || 'Actor unavailable'
+  return row?.[primaryKey]?.displayName || row?.[primaryKey] || 'ไม่มีข้อมูลผู้ดำเนินการ'
 }
 
 function versionById(versions) {
@@ -65,20 +67,20 @@ function versionById(versions) {
 export function ContentVersionHistory({ brief }) {
   const versions = useMemo(() => [...(brief?.versions || [])].sort((left, right) => Number(right.revision || 0) - Number(left.revision || 0)), [brief?.versions])
   const current = currentContentVersion(brief)
-  if (!versions.length) return <Card data-testid="marketing-content-versions"><SectionTitle caption="Immutable content artifacts remain reviewable">Version history</SectionTitle><p className="text-xs text-muted">No saved content revision is available.</p></Card>
+  if (!versions.length) return <Card data-testid="marketing-content-versions"><SectionTitle caption="เนื้อหาที่แก้ย้อนหลังไม่ได้ยังตรวจทานได้">ประวัติเวอร์ชัน</SectionTitle><p className="text-xs text-muted">ยังไม่มีเนื้อหาฉบับที่บันทึกไว้</p></Card>
 
   return <Card data-testid="marketing-content-versions">
-    <SectionTitle caption="Each revision is an immutable creative intent and output reference">Version history</SectionTitle>
+    <SectionTitle caption="แต่ละฉบับคือเจตนางานสร้างสรรค์และข้อมูลอ้างอิงผลงานที่แก้ย้อนหลังไม่ได้">ประวัติเวอร์ชัน</SectionTitle>
     <div className="space-y-3">
       {versions.map((version, index) => {
         const previous = versions[index + 1]
         const changed = previous ? contentVersionDiff(previous.payload, version.payload) : []
         const payload = version.payload || {}
         return <details key={version.id} open={index === 0} className="rounded-xl border border-[var(--border)] p-3">
-          <summary className="cursor-pointer list-none"><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-xs font-bold">Revision {version.revision || index + 1}{version.id === current?.id ? ' · current' : ' · historical'}</p><p className="mt-1 text-[10px] text-muted">Created {formatContentDateTime(version.createdAt)} · Owner {actorLabel(version, 'createdBy')}</p></div><StatusPill status={version.id === current?.id ? 'ACTIVE' : 'ARCHIVED'} /></div></summary>
+          <summary className="cursor-pointer list-none"><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-xs font-bold">ฉบับที่ {version.revision || index + 1}{version.id === current?.id ? ' · ปัจจุบัน' : ' · ฉบับเดิม'}</p><p className="mt-1 text-[10px] text-muted">สร้างเมื่อ {formatContentDateTime(version.createdAt)} · เจ้าของ {actorLabel(version, 'createdBy')}</p></div><StatusPill status={version.id === current?.id ? 'ACTIVE' : 'ARCHIVED'} /></div></summary>
           <div className="mt-3 space-y-3">
-            <div className="rounded-lg bg-[var(--surface-mid)] p-3"><p className="text-[10px] font-bold text-muted">Saved content</p><dl className="mt-2 grid gap-x-4 gap-y-2 sm:grid-cols-2">{Object.entries(payload).filter(([key]) => key !== 'rights' && key !== 'asset' && key !== 'production').map(([key, value]) => <div key={key}><dt className="text-[10px] text-muted">{fieldLabel(key)}</dt><dd className="mt-0.5 whitespace-pre-wrap text-xs">{valueText(key, value)}</dd></div>)}</dl><div className="mt-2 space-y-1 text-xs"><p><span className="text-[10px] text-muted">File:</span> {valueText('asset', payload.asset)}</p><p><span className="text-[10px] text-muted">Rights:</span> {valueText('rights', payload.rights)}</p><p><span className="text-[10px] text-muted">Production:</span> {valueText('production', payload.production)}</p></div></div>
-            {previous && <div><p className="text-[10px] font-bold text-muted">Before / after revision {previous.revision || index}</p>{changed.length ? <dl className="mt-2 space-y-2">{changed.map((key) => <div key={key} className="rounded-lg border border-[var(--border)] p-2"><dt className="text-[10px] font-semibold">{fieldLabel(key)}</dt><dd className="mt-1 grid gap-1 text-xs sm:grid-cols-2"><span><span className="text-[10px] text-muted">Before:</span> {valueText(key, previous.payload?.[key])}</span><span><span className="text-[10px] text-muted">After:</span> {valueText(key, payload[key])}</span></dd></div>)}</dl> : <p className="mt-1 text-xs text-muted">No content fields changed.</p>}</div>}
+            <div className="rounded-lg bg-[var(--surface-mid)] p-3"><p className="text-[10px] font-bold text-muted">เนื้อหาที่บันทึก</p><dl className="mt-2 grid gap-x-4 gap-y-2 sm:grid-cols-2">{Object.entries(payload).filter(([key]) => key !== 'rights' && key !== 'asset' && key !== 'production').map(([key, value]) => <div key={key}><dt className="text-[10px] text-muted">{fieldLabel(key)}</dt><dd className="mt-0.5 whitespace-pre-wrap text-xs">{valueText(key, value)}</dd></div>)}</dl><div className="mt-2 space-y-1 text-xs"><p><span className="text-[10px] text-muted">ไฟล์:</span> {valueText('asset', payload.asset)}</p><p><span className="text-[10px] text-muted">สิทธิ์:</span> {valueText('rights', payload.rights)}</p><p><span className="text-[10px] text-muted">การผลิต:</span> {valueText('production', payload.production)}</p></div></div>
+            {previous && <div><p className="text-[10px] font-bold text-muted">ก่อน / หลัง เทียบกับฉบับที่ {previous.revision || index}</p>{changed.length ? <dl className="mt-2 space-y-2">{changed.map((key) => <div key={key} className="rounded-lg border border-[var(--border)] p-2"><dt className="text-[10px] font-semibold">{fieldLabel(key)}</dt><dd className="mt-1 grid gap-1 text-xs sm:grid-cols-2"><span><span className="text-[10px] text-muted">ก่อน:</span> {valueText(key, previous.payload?.[key])}</span><span><span className="text-[10px] text-muted">หลัง:</span> {valueText(key, payload[key])}</span></dd></div>)}</dl> : <p className="mt-1 text-xs text-muted">ไม่มีช่องเนื้อหาที่เปลี่ยนแปลง</p>}</div>}
           </div>
         </details>
       })}
@@ -92,12 +94,12 @@ export function ContentReviewDecisionHistory({ brief }) {
   const decisions = Array.isArray(brief?.decisions) ? brief.decisions : []
   return <div className="space-y-4" data-testid="marketing-content-decisions">
     <Card>
-      <SectionTitle caption="Independent human review binds the exact immutable revision">Reviews</SectionTitle>
-      {reviews.length === 0 ? <p className="text-xs text-muted">No review has been recorded for the current content.</p> : <div className="space-y-2">{reviews.map((review) => <div key={review.id} className="rounded-lg border border-[var(--border)] p-3"><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-xs font-semibold">{review.verdict === 'PASS' ? 'Pass' : 'Changes required'} · Revision {versions.get(review.contentVersionId)?.revision || 'unavailable'}</p><p className="mt-1 text-[10px] text-muted">Reviewer: {actorLabel(review, 'reviewerId')} · {formatContentDateTime(review.createdAt)}</p></div><StatusPill status={review.verdict || 'UNKNOWN'} /></div><p className="mt-2 whitespace-pre-wrap text-xs">{review.rationale || 'No rationale recorded.'}</p>{review.verdict === 'PASS' && <p className="mt-1 text-[10px] text-muted">Rights confirmed: {review.rightsConfirmed ? 'yes' : 'no'} · Brand confirmed: {review.brandConfirmed ? 'yes' : 'no'}</p>}</div>)}</div>}
+      <SectionTitle caption="การตรวจทานอิสระโดยผู้ใช้ผูกกับฉบับที่แก้ย้อนหลังไม่ได้ฉบับนั้นโดยตรง">การตรวจทาน</SectionTitle>
+      {reviews.length === 0 ? <p className="text-xs text-muted">ยังไม่มีการตรวจทานเนื้อหาปัจจุบัน</p> : <div className="space-y-2">{reviews.map((review) => <div key={review.id} className="rounded-lg border border-[var(--border)] p-3"><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-xs font-semibold">{review.verdict === 'PASS' ? 'ผ่าน' : 'ต้องแก้ไข'} · ฉบับที่ {versions.get(review.contentVersionId)?.revision || 'ไม่มีข้อมูล'}</p><p className="mt-1 text-[10px] text-muted">ผู้ตรวจทาน: {actorLabel(review, 'reviewerId')} · {formatContentDateTime(review.createdAt)}</p></div><PhasePill status={review.verdict || 'UNKNOWN'} /></div><p className="mt-2 whitespace-pre-wrap text-xs">{review.rationale || 'ไม่ได้ระบุเหตุผล'}</p>{review.verdict === 'PASS' && <p className="mt-1 text-[10px] text-muted">ยืนยันสิทธิ์แล้ว: {review.rightsConfirmed ? 'ใช่' : 'ไม่'} · ยืนยันแบรนด์แล้ว: {review.brandConfirmed ? 'ใช่' : 'ไม่'}</p>}</div>)}</div>}
     </Card>
     <Card>
-      <SectionTitle caption="Approval decisions can be revoked and never overwrite history">Decisions</SectionTitle>
-      {decisions.length === 0 ? <p className="text-xs text-muted">No human decision has been recorded.</p> : <div className="space-y-2">{decisions.map((decision) => <div key={decision.id} className="rounded-lg border border-[var(--border)] p-3"><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-xs font-semibold">{decision.verdict === 'APPROVE' ? 'Approve' : decision.verdict === 'REVOKE' ? 'Revoke approval' : 'Reject'} · Revision {versions.get(decision.contentVersionId)?.revision || 'unavailable'}</p><p className="mt-1 text-[10px] text-muted">Actor: {actorLabel(decision, 'actorId')} · {formatContentDateTime(decision.createdAt)}</p></div><StatusPill status={decision.verdict || 'UNKNOWN'} /></div><p className="mt-2 whitespace-pre-wrap text-xs">{decision.rationale || 'No rationale recorded.'}</p>{decision.expiresAt && <p className="mt-1 text-[10px] text-muted">Expires: {formatContentDateTime(decision.expiresAt)}</p>}</div>)}</div>}
+      <SectionTitle caption="การอนุมัติถอนได้ และไม่เขียนทับประวัติ">การตัดสินใจ</SectionTitle>
+      {decisions.length === 0 ? <p className="text-xs text-muted">ยังไม่มีการตัดสินใจโดยผู้ใช้</p> : <div className="space-y-2">{decisions.map((decision) => <div key={decision.id} className="rounded-lg border border-[var(--border)] p-3"><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-xs font-semibold">{decision.verdict === 'APPROVE' ? 'อนุมัติ' : decision.verdict === 'REVOKE' ? 'ถอนการอนุมัติ' : 'ไม่อนุมัติ'} · ฉบับที่ {versions.get(decision.contentVersionId)?.revision || 'ไม่มีข้อมูล'}</p><p className="mt-1 text-[10px] text-muted">ผู้ตัดสินใจ: {actorLabel(decision, 'actorId')} · {formatContentDateTime(decision.createdAt)}</p></div><PhasePill status={decision.verdict || 'UNKNOWN'} /></div><p className="mt-2 whitespace-pre-wrap text-xs">{decision.rationale || 'ไม่ได้ระบุเหตุผล'}</p>{decision.expiresAt && <p className="mt-1 text-[10px] text-muted">หมดอายุ: {formatContentDateTime(decision.expiresAt)}</p>}</div>)}</div>}
     </Card>
   </div>
 }

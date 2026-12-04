@@ -8,7 +8,7 @@ import { useParams } from 'next/navigation'
 import { PageHeader, Card, StatusPill, EmptyState, ErrorState } from '@/components/ui'
 import { useScope } from '@/context/ScopeContext'
 import { useFetch, LoadingCard } from '@/modules/project-manager/components/useApi'
-import { MODE_LABELS } from '@/lib/validation/enums'
+import { modeLabelTh } from '@/lib/presentation/labels-th'
 
 export default function WorkspaceDetailPage() {
   const { workspaceId } = useParams()
@@ -42,7 +42,7 @@ export default function WorkspaceDetailPage() {
               </div>
               <div className="mt-2 flex flex-wrap gap-1">
                 {(p.workstreams || []).map((ws) => (
-                  <span key={ws.id} className="pill pill-planned">{MODE_LABELS[ws.executionMode]}</span>
+                  <span key={ws.id} className="pill pill-planned">{modeLabelTh(ws.executionMode)}</span>
                 ))}
               </div>
             </Card>

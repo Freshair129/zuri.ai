@@ -33,7 +33,7 @@ export default function NewMarketingCampaignPage() {
       const result = await api('/api/growth/campaigns', { method: 'POST', body: { businessId, title, payload } })
       const created = result?.campaign || result?.initiative || result
       if (created?.id) router.replace(`/growth/campaigns/${encodeURIComponent(created.id)}?tab=brief`)
-      else setError('Campaign creation did not return an initiative identity.')
+      else setError('สร้างแคมเปญแล้วแต่ไม่ได้รหัสแคมเปญกลับมา')
     } catch (requestError) {
       setError(requestError.message)
     } finally {
@@ -43,9 +43,9 @@ export default function NewMarketingCampaignPage() {
 
   return (
     <main className="mx-auto max-w-6xl p-5 max-md:p-3">
-      <PageHeader eyebrow="MARKETING / CAMPAIGNS" title="New campaign brief" subtitle="Create a Business initiative before provider campaigns or PM execution." actions={<Link href="/growth/campaigns" className="btn">Cancel</Link>} />
+      <PageHeader eyebrow="การตลาด / แคมเปญ" title="สร้างบรีฟแคมเปญใหม่" subtitle="สร้างแคมเปญของธุรกิจก่อนทำแคมเปญกับผู้ให้บริการโฆษณาหรือเริ่มงานใน PM" actions={<Link href="/growth/campaigns" className="btn">ยกเลิก</Link>} />
       <MarketingDataState loading={capability.loading} error={capability.error} retry={capability.reload}>
-        {!canWrite ? <InlineNotice>Campaign creation requires Business owner access.</InlineNotice> : <CampaignForm busy={busy} onSubmit={create} onCancel={() => router.replace('/growth/campaigns')} />}
+        {!canWrite ? <InlineNotice>การสร้างแคมเปญต้องมีสิทธิ์เจ้าของธุรกิจ</InlineNotice> : <CampaignForm busy={busy} onSubmit={create} onCancel={() => router.replace('/growth/campaigns')} />}
         {error && <div className="mt-3"><InlineNotice tone="error">{error}</InlineNotice></div>}
       </MarketingDataState>
     </main>

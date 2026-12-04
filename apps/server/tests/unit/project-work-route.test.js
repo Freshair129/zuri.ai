@@ -90,10 +90,10 @@ describe('Project Manager hierarchical navigation boundary', () => {
     const resources = PM_MODULES.find((module) => module.id === 'module.resource-coordination')
     const deliveryDesign = PM_MODULES.find((module) => module.id === 'module.delivery-design')
     expect(projectManagement.projectTabs.map((tab) => tab.label)).toEqual(['ภาพรวมโปรเจกต์', 'สินค้าคงคลัง'])
-    expect(resources.projectTabs.map((tab) => tab.label)).toEqual(['Team', 'Files', 'Repositories'])
+    expect(resources.projectTabs.map((tab) => tab.label)).toEqual(['ทีม', 'ไฟล์', 'คลังซอร์สโค้ด'])
     expect(deliveryDesign.projectTabs).toEqual([
-      { id: 'dd.domains', label: 'Execution Domains', suffix: '/domain-view', readOnly: true },
-      { id: 'dd.features', label: 'Features', suffix: '/feature-view', readOnly: true },
+      { id: 'dd.domains', label: 'โดเมนการดำเนินงาน', suffix: '/domain-view', readOnly: true },
+      { id: 'dd.features', label: 'ฟีเจอร์', suffix: '/feature-view', readOnly: true },
     ])
     expect(renderedHrefs(deliveryDesign)).toEqual(expect.arrayContaining([
       '/projects/project-1/domain-view',
@@ -119,7 +119,7 @@ describe('Project Manager hierarchical navigation boundary', () => {
     expect(projectTabs).toContain('data-owner-module-id={PM_SHARED_ACTIONS.importPlan.ownerModuleId}')
     expect(projectTabs).toContain('aria-current={importIsCurrent ? \'page\' : undefined}')
     expect(projectTabs).toContain('data-return-path={returnHref}')
-    expect(projectTabs).toContain('Back to Project')
+    expect(projectTabs).toContain('กลับไปโปรเจกต์')
     // Import is an action reference, never a second local tab definition.
     expect(projectTabs).not.toContain('projectTabs.some')
   })
@@ -131,11 +131,11 @@ describe('Project Manager hierarchical navigation boundary', () => {
     const resourceCoordination = PM_MODULES.find((module) => module.id === 'module.resource-coordination')
     const plannedResourceTabs = resourceCoordination.plannedBusinessTabs || []
     const planned = [...plannedDomainTabs, ...plannedResourceTabs]
-    for (const label of ['Requirements', 'Risks', 'Resources']) {
+    for (const label of ['ข้อกำหนด', 'ความเสี่ยง', 'ทรัพยากร']) {
       expect(planned.some((tab) => tab.label === label)).toBe(true)
     }
-    expect(plannedDomainTabs.map((tab) => tab.label)).toEqual(expect.arrayContaining(['Requirements', 'Risks']))
-    expect(plannedResourceTabs.map((tab) => tab.label)).toContain('Resources')
+    expect(plannedDomainTabs.map((tab) => tab.label)).toEqual(expect.arrayContaining(['ข้อกำหนด', 'ความเสี่ยง']))
+    expect(plannedResourceTabs.map((tab) => tab.label)).toContain('ทรัพยากร')
     expect(planned.every((tab) => !tab.path)).toBe(true)
     expect(businessNav).toContain('aria-disabled="true"')
     expect(businessNav).toContain('data-local-surface-scope="BUSINESS"')
@@ -156,7 +156,7 @@ describe('Project Manager hierarchical navigation boundary', () => {
     expect(timelineRoute).toContain('<WorkViewTabs projectId={projectId} />')
     expect(milestonesRoute).toContain('<WorkViewTabs projectId={projectId} />')
     expect(dependencyMapRoute).toContain('<WorkViewTabs projectId={projectId} />')
-    expect(dependencyMapRoute).toContain('title="Dependency Map"')
+    expect(dependencyMapRoute).toContain('title="แผนผังความเชื่อมโยง"')
     expect(dependencyMapRoute).toContain('/api/projects/${projectId}/dependencies')
     expect(dependencyMapRoute).toContain('<LoadingCard />')
     expect(dependencyMapRoute).toContain('<ErrorState')

@@ -31,12 +31,12 @@ const { api } = require('./reconnecting-request')
 
 // Order mirrors WorkViewTabs.jsx, so a reader can diff the two by eye. All
 // SEVEN, deliberately: the first version of this list held six and omitted
-// 'Work Items', which joined the bar in ab7fb03 on the same day this spec was
+// 'รายการงาน', which joined the bar in ab7fb03 on the same day this spec was
 // written. Nothing caught it, because a list that names what it checks cannot
 // report the one it never named.
 const WORK_VIEWS = [
-  'Execution Roadmap', 'Structure Plan', 'Board', 'Work Items',
-  'Schedule', 'Milestones', 'Dependency Map',
+  'แผนการดำเนินงาน', 'โครงสร้างงาน', 'บอร์ด', 'รายการงาน',
+  'ตารางเวลา', 'หมุดหมาย', 'แผนผังความเชื่อมโยง',
 ]
 
 async function chooseBusiness(page, name = 'Business 01') {
@@ -228,13 +228,13 @@ test.describe('navigation reachability', () => {
   // there. A view missing from the pairs is never visited; missing from
   // WORK_VIEWS, it can be dropped from the bar with the suite still green.
   for (const [label, suffix] of [
-    ['Execution Roadmap', 'roadmap'],
-    ['Structure Plan', 'structure'],
-    ['Board', 'board'],
-    ['Work Items', 'all-work'],
-    ['Schedule', 'timeline'],
-    ['Milestones', 'milestones'],
-    ['Dependency Map', 'dependencies'],
+    ['แผนการดำเนินงาน', 'roadmap'],
+    ['โครงสร้างงาน', 'structure'],
+    ['บอร์ด', 'board'],
+    ['รายการงาน', 'all-work'],
+    ['ตารางเวลา', 'timeline'],
+    ['หมุดหมาย', 'milestones'],
+    ['แผนผังความเชื่อมโยง', 'dependencies'],
   ]) {
     test(`keeps the Work sub-views reachable from ${label}`, async ({ page }) => {
       await chooseBusiness(page)
@@ -261,7 +261,7 @@ test.describe('navigation reachability', () => {
     // Search: the palette indexes it as a resource, not as a sidebar capability.
     await page.goto('/overview')
     await page.getByRole('button', { name: /Open command palette/i }).click()
-    await page.getByLabel('Command palette search').fill('Workspaces')
+    await page.getByLabel('Command palette search').fill('พื้นที่ทำงาน')
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/workspaces$/)
   })

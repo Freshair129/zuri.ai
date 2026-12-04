@@ -12,7 +12,7 @@ import { CONTENT_TYPE_FILTERS } from '../domain/content-report'
 import { MetricChart, Sparkline } from './InsightsCharts'
 import { formatChange, formatCount, formatMetricValue, metricReason, reasonText } from './insights-format'
 
-const CARD_TITLES = { views: 'การมองเห็น', follows: 'ผู้ติดตาม', visits: 'การเข้าชม', interactions: 'การมีส่วนร่วม', video: 'วิดีโอ', conversions: 'Conversions' }
+const CARD_TITLES = { views: 'การมองเห็น', follows: 'ผู้ติดตาม', visits: 'การเข้าชม', interactions: 'การมีส่วนร่วม', video: 'วิดีโอ', conversions: 'การเปลี่ยนเป็นลูกค้า' }
 const TYPE_LABELS = { all: 'ทั้งหมด', post: 'โพสต์', story: 'สตอรี่', reel: 'รีล', live: 'ไลฟ์' }
 const FORMAT_LABELS = { photo: 'รูปภาพ', video: 'วิดีโอ', text: 'ข้อความ', link: 'ลิงก์', unknown: 'ไม่ระบุ' }
 const BREAKDOWN_TITLES = { published: 'จำนวนที่เผยแพร่', views: 'ยอดการมองเห็น', interactions: 'การมีส่วนร่วม' }

@@ -28,14 +28,14 @@ export default function NewMarketingOperationsIntakePage() {
     try {
       const result = await api('/api/growth/operations', { method: 'POST', body: { businessId, ...fields } })
       const created = result?.intake || result
-      if (!created?.id) throw new Error('Marketing intake creation did not return an identity.')
+      if (!created?.id) throw new Error('สร้างคำของานแล้วแต่ไม่ได้รหัสกลับมา')
       router.replace(intakePagePath(created.id))
     } catch (requestError) { setError(requestError.message); throw requestError } finally { setBusy(false) }
   }
   return <main className="mx-auto max-w-6xl p-5 max-md:p-3">
-    <PageHeader eyebrow="MARKETING / OPERATIONS" title="New marketing intake" subtitle="Route a request to the right capability owner before PM work is created." actions={<Link href="/growth/operations?tab=intake" className="btn">Cancel</Link>} />
+    <PageHeader eyebrow="การตลาด / งานปฏิบัติการ" title="สร้างคำของานการตลาดใหม่" subtitle="ส่งคำขอไปยังเจ้าของความสามารถที่เหมาะสมก่อนสร้างงานใน PM" actions={<Link href="/growth/operations?tab=intake" className="btn">ยกเลิก</Link>} />
     <MarketingDataState loading={capability.loading && !capability.data} error={capability.error} retry={capability.reload}>
-      {capability.data?.canWrite !== true ? <InlineNotice>Creating an Operations intake requires Business owner access.</InlineNotice> : <OperationsIntakeForm busy={busy} onSubmit={create} onCancel={() => router.replace('/growth/operations?tab=intake')} />}
+      {capability.data?.canWrite !== true ? <InlineNotice>การสร้างคำของานปฏิบัติการต้องมีสิทธิ์เจ้าของธุรกิจ</InlineNotice> : <OperationsIntakeForm busy={busy} onSubmit={create} onCancel={() => router.replace('/growth/operations?tab=intake')} />}
       {error && <div className="mt-3"><InlineNotice tone="error">{error}</InlineNotice></div>}
     </MarketingDataState>
   </main>

@@ -17,10 +17,10 @@ function dateLabel(value) {
 
 function CollectionState({ collection, noun }) {
   if (collection.status === 'UNAVAILABLE') {
-    return <p className="text-xs" style={{ color: 'var(--danger)' }}>This section is temporarily unavailable.</p>
+    return <p className="text-xs" style={{ color: 'var(--danger)' }}>ส่วนนี้ใช้งานไม่ได้ชั่วคราว</p>
   }
   if (collection.status === 'EMPTY') {
-    return <p className="text-xs text-muted">No {noun} recorded.</p>
+    return <p className="text-xs text-muted">ยังไม่มี{noun}</p>
   }
   return null
 }
@@ -66,7 +66,7 @@ function InventorySection({ title, collection, noun, previewCount, moreHref, mor
       {total > 0 && children}
       {displayTruncated && moreHref && (
         <Link className="mt-3 inline-block text-[11px] font-semibold text-brand-dark" href={moreHref}>
-          {moreLabel || `Open all ${noun} →`}
+          {moreLabel || `ดู${noun}ทั้งหมด →`}
         </Link>
       )}
     </Card>
@@ -78,8 +78,8 @@ export default function ProjectInventoryPage() {
   const inventory = useFetch(projectId ? `/api/projects/${projectId}/inventory` : null)
 
   if (inventory.loading) return <LoadingCard />
-  if (inventory.error) return <ErrorState title="Project Inventory unavailable" detail={inventory.error} retry={inventory.reload} />
-  if (!inventory.data) return <ErrorState title="Project not found" />
+  if (inventory.error) return <ErrorState title="ยังแสดงข้อมูลโปรเจกต์ไม่ได้" detail={inventory.error} retry={inventory.reload} />
+  if (!inventory.data) return <ErrorState title="ไม่พบโปรเจกต์" />
 
   const data = inventory.data
   const { project, sections, summary } = data
@@ -95,18 +95,18 @@ export default function ProjectInventoryPage() {
       />
 
       <div className="mb-4 grid grid-cols-5 gap-3 max-xl:grid-cols-3 max-md:grid-cols-2">
-        <Kpi label="Workstreams" value={summary.counts.workstreams} />
-        <Kpi label="Work items" value={summary.counts.workItems} />
-        <Kpi label="Milestones" value={summary.counts.milestones} />
-        <Kpi label="Files" value={summary.counts.files} />
-        <Kpi label="Open required gates" value={summary.openRequiredGates} tone={summary.openRequiredGates ? 'warn' : 'good'} />
+        <Kpi label="กลุ่มงาน" value={summary.counts.workstreams} />
+        <Kpi label="รายการงาน" value={summary.counts.workItems} />
+        <Kpi label="หมุดหมาย" value={summary.counts.milestones} />
+        <Kpi label="ไฟล์" value={summary.counts.files} />
+        <Kpi label="ด่านที่ต้องผ่านและยังเปิดอยู่" value={summary.openRequiredGates} tone={summary.openRequiredGates ? 'warn' : 'good'} />
       </div>
 
       <div className="mb-4 grid grid-cols-2 gap-3 max-lg:grid-cols-1">
         <Card>
-          <SectionTitle caption={sections.progress.rollup.formula || 'Strategy-based project roll-up'}>Progress evidence</SectionTitle>
+          <SectionTitle caption={sections.progress.rollup.formula || 'สรุปความคืบหน้าตามกลยุทธ์ของโปรเจกต์'}>หลักฐานความคืบหน้า</SectionTitle>
           <div className="flex items-center gap-3">
-            <ProgressBar percent={sections.progress.rollup.percent} label="Project progress" />
+            <ProgressBar percent={sections.progress.rollup.percent} label="ความคืบหน้าโปรเจกต์" />
             <span className="shrink-0 text-sm font-bold">{formatProgressPercent(sections.progress.rollup.percent)}</span>
           </div>
           {sections.progress.rollup.warnings.length > 0 && (
@@ -116,12 +116,12 @@ export default function ProjectInventoryPage() {
           )}
         </Card>
         <InventorySection
-          title="Workstreams"
+          title="กลุ่มงาน"
           collection={sections.work.workstreams}
-          noun="workstreams"
+          noun="กลุ่มงาน"
           previewCount={5}
           moreHref={`/projects/${project.id}`}
-          moreLabel="Open all workstreams →"
+          moreLabel="ดูกลุ่มงานทั้งหมด →"
         >
           <div className="space-y-2">
             {sections.work.workstreams.items.slice(0, 5).map((workstream) => (
@@ -135,7 +135,7 @@ export default function ProjectInventoryPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-3 max-lg:grid-cols-1">
-        <InventorySection title="Work items" collection={sections.work.items} noun="work items" previewCount={6}>
+        <InventorySection title="รายการงาน" collection={sections.work.items} noun="รายการงาน" previewCount={6}>
           <div className="space-y-2">
             {workItems.map((item) => (
               <div key={item.id} className="flex items-center justify-between gap-2 text-xs">
@@ -147,7 +147,7 @@ export default function ProjectInventoryPage() {
           <Link className="mt-3 inline-block text-[11px] font-semibold text-brand-dark" href={`/projects/${project.id}/all-work`}>Open all work →</Link>
         </InventorySection>
 
-        <InventorySection title="Milestones" collection={sections.milestones} noun="milestones" previewCount={5}>
+        <InventorySection title="หมุดหมาย" collection={sections.milestones} noun="หมุดหมาย" previewCount={5}>
           <div className="space-y-2">
             {sections.milestones.items.slice(0, 5).map((milestone) => (
               <div key={milestone.id} className="flex items-center justify-between gap-2 text-xs">
@@ -158,7 +158,7 @@ export default function ProjectInventoryPage() {
           </div>
         </InventorySection>
 
-        <InventorySection title="Gates" collection={sections.gates} noun="gates" previewCount={5}>
+        <InventorySection title="ด่านตรวจ" collection={sections.gates} noun="ด่านตรวจ" previewCount={5}>
           <div className="space-y-2">
             {sections.gates.items.slice(0, 5).map((gate) => (
               <div key={gate.id} className="flex items-center justify-between gap-2 text-xs">
@@ -169,7 +169,7 @@ export default function ProjectInventoryPage() {
           </div>
         </InventorySection>
 
-        <InventorySection title="Dependencies" collection={sections.dependencies} noun="dependencies" previewCount={5}>
+        <InventorySection title="ความเชื่อมโยง" collection={sections.dependencies} noun="ความเชื่อมโยง" previewCount={5}>
           <div className="space-y-2 text-xs">
             {sections.dependencies.items.slice(0, 5).map((edge) => (
               <div key={edge.id} className="rounded-lg bg-[var(--surface-mid)] px-2.5 py-2">
@@ -181,7 +181,7 @@ export default function ProjectInventoryPage() {
           <Link className="mt-3 inline-block text-[11px] font-semibold text-brand-dark" href={`/projects/${project.id}/dependencies`}>Open dependency map →</Link>
         </InventorySection>
 
-        <InventorySection title="Files" collection={sections.files} noun="files" previewCount={5}>
+        <InventorySection title="ไฟล์" collection={sections.files} noun="ไฟล์" previewCount={5}>
           <div className="space-y-2 text-xs">
             {sections.files.items.slice(0, 5).map((file) => (
               <div key={file.id} className="flex items-center justify-between gap-2">
@@ -193,7 +193,7 @@ export default function ProjectInventoryPage() {
           <Link className="mt-3 inline-block text-[11px] font-semibold text-brand-dark" href={`/projects/${project.id}/files`}>Open files →</Link>
         </InventorySection>
 
-        <InventorySection title="Linked repositories" collection={sections.repositories} noun="repositories" previewCount={5}>
+        <InventorySection title="คลังซอร์สโค้ดที่เชื่อมไว้" collection={sections.repositories} noun="คลังซอร์สโค้ด" previewCount={5}>
           <div className="space-y-2 text-xs">
             {sections.repositories.items.slice(0, 5).map((link) => (
               <div key={link.linkId} className="flex items-center justify-between gap-2">
@@ -205,7 +205,7 @@ export default function ProjectInventoryPage() {
           <Link className="mt-3 inline-block text-[11px] font-semibold text-brand-dark" href={`/projects/${project.id}/repositories`}>Open repositories →</Link>
         </InventorySection>
 
-        <InventorySection title="Project team" collection={sections.team} noun="team members" previewCount={5}>
+        <InventorySection title="ทีมโปรเจกต์" collection={sections.team} noun="สมาชิกทีม" previewCount={5}>
           <div className="space-y-2 text-xs">
             {sections.team.items.slice(0, 5).map((member) => (
               <div key={member.membershipId} className="flex items-center justify-between gap-2">
@@ -217,7 +217,7 @@ export default function ProjectInventoryPage() {
           <Link className="mt-3 inline-block text-[11px] font-semibold text-brand-dark" href={`/projects/${project.id}/team`}>Open team →</Link>
         </InventorySection>
 
-        <InventorySection title="Recent activity" collection={sections.activity} noun="activity events" previewCount={5}>
+        <InventorySection title="กิจกรรมล่าสุด" collection={sections.activity} noun="กิจกรรม" previewCount={5}>
           <div className="space-y-2 text-xs">
             {sections.activity.items.slice(0, 5).map((event) => (
               <div key={event.id} className="flex items-center justify-between gap-2">

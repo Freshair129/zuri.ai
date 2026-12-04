@@ -21,10 +21,10 @@ export default function ProjectMilestonesPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Project Work"
-        title="Milestones & Gates"
-        subtitle="Weighted checkpoints and required gates for this project."
-        actions={<Link className="btn" href="/milestones" aria-label="View milestones and gates across all projects">All projects</Link>}
+        eyebrow="งานโปรเจกต์"
+        title="หมุดหมายและเกต"
+        subtitle="จุดตรวจที่มีน้ำหนักและด่านที่ต้องผ่านของโปรเจกต์นี้"
+        actions={<Link className="btn" href="/milestones" aria-label="ดูหมุดหมายและเกตของทุกโปรเจกต์">ทุกโปรเจกต์</Link>}
       />
       <WorkViewTabs projectId={projectId} />
       <MilestonesView projectId={projectId} />

@@ -29,9 +29,9 @@ export function useBatchedWorkRelease(id,initialRelease) {
  return {batched:false,state:null}
 }
 export function workReleaseError(error) {
- if(error?.message==='RELEASE_HELD')return 'Release is held. Check handoff evidence before starting or finishing.'
- if(error?.message==='SCOPE_UNAVAILABLE')return 'The work or its handoff evidence is unavailable in your current scope.'
- return error?.message || 'Save failed'
+ if(error?.message==='RELEASE_HELD')return 'การปล่อยงานถูกพักไว้ ตรวจหลักฐานการส่งต่อก่อนเริ่มหรือปิดงาน'
+ if(error?.message==='SCOPE_UNAVAILABLE')return 'งานนี้หรือหลักฐานการส่งต่อไม่อยู่ในขอบเขตที่คุณเข้าถึงได้'
+ return error?.message || 'บันทึกไม่สำเร็จ'
 }
 export function useWorkRelease(id) {
  const [generation,setGeneration]=useState(0)
@@ -47,15 +47,15 @@ export function useWorkRelease(id) {
  return {...(result.id===id?result:{loading:!!id,release:null,error:null}),reload}
 }
 export default function WorkReleaseNotice({release,loading=false,error=null,onReload}) {
- if(loading)return <span className="block text-xs text-muted" role="status">Checking handoff release…</span>
- if(error)return <span className="block text-xs" role="alert" style={{color:'var(--danger)'}}>Release unavailable. {onReload&&<button type="button" className="btn" onClick={onReload}>Reload release</button>}</span>
+ if(loading)return <span className="block text-xs text-muted" role="status">กำลังตรวจการปล่อยงาน…</span>
+ if(error)return <span className="block text-xs" role="alert" style={{color:'var(--danger)'}}>ยังตรวจการปล่อยงานไม่ได้ {onReload&&<button type="button" className="btn" onClick={onReload}>โหลดใหม่</button>}</span>
  if(!release?.held)return null
  return <span className="mt-2 block rounded-lg p-2 text-xs" style={{background:'var(--warning-bg)',color:'var(--text)'}}>
-  <strong>Release held</strong>
-  {release.restricted?<span className="block">Waiting for restricted handoff evidence.</span>:release.blockers.map(blocker=><span className="block" key={blocker.dependencyId}>
-   Waiting for <a className="underline" href={blocker.predecessor.href}>{blocker.predecessor.label}</a>{blocker.reason==='EVIDENCE_UNAVAILABLE'?' — evidence unavailable.':'.'}
+  <strong>พักการปล่อยงาน</strong>
+  {release.restricted?<span className="block">รอหลักฐานการส่งต่อที่จำกัดสิทธิ์</span>:release.blockers.map(blocker=><span className="block" key={blocker.dependencyId}>
+   รอ <a className="underline" href={blocker.predecessor.href}>{blocker.predecessor.label}</a>{blocker.reason==='EVIDENCE_UNAVAILABLE'?' — ยังไม่มีหลักฐาน':''}
   </span>)}
-  {release.truncated&&<span className="block">More handoffs are held. Open Dependencies to review them.</span>}
-  {onReload&&<button type="button" className="btn mt-1" onClick={onReload}>Reload release</button>}
+  {release.truncated&&<span className="block">ยังมีการส่งต่ออื่นที่ถูกพักไว้ เปิดหน้าความเชื่อมโยงเพื่อดู</span>}
+  {onReload&&<button type="button" className="btn mt-1" onClick={onReload}>โหลดใหม่</button>}
  </span>
 }

@@ -112,13 +112,13 @@ test.describe('universal routes', () => {
 test.describe('seven execution views', () => {
   test.beforeEach(async ({ page }) => enterBusiness(page))
   const cases = [
-    ['sprint', 'Software Sprint', 'WST-ZURI-DEV'],
-    ['migration', 'Data Migration', 'WST-DATA'],
-    ['b2b-sales', 'B2B Sales', 'WST-B2B'],
-    ['b2c-campaign', 'B2C Campaign', 'WST-B2C'],
-    ['product-launch', 'Product Launch', 'WST-LAUNCH'],
-    ['operations', 'Operations', 'WST-OPS'],
-    ['expansion', 'Business Expansion', 'WST-EXPAND'],
+    ['sprint', 'พัฒนาซอฟต์แวร์', 'WST-ZURI-DEV'],
+    ['migration', 'ย้ายข้อมูล', 'WST-DATA'],
+    ['b2b-sales', 'ขายองค์กร', 'WST-B2B'],
+    ['b2c-campaign', 'แคมเปญลูกค้าทั่วไป', 'WST-B2C'],
+    ['product-launch', 'เปิดตัวสินค้า', 'WST-LAUNCH'],
+    ['operations', 'งานประจำ', 'WST-OPS'],
+    ['expansion', 'ขยายธุรกิจ', 'WST-EXPAND'],
   ]
   for (const [slug, label, wsCode] of cases) {
     test(`${label} view renders seeded workstream`, async ({ page }) => {

@@ -77,22 +77,22 @@ export const PM_MODULES = [
     // Business Delivery Design remains a planned, no-route module.
     projectSuffix: '/domain-view',
     businessTabs: [
-      { id: 'dd.domains', label: 'Domains' },
-      { id: 'dd.features', label: 'Features' },
-      { id: 'dd.requirements', label: 'Requirements' },
-      { id: 'dd.architecture', label: 'Architecture' },
+      { id: 'dd.domains', label: 'โดเมน' },
+      { id: 'dd.features', label: 'ฟีเจอร์' },
+      { id: 'dd.requirements', label: 'ข้อกำหนด' },
+      { id: 'dd.architecture', label: 'สถาปัตยกรรม' },
       { id: 'dd.api', label: 'API' },
-      { id: 'dd.docs-decisions', label: 'Docs & Decisions' },
+      { id: 'dd.docs-decisions', label: 'เอกสารและการตัดสินใจ' },
     ],
     projectTabs: [
-      { id: 'dd.domains', label: 'Execution Domains', suffix: '/domain-view', readOnly: true },
-      { id: 'dd.features', label: 'Features', suffix: '/feature-view', readOnly: true },
+      { id: 'dd.domains', label: 'โดเมนการดำเนินงาน', suffix: '/domain-view', readOnly: true },
+      { id: 'dd.features', label: 'ฟีเจอร์', suffix: '/feature-view', readOnly: true },
     ],
     plannedProjectTabs: [
-      { id: 'dd.requirements', label: 'Requirements' },
-      { id: 'dd.architecture', label: 'Architecture' },
+      { id: 'dd.requirements', label: 'ข้อกำหนด' },
+      { id: 'dd.architecture', label: 'สถาปัตยกรรม' },
       { id: 'dd.api', label: 'API' },
-      { id: 'dd.docs-decisions', label: 'Docs & Decisions' },
+      { id: 'dd.docs-decisions', label: 'เอกสารและการตัดสินใจ' },
     ],
   },
   {
@@ -107,17 +107,17 @@ export const PM_MODULES = [
       { id: 'rc.repositories', label: 'คลังซอร์สโค้ด', legacyBusinessId: 'b.repositories', path: '/repositories' },
     ],
     plannedBusinessTabs: [
-      { id: 'rc.resources', label: 'Resources' },
-      { id: 'rc.connections', label: 'Connections Used' },
+      { id: 'rc.resources', label: 'ทรัพยากร' },
+      { id: 'rc.connections', label: 'การเชื่อมต่อที่ใช้' },
     ],
     projectTabs: [
-      { id: 'rc.team', label: 'Team', suffix: '/team' },
-      { id: 'rc.files', label: 'Files', suffix: '/files' },
-      { id: 'rc.repositories', label: 'Repositories', suffix: '/repositories' },
+      { id: 'rc.team', label: 'ทีม', suffix: '/team' },
+      { id: 'rc.files', label: 'ไฟล์', suffix: '/files' },
+      { id: 'rc.repositories', label: 'คลังซอร์สโค้ด', suffix: '/repositories' },
     ],
     plannedProjectTabs: [
-      { id: 'rc.resources', label: 'Resources' },
-      { id: 'rc.connections', label: 'Connections Used' },
+      { id: 'rc.resources', label: 'ทรัพยากร' },
+      { id: 'rc.connections', label: 'การเชื่อมต่อที่ใช้' },
     ],
   },
   {
@@ -128,10 +128,10 @@ export const PM_MODULES = [
     businessPath: null,
     projectSuffix: null,
     businessTabs: [
-      { id: 'dg.risks', label: 'Risks' },
-      { id: 'dg.reviews', label: 'Reviews' },
-      { id: 'dg.test-release', label: 'Test & Release Evidence' },
-      { id: 'dg.activity', label: 'Activity' },
+      { id: 'dg.risks', label: 'ความเสี่ยง' },
+      { id: 'dg.reviews', label: 'การตรวจทาน' },
+      { id: 'dg.test-release', label: 'หลักฐานทดสอบและปล่อยงาน' },
+      { id: 'dg.activity', label: 'กิจกรรม' },
     ],
     projectTabs: [],
   },
@@ -143,10 +143,10 @@ export const PM_MODULES = [
     businessPath: null,
     projectSuffix: null,
     businessTabs: [
-      { id: 'ad.command-center', label: 'Command Center' },
-      { id: 'ad.agents', label: 'Agents' },
-      { id: 'ad.fleets', label: 'Fleets' },
-      { id: 'ad.workflows', label: 'Workflows' },
+      { id: 'ad.command-center', label: 'ศูนย์บัญชาการ' },
+      { id: 'ad.agents', label: 'เอเจนต์' },
+      { id: 'ad.fleets', label: 'กลุ่มเอเจนต์' },
+      { id: 'ad.workflows', label: 'ขั้นตอนอัตโนมัติ' },
     ],
     projectTabs: [],
   },
@@ -163,13 +163,13 @@ export const PM_SHARED_ACTIONS = {
 }
 
 export const PM_WORK_VIEWS = [
-  { id: 'wm.roadmap', key: 'roadmap', label: 'Execution Roadmap', icon: Map, suffix: '/roadmap' },
-  { id: 'wm.structure', key: 'structure', label: 'Structure Plan', icon: Layers, suffix: '/structure' },
-  { id: 'wm.board', key: 'board', label: 'Board', icon: Columns3, suffix: '/board' },
-  { id: 'wm.work-items', key: 'all-work', label: 'Work Items', icon: ListChecks, suffix: '/all-work' },
-  { id: 'wm.schedule', key: 'timeline', label: 'Schedule', icon: GanttChartSquare, suffix: '/timeline' },
-  { id: 'wm.milestones', key: 'milestones', label: 'Milestones', icon: Flag, suffix: '/milestones' },
-  { id: 'wm.dependency-map', key: 'dependencies', label: 'Dependency Map', icon: Share2, suffix: '/dependencies' },
+  { id: 'wm.roadmap', key: 'roadmap', label: 'แผนการดำเนินงาน', icon: Map, suffix: '/roadmap' },
+  { id: 'wm.structure', key: 'structure', label: 'โครงสร้างงาน', icon: Layers, suffix: '/structure' },
+  { id: 'wm.board', key: 'board', label: 'บอร์ด', icon: Columns3, suffix: '/board' },
+  { id: 'wm.work-items', key: 'all-work', label: 'รายการงาน', icon: ListChecks, suffix: '/all-work' },
+  { id: 'wm.schedule', key: 'timeline', label: 'ตารางเวลา', icon: GanttChartSquare, suffix: '/timeline' },
+  { id: 'wm.milestones', key: 'milestones', label: 'หมุดหมาย', icon: Flag, suffix: '/milestones' },
+  { id: 'wm.dependency-map', key: 'dependencies', label: 'แผนผังความเชื่อมโยง', icon: Share2, suffix: '/dependencies' },
 ]
 
 // Complete-segment matching prevents `/projects/a` from claiming `/projects/ab`

@@ -92,9 +92,9 @@ export default function ProjectTabs({ projectId, activeModule, authorizedProject
       ) : (
         <div className="flex min-w-0 items-center gap-2 px-3 py-2" data-local-surface-scope="PROJECT">
           <ListTree size={15} aria-hidden className="shrink-0 text-[var(--muted)]" />
-          <span className="truncate text-xs font-semibold text-[var(--text)]">{module?.label || 'Project navigation'}</span>
-          {module?.id === 'module.work-management' && <span className="text-[10px] text-[var(--muted)]">Seven Work views below</span>}
-          {!module && <span className="text-[10px] text-[var(--muted)]">Current route has no local view</span>}
+          <span className="truncate text-xs font-semibold text-[var(--text)]">{module?.label || 'เมนูโปรเจกต์'}</span>
+          {module?.id === 'module.work-management' && <span className="text-[10px] text-[var(--muted)]">มุมมองงาน 7 แบบอยู่ด้านล่าง</span>}
+          {!module && <span className="text-[10px] text-[var(--muted)]">หน้านี้ไม่มีมุมมองย่อย</span>}
         </div>
       )}
 
@@ -145,7 +145,7 @@ export default function ProjectTabs({ projectId, activeModule, authorizedProject
             className="flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold text-[var(--muted)] hover:bg-[var(--surface-mid)] hover:text-[var(--text)]"
             data-return-action="project-overview"
           >
-            Back to Project
+            กลับไปโปรเจกต์
           </Link>
         )}
       </div>

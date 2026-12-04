@@ -21,13 +21,13 @@ export default function ProjectStructurePage() {
         <Link
           href={`/projects/${projectId}`}
           className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-card)] text-[var(--muted)] hover:text-[var(--text)]"
-          aria-label="Back to project"
+          aria-label="กลับไปโปรเจกต์"
         >
           <ArrowLeft size={15} />
         </Link>
         <div>
-          <h1 className="text-lg font-extrabold tracking-tight">Project Structure Plan</h1>
-          <p className="text-xs text-muted">Plan the Project hierarchy across Workstreams, WorkContainers, and WorkItems.</p>
+          <h1 className="text-lg font-extrabold tracking-tight">โครงสร้างงานของโปรเจกต์</h1>
+          <p className="text-xs text-muted">วางโครงสร้างโปรเจกต์ตั้งแต่กลุ่มงาน กลุ่มย่อย ไปจนถึงรายการงาน</p>
         </div>
       </div>
 

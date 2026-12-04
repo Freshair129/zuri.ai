@@ -8,28 +8,28 @@ import { PLAN_CHANNELS } from '../marketing-contract'
 import { WORK_STATUSES } from '@/lib/validation/enums'
 
 export const CONTENT_TABS = [
-  { key: 'briefs', label: 'Briefs' },
-  { key: 'production', label: 'Production' },
-  { key: 'library', label: 'Library' },
+  { key: 'briefs', label: 'บรีฟ' },
+  { key: 'production', label: 'การผลิต' },
+  { key: 'library', label: 'คลังงาน' },
 ]
 
 export const CONTENT_FORMATS = [
-  { value: 'IMAGE', label: 'Image' },
-  { value: 'VIDEO', label: 'Video' },
-  { value: 'COPY', label: 'Copy' },
-  { value: 'CAROUSEL', label: 'Carousel' },
-  { value: 'OTHER', label: 'Other' },
+  { value: 'IMAGE', label: 'ภาพ' },
+  { value: 'VIDEO', label: 'วิดีโอ' },
+  { value: 'COPY', label: 'ข้อความโฆษณา' },
+  { value: 'CAROUSEL', label: 'ภาพสไลด์ (Carousel)' },
+  { value: 'OTHER', label: 'อื่น ๆ' },
 ]
 
 export const CONTENT_PHASES = ['DRAFT', 'PRODUCTION', 'REVIEW', 'APPROVED', 'ARCHIVED']
 const PRODUCTION_STAGE_LABELS = {
-  PLANNED: 'Planned',
-  READY: 'Ready',
-  IN_PROGRESS: 'In progress',
-  REVIEW: 'In review',
-  BLOCKED: 'Blocked',
-  DONE: 'Accepted',
-  CANCELLED: 'Cancelled',
+  PLANNED: 'วางแผนไว้',
+  READY: 'พร้อมเริ่ม',
+  IN_PROGRESS: 'กำลังทำ',
+  REVIEW: 'รอตรวจ',
+  BLOCKED: 'ติดขัด',
+  DONE: 'ตรวจรับแล้ว',
+  CANCELLED: 'ยกเลิก',
 }
 
 export const PRODUCTION_STAGES = WORK_STATUSES.map((key) => ({ key, label: PRODUCTION_STAGE_LABELS[key] || key }))
@@ -143,40 +143,40 @@ export function normalizeContentPayload(payload = {}) {
 export function validateContentPayload(payload, title = '') {
   const value = normalizeContentPayload(payload)
   const errors = []
-  if (!text(title).trim()) errors.push('Give this brief a title.')
-  if (text(title).length > 200) errors.push('Brief title must be 200 characters or fewer.')
+  if (!text(title).trim()) errors.push('ตั้งชื่อบรีฟนี้')
+  if (text(title).length > 200) errors.push('ชื่อบรีฟต้องไม่เกิน 200 ตัวอักษร')
   const fields = [
-    ['objective', 'Describe the objective.'],
-    ['audience', 'Describe the audience.'],
-    ['message', 'Write the primary message.'],
-    ['claims', 'Record the claims to verify.'],
-    ['shotList', 'Add a shot list or content outline.'],
-    ['acceptanceCriteria', 'Define acceptance criteria.'],
-    ['evidenceReference', 'Add an evidence reference.'],
+    ['objective', 'ระบุวัตถุประสงค์'],
+    ['audience', 'ระบุกลุ่มเป้าหมาย'],
+    ['message', 'เขียนข้อความหลัก'],
+    ['claims', 'บันทึกข้อกล่าวอ้างที่ต้องตรวจสอบ'],
+    ['shotList', 'เพิ่มรายการช็อตหรือโครงเนื้อหา'],
+    ['acceptanceCriteria', 'กำหนดเกณฑ์การตรวจรับ'],
+    ['evidenceReference', 'เพิ่มหลักฐานอ้างอิง'],
   ]
   for (const [key, message] of fields) {
     if (!value[key].trim()) errors.push(message)
     if (value[key].length > 4000) errors.push(`${key} must be 4000 characters or fewer.`)
   }
-  if (!value.channels.length) errors.push('Choose at least one channel.')
+  if (!value.channels.length) errors.push('เลือกช่องทางอย่างน้อยหนึ่งช่องทาง')
 
   if (value.asset) {
-    if (!value.rights) errors.push('Record usage rights before linking a file.')
+    if (!value.rights) errors.push('บันทึกสิทธิ์การใช้งานก่อนเชื่อมไฟล์')
     const rights = value.rights
-    if (!text(rights?.holder).trim()) errors.push('Record the rights holder.')
-    if (!text(rights?.license).trim()) errors.push('Record the usage license.')
-    if (!rights?.validFrom || !rights?.validUntil) errors.push('Record the rights validity window.')
-    if (!text(rights?.proof).trim()) errors.push('Record a rights proof reference.')
+    if (!text(rights?.holder).trim()) errors.push('บันทึกเจ้าของสิทธิ์')
+    if (!text(rights?.license).trim()) errors.push('บันทึกใบอนุญาตการใช้งาน')
+    if (!rights?.validFrom || !rights?.validUntil) errors.push('บันทึกช่วงเวลาที่สิทธิ์มีผล')
+    if (!text(rights?.proof).trim()) errors.push('บันทึกหลักฐานอ้างอิงของสิทธิ์')
     const from = new Date(rights?.validFrom || '').getTime()
     const until = new Date(rights?.validUntil || '').getTime()
-    if (!Number.isFinite(from) || !Number.isFinite(until) || from >= until) errors.push('Rights valid-from must be before valid-until.')
+    if (!Number.isFinite(from) || !Number.isFinite(until) || from >= until) errors.push('วันที่สิทธิ์เริ่มมีผลต้องมาก่อนวันที่สิ้นสุด')
     const rightsChannels = new Set(rights?.channels || [])
-    if (value.channels.some((channel) => !rightsChannels.has(channel))) errors.push('Usage rights must cover every intended channel.')
+    if (value.channels.some((channel) => !rightsChannels.has(channel))) errors.push('สิทธิ์การใช้งานต้องครอบคลุมทุกช่องทางที่ตั้งใจใช้')
   } else if (value.rights) {
-    errors.push('Usage rights require a linked source file.')
+    errors.push('สิทธิ์การใช้งานต้องมีไฟล์ต้นฉบับที่เชื่อมไว้')
   }
 
-  if (value.production && (!value.production.projectId || !value.production.workItemId)) errors.push('Production reference requires both a Project and a WorkItem.')
+  if (value.production && (!value.production.projectId || !value.production.workItemId)) errors.push('การอ้างอิงการผลิตต้องมีทั้งโปรเจกต์และงาน')
   return errors
 }
 
@@ -259,37 +259,37 @@ export function productionStage(status) {
 }
 
 export function productionStageLabel(status) {
-  return PRODUCTION_STAGES.find((stage) => stage.key === productionStage(status))?.label || 'Other status'
+  return PRODUCTION_STAGES.find((stage) => stage.key === productionStage(status))?.label || 'สถานะอื่น'
 }
 
-export function formatContentDate(value, fallback = 'Date unavailable') {
+export function formatContentDate(value, fallback = 'ไม่มีข้อมูลวันที่') {
   if (!value) return fallback
   const date = new Date(value)
   return Number.isFinite(date.getTime()) ? date.toLocaleDateString() : fallback
 }
 
-export function formatContentDateTime(value, fallback = 'Date unavailable') {
+export function formatContentDateTime(value, fallback = 'ไม่มีข้อมูลวันที่') {
   if (!value) return fallback
   const date = new Date(value)
   return Number.isFinite(date.getTime()) ? date.toLocaleString() : fallback
 }
 
 export function contentFormatLabel(value) {
-  return CONTENT_FORMATS.find((item) => item.value === value)?.label || value || 'Format unavailable'
+  return CONTENT_FORMATS.find((item) => item.value === value)?.label || value || 'ไม่มีข้อมูลรูปแบบ'
 }
 
 export function contentChannelLabel(value) {
-  return PLAN_CHANNELS.find((item) => item.value === value)?.label || value || 'Channel unavailable'
+  return PLAN_CHANNELS.find((item) => item.value === value)?.label || value || 'ไม่มีข้อมูลช่องทาง'
 }
 
 export function contentApprovalLabel(approval) {
-  if (approval?.valid === true) return 'Approved and usable'
-  if (approval?.reasonCode) return `Unavailable: ${String(approval.reasonCode).replace(/_/g, ' ').toLowerCase()}`
-  return 'Approval unavailable'
+  if (approval?.valid === true) return 'อนุมัติแล้วและใช้งานได้'
+  if (approval?.reasonCode) return `ใช้งานไม่ได้: ${String(approval.reasonCode).replace(/_/g, ' ').toLowerCase()}`
+  return 'ยังไม่มีการอนุมัติที่ใช้งานได้'
 }
 
 export function contentOwnerLabel(row) {
-  return row?.owner?.displayName || row?.createdBy?.displayName || row?.createdBy || row?.ownerName || 'Owner unavailable'
+  return row?.owner?.displayName || row?.createdBy?.displayName || row?.createdBy || row?.ownerName || 'ไม่มีข้อมูลเจ้าของ'
 }
 
 export function fileSurfacePath(fileId) {

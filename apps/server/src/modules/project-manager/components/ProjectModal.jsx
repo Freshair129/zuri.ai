@@ -11,6 +11,7 @@ import { Modal, Field } from '@/components/ui'
 import { PROJECT_PRIORITIES } from '@/lib/validation/enums'
 import { projectStatusOptions, unrecognizedProjectStatus } from './project-status-options'
 import { api, useFetch } from './useApi'
+import { statusLabelTh, priorityLabelTh } from '@/lib/presentation/labels-th'
 
 export default function ProjectModal({ open, onClose, workspaces = [], project, defaultWorkspaceId, workspaceLabel = 'Workspace', onSaved }) {
   const [form, setForm] = useState(() => ({
@@ -71,19 +72,19 @@ export default function ProjectModal({ open, onClose, workspaces = [], project, 
   if (!project) return null
 
   return (
-    <Modal open={open} onClose={onClose} title={`Edit ${project.code}`}>
+    <Modal open={open} onClose={onClose} title={`แก้ไข ${project.code}`}>
       <form onSubmit={submit}>
-        <Field label="Objective / name" hint="Describe the outcome. Execution modes are chosen per workstream, not per project.">
+        <Field label="เป้าหมาย / ชื่อโปรเจกต์" hint="อธิบายผลลัพธ์ที่ต้องการ รูปแบบการทำงานเลือกที่ระดับกลุ่มงาน ไม่ใช่ระดับโปรเจกต์">
           <input className="input" value={form.name} onChange={(e) => set('name', e.target.value)} required />
         </Field>
-        <Field label="Description">
+        <Field label="รายละเอียด">
           <textarea className="input" rows={3} value={form.description} onChange={(e) => set('description', e.target.value)} />
         </Field>
         <div className="grid grid-cols-2 gap-3 max-md:grid-cols-1">
           <Field
-            label="Status"
+            label="สถานะ"
             hint={unrecognizedStatus
-              ? `Stored as "${unrecognizedStatus}", which is not one of this Project's statuses. Pick a real one — saving cannot keep it.`
+              ? `ค่าที่บันทึกไว้คือ "${unrecognizedStatus}" ซึ่งไม่ใช่สถานะของโปรเจกต์ กรุณาเลือกสถานะที่ถูกต้อง เพราะบันทึกแล้วจะคงค่าเดิมไม่ได้`
               : undefined}
           >
             <select className="input" value={form.status} onChange={(e) => set('status', e.target.value)}>
@@ -96,31 +97,31 @@ export default function ProjectModal({ open, onClose, workspaces = [], project, 
                   makes the bad value visible and keeps the choice deliberate. */}
               {statusOptions.map((s) => (
                 <option key={s} value={s}>
-                  {s.replace(/_/g, ' ')}{s === unrecognizedStatus ? ' — unrecognized' : ''}
+                  {statusLabelTh(s)}{s === unrecognizedStatus ? ' — ไม่รู้จัก' : ''}
                 </option>
               ))}
             </select>
           </Field>
-          <Field label="Priority" hint="Ranks the Dashboard's Top 5. Unset means unranked, not lowest.">
+          <Field label="ความสำคัญ" hint="ใช้จัดอันดับ 5 อันดับแรกในภาพรวม ไม่กำหนด หมายถึงยังไม่จัดอันดับ ไม่ใช่ต่ำสุด">
             <select className="input" value={form.priority} onChange={(e) => set('priority', e.target.value)}>
-              <option value="">Unset</option>
+              <option value="">ไม่กำหนด</option>
               {PROJECT_PRIORITIES.map((p) => (
-                <option key={p} value={p}>{p.charAt(0) + p.slice(1).toLowerCase()}</option>
+                <option key={p} value={p}>{priorityLabelTh(p)}</option>
               ))}
             </select>
           </Field>
-          <Field label="PIC" hint="One accountable person, chosen from this Project's team.">
+          <Field label="ผู้รับผิดชอบหลัก" hint="ผู้รับผิดชอบหนึ่งคน เลือกจากทีมของโปรเจกต์นี้">
             <select className="input" value={form.picPersonId} onChange={(e) => set('picPersonId', e.target.value)}>
-              <option value="">Unset</option>
+              <option value="">ไม่กำหนด</option>
               {candidates.map((person) => (
                 <option key={person.id} value={person.id}>{person.displayName} · {person.code}</option>
               ))}
             </select>
           </Field>
-          <Field label="Start date">
+          <Field label="วันเริ่ม">
             <input className="input" type="date" value={form.startAt} onChange={(e) => set('startAt', e.target.value)} />
           </Field>
-          <Field label="Target date">
+          <Field label="วันกำหนดเสร็จ">
             <input className="input" type="date" value={form.targetAt} onChange={(e) => set('targetAt', e.target.value)} />
           </Field>
         </div>
@@ -130,8 +131,8 @@ export default function ProjectModal({ open, onClose, workspaces = [], project, 
           </p>
         )}
         <div className="flex justify-end gap-2">
-          <button type="button" className="btn" onClick={onClose}>Cancel</button>
-          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
+          <button type="button" className="btn" onClick={onClose}>ยกเลิก</button>
+          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'กำลังบันทึก…' : 'บันทึก'}</button>
         </div>
       </form>
     </Modal>

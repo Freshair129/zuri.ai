@@ -25,13 +25,13 @@ function MemberRow({ member, onRoleChange, onRemove }) {
           <select
             className="input w-auto py-1 text-[11px]"
             value={member.role}
-            aria-label={`Role for ${member.person.displayName}`}
+            aria-label={`บทบาทของ ${member.person.displayName}`}
             onChange={(event) => onRoleChange(member.id, event.target.value)}
           >
-            <option value="OWNER">Owner</option>
-            <option value="MEMBER">Member</option>
+            <option value="OWNER">เจ้าของ</option>
+            <option value="MEMBER">สมาชิก</option>
           </select>
-          <button type="button" className="btn px-2 py-1 text-[11px]" onClick={() => onRemove(member.id)} aria-label={`Remove ${member.person.displayName}`}>
+          <button type="button" className="btn px-2 py-1 text-[11px]" onClick={() => onRemove(member.id)} aria-label={`นำ ${member.person.displayName} ออก`}>
             <UserMinus size={14} aria-hidden />
           </button>
         </>
@@ -77,16 +77,16 @@ export default function ProjectTeamPage() {
   return (
     <div>
       <PageHeader
-        eyebrow={project.data?.code || 'Project'}
-        title="Team"
-        subtitle={mutable ? 'People with access to this business and their active assigned work.' : 'Group project memberships are tenant-wide and read-only here.'}
+        eyebrow={project.data?.code || 'โปรเจกต์'}
+        title="ทีม"
+        subtitle={mutable ? 'คนที่เข้าถึงธุรกิจนี้ได้ และงานที่ได้รับมอบหมายอยู่' : 'สมาชิกโปรเจกต์ระดับกลุ่มใช้ร่วมทั้งองค์กร และดูได้อย่างเดียวที่นี่'}
       />
       {error && <ErrorState detail={error} retry={() => setError(null)} />}
       <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
         <Card>
-          <SectionTitle caption="Memberships in this project’s business scope">Members</SectionTitle>
+          <SectionTitle caption="สมาชิกในขอบเขตธุรกิจของโปรเจกต์นี้">สมาชิก</SectionTitle>
           {data.members.length === 0 ? (
-            <EmptyState title="No team members in scope" hint="Add an existing person to the business team." />
+            <EmptyState title="ยังไม่มีสมาชิกทีม" hint="เพิ่มคนที่มีอยู่แล้วเข้าทีมของธุรกิจ" />
           ) : (
             data.members.map((member) => (
               <MemberRow
@@ -99,8 +99,8 @@ export default function ProjectTeamPage() {
           )}
         </Card>
         <Card>
-          <SectionTitle caption={mutable ? 'Adds a business-scoped Membership and records an audit event' : 'A project-specific member model is required before this scope can mutate'}>
-            Add team member
+          <SectionTitle caption={mutable ? 'เพิ่มสมาชิกระดับธุรกิจและบันทึกประวัติการแก้ไข' : 'ต้องมีระบบสมาชิกเฉพาะโปรเจกต์ก่อน จึงจะแก้ไขในขอบเขตนี้ได้'}>
+            เพิ่มสมาชิกทีม
           </SectionTitle>
           {mutable ? (
             <form
@@ -114,20 +114,20 @@ export default function ProjectTeamPage() {
                 })
               }}
             >
-              <select className="input" value={personId} onChange={(event) => setPersonId(event.target.value)} aria-label="Person to add">
-                <option value="">Choose a person</option>
+              <select className="input" value={personId} onChange={(event) => setPersonId(event.target.value)} aria-label="คนที่จะเพิ่ม">
+                <option value="">เลือกคน</option>
                 {data.availablePeople.map((person) => <option key={person.id} value={person.id}>{person.displayName} · {person.code}</option>)}
               </select>
-              <select className="input" value={role} onChange={(event) => setRole(event.target.value)} aria-label="Role">
-                <option value="OWNER">Owner</option>
-                <option value="MEMBER">Member</option>
+              <select className="input" value={role} onChange={(event) => setRole(event.target.value)} aria-label="บทบาท">
+                <option value="OWNER">เจ้าของ</option>
+                <option value="MEMBER">สมาชิก</option>
               </select>
               <button type="submit" className="btn btn-primary flex items-center gap-1" disabled={busy || !personId}>
-                <UserPlus size={14} aria-hidden /> Add member
+                <UserPlus size={14} aria-hidden /> เพิ่มสมาชิก
               </button>
             </form>
           ) : (
-            <p className="text-xs text-muted">This avoids changing a tenant-wide entitlement from one project screen.</p>
+            <p className="text-xs text-muted">เพื่อไม่ให้แก้สิทธิ์ระดับองค์กรจากหน้าโปรเจกต์เดียว</p>
           )}
         </Card>
       </div>

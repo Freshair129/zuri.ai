@@ -15,8 +15,8 @@ export default function ProjectBoardPage() {
   return (
     <div>
       <div className="mb-1">
-        <h1 className="text-lg font-extrabold tracking-tight">Work Execution</h1>
-        <p className="text-xs text-muted">Perform work, document results, and track progress transparently.</p>
+        <h1 className="text-lg font-extrabold tracking-tight">การทำงาน</h1>
+        <p className="text-xs text-muted">ลงมือทำงาน บันทึกผล และติดตามความคืบหน้าอย่างโปร่งใส</p>
       </div>
       <WorkViewTabs projectId={projectId} />
       <KanbanBoard projectId={projectId} />

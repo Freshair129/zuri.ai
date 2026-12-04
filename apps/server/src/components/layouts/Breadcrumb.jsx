@@ -37,7 +37,7 @@ export default function Breadcrumb() {
     crumbs.push({ label: displayBusiness.name, eyebrow: 'ธุรกิจ' })
   }
   if (project) {
-    crumbs.push({ label: project.code || project.name, eyebrow: 'Project' })
+    crumbs.push({ label: project.code || project.name, eyebrow: 'โปรเจกต์' })
   }
 
   return (

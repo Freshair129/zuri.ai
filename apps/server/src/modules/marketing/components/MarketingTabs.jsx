@@ -7,7 +7,7 @@
 import Link from 'next/link'
 import { useRef } from 'react'
 
-export function MarketingTabs({ tabs, activeKey, hrefForTab, ariaLabel = 'Marketing sections' }) {
+export function MarketingTabs({ tabs, activeKey, hrefForTab, ariaLabel = 'ส่วนของการตลาด' }) {
   const linksRef = useRef([])
   const move = (event, index) => {
     const key = event.key

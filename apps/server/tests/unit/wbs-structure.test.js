@@ -29,10 +29,10 @@ describe('Structure Plan WBS view', () => {
   it('keeps loading, error, unavailable, and no-workstream states explicit', () => {
     expect(view).toContain('Structure Plan loading')
     expect(view).toContain('Structure Plan error')
-    expect(view).toContain('Project unavailable')
-    expect(view).toContain('No workstreams yet')
+    expect(view).toContain('ยังแสดงโปรเจกต์ไม่ได้')
+    expect(view).toContain('ยังไม่มีกลุ่มงาน')
     expect(view).toContain('<ErrorState detail={error} retry={reload} />')
-    expect(view).toContain('<EmptyState title="No workstreams yet"')
+    expect(view).toContain('<EmptyState title="ยังไม่มีกลุ่มงาน"')
   })
 
   it('keeps the canvas usable on narrow screens and with reduced motion', () => {

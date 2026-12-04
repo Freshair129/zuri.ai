@@ -135,7 +135,7 @@ function ReadOnlyWbsCanvas({ projectId }) {
   }
   const project = data
   if (!project) {
-    return <div className={s.state} aria-label="Structure Plan empty"><EmptyState title="Project unavailable" hint="This project could not be loaded." /></div>
+    return <div className={s.state} aria-label="Structure Plan empty"><EmptyState title="ยังแสดงโปรเจกต์ไม่ได้" hint="โหลดโปรเจกต์นี้ไม่สำเร็จ" /></div>
   }
   const workstreams = project?.workstreams || []
 
@@ -164,7 +164,7 @@ function ReadOnlyWbsCanvas({ projectId }) {
           </div>
           {workstreams.length === 0 ? (
             <div className="mt-6">
-              <EmptyState title="No workstreams yet" hint="Add a workstream to start the structure plan." />
+              <EmptyState title="ยังไม่มีกลุ่มงาน" hint="เพิ่มกลุ่มงานเพื่อเริ่มวางโครงสร้างงาน" />
             </div>
           ) : (
             <div className={s.branch}>
