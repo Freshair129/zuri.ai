@@ -7852,8 +7852,8 @@
           "title": "Business Home",
           "declared": "done",
           "status": "verified",
-          "codeCount": 4,
-          "testCount": 34
+          "codeCount": 6,
+          "testCount": 35
         },
         {
           "id": "FR-061",
@@ -10592,8 +10592,8 @@
           "title": "Business Home",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 6,
-          "testCount": 34
+          "codeCount": 8,
+          "testCount": 35
         },
         {
           "id": "FR-268",
@@ -10653,6 +10653,7 @@
         "apps/server/src/modules/business/application/business-home-read-model.js",
         "apps/server/src/modules/business/application/business-kpi-status.js",
         "apps/server/src/modules/business/application/business-strategy-service.js",
+        "apps/server/src/modules/business/application/first-run-checklist.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/backup-service.js",
         "apps/server/src/modules/project-manager/application/business-strategy-mutation-service.js",
@@ -10660,6 +10661,7 @@
         "apps/server/src/modules/project-manager/application/project-service.js",
         "apps/server/src/modules/project-manager/components/BusinessKpiScorecard.jsx",
         "apps/server/src/modules/project-manager/components/BusinessWigExecution.jsx",
+        "apps/server/src/modules/project-manager/components/FirstRunChecklistCard.jsx",
         "apps/server/src/modules/project-manager/components/StrategyEditModals.jsx",
         "apps/server/src/modules/project-manager/progress/key-result-progress.js",
         "apps/server/src/modules/project-manager/progress/smart-checks.js",
@@ -10708,6 +10710,7 @@
         "apps/server/tests/unit/conversation-analysis-contract.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
+        "apps/server/tests/unit/first-run-checklist.test.js",
         "apps/server/tests/unit/fr045-api-ui-contract.test.js",
         "apps/server/tests/unit/fr045-backup-contract.test.js",
         "apps/server/tests/unit/fr046-api-ui-contract.test.js",
