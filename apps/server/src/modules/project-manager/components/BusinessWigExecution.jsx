@@ -235,7 +235,7 @@ export default function BusinessWigExecution({ businessId, execution, goals = []
               <Field label="สัปดาห์"><select className="input" value={commitmentForm.week} onChange={(event) => setCommitmentForm((current) => ({ ...current, week: event.target.value }))}><option value="current">สัปดาห์นี้</option><option value="next">สัปดาห์หน้า</option></select></Field>
               <Field label="ตัวชี้วัดรายสัปดาห์ (ไม่บังคับ)"><select className="input" value={commitmentForm.leadMeasureId} onChange={(event) => setCommitmentForm((current) => ({ ...current, leadMeasureId: event.target.value }))}><option value="">ไม่ระบุ</option>{measures.map((measure) => <option key={measure.id} value={measure.id}>{measure.name} · {measure.wigTitle}</option>)}</select></Field>
               <Field label="คำมั่นสัญญา"><input className="input" value={commitmentForm.title} onChange={(event) => setCommitmentForm((current) => ({ ...current, title: event.target.value }))} maxLength={240} placeholder="สัมภาษณ์ลูกค้า 10 ราย" required /></Field>
-              <button type="submit" className="btn btn-primary self-end px-2 py-1 text-[10px]" disabled={busyKeys.has('commitment:create')}><Plus size={11} className="mr-1 inline" aria-hidden /> Add</button>
+              <button type="submit" className="btn btn-primary self-end px-2 py-1 text-[10px]" disabled={busyKeys.has('commitment:create')}><Plus size={11} className="mr-1 inline" aria-hidden /> เพิ่ม</button>
             </form>
           ) : <p className="text-[10px] text-muted">ยังไม่มีสมาชิกของธุรกิจที่มอบหมายงานได้</p>
         )}

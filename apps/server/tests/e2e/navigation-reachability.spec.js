@@ -133,7 +133,7 @@ test.describe('navigation reachability', () => {
     await plannedTrigger.click()
     const plannedPanel = page.getByRole('group', { name: 'การออกแบบการส่งมอบ planned capabilities' })
     await expect(plannedPanel).toBeVisible()
-    await expect(plannedPanel).toContainText('Requirements')
+    await expect(plannedPanel).toContainText('ข้อกำหนด')
     await expect(plannedPanel.getByRole('link')).toHaveCount(0)
     await page.keyboard.press('Escape')
     await expect(plannedPanel).toBeHidden()
@@ -183,7 +183,7 @@ test.describe('navigation reachability', () => {
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/files$`))
     await resourceSections.getByRole('link', { name: 'คลังซอร์สโค้ด', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/repositories$`))
-    await resourceSections.getByRole('link', { name: 'Team', exact: true }).click()
+    await resourceSections.getByRole('link', { name: 'ทีม', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/team$`))
   })
 
@@ -193,7 +193,7 @@ test.describe('navigation reachability', () => {
     await page.goto(`/projects/${id}/team`)
     const planned = page.getByRole('group', { name: 'การประสานทรัพยากร planned capabilities' })
     await expect(planned).toBeVisible()
-    await expect(planned).toContainText('Resources')
+    await expect(planned).toContainText('ทรัพยากร')
     await expect(planned.getByRole('link')).toHaveCount(0)
   })
 
@@ -290,16 +290,16 @@ test.describe('navigation reachability', () => {
     await page.goto('/overview')
     await page.getByRole('button', { name: /Open command palette/i }).click()
     const input = page.getByLabel('Command palette search')
-    // "Operations" also names an execution view, so the word finds a result;
-    // the proof is that the reserved slot's own entry is never among them.
-    await input.fill('Operations')
-    await expect(page.getByRole('button', { name: /Operations view/ })).toBeVisible()
+    // "งานประจำ" also names an execution view (มุมมองงานประจำ), so the word finds
+    // a result; the proof is that the reserved slot's own entry is never among them.
+    await input.fill('งานประจำ')
+    await expect(page.getByRole('button', { name: /มุมมองงานประจำ/ })).toBeVisible()
     await expect(page.getByRole('button', { name: /ปฏิบัติการ · ภาพรวม/ })).toHaveCount(0)
     // @req FR-160 — Campaigns is delivered (Marketing) and must be reachable by search.
     await input.fill('การตลาด · แคมเปญ')
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/growth\/campaigns$/)
-    await expect(page.getByRole('heading', { name: 'Campaigns', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'แคมเปญ', exact: true })).toBeVisible()
     // The delivered Order Management slot (the Commerce lane, relabelled by
     // ADR-069) is offered and opens too.
     await page.goto('/overview')

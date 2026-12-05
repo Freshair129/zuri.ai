@@ -54,9 +54,9 @@ test('FR-154/FR-155 — the Inventory dashboard creates catalogue rows and recor
 
   const countedRow = page.getByRole('row').filter({ hasText: counted })
   const uncountedRow = page.getByRole('row').filter({ hasText: uncounted })
-  await expect(countedRow).toContainText('0 EA')
+  await expect(countedRow).toContainText('0 ชิ้น')
   await expect(uncountedRow).toContainText('ไม่นับสต๊อก')
-  await expect(uncountedRow).not.toContainText('EA')
+  await expect(uncountedRow).not.toContainText('ชิ้น')
 
   await page.getByLabel('SKU', { exact: true }).selectOption({ label: `${counted} · Counted item` })
   await page.getByLabel('จำนวน', { exact: true }).fill('12')
@@ -65,11 +65,11 @@ test('FR-154/FR-155 — the Inventory dashboard creates catalogue rows and recor
   await page.getByRole('button', { name: 'บันทึก', exact: true }).click()
   expect((await recorded).ok()).toBe(true)
   await expect(page.getByRole('status')).toContainText('รับเข้า 12 หน่วย · คงเหลือ 0 → 12')
-  await expect(countedRow).toContainText('12 EA')
+  await expect(countedRow).toContainText('12 ชิ้น')
   await expect(page.locator('p[role="alert"]')).toHaveCount(0)
 
   // Reload: the number survives because it is recomputed from the ledger, not remembered by the page.
   await page.reload()
-  await expect(page.getByRole('row').filter({ hasText: counted })).toContainText('12 EA')
+  await expect(page.getByRole('row').filter({ hasText: counted })).toContainText('12 ชิ้น')
   await page.screenshot({ path: 'output/playwright/fr154-inventory-dashboard.png', fullPage: true })
 })

@@ -78,11 +78,11 @@ test.describe('FR-251 Project Execution Domains', () => {
 
     const projectSections = page.getByRole('navigation', { name: 'การออกแบบการส่งมอบ project sections' })
     await expect(projectSections).toBeVisible()
-    await expect(projectSections.getByRole('link', { name: /Execution Domains/ })).toHaveAttribute('aria-current', 'page')
+    await expect(projectSections.getByRole('link', { name: /โดเมนการดำเนินงาน/ })).toHaveAttribute('aria-current', 'page')
     const planned = page.getByRole('group', { name: 'การออกแบบการส่งมอบ planned capabilities' })
     await expect(planned).toBeVisible()
-    for (const label of ['Requirements', 'Architecture', 'API', 'Docs & Decisions']) {
-      await expect(planned.locator(`[data-local-surface-id="dd.${label === 'Docs & Decisions' ? 'docs-decisions' : label.toLowerCase()}"]`)).toContainText(label)
+    for (const [id, label] of [['requirements', 'ข้อกำหนด'], ['architecture', 'สถาปัตยกรรม'], ['api', 'API'], ['docs-decisions', 'เอกสารและการตัดสินใจ']]) {
+      await expect(planned.locator(`[data-local-surface-id="dd.${id}"]`)).toContainText(label)
     }
     await expect(planned.getByRole('link')).toHaveCount(0)
 
@@ -222,7 +222,7 @@ test.describe('FR-251 Project Execution Domains', () => {
     await expect(page.getByRole('heading', { name: 'Execution Domains', exact: true })).toBeVisible()
 
     const projectSections = page.getByRole('navigation', { name: 'การออกแบบการส่งมอบ project sections' })
-    const executionDomainsTab = projectSections.getByRole('link', { name: /Execution Domains/ })
+    const executionDomainsTab = projectSections.getByRole('link', { name: /โดเมนการดำเนินงาน/ })
     await executionDomainsTab.focus()
     await expect(executionDomainsTab).toBeFocused()
     await expect(page.getByRole('group', { name: 'การออกแบบการส่งมอบ planned capabilities' })).toBeVisible()

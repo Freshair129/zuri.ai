@@ -104,7 +104,7 @@ test('FR-203/FR-204 — barcodes and pack sizes are managed on the SKU page and 
   await expect(page.getByRole('status')).toContainText('รับเข้า 24 หน่วย (2 BOX12) · คงเหลือ 0 → 24')
   // The earlier lookup's "not found" does not linger beside the new result.
   await expect(page.getByText('ไม่พบ SKU ที่ใช้รหัส NOBODY-HAS-THIS')).toHaveCount(0)
-  await expect(page.getByRole('row').filter({ hasText: bottle.code })).toContainText('24 EA')
+  await expect(page.getByRole('row').filter({ hasText: bottle.code })).toContainText('24 ชิ้น')
 
   // Back on the SKU: edit the factor, then retire the barcode and the conversion, each in two clicks.
   await page.goto(`/inventory/products/${bottle.id}`)
