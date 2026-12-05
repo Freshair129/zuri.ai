@@ -48,7 +48,7 @@ test.describe('FR-059 Business Strategy editing', () => {
     await expect(goalCard).toBeVisible()
 
     // Link the seeded Business 01 project to the new Goal.
-    await goalCard.getByRole('button', { name: /link projects/i }).click()
+    await goalCard.getByRole('button', { name: /เชื่อมโปรเจกต์/ }).click()
     const linkDialog = page.getByRole('dialog', { name: /Link Projects/ })
     await expect(linkDialog).toBeVisible()
     await linkDialog.getByLabel('Link a project').selectOption({ label: 'PRJ-B01-TRANSFORM · Business 01 Transformation Program' })
@@ -59,7 +59,7 @@ test.describe('FR-059 Business Strategy editing', () => {
 
     // Overview reflects the link without a second read path (FR-059 reuses
     // the FR-041 GET; no bespoke strategy-edit read model was added).
-    await expect(goalCard.getByText('1 linked project')).toBeVisible()
+    await expect(goalCard.getByText('เชื่อมกับ 1 โปรเจกต์')).toBeVisible()
   })
 
   test('Cancelling RoadmapModal discards the edit instead of persisting it on the next Save (T3b-1 FIX 3)', async ({ page }) => {
@@ -106,7 +106,7 @@ test.describe('FR-059 Business Strategy editing', () => {
     await expect(goalDialog).toBeHidden()
 
     const goalCard = shortHorizon.locator('[data-testid^="strategy-goal-"]', { hasText: goalTitle })
-    await goalCard.getByRole('button', { name: /link projects/i }).click()
+    await goalCard.getByRole('button', { name: /เชื่อมโปรเจกต์/ }).click()
     const linkDialog = page.getByRole('dialog', { name: /Link Projects/ })
     await expect(linkDialog).toBeVisible()
 

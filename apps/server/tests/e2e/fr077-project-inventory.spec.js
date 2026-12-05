@@ -38,8 +38,8 @@ test.describe('FR-077 Project Inventory', () => {
     const project = await created.json()
 
     await page.goto(`/projects/${project.id}/inventory`)
-    await expect(page.getByText('No workstreams recorded.')).toBeVisible()
-    await expect(page.getByText('No files recorded.')).toBeVisible()
+    await expect(page.getByText('ยังไม่มีกลุ่มงาน')).toBeVisible()
+    await expect(page.getByText('ยังไม่มีไฟล์')).toBeVisible()
   })
 
   test('missing Project shows a recoverable error state', async ({ page }) => {

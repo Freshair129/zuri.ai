@@ -35,7 +35,7 @@ test.describe('FR-041/042 Business-first shell', () => {
     await expect(page.getByTestId('strategy-horizon-short')).toBeVisible()
     await expect(page.getByTestId('strategy-horizon-medium')).toBeVisible()
     await expect(page.getByTestId('strategy-horizon-long')).toBeVisible()
-    await expect(page.getByText(/Business 01.*Transformation Program/)).toBeVisible()
+    await expect(page.getByText('Business 01 Transformation Program', { exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: /ภาพรวมทั้งเครือ|Group Overview/i })).toHaveCount(0)
     await expect(page.getByText('BUS-004')).toHaveCount(0)
   })

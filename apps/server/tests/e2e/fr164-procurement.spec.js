@@ -161,5 +161,5 @@ test('FR-164/FR-165 — a supplier, a purchase order and two receipts on the Pro
   // It is a sibling of Procurement under SCM, so the sidebar reaches it.
   await page.getByRole('link', { name: 'สินค้าคงคลัง', exact: true }).click()
   await expect(page).toHaveURL(/\/inventory$/)
-  await expect(page.getByRole('row').filter({ hasText: sku })).toContainText('5 EA')
+  await expect(page.getByRole('row').filter({ hasText: sku })).toContainText('5 ชิ้น')
 })

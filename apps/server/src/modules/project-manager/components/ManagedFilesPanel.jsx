@@ -333,7 +333,7 @@ function ManagedFilesPanelBody({ businessId, projectId = null, businessTools = f
     <div className="mb-4 flex flex-wrap gap-2">
       <button className="btn btn-primary flex items-center gap-1" type="button" onClick={() => setAdding(true)}><Plus size={14} /> Add file</button>
       <button className="btn flex items-center gap-1" data-testid="knowledge-admit-text" type="button" onClick={() => setTextAdding(true)}><UploadCloud size={14} /> Add text</button>
-      <a className="btn inline-flex items-center gap-1" href={`/knowledge/console${projectId ? `?projectId=${encodeURIComponent(projectId)}` : ''}`}>Knowledge console</a>
+      <a className="btn inline-flex items-center gap-1" href={`/knowledge/console${projectId ? `?projectId=${encodeURIComponent(projectId)}` : ''}`}>คอนโซลความรู้</a>
       {businessTools && <>
         <button className="btn flex items-center gap-1" type="button" onClick={() => runBusinessTool('/api/files/reconcile', false)}><RefreshCw size={14} /> Preview reconcile</button>
         <button className="btn" type="button" onClick={() => runBusinessTool('/api/files/reconcile', true)}>Confirm reconcile</button>

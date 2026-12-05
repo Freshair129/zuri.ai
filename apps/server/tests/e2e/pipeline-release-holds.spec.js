@@ -65,7 +65,7 @@ test('legacy null creates no hold; keyboard StatusSelect remains the equivalent 
  await expect(card(page).getByText('พักการปล่อยงาน',{exact:true})).toHaveCount(0)
  await page.goto(`/projects/${project.id}/all-work`)
  const row=page.getByRole('row').filter({hasText:item.code});const select=row.getByRole('combobox',{name:'work status'})
- await select.focus();await page.keyboard.press('d');await page.keyboard.press('Enter');await expect(select).toHaveValue('DONE');expect((await db.workItem.findUnique({where:{id:item.id}})).status).toBe('DONE')
+ await select.focus();await page.keyboard.press('Alt+ArrowDown');for(let i=0;i<5;i++)await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');await expect(select).toHaveValue('DONE');expect((await db.workItem.findUnique({where:{id:item.id}})).status).toBe('DONE')
 })
 test('restricted predecessor metadata never appears on the real Board projection',async({page})=>{
  await arrange(page)
@@ -84,7 +84,7 @@ test('restricted predecessor metadata never appears on the real Board projection
 test('StatusSelect explains held work before refusing an illegal keyboard selection',async({page})=>{
  await arrange(page);await page.goto(`/projects/${project.id}/all-work`)
  const row=page.getByRole('row').filter({hasText:item.code});await expect(row.getByText('พักการปล่อยงาน',{exact:true})).toBeVisible()
- const select=row.getByRole('combobox',{name:'work status'});await select.focus();await page.keyboard.press('i');await page.keyboard.press('Enter')
+ const select=row.getByRole('combobox',{name:'work status'});await select.focus();await page.keyboard.press('Alt+ArrowDown');for(let i=0;i<2;i++)await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter')
  await expect(row.getByRole('alert')).toContainText('การปล่อยงานถูกพักไว้');await expect(select).toHaveValue('PLANNED')
 })
 

@@ -28,7 +28,7 @@ const formAlert = (page) => page.locator('form').getByRole('alert')
 test.describe('FR-046 sign-in affordances', () => {
   test('reveals and re-hides the password without touching its value', async ({ page }) => {
     await page.goto('/login')
-    const password = page.getByLabel('Password', { exact: true })
+    const password = page.getByLabel('รหัสผ่าน', { exact: true })
     await password.fill('correct horse battery staple')
 
     await expect(password).toHaveAttribute('type', 'password')

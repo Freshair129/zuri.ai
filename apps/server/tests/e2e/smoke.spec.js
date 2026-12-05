@@ -112,39 +112,40 @@ test.describe('universal routes', () => {
 test.describe('seven execution views', () => {
   test.beforeEach(async ({ page }) => enterBusiness(page))
   const cases = [
-    ['sprint', 'พัฒนาซอฟต์แวร์', 'WST-ZURI-DEV'],
-    ['migration', 'ย้ายข้อมูล', 'WST-DATA'],
-    ['b2b-sales', 'ขายองค์กร', 'WST-B2B'],
-    ['b2c-campaign', 'แคมเปญลูกค้าทั่วไป', 'WST-B2C'],
-    ['product-launch', 'เปิดตัวสินค้า', 'WST-LAUNCH'],
-    ['operations', 'งานประจำ', 'WST-OPS'],
-    ['expansion', 'ขยายธุรกิจ', 'WST-EXPAND'],
+    ['sprint', 'พัฒนาซอฟต์แวร์', 'Zuri Core Development'],
+    ['migration', 'ย้ายข้อมูล', 'Legacy Data Migration'],
+    ['b2b-sales', 'ขายองค์กร', 'Enterprise Sales Pipeline'],
+    ['b2c-campaign', 'แคมเปญลูกค้าทั่วไป', 'Q3 Acquisition Campaign'],
+    ['product-launch', 'เปิดตัวสินค้า', 'POS 2.0 Launch'],
+    ['operations', 'งานประจำ', 'Store Operations Q3'],
+    ['expansion', 'ขยายธุรกิจ', 'Chiang Mai Branch Expansion'],
   ]
-  for (const [slug, label, wsCode] of cases) {
+  for (const [slug, label, wsName] of cases) {
     test(`${label} view renders seeded workstream`, async ({ page }) => {
       await page.goto(`/execution/${slug}`)
       await expect(page.getByRole('heading', { name: label, exact: true })).toBeVisible()
-      await expect(page.getByText(wsCode, { exact: false }).first()).toBeVisible()
+      // Owner-facing pages show the workstream name; the WST-* code is an internal id.
+      await expect(page.getByText(wsName, { exact: false }).first()).toBeVisible()
       if (slug === 'operations') {
         // The global Business Operations view calculates progress in-place and
         // exposes bounded evidence inline. It is intentionally read-only and
         // does not use the cache-refreshing progress explanation endpoint.
         await expect(page.getByText('56.2%', { exact: true })).toBeVisible()
-        await expect(page.getByText('Progress evidence', { exact: true })).toBeVisible()
-        await expect(page.getByText(/SLA checks met \d+\/\d+/)).toBeVisible()
-        await expect(page.getByText('No linked evidence reference is exposed in the current PM record.', { exact: true })).toBeVisible()
-        await expect(page.getByRole('link', { name: 'Open owning project' })).toBeVisible()
-        await expect(page.getByRole('button', { name: /Explain/i })).toHaveCount(0)
+        await expect(page.getByText('ข้อมูลที่ใช้คำนวณความคืบหน้า', { exact: true })).toBeVisible()
+        await expect(page.getByText(/ผ่านเกณฑ์บริการ \d+\/\d+/)).toBeVisible()
+        await expect(page.getByText('ยังไม่มีเอกสารอ้างอิงแนบกับรายการนี้', { exact: true })).toBeVisible()
+        await expect(page.getByRole('link', { name: 'เปิดโปรเจกต์ที่เป็นเจ้าของ', exact: true })).toBeVisible()
+        await expect(page.getByRole('button', { name: /อธิบาย/ })).toHaveCount(0)
       } else {
         // Other execution modes retain the shared progress explanation affordance.
-        await expect(page.getByRole('button', { name: /Explain/i }).first()).toBeVisible()
+        await expect(page.getByRole('button', { name: /อธิบาย/ }).first()).toBeVisible()
       }
     })
   }
 
   test('progress explanation reveals evidence', async ({ page }) => {
     await page.goto('/execution/migration')
-    await page.getByRole('button', { name: /Explain/i }).first().click()
+    await page.getByRole('button', { name: /อธิบาย/ }).first().click()
     await expect(page.getByText(/validated \/ recordsTotal/i)).toBeVisible()
   })
 })
@@ -251,7 +252,7 @@ test.describe('FR-017 project wizard', () => {
 
     // Step 3: dry-run preview then confirm.
     await expect(page.getByText('พรีวิวสิ่งที่จะถูกสร้าง')).toBeVisible()
-    await expect(page.getByText('Business Expansion · 2 งานเริ่มต้น')).toBeVisible()
+    await expect(page.getByText('หาทำเลและสัญญา — ขยายธุรกิจ · 2 งานเริ่มต้น')).toBeVisible()
     await page.getByRole('button', { name: 'ยืนยัน สร้างโปรเจกต์' }).click()
 
     await expect(page).toHaveURL(/\/projects\/[0-9a-f-]{36}$/)
