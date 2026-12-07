@@ -377,9 +377,9 @@ describe('FR-252 Project Feature response validation', () => {
   it('uses explicit list/detail empty and unavailable copy instead of inventing IDs', () => {
     const forms = readFileSync(resolve(process.cwd(), 'src/modules/project-manager/components/ProjectFeatureForms.jsx'), 'utf8')
     const pickers = readFileSync(resolve(process.cwd(), 'src/modules/project-manager/components/ProjectFeaturePickers.jsx'), 'utf8')
-    expect(forms).toContain('No VALID governance snapshots are available.')
-    expect(forms).toContain('No deleted Features are available to restore.')
-    expect(pickers).toContain('Choose a canonical execution Domain.')
+    expect(forms).toContain('ไม่มีสแนปชอตการกำกับดูแลที่ถูกต้อง (VALID)')
+    expect(forms).toContain('ไม่มีฟีเจอร์ที่ลบแล้วให้กู้คืน')
+    expect(pickers).toContain('เลือกโดเมนการดำเนินงานมาตรฐาน')
     expect(makeIdempotencyKey(() => 'fixed-id')).toBe('pm-feature-fixed-id')
   })
 })

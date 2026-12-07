@@ -4,7 +4,6 @@ import React, { useEffect, useId, useRef, useState } from 'react'
 import {
   PROJECT_DOMAIN_CATALOG,
   resolveProjectDomain,
-  UNKNOWN_PROJECT_DOMAIN_LABEL,
 } from '@/modules/project-manager/project-domain-catalog'
 
 // @req FR-252 — relationship editors select canonical Domains and active
@@ -84,11 +83,11 @@ export function normalizeProjectWorkItems(items, projectId) {
 }
 
 export function projectWorkItemLabel(row) {
-  if (!isRecord(row)) return 'WorkItem'
+  if (!isRecord(row)) return 'รายการงาน'
   const code = text(row.code)
   const title = text(row.title)
   if (code && title) return `${code} · ${title}`
-  return code || title || 'WorkItem'
+  return code || title || 'รายการงาน'
 }
 
 export function projectWorkItemsPath(projectId, query = '') {
@@ -111,7 +110,7 @@ function describedBy(hintId, supplied) {
   return [...new Set([hintId, ...text(supplied).split(/\s+/).filter(Boolean)])].join(' ')
 }
 
-export function DomainPicker({ value = '', onChange = () => {}, label = 'Domain', disabled = false, required = false, excludeDomainIds = [], id: suppliedId = '', name = '', dataFieldPath = '', 'aria-invalid': ariaInvalid, 'aria-describedby': ariaDescribedBy = '' }) {
+export function DomainPicker({ value = '', onChange = () => {}, label = 'โดเมน', disabled = false, required = false, excludeDomainIds = [], id: suppliedId = '', name = '', dataFieldPath = '', 'aria-invalid': ariaInvalid, 'aria-describedby': ariaDescribedBy = '' }) {
   const generatedId = useId()
   const id = text(suppliedId) || generatedId
   const hintId = `${id}-hint`
@@ -138,10 +137,10 @@ export function DomainPicker({ value = '', onChange = () => {}, label = 'Domain'
         aria-invalid={ariaInvalid}
         aria-describedby={describedBy(hintId, ariaDescribedBy)}
       >
-        <option value="">Choose a canonical Domain</option>
+        <option value="">เลือกโดเมนมาตรฐาน</option>
         {current && (
           <option value={current.domainId} disabled>
-            {current.mappingState === 'UNMAPPED' ? UNKNOWN_PROJECT_DOMAIN_LABEL : `${current.label} (current)`}
+            {current.mappingState === 'UNMAPPED' ? 'โดเมนที่ไม่รู้จัก' : `${current.label} (ปัจจุบัน)`}
           </option>
         )}
         {selection.options.map((row) => (
@@ -150,10 +149,10 @@ export function DomainPicker({ value = '', onChange = () => {}, label = 'Domain'
       </select>
       <p id={hintId} className="text-[11px] text-muted">
         {current?.mappingState === 'UNMAPPED'
-          ? <>UNMAPPED existing Domain · ID: <code>{current.domainId}</code></>
+          ? <>โดเมนเดิมที่ยังไม่จับคู่ · รหัส: <code>{current.domainId}</code></>
           : selection.value
             ? <>ID: <code>{selection.value}</code></>
-            : 'Choose a canonical execution Domain.'}
+            : 'เลือกโดเมนการดำเนินงานมาตรฐาน'}
       </p>
     </div>
   )
@@ -163,7 +162,7 @@ function responseItems(body) {
   return isRecord(body) && Array.isArray(body.items) ? body.items : null
 }
 
-export function WorkItemPicker({ projectId, value = '', onChange = () => {}, label = 'WorkItem', disabled = false, required = false, id: suppliedId = '', name = '', dataFieldPath = '', 'aria-invalid': ariaInvalid, 'aria-describedby': ariaDescribedBy = '' }) {
+export function WorkItemPicker({ projectId, value = '', onChange = () => {}, label = 'รายการงาน', disabled = false, required = false, id: suppliedId = '', name = '', dataFieldPath = '', 'aria-invalid': ariaInvalid, 'aria-describedby': ariaDescribedBy = '' }) {
   const generatedId = useId()
   const id = text(suppliedId) || generatedId
   const queryId = `${id}-query`
@@ -204,7 +203,7 @@ export function WorkItemPicker({ projectId, value = '', onChange = () => {}, lab
     setLoading(false)
 
     if (!UUID_PATTERN.test(scopedProjectId)) {
-      if (scopedProjectId) setError('Project context is unavailable.')
+      if (scopedProjectId) setError('ไม่พบบริบทของโปรเจกต์')
       return () => {
         if (contextRef.current === generation) contextRef.current += 1
       }
@@ -248,7 +247,7 @@ export function WorkItemPicker({ projectId, value = '', onChange = () => {}, lab
       if (generation !== contextRef.current || request !== requestRef.current) return
       setItems((previous) => previous)
       setTruncated(false)
-      setError('Active WorkItems could not be loaded for this Project.')
+      setError('ไม่สามารถโหลดรายการงานที่ใช้งานอยู่ของโปรเจกต์นี้ได้')
     } finally {
       if (generation === contextRef.current && request === requestRef.current) setLoading(false)
     }
@@ -258,7 +257,7 @@ export function WorkItemPicker({ projectId, value = '', onChange = () => {}, lab
     event.preventDefault()
     event.stopPropagation()
     if (!UUID_PATTERN.test(scopedProjectId)) {
-      setError('Project context is unavailable.')
+      setError('ไม่พบบริบทของโปรเจกต์')
       return
     }
     void loadWorkItems({ projectId: scopedProjectId, query, generation: contextRef.current })
@@ -272,7 +271,7 @@ export function WorkItemPicker({ projectId, value = '', onChange = () => {}, lab
   return (
     <div className="space-y-2">
       <div role="search" className="space-y-1">
-        <label htmlFor={queryId} className="block text-xs font-medium">Search WorkItems</label>
+        <label htmlFor={queryId} className="block text-xs font-medium">ค้นหารายการงาน</label>
         <div className="flex gap-2">
           <input
             id={queryId}
@@ -282,10 +281,10 @@ export function WorkItemPicker({ projectId, value = '', onChange = () => {}, lab
             onKeyDown={(event) => {
               if (event.key === 'Enter') submitSearch(event)
             }}
-            placeholder="Search by code or title"
+            placeholder="ค้นหาด้วยรหัสหรือชื่อ"
             disabled={disabled || !projectContextReady || loading || !UUID_PATTERN.test(scopedProjectId)}
           />
-          <button type="button" className="btn text-[11px]" onClick={submitSearch} disabled={disabled || loading || !UUID_PATTERN.test(scopedProjectId)}>Search</button>
+          <button type="button" className="btn text-[11px]" onClick={submitSearch} disabled={disabled || loading || !UUID_PATTERN.test(scopedProjectId)}>ค้นหา</button>
         </div>
       </div>
       <div>
@@ -305,27 +304,27 @@ export function WorkItemPicker({ projectId, value = '', onChange = () => {}, lab
            aria-invalid={ariaInvalid}
            aria-describedby={describedBy(hintId, ariaDescribedBy)}
          >
-          <option value="">Choose an active WorkItem</option>
-          {selectedMissing && <option value={selectedValue} disabled>Selected WorkItem unavailable</option>}
+          <option value="">เลือกรายการงานที่ใช้งานอยู่</option>
+          {selectedMissing && <option value={selectedValue} disabled>ไม่พบรายการงานที่เลือก</option>}
            {visibleItems.map((row) => (
             <option key={row.id} value={row.id}>{projectWorkItemLabel(row)}</option>
           ))}
         </select>
         <p id={hintId} className="text-[11px] text-muted">
           {selectedRow
-            ? <>ID: <code>{selectedRow.id}</code> · active WorkItem in this Project.</>
+            ? <>รหัส: <code>{selectedRow.id}</code> · รายการงานที่ใช้งานอยู่ในโปรเจกต์นี้</>
           : selectedMissing
-              ? <>Current selection is retained for server validation; no scoped label is available. ID: <code>{selectedValue}</code></>
-              : 'Search active WorkItems in this Project.'}
+              ? <>เก็บรายการที่เลือกไว้ให้เซิร์ฟเวอร์ตรวจสอบ ไม่มีชื่อในขอบเขตโปรเจกต์ รหัส: <code>{selectedValue}</code></>
+              : 'ค้นหารายการงานที่ใช้งานอยู่ในโปรเจกต์นี้'}
         </p>
       </div>
-      <p className="text-[11px] text-muted">Allocation is entered separately in basis points.</p>
-      {loading && <p className="text-xs text-muted" role="status" aria-live="polite">Loading active WorkItems…</p>}
+      <p className="text-[11px] text-muted">กรอกค่าจัดสรรแยกต่างหากเป็น basis points</p>
+      {loading && <p className="text-xs text-muted" role="status" aria-live="polite">กำลังโหลดรายการงานที่ใช้งานอยู่…</p>}
       {projectContextReady && error && <p className="text-xs text-muted" role="alert">{error}</p>}
-      {projectContextReady && truncated && <p className="text-xs text-muted" role="status">More WorkItems match. Refine the search.</p>}
+      {projectContextReady && truncated && <p className="text-xs text-muted" role="status">มีรายการงานที่ตรงกันเพิ่มเติม กรุณาปรับการค้นหาให้เฉพาะเจาะจงขึ้น</p>}
       {projectContextReady && !loading && !error && visibleItems.length === 0 && (
         <p className="text-xs text-muted" role="status">
-          {query ? 'No matching active WorkItems in this Project.' : 'No active WorkItems in this Project.'}
+          {query ? 'ไม่พบรายการงานที่ใช้งานอยู่ซึ่งตรงกันในโปรเจกต์นี้' : 'ไม่มีรายการงานที่ใช้งานอยู่ในโปรเจกต์นี้'}
         </p>
       )}
     </div>

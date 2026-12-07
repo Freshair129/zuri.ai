@@ -86,8 +86,8 @@ test.describe('FR-251 Project Execution Domains', () => {
     }
     await expect(planned.getByRole('link')).toHaveCount(0)
 
-    await expect(page.getByRole('heading', { name: 'Execution Domains', exact: true })).toBeVisible()
-    await expect(page.getByText("Domains served by this Project's workstreams", { exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'โดเมนการดำเนินงาน', exact: true })).toBeVisible()
+    await expect(page.getByText('โดเมนที่สายงานของโปรเจกต์นี้รองรับ', { exact: true })).toBeVisible()
     await expect(page.locator('[data-action-id="pm.import"]')).toHaveCount(1)
     await page.screenshot({ path: testInfo.outputPath('project-domain-desktop.png'), fullPage: true, animations: 'disabled' })
 
@@ -109,22 +109,22 @@ test.describe('FR-251 Project Execution Domains', () => {
 
     const view = page.getByTestId('project-domain-view')
     await expect(view).toHaveAttribute('data-view-state', 'ready')
-    await expect(view.locator('[data-domain-id="DOM-DEVELOPMENT"]')).toContainText('Mapped')
-    await expect(view.locator('[data-domain-id="DOM-IMPORTED-E2E"]')).toContainText('Unknown binding')
-    await expect(view.locator('[data-domain-id="DOM-IMPORTED-E2E"]')).toContainText('no matching catalog label')
-    await expect(view).toContainText('No feature bindings')
-    await expect(view).toContainText('No evidence available')
-    await expect(view).toContainText('Snapshot unavailable')
-    await expect(view).toContainText('Work is counted once in the Project total')
+    await expect(view.locator('[data-domain-id="DOM-DEVELOPMENT"]')).toContainText('จับคู่แล้ว')
+    await expect(view.locator('[data-domain-id="DOM-IMPORTED-E2E"]')).toContainText('การผูกที่ไม่รู้จัก')
+    await expect(view.locator('[data-domain-id="DOM-IMPORTED-E2E"]')).toContainText('ไม่มีชื่อที่ตรงกันในแค็ตตาล็อก')
+    await expect(view).toContainText('ยังไม่มีการผูกฟีเจอร์')
+    await expect(view).toContainText('ยังไม่มีหลักฐาน')
+    await expect(view).toContainText('สแนปชอตไม่พร้อมใช้งาน')
+    await expect(view).toContainText('รายการงานถูกนับเพียงครั้งเดียวในยอดรวมของโปรเจกต์')
     await expect(view.locator('[data-domain-id] a')).toHaveCount(0)
 
     await page.unroute(`**/api/projects/${project.id}/domain-view`)
     await stubDomainView(page, project.id, domainView(project.id))
     await page.reload()
     await expect(view).toHaveAttribute('data-view-state', 'empty')
-    await expect(view).toContainText('No execution domains')
-    await expect(view).toContainText('Unassigned workstreams')
-    await expect(view).toContainText('2 active Workstreams have no primary domain binding.')
+    await expect(view).toContainText('ยังไม่มีโดเมนการดำเนินงาน')
+    await expect(view).toContainText('สายงานที่ยังไม่ได้กำหนดโดเมน')
+    await expect(view).toContainText('มี 2 สายงานที่กำลังดำเนินการและยังไม่มีการผูกโดเมนหลัก')
   })
 
   test('keeps loading and redacted failure states scoped to the requested Project', async ({ page }) => {
@@ -154,7 +154,7 @@ test.describe('FR-251 Project Execution Domains', () => {
     })
     await page.reload()
     await expect(page.getByTestId('project-domain-view')).toHaveAttribute('data-view-state', 'forbidden')
-    await expect(page.getByTestId('project-domain-view').getByRole('alert').getByText('Authentication required', { exact: true })).toBeVisible()
+    await expect(page.getByTestId('project-domain-view').getByRole('alert').getByText('ต้องเข้าสู่ระบบ', { exact: true })).toBeVisible()
     await expect(page.locator('[data-domain-id]')).toHaveCount(0)
 
     await page.unroute(`**/api/projects/${project.id}/domain-view`)
@@ -167,7 +167,7 @@ test.describe('FR-251 Project Execution Domains', () => {
     })
     await page.reload()
     await expect(page.getByTestId('project-domain-view')).toHaveAttribute('data-view-state', 'not-found')
-    await expect(page.getByTestId('project-domain-view').getByRole('alert').getByText('Project not found', { exact: true })).toBeVisible()
+    await expect(page.getByTestId('project-domain-view').getByRole('alert').getByText('ไม่พบโปรเจกต์', { exact: true })).toBeVisible()
     await expect(page.locator('[data-domain-id]')).toHaveCount(0)
 
     await page.unroute(`**/api/projects/${project.id}/domain-view`)
@@ -184,7 +184,7 @@ test.describe('FR-251 Project Execution Domains', () => {
     })
     await page.reload()
     await expect(page.getByTestId('project-domain-view')).toHaveAttribute('data-view-state', 'request-failed')
-    await expect(page.getByTestId('project-domain-view').getByRole('alert').getByText('Execution Domains unavailable', { exact: true })).toBeVisible()
+    await expect(page.getByTestId('project-domain-view').getByRole('alert').getByText('โดเมนการดำเนินงานไม่พร้อมใช้งาน', { exact: true })).toBeVisible()
     await expect(page.locator('[data-domain-id]')).toHaveCount(0)
     await expect(page.getByText('991', { exact: true })).toHaveCount(0)
     await expect(page.getByText('992', { exact: true })).toHaveCount(0)
@@ -199,7 +199,7 @@ test.describe('FR-251 Project Execution Domains', () => {
     })
     await page.reload()
     await expect(page.getByTestId('project-domain-view')).toHaveAttribute('data-view-state', 'request-failed')
-    await expect(page.getByTestId('project-domain-view').getByRole('alert').getByText('Execution Domains unavailable', { exact: true })).toBeVisible()
+    await expect(page.getByTestId('project-domain-view').getByRole('alert').getByText('โดเมนการดำเนินงานไม่พร้อมใช้งาน', { exact: true })).toBeVisible()
     await expect(page.locator('[data-domain-id]')).toHaveCount(0)
   })
 
@@ -219,7 +219,7 @@ test.describe('FR-251 Project Execution Domains', () => {
     await expect(deliveryDesign).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}/domain-view$`))
-    await expect(page.getByRole('heading', { name: 'Execution Domains', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'โดเมนการดำเนินงาน', exact: true })).toBeVisible()
 
     const projectSections = page.getByRole('navigation', { name: 'การออกแบบการส่งมอบ project sections' })
     const executionDomainsTab = projectSections.getByRole('link', { name: /โดเมนการดำเนินงาน/ })

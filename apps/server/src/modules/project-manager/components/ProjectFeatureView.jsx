@@ -227,13 +227,29 @@ function useFeatureDetail(projectId, featureId) {
   return { ...state, reload: () => setReloadToken((value) => value + 1) }
 }
 
+// Display mapping only: stored/API state values are never changed.
+const STATE_LABELS_TH = Object.freeze({
+  DRAFT: 'ร่าง',
+  ACTIVE: 'ใช้งาน',
+  RETIRED: 'เลิกใช้',
+  AVAILABLE: 'มีหลักฐาน',
+  UNKNOWN: 'ไม่ทราบ',
+  MAPPED: 'จับคู่แล้ว',
+  UNMAPPED: 'ยังไม่จับคู่',
+  UNALLOCATED: 'ยังไม่จัดสรร',
+  PARTIAL: 'จัดสรรบางส่วน',
+  COMPLETE_SPLIT: 'แบ่งครบถ้วน',
+  PINNED: 'ตรึงแล้ว',
+  VERIFIED: 'ตรวจสอบแล้ว',
+})
+
 function stateLabel(value) {
-  if (value === UNAVAILABLE || value == null) return 'Unavailable'
-  return String(value).replaceAll('_', ' ')
+  if (value === UNAVAILABLE || value == null) return 'ไม่พร้อมใช้งาน'
+  return STATE_LABELS_TH[value] || String(value).replaceAll('_', ' ')
 }
 
 function countLabel(value) {
-  return isNonNegativeInteger(value) ? String(value) : 'Unknown'
+  return isNonNegativeInteger(value) ? String(value) : 'ไม่ทราบ'
 }
 
 function StatePill({ label, tone = 'planned' }) {
@@ -244,54 +260,54 @@ function failureFor(error, target = 'view') {
   if (error?.status === 401) {
     return {
       state: 'forbidden',
-      title: 'Authentication required',
-      detail: 'Sign in again to view this Project Feature authority.',
+      title: 'ต้องเข้าสู่ระบบ',
+      detail: 'กรุณาเข้าสู่ระบบอีกครั้งเพื่อดูข้อมูลฟีเจอร์ของโปรเจกต์นี้',
     }
   }
   if (error?.status === 403) {
     return {
       state: 'forbidden',
-      title: 'Feature authority unavailable',
-      detail: 'This Project Feature information is unavailable to the current viewer.',
+      title: 'ข้อมูลฟีเจอร์ไม่พร้อมใช้งาน',
+      detail: 'ผู้ใช้ปัจจุบันไม่สามารถดูข้อมูลฟีเจอร์ของโปรเจกต์นี้ได้',
     }
   }
   if (error?.status === 404) {
     return {
       state: 'not-found',
-      title: target === 'detail' ? 'Feature not found' : 'Project not found',
+      title: target === 'detail' ? 'ไม่พบฟีเจอร์' : 'ไม่พบโปรเจกต์',
       detail: target === 'detail'
-        ? 'The selected Feature is unavailable in the current authorized Project.'
-        : 'This Project is unavailable in the current authorized scope.',
+        ? 'ฟีเจอร์ที่เลือกไม่พร้อมใช้งานในโปรเจกต์ที่ได้รับอนุญาตในขณะนี้'
+        : 'โปรเจกต์นี้ไม่พร้อมใช้งานในขอบเขตที่ได้รับอนุญาตในขณะนี้',
     }
   }
   if (error?.status === 413) {
     return {
       state: 'bounded-unavailable',
-      title: 'Feature view is too large',
-      detail: 'The complete Feature view exceeds its safe bound. Reload the view or use the bounded Feature list.',
+      title: 'ข้อมูลฟีเจอร์มีขนาดใหญ่เกินไป',
+      detail: 'ข้อมูลฟีเจอร์ทั้งหมดเกินขีดจำกัดที่ปลอดภัย กรุณาโหลดหน้านี้ใหม่หรือใช้รายการฟีเจอร์แบบจำกัดจำนวน',
     }
   }
   if (error?.incompleteResponse) {
     return {
       state: 'request-failed',
-      title: target === 'detail' ? 'Feature detail unavailable' : 'Feature view unavailable',
-      detail: 'The Project Feature response was incomplete or belonged to another Project.',
+      title: target === 'detail' ? 'รายละเอียดฟีเจอร์ไม่พร้อมใช้งาน' : 'หน้าฟีเจอร์ไม่พร้อมใช้งาน',
+      detail: 'ข้อมูลฟีเจอร์ที่ได้รับไม่สมบูรณ์หรือเป็นของโปรเจกต์อื่น',
     }
   }
   return {
     state: 'request-failed',
-    title: target === 'detail' ? 'Feature detail unavailable' : 'Feature view unavailable',
-    detail: 'The Project Feature authority could not be loaded. Please try again.',
+    title: target === 'detail' ? 'รายละเอียดฟีเจอร์ไม่พร้อมใช้งาน' : 'หน้าฟีเจอร์ไม่พร้อมใช้งาน',
+    detail: 'ไม่สามารถโหลดข้อมูลฟีเจอร์ของโปรเจกต์ได้ กรุณาลองใหม่อีกครั้ง',
   }
 }
 
 function formatObservedAt(value) {
-  if (!isNonEmptyString(value)) return 'Unavailable'
+  if (!isNonEmptyString(value)) return 'ไม่พร้อมใช้งาน'
   return value
 }
 
 function domainText(domain) {
-  if (domain.mappingState === 'UNMAPPED') return 'Unknown domain'
+  if (domain.mappingState === 'UNMAPPED') return 'โดเมนที่ไม่รู้จัก'
   return domain.label
 }
 
@@ -310,7 +326,7 @@ function FeatureRow({ feature, onOpen }) {
         type="button"
         className="card block w-full min-w-0 overflow-hidden p-4 text-left transition hover:border-[var(--action-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--action-primary)]"
         onClick={(event) => onOpen(feature, event)}
-        aria-label={`Open Feature ${feature.code}`}
+        aria-label={`เปิดฟีเจอร์ ${feature.code}`}
       >
         <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
@@ -322,20 +338,20 @@ function FeatureRow({ feature, onOpen }) {
         <p className="mt-2 break-words text-xs text-muted">{feature.outcome}</p>
         <dl className="mt-3 grid min-w-0 gap-2 sm:grid-cols-2">
           <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2">
-            <dt className="text-[10px] font-semibold text-muted">Primary Domain</dt>
+            <dt className="text-[10px] font-semibold text-muted">โดเมนหลัก</dt>
             <dd className="mt-1 break-words text-xs font-semibold">{domainText(primaryDomain)}</dd>
             <dd className="break-all text-[10px] text-muted">{primaryDomain.domainId}</dd>
           </div>
           <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2">
-            <dt className="text-[10px] font-semibold text-muted">Unique Work</dt>
+            <dt className="text-[10px] font-semibold text-muted">รายการงานที่ไม่ซ้ำกัน</dt>
             <dd className="mt-1 break-words text-xs font-semibold">{countLabel(feature.uniqueWorkCount)}</dd>
-            <dd className="break-words text-[10px] text-muted">{contributionCount} contributing Domain{contributionCount === 1 ? '' : 's'}</dd>
+            <dd className="break-words text-[10px] text-muted">โดเมนที่ร่วมสนับสนุน {contributionCount} โดเมน</dd>
           </div>
         </dl>
         <div className="mt-3 flex min-w-0 flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted">
-          <span>{requirementCount} requirement binding{requirementCount === 1 ? '' : 's'}</span>
-          <span>Evidence: {stateLabel(feature.evidenceState)}</span>
-          <span>Version {feature.version}</span>
+          <span>การผูกข้อกำหนด {requirementCount} รายการ</span>
+          <span>หลักฐาน: {stateLabel(feature.evidenceState)}</span>
+          <span>เวอร์ชัน {feature.version}</span>
         </div>
       </button>
     </li>
@@ -346,37 +362,37 @@ function FeatureDetail({ feature }) {
   const primaryDomain = feature.primaryDomain
   return (
     <div className="space-y-5" data-testid="feature-detail-content" data-feature-detail-id={feature.id}>
-      <section aria-label="Feature summary">
-        <SectionTitle caption="Project-local authority record">Feature summary</SectionTitle>
+      <section aria-label="สรุปฟีเจอร์">
+        <SectionTitle caption="ข้อมูลฟีเจอร์ที่เป็นของโปรเจกต์นี้">สรุปฟีเจอร์</SectionTitle>
         <dl className="grid min-w-0 gap-2 text-xs sm:grid-cols-2">
-          <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2 sm:col-span-2"><dt className="text-[10px] text-muted">Title</dt><dd className="mt-1 break-words font-semibold">{feature.title}</dd></div>
-          <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2"><dt className="text-[10px] text-muted">Code</dt><dd className="mt-1 break-all font-semibold">{feature.code}</dd></div>
-          <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2"><dt className="text-[10px] text-muted">Lifecycle</dt><dd className="mt-1 font-semibold">{stateLabel(feature.lifecycle)}</dd></div>
-          <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2"><dt className="text-[10px] text-muted">Version</dt><dd className="mt-1 font-semibold">{feature.version}</dd></div>
-          <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2"><dt className="text-[10px] text-muted">Evidence state</dt><dd className="mt-1 break-words font-semibold">{stateLabel(feature.evidenceState)}</dd></div>
-          <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2"><dt className="text-[10px] text-muted">Canonical Feature reference</dt><dd className="mt-1 break-all font-semibold">{feature.canonicalFeatureKey ?? 'Not linked'}</dd></div>
-          <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2"><dt className="text-[10px] text-muted">Snapshot reference</dt><dd className="mt-1 break-all font-semibold">{feature.governanceSnapshotId ?? 'Unavailable'}</dd></div>
+          <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2 sm:col-span-2"><dt className="text-[10px] text-muted">ชื่อ</dt><dd className="mt-1 break-words font-semibold">{feature.title}</dd></div>
+          <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2"><dt className="text-[10px] text-muted">รหัส</dt><dd className="mt-1 break-all font-semibold">{feature.code}</dd></div>
+          <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2"><dt className="text-[10px] text-muted">วงจรชีวิต</dt><dd className="mt-1 font-semibold">{stateLabel(feature.lifecycle)}</dd></div>
+          <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2"><dt className="text-[10px] text-muted">เวอร์ชัน</dt><dd className="mt-1 font-semibold">{feature.version}</dd></div>
+          <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2"><dt className="text-[10px] text-muted">สถานะหลักฐาน</dt><dd className="mt-1 break-words font-semibold">{stateLabel(feature.evidenceState)}</dd></div>
+          <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2"><dt className="text-[10px] text-muted">การอ้างอิงฟีเจอร์มาตรฐาน</dt><dd className="mt-1 break-all font-semibold">{feature.canonicalFeatureKey ?? 'ยังไม่ได้เชื่อมโยง'}</dd></div>
+          <div className="min-w-0 rounded-lg bg-[var(--surface-mid)] px-3 py-2"><dt className="text-[10px] text-muted">การอ้างอิงสแนปชอต</dt><dd className="mt-1 break-all font-semibold">{feature.governanceSnapshotId ?? 'ไม่พร้อมใช้งาน'}</dd></div>
         </dl>
       </section>
 
-      <section aria-label="Feature problem and outcome" className="space-y-3">
-        <div><h3 className="text-xs font-bold">Problem</h3><p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-muted">{feature.problem}</p></div>
-        <div><h3 className="text-xs font-bold">Outcome</h3><p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-muted">{feature.outcome}</p></div>
+      <section aria-label="ปัญหาและผลลัพธ์ของฟีเจอร์" className="space-y-3">
+        <div><h3 className="text-xs font-bold">ปัญหา</h3><p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-muted">{feature.problem}</p></div>
+        <div><h3 className="text-xs font-bold">ผลลัพธ์</h3><p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-muted">{feature.outcome}</p></div>
       </section>
 
-      <section aria-label="Feature Domains">
-        <SectionTitle caption="Primary and supporting responsibilities">Domains</SectionTitle>
+      <section aria-label="โดเมนของฟีเจอร์">
+        <SectionTitle caption="ความรับผิดชอบหลักและสนับสนุน">โดเมน</SectionTitle>
         <div className="space-y-2">
           <div className="min-w-0 rounded-lg border border-[var(--border)] p-3">
-            <p className="text-[10px] font-semibold text-muted">Primary Domain</p>
+            <p className="text-[10px] font-semibold text-muted">โดเมนหลัก</p>
             <p className="mt-1 break-words text-xs font-semibold">{domainText(primaryDomain)}</p>
             <code className="mt-1 block break-all text-[10px] text-muted">{primaryDomain.domainId}</code>
           </div>
-          {feature.contributions.length === 0 ? <p className="text-xs text-muted">No supporting Domain responsibilities recorded.</p> : (
-            <ul className="space-y-2" aria-label="Supporting Domain responsibilities">
+          {feature.contributions.length === 0 ? <p className="text-xs text-muted">ยังไม่มีการบันทึกความรับผิดชอบของโดเมนสนับสนุน</p> : (
+            <ul className="space-y-2" aria-label="ความรับผิดชอบของโดเมนสนับสนุน">
               {feature.contributions.map((contribution) => (
                 <li key={contribution.id} className="min-w-0 rounded-lg border border-[var(--border)] p-3">
-                  <p className="break-words text-xs font-semibold">{contribution.label || 'Unknown domain'}</p>
+                  <p className="break-words text-xs font-semibold">{contribution.mappingState === 'UNMAPPED' ? 'โดเมนที่ไม่รู้จัก' : contribution.label || 'โดเมนที่ไม่รู้จัก'}</p>
                   <code className="mt-1 block break-all text-[10px] text-muted">{contribution.domainId} · {stateLabel(contribution.mappingState)}</code>
                   <p className="mt-2 whitespace-pre-wrap break-words text-[11px] text-muted">{contribution.responsibility}</p>
                 </li>
@@ -386,31 +402,31 @@ function FeatureDetail({ feature }) {
         </div>
       </section>
 
-      <section aria-label="Feature WorkItem links">
-        <SectionTitle caption="Explicit WorkItem relationships and derived allocation state">WorkItem links</SectionTitle>
-        {feature.workLinks.length === 0 ? <p className="text-xs text-muted">No WorkItem links recorded.</p> : (
+      <section aria-label="การเชื่อมโยงรายการงานของฟีเจอร์">
+        <SectionTitle caption="ความสัมพันธ์กับรายการงานที่ระบุไว้ชัดเจนและสถานะการจัดสรรที่คำนวณได้">การเชื่อมโยงรายการงาน</SectionTitle>
+        {feature.workLinks.length === 0 ? <p className="text-xs text-muted">ยังไม่มีการบันทึกการเชื่อมโยงรายการงาน</p> : (
           <ul className="space-y-2">
             {feature.workLinks.map((link) => (
               <li key={link.id} className="min-w-0 rounded-lg border border-[var(--border)] p-3">
                 <p className="break-words text-xs font-semibold">{link.workItem.code} · {link.workItem.title}</p>
                 <p className="mt-1 break-all text-[10px] text-muted">{link.workItemId}</p>
-                <p className="mt-2 break-words text-[11px] text-muted">Allocation: {stateLabel(link.allocationState)}{link.allocationBps == null ? '' : ` · ${link.allocationBps} bps`}</p>
+                <p className="mt-2 break-words text-[11px] text-muted">การจัดสรร: {stateLabel(link.allocationState)}{link.allocationBps == null ? '' : ` · ${link.allocationBps} bps`}</p>
               </li>
             ))}
           </ul>
         )}
       </section>
 
-      <section aria-label="Feature requirement evidence">
-        <SectionTitle caption="Pinned requirement revisions and explicit evidence state">Requirement evidence</SectionTitle>
-        {feature.requirementBindings.length === 0 ? <p className="text-xs text-muted">No requirement bindings recorded.</p> : (
+      <section aria-label="หลักฐานข้อกำหนดของฟีเจอร์">
+        <SectionTitle caption="ฉบับแก้ไขของข้อกำหนดที่ตรึงไว้และสถานะหลักฐานที่ระบุชัดเจน">หลักฐานข้อกำหนด</SectionTitle>
+        {feature.requirementBindings.length === 0 ? <p className="text-xs text-muted">ยังไม่มีการบันทึกการผูกข้อกำหนด</p> : (
           <ul className="space-y-2">
             {feature.requirementBindings.map((binding) => (
               <li key={binding.id} className="min-w-0 rounded-lg border border-[var(--border)] p-3">
                 <p className="break-words text-xs font-semibold">{binding.sourceNamespace} · {binding.requirementKey}</p>
-                <p className="mt-1 break-all text-[10px] text-muted">Snapshot {binding.governanceSnapshotId}</p>
+                <p className="mt-1 break-all text-[10px] text-muted">สแนปชอต {binding.governanceSnapshotId}</p>
                 <p className="mt-1 break-words text-[11px] text-muted">{binding.acceptanceRef}</p>
-                <p className="mt-1 break-words text-[11px] text-muted">Binding: {stateLabel(binding.bindingState)} · revision {binding.revisionHash}</p>
+                <p className="mt-1 break-words text-[11px] text-muted">การผูก: {stateLabel(binding.bindingState)} · ฉบับแก้ไข {binding.revisionHash}</p>
                 {binding.canonicalSubject && <p className="mt-1 break-words text-[11px] text-muted">{binding.canonicalSubject}</p>}
               </li>
             ))}
@@ -418,9 +434,9 @@ function FeatureDetail({ feature }) {
         )}
       </section>
 
-      <section aria-label="Feature evidence records">
-        <SectionTitle caption="Evidence references are supplied by the authority">Evidence</SectionTitle>
-        {feature.evidence.length === 0 ? <p className="text-xs text-muted">No evidence references recorded.</p> : (
+      <section aria-label="รายการหลักฐานของฟีเจอร์">
+        <SectionTitle caption="การอ้างอิงหลักฐานมาจากแหล่งข้อมูลต้นทาง">หลักฐาน</SectionTitle>
+        {feature.evidence.length === 0 ? <p className="text-xs text-muted">ยังไม่มีการบันทึกการอ้างอิงหลักฐาน</p> : (
           <ul className="space-y-2">
             {feature.evidence.map((evidence, index) => (
               <li key={`${evidence.ref || 'evidence'}-${index}`} className="min-w-0 rounded-lg border border-[var(--border)] p-3 text-[11px]">
@@ -540,24 +556,24 @@ function FeatureDrawer({ projectId, featureId, detail, onClose, canMutate, onAct
       >
         <div className="mb-5 flex min-w-0 items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs font-semibold" style={{ color: 'var(--action-primary)' }}>Project · Features</p>
-            <h2 id="feature-detail-title" className="mt-1 break-words text-lg font-bold">Feature detail</h2>
+            <p className="text-xs font-semibold" style={{ color: 'var(--action-primary)' }}>โปรเจกต์ · ฟีเจอร์</p>
+            <h2 id="feature-detail-title" className="mt-1 break-words text-lg font-bold">รายละเอียดฟีเจอร์</h2>
           </div>
-          <button ref={closeButtonRef} type="button" className="btn shrink-0 px-2 py-1" onClick={onClose} aria-label="Close feature detail">
+          <button ref={closeButtonRef} type="button" className="btn shrink-0 px-2 py-1" onClick={onClose} aria-label="ปิดรายละเอียดฟีเจอร์">
             <X size={16} aria-hidden />
           </button>
         </div>
         <button type="button" className="btn mb-4 flex items-center gap-1 text-[11px]" onClick={onClose}>
-          <ArrowLeft size={13} aria-hidden /> Back to Features
+          <ArrowLeft size={13} aria-hidden /> กลับไปที่ฟีเจอร์
         </button>
         {!detailRequestIsCurrent || detail.loading ? (
-          <div data-detail-view-state="loading" aria-label="Feature detail loading"><LoadingCard /></div>
+          <div data-detail-view-state="loading" aria-label="กำลังโหลดรายละเอียดฟีเจอร์"><LoadingCard /></div>
         ) : failure ? (
           <div data-detail-view-state={failure.state}>
             <ErrorState title={failure.title} detail={failure.detail} retry={detail.reload} />
           </div>
         ) : !detailDataIsCurrent ? (
-          <div data-detail-view-state="request-failed"><ErrorState title="Feature detail unavailable" detail="The selected Project Feature response is unavailable." retry={detail.reload} /></div>
+          <div data-detail-view-state="request-failed"><ErrorState title="รายละเอียดฟีเจอร์ไม่พร้อมใช้งาน" detail="ไม่มีข้อมูลของฟีเจอร์ที่เลือก" retry={detail.reload} /></div>
         ) : (
           <>
             <FeatureDetail feature={detail.data} />
@@ -675,7 +691,7 @@ export default function ProjectFeatureView({ projectId }) {
 
   if (view.loading || view.projectId !== projectId) {
     return (
-      <div data-testid="project-feature-view" data-view-state="loading" aria-label="Features loading">
+      <div data-testid="project-feature-view" data-view-state="loading" aria-label="กำลังโหลดฟีเจอร์">
         <LoadingCard />
         <FeatureDrawer projectId={projectId} featureId={selectedFeatureId} detail={{ ...detail, data: null, loading: true, error: null }} onClose={closeFeature} suspended={formVisible} />
         {forms}
@@ -696,7 +712,7 @@ export default function ProjectFeatureView({ projectId }) {
   if (!view.data || !dataIsCurrent || !Array.isArray(view.data.features)) {
     return (
       <div data-testid="project-feature-view" data-view-state="request-failed">
-        <ErrorState title="Feature view unavailable" detail="The Project Feature response was incomplete or belonged to another Project." retry={view.reload} />
+        <ErrorState title="หน้าฟีเจอร์ไม่พร้อมใช้งาน" detail="ข้อมูลฟีเจอร์ที่ได้รับไม่สมบูรณ์หรือเป็นของโปรเจกต์อื่น" retry={view.reload} />
         <FeatureDrawer projectId={projectId} featureId={selectedFeatureId} detail={{ ...detail, data: null, loading: false, error: invalidResponse('The Project Feature response is unavailable.'), reload: view.reload }} onClose={closeFeature} suspended={formVisible} />
         {forms}
       </div>
@@ -708,60 +724,60 @@ export default function ProjectFeatureView({ projectId }) {
   return (
     <div className="min-w-0 space-y-5" data-testid="project-feature-view" data-view-state={empty ? 'empty' : filteredEmpty ? 'filtered-empty' : 'ready'}>
       <PageHeader
-        eyebrow="Project · Delivery Design"
-        title="Features"
-        subtitle="Explicit Project Feature authority and its read-only evidence"
+        eyebrow="โปรเจกต์ · การออกแบบการส่งมอบ"
+        title="ฟีเจอร์"
+        subtitle="ฟีเจอร์ของโปรเจกต์ที่ระบุไว้ชัดเจนและหลักฐานแบบอ่านอย่างเดียว"
         actions={(
           <div className="flex flex-wrap items-center justify-end gap-2">
-            {ownerCapability && <button type="button" className="btn btn-primary text-[11px]" onClick={() => openForm(FEATURE_FORM_ACTIONS.CREATE)}>Create Feature</button>}
-            {ownerCapability && <button type="button" className="btn text-[11px]" onClick={() => openForm(FEATURE_FORM_ACTIONS.SNAPSHOTS)}>Snapshot evidence</button>}
-            {ownerCapability && <button type="button" className="btn text-[11px]" onClick={() => openForm(FEATURE_FORM_ACTIONS.RESTORE)}>Restore deleted Feature</button>}
-            <StatePill label="Snapshot unavailable" tone="planned" />
+            {ownerCapability && <button type="button" className="btn btn-primary text-[11px]" onClick={() => openForm(FEATURE_FORM_ACTIONS.CREATE)}>สร้างฟีเจอร์</button>}
+            {ownerCapability && <button type="button" className="btn text-[11px]" onClick={() => openForm(FEATURE_FORM_ACTIONS.SNAPSHOTS)}>หลักฐานสแนปชอต</button>}
+            {ownerCapability && <button type="button" className="btn text-[11px]" onClick={() => openForm(FEATURE_FORM_ACTIONS.RESTORE)}>กู้คืนฟีเจอร์ที่ลบแล้ว</button>}
+            <StatePill label="สแนปชอตไม่พร้อมใช้งาน" tone="planned" />
           </div>
         )}
       />
 
-      <section className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3" aria-label="Project Feature summary">
-        <Kpi label="Feature rows" value={String(features.length)} meta="Current Project records" />
-        <Kpi label="Project work" value={countLabel(view.data.uniqueWorkCount)} meta="Each active item counted once, including unlinked work" />
-        <Kpi label="Observed" value={formatObservedAt(view.data.observedAt)} meta="Server response timestamp" />
+      <section className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3" aria-label="สรุปฟีเจอร์ของโปรเจกต์">
+        <Kpi label="จำนวนฟีเจอร์" value={String(features.length)} meta="รายการปัจจุบันของโปรเจกต์" />
+        <Kpi label="งานของโปรเจกต์" value={countLabel(view.data.uniqueWorkCount)} meta="นับรายการงานที่กำลังดำเนินการครั้งเดียว รวมงานที่ยังไม่ได้เชื่อมโยง" />
+        <Kpi label="ตรวจสอบเมื่อ" value={formatObservedAt(view.data.observedAt)} meta="เวลาที่เซิร์ฟเวอร์ตอบกลับ" />
       </section>
 
       <Card warm>
         <p className="text-xs leading-5 text-muted" role="note">
-          Feature rows come from ProjectFeature authority. Snapshot evidence is unavailable in this Phase B aggregate; each Feature keeps its supplied evidence and requirement binding state.
+          รายการฟีเจอร์มาจากข้อมูลฟีเจอร์ของโปรเจกต์ ในภาพรวมของเฟส B นี้ยังไม่มีหลักฐานสแนปชอต ฟีเจอร์แต่ละรายการจึงคงหลักฐานและสถานะการผูกข้อกำหนดตามที่ได้รับมา
         </p>
       </Card>
 
-      <section aria-label="Feature filters" className="card min-w-0 p-4">
+      <section aria-label="ตัวกรองฟีเจอร์" className="card min-w-0 p-4">
         <label className="block max-w-xs text-[11px] font-bold text-muted" htmlFor="feature-lifecycle-filter">
-          Lifecycle filter
+          กรองตามวงจรชีวิต
           <select
             id="feature-lifecycle-filter"
             className="input mt-1 w-full text-xs"
             value={lifecycle}
             onChange={(event) => setLifecycle(event.target.value)}
           >
-            <option value="ALL">All lifecycle</option>
-            <option value="DRAFT">Draft</option>
-            <option value="ACTIVE">Active</option>
-            <option value="RETIRED">Retired</option>
+            <option value="ALL">ทุกวงจรชีวิต</option>
+            <option value="DRAFT">{STATE_LABELS_TH.DRAFT}</option>
+            <option value="ACTIVE">{STATE_LABELS_TH.ACTIVE}</option>
+            <option value="RETIRED">{STATE_LABELS_TH.RETIRED}</option>
           </select>
         </label>
       </section>
 
       {empty ? (
-        <section data-view-state="empty" aria-label="Project Features empty">
-          <EmptyState title="No Features in this Project" hint="The authorized Project Feature authority returned no active, non-deleted Features." />
+        <section data-view-state="empty" aria-label="ไม่มีฟีเจอร์ในโปรเจกต์">
+          <EmptyState title="ยังไม่มีฟีเจอร์ในโปรเจกต์นี้" hint="ไม่พบฟีเจอร์ที่ใช้งานอยู่และยังไม่ถูกลบในโปรเจกต์ที่ได้รับอนุญาต" />
         </section>
       ) : filteredEmpty ? (
-        <section data-view-state="filtered-empty" aria-label="Project Features filtered empty">
-          <EmptyState title="No Features match this lifecycle" hint="Clear the lifecycle filter to view the available Project Features." action={<button type="button" className="btn text-[11px]" onClick={() => setLifecycle('ALL')}>Clear lifecycle filter</button>} />
+        <section data-view-state="filtered-empty" aria-label="ไม่มีฟีเจอร์ที่ตรงกับตัวกรอง">
+          <EmptyState title="ไม่มีฟีเจอร์ที่ตรงกับวงจรชีวิตนี้" hint="ล้างตัวกรองวงจรชีวิตเพื่อดูฟีเจอร์ทั้งหมดของโปรเจกต์" action={<button type="button" className="btn text-[11px]" onClick={() => setLifecycle('ALL')}>ล้างตัวกรองวงจรชีวิต</button>} />
         </section>
       ) : (
-        <section aria-label="Project Features" data-view-state="feature-list">
-          <SectionTitle caption="Select a Feature to inspect its complete read-only record">Project Features</SectionTitle>
-          <ul className="grid min-w-0 gap-3 lg:grid-cols-2" aria-label="Project Features list">
+        <section aria-label="ฟีเจอร์ของโปรเจกต์" data-view-state="feature-list">
+          <SectionTitle caption="เลือกฟีเจอร์เพื่อดูรายละเอียดทั้งหมดแบบอ่านอย่างเดียว">ฟีเจอร์ของโปรเจกต์</SectionTitle>
+          <ul className="grid min-w-0 gap-3 lg:grid-cols-2" aria-label="รายการฟีเจอร์ของโปรเจกต์">
             {filteredFeatures.map((feature) => <FeatureRow key={feature.id} feature={feature} onOpen={openFeature} />)}
           </ul>
         </section>
