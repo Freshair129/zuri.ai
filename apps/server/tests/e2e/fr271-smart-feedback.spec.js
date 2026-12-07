@@ -10,10 +10,10 @@ async function arrange(page) {
   await page.getByRole('button', { name: /Open Business Business 01/i }).click()
   const title = `SMART ${Date.now()}-${Math.random().toString(36).slice(2)}`
   await page.getByTestId('strategy-horizon-short').getByRole('button', { name: 'เพิ่มเป้าหมาย' }).click()
-  const form = page.getByRole('dialog', { name: 'Create Goal' })
-  await form.getByLabel('Title').fill(title)
+  const form = page.getByRole('dialog', { name: 'สร้างเป้าหมาย' })
+  await form.getByLabel('ชื่อเป้าหมาย').fill(title)
   const response = page.waitForResponse(r => new URL(r.url()).pathname === '/api/business/goals' && r.request().method() === 'POST')
-  await form.getByRole('button', { name: 'Save', exact: true }).click()
+  await form.getByRole('button', { name: 'บันทึก', exact: true }).click()
   const goalResponse = await response
   expect(goalResponse.status()).toBe(200)
   const goal = await goalResponse.json()
@@ -21,15 +21,15 @@ async function arrange(page) {
   await expect(card).toBeVisible()
   const open = async () => {
     await card.getByRole('button', { name: 'ตัวชี้วัดผลลัพธ์', exact: true }).click()
-    return page.getByRole('dialog', { name: `New Key Result · ${goal.code}` })
+    return page.getByRole('dialog', { name: `ตัวชี้วัดผลลัพธ์ใหม่ · ${goal.code}` })
   }
   return { goal, card, open }
 }
 async function fill(form, title) {
-  await form.getByLabel('Title', { exact: true }).fill(title)
-  await form.getByLabel('Metric', { exact: true }).fill('Closed deals')
-  await form.getByLabel('Unit', { exact: true }).fill('deals')
-  await form.getByLabel('Target', { exact: true }).fill('12')
+  await form.getByLabel('ชื่อตัวชี้วัดผลลัพธ์', { exact: true }).fill(title)
+  await form.getByLabel('สิ่งที่วัด', { exact: true }).fill('Closed deals')
+  await form.getByLabel('หน่วย', { exact: true }).fill('deals')
+  await form.getByLabel('ค่าเป้าหมาย', { exact: true }).fill('12')
 }
 function deferred() {
   let resolve
@@ -41,10 +41,10 @@ test('SMART optional date and Specific warning save through actual API and survi
   const { goal, card, open } = await arrange(page)
   const form = await open()
   await fill(form, goal.title)
-  await expect(form.getByText('Due date is optional; Time-bound remains unchecked without one.')).toBeVisible()
-  await expect(form.getByText('Use a title distinct from the Goal for a more specific result.')).toBeVisible()
+  await expect(form.getByText('วันครบกำหนดไม่บังคับ แต่ถ้าไม่ใส่ ข้อ “มีกรอบเวลา” จะไม่ถูกติ๊ก')).toBeVisible()
+  await expect(form.getByText('ตั้งชื่อให้ต่างจากเป้าหมายเพื่อให้เฉพาะเจาะจงขึ้น')).toBeVisible()
   const response = page.waitForResponse(r => r.url().includes(`/goals/${goal.id}/key-results`) && r.request().method() === 'POST')
-  await form.getByRole('button', { name: 'Save', exact: true }).click()
+  await form.getByRole('button', { name: 'บันทึก', exact: true }).click()
   const saved = await response
   expect(saved.status()).toBe(200)
   const result = await saved.json()
@@ -65,14 +65,14 @@ test('delayed refusal preserves current fields and focus', async ({ page }) => {
   try {
     const form = await open()
     await fill(form, 'Keep this draft')
-    await form.getByRole('button', { name: 'Save', exact: true }).click()
+    await form.getByRole('button', { name: 'บันทึก', exact: true }).click()
     await received.promise
-    await form.getByLabel('Unit', { exact: true }).fill('retained unit')
+    await form.getByLabel('หน่วย', { exact: true }).fill('retained unit')
     gate.resolve()
     await expect(form.getByText('Owner permission was revoked')).toBeVisible()
-    await expect(form.getByLabel('Unit', { exact: true })).toHaveValue('retained unit')
-    await expect(form.getByLabel('Unit', { exact: true })).toBeFocused()
-    await expect(form.getByLabel('Title', { exact: true })).toHaveValue('Keep this draft')
+    await expect(form.getByLabel('หน่วย', { exact: true })).toHaveValue('retained unit')
+    await expect(form.getByLabel('หน่วย', { exact: true })).toBeFocused()
+    await expect(form.getByLabel('ชื่อตัวชี้วัดผลลัพธ์', { exact: true })).toHaveValue('Keep this draft')
   } finally { gate.resolve() }
 })
 
@@ -87,17 +87,17 @@ test('a stale successful response cannot close the replacement draft modal', asy
     let form = await open()
     await fill(form, 'Discarded request')
     const response = page.waitForResponse(r => r.url().includes(`/goals/${goal.id}/key-results`) && r.request().method() === 'POST')
-    await form.getByRole('button', { name: 'Save', exact: true }).click()
+    await form.getByRole('button', { name: 'บันทึก', exact: true }).click()
     await received.promise
-    await form.getByRole('button', { name: 'Cancel', exact: true }).click()
+    await form.getByRole('button', { name: 'ยกเลิก', exact: true }).click()
     form = await open()
-    await form.getByLabel('Title', { exact: true }).fill('Replacement draft')
+    await form.getByLabel('ชื่อตัวชี้วัดผลลัพธ์', { exact: true }).fill('Replacement draft')
     gate.resolve()
     await (await response).finished()
     // Let the fulfilled fetch's microtasks and React commit complete, not an
     // arbitrary sleep that can accidentally precede the old onClose callback.
     await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
     await expect(form).toBeVisible()
-    await expect(form.getByLabel('Title', { exact: true })).toHaveValue('Replacement draft')
+    await expect(form.getByLabel('ชื่อตัวชี้วัดผลลัพธ์', { exact: true })).toHaveValue('Replacement draft')
   } finally { gate.resolve() }
 })

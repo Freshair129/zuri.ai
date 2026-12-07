@@ -17,6 +17,7 @@ import { Modal, Field } from '@/components/ui'
 import { GOAL_STATUSES, GOAL_PRIORITIES, ROADMAP_STATUSES, KEY_RESULT_DIRECTIONS, KEY_RESULT_STATUSES } from '@/lib/validation/enums'
 import { Trash2, Check, X as XIcon } from 'lucide-react'
 import { api } from './useApi'
+import { statusLabelTh, priorityLabelTh } from '@/lib/presentation/labels-th'
 // @req FR-271 — shared computation; the server evaluates at its own acceptance
 // instant. False Specific/optional-date checks remain advisory.
 // @tested tests/e2e/fr271-smart-feedback.spec.js
@@ -156,13 +157,13 @@ function FormInfo({ message }) {
 // editor at all — the 400 those functions throw is still handled below as a
 // fallback (a concurrent edit could still make the client-side check stale).
 function validateHorizons(rows) {
-  if (rows.length < 2 || rows.length > 3) return 'Business roadmap must have 2 or 3 horizons'
+  if (rows.length < 2 || rows.length > 3) return 'แผนธุรกิจต้องมี 2 หรือ 3 ช่วงเวลา'
   const keys = new Set()
   for (const row of rows) {
     const key = row.key.trim()
     const label = row.label.trim()
-    if (!key || !label) return 'Every horizon needs a key and a label'
-    if (keys.has(key)) return `Duplicate horizon key "${key}"`
+    if (!key || !label) return 'ทุกช่วงเวลาต้องมีรหัสและชื่อเรียก'
+    if (keys.has(key)) return `รหัสช่วงเวลา "${key}" ซ้ำกัน`
     keys.add(key)
   }
   return null
@@ -239,7 +240,7 @@ export function RoadmapModal({ open, onClose, businessId, roadmap, onSaved }) {
 
   const addHorizon = () => {
     if (horizons.length >= 3) {
-      setError('Business roadmap must have 2 or 3 horizons')
+      setError('แผนธุรกิจต้องมี 2 หรือ 3 ช่วงเวลา')
       return
     }
     setError(null)
@@ -249,11 +250,11 @@ export function RoadmapModal({ open, onClose, businessId, roadmap, onSaved }) {
   const removeHorizon = (index) => {
     const row = horizons[index]
     if (row.goalCount > 0) {
-      setError(`Cannot remove horizon "${row.key}" — it still has ${row.goalCount} goal(s) attached. Move or update those goals first.`)
+      setError(`ลบช่วงเวลา "${row.key}" ไม่ได้ เพราะยังมี ${row.goalCount} เป้าหมายผูกอยู่ ย้ายหรือแก้เป้าหมายเหล่านั้นก่อน`)
       return
     }
     if (horizons.length <= 2) {
-      setError('Business roadmap must have 2 or 3 horizons')
+      setError('แผนธุรกิจต้องมี 2 หรือ 3 ช่วงเวลา')
       return
     }
     setError(null)
@@ -297,53 +298,53 @@ export function RoadmapModal({ open, onClose, businessId, roadmap, onSaved }) {
   }
 
   return (
-    <A11yModal open={open} onClose={onClose} title={roadmap ? `Edit ${roadmap.code}` : 'Create Business Roadmap'} wide>
+    <A11yModal open={open} onClose={onClose} title={roadmap ? `แก้ไข ${roadmap.code}` : 'สร้างแผนธุรกิจ'} wide>
       <form onSubmit={submit}>
-        <Field label="Title">
+        <Field label="ชื่อแผน">
           <input className="input" value={form.title} onChange={(e) => set('title', e.target.value)} required />
         </Field>
-        <Field label="Description">
+        <Field label="รายละเอียด">
           <textarea className="input" rows={2} value={form.description} onChange={(e) => set('description', e.target.value)} />
         </Field>
         <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
-          <Field label="Status">
+          <Field label="สถานะ">
             <select className="input" value={form.status} onChange={(e) => set('status', e.target.value)}>
-              {ROADMAP_STATUSES.map((s) => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
+              {ROADMAP_STATUSES.map((s) => <option key={s} value={s}>{statusLabelTh(s)}</option>)}
             </select>
           </Field>
-          <Field label="Start date">
+          <Field label="วันเริ่ม">
             <input className="input" type="date" value={form.startAt} onChange={(e) => set('startAt', e.target.value)} />
           </Field>
-          <Field label="Target date">
+          <Field label="วันเป้าหมาย">
             <input className="input" type="date" value={form.targetAt} onChange={(e) => set('targetAt', e.target.value)} />
           </Field>
         </div>
 
         <div className="mb-2 mt-3 flex items-center justify-between">
-          <p className="text-[11px] font-bold text-muted">Horizons (2–3 required)</p>
+          <p className="text-[11px] font-bold text-muted">ช่วงเวลา (ต้องมี 2–3 ช่วง)</p>
           <button type="button" className="btn px-2 py-1 text-[11px]" onClick={addHorizon} disabled={horizons.length >= 3}>
-            + Add horizon
+            + เพิ่มช่วงเวลา
           </button>
         </div>
         <div className="space-y-2">
           {horizons.map((row, index) => (
             <div key={index} className="rounded-xl border border-[var(--border)] p-3">
               <div className="grid grid-cols-[1fr_1fr_auto] gap-2 max-md:grid-cols-1">
-                <Field label="Key">
+                <Field label="รหัส">
                   <input
                     className="input"
                     value={row.key}
-                    placeholder="e.g. SHORT"
-                    aria-label={`Horizon ${index + 1} key`}
+                    placeholder="เช่น SHORT"
+                    aria-label={`รหัสช่วงเวลาที่ ${index + 1}`}
                     onChange={(e) => updateHorizon(index, { key: e.target.value })}
                     required
                   />
                 </Field>
-                <Field label="Label">
+                <Field label="ชื่อเรียก">
                   <input
                     className="input"
                     value={row.label}
-                    aria-label={`Horizon ${index + 1} label`}
+                    aria-label={`ชื่อเรียกช่วงเวลาที่ ${index + 1}`}
                     onChange={(e) => updateHorizon(index, { label: e.target.value })}
                     required
                   />
@@ -354,40 +355,40 @@ export function RoadmapModal({ open, onClose, businessId, roadmap, onSaved }) {
                     className="btn px-2 py-1.5"
                     onClick={() => removeHorizon(index)}
                     disabled={horizons.length <= 2}
-                    aria-label={`Remove horizon ${row.label || index + 1}`}
+                    aria-label={`ลบช่วงเวลา ${row.label || index + 1}`}
                   >
                     <Trash2 size={13} aria-hidden />
                   </button>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2 max-md:grid-cols-1">
-                <Field label="Description">
+                <Field label="รายละเอียด">
                   <input
                     className="input"
                     value={row.description}
-                    aria-label={`Horizon ${index + 1} description`}
+                    aria-label={`รายละเอียดช่วงเวลาที่ ${index + 1}`}
                     onChange={(e) => updateHorizon(index, { description: e.target.value })}
                   />
                 </Field>
-                <Field label="Target date">
+                <Field label="วันเป้าหมาย">
                   <input
                     className="input"
                     type="date"
                     value={row.targetAt}
-                    aria-label={`Horizon ${index + 1} target date`}
+                    aria-label={`วันเป้าหมายช่วงเวลาที่ ${index + 1}`}
                     onChange={(e) => updateHorizon(index, { targetAt: e.target.value })}
                   />
                 </Field>
               </div>
-              {row.goalCount > 0 && <p className="mt-1 text-[10px] text-muted">{row.goalCount} goal{row.goalCount === 1 ? '' : 's'} attached — this horizon cannot be removed.</p>}
+              {row.goalCount > 0 && <p className="mt-1 text-[10px] text-muted">มี {row.goalCount} เป้าหมายผูกอยู่ จึงลบช่วงเวลานี้ไม่ได้</p>}
             </div>
           ))}
         </div>
 
         <FormError message={error} />
         <div className="mt-3 flex justify-end gap-2">
-          <button type="button" className="btn" onClick={onClose}>Cancel</button>
-          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
+          <button type="button" className="btn" onClick={onClose}>ยกเลิก</button>
+          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'กำลังบันทึก…' : 'บันทึก'}</button>
         </div>
       </form>
     </A11yModal>
@@ -417,7 +418,7 @@ export function GoalModal({ open, onClose, businessId, roadmapId, horizons, goal
   const submit = async (e) => {
     e.preventDefault()
     if (!form.horizonId) {
-      setError('Choose a horizon for this Goal')
+      setError('เลือกช่วงเวลาให้เป้าหมายนี้')
       return
     }
     setBusy(true)
@@ -448,46 +449,46 @@ export function GoalModal({ open, onClose, businessId, roadmapId, horizons, goal
   }
 
   return (
-    <A11yModal open={open} onClose={onClose} title={goal ? `Edit ${goal.code}` : 'Create Goal'}>
+    <A11yModal open={open} onClose={onClose} title={goal ? `แก้ไข ${goal.code}` : 'สร้างเป้าหมาย'}>
       <form onSubmit={submit}>
-        <Field label="Title">
+        <Field label="ชื่อเป้าหมาย">
           <input className="input" value={form.title} onChange={(e) => set('title', e.target.value)} required />
         </Field>
-        <Field label="Description">
+        <Field label="รายละเอียด">
           <textarea className="input" rows={2} value={form.description} onChange={(e) => set('description', e.target.value)} />
         </Field>
-        <Field label="Horizon">
+        <Field label="ช่วงเวลา">
           <select className="input" value={form.horizonId} onChange={(e) => set('horizonId', e.target.value)} required>
             {horizons.map((h) => <option key={h.id} value={h.id}>{h.label}</option>)}
           </select>
         </Field>
         <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
-          <Field label="Status">
+          <Field label="สถานะ">
             <select className="input" value={form.status} onChange={(e) => set('status', e.target.value)}>
-              {GOAL_STATUSES.map((s) => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
+              {GOAL_STATUSES.map((s) => <option key={s} value={s}>{statusLabelTh(s)}</option>)}
             </select>
           </Field>
-          <Field label="Priority">
+          <Field label="ความสำคัญ">
             <select className="input" value={form.priority} onChange={(e) => set('priority', e.target.value)}>
-              {GOAL_PRIORITIES.map((p) => <option key={p} value={p}>{p}</option>)}
+              {GOAL_PRIORITIES.map((p) => <option key={p} value={p}>{priorityLabelTh(p)}</option>)}
             </select>
           </Field>
-          <Field label="Progress %">
+          <Field label="ความคืบหน้า (%)">
             <input className="input" type="number" min="0" max="100" value={form.progress} onChange={(e) => set('progress', e.target.value)} />
           </Field>
         </div>
         <div className="grid grid-cols-2 gap-3 max-md:grid-cols-1">
-          <Field label="Start date">
+          <Field label="วันเริ่ม">
             <input className="input" type="date" value={form.startAt} onChange={(e) => set('startAt', e.target.value)} />
           </Field>
-          <Field label="Target date">
+          <Field label="วันเป้าหมาย">
             <input className="input" type="date" value={form.targetAt} onChange={(e) => set('targetAt', e.target.value)} />
           </Field>
         </div>
         <FormError message={error} />
         <div className="flex justify-end gap-2">
-          <button type="button" className="btn" onClick={onClose}>Cancel</button>
-          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
+          <button type="button" className="btn" onClick={onClose}>ยกเลิก</button>
+          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'กำลังบันทึก…' : 'บันทึก'}</button>
         </div>
       </form>
     </A11yModal>
@@ -534,7 +535,7 @@ export function LinkProjectModal({ open, onClose, goal, projects, onSaved }) {
       if (err.status === 409) {
         // A normal outcome (FR-059 §2), not a fault: someone else linked it
         // first. Refresh instead of alarming the OWNER with a red error.
-        setInfo('This Project is already linked to the Goal.')
+        setInfo('โปรเจกต์นี้เชื่อมกับเป้าหมายแล้ว')
         onSaved?.()
       } else {
         setError(err.message)
@@ -559,33 +560,33 @@ export function LinkProjectModal({ open, onClose, goal, projects, onSaved }) {
   }
 
   return (
-    <A11yModal open={open} onClose={onClose} title={`Link Projects · ${goal.code}`}>
+    <A11yModal open={open} onClose={onClose} title={`เชื่อมโปรเจกต์ · ${goal.code}`}>
       <div>
-        <p className="mb-1 text-[11px] font-bold text-muted">Linked projects</p>
-        {(goal.projects || []).length === 0 && <p className="mb-3 text-[11px] text-muted">No Project linked yet.</p>}
+        <p className="mb-1 text-[11px] font-bold text-muted">โปรเจกต์ที่เชื่อมแล้ว</p>
+        {(goal.projects || []).length === 0 && <p className="mb-3 text-[11px] text-muted">ยังไม่มีโปรเจกต์ที่เชื่อม</p>}
         <div className="mb-3 space-y-1.5">
           {(goal.projects || []).map((project) => (
             <div key={project.id} className="flex items-center justify-between rounded-lg border border-[var(--border)] p-2 text-[11px]">
               <span>{project.code} · {project.name}</span>
               <button type="button" className="btn px-2 py-1 text-[10px]" onClick={() => unlink(project.id)} disabled={busy}>
-                Unlink
+                ยกเลิกการเชื่อม
               </button>
             </div>
           ))}
         </div>
-        <Field label="Link a project">
+        <Field label="เลือกโปรเจกต์ที่จะเชื่อม">
           <select className="input" value={selectedProjectId} onChange={(e) => setSelectedProjectId(e.target.value)} disabled={available.length === 0}>
             {available.length === 0
-              ? <option value="">No unlinked Projects in this Business</option>
+              ? <option value="">ไม่มีโปรเจกต์ที่ยังไม่ได้เชื่อมในธุรกิจนี้</option>
               : available.map((p) => <option key={p.id} value={p.id}>{p.code} · {p.name}</option>)}
           </select>
         </Field>
         <FormError message={error} />
         <FormInfo message={info} />
         <div className="flex justify-end gap-2">
-          <button type="button" className="btn" onClick={onClose}>Close</button>
+          <button type="button" className="btn" onClick={onClose}>ปิด</button>
           <button type="button" className="btn btn-primary" onClick={link} disabled={busy || !selectedProjectId}>
-            {busy ? 'Linking…' : 'Link'}
+            {busy ? 'กำลังเชื่อม…' : 'เชื่อม'}
           </button>
         </div>
       </div>
@@ -598,7 +599,7 @@ function SmartChecklistRow({ label, value }) {
     return (
       <span className="inline-flex items-center gap-1 text-[10px] text-muted">
         <span aria-hidden>—</span>
-        {label} <span className="text-muted">(self-assessed)</span>
+        {label} <span className="text-muted">(ประเมินเอง)</span>
       </span>
     )
   }
@@ -681,67 +682,67 @@ export function KeyResultModal({ open, onClose, goal, keyResult, onSaved }) {
   }
 
   return (
-    <A11yModal open={open} onClose={onClose} title={keyResult ? `Edit ${keyResult.code}` : `New Key Result · ${goal.code}`}>
+    <A11yModal open={open} onClose={onClose} title={keyResult ? `แก้ไข ${keyResult.code}` : `ตัวชี้วัดผลลัพธ์ใหม่ · ${goal.code}`}>
       <form onSubmit={submit}>
-        <Field label="Title">
+        <Field label="ชื่อตัวชี้วัดผลลัพธ์">
           <input className="input" value={form.title} onChange={(e) => set('title', e.target.value)} required />
         </Field>
         <div className="grid grid-cols-2 gap-3 max-md:grid-cols-1">
-          <Field label="Metric">
-            <input className="input" value={form.metric} placeholder="e.g. Closed-won deals" onChange={(e) => set('metric', e.target.value)} required />
+          <Field label="สิ่งที่วัด">
+            <input className="input" value={form.metric} placeholder="เช่น ดีลที่ปิดการขายได้" onChange={(e) => set('metric', e.target.value)} required />
           </Field>
-          <Field label="Unit">
-            <input className="input" value={form.unit} placeholder="e.g. deals" onChange={(e) => set('unit', e.target.value)} required />
+          <Field label="หน่วย">
+            <input className="input" value={form.unit} placeholder="เช่น ดีล" onChange={(e) => set('unit', e.target.value)} required />
           </Field>
         </div>
         <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
-          <Field label="Baseline">
+          <Field label="ค่าเริ่มต้น">
             <input className="input" type="number" step="any" value={form.baseline} onChange={(e) => set('baseline', e.target.value)} required />
           </Field>
-          <Field label="Target">
+          <Field label="ค่าเป้าหมาย">
             <input className="input" type="number" step="any" value={form.target} onChange={(e) => set('target', e.target.value)} required />
           </Field>
-          <Field label="Direction">
+          <Field label="ทิศทาง">
             <select className="input" value={form.direction} onChange={(e) => set('direction', e.target.value)}>
               {KEY_RESULT_DIRECTIONS.map((d) => (
-                <option key={d} value={d}>{d === 'UP' ? 'UP — higher is better' : 'DOWN — lower is better'}</option>
+                <option key={d} value={d}>{d === 'UP' ? 'ขึ้น — ยิ่งมากยิ่งดี' : 'ลง — ยิ่งน้อยยิ่งดี'}</option>
               ))}
             </select>
           </Field>
         </div>
         <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
-          <Field label="Due date">
+          <Field label="วันครบกำหนด">
             <input className="input" type="date" value={form.dueAt} onChange={(e) => set('dueAt', e.target.value)} />
           </Field>
-          <Field label="Confidence (1–5)">
+          <Field label="ความมั่นใจ (1–5)">
             <input className="input" type="number" min="1" max="5" value={form.confidence} onChange={(e) => set('confidence', e.target.value)} />
           </Field>
           {keyResult && (
-            <Field label="Status">
+            <Field label="สถานะ">
               <select className="input" value={form.status} onChange={(e) => set('status', e.target.value)}>
-                {KEY_RESULT_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+                {KEY_RESULT_STATUSES.map((s) => <option key={s} value={s}>{statusLabelTh(s)}</option>)}
               </select>
             </Field>
           )}
         </div>
 
         <div className="mb-3 mt-1 rounded-xl border border-[var(--border)] p-2.5">
-          <p className="mb-1.5 text-[10px] font-bold text-muted">SMART checklist (FR-271)</p>
+          <p className="mb-1.5 text-[10px] font-bold text-muted">เช็กลิสต์ SMART (FR-271)</p>
           <div className="flex flex-wrap gap-x-4 gap-y-1">
-            <SmartChecklistRow label="Specific" value={checklist.specific} />
-            <SmartChecklistRow label="Measurable" value={checklist.measurable} />
-            <SmartChecklistRow label="Achievable" value={checklist.achievable} />
-            <SmartChecklistRow label="Relevant" value={checklist.relevant} />
-            <SmartChecklistRow label="Time-bound" value={checklist.timeBound} />
+            <SmartChecklistRow label="เฉพาะเจาะจง" value={checklist.specific} />
+            <SmartChecklistRow label="วัดผลได้" value={checklist.measurable} />
+            <SmartChecklistRow label="ทำได้จริง" value={checklist.achievable} />
+            <SmartChecklistRow label="เกี่ยวข้องกับเป้าหมาย" value={checklist.relevant} />
+            <SmartChecklistRow label="มีกรอบเวลา" value={checklist.timeBound} />
           </div>
-          {!form.dueAt && <p className="mt-2 text-xs text-muted">Due date is optional; Time-bound remains unchecked without one.</p>}
-          {!checklist.specific && form.title.trim() && <p className="mt-2 text-xs text-muted">Use a title distinct from the Goal for a more specific result.</p>}
+          {!form.dueAt && <p className="mt-2 text-xs text-muted">วันครบกำหนดไม่บังคับ แต่ถ้าไม่ใส่ ข้อ “มีกรอบเวลา” จะไม่ถูกติ๊ก</p>}
+          {!checklist.specific && form.title.trim() && <p className="mt-2 text-xs text-muted">ตั้งชื่อให้ต่างจากเป้าหมายเพื่อให้เฉพาะเจาะจงขึ้น</p>}
         </div>
 
         <FormError message={error} />
         <div className="flex justify-end gap-2">
-          <button type="button" className="btn" onClick={onClose}>Cancel</button>
-          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
+          <button type="button" className="btn" onClick={onClose}>ยกเลิก</button>
+          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'กำลังบันทึก…' : 'บันทึก'}</button>
         </div>
       </form>
     </A11yModal>
@@ -787,27 +788,27 @@ export function CheckInModal({ open, onClose, keyResult, onSaved }) {
   }
 
   return (
-    <A11yModal open={open} onClose={onClose} title={`Check in · ${keyResult.code}`}>
+    <A11yModal open={open} onClose={onClose} title={`อัปเดตผล · ${keyResult.code}`}>
       <form onSubmit={submit}>
         <p className="mb-2 text-[11px] text-muted">
-          {keyResult.title} — baseline {keyResult.baseline} {keyResult.unit}, target {keyResult.target} {keyResult.unit}
+          {keyResult.title} — ค่าเริ่มต้น {keyResult.baseline} {keyResult.unit} เป้าหมาย {keyResult.target} {keyResult.unit}
         </p>
         <div className="grid grid-cols-2 gap-3 max-md:grid-cols-1">
-          <Field label={`Current value (${keyResult.unit})`}>
+          <Field label={`ค่าปัจจุบัน (${keyResult.unit})`}>
             <input className="input" type="number" step="any" value={value} onChange={(e) => setValue(e.target.value)} required />
           </Field>
-          <Field label="Confidence (1–5)">
+          <Field label="ความมั่นใจ (1–5)">
             <input className="input" type="number" min="1" max="5" value={confidence} onChange={(e) => setConfidence(e.target.value)} required />
           </Field>
         </div>
-        <Field label="Note">
+        <Field label="หมายเหตุ">
           <textarea className="input" rows={2} value={note} onChange={(e) => setNote(e.target.value)} />
         </Field>
-        <FormInfo message={`New progress: ${previewProgress}%`} />
+        <FormInfo message={`ความคืบหน้าใหม่: ${previewProgress}%`} />
         <FormError message={error} />
         <div className="flex justify-end gap-2">
-          <button type="button" className="btn" onClick={onClose}>Cancel</button>
-          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Check in'}</button>
+          <button type="button" className="btn" onClick={onClose}>ยกเลิก</button>
+          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'กำลังบันทึก…' : 'อัปเดตผล'}</button>
         </div>
       </form>
     </A11yModal>

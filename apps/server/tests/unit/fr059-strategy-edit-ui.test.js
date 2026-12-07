@@ -68,22 +68,23 @@ describe('FR-059 Business Strategy editing UI', () => {
   })
 
   describe('Horizon form validation (RoadmapModal)', () => {
-    it('rejects a horizon count outside 2-3 with the exact server wording, before any request is sent', () => {
-      expect(modals).toContain("if (rows.length < 2 || rows.length > 3) return 'Business roadmap must have 2 or 3 horizons'")
-      expect(modals).toContain("setError('Business roadmap must have 2 or 3 horizons')")
+    it('rejects a horizon count outside 2-3 with Thai owner-facing wording, before any request is sent', () => {
+      expect(modals).toContain("if (rows.length < 2 || rows.length > 3) return 'แผนธุรกิจต้องมี 2 หรือ 3 ช่วงเวลา'")
+      expect(modals).toContain("setError('แผนธุรกิจต้องมี 2 หรือ 3 ช่วงเวลา')")
     })
 
-    it('rejects a duplicate horizon key client-side with the exact server wording', () => {
-      expect(modals).toContain('if (keys.has(key)) return `Duplicate horizon key "${key}"`')
+    it('rejects a duplicate horizon key client-side with Thai owner-facing wording', () => {
+      expect(modals).toContain('if (keys.has(key)) return `รหัสช่วงเวลา "${key}" ซ้ำกัน`')
     })
 
     it('never exposes a raw "position" input — no form field can set a duplicate position', () => {
       expect(modals).not.toMatch(/label="Position"/)
+      expect(modals).not.toMatch(/label="ลำดับ"/)
     })
 
-    it('blocks removing a horizon that still has goals attached, with the exact server wording', () => {
+    it('blocks removing a horizon that still has goals attached, with Thai owner-facing wording', () => {
       expect(modals).toContain(
-        'setError(`Cannot remove horizon "${row.key}" — it still has ${row.goalCount} goal(s) attached. Move or update those goals first.`)'
+        'setError(`ลบช่วงเวลา "${row.key}" ไม่ได้ เพราะยังมี ${row.goalCount} เป้าหมายผูกอยู่ ย้ายหรือแก้เป้าหมายเหล่านั้นก่อน`)'
       )
     })
 
@@ -169,9 +170,9 @@ describe('FR-059 Business Strategy editing UI', () => {
   describe('Goal form validation (GoalModal)', () => {
     it('requires horizonId before submit and never offers a no-horizon option', () => {
       expect(modals).toContain("if (!form.horizonId) {")
-      expect(modals).toContain("setError('Choose a horizon for this Goal')")
+      expect(modals).toContain("setError('เลือกช่วงเวลาให้เป้าหมายนี้')")
       // The <select> for horizon renders only real horizons — no empty/placeholder option.
-      const selectBlock = modals.slice(modals.indexOf('label="Horizon"'), modals.indexOf('label="Horizon"') + 300)
+      const selectBlock = modals.slice(modals.indexOf('label="ช่วงเวลา"'), modals.indexOf('label="ช่วงเวลา"') + 300)
       expect(selectBlock).not.toMatch(/<option value=""/)
       expect(selectBlock).toContain('horizons.map((h) => <option key={h.id} value={h.id}>{h.label}</option>)')
     })
@@ -194,7 +195,7 @@ describe('FR-059 Business Strategy editing UI', () => {
       // longer silently degrade this branch to a generic red error.
       expect(modals).toContain('err.status === 409')
       expect(modals).not.toContain('/already linked/i.test(err.message)')
-      expect(modals).toContain("setInfo('This Project is already linked to the Goal.')")
+      expect(modals).toContain("setInfo('โปรเจกต์นี้เชื่อมกับเป้าหมายแล้ว')")
       // Still reloads the strategy read model on the 409 path — the UI recovers, it does not just swallow the error.
       const linkFn = modals.slice(modals.indexOf('const link = async'), modals.indexOf('const unlink = async'))
       expect(linkFn).toContain('onSaved?.()')
