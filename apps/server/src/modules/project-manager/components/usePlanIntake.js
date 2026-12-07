@@ -57,10 +57,10 @@ export function requestPlanCommit(plan, target, { request = api } = {}) {
  */
 export function readDryRun(result) {
   if (!result || typeof result !== 'object') {
-    return { dryRun: null, errors: ['Dry run returned no result'] }
+    return { dryRun: null, errors: ['การทดลองนำเข้า (dry run) ไม่ส่งผลลัพธ์กลับมา'] }
   }
   if (!result.valid && !result.preview) {
-    return { dryRun: null, errors: result.errors?.length ? result.errors : ['Dry run failed'] }
+    return { dryRun: null, errors: result.errors?.length ? result.errors : ['การทดลองนำเข้า (dry run) ไม่สำเร็จ'] }
   }
   return { dryRun: result, errors: result.valid ? null : result.errors || [] }
 }
@@ -113,13 +113,13 @@ export function createPlanIntake({ request = api, onChange = () => {} } = {}) {
     /** Commit exactly the previewed envelope. Refuses without a valid preview. */
     async confirm() {
       if (!canConfirmPlan(state.dryRun) || !state.plan) {
-        return set({ errors: ['Run a dry run first — nothing is imported without a preview'] })
+        return set({ errors: ['ทดลองนำเข้า (dry run) ก่อน — ระบบจะไม่นำเข้าหากยังไม่มีพรีวิว'] })
       }
       set({ busy: true, errors: null })
       try {
         const result = await requestPlanCommit(state.plan, state.target, { request })
         if (result?.committed) return set({ committed: result, dryRun: null, busy: false })
-        return set({ errors: result?.errors?.length ? result.errors : ['Import was refused'], busy: false })
+        return set({ errors: result?.errors?.length ? result.errors : ['ระบบปฏิเสธการนำเข้า'], busy: false })
       } catch (err) {
         return set({ errors: [err?.message || String(err)], busy: false })
       }

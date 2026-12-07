@@ -9,11 +9,13 @@ import { FileText, RefreshCw, Search, UploadCloud } from 'lucide-react'
 import { Card, EmptyState, ErrorState, Field, PageHeader, SectionTitle, StatusPill } from '@/components/ui'
 import { useScope } from '@/context/ScopeContext'
 import { api, LoadingCard } from '@/modules/project-manager/components/useApi'
+import { knowledgeStatusLabelTh, fileStorageKindLabelTh } from '@/lib/presentation/knowledge-labels-th'
 
 const SOURCE_STATUSES = ['QUEUED', 'RUNNING', 'PUBLISHED', 'FAILED', 'SUPERSEDED', 'WITHDRAWN']
-const TABS = [['sources', 'Sources'], ['runs', 'Processing runs'], ['corpora', 'Corpus generations'], ['query', 'Search knowledge']]
+const TABS = [['sources', 'ต้นทางความรู้'], ['runs', 'งานประมวลผล'], ['corpora', 'รุ่นของคลังความรู้'], ['query', 'ค้นหาความรู้']]
 const enc = encodeURIComponent
-const date = (value) => value ? new Date(value).toLocaleString() : 'Not reported'
+const date = (value) => value ? new Date(value).toLocaleString('th-TH') : 'ไม่มีข้อมูล'
+const KStatus = ({ status }) => <StatusPill {...{ status, label: knowledgeStatusLabelTh(status) }} />
 const scopeQuery = (businessId, projectId) => `businessId=${enc(businessId)}${projectId ? `&projectId=${enc(projectId)}` : ''}`
 
 // A response belongs to its exact path. Cleanup and request sequencing reject
@@ -49,7 +51,7 @@ function useRead(path) {
 
 function ReadError({ error, retry }) {
   if (!error) return null
-  const title = error.status === 403 ? 'Access denied' : error.status === 503 ? 'Runtime unavailable' : 'Could not load knowledge'
+  const title = error.status === 403 ? 'ไม่มีสิทธิ์เข้าถึง' : error.status === 503 ? 'ระบบประมวลผลยังไม่พร้อมใช้งาน' : 'โหลดข้อมูลความรู้ไม่สำเร็จ'
   return <ErrorState title={title} detail={error.message} retry={retry} />
 }
 
@@ -59,21 +61,21 @@ function Pages({ resource, empty, children }) {
     {children}
     {resource.loading && <LoadingCard />}
     <ReadError error={resource.error} retry={resource.retry} />
-    {!resource.loading && !resource.error && resource.data && !items.length && <EmptyState title={empty} hint="No matching records were returned for this authorized scope." />}
+    {!resource.loading && !resource.error && resource.data && !items.length && <EmptyState title={empty} hint="ไม่พบรายการที่ตรงกันในขอบเขตที่คุณมีสิทธิ์" />}
     {resource.data && <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-      <span>{items.length} loaded{!resource.data.hasMore && !resource.error && !resource.loading ? ' · All matching records loaded' : ''}</span>
-      {resource.data.hasMore && <button type="button" className="btn" disabled={resource.loading} onClick={resource.more}>Load more</button>}
+      <span>โหลดแล้ว {items.length} รายการ{!resource.data.hasMore && !resource.error && !resource.loading ? ' · โหลดครบทุกรายการที่ตรงกันแล้ว' : ''}</span>
+      {resource.data.hasMore && <button type="button" className="btn" disabled={resource.loading} onClick={resource.more}>โหลดเพิ่ม</button>}
     </div>}
   </div>
 }
 
 function Refresh({ onClick, disabled }) {
-  return <button type="button" className="btn inline-flex items-center gap-1" onClick={onClick} disabled={disabled}><RefreshCw size={14} /> Refresh</button>
+  return <button type="button" className="btn inline-flex items-center gap-1" onClick={onClick} disabled={disabled}><RefreshCw size={14} /> รีเฟรช</button>
 }
 
 function Metadata({ values }) {
   return <dl className="grid gap-x-4 gap-y-2 text-xs sm:grid-cols-[auto_1fr]">
-    {Object.entries(values).map(([label, value]) => <div className="contents" key={label}><dt className="text-muted">{label}</dt><dd className="min-w-0 break-all">{value ?? 'Not reported'}</dd></div>)}
+    {Object.entries(values).map(([label, value]) => <div className="contents" key={label}><dt className="text-muted">{label}</dt><dd className="min-w-0 break-all">{value ?? 'ไม่มีข้อมูล'}</dd></div>)}
   </dl>
 }
 
@@ -81,21 +83,21 @@ function RunDetail({ executionRunId, onClose }) {
   const resource = useRead(`/api/knowledge/console/runs/${enc(executionRunId)}`)
   const data = resource.data
   return <Card className="space-y-4" data-testid="console-run-detail">
-    <div className="flex flex-wrap items-center justify-between gap-2"><SectionTitle>Run evidence</SectionTitle><div className="flex gap-2"><Refresh onClick={resource.reload} disabled={resource.loading} /><button className="btn" type="button" onClick={onClose}>Close run</button></div></div>
+    <div className="flex flex-wrap items-center justify-between gap-2"><SectionTitle>หลักฐานของงานประมวลผล</SectionTitle><div className="flex gap-2"><Refresh onClick={resource.reload} disabled={resource.loading} /><button className="btn" type="button" onClick={onClose}>ปิดงานประมวลผล</button></div></div>
     {resource.loading && <LoadingCard />}
     <ReadError error={resource.error} retry={resource.retry} />
     {data && <>
-      <Metadata values={{ 'Execution run': data.run.executionRunId, Pipeline: data.run.dataPipelineDefinitionId, Status: data.run.status, 'Created at': date(data.run.createdAt), 'Last heartbeat': date(data.freshness?.lastHeartbeatAt) }} />
-      {data.freshness?.stale && <p role="status" className="text-xs text-[var(--warning)]">Evidence is stale. {data.freshness.reason}</p>}
-      <SectionTitle caption="Every reported attempt is shown. Missing evidence does not prove completion.">Stages and attempts</SectionTitle>
-      {!data.steps?.length && <p className="text-xs text-muted">Stage evidence unavailable.</p>}
+      <Metadata values={{ 'รหัสงานประมวลผล': data.run.executionRunId, 'เส้นทางข้อมูล (Pipeline)': data.run.dataPipelineDefinitionId, 'สถานะ': knowledgeStatusLabelTh(data.run.status), 'สร้างเมื่อ': date(data.run.createdAt), 'สัญญาณล่าสุด': date(data.freshness?.lastHeartbeatAt) }} />
+      {data.freshness?.stale && <p role="status" className="text-xs text-[var(--warning)]">หลักฐานล้าสมัยแล้ว {data.freshness.reason}</p>}
+      <SectionTitle caption="แสดงทุกครั้งที่ระบบรายงานไว้ การไม่มีหลักฐานไม่ได้แปลว่างานเสร็จแล้ว">ขั้นตอนและจำนวนครั้งที่ลอง</SectionTitle>
+      {!data.steps?.length && <p className="text-xs text-muted">ไม่มีหลักฐานของขั้นตอน</p>}
       {data.steps?.map((step) => <div key={`${step.executionStepId}:${step.attemptId}`} className="rounded-lg border border-[var(--border)] p-3">
-        <div className="mb-2 flex flex-wrap items-center gap-2"><strong className="text-xs">{step.label || step.pipelineStageId}</strong><StatusPill status={step.status} /></div>
-        <Metadata values={{ Stage: step.pipelineStageId, Attempt: step.attemptId, 'Started at': date(step.startedAt), 'Finished at': date(step.finishedAt), 'Input hash': step.inputHash, 'Output hash': step.outputHash, 'Failure code': step.failureCode }} />
+        <div className="mb-2 flex flex-wrap items-center gap-2"><strong className="text-xs">{step.label || step.pipelineStageId}</strong><KStatus status={step.status} /></div>
+        <Metadata values={{ 'ขั้นตอน (Stage)': step.pipelineStageId, 'ครั้งที่ลอง': step.attemptId, 'เริ่มเมื่อ': date(step.startedAt), 'เสร็จเมื่อ': date(step.finishedAt), 'แฮชข้อมูลเข้า': step.inputHash, 'แฮชข้อมูลออก': step.outputHash, 'รหัสความล้มเหลว': step.failureCode }} />
       </div>)}
-      <SectionTitle>Gate and publication evidence</SectionTitle>
-      {data.gates?.length ? <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-all text-xs">{JSON.stringify(data.gates, null, 2)}</pre> : <p className="text-xs text-muted">No gate evidence reported.</p>}
-      {data.publication ? <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-all text-xs">{JSON.stringify(data.publication, null, 2)}</pre> : <p className="text-xs text-muted">Verified publication not reported.</p>}
+      <SectionTitle>หลักฐานด่านตรวจและการเผยแพร่</SectionTitle>
+      {data.gates?.length ? <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-all text-xs">{JSON.stringify(data.gates, null, 2)}</pre> : <p className="text-xs text-muted">ยังไม่มีหลักฐานด่านตรวจ</p>}
+      {data.publication ? <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-all text-xs">{JSON.stringify(data.publication, null, 2)}</pre> : <p className="text-xs text-muted">ยังไม่มีรายงานการเผยแพร่ที่ตรวจสอบแล้ว</p>}
     </>}
   </Card>
 }
@@ -103,12 +105,12 @@ function RunDetail({ executionRunId, onClose }) {
 function SourceDetail({ sourceId, onClose, onRun }) {
   const resource = useRead(`/api/knowledge/sources/${enc(sourceId)}?limit=25`)
   return <Card data-testid="console-source-detail">
-    <div className="flex items-start justify-between gap-2"><SectionTitle caption={sourceId}>{resource.data?.source?.title || 'Source history'}</SectionTitle><button type="button" className="btn" onClick={onClose}>Close source</button></div>
-    <Pages resource={resource} empty="No retained source versions">
+    <div className="flex items-start justify-between gap-2"><SectionTitle caption={sourceId}>{resource.data?.source?.title || 'ประวัติของต้นทาง'}</SectionTitle><button type="button" className="btn" onClick={onClose}>ปิดต้นทาง</button></div>
+    <Pages resource={resource} empty="ไม่มีรุ่นของต้นทางที่เก็บไว้">
       {resource.data?.items?.map((version) => <div key={version.id} className="space-y-2 rounded-lg border border-[var(--border)] p-3">
-        <div className="flex flex-wrap items-center gap-2"><strong className="text-xs">Source version {version.sourceVersion}</strong><StatusPill status={version.status} /></div>
-        <Metadata values={{ 'Admission ID': version.id, Revision: version.revision, Snapshot: version.snapshotId, 'Raw artifact': version.rawArtifactId, 'Parsed artifact': version.parsedArtifactId, 'Created at': date(version.createdAt) }} />
-        {version.executionRunId ? <button className="btn text-xs" type="button" onClick={() => onRun(version.executionRunId)}>Open run {version.executionRunId}</button> : <p className="text-xs text-muted">Execution run not bound yet.</p>}
+        <div className="flex flex-wrap items-center gap-2"><strong className="text-xs">รุ่นของต้นทาง {version.sourceVersion}</strong><KStatus status={version.status} /></div>
+        <Metadata values={{ 'รหัสการรับเข้า': version.id, 'รอบแก้ไข': version.revision, 'สแนปช็อต': version.snapshotId, 'ไฟล์ต้นฉบับ': version.rawArtifactId, 'ไฟล์ที่แยกข้อความแล้ว': version.parsedArtifactId, 'สร้างเมื่อ': date(version.createdAt) }} />
+        {version.executionRunId ? <button className="btn text-xs" type="button" onClick={() => onRun(version.executionRunId)}>เปิดงานประมวลผล {version.executionRunId}</button> : <p className="text-xs text-muted">ยังไม่ได้ผูกกับงานประมวลผล</p>}
       </div>)}
     </Pages>
   </Card>
@@ -139,7 +141,7 @@ function Admission({ businessId, projectId, kind, onClose, onSaved }) {
     setError(null)
     const asset = assets.find((item) => item.id === fileId)
     try {
-      if (kind === 'FILE' && !asset) throw new Error('Choose a supported registered file')
+      if (kind === 'FILE' && !asset) throw new Error('เลือกไฟล์ที่ลงทะเบียนไว้และระบบรองรับ')
       const source = kind === 'FILE' ? { kind, fileAssetId: asset.id } : { kind, sourceKey: sourceKey.trim(), version: version.trim(), title: title.trim() || undefined, content }
       const result = await api('/api/knowledge/ingestions', { method: 'POST', body: {
         businessId, projectId: projectId || null,
@@ -150,20 +152,20 @@ function Admission({ businessId, projectId, kind, onClose, onSaved }) {
     } catch (failure) { if (alive.current) setError(failure) } finally { if (alive.current) setBusy(false) }
   }
   return <Card data-testid="console-admission">
-    <SectionTitle caption={projectId ? `Project ${projectId}` : 'Business corpus'}>{kind === 'TEXT' ? 'Admit text or Markdown' : 'Admit a registered file'}</SectionTitle>
+    <SectionTitle caption={projectId ? `โปรเจกต์ ${projectId}` : 'คลังความรู้ของธุรกิจ'}>{kind === 'TEXT' ? 'เพิ่มข้อความหรือ Markdown' : 'เพิ่มไฟล์ที่ลงทะเบียนไว้'}</SectionTitle>
     <form onSubmit={submit} className="space-y-3">
       {kind === 'TEXT' ? <>
-        <div className="grid gap-3 sm:grid-cols-2"><Field label="Source key" hint="Reuse this key to add another version."><input className="input" maxLength={150} required value={sourceKey} onChange={(e) => setSourceKey(e.target.value)} /></Field><Field label="Source version"><input className="input" maxLength={30} required value={version} onChange={(e) => setVersion(e.target.value)} /></Field></div>
-        <Field label="Title"><input className="input" maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} /></Field>
-        <Field label="Text or Markdown"><textarea className="input min-h-40" required value={content} onChange={(e) => setContent(e.target.value)} /></Field>
+        <div className="grid gap-3 sm:grid-cols-2"><Field label="คีย์ต้นทาง (Source key)" hint="ใช้คีย์เดิมเพื่อเพิ่มรุ่นใหม่ของต้นทางเดียวกัน"><input className="input" maxLength={150} required value={sourceKey} onChange={(e) => setSourceKey(e.target.value)} /></Field><Field label="รุ่นของต้นทาง"><input className="input" maxLength={30} required value={version} onChange={(e) => setVersion(e.target.value)} /></Field></div>
+        <Field label="ชื่อเรื่อง"><input className="input" maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} /></Field>
+        <Field label="ข้อความหรือ Markdown"><textarea className="input min-h-40" required value={content} onChange={(e) => setContent(e.target.value)} /></Field>
       </> : <>
         {files.loading && <LoadingCard />}
         <ReadError error={files.error} retry={files.retry} />
-        {files.data && <Field label="Registered file" hint="Plain text and Markdown only. Content must be readable on the server; local Windows files require their original mount. An unavailable read is reported when admitted."><select className="input" required value={fileId} onChange={(e) => setFileId(e.target.value)}><option value="">Choose a file</option>{assets.map((asset) => <option key={asset.id} value={asset.id}>{asset.name} · {asset.storageKind}</option>)}</select></Field>}
-        {files.data && !assets.length && <p className="text-xs text-muted">No supported registered files in this scope. Register a text or Markdown file in Files first.</p>}
+        {files.data && <Field label="ไฟล์ที่ลงทะเบียนไว้" hint="รองรับเฉพาะข้อความธรรมดาและ Markdown เซิร์ฟเวอร์ต้องอ่านเนื้อหาได้ ไฟล์ Windows ในเครื่องต้องใช้ที่เชื่อมต่อเดิม หากอ่านไม่ได้ ระบบจะแจ้งเมื่อเพิ่มเข้าคลัง"><select className="input" required value={fileId} onChange={(e) => setFileId(e.target.value)}><option value="">เลือกไฟล์</option>{assets.map((asset) => <option key={asset.id} value={asset.id}>{asset.name} · {fileStorageKindLabelTh(asset.storageKind)}</option>)}</select></Field>}
+        {files.data && !assets.length && <p className="text-xs text-muted">ไม่มีไฟล์ที่ระบบรองรับในขอบเขตนี้ ให้ลงทะเบียนไฟล์ข้อความหรือ Markdown ในหน้าไฟล์ก่อน</p>}
       </>}
       <ReadError error={error} />
-      <div className="flex flex-wrap justify-end gap-2"><button type="button" className="btn" onClick={onClose}>Cancel</button><button type="submit" className="btn btn-primary" disabled={busy || (kind === 'FILE' && !fileId)}>{busy ? 'Queueing…' : 'Queue admission'}</button></div>
+      <div className="flex flex-wrap justify-end gap-2"><button type="button" className="btn" onClick={onClose}>ยกเลิก</button><button type="submit" className="btn btn-primary" disabled={busy || (kind === 'FILE' && !fileId)}>{busy ? 'กำลังเข้าคิว…' : 'เข้าคิวเพิ่มเข้าคลัง'}</button></div>
     </form>
   </Card>
 }
@@ -177,20 +179,20 @@ function Sources({ businessId, projectId, projectName, onRun }) {
   const resource = useRead(`/api/knowledge/sources?${scopeQuery(businessId, projectId)}&limit=25${filters.q ? `&q=${enc(filters.q)}` : ''}${filters.status ? `&status=${enc(filters.status)}` : ''}`)
   const capabilities = resource.data?.capabilities
   return <section className="space-y-4" data-testid="console-sources">
-    <div className="flex flex-wrap gap-2"><button className="btn btn-primary inline-flex items-center gap-1" type="button" disabled={!capabilities?.admit} onClick={() => setAdmitting('TEXT')}><UploadCloud size={14} /> Add text</button><button className="btn inline-flex items-center gap-1" type="button" disabled={!capabilities?.admit} onClick={() => setAdmitting('FILE')}><FileText size={14} /> Select registered file</button><Refresh onClick={resource.reload} disabled={resource.loading} /></div>
-    {capabilities && !capabilities.admit && <p role="status" className="text-xs text-muted">Admission unavailable. {capabilities.reason}</p>}
+    <div className="flex flex-wrap gap-2"><button className="btn btn-primary inline-flex items-center gap-1" type="button" disabled={!capabilities?.admit} onClick={() => setAdmitting('TEXT')}><UploadCloud size={14} /> เพิ่มข้อความ</button><button className="btn inline-flex items-center gap-1" type="button" disabled={!capabilities?.admit} onClick={() => setAdmitting('FILE')}><FileText size={14} /> เลือกไฟล์ที่ลงทะเบียนไว้</button><Refresh onClick={resource.reload} disabled={resource.loading} /></div>
+    {capabilities && !capabilities.admit && <p role="status" className="text-xs text-muted">ยังเพิ่มเข้าคลังไม่ได้ {capabilities.reason}</p>}
     {admitting && <Admission key={admitting} businessId={businessId} projectId={projectId} kind={admitting} onClose={() => setAdmitting(null)} onSaved={(result) => { setAdmitting(null); setReceipt(result); resource.reload() }} />}
-    {receipt && <Card role="status" aria-label="Admission receipt"><p className="text-xs">Admission accepted. Processing and publication are tracked separately.</p><Metadata values={{ 'Admission ID': receipt.ingestion?.id || receipt.id, Status: receipt.ingestion?.status || receipt.status }} /></Card>}
+    {receipt && <Card role="status" aria-label="ใบรับการเพิ่มเข้าคลัง"><p className="text-xs">รับเข้าคลังแล้ว การประมวลผลและการเผยแพร่จะติดตามแยกกัน</p><Metadata values={{ 'รหัสการรับเข้า': receipt.ingestion?.id || receipt.id, 'สถานะ': knowledgeStatusLabelTh(receipt.ingestion?.status || receipt.status) }} /></Card>}
     <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); setSelected(null); setFilters((current) => ({ ...current, q: search.trim() })) }}>
-      <Field label="Find source title"><input className="input" maxLength={200} value={search} onChange={(e) => setSearch(e.target.value)} /></Field>
-      <Field label="Admission status"><select className="input" value={filters.status} onChange={(e) => { setSelected(null); setFilters((current) => ({ ...current, status: e.target.value })) }}><option value="">All statuses</option>{SOURCE_STATUSES.map((status) => <option key={status}>{status}</option>)}</select></Field>
-      <button type="submit" className="btn mb-3">Filter sources</button>
+      <Field label="ค้นหาชื่อต้นทาง"><input className="input" maxLength={200} value={search} onChange={(e) => setSearch(e.target.value)} /></Field>
+      <Field label="สถานะการรับเข้า"><select className="input" value={filters.status} onChange={(e) => { setSelected(null); setFilters((current) => ({ ...current, status: e.target.value })) }}><option value="">ทุกสถานะ</option>{SOURCE_STATUSES.map((status) => <option key={status} value={status}>{knowledgeStatusLabelTh(status)}</option>)}</select></Field>
+      <button type="submit" className="btn mb-3">กรองต้นทาง</button>
     </form>
     {selected && <SourceDetail key={selected} sourceId={selected} onClose={() => setSelected(null)} onRun={onRun} />}
-    <Pages resource={resource} empty="No knowledge sources">
+    <Pages resource={resource} empty="ยังไม่มีต้นทางความรู้">
       {resource.data?.items?.map((source) => <Card key={source.id} data-testid={`console-source-${source.id}`}>
-        <div className="flex flex-wrap items-center justify-between gap-2"><button className="text-left text-sm font-bold text-[var(--brand-dark)] break-words" type="button" onClick={() => setSelected(source.id)}>{source.title || source.id}</button><StatusPill status={source.status} /></div>
-        <p className="mt-2 text-xs text-muted">{source.kind} · {projectName(source.projectId)} · Source version {source.sourceVersion || 'Not reported'} · {date(source.updatedAt || source.createdAt)}</p>
+        <div className="flex flex-wrap items-center justify-between gap-2"><button className="text-left text-sm font-bold text-[var(--brand-dark)] break-words" type="button" onClick={() => setSelected(source.id)}>{source.title || source.id}</button><KStatus status={source.status} /></div>
+        <p className="mt-2 text-xs text-muted">{source.kind} · {projectName(source.projectId)} · รุ่นของต้นทาง {source.sourceVersion || 'ไม่มีข้อมูล'} · {date(source.updatedAt || source.createdAt)}</p>
       </Card>)}
     </Pages>
   </section>
@@ -200,12 +202,12 @@ function Runs({ businessId, projectId, onRun }) {
   const [status, setStatus] = useState('')
   const resource = useRead(`/api/knowledge/console/runs?${scopeQuery(businessId, projectId)}&limit=25${status ? `&status=${enc(status)}` : ''}`)
   return <section className="space-y-3" data-testid="console-runs">
-    <div className="flex flex-wrap items-end justify-between gap-2"><Field label="Run status"><select className="input" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">All statuses</option>{['QUEUED', 'RUNNING', 'SUCCEEDED', 'FAILED', 'PARTIAL', 'ROLLED_BACK', 'CANCELLED'].map((value) => <option key={value}>{value}</option>)}</select></Field><Refresh onClick={resource.reload} disabled={resource.loading} /></div>
-    <Pages resource={resource} empty="No processing runs">
+    <div className="flex flex-wrap items-end justify-between gap-2"><Field label="สถานะงานประมวลผล"><select className="input" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">ทุกสถานะ</option>{['QUEUED', 'RUNNING', 'SUCCEEDED', 'FAILED', 'PARTIAL', 'ROLLED_BACK', 'CANCELLED'].map((value) => <option key={value} value={value}>{knowledgeStatusLabelTh(value)}</option>)}</select></Field><Refresh onClick={resource.reload} disabled={resource.loading} /></div>
+    <Pages resource={resource} empty="ยังไม่มีงานประมวลผล">
       {resource.data?.items?.map((run) => <Card key={run.executionRunId}>
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><strong className="text-xs">{run.dataPipelineDefinitionId}</strong><StatusPill status={run.status} /></div>
-        <button className="text-left text-xs text-[var(--brand-dark)] break-all" type="button" onClick={() => onRun(run.executionRunId)}>Open run {run.executionRunId}</button>
-        <p className="mt-2 text-xs text-muted">{date(run.createdAt)} · {run.admissionId ? `Admission ${run.admissionId}` : 'No linked knowledge admission'}</p>
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><strong className="text-xs">{run.dataPipelineDefinitionId}</strong><KStatus status={run.status} /></div>
+        <button className="text-left text-xs text-[var(--brand-dark)] break-all" type="button" onClick={() => onRun(run.executionRunId)}>เปิดงานประมวลผล {run.executionRunId}</button>
+        <p className="mt-2 text-xs text-muted">{date(run.createdAt)} · {run.admissionId ? `การรับเข้า ${run.admissionId}` : 'ไม่มีการรับเข้าความรู้ที่เชื่อมอยู่'}</p>
       </Card>)}
     </Pages>
   </section>
@@ -214,12 +216,12 @@ function Runs({ businessId, projectId, onRun }) {
 function Generations({ corpusId, onClose }) {
   const resource = useRead(`/api/knowledge/corpora/${enc(corpusId)}/generations?limit=25`)
   return <Card data-testid="console-generation-detail">
-    <div className="flex flex-wrap justify-between gap-2"><SectionTitle caption={corpusId}>Generation history</SectionTitle><button className="btn" type="button" onClick={onClose}>Close history</button></div>
-    <Pages resource={resource} empty="No published generations">
+    <div className="flex flex-wrap justify-between gap-2"><SectionTitle caption={corpusId}>ประวัติรุ่นของคลังความรู้</SectionTitle><button className="btn" type="button" onClick={onClose}>ปิดประวัติ</button></div>
+    <Pages resource={resource} empty="ยังไม่มีรุ่นที่เผยแพร่">
       {resource.data?.items?.map((generation) => <div key={generation.id} className="space-y-2 rounded-lg border border-[var(--border)] p-3">
-        <div className="flex flex-wrap gap-2 text-xs"><strong>Corpus generation {generation.number}</strong><StatusPill status={generation.published ? 'PUBLISHED' : 'HISTORICAL'} /><span>{date(generation.createdAt)}</span></div>
-        {generation.entries?.map((entry) => <p key={`${entry.sourceId}:${entry.snapshotId}`} className="break-all text-xs">{entry.title || entry.sourceId} · Source version {entry.sourceVersion} · Snapshot {entry.snapshotId}</p>)}
-        {!generation.entries?.length && <p className="text-xs text-muted">No visible source entries in this generation.</p>}
+        <div className="flex flex-wrap gap-2 text-xs"><strong>รุ่นของคลังความรู้ที่ {generation.number}</strong><KStatus status={generation.published ? 'PUBLISHED' : 'HISTORICAL'} /><span>{date(generation.createdAt)}</span></div>
+        {generation.entries?.map((entry) => <p key={`${entry.sourceId}:${entry.snapshotId}`} className="break-all text-xs">{entry.title || entry.sourceId} · รุ่นของต้นทาง {entry.sourceVersion} · สแนปช็อต {entry.snapshotId}</p>)}
+        {!generation.entries?.length && <p className="text-xs text-muted">ไม่มีต้นทางที่มองเห็นได้ในรุ่นนี้</p>}
       </div>)}
     </Pages>
   </Card>
@@ -231,11 +233,11 @@ function Corpora({ businessId, projectId, projectName }) {
   return <section className="space-y-3" data-testid="console-corpora">
     <Refresh onClick={resource.reload} disabled={resource.loading} />
     {selected && <Generations key={selected} corpusId={selected} onClose={() => setSelected(null)} />}
-    <Pages resource={resource} empty="No knowledge corpora">
+    <Pages resource={resource} empty="ยังไม่มีคลังความรู้">
       {resource.data?.items?.map((corpus) => <Card key={corpus.id}>
         <button type="button" className="text-left text-sm font-bold text-[var(--brand-dark)]" onClick={() => setSelected(corpus.id)}>{projectName(corpus.projectId)}</button>
-        <p className="mt-2 break-all text-xs text-muted">{corpus.id} · {corpus.generation > 0 ? `Published generation ${corpus.generation}` : 'No published generation'}</p>
-        <StatusPill status={corpus.status} />
+        <p className="mt-2 break-all text-xs text-muted">{corpus.id} · {corpus.generation > 0 ? `เผยแพร่รุ่นที่ ${corpus.generation}` : 'ยังไม่มีรุ่นที่เผยแพร่'}</p>
+        <KStatus status={corpus.status} />
       </Card>)}
     </Pages>
   </section>
@@ -247,15 +249,15 @@ function Artifact({ citationId, onClose }) {
   const resource = useRead(path)
   const data = resource.data
   return <Card className="space-y-3" data-testid="console-artifact">
-    <div className="flex flex-wrap items-center justify-between gap-2"><SectionTitle>Exact cited evidence</SectionTitle><button type="button" className="btn" onClick={onClose}>Close evidence</button></div>
-    <nav className="flex flex-wrap gap-2" aria-label="Evidence layers">{[['chunk', 'Cited chunk'], ['parsed', 'Parsed document'], ['raw', 'Original source']].map(([value, label]) => <button type="button" key={value} className={`btn ${kind === value ? 'btn-primary' : ''}`} aria-pressed={kind === value} onClick={() => setKind(value)}>{label}</button>)}</nav>
+    <div className="flex flex-wrap items-center justify-between gap-2"><SectionTitle>หลักฐานที่อ้างอิงตรงตามต้นฉบับ</SectionTitle><button type="button" className="btn" onClick={onClose}>ปิดหลักฐาน</button></div>
+    <nav className="flex flex-wrap gap-2" aria-label="ชั้นของหลักฐาน">{[['chunk', 'ข้อความที่อ้างอิง'], ['parsed', 'เอกสารที่แยกข้อความแล้ว'], ['raw', 'ต้นฉบับ']].map(([value, label]) => <button type="button" key={value} className={`btn ${kind === value ? 'btn-primary' : ''}`} aria-pressed={kind === value} onClick={() => setKind(value)}>{label}</button>)}</nav>
     {resource.loading && <LoadingCard />}
     <ReadError error={resource.error} retry={resource.retry} />
     {data && <>
-      <Metadata values={{ Title: data.title, 'Content hash': data.contentHash, 'Raw artifact': data.rawArtifactId, 'Parsed artifact': data.parsedArtifactId, Chunk: data.chunkId }} />
-      {data.truncated && <p role="status" className="text-xs text-[var(--warning)]">Preview truncated. Download the retained artifact to read all {data.bytes} bytes.</p>}
+      <Metadata values={{ 'ชื่อเรื่อง': data.title, 'แฮชเนื้อหา': data.contentHash, 'ไฟล์ต้นฉบับ': data.rawArtifactId, 'ไฟล์ที่แยกข้อความแล้ว': data.parsedArtifactId, 'ส่วนข้อความ (Chunk)': data.chunkId }} />
+      {data.truncated && <p role="status" className="text-xs text-[var(--warning)]">แสดงตัวอย่างบางส่วน ดาวน์โหลดไฟล์ที่เก็บไว้เพื่ออ่านครบทั้ง {data.bytes} ไบต์</p>}
       <pre className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-[var(--surface)] p-3 text-xs" data-testid="console-artifact-content">{data.content}</pre>
-      <a className="btn inline-flex" href={`${path}&download=true`}>Download {kind}</a>
+      <a className="btn inline-flex" href={`${path}&download=true`}>ดาวน์โหลด ({kind})</a>
     </>}
   </Card>
 }
@@ -283,20 +285,20 @@ function Query({ businessId, projectId, projectName }) {
     } catch (failure) { if (request === sequence.current) setError(failure) } finally { if (request === sequence.current) setBusy(false) }
   }
   return <section className="space-y-4" data-testid="console-query">
-    <Pages resource={corpora} empty="No corpus available for search" />
-    {capability && !capability.query && <p role="status" className="text-xs text-muted">Search unavailable. {capability.reason}</p>}
+    <Pages resource={corpora} empty="ยังไม่มีคลังความรู้ให้ค้นหา" />
+    {capability && !capability.query && <p role="status" className="text-xs text-muted">ยังค้นหาไม่ได้ {capability.reason}</p>}
     <form className="space-y-3" onSubmit={submit}>
-      <Field label="Search corpus" hint="Choose one corpus. Results identify the exact published generation used."><select className="input" required value={corpusId} onChange={(event) => { sequence.current += 1; setCorpusId(event.target.value); setResult(null); setCitation(null); setError(null); setBusy(false) }}><option value="">Choose a published corpus</option>{corpora.data?.items?.map((corpus) => <option key={corpus.id} value={corpus.id} disabled={!corpus.generation}>{projectName(corpus.projectId)} · Generation {corpus.generation}</option>)}</select></Field>
-      <Field label="Knowledge query"><input className="input" value={query} required onChange={(event) => setQuery(event.target.value)} placeholder="ค้นข้อความในคลังความรู้" /></Field>
-      <button className="btn btn-primary inline-flex items-center gap-1" type="submit" disabled={busy || !selected?.generation || !capability?.query}><Search size={14} />{busy ? 'Searching…' : 'Search'}</button>
+      <Field label="คลังความรู้ที่จะค้นหา" hint="เลือกหนึ่งคลัง ผลลัพธ์จะระบุรุ่นที่เผยแพร่ซึ่งใช้ค้นหา"><select className="input" required value={corpusId} onChange={(event) => { sequence.current += 1; setCorpusId(event.target.value); setResult(null); setCitation(null); setError(null); setBusy(false) }}><option value="">เลือกคลังความรู้ที่เผยแพร่แล้ว</option>{corpora.data?.items?.map((corpus) => <option key={corpus.id} value={corpus.id} disabled={!corpus.generation}>{projectName(corpus.projectId)} · รุ่นที่ {corpus.generation}</option>)}</select></Field>
+      <Field label="คำค้นหา"><input className="input" value={query} required onChange={(event) => setQuery(event.target.value)} placeholder="ค้นข้อความในคลังความรู้" /></Field>
+      <button className="btn btn-primary inline-flex items-center gap-1" type="submit" disabled={busy || !selected?.generation || !capability?.query}><Search size={14} />{busy ? 'กำลังค้นหา…' : 'ค้นหา'}</button>
     </form>
     <ReadError error={error} />
-    {result && <div className="space-y-3" aria-live="polite"><p className="text-xs">Results from corpus generation {result.corpusGeneration}</p>
+    {result && <div className="space-y-3" aria-live="polite"><p className="text-xs">ผลลัพธ์จากคลังความรู้รุ่นที่ {result.corpusGeneration}</p>
       {result.results?.length ? result.results.map((hit) => <Card key={hit.citationId || hit.chunkId}>
         <p className="whitespace-pre-wrap break-words text-sm">{hit.text}</p>
-        <p className="mt-2 break-all text-xs text-muted">Snapshot {hit.snapshotId} · Snapshot generation {hit.generation}</p>
-        {hit.citationId && <button className="btn mt-2" type="button" onClick={() => setCitation(hit.citationId)}>Open evidence</button>}
-      </Card>) : <EmptyState title="No knowledge matched" />}
+        <p className="mt-2 break-all text-xs text-muted">สแนปช็อต {hit.snapshotId} · รุ่นของสแนปช็อต {hit.generation}</p>
+        {hit.citationId && <button className="btn mt-2" type="button" onClick={() => setCitation(hit.citationId)}>เปิดหลักฐาน</button>}
+      </Card>) : <EmptyState title="ไม่พบความรู้ที่ตรงกัน" />}
     </div>}
     {citation && <Artifact key={citation} citationId={citation} onClose={() => setCitation(null)} />}
   </section>
@@ -306,7 +308,7 @@ function ConsoleBody({ businessId, projectId, projectName }) {
   const [tab, setTab] = useState('sources')
   const [runId, setRunId] = useState(null)
   return <div className="space-y-4">
-    <nav className="flex flex-wrap gap-2 border-b border-[var(--border)] pb-3" aria-label="Knowledge views">{TABS.map(([key, label]) => <button key={key} type="button" className={`btn ${tab === key ? 'btn-primary' : ''}`} aria-pressed={tab === key} onClick={() => { setTab(key); setRunId(null) }}>{label}</button>)}</nav>
+    <nav className="flex flex-wrap gap-2 border-b border-[var(--border)] pb-3" aria-label="มุมมองคลังความรู้">{TABS.map(([key, label]) => <button key={key} type="button" className={`btn ${tab === key ? 'btn-primary' : ''}`} aria-pressed={tab === key} onClick={() => { setTab(key); setRunId(null) }}>{label}</button>)}</nav>
     {runId && <RunDetail key={runId} executionRunId={runId} onClose={() => setRunId(null)} />}
     {tab === 'sources' && <Sources businessId={businessId} projectId={projectId} projectName={projectName} onRun={setRunId} />}
     {tab === 'runs' && <Runs businessId={businessId} projectId={projectId} onRun={setRunId} />}
@@ -317,10 +319,10 @@ function ConsoleBody({ businessId, projectId, projectName }) {
 
 function BusinessConsole({ businessId, projects, initialProjectId }) {
   const [projectId, setProjectId] = useState(initialProjectId || '')
-  const projectName = (id) => id ? (projects.find((project) => project.id === id)?.name || `Project ${id}`) : 'Business corpus'
+  const projectName = (id) => id ? (projects.find((project) => project.id === id)?.name || `โปรเจกต์ ${id}`) : 'คลังความรู้ของธุรกิจ'
   return <div className="space-y-4" data-testid="knowledge-console">
     <PageHeader eyebrow="ฐานความรู้" title="คลังความรู้" subtitle="ต้นทาง รุ่นเอกสาร งานประมวลผล และหลักฐานที่ค้นพบในคลังความรู้" />
-    <Field label="Project scope" hint="All authorized projects includes the Business corpus. Admission without a selected project belongs to the Business corpus."><select className="input max-w-lg" value={projectId} onChange={(event) => setProjectId(event.target.value)}><option value="">All authorized projects</option>{projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}</select></Field>
+    <Field label="ขอบเขตโปรเจกต์" hint="เลือกทุกโปรเจกต์ที่มีสิทธิ์ จะรวมคลังความรู้ของธุรกิจด้วย หากไม่เลือกโปรเจกต์ตอนเพิ่มเข้าคลัง จะถือเป็นของธุรกิจ"><select className="input max-w-lg" value={projectId} onChange={(event) => setProjectId(event.target.value)}><option value="">ทุกโปรเจกต์ที่มีสิทธิ์</option>{projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}</select></Field>
     <ConsoleBody key={`${businessId}:${projectId}`} businessId={businessId} projectId={projectId || null} projectName={projectName} />
   </div>
 }

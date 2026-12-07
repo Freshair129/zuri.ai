@@ -27,11 +27,11 @@ function uniqueSuffix() {
 }
 
 async function addExternalFile(page, url) {
-  await page.getByRole('button', { name: 'Add file' }).click()
-  const dialog = page.getByRole('dialog', { name: 'Add managed file' })
+  await page.getByRole('button', { name: 'เพิ่มไฟล์' }).click()
+  const dialog = page.getByRole('dialog', { name: 'เพิ่มไฟล์ในระบบ' })
   await expect(dialog).toBeVisible()
-  await dialog.getByLabel('HTTPS URL').fill(url)
-  await dialog.getByRole('button', { name: 'Save', exact: true }).click()
+  await dialog.getByLabel('ลิงก์ HTTPS').fill(url)
+  await dialog.getByRole('button', { name: 'บันทึก', exact: true }).click()
   await expect(dialog).not.toBeVisible()
 }
 
@@ -60,7 +60,7 @@ test.describe('FR-058 File Manager view switcher', () => {
     await addExternalFile(page, reportUrl)
     await addExternalFile(page, diagramUrl)
 
-    const switcher = page.getByRole('group', { name: 'File view' })
+    const switcher = page.getByRole('group', { name: 'มุมมองไฟล์' })
     await expect(switcher).toBeVisible()
     const gridButton = switcher.getByRole('button', { name: 'ตาราง' })
     const timelineButton = switcher.getByRole('button', { name: 'ไทม์ไลน์' })
@@ -92,7 +92,7 @@ test.describe('FR-058 File Manager view switcher', () => {
     // duplicate-adding retry of this very test) has added at Business scope.
     await byProjectButton.click()
     await expect(byProjectButton).toHaveAttribute('aria-pressed', 'true')
-    const noProjectHeading = page.getByText(/^No project · \d+$/)
+    const noProjectHeading = page.getByText(/^ไม่ระบุโปรเจกต์ · \d+$/)
     await expect(noProjectHeading).toBeVisible()
     const noProjectGroup = noProjectHeading.locator('xpath=..')
     await expect(noProjectGroup.getByText(reportName)).toBeVisible()
@@ -105,7 +105,7 @@ test.describe('FR-058 File Manager view switcher', () => {
     // by-project total is.
     await previewButton.click()
     await expect(previewButton).toHaveAttribute('aria-pressed', 'true')
-    const openLinkHrefs = await page.getByRole('link', { name: 'Open link' }).evaluateAll(
+    const openLinkHrefs = await page.getByRole('link', { name: 'เปิดลิงก์' }).evaluateAll(
       (links) => links.map((link) => link.getAttribute('href')),
     )
     expect(openLinkHrefs).toContain(reportUrl)
@@ -130,7 +130,7 @@ test.describe('FR-058 File Manager view switcher', () => {
     await page.goto(`/projects/${projectId}/files`)
     await addExternalFile(page, `https://example.test/fr058/${fileName}`)
 
-    const switcher = page.getByRole('group', { name: 'File view' })
+    const switcher = page.getByRole('group', { name: 'มุมมองไฟล์' })
     await expect(switcher).toBeVisible()
     await switcher.getByRole('button', { name: 'ตามโปรเจกต์' }).click()
     await expect(switcher.getByRole('button', { name: 'ตามโปรเจกต์' })).toHaveAttribute('aria-pressed', 'true')

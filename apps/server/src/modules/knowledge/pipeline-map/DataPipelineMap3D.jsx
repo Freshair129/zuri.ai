@@ -364,7 +364,7 @@ export default function DataPipelineMap3D({
           type="button"
           onClick={() => handleZoom(0.85)}
           className="p-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200"
-          title="Zoom In"
+          title="ซูมเข้า"
         >
           <ZoomIn className="w-3.5 h-3.5" />
         </button>
@@ -372,7 +372,7 @@ export default function DataPipelineMap3D({
           type="button"
           onClick={() => handleZoom(1.18)}
           className="p-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200"
-          title="Zoom Out"
+          title="ซูมออก"
         >
           <ZoomOut className="w-3.5 h-3.5" />
         </button>
@@ -381,7 +381,7 @@ export default function DataPipelineMap3D({
           type="button"
           onClick={handleReset}
           className="p-1.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-400 font-semibold"
-          title="Reset View"
+          title="รีเซ็ตมุมมอง"
         >
           <RotateCcw className="w-3.5 h-3.5" />
         </button>
@@ -389,7 +389,7 @@ export default function DataPipelineMap3D({
           type="button"
           onClick={() => setIsRotating((prev) => !prev)}
           className={`p-1.5 rounded ${isRotating ? 'bg-amber-600 text-white' : 'bg-slate-800 text-slate-300'}`}
-          title={isRotating ? 'Pause Rotation' : 'Auto Rotate'}
+          title={isRotating ? 'หยุดหมุน' : 'หมุนอัตโนมัติ'}
         >
           {isRotating ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
         </button>

@@ -114,7 +114,7 @@ describe('PlanImportPanel dry-run click handler', () => {
 
     const button = findElement(
       renderPanel(),
-      (element) => element.type === 'button' && element.props.children === 'Validate + dry run',
+      (element) => element.type === 'button' && element.props.children === 'ตรวจสอบและทดลองนำเข้า (dry run)',
     )
     const clickEvent = { type: 'click' }
     clickEvent.currentTarget = clickEvent
@@ -133,17 +133,17 @@ describe('PlanImportPanel dry-run click handler', () => {
     harness.api.mockResolvedValueOnce({ valid: true, preview: { inserts: [], updates: [], conflicts: [], dependencyCount: 0 }, workspace: { code: 'WS-1' } })
     const textarea = findElement(renderPanel(), (element) => element.type === 'textarea')
     textarea.props.onChange({ target: { value: JSON.stringify(plan) } })
-    const dryButton = findElement(renderPanel(), (element) => element.type === 'button' && element.props.children === 'Validate + dry run')
+    const dryButton = findElement(renderPanel(), (element) => element.type === 'button' && element.props.children === 'ตรวจสอบและทดลองนำเข้า (dry run)')
     await dryButton.props.onClick()
 
     harness.api.mockResolvedValueOnce({ committed: true, replay: true, projectId: 'project-replay', projectCode: 'PRJ-REPLAY-1' })
-    const commitButton = findElement(renderPanel(), (element) => element.type === 'button' && element.props.children === 'Confirm import')
+    const commitButton = findElement(renderPanel(), (element) => element.type === 'button' && element.props.children === 'ยืนยันนำเข้า')
     await commitButton.props.onClick()
 
     const rendered = textContent(renderPanel())
     expect(rendered).toContain('นำเข้าแผนนี้แล้วก่อนหน้านี้')
     expect(rendered).toContain('ไม่มีการเปลี่ยนแปลงในครั้งนี้')
-    expect(rendered).not.toContain('Imported ✓')
+    expect(rendered).not.toContain('นำเข้าแล้ว ✓')
   })
 
   it('keeps the existing success message for a first import', async () => {
@@ -151,13 +151,13 @@ describe('PlanImportPanel dry-run click handler', () => {
     harness.api.mockResolvedValueOnce({ valid: true, preview: { inserts: [], updates: [], conflicts: [], dependencyCount: 0 }, workspace: { code: 'WS-1' } })
     const textarea = findElement(renderPanel(), (element) => element.type === 'textarea')
     textarea.props.onChange({ target: { value: JSON.stringify(plan) } })
-    const dryButton = findElement(renderPanel(), (element) => element.type === 'button' && element.props.children === 'Validate + dry run')
+    const dryButton = findElement(renderPanel(), (element) => element.type === 'button' && element.props.children === 'ตรวจสอบและทดลองนำเข้า (dry run)')
     await dryButton.props.onClick()
 
     harness.api.mockResolvedValueOnce({ committed: true, replay: false, projectId: 'project-first', projectCode: 'PRJ-FIRST-1' })
-    const commitButton = findElement(renderPanel(), (element) => element.type === 'button' && element.props.children === 'Confirm import')
+    const commitButton = findElement(renderPanel(), (element) => element.type === 'button' && element.props.children === 'ยืนยันนำเข้า')
     await commitButton.props.onClick()
 
-    expect(textContent(renderPanel())).toContain('Imported ✓')
+    expect(textContent(renderPanel())).toContain('นำเข้าแล้ว ✓')
   })
 })

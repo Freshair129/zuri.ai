@@ -23,10 +23,10 @@ test.describe('FR-045 Business File Manager', () => {
     await page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' })
       .getByRole('link', { name: 'การประสานทรัพยากร', exact: true }).click()
     await expect(page).toHaveURL(/\/files$/)
-    await expect(page.getByRole('heading', { name: 'Files', exact: true })).toBeVisible()
-    await expect(page.getByLabel('Absolute Windows root')).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Add file' })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Preview reconcile' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'ไฟล์', exact: true })).toBeVisible()
+    await expect(page.getByLabel('โฟลเดอร์หลักบน Windows (พาธเต็ม)')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'เพิ่มไฟล์' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'ดูตัวอย่างการกระทบยอด' })).toBeVisible()
   })
 
   test('fails a Business aggregation request outside the viewer scope', async ({ request }) => {

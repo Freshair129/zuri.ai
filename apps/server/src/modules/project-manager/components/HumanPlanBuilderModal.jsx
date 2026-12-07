@@ -76,10 +76,10 @@ export default function HumanPlanBuilderModal({
   }
 
   return (
-    <Modal open={open} onClose={onClose} title="Create plan from UI" wide>
+    <Modal open={open} onClose={onClose} title="สร้างแผนจากฟอร์ม" wide>
       <form onSubmit={submit}>
         <p className="mb-4 rounded-lg bg-[var(--brand-surface)] px-3 py-2 text-[11px] text-muted">
-          กรอกข้อมูลในฟอร์มนี้ ระบบจะสร้าง PlanEnvelope JSON ให้ดูในช่อง Plan JSON แล้วส่งเข้า validate + dry-run pipeline เดิม
+          กรอกข้อมูลในฟอร์มนี้ ระบบจะสร้าง PlanEnvelope JSON ให้ดูในช่อง JSON ของแผน แล้วส่งเข้าขั้นตอนตรวจสอบและทดลองนำเข้า (dry run) เดิม
         </p>
 
         {error && <p className="mb-3 rounded-lg px-3 py-2 text-[11px]" style={{ background: 'var(--danger-bg)', color: 'var(--danger)' }} role="alert">{error}</p>}

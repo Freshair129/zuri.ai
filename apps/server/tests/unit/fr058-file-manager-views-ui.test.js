@@ -237,7 +237,7 @@ describe('FR-058 File Manager views — UI switcher behaviour', () => {
       expect(switcherBody).toContain('<button')
       expect(switcherBody).toContain('{...viewSwitcherButtonProps(key, view)}')
       expect(switcherBody).toContain('role="group"')
-      expect(switcherBody).toContain('aria-label="File view"')
+      expect(switcherBody).toContain('aria-label="มุมมองไฟล์"')
     })
   })
 })

@@ -4,7 +4,7 @@
 import KnowledgeConsole from '@/modules/knowledge/console/KnowledgeConsole'
 import { requirePipelineMapViewer } from '@/modules/knowledge/pipeline-map/pipeline-map-access'
 
-export const metadata = { title: 'Knowledge console' }
+export const metadata = { title: 'คลังความรู้' }
 
 export default async function KnowledgeConsolePage() {
   await requirePipelineMapViewer()

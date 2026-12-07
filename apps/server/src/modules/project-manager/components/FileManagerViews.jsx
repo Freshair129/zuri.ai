@@ -8,6 +8,7 @@
 // + ACTIVE assets; every other combination is a client-side fallback, never a call.
 // @tested tests/unit/fr058-file-manager-views-ui.test.js, tests/e2e/fr058-file-views.spec.js
 import { useEffect, useState } from 'react'
+import { fileStorageKindLabelTh, fileAssetStateLabelTh } from '@/lib/presentation/knowledge-labels-th'
 import { Download, ExternalLink, Eye, FolderTree, History, LayoutGrid } from 'lucide-react'
 import { compareAssetsByTimeline } from '@/modules/project-manager/application/file-manager-read-model'
 
@@ -80,7 +81,7 @@ function ViewSwitcher({ view, onChange }) {
   return (
     <div
       role="group"
-      aria-label="File view"
+      aria-label="มุมมองไฟล์"
       className="mb-3 inline-flex items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface-mid)] p-1"
     >
       {FILE_MANAGER_VIEWS.map(({ key, label, icon: Icon }) => {
@@ -120,7 +121,7 @@ function ByProjectView({ assets, groups, renderAsset }) {
       {resolved.map((group) => (
         <div key={`${group.kind}-${group.projectId || 'business'}`}>
           <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-muted">
-            {group.kind === 'BUSINESS' ? 'No project' : `${group.projectCode} · ${group.projectName}`} · {group.assets.length}
+            {group.kind === 'BUSINESS' ? 'ไม่ระบุโปรเจกต์' : `${group.projectCode} · ${group.projectName}`} · {group.assets.length}
           </p>
           <div className="grid gap-3 md:grid-cols-2">{group.assets.map(renderAsset)}</div>
         </div>
@@ -138,7 +139,7 @@ function TextPreview({ contentUrl }) {
     setError(null)
     fetch(contentUrl)
       .then((response) => {
-        if (!response.ok) throw new Error('Unable to load preview')
+        if (!response.ok) throw new Error('โหลดตัวอย่างไม่สำเร็จ')
         return response.text()
       })
       .then((body) => {
@@ -152,7 +153,7 @@ function TextPreview({ contentUrl }) {
     }
   }, [contentUrl])
   if (error) return <p className="text-[11px] text-[var(--danger)]">{error}</p>
-  if (text === null) return <p className="text-[11px] text-muted">Loading preview…</p>
+  if (text === null) return <p className="text-[11px] text-muted">กำลังโหลดตัวอย่าง…</p>
   return <pre className="max-h-64 overflow-auto rounded-lg bg-[var(--surface-mid)] p-2 text-[10px]">{text}</pre>
 }
 
@@ -170,24 +171,24 @@ function PreviewCard({ asset }) {
       {eligibility.mode === 'text' && <TextPreview contentUrl={eligibility.contentUrl} />}
       {eligibility.mode === 'file-info' && (
         <div className="text-[11px] text-muted">
-          <p>{asset.mime || 'Unknown type'} · {asset.storageKind}</p>
+          <p>{asset.mime || 'ไม่ทราบชนิดไฟล์'} · {fileStorageKindLabelTh(asset.storageKind)}</p>
           <a
             className="btn mt-2 inline-flex items-center gap-1 text-[11px]"
             href={eligibility.contentUrl}
             target="_blank"
             rel="noreferrer"
           >
-            <Download size={12} /> Download
+            <Download size={12} /> ดาวน์โหลด
           </a>
         </div>
       )}
       {eligibility.mode === 'external-link' && (
         <a className="btn inline-flex items-center gap-1 text-[11px]" href={eligibility.href} target="_blank" rel="noreferrer">
-          <ExternalLink size={12} /> Open link
+          <ExternalLink size={12} /> เปิดลิงก์
         </a>
       )}
       {eligibility.mode === 'unavailable' && (
-        <p className="text-[11px] text-muted">Preview unavailable · {asset.storageKind} · {asset.state}</p>
+        <p className="text-[11px] text-muted">ไม่มีตัวอย่าง · {fileStorageKindLabelTh(asset.storageKind)} · {fileAssetStateLabelTh(asset.state)}</p>
       )}
     </div>
   )
