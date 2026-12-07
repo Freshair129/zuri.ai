@@ -104,6 +104,25 @@ export function makeIdempotencyKey(randomUuid = null) {
   return 'pm-feature-' + String(generated)
 }
 
+// Display mapping only: stored enum values and request bodies keep their API form.
+const ALLOCATION_MODE_LABELS_TH = Object.freeze({
+  UNALLOCATED: 'ยังไม่จัดสรร',
+  COMPLETE_SPLIT: 'แบ่งครบถ้วน',
+})
+const LIFECYCLE_LABELS_TH = Object.freeze({
+  DRAFT: 'ร่าง',
+  ACTIVE: 'ใช้งาน',
+  RETIRED: 'เลิกใช้',
+})
+
+function allocationModeLabel(value) {
+  return ALLOCATION_MODE_LABELS_TH[value] || String(value).replace(/_/g, ' ')
+}
+
+function lifecycleLabel(value) {
+  return LIFECYCLE_LABELS_TH[value] || String(value).replace(/_/g, ' ')
+}
+
 function mutationKey(projectId, operation, featureId = '') {
   return [String(projectId || ''), operation, String(featureId || '')].join(':')
 }
@@ -384,12 +403,12 @@ export function parseSourceManifest(value) {
     parsed = JSON.parse(String(value || ''))
   } catch {
     throw new FeatureInputError('Source manifest must be valid JSON.', [
-      { path: 'sourceManifest', code: 'INVALID_JSON', message: 'Enter valid JSON.' },
+      { path: 'sourceManifest', code: 'INVALID_JSON', message: 'กรุณากรอก JSON ที่ถูกต้อง' },
     ])
   }
   if (!isRecord(parsed) || typeof parsed.schemaVersion !== 'string' || !Array.isArray(parsed.entries)) {
     throw new FeatureInputError('Source manifest must contain schemaVersion and entries.', [
-      { path: 'sourceManifest', code: 'INVALID_MANIFEST', message: 'Include schemaVersion and entries.' },
+      { path: 'sourceManifest', code: 'INVALID_MANIFEST', message: 'ต้องมี schemaVersion และ entries' },
     ])
   }
   return parsed
@@ -413,25 +432,25 @@ export function describeMutationError(error) {
   if (error?.uncertain) {
     return {
       state: 'uncertain',
-      title: 'Response uncertain',
-      detail: 'The server may have received this intent. Keep the same key and values while reconciling; do not start a new intent.',
+      title: 'ยังไม่ทราบผลลัพธ์',
+      detail: 'เซิร์ฟเวอร์อาจได้รับคำสั่งนี้แล้ว กรุณาใช้ค่าเดิมระหว่างตรวจสอบผลและอย่าเริ่มคำสั่งใหม่',
       fields,
       code,
       retryable: true,
     }
   }
-  if (status === 401) return { state: 'forbidden', title: 'Authentication required', detail: 'Sign in again before submitting this Project Feature change.', fields, code, retryable: false }
-  if (status === 403) return { state: 'forbidden', title: 'Mutation capability unavailable', detail: payload.message || 'This owner action is unavailable to the current viewer.', fields, code, retryable: false }
-  if (status === 404) return { state: 'not-found', title: 'Feature target unavailable', detail: payload.message || 'The Feature is missing or outside the current authorized Project.', fields, code, retryable: false }
-  if (status === 409) return { state: 'conflict', title: 'Change conflicts with current data', detail: payload.message || 'Reload the current Feature or graph before making a new change.', fields, code, retryable: false }
-  if (status === 412) return { state: 'stale', title: 'Feature changed elsewhere', detail: 'Reload the current version or keep these values and review them before submitting again.', fields, code, retryable: false }
-  if (status === 422) return { state: 'invalid', title: 'Review the highlighted fields', detail: payload.message || 'The server rejected one or more Project Feature invariants.', fields, code, retryable: false }
-  if (status === 428) return { state: 'precondition', title: 'Current version required', detail: 'Reload the Feature to obtain a fresh compare-and-set token.', fields, code, retryable: false }
-  if (status === 413) return { state: 'bounded-unavailable', title: 'Evidence input is too large', detail: 'Reduce the submitted manifest or relationship set and try again deliberately.', fields, code, retryable: false }
-  if (status === 410) return { state: 'gone', title: 'This Feature is no longer available', detail: 'Reload the Project before choosing another available target.', fields, code, retryable: false }
-  if (status === 429) return { state: 'rate-limited', title: 'Please wait before trying again', detail: 'No mutation was retried automatically. Submit the same values as a new deliberate intent when ready.', fields, code, retryable: true }
-  if (status === 503) return { state: 'unavailable', title: 'Feature service unavailable', detail: payload.message || 'The server could not complete this change. Preserve the values and try again deliberately.', fields, code, retryable: true }
-  return { state: 'request-failed', title: 'Feature change failed', detail: payload.message || error?.message || 'The server could not complete this change.', fields, code, retryable: false }
+  if (status === 401) return { state: 'forbidden', title: 'ต้องเข้าสู่ระบบ', detail: 'กรุณาเข้าสู่ระบบอีกครั้งก่อนบันทึกการเปลี่ยนแปลงฟีเจอร์ของโปรเจกต์นี้', fields, code, retryable: false }
+  if (status === 403) return { state: 'forbidden', title: 'ไม่มีสิทธิ์ดำเนินการนี้', detail: 'การดำเนินการของเจ้าของนี้ไม่พร้อมใช้งานสำหรับผู้ใช้ปัจจุบัน', fields, code, retryable: false }
+  if (status === 404) return { state: 'not-found', title: 'ไม่พบฟีเจอร์เป้าหมาย', detail: 'ไม่พบฟีเจอร์นี้หรืออยู่นอกโปรเจกต์ที่ได้รับอนุญาต', fields, code, retryable: false }
+  if (status === 409) return { state: 'conflict', title: 'การเปลี่ยนแปลงขัดแย้งกับข้อมูลปัจจุบัน', detail: 'กรุณาโหลดฟีเจอร์หรือกราฟงานปัจจุบันใหม่ก่อนทำการเปลี่ยนแปลงอีกครั้ง', fields, code, retryable: false }
+  if (status === 412) return { state: 'stale', title: 'ฟีเจอร์ถูกเปลี่ยนแปลงจากที่อื่น', detail: 'กรุณาโหลดเวอร์ชันปัจจุบันใหม่ หรือเก็บค่าเหล่านี้ไว้และตรวจสอบก่อนบันทึกอีกครั้ง', fields, code, retryable: false }
+  if (status === 422) return { state: 'invalid', title: 'ตรวจสอบช่องที่มีข้อผิดพลาด', detail: 'เซิร์ฟเวอร์ปฏิเสธเงื่อนไขของฟีเจอร์โปรเจกต์อย่างน้อยหนึ่งข้อ', fields, code, retryable: false }
+  if (status === 428) return { state: 'precondition', title: 'ต้องใช้เวอร์ชันปัจจุบัน', detail: 'กรุณาโหลดฟีเจอร์ใหม่เพื่อรับเวอร์ชันล่าสุดสำหรับการตรวจสอบก่อนบันทึก', fields, code, retryable: false }
+  if (status === 413) return { state: 'bounded-unavailable', title: 'ข้อมูลหลักฐานมีขนาดใหญ่เกินไป', detail: 'กรุณาลดขนาดของ manifest หรือชุดความสัมพันธ์ที่ส่ง แล้วลองใหม่อย่างตั้งใจ', fields, code, retryable: false }
+  if (status === 410) return { state: 'gone', title: 'ฟีเจอร์นี้ไม่พร้อมใช้งานแล้ว', detail: 'กรุณาโหลดโปรเจกต์ใหม่ก่อนเลือกเป้าหมายอื่นที่ยังใช้งานได้', fields, code, retryable: false }
+  if (status === 429) return { state: 'rate-limited', title: 'กรุณารอสักครู่ก่อนลองใหม่', detail: 'ระบบไม่ได้ลองส่งซ้ำโดยอัตโนมัติ เมื่อพร้อมแล้วให้ส่งค่าเดิมอีกครั้งอย่างตั้งใจ', fields, code, retryable: true }
+  if (status === 503) return { state: 'unavailable', title: 'บริการฟีเจอร์ไม่พร้อมใช้งาน', detail: 'เซิร์ฟเวอร์ไม่สามารถทำการเปลี่ยนแปลงนี้ให้เสร็จได้ ค่าที่กรอกยังคงอยู่ กรุณาลองใหม่อีกครั้ง', fields, code, retryable: true }
+  return { state: 'request-failed', title: 'บันทึกการเปลี่ยนแปลงฟีเจอร์ไม่สำเร็จ', detail: 'เซิร์ฟเวอร์ไม่สามารถทำการเปลี่ยนแปลงนี้ให้เสร็จได้', fields, code, retryable: false }
 }
 
 export function normalizeFieldPath(path) {
@@ -464,7 +483,7 @@ export function fieldControlProps(errorOrMutation, path) {
 function FieldError({ mutation, path }) {
   const error = fieldErrorFor(mutation, path)
   if (!error) return null
-  return <p id={fieldErrorId(path)} className="mt-1 text-[10px]" data-testid="feature-field-error">{error.message || 'Review this field.'}</p>
+  return <p id={fieldErrorId(path)} className="mt-1 text-[10px]" data-testid="feature-field-error">{error.message || 'กรุณาตรวจสอบช่องนี้'}</p>
 }
 
 export function editableLifecycles(lifecycle) {
@@ -514,23 +533,23 @@ function storedAttempt(entry) {
 function pendingIntentSummary(attempt) {
   const body = attempt?.body
   if (!isRecord(body)) return []
-  if (hasOwn(body, 'code')) return ['Feature: ' + text(body.code), 'Title: ' + text(body.title), 'Primary Domain: ' + text(body.primaryDomainId)]
-  if (Array.isArray(body.contributions)) return ['Supporting Domain responsibilities: ' + body.contributions.length]
-  if (Array.isArray(body.links)) return ['WorkItem links: ' + body.links.length, 'Allocation mode: ' + text(body.allocationMode).replace(/_/g, ' ')]
-  if (Array.isArray(body.featureSets)) return ['Features in graph: ' + body.featureSets.length, 'WorkItem links: ' + body.featureSets.reduce((total, set) => total + (Array.isArray(set?.links) ? set.links.length : 0), 0)]
-  if (Array.isArray(body.bindings)) return ['Requirement bindings: ' + body.bindings.length]
-  if (hasOwn(body, 'repositoryId')) return ['Repository: ' + text(body.repositoryId), 'Commit: ' + text(body.commitSha), 'Manifest hash: ' + text(body.manifestHash)]
+  if (hasOwn(body, 'code')) return ['ฟีเจอร์: ' + text(body.code), 'ชื่อ: ' + text(body.title), 'โดเมนหลัก: ' + text(body.primaryDomainId)]
+  if (Array.isArray(body.contributions)) return ['ความรับผิดชอบของโดเมนสนับสนุน: ' + body.contributions.length]
+  if (Array.isArray(body.links)) return ['การเชื่อมโยงรายการงาน: ' + body.links.length, 'โหมดการจัดสรร: ' + allocationModeLabel(text(body.allocationMode))]
+  if (Array.isArray(body.featureSets)) return ['ฟีเจอร์ในกราฟ: ' + body.featureSets.length, 'การเชื่อมโยงรายการงาน: ' + body.featureSets.reduce((total, set) => total + (Array.isArray(set?.links) ? set.links.length : 0), 0)]
+  if (Array.isArray(body.bindings)) return ['การผูกข้อกำหนด: ' + body.bindings.length]
+  if (hasOwn(body, 'repositoryId')) return ['ที่เก็บโค้ด: ' + text(body.repositoryId), 'Commit: ' + text(body.commitSha), 'แฮชของ manifest: ' + text(body.manifestHash)]
   return []
 }
 
 function ReviewSummary({ items, onEdit }) {
   return (
     <section className="mb-3 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2" role="status" data-testid="feature-review-summary">
-      <p className="text-xs font-bold">Review before saving</p>
+      <p className="text-xs font-bold">ตรวจสอบก่อนบันทึก</p>
       <ul className="mt-1 list-disc pl-4 text-[11px] text-muted">
         {(Array.isArray(items) ? items : []).map((item, index) => <li key={index}>{item}</li>)}
       </ul>
-      <button type="button" className="btn mt-2 text-[11px]" onClick={onEdit}>Edit values</button>
+      <button type="button" className="btn mt-2 text-[11px]" onClick={onEdit}>แก้ไขค่า</button>
     </section>
   )
 }
@@ -664,7 +683,7 @@ function FormDialog({ title, onClose, children, wide = true }) {
     const previouslyFocused = document.activeElement
     const frame = requestAnimationFrame(() => {
       if (dialogRef.current?.contains(document.activeElement)) return
-      const first = dialogRef.current?.querySelector('input:not([type="hidden"]), select, textarea, button:not([aria-label="Close dialog"])')
+      const first = dialogRef.current?.querySelector('input:not([type="hidden"]), select, textarea, button:not([aria-label="ปิดหน้าต่าง"])')
       ;(first || dialogRef.current?.querySelector(FORM_FOCUSABLE_SELECTOR))?.focus()
     })
     const onKeyDown = (event) => {
@@ -700,7 +719,7 @@ function FormDialog({ title, onClose, children, wide = true }) {
       <div ref={dialogRef} className={'modal-surface w-full ' + (wide ? 'max-w-3xl' : 'max-w-lg') + ' p-5'} role="dialog" aria-modal="true" aria-labelledby={titleId} onClick={(event) => event.stopPropagation()} data-testid="feature-form-dialog">
         <div className="mb-4 flex items-start justify-between gap-3">
           <h2 id={titleId} className="text-sm font-bold">{title}</h2>
-          <button type="button" className="btn shrink-0 px-2 py-1" onClick={onClose} aria-label="Close dialog">✕</button>
+          <button type="button" className="btn shrink-0 px-2 py-1" onClick={onClose} aria-label="ปิดหน้าต่าง">✕</button>
         </div>
         {children}
       </div>
@@ -708,12 +727,12 @@ function FormDialog({ title, onClose, children, wide = true }) {
   )
 }
 
-function FormActions({ onClose, busy, submitLabel = 'Save', danger = false, disabled = false, pendingAttempt = false }) {
+function FormActions({ onClose, busy, submitLabel = 'บันทึก', danger = false, disabled = false, pendingAttempt = false }) {
   const submitDisabled = busy || disabled || pendingAttempt
   return (
     <div className="mt-4 flex flex-wrap justify-end gap-2">
-      <button type="button" className="btn" onClick={onClose} disabled={busy}>Cancel</button>
-      <button type="submit" className={'btn ' + (danger ? 'btn-danger' : 'btn-primary')} disabled={submitDisabled}>{busy ? 'Saving…' : submitLabel}</button>
+      <button type="button" className="btn" onClick={onClose} disabled={busy}>ยกเลิก</button>
+      <button type="submit" className={'btn ' + (danger ? 'btn-danger' : 'btn-primary')} disabled={submitDisabled}>{busy ? 'กำลังบันทึก…' : submitLabel}</button>
     </div>
   )
 }
@@ -734,15 +753,15 @@ function MutationNotice({ mutation }) {
       )}
       {mutation.pendingAttempt && (
         <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2 text-[11px]" role="status" data-testid="feature-mutation-reconciliation">
-          <p className="font-bold">Response uncertain</p>
-          <p className="mt-1 text-muted">Keep these values while checking whether the save was applied.</p>
+          <p className="font-bold">ยังไม่ทราบผลลัพธ์</p>
+          <p className="mt-1 text-muted">เก็บค่าเหล่านี้ไว้ระหว่างตรวจสอบว่าการบันทึกสำเร็จหรือไม่</p>
           {pendingIntentSummary(mutation.pendingAttempt).length > 0 && <ul className="mt-1 list-disc pl-4 text-muted" data-testid="feature-pending-intent-summary">{pendingIntentSummary(mutation.pendingAttempt).map((item, index) => <li key={index}>{item}</li>)}</ul>}
-          <button type="button" className="btn mt-2 text-[11px]" onClick={() => mutation.reconcile()} disabled={mutation.busy}>Check save result</button>
+          <button type="button" className="btn mt-2 text-[11px]" onClick={() => mutation.reconcile()} disabled={mutation.busy}>ตรวจสอบผลการบันทึก</button>
         </div>
       )}
       {mutation.outcome && (
         <p className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2 text-[11px]" role="status" data-testid="feature-mutation-saved">
-          Saved successfully. The latest Feature details are loaded.
+          บันทึกสำเร็จ โหลดรายละเอียดฟีเจอร์ล่าสุดแล้ว
         </p>
       )}
     </>
@@ -777,7 +796,7 @@ function FormFrame({ title, onClose, onSubmit, mutation, children, submitLabel, 
       <form ref={formRef} onSubmit={submit}>
         {review ? <ReviewSummary items={review} onEdit={onEditReview} /> : children}
         <MutationNotice mutation={mutation} />
-        <FormActions onClose={onClose} busy={mutation.busy} submitLabel={review ? 'Confirm save' : submitLabel} danger={danger} disabled={disabled} pendingAttempt={Boolean(mutation.pendingAttempt)} />
+        <FormActions onClose={onClose} busy={mutation.busy} submitLabel={review ? 'ยืนยันการบันทึก' : submitLabel} danger={danger} disabled={disabled} pendingAttempt={Boolean(mutation.pendingAttempt)} />
       </form>
     </FormDialog>
   )
@@ -835,10 +854,10 @@ function CreateFeatureForm({ projectId, snapshotsState, onClose, onSaved }) {
     if (Object.entries(body).some(([key, value]) => key !== 'lifecycle' && value === '')) return
     if (!confirming) {
       setReview([
-        'Feature ' + body.code + ' will be created in this Project.',
-        'Title: ' + body.title,
-        'Primary Domain: ' + body.primaryDomainId,
-        'Lifecycle: DRAFT',
+        'จะสร้างฟีเจอร์ ' + body.code + ' ในโปรเจกต์นี้',
+        'ชื่อ: ' + body.title,
+        'โดเมนหลัก: ' + body.primaryDomainId,
+        'วงจรชีวิต: ' + lifecycleLabel('DRAFT'),
       ])
       return
     }
@@ -848,28 +867,28 @@ function CreateFeatureForm({ projectId, snapshotsState, onClose, onSaved }) {
     } catch {}
   }
   return (
-    <FormFrame title="Create Project Feature" onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="Create Feature" review={review} onEditReview={() => setReview(null)}>
-      <p className="mb-3 text-xs text-muted">Creates one Project-local DRAFT. Scope, actor, version, audit and evidence are supplied by the server.</p>
+    <FormFrame title="สร้างฟีเจอร์ของโปรเจกต์" onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="สร้างฟีเจอร์" review={review} onEditReview={() => setReview(null)}>
+      <p className="mb-3 text-xs text-muted">สร้างฟีเจอร์ฉบับร่างหนึ่งรายการในโปรเจกต์นี้ ขอบเขต ผู้ดำเนินการ เวอร์ชัน บันทึกการตรวจสอบ และหลักฐานจะถูกกำหนดโดยเซิร์ฟเวอร์</p>
       <div className="grid gap-1 sm:grid-cols-2">
-        <Field label="Feature code"><input className="input" data-testid="feature-create-code" {...fieldControlProps(mutation, 'code')} value={values.code} onChange={(event) => update('code', event.target.value)} required maxLength={128} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="code" /></Field>
-        <Field label="Title"><input className="input" data-testid="feature-create-title" {...fieldControlProps(mutation, 'title')} value={values.title} onChange={(event) => update('title', event.target.value)} required maxLength={500} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="title" /></Field>
+        <Field label="รหัสฟีเจอร์"><input className="input" data-testid="feature-create-code" {...fieldControlProps(mutation, 'code')} value={values.code} onChange={(event) => update('code', event.target.value)} required maxLength={128} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="code" /></Field>
+        <Field label="ชื่อ"><input className="input" data-testid="feature-create-title" {...fieldControlProps(mutation, 'title')} value={values.title} onChange={(event) => update('title', event.target.value)} required maxLength={500} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="title" /></Field>
       </div>
-      <Field label="Problem"><textarea className="input" data-testid="feature-create-problem" {...fieldControlProps(mutation, 'problem')} rows={3} value={values.problem} onChange={(event) => update('problem', event.target.value)} required maxLength={5000} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="problem" /></Field>
-      <Field label="Outcome"><textarea className="input" data-testid="feature-create-outcome" {...fieldControlProps(mutation, 'outcome')} rows={3} value={values.outcome} onChange={(event) => update('outcome', event.target.value)} required maxLength={5000} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="outcome" /></Field>
-      <div data-feature-field-path="primaryDomainId"><DomainPicker {...fieldControlProps(mutation, 'primaryDomainId')} value={values.primaryDomainId} onChange={(value) => update('primaryDomainId', typeof value === 'string' ? value : value?.target?.value || '')} label="Primary Domain" disabled={Boolean(mutation.pendingAttempt)} required excludeDomainIds={[]} name="primaryDomainId" dataFieldPath="primaryDomainId" /><FieldError mutation={mutation} path="primaryDomainId" /></div>
+      <Field label="ปัญหา"><textarea className="input" data-testid="feature-create-problem" {...fieldControlProps(mutation, 'problem')} rows={3} value={values.problem} onChange={(event) => update('problem', event.target.value)} required maxLength={5000} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="problem" /></Field>
+      <Field label="ผลลัพธ์"><textarea className="input" data-testid="feature-create-outcome" {...fieldControlProps(mutation, 'outcome')} rows={3} value={values.outcome} onChange={(event) => update('outcome', event.target.value)} required maxLength={5000} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="outcome" /></Field>
+      <div data-feature-field-path="primaryDomainId"><DomainPicker {...fieldControlProps(mutation, 'primaryDomainId')} value={values.primaryDomainId} onChange={(value) => update('primaryDomainId', typeof value === 'string' ? value : value?.target?.value || '')} label="โดเมนหลัก" disabled={Boolean(mutation.pendingAttempt)} required excludeDomainIds={[]} name="primaryDomainId" dataFieldPath="primaryDomainId" /><FieldError mutation={mutation} path="primaryDomainId" /></div>
       <div className="grid gap-1 sm:grid-cols-2">
-        <Field label="Canonical Feature key" hint="Optional. Supply it with a valid Governance Snapshot ID, or leave both blank.">
+        <Field label="คีย์ฟีเจอร์มาตรฐาน" hint="ไม่บังคับ ระบุพร้อมรหัสสแนปชอตการกำกับดูแลที่ถูกต้อง หรือเว้นว่างทั้งสองช่อง">
           <input className="input" data-testid="feature-create-canonical-key" {...fieldControlProps(mutation, 'canonicalFeatureKey')} value={values.canonicalFeatureKey} onChange={(event) => update('canonicalFeatureKey', event.target.value)} maxLength={200} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="canonicalFeatureKey" />
         </Field>
-        <Field label="Governance Snapshot ID" hint="Optional server-provided evidence reference.">
+        <Field label="รหัสสแนปชอตการกำกับดูแล" hint="ไม่บังคับ เป็นการอ้างอิงหลักฐานที่เซิร์ฟเวอร์จัดให้">
           <input className="input" data-testid="feature-create-snapshot-id" {...fieldControlProps(mutation, 'governanceSnapshotId')} value={values.governanceSnapshotId} onChange={(event) => update('governanceSnapshotId', event.target.value)} list="feature-create-snapshot-options" disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="governanceSnapshotId" />
         </Field>
       </div>
       <datalist id="feature-create-snapshot-options">
         {(snapshotsState?.items || []).map((snapshot) => <option key={snapshot.id} value={snapshot.id}>{snapshot.commitSha}</option>)}
       </datalist>
-      {snapshotsState?.nextCursor && <button type="button" className="btn mt-2 text-[11px]" onClick={snapshotsState.loadMore} disabled={snapshotsState.loadingMore}>{snapshotsState.loadingMore ? 'Loading snapshots…' : 'Load more snapshot options'}</button>}
-      {snapshotsState?.error && snapshotsState.items.length > 0 && <p className="mt-2 text-xs text-muted" role="status">More snapshot options are unavailable. Loaded options remain visible.</p>}
+      {snapshotsState?.nextCursor && <button type="button" className="btn mt-2 text-[11px]" onClick={snapshotsState.loadMore} disabled={snapshotsState.loadingMore}>{snapshotsState.loadingMore ? 'กำลังโหลดสแนปชอต…' : 'โหลดตัวเลือกสแนปชอตเพิ่ม'}</button>}
+      {snapshotsState?.error && snapshotsState.items.length > 0 && <p className="mt-2 text-xs text-muted" role="status">ไม่สามารถโหลดตัวเลือกสแนปชอตเพิ่มได้ ตัวเลือกที่โหลดแล้วยังแสดงอยู่</p>}
     </FormFrame>
   )
 }
@@ -890,10 +909,10 @@ function EditFeatureForm({ projectId, feature, featureEtag, onClose, onSaved }) 
     const body = buildFeaturePatchInput(values)
     if (!confirming) {
       setReview([
-        'Feature ' + (feature?.code || 'Project Feature') + ' will be updated in this Project.',
-        'Title: ' + body.title,
-        'Primary Domain: ' + body.primaryDomainId,
-        'Lifecycle: ' + body.lifecycle,
+        'จะอัปเดตฟีเจอร์ ' + (feature?.code || 'ของโปรเจกต์') + ' ในโปรเจกต์นี้',
+        'ชื่อ: ' + body.title,
+        'โดเมนหลัก: ' + body.primaryDomainId,
+        'วงจรชีวิต: ' + lifecycleLabel(body.lifecycle),
       ])
       return
     }
@@ -904,15 +923,15 @@ function EditFeatureForm({ projectId, feature, featureEtag, onClose, onSaved }) 
   }
   const disabled = !feature || !isFeatureEtag(featureEtag, feature?.id)
   return (
-    <FormFrame title={'Edit ' + (feature?.code || 'Project Feature')} onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="Save Feature" disabled={disabled} review={review} onEditReview={() => setReview(null)}>
-      {disabled && <p className="mb-3 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2 text-xs text-muted" role="status">The current Feature version is unavailable. Reload the detail before editing.</p>}
-       <Field label="Title"><input className="input" data-testid="feature-edit-title" {...fieldControlProps(mutation, 'title')} value={values.title} onChange={(event) => update('title', event.target.value)} required maxLength={500} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="title" /></Field>
-       <Field label="Problem"><textarea className="input" data-testid="feature-edit-problem" {...fieldControlProps(mutation, 'problem')} rows={3} value={values.problem} onChange={(event) => update('problem', event.target.value)} required maxLength={5000} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="problem" /></Field>
-       <Field label="Outcome"><textarea className="input" data-testid="feature-edit-outcome" {...fieldControlProps(mutation, 'outcome')} rows={3} value={values.outcome} onChange={(event) => update('outcome', event.target.value)} required maxLength={5000} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="outcome" /></Field>
-      <div data-feature-field-path="primaryDomainId"><DomainPicker {...fieldControlProps(mutation, 'primaryDomainId')} value={values.primaryDomainId} onChange={(value) => update('primaryDomainId', typeof value === 'string' ? value : value?.target?.value || '')} label="Primary Domain" disabled={disabled || Boolean(mutation.pendingAttempt)} excludeDomainIds={[]} name="primaryDomainId" dataFieldPath="primaryDomainId" /><FieldError mutation={mutation} path="primaryDomainId" /></div>
-      <Field label="Lifecycle">
+    <FormFrame title={'แก้ไข ' + (feature?.code || 'ฟีเจอร์ของโปรเจกต์')} onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="บันทึกฟีเจอร์" disabled={disabled} review={review} onEditReview={() => setReview(null)}>
+      {disabled && <p className="mb-3 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2 text-xs text-muted" role="status">ไม่มีเวอร์ชันปัจจุบันของฟีเจอร์ กรุณาโหลดรายละเอียดใหม่ก่อนแก้ไข</p>}
+       <Field label="ชื่อ"><input className="input" data-testid="feature-edit-title" {...fieldControlProps(mutation, 'title')} value={values.title} onChange={(event) => update('title', event.target.value)} required maxLength={500} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="title" /></Field>
+       <Field label="ปัญหา"><textarea className="input" data-testid="feature-edit-problem" {...fieldControlProps(mutation, 'problem')} rows={3} value={values.problem} onChange={(event) => update('problem', event.target.value)} required maxLength={5000} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="problem" /></Field>
+       <Field label="ผลลัพธ์"><textarea className="input" data-testid="feature-edit-outcome" {...fieldControlProps(mutation, 'outcome')} rows={3} value={values.outcome} onChange={(event) => update('outcome', event.target.value)} required maxLength={5000} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path="outcome" /></Field>
+      <div data-feature-field-path="primaryDomainId"><DomainPicker {...fieldControlProps(mutation, 'primaryDomainId')} value={values.primaryDomainId} onChange={(value) => update('primaryDomainId', typeof value === 'string' ? value : value?.target?.value || '')} label="โดเมนหลัก" disabled={disabled || Boolean(mutation.pendingAttempt)} excludeDomainIds={[]} name="primaryDomainId" dataFieldPath="primaryDomainId" /><FieldError mutation={mutation} path="primaryDomainId" /></div>
+      <Field label="วงจรชีวิต">
         <select className="input" data-testid="feature-edit-lifecycle" {...fieldControlProps(mutation, 'lifecycle')} value={values.lifecycle} onChange={(event) => update('lifecycle', event.target.value)} disabled={disabled || Boolean(mutation.pendingAttempt)}>
-          {editableLifecycles(feature?.lifecycle).map((value) => <option key={value} value={value}>{value.replace(/_/g, ' ')}</option>)}
+          {editableLifecycles(feature?.lifecycle).map((value) => <option key={value} value={value}>{lifecycleLabel(value)}</option>)}
         </select>
         <FieldError mutation={mutation} path="lifecycle" />
       </Field>
@@ -930,7 +949,7 @@ function ContributionsForm({ projectId, feature, featureEtag, onClose, onSaved }
     const body = buildContributionsInput(rows)
     if (!confirming) {
       setReview([
-        'Supporting Domain responsibilities to save: ' + body.contributions.length,
+        'ความรับผิดชอบของโดเมนสนับสนุนที่จะบันทึก: ' + body.contributions.length,
         ...body.contributions.map((row) => row.domainId + ' · ' + row.responsibility),
       ])
       return
@@ -942,17 +961,17 @@ function ContributionsForm({ projectId, feature, featureEtag, onClose, onSaved }
   }
   const disabled = !isFeatureEtag(featureEtag, feature?.id)
   return (
-    <FormFrame title={'Supporting Domains · ' + (feature?.code || '')} onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="Save Domains" disabled={disabled} wide review={review} onEditReview={() => setReview(null)}>
-      <p className="mb-3 text-xs text-muted">Replace the complete supporting-Domain set. Blank rows are ignored; partially filled rows are sent for server validation.</p>
-      {rows.length === 0 && <p className="mb-3 text-xs text-muted">No supporting Domain responsibilities are recorded.</p>}
+    <FormFrame title={'โดเมนสนับสนุน · ' + (feature?.code || '')} onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="บันทึกโดเมน" disabled={disabled} wide review={review} onEditReview={() => setReview(null)}>
+      <p className="mb-3 text-xs text-muted">แทนที่ชุดโดเมนสนับสนุนทั้งหมด แถวที่ว่างจะถูกข้าม ส่วนแถวที่กรอกไม่ครบจะถูกส่งให้เซิร์ฟเวอร์ตรวจสอบ</p>
+      {rows.length === 0 && <p className="mb-3 text-xs text-muted">ยังไม่มีการบันทึกความรับผิดชอบของโดเมนสนับสนุน</p>}
       {rows.map((row, index) => (
         <div className="mb-3 grid gap-2 rounded-lg border border-[var(--border)] p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto]" key={'contribution-' + index}>
-          <div data-feature-field-path={'contributions.' + index + '.domainId'}><DomainPicker {...fieldControlProps(mutation, 'contributions.' + index + '.domainId')} value={row.domainId} onChange={(value) => updateRow(index, 'domainId', typeof value === 'string' ? value : value?.target?.value || '')} label={'Supporting Domain ' + (index + 1)} disabled={disabled || Boolean(mutation.pendingAttempt)} excludeDomainIds={supportingDomainExclusions(feature, rows, index)} name={'contributions.' + index + '.domainId'} dataFieldPath={'contributions.' + index + '.domainId'} /><FieldError mutation={mutation} path={'contributions.' + index + '.domainId'} /></div>
-           <Field label="Responsibility"><textarea className="input" {...fieldControlProps(mutation, 'contributions.' + index + '.responsibility')} rows={2} value={row.responsibility} onChange={(event) => updateRow(index, 'responsibility', event.target.value)} maxLength={2000} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path={'contributions.' + index + '.responsibility'} /></Field>
-          <button type="button" className="btn self-start text-[11px]" onClick={() => setRows((current) => removeRow(current, index))} disabled={Boolean(mutation.pendingAttempt)}>Remove</button>
+          <div data-feature-field-path={'contributions.' + index + '.domainId'}><DomainPicker {...fieldControlProps(mutation, 'contributions.' + index + '.domainId')} value={row.domainId} onChange={(value) => updateRow(index, 'domainId', typeof value === 'string' ? value : value?.target?.value || '')} label={'โดเมนสนับสนุน ' + (index + 1)} disabled={disabled || Boolean(mutation.pendingAttempt)} excludeDomainIds={supportingDomainExclusions(feature, rows, index)} name={'contributions.' + index + '.domainId'} dataFieldPath={'contributions.' + index + '.domainId'} /><FieldError mutation={mutation} path={'contributions.' + index + '.domainId'} /></div>
+           <Field label="ความรับผิดชอบ"><textarea className="input" {...fieldControlProps(mutation, 'contributions.' + index + '.responsibility')} rows={2} value={row.responsibility} onChange={(event) => updateRow(index, 'responsibility', event.target.value)} maxLength={2000} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path={'contributions.' + index + '.responsibility'} /></Field>
+          <button type="button" className="btn self-start text-[11px]" onClick={() => setRows((current) => removeRow(current, index))} disabled={Boolean(mutation.pendingAttempt)}>ลบ</button>
         </div>
       ))}
-       <button type="button" className="btn text-[11px]" onClick={() => setRows((current) => addRow(current, { domainId: '', responsibility: '' }))} disabled={Boolean(mutation.pendingAttempt)}>Add supporting Domain</button>
+       <button type="button" className="btn text-[11px]" onClick={() => setRows((current) => addRow(current, { domainId: '', responsibility: '' }))} disabled={Boolean(mutation.pendingAttempt)}>เพิ่มโดเมนสนับสนุน</button>
     </FormFrame>
   )
 }
@@ -969,8 +988,8 @@ function WorkLinksForm({ projectId, feature, featureEtag, features, onClose, onS
     const body = buildWorkLinksInput({ allocationMode, rows })
     if (!confirming) {
       setReview([
-        'WorkItem links to save: ' + body.links.length + ' (' + allocationMode.replace(/_/g, ' ') + ').',
-        ...summary.map((row) => row.workItemId + ' · total ' + row.total + ' bps · remainder ' + row.remainder + ' bps' + (row.hasUnallocated ? ' · some share is unallocated' : '')),
+        'การเชื่อมโยงรายการงานที่จะบันทึก: ' + body.links.length + ' (' + allocationModeLabel(allocationMode) + ')',
+        ...summary.map((row) => row.workItemId + ' · รวม ' + row.total + ' bps · คงเหลือ ' + row.remainder + ' bps' + (row.hasUnallocated ? ' · มีส่วนที่ยังไม่จัดสรร' : '')),
       ])
       return
     }
@@ -981,23 +1000,23 @@ function WorkLinksForm({ projectId, feature, featureEtag, features, onClose, onS
   }
   const disabled = !isFeatureEtag(featureEtag, feature?.id)
   return (
-    <FormFrame title={'WorkItem links · ' + (feature?.code || '')} onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="Save Work links" disabled={disabled} wide review={review} onEditReview={() => setReview(null)}>
-      <p className="mb-3 text-xs text-muted">Replace the complete active WorkItem link set. Allocation state is derived by the server for each WorkItem.</p>
-      <Field label="Allocation mode">
+    <FormFrame title={'การเชื่อมโยงรายการงาน · ' + (feature?.code || '')} onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="บันทึกการเชื่อมโยงงาน" disabled={disabled} wide review={review} onEditReview={() => setReview(null)}>
+      <p className="mb-3 text-xs text-muted">แทนที่ชุดการเชื่อมโยงรายการงานที่ใช้งานอยู่ทั้งหมด สถานะการจัดสรรของแต่ละรายการงานคำนวณโดยเซิร์ฟเวอร์</p>
+      <Field label="โหมดการจัดสรร">
         <select className="input" data-testid="feature-work-links-mode" {...fieldControlProps(mutation, 'allocationMode')} value={allocationMode} onChange={(event) => setAllocationMode(event.target.value)} disabled={Boolean(mutation.pendingAttempt)}>
-          {ALLOCATION_MODES.map((value) => <option key={value} value={value}>{value.replace(/_/g, ' ')}</option>)}
+          {ALLOCATION_MODES.map((value) => <option key={value} value={value}>{allocationModeLabel(value)}</option>)}
         </select>
       </Field>
       {rows.map((row, index) => (
         <div className="mb-3 grid gap-2 rounded-lg border border-[var(--border)] p-3 sm:grid-cols-[minmax(0,2fr)_minmax(8rem,1fr)_auto]" key={'work-link-' + index}>
-          <div data-feature-field-path={'links.' + index + '.workItemId'}><WorkItemPicker {...fieldControlProps(mutation, 'links.' + index + '.workItemId')} projectId={projectId} value={row.workItemId} onChange={(value) => updateRow(index, 'workItemId', typeof value === 'string' ? value : value?.target?.value || '')} label={'WorkItem ' + (index + 1)} disabled={Boolean(mutation.pendingAttempt)} name={'links.' + index + '.workItemId'} dataFieldPath={'links.' + index + '.workItemId'} /><FieldError mutation={mutation} path={'links.' + index + '.workItemId'} /></div>
-          <Field label="Allocation bps" hint="0–10000; leave blank for unallocated"><input className="input" {...fieldControlProps(mutation, 'links.' + index + '.allocationBps')} type="number" min="0" max="10000" step="1" value={row.allocationBps} onChange={(event) => updateRow(index, 'allocationBps', event.target.value)} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path={'links.' + index + '.allocationBps'} /></Field>
-          <button type="button" className="btn self-start text-[11px]" onClick={() => setRows((current) => removeRow(current, index))} disabled={Boolean(mutation.pendingAttempt)}>Remove</button>
+          <div data-feature-field-path={'links.' + index + '.workItemId'}><WorkItemPicker {...fieldControlProps(mutation, 'links.' + index + '.workItemId')} projectId={projectId} value={row.workItemId} onChange={(value) => updateRow(index, 'workItemId', typeof value === 'string' ? value : value?.target?.value || '')} label={'รายการงาน ' + (index + 1)} disabled={Boolean(mutation.pendingAttempt)} name={'links.' + index + '.workItemId'} dataFieldPath={'links.' + index + '.workItemId'} /><FieldError mutation={mutation} path={'links.' + index + '.workItemId'} /></div>
+          <Field label="ค่าจัดสรร (bps)" hint="0–10000 เว้นว่างหากยังไม่จัดสรร"><input className="input" {...fieldControlProps(mutation, 'links.' + index + '.allocationBps')} type="number" min="0" max="10000" step="1" value={row.allocationBps} onChange={(event) => updateRow(index, 'allocationBps', event.target.value)} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path={'links.' + index + '.allocationBps'} /></Field>
+          <button type="button" className="btn self-start text-[11px]" onClick={() => setRows((current) => removeRow(current, index))} disabled={Boolean(mutation.pendingAttempt)}>ลบ</button>
         </div>
       ))}
-      {rows.length === 0 && <p className="mb-3 text-xs text-muted">No WorkItem links are recorded.</p>}
-      {summary.length > 0 && <section className="mb-3 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2" aria-label="WorkItem allocation summary" data-testid="work-item-allocation-summary"><p className="text-[10px] font-bold">Current Project allocation</p>{summary.map((row) => <p key={row.workItemId} className="mt-1 break-all text-[11px] text-muted">{row.workItemId}: total {row.total} bps · remainder {row.remainder} bps{row.hasUnallocated ? ' · unallocated share present' : ''}</p>)}</section>}
-      <button type="button" className="btn text-[11px]" onClick={() => setRows((current) => addRow(current, { workItemId: '', allocationBps: '' }))} disabled={Boolean(mutation.pendingAttempt)}>Add WorkItem link</button>
+      {rows.length === 0 && <p className="mb-3 text-xs text-muted">ยังไม่มีการบันทึกการเชื่อมโยงรายการงาน</p>}
+      {summary.length > 0 && <section className="mb-3 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2" aria-label="สรุปการจัดสรรรายการงาน" data-testid="work-item-allocation-summary"><p className="text-[10px] font-bold">การจัดสรรปัจจุบันของโปรเจกต์</p>{summary.map((row) => <p key={row.workItemId} className="mt-1 break-all text-[11px] text-muted">{row.workItemId}: รวม {row.total} bps · คงเหลือ {row.remainder} bps{row.hasUnallocated ? ' · มีส่วนที่ยังไม่จัดสรร' : ''}</p>)}</section>}
+      <button type="button" className="btn text-[11px]" onClick={() => setRows((current) => addRow(current, { workItemId: '', allocationBps: '' }))} disabled={Boolean(mutation.pendingAttempt)}>เพิ่มการเชื่อมโยงรายการงาน</button>
     </FormFrame>
   )
 }
@@ -1034,9 +1053,9 @@ function GraphForm({ projectId, feature, featureEtag, graphEtag, features, onClo
     const body = buildGraphInput({ allocationMode, sets })
     if (!confirming) {
       setReview([
-        'Features in the complete graph set: ' + body.featureSets.length + ' (' + allocationMode.replace(/_/g, ' ') + ').',
-        'WorkItem links to save: ' + body.featureSets.reduce((total, set) => total + set.links.length, 0),
-        ...summary.map((row) => row.workItemId + ' · total ' + row.total + ' bps · remainder ' + row.remainder + ' bps' + (row.hasUnallocated ? ' · some share is unallocated' : '')),
+        'ฟีเจอร์ในชุดกราฟทั้งหมด: ' + body.featureSets.length + ' (' + allocationModeLabel(allocationMode) + ')',
+        'การเชื่อมโยงรายการงานที่จะบันทึก: ' + body.featureSets.reduce((total, set) => total + set.links.length, 0),
+        ...summary.map((row) => row.workItemId + ' · รวม ' + row.total + ' bps · คงเหลือ ' + row.remainder + ' bps' + (row.hasUnallocated ? ' · มีส่วนที่ยังไม่จัดสรร' : '')),
       ])
       return
     }
@@ -1048,42 +1067,42 @@ function GraphForm({ projectId, feature, featureEtag, graphEtag, features, onClo
   const disabled = !isGraphEtag(graphEtag) || sets.length === 0
   const available = knownFeatures.filter((row) => !sets.some((set) => String(set.featureId) === String(row.id)))
   return (
-    <FormFrame title="Cross-Feature Work graph" onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="Save Work graph" disabled={disabled} wide review={review} onEditReview={() => setReview(null)}>
-      <p className="mb-3 text-xs text-muted">Reconcile complete link sets for selected Features. The graph version includes every Feature, including items in history.</p>
-      {!isGraphEtag(graphEtag) && <p className="mb-3 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2 text-xs text-muted" role="status">Owner graph evidence is unavailable. Reload the Project Feature view.</p>}
-      <Field label="Allocation mode">
+    <FormFrame title="กราฟงานข้ามฟีเจอร์" onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="บันทึกกราฟงาน" disabled={disabled} wide review={review} onEditReview={() => setReview(null)}>
+      <p className="mb-3 text-xs text-muted">ปรับชุดการเชื่อมโยงทั้งหมดของฟีเจอร์ที่เลือกให้ตรงกัน เวอร์ชันของกราฟครอบคลุมทุกฟีเจอร์ รวมถึงรายการในประวัติ</p>
+      {!isGraphEtag(graphEtag) && <p className="mb-3 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2 text-xs text-muted" role="status">ไม่มีหลักฐานกราฟของเจ้าของ กรุณาโหลดหน้าฟีเจอร์ของโปรเจกต์ใหม่</p>}
+      <Field label="โหมดการจัดสรร">
         <select className="input" {...fieldControlProps(mutation, 'allocationMode')} value={allocationMode} onChange={(event) => setAllocationMode(event.target.value)} disabled={Boolean(mutation.pendingAttempt)}>
-          {ALLOCATION_MODES.map((value) => <option key={value} value={value}>{value.replace(/_/g, ' ')}</option>)}
+          {ALLOCATION_MODES.map((value) => <option key={value} value={value}>{allocationModeLabel(value)}</option>)}
         </select>
       </Field>
       {sets.map((set, setIndex) => {
         const selected = knownFeatures.find((row) => String(row.id) === String(set.featureId))
         return (
-          <section key={set.featureId} className="mb-4 rounded-lg border border-[var(--border)] p-3" aria-label={'Feature graph set ' + (selected?.code || set.featureId)}>
+          <section key={set.featureId} className="mb-4 rounded-lg border border-[var(--border)] p-3" aria-label={'ชุดกราฟของฟีเจอร์ ' + (selected?.code || set.featureId)}>
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <div><p className="text-xs font-bold">{selected?.code || 'Selected Feature'}</p><code className="break-all text-[10px] text-muted">{set.featureId}</code></div>
-              {sets.length > 1 && <button type="button" className="btn text-[11px]" onClick={() => removeFeature(set.featureId)} disabled={Boolean(mutation.pendingAttempt)}>Remove Feature</button>}
+              <div><p className="text-xs font-bold">{selected?.code || 'ฟีเจอร์ที่เลือก'}</p><code className="break-all text-[10px] text-muted">{set.featureId}</code></div>
+              {sets.length > 1 && <button type="button" className="btn text-[11px]" onClick={() => removeFeature(set.featureId)} disabled={Boolean(mutation.pendingAttempt)}>ลบฟีเจอร์ออกจากกราฟ</button>}
             </div>
             {set.links.map((row, rowIndex) => (
               <div className="mt-2 grid gap-2 sm:grid-cols-[minmax(0,2fr)_minmax(8rem,1fr)_auto]" key={set.featureId + '-link-' + rowIndex}>
-                <div data-feature-field-path={'featureSets.' + setIndex + '.links.' + rowIndex + '.workItemId'}><WorkItemPicker {...fieldControlProps(mutation, 'featureSets.' + setIndex + '.links.' + rowIndex + '.workItemId')} projectId={projectId} value={row.workItemId} onChange={(value) => updateLink(setIndex, rowIndex, 'workItemId', typeof value === 'string' ? value : value?.target?.value || '')} label="WorkItem" disabled={Boolean(mutation.pendingAttempt)} name={'featureSets.' + setIndex + '.links.' + rowIndex + '.workItemId'} dataFieldPath={'featureSets.' + setIndex + '.links.' + rowIndex + '.workItemId'} /><FieldError mutation={mutation} path={'featureSets.' + setIndex + '.links.' + rowIndex + '.workItemId'} /></div>
-                <Field label="Allocation bps"><input className="input" {...fieldControlProps(mutation, 'featureSets.' + setIndex + '.links.' + rowIndex + '.allocationBps')} type="number" min="0" max="10000" step="1" value={row.allocationBps} onChange={(event) => updateLink(setIndex, rowIndex, 'allocationBps', event.target.value)} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path={'featureSets.' + setIndex + '.links.' + rowIndex + '.allocationBps'} /></Field>
-                <button type="button" className="btn self-start text-[11px]" onClick={() => removeLink(setIndex, rowIndex)} disabled={Boolean(mutation.pendingAttempt)}>Remove</button>
+                <div data-feature-field-path={'featureSets.' + setIndex + '.links.' + rowIndex + '.workItemId'}><WorkItemPicker {...fieldControlProps(mutation, 'featureSets.' + setIndex + '.links.' + rowIndex + '.workItemId')} projectId={projectId} value={row.workItemId} onChange={(value) => updateLink(setIndex, rowIndex, 'workItemId', typeof value === 'string' ? value : value?.target?.value || '')} label="รายการงาน" disabled={Boolean(mutation.pendingAttempt)} name={'featureSets.' + setIndex + '.links.' + rowIndex + '.workItemId'} dataFieldPath={'featureSets.' + setIndex + '.links.' + rowIndex + '.workItemId'} /><FieldError mutation={mutation} path={'featureSets.' + setIndex + '.links.' + rowIndex + '.workItemId'} /></div>
+                <Field label="ค่าจัดสรร (bps)"><input className="input" {...fieldControlProps(mutation, 'featureSets.' + setIndex + '.links.' + rowIndex + '.allocationBps')} type="number" min="0" max="10000" step="1" value={row.allocationBps} onChange={(event) => updateLink(setIndex, rowIndex, 'allocationBps', event.target.value)} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path={'featureSets.' + setIndex + '.links.' + rowIndex + '.allocationBps'} /></Field>
+                <button type="button" className="btn self-start text-[11px]" onClick={() => removeLink(setIndex, rowIndex)} disabled={Boolean(mutation.pendingAttempt)}>ลบ</button>
               </div>
             ))}
-            <button type="button" className="btn mt-2 text-[11px]" onClick={() => addLink(setIndex)} disabled={Boolean(mutation.pendingAttempt)}>Add WorkItem link</button>
+            <button type="button" className="btn mt-2 text-[11px]" onClick={() => addLink(setIndex)} disabled={Boolean(mutation.pendingAttempt)}>เพิ่มการเชื่อมโยงรายการงาน</button>
           </section>
         )
       })}
       {available.length > 0 && (
-        <Field label="Add authorized Feature to graph">
+        <Field label="เพิ่มฟีเจอร์ที่ได้รับอนุญาตลงในกราฟ">
            <select className="input" value="" onChange={(event) => addFeature(event.target.value)} disabled={Boolean(mutation.pendingAttempt)}>
-            <option value="">Choose an existing Feature</option>
+            <option value="">เลือกฟีเจอร์ที่มีอยู่</option>
             {available.map((row) => <option key={row.id} value={row.id}>{row.code} · {row.title}</option>)}
           </select>
         </Field>
       )}
-      {summary.length > 0 && <section className="mb-3 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2" aria-label="WorkItem allocation summary" data-testid="work-item-allocation-summary"><p className="text-[10px] font-bold">Current Project allocation</p>{summary.map((row) => <p key={row.workItemId} className="mt-1 break-all text-[11px] text-muted">{row.workItemId}: total {row.total} bps · remainder {row.remainder} bps{row.hasUnallocated ? ' · unallocated share present' : ''}</p>)}</section>}
+      {summary.length > 0 && <section className="mb-3 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2" aria-label="สรุปการจัดสรรรายการงาน" data-testid="work-item-allocation-summary"><p className="text-[10px] font-bold">การจัดสรรปัจจุบันของโปรเจกต์</p>{summary.map((row) => <p key={row.workItemId} className="mt-1 break-all text-[11px] text-muted">{row.workItemId}: รวม {row.total} bps · คงเหลือ {row.remainder} bps{row.hasUnallocated ? ' · มีส่วนที่ยังไม่จัดสรร' : ''}</p>)}</section>}
     </FormFrame>
   )
 }
@@ -1098,7 +1117,7 @@ function RequirementsForm({ projectId, feature, featureEtag, snapshotsState, onC
     const body = buildRequirementBindingsInput(rows)
     if (!confirming) {
       setReview([
-        'Requirement bindings to save: ' + body.bindings.length,
+        'การผูกข้อกำหนดที่จะบันทึก: ' + body.bindings.length,
         ...body.bindings.map((row) => row.governanceSnapshotId + ' · ' + row.sourceNamespace + ':' + row.requirementKey),
       ])
       return
@@ -1110,31 +1129,31 @@ function RequirementsForm({ projectId, feature, featureEtag, snapshotsState, onC
   }
   const disabled = !isFeatureEtag(featureEtag, feature?.id)
   return (
-    <FormFrame title={'Requirement evidence · ' + (feature?.code || '')} onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="Save requirements" disabled={disabled} wide review={review} onEditReview={() => setReview(null)}>
-      <p className="mb-3 text-xs text-muted">Requirement subjects are server-owned. Select a VALID snapshot when available; unknown or unavailable evidence stays explicit.</p>
-      {snapshotsState.loading && <p className="mb-3 text-xs text-muted" role="status">Loading authorized snapshot metadata…</p>}
-      {snapshotsState.error && snapshotsState.items.length === 0 && <p className="mb-3 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2 text-xs text-muted" role="status">Snapshot evidence is unavailable. Existing values remain visible and the server will decide whether a binding can be saved.</p>}
-      {snapshotsState.error && snapshotsState.items.length > 0 && <p className="mb-3 text-xs text-muted" role="status">More snapshot evidence is unavailable. Loaded values remain visible.</p>}
+    <FormFrame title={'หลักฐานข้อกำหนด · ' + (feature?.code || '')} onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="บันทึกข้อกำหนด" disabled={disabled} wide review={review} onEditReview={() => setReview(null)}>
+      <p className="mb-3 text-xs text-muted">หัวข้อของข้อกำหนดถูกกำหนดโดยเซิร์ฟเวอร์ เลือกสแนปชอตที่ถูกต้อง (VALID) เมื่อมี หลักฐานที่ไม่ทราบหรือไม่พร้อมใช้งานจะแสดงให้เห็นชัดเจน</p>
+      {snapshotsState.loading && <p className="mb-3 text-xs text-muted" role="status">กำลังโหลดข้อมูลสแนปชอตที่ได้รับอนุญาต…</p>}
+      {snapshotsState.error && snapshotsState.items.length === 0 && <p className="mb-3 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2 text-xs text-muted" role="status">หลักฐานสแนปชอตไม่พร้อมใช้งาน ค่าที่มีอยู่ยังแสดงอยู่ และเซิร์ฟเวอร์จะตัดสินว่าบันทึกการผูกได้หรือไม่</p>}
+      {snapshotsState.error && snapshotsState.items.length > 0 && <p className="mb-3 text-xs text-muted" role="status">ไม่สามารถโหลดหลักฐานสแนปชอตเพิ่มได้ ค่าที่โหลดแล้วยังแสดงอยู่</p>}
       {rows.map((row, index) => (
         <div className="mb-3 grid gap-2 rounded-lg border border-[var(--border)] p-3 sm:grid-cols-2" key={'binding-' + index}>
-          <Field label="Governance Snapshot ID">
+          <Field label="รหัสสแนปชอตการกำกับดูแล">
             <input className="input" {...fieldControlProps(mutation, 'bindings.' + index + '.governanceSnapshotId')} value={row.governanceSnapshotId} onChange={(event) => updateRow(index, 'governanceSnapshotId', event.target.value)} list="feature-snapshot-options" disabled={Boolean(mutation.pendingAttempt)} />
             <FieldError mutation={mutation} path={'bindings.' + index + '.governanceSnapshotId'} />
           </Field>
-          <Field label="Source namespace"><input className="input" {...fieldControlProps(mutation, 'bindings.' + index + '.sourceNamespace')} value={row.sourceNamespace} onChange={(event) => updateRow(index, 'sourceNamespace', event.target.value)} maxLength={128} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path={'bindings.' + index + '.sourceNamespace'} /></Field>
-          <Field label="Requirement key"><input className="input" {...fieldControlProps(mutation, 'bindings.' + index + '.requirementKey')} value={row.requirementKey} onChange={(event) => updateRow(index, 'requirementKey', event.target.value)} maxLength={128} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path={'bindings.' + index + '.requirementKey'} /></Field>
-          <Field label="Revision hash"><input className="input font-mono text-[11px]" {...fieldControlProps(mutation, 'bindings.' + index + '.revisionHash')} value={row.revisionHash} onChange={(event) => updateRow(index, 'revisionHash', event.target.value)} maxLength={64} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path={'bindings.' + index + '.revisionHash'} /></Field>
-          <Field label="Acceptance reference"><input className="input" {...fieldControlProps(mutation, 'bindings.' + index + '.acceptanceRef')} value={row.acceptanceRef} onChange={(event) => updateRow(index, 'acceptanceRef', event.target.value)} maxLength={1000} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path={'bindings.' + index + '.acceptanceRef'} /></Field>
-          <div className="sm:col-span-2 rounded-lg bg-[var(--surface-mid)] px-2 py-1 text-[11px] text-muted">Canonical subject: {row.canonicalSubject || (row.governanceSnapshotId ? 'UNAVAILABLE until this evidence is verified.' : 'UNAVAILABLE pending evidence.')}</div>
-          <button type="button" className="btn self-start text-[11px]" onClick={() => setRows((current) => removeRow(current, index))} disabled={Boolean(mutation.pendingAttempt)}>Remove</button>
+          <Field label="เนมสเปซต้นทาง"><input className="input" {...fieldControlProps(mutation, 'bindings.' + index + '.sourceNamespace')} value={row.sourceNamespace} onChange={(event) => updateRow(index, 'sourceNamespace', event.target.value)} maxLength={128} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path={'bindings.' + index + '.sourceNamespace'} /></Field>
+          <Field label="คีย์ข้อกำหนด"><input className="input" {...fieldControlProps(mutation, 'bindings.' + index + '.requirementKey')} value={row.requirementKey} onChange={(event) => updateRow(index, 'requirementKey', event.target.value)} maxLength={128} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path={'bindings.' + index + '.requirementKey'} /></Field>
+          <Field label="แฮชของฉบับแก้ไข"><input className="input font-mono text-[11px]" {...fieldControlProps(mutation, 'bindings.' + index + '.revisionHash')} value={row.revisionHash} onChange={(event) => updateRow(index, 'revisionHash', event.target.value)} maxLength={64} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path={'bindings.' + index + '.revisionHash'} /></Field>
+          <Field label="การอ้างอิงเกณฑ์การยอมรับ"><input className="input" {...fieldControlProps(mutation, 'bindings.' + index + '.acceptanceRef')} value={row.acceptanceRef} onChange={(event) => updateRow(index, 'acceptanceRef', event.target.value)} maxLength={1000} disabled={Boolean(mutation.pendingAttempt)} /><FieldError mutation={mutation} path={'bindings.' + index + '.acceptanceRef'} /></Field>
+          <div className="sm:col-span-2 rounded-lg bg-[var(--surface-mid)] px-2 py-1 text-[11px] text-muted">หัวข้อมาตรฐาน: {row.canonicalSubject || (row.governanceSnapshotId ? 'ไม่พร้อมใช้งานจนกว่าจะตรวจสอบหลักฐานนี้' : 'ไม่พร้อมใช้งานจนกว่าจะมีหลักฐาน')}</div>
+          <button type="button" className="btn self-start text-[11px]" onClick={() => setRows((current) => removeRow(current, index))} disabled={Boolean(mutation.pendingAttempt)}>ลบ</button>
         </div>
       ))}
-      {rows.length === 0 && <p className="mb-3 text-xs text-muted">No requirement bindings are recorded.</p>}
+      {rows.length === 0 && <p className="mb-3 text-xs text-muted">ยังไม่มีการบันทึกการผูกข้อกำหนด</p>}
       <datalist id="feature-snapshot-options">
         {(snapshotsState.items || []).map((snapshot) => <option key={snapshot.id} value={snapshot.id}>{snapshot.commitSha}</option>)}
       </datalist>
-      {snapshotsState.nextCursor && <button type="button" className="btn mt-2 text-[11px]" onClick={snapshotsState.loadMore} disabled={snapshotsState.loadingMore}>{snapshotsState.loadingMore ? 'Loading snapshots…' : 'Load more snapshot options'}</button>}
-       <button type="button" className="btn text-[11px]" onClick={() => setRows((current) => addRow(current, { governanceSnapshotId: '', sourceNamespace: '', requirementKey: '', revisionHash: '', acceptanceRef: '' }))} disabled={Boolean(mutation.pendingAttempt)}>Add requirement binding</button>
+      {snapshotsState.nextCursor && <button type="button" className="btn mt-2 text-[11px]" onClick={snapshotsState.loadMore} disabled={snapshotsState.loadingMore}>{snapshotsState.loadingMore ? 'กำลังโหลดสแนปชอต…' : 'โหลดตัวเลือกสแนปชอตเพิ่ม'}</button>}
+       <button type="button" className="btn text-[11px]" onClick={() => setRows((current) => addRow(current, { governanceSnapshotId: '', sourceNamespace: '', requirementKey: '', revisionHash: '', acceptanceRef: '' }))} disabled={Boolean(mutation.pendingAttempt)}>เพิ่มการผูกข้อกำหนด</button>
     </FormFrame>
   )
 }
@@ -1165,14 +1184,14 @@ function CaptureSnapshotForm({ projectId, onClose, onSaved }) {
     } catch {}
   }
   return (
-    <FormFrame title="Capture governance snapshot" onClose={onClose} onSubmit={submit} mutation={{ ...mutation, error: inputError || mutation.error }} submitLabel="Capture snapshot" wide>
-      <p className="mb-3 text-xs text-muted">The server-local verifier decides whether this intent is VALID. Checkout paths and proof flags are never accepted from this form.</p>
-      <Field label="Repository ID"><input className="input" data-testid="snapshot-repository-id" value={values.repositoryId} onChange={(event) => update('repositoryId', event.target.value)} required disabled={Boolean(mutation.pendingAttempt)} /></Field>
+    <FormFrame title="บันทึกสแนปชอตการกำกับดูแล" onClose={onClose} onSubmit={submit} mutation={{ ...mutation, error: inputError || mutation.error }} submitLabel="บันทึกสแนปชอต" wide>
+      <p className="mb-3 text-xs text-muted">ตัวตรวจสอบบนเซิร์ฟเวอร์จะตัดสินว่าคำสั่งนี้ถูกต้อง (VALID) หรือไม่ ฟอร์มนี้ไม่รับพาธของ checkout หรือค่าพิสูจน์ใด ๆ</p>
+      <Field label="รหัสที่เก็บโค้ด"><input className="input" data-testid="snapshot-repository-id" value={values.repositoryId} onChange={(event) => update('repositoryId', event.target.value)} required disabled={Boolean(mutation.pendingAttempt)} /></Field>
       <div className="grid gap-1 sm:grid-cols-2">
         <Field label="Commit SHA"><input className="input font-mono text-[11px]" data-testid="snapshot-commit-sha" value={values.commitSha} onChange={(event) => update('commitSha', event.target.value)} required disabled={Boolean(mutation.pendingAttempt)} /></Field>
-        <Field label="Manifest hash"><input className="input font-mono text-[11px]" data-testid="snapshot-manifest-hash" value={values.manifestHash} onChange={(event) => update('manifestHash', event.target.value)} required disabled={Boolean(mutation.pendingAttempt)} /></Field>
+        <Field label="แฮชของ manifest"><input className="input font-mono text-[11px]" data-testid="snapshot-manifest-hash" value={values.manifestHash} onChange={(event) => update('manifestHash', event.target.value)} required disabled={Boolean(mutation.pendingAttempt)} /></Field>
       </div>
-      <Field label="Source manifest JSON" hint="Required keys: schemaVersion and entries. The server verifies all provenance.">
+      <Field label="Source manifest (JSON)" hint="ต้องมีคีย์ schemaVersion และ entries เซิร์ฟเวอร์จะตรวจสอบที่มาทั้งหมด">
         <textarea className="input min-h-40 font-mono text-[11px]" data-testid="snapshot-source-manifest" value={values.sourceManifest} onChange={(event) => update('sourceManifest', event.target.value)} required disabled={Boolean(mutation.pendingAttempt)} />
       </Field>
     </FormFrame>
@@ -1182,26 +1201,26 @@ function CaptureSnapshotForm({ projectId, onClose, onSaved }) {
 function SnapshotList({ projectId, onClose, onAction }) {
   const snapshots = useOwnerSnapshots(projectId, true)
   return (
-    <FormDialog title="Governance snapshot evidence" onClose={onClose}>
-      <p className="mb-3 text-xs text-muted">Only owner-safe immutable metadata is shown. Source manifests and verifier proof remain server-side.</p>
-      {snapshots.loading ? <p className="text-xs text-muted" role="status">Loading snapshot metadata…</p> : snapshots.error && snapshots.items.length === 0 ? <p className="rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2 text-xs text-muted" role="status">Snapshot evidence is unavailable.</p> : snapshots.items.length === 0 ? <p className="text-xs text-muted">No VALID governance snapshots are available.</p> : (
-        <ul className="space-y-2" aria-label="Governance snapshots">
+    <FormDialog title="หลักฐานสแนปชอตการกำกับดูแล" onClose={onClose}>
+      <p className="mb-3 text-xs text-muted">แสดงเฉพาะข้อมูลเมตาที่แก้ไขไม่ได้และปลอดภัยสำหรับเจ้าของ source manifest และหลักฐานของตัวตรวจสอบยังคงอยู่ฝั่งเซิร์ฟเวอร์</p>
+      {snapshots.loading ? <p className="text-xs text-muted" role="status">กำลังโหลดข้อมูลสแนปชอต…</p> : snapshots.error && snapshots.items.length === 0 ? <p className="rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2 text-xs text-muted" role="status">หลักฐานสแนปชอตไม่พร้อมใช้งาน</p> : snapshots.items.length === 0 ? <p className="text-xs text-muted">ไม่มีสแนปชอตการกำกับดูแลที่ถูกต้อง (VALID)</p> : (
+        <ul className="space-y-2" aria-label="สแนปชอตการกำกับดูแล">
           {snapshots.items.map((snapshot) => (
             <li key={snapshot.id} className="min-w-0 rounded-lg border border-[var(--border)] p-3 text-[11px]">
               <p className="break-all font-semibold">{snapshot.id}</p>
-              <p className="mt-1 break-all text-muted">Repository {snapshot.repositoryId}</p>
+              <p className="mt-1 break-all text-muted">ที่เก็บโค้ด {snapshot.repositoryId}</p>
               <p className="mt-1 break-all text-muted">Commit {snapshot.commitSha}</p>
               <p className="mt-1 break-all text-muted">Manifest {snapshot.manifestHash}</p>
-              <p className="mt-1 text-muted">Captured {snapshot.capturedAt} · {snapshot.validationStatus}</p>
+              <p className="mt-1 text-muted">บันทึกเมื่อ {snapshot.capturedAt} · {snapshot.validationStatus}</p>
             </li>
           ))}
         </ul>
       )}
-      {snapshots.error && snapshots.items.length > 0 && <p className="mt-2 text-xs text-muted" role="status">More snapshot evidence is unavailable. The loaded entries remain visible.</p>}
-      {snapshots.nextCursor && <button type="button" className="btn mt-3 text-[11px]" onClick={snapshots.loadMore} disabled={snapshots.loadingMore}>{snapshots.loadingMore ? 'Loading snapshots…' : 'Load more snapshots'}</button>}
+      {snapshots.error && snapshots.items.length > 0 && <p className="mt-2 text-xs text-muted" role="status">ไม่สามารถโหลดหลักฐานสแนปชอตเพิ่มได้ รายการที่โหลดแล้วยังแสดงอยู่</p>}
+      {snapshots.nextCursor && <button type="button" className="btn mt-3 text-[11px]" onClick={snapshots.loadMore} disabled={snapshots.loadingMore}>{snapshots.loadingMore ? 'กำลังโหลดสแนปชอต…' : 'โหลดสแนปชอตเพิ่ม'}</button>}
       <div className="mt-4 flex flex-wrap justify-end gap-2">
-        <button type="button" className="btn" onClick={onClose}>Close</button>
-        <button type="button" className="btn btn-primary" onClick={() => onAction(FEATURE_FORM_ACTIONS.CAPTURE)}>Capture snapshot</button>
+        <button type="button" className="btn" onClick={onClose}>ปิด</button>
+        <button type="button" className="btn btn-primary" onClick={() => onAction(FEATURE_FORM_ACTIONS.CAPTURE)}>บันทึกสแนปชอต</button>
       </div>
     </FormDialog>
   )
@@ -1276,10 +1295,10 @@ function DeleteFeatureForm({ projectId, feature, featureEtag, onClose, onSaved }
   }
   const disabled = !confirmed || !isFeatureEtag(featureEtag, feature?.id)
   return (
-    <FormFrame title={'Delete ' + (feature?.code || 'Feature')} onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="Delete Feature" danger disabled={disabled}>
-      <p className="text-xs text-muted">This moves the Feature and its active relationships into history. The saved record and its deletion history remain available for restoration.</p>
-      <label className="mt-4 flex items-start gap-2 text-xs"><input type="checkbox" className="mt-0.5" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} /> <span>I understand this changes the Feature lifecycle and preserves a server tombstone.</span></label>
-      {!isFeatureEtag(featureEtag, feature?.id) && <p className="mt-3 text-xs text-muted" role="status">The current Feature version is unavailable. Reload the detail before deleting.</p>}
+    <FormFrame title={'ลบ ' + (feature?.code || 'ฟีเจอร์')} onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="ลบฟีเจอร์" danger disabled={disabled}>
+      <p className="text-xs text-muted">การดำเนินการนี้จะย้ายฟีเจอร์และความสัมพันธ์ที่ใช้งานอยู่ไปไว้ในประวัติ ข้อมูลที่บันทึกไว้และประวัติการลบยังคงอยู่เพื่อให้กู้คืนได้</p>
+      <label className="mt-4 flex items-start gap-2 text-xs"><input type="checkbox" className="mt-0.5" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} /> <span>ฉันเข้าใจว่าการดำเนินการนี้เปลี่ยนวงจรชีวิตของฟีเจอร์และเซิร์ฟเวอร์จะเก็บบันทึกการลบไว้</span></label>
+      {!isFeatureEtag(featureEtag, feature?.id) && <p className="mt-3 text-xs text-muted" role="status">ไม่มีเวอร์ชันปัจจุบันของฟีเจอร์ กรุณาโหลดรายละเอียดใหม่ก่อนลบ</p>}
     </FormFrame>
   )
 }
@@ -1304,21 +1323,21 @@ function RestoreFeatureForm({ projectId, onClose, onSaved }) {
     } catch {}
   }
   return (
-    <FormFrame title="Restore deleted Feature" onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="Restore Feature" disabled={!selected} wide={false}>
-      <p className="mb-3 text-xs text-muted">Choose a Feature from history. Restore uses its latest saved version.</p>
-      {deleted.loading ? <p className="text-xs text-muted" role="status">Loading deleted Features…</p> : deleted.error && deleted.items.length === 0 ? <p className="rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2 text-xs text-muted" role="status">Deleted Feature evidence is unavailable.</p> : deleted.items.length === 0 ? <p className="text-xs text-muted">No deleted Features are available to restore.</p> : (
+    <FormFrame title="กู้คืนฟีเจอร์ที่ลบแล้ว" onClose={onClose} onSubmit={submit} mutation={mutation} submitLabel="กู้คืนฟีเจอร์" disabled={!selected} wide={false}>
+      <p className="mb-3 text-xs text-muted">เลือกฟีเจอร์จากประวัติ การกู้คืนจะใช้เวอร์ชันที่บันทึกล่าสุด</p>
+      {deleted.loading ? <p className="text-xs text-muted" role="status">กำลังโหลดฟีเจอร์ที่ลบแล้ว…</p> : deleted.error && deleted.items.length === 0 ? <p className="rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2 text-xs text-muted" role="status">ไม่มีข้อมูลฟีเจอร์ที่ลบแล้ว</p> : deleted.items.length === 0 ? <p className="text-xs text-muted">ไม่มีฟีเจอร์ที่ลบแล้วให้กู้คืน</p> : (
         <>
-          <Field label="Deleted Feature">
+          <Field label="ฟีเจอร์ที่ลบแล้ว">
             <select className="input" data-testid="feature-restore-select" value={featureId} onChange={(event) => setFeatureId(event.target.value)}>
-              <option value="">Choose a deleted Feature</option>
-              {deleted.items.map((row) => <option key={row.id} value={row.id}>{row.code} · version {row.version}</option>)}
+              <option value="">เลือกฟีเจอร์ที่ลบแล้ว</option>
+              {deleted.items.map((row) => <option key={row.id} value={row.id}>{row.code} · เวอร์ชัน {row.version}</option>)}
             </select>
           </Field>
-          {deleted.error && <p className="mt-2 text-xs text-muted" role="status">More deleted Features are unavailable. Loaded history remains visible.</p>}
-          {deleted.nextCursor && <button type="button" className="btn mt-2 text-[11px]" onClick={deleted.loadMore} disabled={deleted.loadingMore}>{deleted.loadingMore ? 'Loading history…' : 'Load more deleted Features'}</button>}
+          {deleted.error && <p className="mt-2 text-xs text-muted" role="status">ไม่สามารถโหลดฟีเจอร์ที่ลบแล้วเพิ่มได้ ประวัติที่โหลดแล้วยังแสดงอยู่</p>}
+          {deleted.nextCursor && <button type="button" className="btn mt-2 text-[11px]" onClick={deleted.loadMore} disabled={deleted.loadingMore}>{deleted.loadingMore ? 'กำลังโหลดประวัติ…' : 'โหลดฟีเจอร์ที่ลบแล้วเพิ่ม'}</button>}
         </>
       )}
-      {selected && <p className="mt-2 break-all text-[10px] text-muted">Deleted {selected.deletedAt}</p>}
+      {selected && <p className="mt-2 break-all text-[10px] text-muted">ลบเมื่อ {selected.deletedAt}</p>}
     </FormFrame>
   )
 }
@@ -1331,16 +1350,16 @@ export function FeatureOwnerActions({ canMutate, feature, featureEtag, onAction 
   if (!canMutate || !feature) return null
   const hasEtag = isFeatureEtag(featureEtag, feature.id)
   return (
-    <section className="mt-5 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] p-3" aria-label="Feature owner actions" data-testid="feature-owner-actions">
-      <p className="text-[10px] font-bold text-muted">Owner actions</p>
-      <p className="mt-1 text-[11px] text-muted">Changes are checked against the latest saved Feature before they are saved.</p>
+    <section className="mt-5 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] p-3" aria-label="การดำเนินการของเจ้าของฟีเจอร์" data-testid="feature-owner-actions">
+      <p className="text-[10px] font-bold text-muted">การดำเนินการของเจ้าของ</p>
+      <p className="mt-1 text-[11px] text-muted">การเปลี่ยนแปลงจะถูกตรวจสอบกับฟีเจอร์เวอร์ชันล่าสุดก่อนบันทึก</p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" className="btn text-[11px]" onClick={(event) => onAction(FEATURE_FORM_ACTIONS.EDIT, event.currentTarget)} disabled={!hasEtag}>Edit Feature</button>
-        <button type="button" className="btn text-[11px]" onClick={(event) => onAction(FEATURE_FORM_ACTIONS.CONTRIBUTIONS, event.currentTarget)} disabled={!hasEtag}>Edit Domain contributions</button>
-        <button type="button" className="btn text-[11px]" onClick={(event) => onAction(FEATURE_FORM_ACTIONS.WORK_LINKS, event.currentTarget)} disabled={!hasEtag}>Edit Work links</button>
-        <button type="button" className="btn text-[11px]" onClick={(event) => onAction(FEATURE_FORM_ACTIONS.GRAPH, event.currentTarget)}>Edit Work graph</button>
-        <button type="button" className="btn text-[11px]" onClick={(event) => onAction(FEATURE_FORM_ACTIONS.REQUIREMENTS, event.currentTarget)} disabled={!hasEtag}>Edit Requirement bindings</button>
-        <button type="button" className="btn text-[11px]" onClick={(event) => onAction(FEATURE_FORM_ACTIONS.DELETE, event.currentTarget)} disabled={!hasEtag}>Delete Feature</button>
+        <button type="button" className="btn text-[11px]" onClick={(event) => onAction(FEATURE_FORM_ACTIONS.EDIT, event.currentTarget)} disabled={!hasEtag}>แก้ไขฟีเจอร์</button>
+        <button type="button" className="btn text-[11px]" onClick={(event) => onAction(FEATURE_FORM_ACTIONS.CONTRIBUTIONS, event.currentTarget)} disabled={!hasEtag}>แก้ไขโดเมนที่ร่วมสนับสนุน</button>
+        <button type="button" className="btn text-[11px]" onClick={(event) => onAction(FEATURE_FORM_ACTIONS.WORK_LINKS, event.currentTarget)} disabled={!hasEtag}>แก้ไขการเชื่อมโยงงาน</button>
+        <button type="button" className="btn text-[11px]" onClick={(event) => onAction(FEATURE_FORM_ACTIONS.GRAPH, event.currentTarget)}>แก้ไขกราฟงาน</button>
+        <button type="button" className="btn text-[11px]" onClick={(event) => onAction(FEATURE_FORM_ACTIONS.REQUIREMENTS, event.currentTarget)} disabled={!hasEtag}>แก้ไขการผูกข้อกำหนด</button>
+        <button type="button" className="btn text-[11px]" onClick={(event) => onAction(FEATURE_FORM_ACTIONS.DELETE, event.currentTarget)} disabled={!hasEtag}>ลบฟีเจอร์</button>
       </div>
     </section>
   )

@@ -11,14 +11,16 @@ import { api, LoadingCard } from './useApi'
 // @tested tests/e2e/project-domain-view.spec.js
 
 const UNAVAILABLE = 'UNAVAILABLE'
+const UNKNOWN_COUNT = 'ไม่ทราบ'
 
 function countLabel(value) {
-  return Number.isInteger(value) && value >= 0 ? String(value) : 'Unknown'
+  return Number.isInteger(value) && value >= 0 ? String(value) : UNKNOWN_COUNT
 }
 
+// Display mapping only: the stored/API state values stay unchanged.
 function stateLabel(value) {
-  if (value === UNAVAILABLE || value == null) return 'Unavailable'
-  if (value === 'NOT_BOUND') return 'No feature bindings'
+  if (value === UNAVAILABLE || value == null) return 'ไม่พร้อมใช้งาน'
+  if (value === 'NOT_BOUND') return 'ยังไม่มีการผูกฟีเจอร์'
   return String(value).replaceAll('_', ' ')
 }
 
@@ -45,7 +47,7 @@ function DomainRow({ domain }) {
   const featureIds = Array.isArray(domain.featureIds) ? domain.featureIds : []
   const technicalOwnerIds = Array.isArray(ownership.technicalOwnerIds) ? ownership.technicalOwnerIds : []
   const evidence = Array.isArray(domain.evidence) ? domain.evidence : []
-  const label = domain.label || 'Unknown domain'
+  const label = !mapped ? 'โดเมนที่ไม่รู้จัก' : domain.label || 'โดเมนที่ไม่รู้จัก'
 
   return (
     <li
@@ -56,49 +58,49 @@ function DomainRow({ domain }) {
       <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="break-words text-base font-bold">{label}</h3>
-          <code className="mt-1 block break-all text-[11px] text-muted">{domain.domainId || 'Unknown domain ID'}</code>
+          <code className="mt-1 block break-all text-[11px] text-muted">{domain.domainId || 'ไม่มีรหัสโดเมน'}</code>
         </div>
-        <StatePill label={mapped ? 'Mapped' : 'Unknown binding'} tone={mapped ? 'active' : 'planned'} />
+        <StatePill label={mapped ? 'จับคู่แล้ว' : 'การผูกที่ไม่รู้จัก'} tone={mapped ? 'active' : 'planned'} />
       </div>
 
       <div className="mt-4 grid min-w-0 gap-2 sm:grid-cols-2">
         <div className="min-w-0 rounded-lg border border-[var(--border)] px-3 py-2">
-          <p className="text-[10px] font-semibold text-muted">Work served</p>
-          <p className="mt-1 break-words text-sm font-bold">{countLabel(work.uniqueWorkCount)} unique work items</p>
-          <p className="mt-0.5 break-words text-[11px] text-muted">{countLabel(work.workstreamCount)} workstreams</p>
+          <p className="text-[10px] font-semibold text-muted">งานที่โดเมนนี้รองรับ</p>
+          <p className="mt-1 break-words text-sm font-bold">{countLabel(work.uniqueWorkCount)} รายการงานที่ไม่ซ้ำกัน</p>
+          <p className="mt-0.5 break-words text-[11px] text-muted">{countLabel(work.workstreamCount)} สายงาน</p>
         </div>
         <div className="min-w-0 rounded-lg border border-[var(--border)] px-3 py-2">
-          <p className="text-[10px] font-semibold text-muted">Ownership</p>
-          <p className="mt-1 break-words text-sm font-bold">{countLabel(ownership.primaryWorkstreamCount)} primary</p>
-          <p className="mt-0.5 break-words text-[11px] text-muted">{countLabel(ownership.supportingWorkstreamCount)} supporting</p>
+          <p className="text-[10px] font-semibold text-muted">ความรับผิดชอบ</p>
+          <p className="mt-1 break-words text-sm font-bold">{countLabel(ownership.primaryWorkstreamCount)} สายงานหลัก</p>
+          <p className="mt-0.5 break-words text-[11px] text-muted">{countLabel(ownership.supportingWorkstreamCount)} สายงานสนับสนุน</p>
         </div>
       </div>
 
       <dl className="mt-3 grid min-w-0 gap-2 sm:grid-cols-2">
-        <DomainState label="Feature state" value={domain.featureState} />
-        <DomainState label="Blockers" value={domain.blockerState} />
-        <DomainState label="Contract state" value={domain.contractState} />
-        <DomainState label="Gap state" value={domain.gapState} />
+        <DomainState label="สถานะฟีเจอร์" value={domain.featureState} />
+        <DomainState label="สิ่งที่ติดขัด" value={domain.blockerState} />
+        <DomainState label="สถานะสัญญา" value={domain.contractState} />
+        <DomainState label="สถานะช่องว่าง" value={domain.gapState} />
       </dl>
 
       <div className="mt-3 space-y-1 text-[11px] text-muted">
         <p>
-          <span className="font-semibold text-[var(--text)]">Technical owners:</span>{' '}
-          <span className="break-all">{technicalOwnerIds.length > 0 ? technicalOwnerIds.join(', ') : 'None recorded'}</span>
+          <span className="font-semibold text-[var(--text)]">เจ้าของด้านเทคนิค:</span>{' '}
+          <span className="break-all">{technicalOwnerIds.length > 0 ? technicalOwnerIds.join(', ') : 'ยังไม่มีการบันทึก'}</span>
         </p>
         <p>
-          <span className="font-semibold text-[var(--text)]">Features:</span>{' '}
-          {featureIds.length > 0 ? `${featureIds.length} binding${featureIds.length === 1 ? '' : 's'} reported` : 'No Project Feature bindings available'}
+          <span className="font-semibold text-[var(--text)]">ฟีเจอร์:</span>{' '}
+          {featureIds.length > 0 ? `รายงานการผูก ${featureIds.length} รายการ` : 'ยังไม่มีการผูกฟีเจอร์ของโปรเจกต์'}
         </p>
         <p>
-          <span className="font-semibold text-[var(--text)]">Evidence:</span>{' '}
-          {evidence.length > 0 ? `${evidence.length} record${evidence.length === 1 ? '' : 's'}` : 'No evidence available'}
+          <span className="font-semibold text-[var(--text)]">หลักฐาน:</span>{' '}
+          {evidence.length > 0 ? `${evidence.length} รายการ` : 'ยังไม่มีหลักฐาน'}
         </p>
       </div>
 
       {!mapped && (
         <p className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--surface-mid)] px-3 py-2 text-[11px] text-muted" role="note">
-          This binding has no matching catalog label yet, so the imported ID stays visible as unknown.
+          การผูกนี้ยังไม่มีชื่อที่ตรงกันในแค็ตตาล็อก จึงแสดงรหัสที่นำเข้ามาไว้ในฐานะโดเมนที่ไม่รู้จัก
         </p>
       )}
     </li>
@@ -109,14 +111,14 @@ function UnassignedSection({ count }) {
   const unassigned = countLabel(count)
   return (
     <Card data-view-state="unassigned">
-      <SectionTitle caption="Active Workstreams without a primary domain binding">Unassigned workstreams</SectionTitle>
+      <SectionTitle caption="สายงานที่กำลังดำเนินการแต่ยังไม่มีการผูกโดเมนหลัก">สายงานที่ยังไม่ได้กำหนดโดเมน</SectionTitle>
       <p className="text-sm font-bold">{unassigned}</p>
       <p className="mt-1 text-xs text-muted">
         {unassigned === '0'
-          ? 'Every active Workstream has a primary domain binding.'
-          : unassigned === 'Unknown'
-            ? 'An unassigned count is not available.'
-            : `${unassigned} active Workstream${unassigned === '1' ? '' : 's'} have no primary domain binding.`}
+          ? 'ทุกสายงานที่กำลังดำเนินการมีการผูกโดเมนหลักแล้ว'
+          : unassigned === UNKNOWN_COUNT
+            ? 'ไม่มีจำนวนสายงานที่ยังไม่ได้กำหนดโดเมน'
+            : `มี ${unassigned} สายงานที่กำลังดำเนินการและยังไม่มีการผูกโดเมนหลัก`}
       </p>
     </Card>
   )
@@ -125,21 +127,21 @@ function UnassignedSection({ count }) {
 function requestState(error) {
   if (error?.status === 401) {
     return {
-      title: 'Authentication required',
-      detail: 'Sign in again to view this Project domain projection.',
+      title: 'ต้องเข้าสู่ระบบ',
+      detail: 'กรุณาเข้าสู่ระบบอีกครั้งเพื่อดูโดเมนการดำเนินงานของโปรเจกต์นี้',
       state: 'forbidden',
     }
   }
   if (error?.status === 404) {
     return {
-      title: 'Project not found',
-      detail: 'This Project is unavailable in the current authorized scope.',
+      title: 'ไม่พบโปรเจกต์',
+      detail: 'โปรเจกต์นี้ไม่พร้อมใช้งานในขอบเขตที่ได้รับอนุญาตในขณะนี้',
       state: 'not-found',
     }
   }
   return {
-    title: 'Execution Domains unavailable',
-    detail: error?.message || 'The Project domain projection could not be loaded.',
+    title: 'โดเมนการดำเนินงานไม่พร้อมใช้งาน',
+    detail: 'ไม่สามารถโหลดโดเมนการดำเนินงานของโปรเจกต์นี้ได้ กรุณาลองใหม่อีกครั้ง',
     state: 'request-failed',
   }
 }
@@ -184,7 +186,7 @@ export default function ProjectDomainView({ projectId }) {
 
   if (loading || !requestIsCurrent) {
     return (
-      <div data-testid="project-domain-view" data-view-state="loading" aria-label="Execution Domains loading">
+      <div data-testid="project-domain-view" data-view-state="loading" aria-label="กำลังโหลดโดเมนการดำเนินงาน">
         <LoadingCard />
       </div>
     )
@@ -202,7 +204,7 @@ export default function ProjectDomainView({ projectId }) {
   if (!data || !dataIsCurrent || !Array.isArray(data.domains)) {
     return (
       <div data-testid="project-domain-view" data-view-state="request-failed">
-        <ErrorState title="Execution Domains unavailable" detail="The Project domain projection response is incomplete." />
+        <ErrorState title="โดเมนการดำเนินงานไม่พร้อมใช้งาน" detail="ข้อมูลโดเมนการดำเนินงานของโปรเจกต์ที่ได้รับไม่สมบูรณ์" />
       </div>
     )
   }
@@ -213,37 +215,37 @@ export default function ProjectDomainView({ projectId }) {
   return (
     <div className="min-w-0 space-y-5" data-testid="project-domain-view" data-view-state={domains.length === 0 ? 'empty' : 'ready'}>
       <PageHeader
-        eyebrow="Project · Delivery Design"
-        title="Execution Domains"
-        subtitle="Domains served by this Project's workstreams"
-        actions={<StatePill label={snapshotUnavailable ? 'Snapshot unavailable' : `Snapshot ${stateLabel(data.snapshotState)}`} />}
+        eyebrow="โปรเจกต์ · การออกแบบการส่งมอบ"
+        title="โดเมนการดำเนินงาน"
+        subtitle="โดเมนที่สายงานของโปรเจกต์นี้รองรับ"
+        actions={<StatePill label={snapshotUnavailable ? 'สแนปชอตไม่พร้อมใช้งาน' : `สแนปชอต ${stateLabel(data.snapshotState)}`} />}
       />
 
-      <section className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3" aria-label="Project domain summary">
-        <Kpi label="Unique active work" value={countLabel(data.totalUniqueWorkCount)} meta="Counted once per Project" />
-        <Kpi label="Unassigned workstreams" value={countLabel(data.unboundWorkstreamCount)} meta="No primary domain binding" />
-        <Kpi label="Domain rows" value={String(domains.length)} meta="Mapped and unknown bindings" />
+      <section className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3" aria-label="สรุปโดเมนของโปรเจกต์">
+        <Kpi label="รายการงานที่กำลังดำเนินการ (ไม่ซ้ำ)" value={countLabel(data.totalUniqueWorkCount)} meta="นับครั้งเดียวต่อโปรเจกต์" />
+        <Kpi label="สายงานที่ยังไม่ได้กำหนดโดเมน" value={countLabel(data.unboundWorkstreamCount)} meta="ยังไม่มีการผูกโดเมนหลัก" />
+        <Kpi label="จำนวนแถวโดเมน" value={String(domains.length)} meta="รวมการผูกที่จับคู่แล้วและที่ไม่รู้จัก" />
       </section>
 
       <Card warm>
         <p className="text-xs leading-5 text-muted" role="note">
-          Work is counted once in the Project total. A WorkItem can appear in more than one domain row when it has primary and supporting bindings, so domain row counts are not summed. This page summarizes the Project's Workstream bindings and does not change work or permissions.
+          รายการงานถูกนับเพียงครั้งเดียวในยอดรวมของโปรเจกต์ รายการงานหนึ่งอาจปรากฏในหลายแถวโดเมนเมื่อมีทั้งการผูกหลักและการผูกสนับสนุน จึงไม่ควรนำจำนวนของแต่ละแถวมารวมกัน หน้านี้สรุปการผูกโดเมนของสายงานในโปรเจกต์และไม่เปลี่ยนแปลงงานหรือสิทธิ์ใด ๆ
         </p>
       </Card>
 
       <UnassignedSection count={data.unboundWorkstreamCount} />
 
       {domains.length === 0 ? (
-        <section data-view-state="empty" aria-label="Execution domains empty">
+        <section data-view-state="empty" aria-label="ไม่มีโดเมนการดำเนินงาน">
           <EmptyState
-            title="No execution domains"
-            hint="No active Workstream domain bindings were found for this Project. Unassigned workstreams remain visible above."
+            title="ยังไม่มีโดเมนการดำเนินงาน"
+            hint="ไม่พบการผูกโดเมนของสายงานที่กำลังดำเนินการในโปรเจกต์นี้ สายงานที่ยังไม่ได้กำหนดโดเมนยังแสดงอยู่ด้านบน"
           />
         </section>
       ) : (
-        <section aria-label="Execution domains" data-view-state="domain-list">
-          <SectionTitle caption="Stable domain IDs and Workstream-derived counts">Domains served by this Project</SectionTitle>
-          <ul className="grid min-w-0 gap-3 lg:grid-cols-2" aria-label="Execution domains">
+        <section aria-label="โดเมนการดำเนินงาน" data-view-state="domain-list">
+          <SectionTitle caption="รหัสโดเมนที่คงที่และจำนวนที่คำนวณจากสายงาน">โดเมนที่โปรเจกต์นี้รองรับ</SectionTitle>
+          <ul className="grid min-w-0 gap-3 lg:grid-cols-2" aria-label="โดเมนการดำเนินงาน">
             {domains.map((domain) => <DomainRow key={domain.domainId} domain={domain} />)}
           </ul>
         </section>

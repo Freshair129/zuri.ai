@@ -118,9 +118,9 @@ test.describe('FR-252 Project Features read-only view', () => {
     }
     await expect(planned).not.toContainText('ฟีเจอร์')
     await expect(planned.getByRole('link')).toHaveCount(0)
-    await expect(page.getByRole('heading', { name: 'Features', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'ฟีเจอร์', exact: true })).toBeVisible()
     await expect(page.locator('[data-action-id="pm.import"]')).toHaveCount(1)
-    await expect(page.getByRole('button', { name: /create|edit|delete|restore|bind/i })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /สร้าง|แก้ไข|ลบ|กู้คืน|ผูก/ })).toHaveCount(0)
 
     await page.locator('[data-action-id="pm.import"]').click()
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}/import$`))
@@ -142,26 +142,26 @@ test.describe('FR-252 Project Features read-only view', () => {
 
     const view = page.getByTestId('project-feature-view')
     await expect(view.locator('[data-feature-id="00000000-0000-4000-8000-000000000301"]')).toContainText('Customer')
-    await expect(view.locator('[data-feature-id="00000000-0000-4000-8000-000000000302"]')).toContainText('Unknown domain')
+    await expect(view.locator('[data-feature-id="00000000-0000-4000-8000-000000000302"]')).toContainText('โดเมนที่ไม่รู้จัก')
     await expect(view.locator('[data-feature-id="00000000-0000-4000-8000-000000000302"]')).toContainText('DOM-IMPORTED-E2E')
-    await expect(view).toContainText('Snapshot unavailable')
-    await expect(view).toContainText('Evidence: Unavailable')
-    await expect(view).toContainText('Project work')
+    await expect(view).toContainText('สแนปชอตไม่พร้อมใช้งาน')
+    await expect(view).toContainText('หลักฐาน: ไม่พร้อมใช้งาน')
+    await expect(view).toContainText('งานของโปรเจกต์')
     await expect(view).not.toContainText('Workstream progress')
     await expect(view).not.toContainText('Product readiness')
-    await expect(view.getByRole('button', { name: /create|edit|delete|restore|bind/i })).toHaveCount(0)
+    await expect(view.getByRole('button', { name: /สร้าง|แก้ไข|ลบ|กู้คืน|ผูก/ })).toHaveCount(0)
 
-    await page.getByRole('combobox', { name: 'Lifecycle filter' }).selectOption('RETIRED')
+    await page.getByRole('combobox', { name: 'กรองตามวงจรชีวิต' }).selectOption('RETIRED')
     await expect(view).toHaveAttribute('data-view-state', 'filtered-empty')
-    await expect(view).toContainText('No Features match this lifecycle')
-    await view.getByRole('button', { name: 'Clear lifecycle filter' }).click()
+    await expect(view).toContainText('ไม่มีฟีเจอร์ที่ตรงกับวงจรชีวิตนี้')
+    await view.getByRole('button', { name: 'ล้างตัวกรองวงจรชีวิต' }).click()
     await expect(view).toHaveAttribute('data-view-state', 'ready')
 
     await page.unroute(`**/api/projects/${project.id}/feature-view`)
     await stubFeatureView(page, project.id, featureView(project.id))
     await page.reload()
     await expect(page.getByTestId('project-feature-view')).toHaveAttribute('data-view-state', 'empty')
-    await expect(page.getByTestId('project-feature-view')).toContainText('No Features in this Project')
+    await expect(page.getByTestId('project-feature-view')).toContainText('ยังไม่มีฟีเจอร์ในโปรเจกต์นี้')
   })
 
   test('clears loading and refuses wrong Project or bounded/error responses without partial rows', async ({ page }) => {
@@ -185,10 +185,10 @@ test.describe('FR-252 Project Features read-only view', () => {
     await expect(page.getByText('FEAT-WRONG-PROJECT', { exact: true })).toHaveCount(0)
 
     for (const [status, state, title] of [
-      [401, 'forbidden', 'Authentication required'],
-      [404, 'not-found', 'Project not found'],
-      [413, 'bounded-unavailable', 'Feature view is too large'],
-      [503, 'request-failed', 'Feature view unavailable'],
+      [401, 'forbidden', 'ต้องเข้าสู่ระบบ'],
+      [404, 'not-found', 'ไม่พบโปรเจกต์'],
+      [413, 'bounded-unavailable', 'ข้อมูลฟีเจอร์มีขนาดใหญ่เกินไป'],
+      [503, 'request-failed', 'หน้าฟีเจอร์ไม่พร้อมใช้งาน'],
     ]) {
       await page.unroute(`**/api/projects/${project.id}/feature-view`)
       await stubFeatureView(page, project.id, { status, body: { code: `E2E_${status}`, message: 'Safe refusal.' } })
@@ -223,7 +223,7 @@ test.describe('FR-252 Project Features read-only view', () => {
     const detailContent = page.getByTestId('feature-detail-content')
     await expect(detailContent).toContainText(sensitiveTitle)
     await expect(detailContent.getByText(sensitiveCode, { exact: true })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Open Feature ' + sensitiveCode, exact: true }).getByText(sensitiveCount, { exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'เปิดฟีเจอร์ ' + sensitiveCode, exact: true }).getByText(sensitiveCount, { exact: true })).toBeVisible()
 
     await page.unroute(`**/api/projects/${project.id}/feature-view`)
     for (const [status, state] of [[401, 'forbidden'], [403, 'forbidden'], [404, 'not-found']]) {
@@ -272,14 +272,14 @@ test.describe('FR-252 Project Features read-only view', () => {
     await openFeatureRoute(page, project, [feature])
     await stubFeatureDetail(page, project.id, feature.id, feature)
 
-    const row = page.getByRole('button', { name: 'Open Feature FEAT-LOCAL-001' })
+    const row = page.getByRole('button', { name: 'เปิดฟีเจอร์ FEAT-LOCAL-001' })
     await row.click()
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}/feature-view\\?featureId=${feature.id}$`))
-    await expect(page.getByRole('dialog', { name: 'Feature detail' })).toBeVisible()
+    await expect(page.getByRole('dialog', { name: 'รายละเอียดฟีเจอร์' })).toBeVisible()
     await expect(page.getByTestId('feature-detail-content')).toContainText('A bounded Project problem.')
-    await expect(page.getByRole('button', { name: 'Close feature detail' })).toBeFocused()
-    await expect(page.getByRole('dialog')).toContainText('Snapshot')
-    await expect(page.getByRole('button', { name: /create|edit|delete|restore|bind/i })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'ปิดรายละเอียดฟีเจอร์' })).toBeFocused()
+    await expect(page.getByRole('dialog')).toContainText('สแนปชอต')
+    await expect(page.getByRole('button', { name: /สร้าง|แก้ไข|ลบ|กู้คืน|ผูก/ })).toHaveCount(0)
 
     await page.keyboard.press('Escape')
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}/feature-view$`))
@@ -287,7 +287,7 @@ test.describe('FR-252 Project Features read-only view', () => {
     await expect(row).toBeFocused()
 
     await row.click()
-    await expect(page.getByRole('dialog', { name: 'Feature detail' })).toBeVisible()
+    await expect(page.getByRole('dialog', { name: 'รายละเอียดฟีเจอร์' })).toBeVisible()
     await page.goBack()
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}/feature-view$`))
     await expect(page.getByTestId('feature-detail-drawer')).toHaveCount(0)
@@ -353,7 +353,7 @@ test.describe('FR-252 Project Features read-only view', () => {
     await expect(drawer.locator('[data-detail-view-state="request-failed"]')).toBeVisible()
     await expect(drawer).not.toContainText('FEAT-FOREIGN')
     await expect(drawer).not.toContainText('00000000-0000-4000-8000-000000000247')
-    await page.getByRole('button', { name: 'Close feature detail' }).click()
+    await page.getByRole('button', { name: 'ปิดรายละเอียดฟีเจอร์' }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}/feature-view$`))
     await expect(page.getByTestId('feature-detail-drawer')).toHaveCount(0)
 
