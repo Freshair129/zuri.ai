@@ -5,9 +5,10 @@
 // @tested tests/unit/dependency-map-view.test.js
 import { useEffect, useMemo, useRef, useState } from 'react'
 import HandoffContractDialog from '../components/HandoffContractDialog'
-import { edgePlan, projectPlan, pipelineMessage, pointerMoved, submitPipelinePlan, createGraphReader } from '../components/pipeline-edge-interactions'
+import { edgePlan, projectPlan, handoffMessageTh, pointerMoved, submitPipelinePlan, createGraphReader } from '../components/pipeline-edge-interactions'
 import { ArrowRight, CircleDot, Network } from 'lucide-react'
 import { EmptyState, StatusPill } from '@/components/ui'
+import { dependencyEndpointLabelTh, dependencyTypeLabelTh } from '@/lib/presentation/labels-th'
 import s from './dependency-map.module.css'
 
 const NODE_WIDTH = 188
@@ -82,7 +83,7 @@ export default function DependencyMap({ graph: initialGraph }) {
       if (!result || ticket.current !== current) return
       if (result.committed !== true) throw Object.assign(new Error('Commit refused'), { code: result.errors?.[0]?.code || 'REFUSED' })
       recovery.current = null; setReceipt(result); setAttempt(null)
-      try { await refresh() } catch { setError('Saved. Reload the Project to see the latest graph.') }
+      try { await refresh() } catch { setError('บันทึกแล้ว โปรดโหลดโปรเจกต์ใหม่เพื่อดูแผนผังล่าสุด') }
       if (ticket.current === current) { setPhase('saved'); restoreFocus() }
     } catch (failure) {
       if (ticket.current !== current) return
@@ -90,7 +91,7 @@ export default function DependencyMap({ graph: initialGraph }) {
       // refusal must use a fresh preview after correction or explicit retry.
       const uncertain = recovery.current?.expectedPreviewHash != null && failure.definitive !== true
       if (!uncertain) recovery.current = null
-      setAttempt(currentAttempt); setError(uncertain ? 'The save result is uncertain. Retry to recover the same handoff without creating another request.' : pipelineMessage(failure)); setPhase('refused'); restoreFocus()
+      setAttempt(currentAttempt); setError(uncertain ? 'ยังไม่ทราบผลการบันทึก ลองใหม่เพื่อกู้การส่งมอบเดิมโดยไม่สร้างคำขอซ้ำ' : handoffMessageTh(failure)); setPhase('refused'); restoreFocus()
     }
   }
   const declare = async draft => {
@@ -108,7 +109,7 @@ export default function DependencyMap({ graph: initialGraph }) {
       if (ticket.current !== current) return
       const plan = edgePlan({ graph, ...proposal, contract })
       execute(plan, proposal)
-    } catch (failure) { if (ticket.current === current) { setError(pipelineMessage(failure)); setPhase('refused') } }
+    } catch (failure) { if (ticket.current === current) { setError(handoffMessageTh(failure)); setPhase('refused') } }
   }
   const retry = () => recovery.current ? execute(recovery.current) : declare(attempt)
   const undo = () => execute(projectPlan(graph.projectId, [{ op: 'undo', originalAuditEventId: receipt.auditEventId, expectedAfterHash: receipt.deltaReceipt.afterHash }]), null)
@@ -147,34 +148,34 @@ export default function DependencyMap({ graph: initialGraph }) {
   return (
     <div className={s.wrapper}>
       <div className={s.connectionControls}>
-        <label>Connection source<select aria-label="Connection source" className="input" value={sourceKey} onChange={e => setSourceKey(e.target.value)} disabled={busy || unresolved}><option value="">Select source</option>{nodes.map(node => <option key={node.id} value={node.id}>{nodeTitle(node)}</option>)}</select></label>
-        <label>Connection target<select aria-label="Connection target" id="canvas-target" className="input" value={targetKey} onChange={e => setTargetKey(e.target.value)} disabled={busy || unresolved}><option value="">Select target</option>{nodes.map(node => <option key={node.id} value={node.id}>{nodeTitle(node)}</option>)}</select></label>
-        <button className="btn btn-primary" type="button" disabled={!sourceKey || !targetKey || busy || unresolved} onClick={e => propose(sourceKey, targetKey, e.currentTarget)}>Connect to…</button>
+        <label>ต้นทางการเชื่อมโยง<select aria-label="ต้นทางการเชื่อมโยง" className="input" value={sourceKey} onChange={e => setSourceKey(e.target.value)} disabled={busy || unresolved}><option value="">เลือกต้นทาง</option>{nodes.map(node => <option key={node.id} value={node.id}>{nodeTitle(node)}</option>)}</select></label>
+        <label>ปลายทางการเชื่อมโยง<select aria-label="ปลายทางการเชื่อมโยง" id="canvas-target" className="input" value={targetKey} onChange={e => setTargetKey(e.target.value)} disabled={busy || unresolved}><option value="">เลือกปลายทาง</option>{nodes.map(node => <option key={node.id} value={node.id}>{nodeTitle(node)}</option>)}</select></label>
+        <button className="btn btn-primary" type="button" disabled={!sourceKey || !targetKey || busy || unresolved} onClick={e => propose(sourceKey, targetKey, e.currentTarget)}>เชื่อมโยงไปยัง…</button>
       </div>
-      <p className="text-xs text-muted">Drag a node’s connection handle to another node, or select source and target above. Every edge needs a handoff contract.</p>
+      <p className="text-xs text-muted">ลากจุดเชื่อมโยงของโหนดไปยังโหนดอื่น หรือเลือกต้นทางและปลายทางด้านบน ทุกเส้นเชื่อมต้องมีสัญญาส่งมอบ</p>
       <div role="status" aria-live="polite" aria-atomic="true" className="text-xs">
-        {phase === 'pending' ? 'Pending preview — checking the proposed handoff.' : phase === 'committing' ? 'Pending handoff — saving the accepted preview.' : phase === 'saved' ? 'Handoff saved.' : ''}
+        {phase === 'pending' ? 'รอการแสดงตัวอย่าง — กำลังตรวจสอบการส่งมอบที่เสนอ' : phase === 'committing' ? 'รอการส่งมอบ — กำลังบันทึกตัวอย่างที่ยอมรับแล้ว' : phase === 'saved' ? 'บันทึกการส่งมอบแล้ว' : ''}
       </div>
-      {phase === 'pending' && <button type="button" className="btn" onClick={cancel}>Cancel preview</button>}
+      {phase === 'pending' && <button type="button" className="btn" onClick={cancel}>ยกเลิกการแสดงตัวอย่าง</button>}
       {error && <div className={s.refusal}>
         <p role="alert">{attempt && `${attempt.sourceTitle} → ${attempt.targetTitle}: `}{error}</p>
         {phase === 'refused' && <div className="flex flex-wrap gap-2">
-          {attempt && !recovery.current && <button type="button" className="btn" onClick={() => setDialog(true)}>Correct handoff</button>}
-          {(attempt || recovery.current) && <button type="button" className="btn" onClick={retry}>Retry handoff</button>}
-          {!recovery.current && <button type="button" className="btn" onClick={cancel}>Dismiss</button>}
+          {attempt && !recovery.current && <button type="button" className="btn" onClick={() => setDialog(true)}>แก้ไขการส่งมอบ</button>}
+          {(attempt || recovery.current) && <button type="button" className="btn" onClick={retry}>ลองส่งมอบอีกครั้ง</button>}
+          {!recovery.current && <button type="button" className="btn" onClick={cancel}>ปิด</button>}
         </div>}
-        <button type="button" className="btn" onClick={() => refresh().then(applied => { if (applied && phase === 'saved') setError(null) }).catch(() => setError('Reload failed. Retry when connected.'))}>Reload Project</button>
+        <button type="button" className="btn" onClick={() => refresh().then(applied => { if (applied && phase === 'saved') setError(null) }).catch(() => setError('โหลดใหม่ไม่สำเร็จ ลองอีกครั้งเมื่อเชื่อมต่อได้'))}>โหลดโปรเจกต์ใหม่</button>
       </div>}
-      {receipt?.deltaReceipt?.undoable && <button type="button" className="btn" disabled={busy || unresolved} onClick={undo}>Undo last handoff</button>}
+      {receipt?.deltaReceipt?.undoable && <button type="button" className="btn" disabled={busy || unresolved} onClick={undo}>เลิกทำการส่งมอบล่าสุด</button>}
       {dialog && <HandoffContractDialog attempt={attempt} onCancel={cancel} onSubmit={declare} />}
-      <section className={s.graphPanel} aria-label="Dependency Map graph">
+      <section className={s.graphPanel} aria-label="แผนผังความเชื่อมโยง">
         <div className={s.graphViewport}>
           <div className={s.graph} style={{ width: layout.width, height: layout.height }}>
             <svg
               className={s.edges}
               viewBox={`0 0 ${layout.width} ${layout.height}`}
               role="img"
-              aria-label={`${edges.length} dependency ${edges.length === 1 ? 'edge' : 'edges'}`}
+              aria-label={`เส้นเชื่อมความเชื่อมโยง ${edges.length} เส้น`}
             >
               <defs>
                 <marker id="dependency-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
@@ -195,7 +196,7 @@ export default function DependencyMap({ graph: initialGraph }) {
                     markerEnd="url(#dependency-arrow)"
                   />
                   <text x={(source.x + target.x) / 2 + NODE_WIDTH / 2} y={(source.y + target.y) / 2 + NODE_HEIGHT / 2 - 10} className={s.edgeLabel}>
-                    {edge.pending ? phase === 'refused' ? error : 'Pending handoff' : edge.contractState === 'UNDECLARED' ? 'Undeclared' : edge.contractState === 'SATISFIED' ? '✓ Satisfied' : edge.contractState === 'DECLARED' ? 'Declared' : 'Invalid'}
+                    {edge.pending ? phase === 'refused' ? error : 'รอการส่งมอบ' : edge.contractState === 'UNDECLARED' ? 'ยังไม่ประกาศ' : edge.contractState === 'SATISFIED' ? '✓ เป็นไปตามสัญญา' : edge.contractState === 'DECLARED' ? 'ประกาศแล้ว' : 'ไม่ถูกต้อง'}
                   </text></g>
                 )
               })}
@@ -209,16 +210,16 @@ export default function DependencyMap({ graph: initialGraph }) {
                     type="button"
                     className={s.node}
                     onClick={() => { setSourceKey(node.id); document.getElementById('canvas-target')?.focus() }}
-                    aria-label={`${node.type.replace(/_/g, ' ')}: ${nodeTitle(node)}`}
+                    aria-label={`${dependencyEndpointLabelTh(node.type)}: ${nodeTitle(node)}`}
                   >
                     <span className={s.nodeIcon} aria-hidden><CircleDot size={15} /></span>
                     <span className={s.nodeBody}>
-                      <span className={s.nodeType}>{node.type.replace(/_/g, ' ')}</span>
+                      <span className={s.nodeType}>{dependencyEndpointLabelTh(node.type)}</span>
                       <span className={s.nodeTitle}>{nodeTitle(node)}</span>
                       {node.status && <StatusPill status={node.status} />}
                     </span>
                   </button>
-                  <button type="button" className={s.handle} aria-label={`Connect from ${node.code || node.title}`} disabled={busy || unresolved}
+                  <button type="button" className={s.handle} aria-label={`เชื่อมโยงจาก ${node.code || node.title}`} disabled={busy || unresolved}
                     onPointerDown={e => pointerStart(e, node)} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={() => { drag.current = null }}
                     onClick={() => { if (!suppressedClick.current) { setSourceKey(node.id); document.getElementById('canvas-target')?.focus() } suppressedClick.current = false }}><CircleDot size={16} aria-hidden /></button>
                   </div>
@@ -229,10 +230,10 @@ export default function DependencyMap({ graph: initialGraph }) {
         </div>
       </section>
 
-      <section className={s.edgeList} aria-label="Dependency edge list">
+      <section className={s.edgeList} aria-label="รายการเส้นเชื่อมความเชื่อมโยง">
         <div className="mb-3 flex items-center gap-2">
           <Network size={16} aria-hidden />
-          <h2 className="text-sm font-bold">Dependency edges</h2>
+          <h2 className="text-sm font-bold">เส้นเชื่อมความเชื่อมโยง</h2>
         </div>
         {edges.length === 0 ? (
           <p className="text-xs text-muted">โปรเจกต์นี้มีรายการแล้ว แต่ยังไม่มีความเชื่อมโยง</p>
@@ -244,8 +245,8 @@ export default function DependencyMap({ graph: initialGraph }) {
               return (
                 <li key={edge.id} data-edge-id={edge.id} className={s.edgeRow}>
                   <span className="min-w-0 truncate font-semibold">{source ? nodeTitle(source) : edge.source}</span>
-                  <span className="pill pill-gate shrink-0">{edge.label}</span>
-                  <span>{edge.contractState === 'UNDECLARED' ? 'Contract undeclared' : edge.contractState === 'SATISFIED' ? '✓ Satisfied handoff' : edge.contractState === 'DECLARED' ? 'Declared handoff' : 'Invalid contract'}</span>
+                  <span className="pill pill-gate shrink-0">{edge.dependencyType ? dependencyTypeLabelTh(edge.dependencyType) : edge.label}</span>
+                  <span>{edge.contractState === 'UNDECLARED' ? 'สัญญายังไม่ประกาศ' : edge.contractState === 'SATISFIED' ? '✓ ส่งมอบเป็นไปตามสัญญา' : edge.contractState === 'DECLARED' ? 'ประกาศการส่งมอบแล้ว' : 'สัญญาไม่ถูกต้อง'}</span>
                   <ArrowRight size={14} className="shrink-0 text-muted" aria-hidden />
                   <span className="min-w-0 truncate font-semibold">{target ? nodeTitle(target) : edge.target}</span>
                 </li>

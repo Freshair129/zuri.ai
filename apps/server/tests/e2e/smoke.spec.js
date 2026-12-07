@@ -65,7 +65,7 @@ test.describe('universal routes', () => {
   test('dependencies view renders edges', async ({ page }) => {
     await page.goto('/dependencies')
     await expect(page.getByText('GATE-DATA-ID', { exact: false }).first()).toBeVisible()
-    await expect(page.getByText('BLOCKS', { exact: false }).first()).toBeVisible()
+    await expect(page.getByText('ขวางงานถัดไป', { exact: false }).first()).toBeVisible()
   })
 
   test('milestones & gates view', async ({ page }) => {

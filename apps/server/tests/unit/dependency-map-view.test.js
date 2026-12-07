@@ -11,8 +11,8 @@ const page = readFileSync(resolve(process.cwd(), 'src/app/(pm)/projects/[project
 
 describe('Dependency Map view', () => {
   it('renders the graph and a semantic edge-list fallback', () => {
-    expect(view).toContain('aria-label="Dependency Map graph"')
-    expect(view).toContain('aria-label="Dependency edge list"')
+    expect(view).toContain('aria-label="แผนผังความเชื่อมโยง"')
+    expect(view).toContain('aria-label="รายการเส้นเชื่อมความเชื่อมโยง"')
     expect(view).toContain('markerEnd="url(#dependency-arrow)"')
     expect(view).toContain('edge.label')
   })

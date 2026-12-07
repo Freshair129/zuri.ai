@@ -17,12 +17,12 @@ async function arrange(page) {
   graph=await (await page.request.get(`/api/projects/${project.id}/dependencies`)).json()
   source=graph.nodes.find(n=>n.code==='GATE-DATA-ID');target=graph.nodes.find(n=>n.code==='GATE-REL-12')
   // Wait for the page's initial graph read before a test intercepts later reads.
-  await expect(page.getByLabel('Connection source',{exact:true})).toBeVisible()
+  await expect(page.getByLabel('ต้นทางการเชื่อมโยง',{exact:true})).toBeVisible()
 }
 async function connect(page,from=source,to=target) {
-  await expect(page.getByLabel('Connection source',{exact:true})).toBeVisible();await page.getByLabel('Connection source',{exact:true}).selectOption(from.id)
-  await page.getByLabel('Connection target',{exact:true}).selectOption(to.id)
-  await page.getByRole('button',{name:'Connect to…',exact:true}).click()
+  await expect(page.getByLabel('ต้นทางการเชื่อมโยง',{exact:true})).toBeVisible();await page.getByLabel('ต้นทางการเชื่อมโยง',{exact:true}).selectOption(from.id)
+  await page.getByLabel('ปลายทางการเชื่อมโยง',{exact:true}).selectOption(to.id)
+  await page.getByRole('button',{name:'เชื่อมโยงไปยัง…',exact:true}).click()
   return page.getByRole('dialog',{name:'สัญญาส่งมอบ'})
 }
 async function declare(dialog) {
@@ -47,20 +47,20 @@ test('single pointer cancellation leaves edges and audit unchanged and restores 
   await arrange(page);const before=await counts();const dialog=await connect(page);await declare(dialog)
   await dialog.getByRole('button',{name:'ยกเลิก',exact:true}).click()
   await expect(dialog).toBeHidden();expect(await counts()).toEqual(before)
-  await expect(page.getByRole('button',{name:'Connect to…',exact:true})).toBeFocused()
+  await expect(page.getByRole('button',{name:'เชื่อมโยงไปยัง…',exact:true})).toBeFocused()
   const again=await connect(page);await again.getByLabel('สิ่งที่ส่งมอบ',{exact:true}).fill('Escape cancels')
   await page.keyboard.press('Escape');await expect(again).toBeHidden();expect(await counts()).toEqual(before)
 })
 test('keyboard-only creates through pending preview and same import receipt, then guarded undo',async({page})=>{
   await arrange(page)
-  const sourceSelect=page.getByLabel('Connection source',{exact:true}),targetSelect=page.getByLabel('Connection target',{exact:true})
+  const sourceSelect=page.getByLabel('ต้นทางการเชื่อมโยง',{exact:true}),targetSelect=page.getByLabel('ปลายทางการเชื่อมโยง',{exact:true})
   await sourceSelect.focus();await page.keyboard.press('Home')
   for(let n=0;n<=graph.nodes.findIndex(node=>node.id===source.id);n++)await page.keyboard.press('ArrowDown')
   await expect(sourceSelect).toHaveValue(source.id)
   await page.keyboard.press('Tab');await expect(targetSelect).toBeFocused();await page.keyboard.press('Home')
   for(let n=0;n<=graph.nodes.findIndex(node=>node.id===target.id);n++)await page.keyboard.press('ArrowDown')
   await expect(targetSelect).toHaveValue(target.id)
-  await page.keyboard.press('Tab');await expect(page.getByRole('button',{name:'Connect to…',exact:true})).toBeFocused();await page.keyboard.press('Enter')
+  await page.keyboard.press('Tab');await expect(page.getByRole('button',{name:'เชื่อมโยงไปยัง…',exact:true})).toBeFocused();await page.keyboard.press('Enter')
   const dialog=page.getByRole('dialog',{name:'สัญญาส่งมอบ'});await expect(dialog.getByLabel('ความสัมพันธ์',{exact:true})).toBeFocused()
   await page.keyboard.press('Home');await page.keyboard.press('ArrowDown');await page.keyboard.press('ArrowDown');await page.keyboard.press('Tab');await page.keyboard.type('Keyboard drawing')
   await page.keyboard.press('Tab');await page.keyboard.press('Tab');await page.keyboard.press('Tab');await page.keyboard.press('Tab')
@@ -69,10 +69,10 @@ test('keyboard-only creates through pending preview and same import receipt, the
   const before=await counts()
   // Submit using the keyboard; focus is trapped inside the native dialog.
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('status').filter({hasText:'Pending preview'})).toBeVisible();expect(await counts()).toEqual(before)
+  await expect(page.getByRole('status').filter({hasText:'รอการแสดงตัวอย่าง'})).toBeVisible();expect(await counts()).toEqual(before)
   const result=page.waitForResponse(r=>r.url().endsWith('/api/import/commit'))
   release();const response=await result,receipt=await response.json();expect(receipt.committed).toBe(true)
-  await expect(page.getByText('Declared handoff',{exact:true}).first()).toBeVisible()
+  await expect(page.getByText('ประกาศการส่งมอบแล้ว',{exact:true}).first()).toBeVisible()
   await page.reload();expect((await (await page.request.get(`/api/projects/${graph.projectId}/dependencies`)).json()).edges.some(e=>e.id===receipt.deltaReceipt.changes[0].id)).toBe(true)
   // Reopen without remounting: the UI's guarded undo retains the audited receipt.
   // Reload intentionally clears the ephemeral undo action, so qualify that
@@ -82,9 +82,9 @@ test('keyboard-only creates through pending preview and same import receipt, the
 test('drag uses the same command and receipt at narrow width with reduced motion',async({page})=>{
   await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});await arrange(page)
   // The list controls remain usable without horizontal canvas scrolling.
-  await expect(page.getByLabel('Connection source',{exact:true})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  await expect(page.getByLabel('ต้นทางการเชื่อมโยง',{exact:true})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   await page.setViewportSize({width:2000,height:1100})
-  const handle=page.getByRole('button',{name:`Connect from ${source.code}`,exact:true}),drop=page.locator(`[data-node-key="${target.id}"]`)
+  const handle=page.getByRole('button',{name:`เชื่อมโยงจาก ${source.code}`,exact:true}),drop=page.locator(`[data-node-key="${target.id}"]`)
   await handle.scrollIntoViewIfNeeded();const a=await handle.boundingBox(),b=await drop.boundingBox()
   await page.mouse.move(a.x+a.width/2,a.y+a.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:12});await page.mouse.up()
   const dialog=page.getByRole('dialog',{name:'สัญญาส่งมอบ'});await expect(dialog).toBeVisible();await declare(dialog)
@@ -93,7 +93,7 @@ test('drag uses the same command and receipt at narrow width with reduced motion
   expect(command).toEqual({op:'dependency.create',clientRef:'edge',source:{type:'GATE',id:source.id.slice(5)},target:{type:'GATE',id:target.id.slice(5)},dependencyType:'RELATES_TO',contract:{version:1,deliverable:'Canvas accepted drawing',acceptance:{kind:'MANUAL',satisfied:false}}})
   expect(receipt.committed).toBe(true)
   const beforeUndo=await counts(),undo=page.waitForResponse(r=>r.url().endsWith('/api/import/commit'))
-  await page.getByRole('button',{name:'Undo last handoff',exact:true}).click()
+  await page.getByRole('button',{name:'เลิกทำการส่งมอบล่าสุด',exact:true}).click()
   const undone=await (await undo).json();expect(undone.committed).toBe(true)
   expect((await counts())[0]).toBe(beforeUndo[0]-1)
 })
@@ -101,11 +101,11 @@ test('self and cycle refusals stay inline and correction retries without losing 
   await arrange(page);let dialog=await connect(page,source,source);await declare(dialog)
   const before=await counts();await dialog.getByRole('button',{name:'สร้างการส่งมอบ',exact:true}).click()
   await expect(alert(page)).toBeVisible();expect(await counts()).toEqual(before)
-  await page.getByRole('button',{name:'Correct handoff',exact:true}).click();dialog=page.getByRole('dialog',{name:'สัญญาส่งมอบ'});await expect(dialog.getByLabel('สิ่งที่ส่งมอบ',{exact:true})).toHaveValue('Canvas accepted drawing');await page.keyboard.press('Escape')
+  await page.getByRole('button',{name:'แก้ไขการส่งมอบ',exact:true}).click();dialog=page.getByRole('dialog',{name:'สัญญาส่งมอบ'});await expect(dialog.getByLabel('สิ่งที่ส่งมอบ',{exact:true})).toHaveValue('Canvas accepted drawing');await page.keyboard.press('Escape')
   dialog=await connect(page);await declare(dialog)
   let response=page.waitForResponse(r=>r.url().endsWith('/api/import/commit'));await dialog.getByRole('button',{name:'สร้างการส่งมอบ',exact:true}).click();const receipt=await (await response).json();expect(receipt.committed).toBe(true)
   dialog=await connect(page,target,source);await declare(dialog);await dialog.getByRole('button',{name:'สร้างการส่งมอบ',exact:true}).click()
-  await expect(alert(page)).toContainText('cycle')
+  await expect(alert(page)).toContainText('วงจรวนซ้ำ')
   await cleanup(page,receipt)
 })
 
@@ -115,8 +115,8 @@ test('cancelled delayed preview never commits and a later gesture remains curren
   await page.route('**/api/import/dry-run',async route=>{const result=await route.fetch();await held;await route.fulfill({response:result});settle()})
   let commits=0;page.on('request',request=>{if(request.url().endsWith('/api/import/commit'))commits++})
   await dialog.getByRole('button',{name:'สร้างการส่งมอบ',exact:true}).click()
-  await expect(page.getByRole('button',{name:'Cancel preview',exact:true})).toBeVisible()
-  await page.getByRole('button',{name:'Cancel preview',exact:true}).click()
+  await expect(page.getByRole('button',{name:'ยกเลิกการแสดงตัวอย่าง',exact:true})).toBeVisible()
+  await page.getByRole('button',{name:'ยกเลิกการแสดงตัวอย่าง',exact:true}).click()
   const second=await connect(page,target,source);await expect(second).toBeVisible();release();await finished
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
   await expect(second).toBeVisible();await page.keyboard.press('Escape')
@@ -131,9 +131,9 @@ test('real stale commit refusal retains draft and an explicit retry uses a new p
     await route.continue()
   })
   const before=await counts();await dialog.getByRole('button',{name:'สร้างการส่งมอบ',exact:true}).click()
-  await expect(alert(page)).toContainText('out of date');expect(await counts()).toEqual(before)
+  await expect(alert(page)).toContainText('ล้าสมัย');expect(await counts()).toEqual(before)
   const result=page.waitForResponse(r=>r.url().endsWith('/api/import/commit'))
-  await page.getByRole('button',{name:'Retry handoff',exact:true}).click();const receipt=await (await result).json();expect(receipt.committed).toBe(true)
+  await page.getByRole('button',{name:'ลองส่งมอบอีกครั้ง',exact:true}).click();const receipt=await (await result).json();expect(receipt.committed).toBe(true)
   await cleanup(page,receipt)
 })
 for (const failure of ['network', 'coded 503']) test(`lost commit response (${failure}) retries the identical trace and replays one audit and dependency`,async({page})=>{
@@ -145,14 +145,14 @@ for (const failure of ['network', 'coded 503']) test(`lost commit response (${fa
     else {expect(route.request().postDataJSON().plan).toEqual(firstPlan);await route.continue()}
   })
   const before=await counts();await dialog.getByRole('button',{name:'สร้างการส่งมอบ',exact:true}).click()
-  await expect(alert(page)).toBeVisible();await expect(page.getByRole('button',{name:'Connect to…',exact:true})).toBeDisabled()
+  await expect(alert(page)).toBeVisible();await expect(page.getByRole('button',{name:'เชื่อมโยงไปยัง…',exact:true})).toBeDisabled()
   const after=await counts();expect(after[0]).toBe(before[0]+1);expect(after[1]).toBe(before[1]+1)
   const reload=page.waitForResponse(r=>r.url().endsWith(`/api/projects/${graph.projectId}/dependencies`))
-  await page.getByRole('button',{name:'Reload Project',exact:true}).click();await reload
+  await page.getByRole('button',{name:'โหลดโปรเจกต์ใหม่',exact:true}).click();await reload
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
-  await expect(page.getByRole('button',{name:'Retry handoff',exact:true})).toBeVisible()
+  await expect(page.getByRole('button',{name:'ลองส่งมอบอีกครั้ง',exact:true})).toBeVisible()
   const response=page.waitForResponse(r=>r.url().endsWith('/api/import/commit'))
-  await page.getByRole('button',{name:'Retry handoff',exact:true}).click();const receipt=await (await response).json();expect(receipt.replay).toBe(true);expect(await counts()).toEqual(after)
+  await page.getByRole('button',{name:'ลองส่งมอบอีกครั้ง',exact:true}).click();const receipt=await (await response).json();expect(receipt.replay).toBe(true);expect(await counts()).toEqual(after)
   if(failure==='coded 503')await page.screenshot({path:'../../.local/pm-pipeline-c2-20261024/canvas-narrow.png'})
   await cleanup(page,receipt)
 })
@@ -169,7 +169,7 @@ test('tampered foreign-scope target is refused opaquely without writes',async({p
  })
  const before=await counts(),dialog=await connect(page);await declare(dialog)
  await dialog.getByRole('button',{name:'สร้างการส่งมอบ',exact:true}).click()
- await expect(alert(page)).toContainText('unavailable in your current scope')
+ await expect(alert(page)).toContainText('ไม่พร้อมใช้งานในขอบเขตปัจจุบันของคุณ')
  await expect(alert(page)).not.toContainText(foreign.id)
  expect(await counts()).toEqual(before)
 })
@@ -188,12 +188,12 @@ test('a successful save with failed graph read exposes inline reload and ignores
  const saved=page.waitForResponse(r=>r.url().endsWith('/api/import/commit'))
  await dialog.getByRole('button',{name:'สร้างการส่งมอบ',exact:true}).click()
  const receipt=await (await saved).json();expect(receipt.committed).toBe(true)
- await expect(alert(page)).toContainText('Saved.')
- hold=true;await page.getByRole('button',{name:'Reload Project',exact:true}).click();await readStarted
+ await expect(alert(page)).toContainText('บันทึกแล้ว')
+ hold=true;await page.getByRole('button',{name:'โหลดโปรเจกต์ใหม่',exact:true}).click();await readStarted
  const edgeId=receipt.deltaReceipt.changes[0].id
  await cleanup(page,receipt)
  // The second read sees the undo; the first response still contains the edge.
- await page.getByRole('button',{name:'Reload Project',exact:true}).click()
+ await page.getByRole('button',{name:'โหลดโปรเจกต์ใหม่',exact:true}).click()
  await expect(alert(page)).toHaveCount(0)
  const olderResponse=page.waitForResponse(r=>r.url().endsWith(`/api/projects/${graph.projectId}/dependencies`))
  release();await olderResponse

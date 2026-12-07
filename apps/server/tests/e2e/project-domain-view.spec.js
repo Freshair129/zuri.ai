@@ -16,7 +16,7 @@ async function openProject(page) {
   expect(response.ok(), `Project fixture resolution returned HTTP ${response.status()}`).toBe(true)
   const project = await response.json()
   await page.goto(`/projects/${project.id}`)
-  await expect(page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'ส่วนย่อยของโปรเจกต์ การจัดการโปรเจกต์' })).toBeVisible()
   return project
 }
 
@@ -76,10 +76,10 @@ test.describe('FR-251 Project Execution Domains', () => {
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}/domain-view$`))
     expect((await domainResponse).status()).toBe(200)
 
-    const projectSections = page.getByRole('navigation', { name: 'การออกแบบการส่งมอบ project sections' })
+    const projectSections = page.getByRole('navigation', { name: 'ส่วนย่อยของโปรเจกต์ การออกแบบการส่งมอบ' })
     await expect(projectSections).toBeVisible()
     await expect(projectSections.getByRole('link', { name: /โดเมนการดำเนินงาน/ })).toHaveAttribute('aria-current', 'page')
-    const planned = page.getByRole('group', { name: 'การออกแบบการส่งมอบ planned capabilities' })
+    const planned = page.getByRole('group', { name: 'ความสามารถที่วางแผนไว้ของ การออกแบบการส่งมอบ' })
     await expect(planned).toBeVisible()
     for (const [id, label] of [['requirements', 'ข้อกำหนด'], ['architecture', 'สถาปัตยกรรม'], ['api', 'API'], ['docs-decisions', 'เอกสารและการตัดสินใจ']]) {
       await expect(planned.locator(`[data-local-surface-id="dd.${id}"]`)).toContainText(label)
@@ -94,8 +94,8 @@ test.describe('FR-251 Project Execution Domains', () => {
     await page.locator('[data-action-id="pm.import"]').click()
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}/import$`))
     await expect(page.locator('[data-action-id="pm.import"]')).toHaveAttribute('aria-current', 'page')
-    await expect(page.getByRole('link', { name: 'Return to Project overview' })).toHaveAttribute('href', `/projects/${project.id}`)
-    await page.getByRole('link', { name: 'Return to Project overview' }).click()
+    await expect(page.getByRole('link', { name: 'กลับไปภาพรวมโปรเจกต์' })).toHaveAttribute('href', `/projects/${project.id}`)
+    await page.getByRole('link', { name: 'กลับไปภาพรวมโปรเจกต์' }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}$`))
   })
 
@@ -221,11 +221,11 @@ test.describe('FR-251 Project Execution Domains', () => {
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}/domain-view$`))
     await expect(page.getByRole('heading', { name: 'โดเมนการดำเนินงาน', exact: true })).toBeVisible()
 
-    const projectSections = page.getByRole('navigation', { name: 'การออกแบบการส่งมอบ project sections' })
+    const projectSections = page.getByRole('navigation', { name: 'ส่วนย่อยของโปรเจกต์ การออกแบบการส่งมอบ' })
     const executionDomainsTab = projectSections.getByRole('link', { name: /โดเมนการดำเนินงาน/ })
     await executionDomainsTab.focus()
     await expect(executionDomainsTab).toBeFocused()
-    await expect(page.getByRole('group', { name: 'การออกแบบการส่งมอบ planned capabilities' })).toBeVisible()
+    await expect(page.getByRole('group', { name: 'ความสามารถที่วางแผนไว้ของ การออกแบบการส่งมอบ' })).toBeVisible()
     await expect(page.getByTestId('project-domain-view')).toBeVisible()
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
@@ -234,6 +234,6 @@ test.describe('FR-251 Project Execution Domains', () => {
     await page.screenshot({ path: testInfo.outputPath('project-domain-mobile.png'), fullPage: true, animations: 'disabled' })
     await page.goBack()
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}$`))
-    await expect(page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' })).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'ส่วนย่อยของโปรเจกต์ การจัดการโปรเจกต์' })).toBeVisible()
   })
 })

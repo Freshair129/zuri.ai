@@ -32,6 +32,21 @@ const messages = {
 export function pipelineMessage(error) {
   return messages[error?.code] || 'The handoff could not be saved. Check the contract, or retry.'
 }
+// Thai display copy for the Dependency Map. `pipelineMessage` stays English for
+// the Structure canvas; error codes are the stable keys, only the text differs.
+const messagesTh = {
+  CYCLE: 'ความเชื่อมโยงนี้จะทำให้เกิดวงจรวนซ้ำ โปรดเลือกปลายทางอื่น',
+  SELF_DEPENDENCY: 'โหนดไม่สามารถเชื่อมโยงกับตัวเองได้ โปรดเลือกปลายทางอื่น',
+  SCOPE_UNAVAILABLE: 'งานนี้ไม่พร้อมใช้งานในขอบเขตปัจจุบันของคุณ โปรดโหลดโปรเจกต์ใหม่',
+  STALE_PREVIEW: 'ตัวอย่างล้าสมัยแล้ว โปรดลองใหม่ด้วยตัวอย่างล่าสุด',
+  STALE_ENTITY: 'งานนี้มีการเปลี่ยนแปลง โปรดโหลดโปรเจกต์ใหม่แล้วลองอีกครั้ง',
+  INVALID_CONTRACT: 'โปรดตรวจสอบสัญญาและขอบเขตงานก่อนหน้าของด่านตรวจที่ใช้ยอมรับ',
+  IDEMPOTENCY_CONFLICT: 'คำขอนี้เปลี่ยนไป โปรดแก้ไขการส่งมอบแล้วแสดงตัวอย่างอีกครั้ง',
+  UNDO_CONFLICT: 'มีงานใหม่กว่าทำให้เลิกทำไม่ได้ โปรดโหลดโปรเจกต์ใหม่',
+}
+export function handoffMessageTh(error) {
+  return messagesTh[error?.code] || 'ไม่สามารถบันทึกการส่งมอบได้ โปรดตรวจสอบสัญญาหรือลองอีกครั้ง'
+}
 export async function pipelineRequest(path, plan) {
   const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan }) })
   const result = await response.json()
