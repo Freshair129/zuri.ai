@@ -20,7 +20,7 @@ function PreviewList({ title, rows = [], tone }) {
         {title} ({rows.length})
       </p>
       {rows.length === 0 ? (
-        <p className="text-[10px] text-muted">none</p>
+        <p className="text-[10px] text-muted">ไม่มี</p>
       ) : (
         <ul className="space-y-1">
           {rows.map((row, i) => (
@@ -49,7 +49,7 @@ export default function PlanPreview({ dryRun }) {
         <PreviewList title="อัปเดต (Updates)" rows={preview.updates} tone={TONES.updates} />
         <PreviewList title="ขัดแย้ง (Conflicts)" rows={preview.conflicts} tone={TONES.conflicts} />
       </div>
-      <p className="mt-2 text-[10px] text-muted">{preview.dependencyCount ?? 0} dependency edge(s) in plan.</p>
+      <p className="mt-2 text-[10px] text-muted">แผนนี้มีเส้นเชื่อมความสัมพันธ์ระหว่างงาน {preview.dependencyCount ?? 0} เส้น</p>
     </div>
   )
 }

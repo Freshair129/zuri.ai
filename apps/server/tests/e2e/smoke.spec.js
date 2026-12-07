@@ -157,7 +157,7 @@ test.describe('plan import', () => {
     await page.goto(`/projects/${resolved.id}/import`)
     await page.getByRole('button', { name: /สร้างแผนด้วยฟอร์ม/i }).first().click()
 
-    const dialog = page.getByRole('dialog', { name: 'Create plan from UI' })
+    const dialog = page.getByRole('dialog', { name: 'สร้างแผนจากฟอร์ม' })
     await expect(dialog).toBeVisible()
     await dialog.getByLabel('ชื่อหรือเป้าหมายโปรเจกต์').fill('E2E Human Plan Builder')
     await dialog.getByLabel('รายละเอียดแผน').fill('สร้างจาก popup แล้วส่งเข้า shared PlanEnvelope pipeline')
@@ -167,20 +167,20 @@ test.describe('plan import', () => {
     await dialog.getByRole('button', { name: 'สร้าง Plan และตรวจสอบ' }).click()
 
     await expect(dialog).not.toBeVisible()
-    await expect(page.getByLabel('Plan envelope JSON')).toHaveValue(/zuri-v2 UI plan builder/)
-    await expect(page.getByLabel('Plan envelope JSON')).toHaveValue(/เตรียมเปิดสาขา/)
-    await expect(page.getByText('Dry-run preview')).toBeVisible()
-    await page.getByRole('button', { name: 'Confirm import' }).click()
-    await expect(page.getByText('Imported ✓')).toBeVisible()
+    await expect(page.getByLabel('JSON ของ Plan envelope')).toHaveValue(/zuri-v2 UI plan builder/)
+    await expect(page.getByLabel('JSON ของ Plan envelope')).toHaveValue(/เตรียมเปิดสาขา/)
+    await expect(page.getByText('พรีวิวทดลองนำเข้า (dry run)')).toBeVisible()
+    await page.getByRole('button', { name: 'ยืนยันนำเข้า' }).click()
+    await expect(page.getByText('นำเข้าแล้ว ✓')).toBeVisible()
     await expect(page.getByText('E2E Human Plan Builder')).toBeVisible()
   })
 
   test('dry run previews and rejects bad plans', async ({ page }) => {
     const resolved = await (await api(page.request).get('/api/resolve?type=PROJECT&code=PRJ-B01-TRANSFORM')).json()
     await page.goto(`/projects/${resolved.id}/import`)
-    const textarea = page.getByLabel('Plan envelope JSON')
+    const textarea = page.getByLabel('JSON ของ Plan envelope')
     await textarea.fill(JSON.stringify({ schemaVersion: '1.0', project: { code: 'X', name: 'X' }, workstreams: [{ code: 'W', name: 'W', executionMode: 'NOT_A_MODE', progressStrategy: 'TASK_WEIGHT' }] }))
-    await page.getByRole('button', { name: /Validate \+ dry run/i }).click()
+    await page.getByRole('button', { name: /ตรวจสอบและทดลองนำเข้า/ }).click()
     const executionModeError = page.getByText(/executionMode: Invalid enum value/)
     await expect(executionModeError).toContainText('SOFTWARE_SPRINT')
     await expect(executionModeError).toContainText('NOT_A_MODE')
@@ -189,7 +189,7 @@ test.describe('plan import', () => {
   test('manual JSON dry run previews the existing sample PlanEnvelope without committing it', async ({ page }) => {
     const resolved = await (await api(page.request).get('/api/resolve?type=PROJECT&code=PRJ-B01-TRANSFORM')).json()
     await page.goto(`/projects/${resolved.id}/import`)
-    await page.getByLabel('Plan envelope JSON').fill(JSON.stringify(samplePlan))
+    await page.getByLabel('JSON ของ Plan envelope').fill(JSON.stringify(samplePlan))
     let commitRequests = 0
     page.on('request', (request) => {
       if (new URL(request.url()).pathname === '/api/import/commit' && request.method() === 'POST') commitRequests += 1
@@ -199,7 +199,7 @@ test.describe('plan import', () => {
       const request = response.request()
       return new URL(response.url()).pathname === '/api/import/dry-run' && request.method() === 'POST'
     })
-    await page.getByRole('button', { name: /Validate \+ dry run/i }).click()
+    await page.getByRole('button', { name: /ตรวจสอบและทดลองนำเข้า/ }).click()
     const response = await responsePromise
     expect(response.ok()).toBeTruthy()
     const result = await response.json()
@@ -210,8 +210,8 @@ test.describe('plan import', () => {
       updates: expect.any(Array),
       conflicts: expect.any(Array),
     })
-    await expect(page.getByText('Dry-run preview')).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Confirm import' })).toBeEnabled()
+    await expect(page.getByText('พรีวิวทดลองนำเข้า (dry run)')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'ยืนยันนำเข้า' })).toBeEnabled()
     // The documented full-envelope sample imports entities. A new bare edge
     // still requires the declared RegisterDelta lane; a sample correction
     // must not weaken that runtime guard.
@@ -284,17 +284,17 @@ test.describe('FR-018 excel intake', () => {
     // the projects list reorders by updatedAt, so click-chaining races).
     const resolved = await (await api(page.request).get('/api/resolve?type=PROJECT&code=PRJ-B01-TRANSFORM')).json()
     await page.goto(`/projects/${resolved.id}/import`)
-    await expect(page.getByText('Excel template')).toBeVisible()
+    await expect(page.getByText("แบบฟอร์ม Excel")).toBeVisible()
     await page.getByLabel('อัปโหลดไฟล์ Excel ที่กรอกแล้ว').setInputFiles({
       name: 'filled.xlsx',
       mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       buffer,
     })
-    await expect(page.getByText('Dry-run preview')).toBeVisible()
-    await page.getByRole('button', { name: 'Confirm import' }).click()
-    await expect(page.getByText('Imported ✓')).toBeVisible()
-    await expect(page.getByText('committed transactionally')).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Open project' })).toBeVisible()
+    await expect(page.getByText('พรีวิวทดลองนำเข้า (dry run)')).toBeVisible()
+    await page.getByRole('button', { name: 'ยืนยันนำเข้า' }).click()
+    await expect(page.getByText('นำเข้าแล้ว ✓')).toBeVisible()
+    await expect(page.getByText("ในธุรกรรมเดียวแล้ว")).toBeVisible()
+    await expect(page.getByRole('link', { name: "เปิดโปรเจกต์" })).toBeVisible()
   })
 })
 

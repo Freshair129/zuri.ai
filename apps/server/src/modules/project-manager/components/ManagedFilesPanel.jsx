@@ -17,6 +17,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ExternalLink, FileText, FolderOpen, Plus, RefreshCw, Search, Trash2, UploadCloud } from 'lucide-react'
 import { Card, EmptyState, ErrorState, Field, Modal, SectionTitle, StatusPill } from '@/components/ui'
 import { api, LoadingCard, useFetch } from './useApi'
+import { knowledgeStatusLabelTh, fileStorageKindLabelTh, fileAssetStateLabelTh } from '@/lib/presentation/knowledge-labels-th'
 import FileManagerViews from './FileManagerViews'
 
 function bytes(size = 0) {
@@ -28,7 +29,7 @@ function bytes(size = 0) {
 function toBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
-    reader.onerror = () => reject(new Error('Unable to read selected file'))
+    reader.onerror = () => reject(new Error('อ่านไฟล์ที่เลือกไม่สำเร็จ'))
     reader.onload = () => resolve(String(reader.result).split(',')[1] || '')
     reader.readAsDataURL(file)
   })
@@ -100,7 +101,7 @@ function TextKnowledgeModal({ businessId, projectId, onSaved, onClose }) {
   const [error, setError] = useState(null)
   const [saving, setSaving] = useState(false)
   return (
-    <Modal open onClose={onClose} title="Admit text or Markdown">
+    <Modal open onClose={onClose} title="เพิ่มข้อความหรือ Markdown">
       <form onSubmit={async (event) => {
         event.preventDefault()
         setError(null)
@@ -108,9 +109,9 @@ function TextKnowledgeModal({ businessId, projectId, onSaved, onClose }) {
         try {
           const key = sourceKey.trim()
           const sourceVersion = version.trim()
-          if (!key) throw new Error('Source key is required')
-          if (!sourceVersion) throw new Error('Version is required')
-          if (!content.trim()) throw new Error('Content is required')
+          if (!key) throw new Error('กรุณากรอกคีย์ต้นทาง (Source key)')
+          if (!sourceVersion) throw new Error('กรุณากรอกรุ่น')
+          if (!content.trim()) throw new Error('กรุณากรอกเนื้อหา')
           await api('/api/knowledge/ingestions', {
             method: 'POST',
             body: {
@@ -124,12 +125,12 @@ function TextKnowledgeModal({ businessId, projectId, onSaved, onClose }) {
           onClose()
         } catch (err) { setError(err.message) } finally { setSaving(false) }
       }}>
-        <Field label="Source key"><input className="input" value={sourceKey} onChange={(event) => setSourceKey(event.target.value)} required /></Field>
-        <Field label="Version"><input className="input" value={version} onChange={(event) => setVersion(event.target.value)} required /></Field>
-        <Field label="Title"><input className="input" value={title} onChange={(event) => setTitle(event.target.value)} /></Field>
-        <Field label="Text or Markdown"><textarea className="input min-h-40" value={content} onChange={(event) => setContent(event.target.value)} required /></Field>
+        <Field label="คีย์ต้นทาง (Source key)"><input className="input" value={sourceKey} onChange={(event) => setSourceKey(event.target.value)} required /></Field>
+        <Field label="รุ่น"><input className="input" value={version} onChange={(event) => setVersion(event.target.value)} required /></Field>
+        <Field label="ชื่อเรื่อง"><input className="input" value={title} onChange={(event) => setTitle(event.target.value)} /></Field>
+        <Field label="ข้อความหรือ Markdown"><textarea className="input min-h-40" value={content} onChange={(event) => setContent(event.target.value)} required /></Field>
         {error && <p role="alert" className="mb-3 text-xs text-[var(--danger)]">{error}</p>}
-        <div className="flex justify-end gap-2"><button type="button" className="btn" onClick={onClose}>Cancel</button><button className="btn btn-primary" type="submit" disabled={saving}>{saving ? 'Queueing…' : 'Queue admission'}</button></div>
+        <div className="flex justify-end gap-2"><button type="button" className="btn" onClick={onClose}>ยกเลิก</button><button className="btn btn-primary" type="submit" disabled={saving}>{saving ? 'กำลังเข้าคิว…' : 'เข้าคิวเพิ่มเข้าคลัง'}</button></div>
       </form>
     </Modal>
   )
@@ -170,36 +171,36 @@ function KnowledgeJobs({ data, onReload, onMessage }) {
     } catch (error) { onMessage(error.message) }
   }
   const statusDetail = (item) => {
-    if (item.status === 'QUEUED') return 'Waiting to process'
-    if (item.status === 'RUNNING') return 'Processing'
-    if (item.status === 'PUBLISHED') return 'Published'
-    if (item.status === 'FAILED') return 'Processing failed'
-    if (item.status === 'SUPERSEDED') return 'Superseded by a newer version'
-    if (item.status === 'WITHDRAWN') return 'Withdrawn'
-    return 'Status updated'
+    if (item.status === 'QUEUED') return 'รอประมวลผล'
+    if (item.status === 'RUNNING') return 'กำลังประมวลผล'
+    if (item.status === 'PUBLISHED') return 'เผยแพร่แล้ว'
+    if (item.status === 'FAILED') return 'ประมวลผลไม่สำเร็จ'
+    if (item.status === 'SUPERSEDED') return 'ถูกแทนที่ด้วยรุ่นใหม่'
+    if (item.status === 'WITHDRAWN') return 'ถอนออกแล้ว'
+    return 'สถานะมีการเปลี่ยนแปลง'
   }
   return <Card className="mt-4" data-testid="knowledge-admissions">
-    <div className="mb-2 flex items-center justify-between gap-2"><SectionTitle>Knowledge admissions</SectionTitle><button className="btn px-2" type="button" onClick={onReload} aria-label="Refresh knowledge admissions"><RefreshCw size={13} /></button></div>
+    <div className="mb-2 flex items-center justify-between gap-2"><SectionTitle>การเพิ่มเข้าคลังความรู้</SectionTitle><button className="btn px-2" type="button" onClick={onReload} aria-label="รีเฟรชรายการเพิ่มเข้าคลังความรู้"><RefreshCw size={13} /></button></div>
     <div className="overflow-x-auto">
       <table className="w-full min-w-[40rem] text-left text-xs" data-testid="knowledge-admissions-table">
         <thead>
           <tr className="border-b border-[var(--border)] text-[10px] uppercase text-muted">
-            <th className="py-2 pr-2 font-semibold">Status</th>
-            <th className="py-2 pr-2 font-semibold">Source</th>
-            <th className="py-2 pr-2 font-semibold">Rev</th>
-            <th className="py-2 pr-2 font-semibold">Detail</th>
-            <th className="py-2 pr-2 font-semibold">Updated</th>
-            <th className="py-2 font-semibold"><span className="sr-only">Actions</span></th>
+            <th className="py-2 pr-2 font-semibold">สถานะ</th>
+            <th className="py-2 pr-2 font-semibold">ต้นทาง</th>
+            <th className="py-2 pr-2 font-semibold">รอบแก้ไข</th>
+            <th className="py-2 pr-2 font-semibold">รายละเอียด</th>
+            <th className="py-2 pr-2 font-semibold">อัปเดตเมื่อ</th>
+            <th className="py-2 font-semibold"><span className="sr-only">การดำเนินการ</span></th>
           </tr>
         </thead>
         <tbody>
           {visible.map((item) => <tr className="border-b border-[var(--border)] last:border-b-0" data-testid={`knowledge-status-${item.id}`} key={item.id}>
-            <td className="py-2 pr-2"><StatusPill status={item.status} /></td>
+            <td className="py-2 pr-2"><StatusPill status={item.status} label={knowledgeStatusLabelTh(item.status)} /></td>
             <td className="max-w-[18rem] truncate py-2 pr-2" title={item.source?.title || item.sourceVersion}>{item.source?.title || item.sourceVersion}</td>
             <td className="py-2 pr-2 text-muted">{item.revision}</td>
             <td className="py-2 pr-2 text-muted">{statusDetail(item)}{item.failureCode ? ` · ${item.failureCode}` : ''}</td>
             <td className="whitespace-nowrap py-2 pr-2 text-muted">{shortTime(item.updatedAt || item.createdAt)}</td>
-            <td className="py-2 text-right">{item.source?.id && !item.source.revoked && <button className="btn px-2 text-[10px]" data-testid={`knowledge-withdraw-${item.source.id}`} type="button" onClick={() => withdraw(item)}>Withdraw</button>}</td>
+            <td className="py-2 text-right">{item.source?.id && !item.source.revoked && <button className="btn px-2 text-[10px]" data-testid={`knowledge-withdraw-${item.source.id}`} type="button" onClick={() => withdraw(item)}>ถอนออก</button>}</td>
           </tr>)}
         </tbody>
       </table>
@@ -207,8 +208,8 @@ function KnowledgeJobs({ data, onReload, onMessage }) {
     <div className="mt-3 flex items-center justify-between gap-2 text-[11px] text-muted" data-testid="knowledge-admissions-pager">
       <span>{items.length} รายการ · หน้า {current + 1}/{pageCount}</span>
       <div className="flex gap-2">
-        <button className="btn px-2 text-[11px]" type="button" onClick={() => setPage(current - 1)} disabled={current === 0} aria-label="Previous page of knowledge admissions">ก่อนหน้า</button>
-        <button className="btn px-2 text-[11px]" type="button" onClick={() => setPage(current + 1)} disabled={current >= pageCount - 1} aria-label="Next page of knowledge admissions">ถัดไป</button>
+        <button className="btn px-2 text-[11px]" type="button" onClick={() => setPage(current - 1)} disabled={current === 0} aria-label="หน้าก่อนหน้าของรายการเพิ่มเข้าคลังความรู้">ก่อนหน้า</button>
+        <button className="btn px-2 text-[11px]" type="button" onClick={() => setPage(current + 1)} disabled={current >= pageCount - 1} aria-label="หน้าถัดไปของรายการเพิ่มเข้าคลังความรู้">ถัดไป</button>
       </div>
     </div>
   </Card>
@@ -228,17 +229,17 @@ function KnowledgeQuery({ businessId, projectId, onMessage }) {
     } catch (error) { onMessage(error.message) } finally { setBusy(false) }
   }
   return <Card className="mb-4">
-    <SectionTitle>Search admitted knowledge</SectionTitle>
+    <SectionTitle>ค้นหาความรู้ที่เพิ่มเข้าคลังแล้ว</SectionTitle>
     <form className="mt-2 flex flex-wrap gap-2" onSubmit={submit} data-testid="knowledge-query-form">
-      <input className="input min-w-[16rem] flex-1" data-testid="knowledge-query" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Ask about these files" aria-label="Knowledge query" />
-      <button className="btn btn-primary flex items-center gap-1" data-testid="knowledge-query-submit" type="submit" disabled={busy}><Search size={13} /> {busy ? 'Searching…' : 'Search'}</button>
+      <input className="input min-w-[16rem] flex-1" data-testid="knowledge-query" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ถามเกี่ยวกับไฟล์เหล่านี้" aria-label="คำค้นหาความรู้" />
+      <button className="btn btn-primary flex items-center gap-1" data-testid="knowledge-query-submit" type="submit" disabled={busy}><Search size={13} /> {busy ? 'กำลังค้นหา…' : 'ค้นหา'}</button>
     </form>
     {results && <div className="mt-3 space-y-2" aria-live="polite">
-      <p className="text-[10px] text-muted">Corpus generation {results.corpusGeneration ?? '—'}</p>
+      <p className="text-[10px] text-muted">คลังความรู้รุ่นที่ {results.corpusGeneration ?? '—'}</p>
       {results.results?.length ? results.results.map((result) => <div className="rounded border border-[var(--border)] p-2 text-xs" key={result.citationId || result.id}>
         <p>{result.text}</p>
-        {result.citationId && <a className="mt-1 inline-block text-[10px] text-[var(--brand-dark)]" href={`/api/knowledge/citations/${encodeURIComponent(result.citationId)}`} target="_blank" rel="noreferrer">Open citation</a>}
-      </div>) : <p className="text-xs text-muted">No admitted knowledge matched.</p>}
+        {result.citationId && <a className="mt-1 inline-block text-[10px] text-[var(--brand-dark)]" href={`/api/knowledge/citations/${encodeURIComponent(result.citationId)}`} target="_blank" rel="noreferrer">เปิดแหล่งอ้างอิง</a>}
+      </div>) : <p className="text-xs text-muted">ไม่พบความรู้ที่ตรงกัน</p>}
     </div>}
   </Card>
 }
@@ -251,13 +252,13 @@ function AddManagedFile({ businessId, projectId, mounts, onSaved, onClose }) {
   const [mountId, setMountId] = useState(mounts[0]?.id || '')
   const [error, setError] = useState(null)
   return (
-    <Modal open onClose={onClose} title="Add managed file">
+    <Modal open onClose={onClose} title="เพิ่มไฟล์ในระบบ">
       <form onSubmit={async (event) => {
         event.preventDefault()
         setError(null)
         try {
           const local = kind === 'LOCAL_FILE'
-          if (local && !file) throw new Error('Choose a local file')
+          if (local && !file) throw new Error('เลือกไฟล์จากเครื่อง')
           const payload = local ? {
             businessId, projectId, storageKind: kind, mountId,
             relativePath: `${relativePath.replace(/[\\/]+$/, '')}/${file.name}`,
@@ -265,21 +266,21 @@ function AddManagedFile({ businessId, projectId, mounts, onSaved, onClose }) {
             mime: file.type || 'application/octet-stream', size: file.size,
           } : {
             businessId, projectId, storageKind: kind, externalUrl,
-            name: new URL(externalUrl).pathname.split('/').pop() || 'External file',
+            name: new URL(externalUrl).pathname.split('/').pop() || 'ไฟล์ภายนอก',
             mime: 'application/octet-stream', size: 0,
           }
           await api('/api/files', { method: 'POST', body: payload })
           onSaved(); onClose()
         } catch (err) { setError(err.message) }
       }}>
-        <Field label="Storage"><select className="input" value={kind} onChange={(event) => setKind(event.target.value)}><option value="EXTERNAL_URL">External URL</option><option value="LOCAL_FILE" disabled={!mounts.length}>Managed local file</option></select></Field>
+        <Field label="ที่จัดเก็บ"><select className="input" value={kind} onChange={(event) => setKind(event.target.value)}><option value="EXTERNAL_URL">ลิงก์ภายนอก</option><option value="LOCAL_FILE" disabled={!mounts.length}>ไฟล์ในเครื่องที่ระบบจัดการ</option></select></Field>
         {kind === 'LOCAL_FILE' ? <>
-          <Field label="Device mount"><select className="input" value={mountId} onChange={(event) => setMountId(event.target.value)}>{mounts.map((mount) => <option key={mount.id} value={mount.id}>{mount.deviceKey} · {mount.rootPath}</option>)}</select></Field>
-          <Field label="Folder inside mount"><input className="input" value={relativePath} onChange={(event) => setRelativePath(event.target.value)} required /></Field>
-          <Field label="File"><input className="input" type="file" onChange={(event) => setFile(event.target.files?.[0] || null)} required /></Field>
-        </> : <Field label="HTTPS URL"><input className="input" type="url" value={externalUrl} onChange={(event) => setExternalUrl(event.target.value)} required /></Field>}
+          <Field label="ที่เชื่อมต่ออุปกรณ์ (Device mount)"><select className="input" value={mountId} onChange={(event) => setMountId(event.target.value)}>{mounts.map((mount) => <option key={mount.id} value={mount.id}>{mount.deviceKey} · {mount.rootPath}</option>)}</select></Field>
+          <Field label="โฟลเดอร์ภายในที่เชื่อมต่อ"><input className="input" value={relativePath} onChange={(event) => setRelativePath(event.target.value)} required /></Field>
+          <Field label="ไฟล์"><input className="input" type="file" onChange={(event) => setFile(event.target.files?.[0] || null)} required /></Field>
+        </> : <Field label="ลิงก์ HTTPS"><input className="input" type="url" value={externalUrl} onChange={(event) => setExternalUrl(event.target.value)} required /></Field>}
         {error && <p role="alert" className="mb-3 text-xs text-[var(--danger)]">{error}</p>}
-        <div className="flex justify-end gap-2"><button type="button" className="btn" onClick={onClose}>Cancel</button><button className="btn btn-primary" type="submit">Save</button></div>
+        <div className="flex justify-end gap-2"><button type="button" className="btn" onClick={onClose}>ยกเลิก</button><button className="btn btn-primary" type="submit">บันทึก</button></div>
       </form>
     </Modal>
   )
@@ -323,7 +324,7 @@ function ManagedFilesPanelBody({ businessId, projectId = null, businessTools = f
   }
   const runBusinessTool = async (path, confirm = false) => {
     const mountId = activeMounts[0]?.id
-    if (!mountId) return setMessage('Configure an active device mount first')
+    if (!mountId) return setMessage('ตั้งค่าที่เชื่อมต่ออุปกรณ์ที่ใช้งานอยู่ก่อน')
     try {
       const result = await api(path, { method: 'POST', body: { businessId, mountId, confirm } })
       setMessage(JSON.stringify(result)); files.reload()
@@ -331,36 +332,36 @@ function ManagedFilesPanelBody({ businessId, projectId = null, businessTools = f
   }
   return <>
     <div className="mb-4 flex flex-wrap gap-2">
-      <button className="btn btn-primary flex items-center gap-1" type="button" onClick={() => setAdding(true)}><Plus size={14} /> Add file</button>
-      <button className="btn flex items-center gap-1" data-testid="knowledge-admit-text" type="button" onClick={() => setTextAdding(true)}><UploadCloud size={14} /> Add text</button>
+      <button className="btn btn-primary flex items-center gap-1" type="button" onClick={() => setAdding(true)}><Plus size={14} /> เพิ่มไฟล์</button>
+      <button className="btn flex items-center gap-1" data-testid="knowledge-admit-text" type="button" onClick={() => setTextAdding(true)}><UploadCloud size={14} /> เพิ่มข้อความ</button>
       <a className="btn inline-flex items-center gap-1" href={`/knowledge/console${projectId ? `?projectId=${encodeURIComponent(projectId)}` : ''}`}>คอนโซลความรู้</a>
       {businessTools && <>
-        <button className="btn flex items-center gap-1" type="button" onClick={() => runBusinessTool('/api/files/reconcile', false)}><RefreshCw size={14} /> Preview reconcile</button>
-        <button className="btn" type="button" onClick={() => runBusinessTool('/api/files/reconcile', true)}>Confirm reconcile</button>
-        <button className="btn" type="button" onClick={() => runBusinessTool('/api/files/cache/rebuild')}>Rebuild cache</button>
+        <button className="btn flex items-center gap-1" type="button" onClick={() => runBusinessTool('/api/files/reconcile', false)}><RefreshCw size={14} /> ดูตัวอย่างการกระทบยอด</button>
+        <button className="btn" type="button" onClick={() => runBusinessTool('/api/files/reconcile', true)}>ยืนยันการกระทบยอด</button>
+        <button className="btn" type="button" onClick={() => runBusinessTool('/api/files/cache/rebuild')}>สร้างแคชใหม่</button>
       </>}
     </div>
     {message && <pre className="card mb-4 overflow-auto text-[10px]">{message}</pre>}
     <KnowledgeQuery key={`query:${businessId}:${projectId || ''}`} businessId={businessId} projectId={projectId} onMessage={setMessage} />
-    {!assets.length ? <EmptyState title="No managed files" hint="Add a Business or Project file. Local content requires a configured device mount." /> : <FileManagerViews
+    {!assets.length ? <EmptyState title="ยังไม่มีไฟล์ในระบบ" hint="เพิ่มไฟล์ของธุรกิจหรือโปรเจกต์ เนื้อหาในเครื่องต้องตั้งค่าที่เชื่อมต่ออุปกรณ์ก่อน" /> : <FileManagerViews
       view={view}
       onViewChange={setView}
       assets={assets}
       groups={groups}
       renderAsset={(asset) => <Card key={asset.id}>
-        <div className="flex items-start gap-3"><FileText size={20} className="text-[var(--brand-dark)]" /><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">{asset.name}</p><p className="text-[10px] text-muted">{asset.code} · {asset.storageKind} · {bytes(asset.size)} · {asset.state}</p>{asset.relativePath && <p className="truncate text-[10px] text-muted">{asset.relativePath}</p>}</div>
-          <button className="btn px-2" type="button" aria-label={`Delete ${asset.name}`} onClick={async () => { if (window.confirm(`Delete metadata for ${asset.name}?`)) { await api(`/api/files/${asset.id}`, { method: 'DELETE' }); files.reload() } }}><Trash2 size={13} /></button></div>
+        <div className="flex items-start gap-3"><FileText size={20} className="text-[var(--brand-dark)]" /><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold">{asset.name}</p><p className="text-[10px] text-muted">{asset.code} · {fileStorageKindLabelTh(asset.storageKind)} · {bytes(asset.size)} · {fileAssetStateLabelTh(asset.state)}</p>{asset.relativePath && <p className="truncate text-[10px] text-muted">{asset.relativePath}</p>}</div>
+          <button className="btn px-2" type="button" aria-label={`ลบ ${asset.name}`} onClick={async () => { if (window.confirm(`ลบข้อมูลของไฟล์ ${asset.name} ออกจากระบบ?`)) { await api(`/api/files/${asset.id}`, { method: 'DELETE' }); files.reload() } }}><Trash2 size={13} /></button></div>
         <div className="mt-3 flex flex-wrap gap-2">
-          {asset.externalUrl && <a className="btn text-[11px]" href={asset.externalUrl} target="_blank" rel="noreferrer"><ExternalLink size={13} /> Open</a>}
-          {asset.storageKind === 'LOCAL_FILE' && asset.state === 'ACTIVE' && <a className="btn text-[11px]" href={`/api/files/${asset.id}/content`} target="_blank"><FileText size={13} /> View</a>}
+          {asset.externalUrl && <a className="btn text-[11px]" href={asset.externalUrl} target="_blank" rel="noreferrer"><ExternalLink size={13} /> เปิด</a>}
+          {asset.storageKind === 'LOCAL_FILE' && asset.state === 'ACTIVE' && <a className="btn text-[11px]" href={`/api/files/${asset.id}/content`} target="_blank"><FileText size={13} /> ดู</a>}
           {asset.storageKind === 'MANAGED_BLOB' && asset.state === 'ACTIVE' && <ManagedBlobRecovery key={asset.id} file={asset} onChanged={files.reload} />}
-          {asset.storageKind === 'LOCAL_FILE' && asset.localCapability?.available && <button className="btn text-[11px]" type="button" onClick={async () => { try { await api(`/api/files/${asset.id}/reveal`, { method: 'POST', headers: { 'x-zuri-local-intent': 'reveal' } }); setMessage('Opened in File Explorer') } catch (error) { setMessage(error.message) } }}><FolderOpen size={13} /> Reveal</button>}
-          {asset.storageKind === 'LOCAL_FILE' && <button className="btn text-[11px]" type="button" onClick={async () => { const relativePath = window.prompt('Relative path inside the active mount', asset.relativePath || ''); if (!relativePath || !activeMounts[0]) return; try { await api(`/api/files/${asset.id}/relink`, { method: 'POST', body: { mountId: activeMounts[0].id, relativePath } }); files.reload() } catch (error) { setMessage(error.message) } }}>Relink</button>}
-          {knowledgeAsset(asset) && <button className="btn text-[11px]" data-testid={`knowledge-admit-file-${asset.id}`} type="button" onClick={() => admitAsset(asset)} disabled={['QUEUED', 'RUNNING'].includes(knowledgeByAssetId.get(asset.id)?.status)}><UploadCloud size={13} /> {knowledgeByAssetId.get(asset.id) ? 'Re-admit version' : 'Admit knowledge'}</button>}
+          {asset.storageKind === 'LOCAL_FILE' && asset.localCapability?.available && <button className="btn text-[11px]" type="button" onClick={async () => { try { await api(`/api/files/${asset.id}/reveal`, { method: 'POST', headers: { 'x-zuri-local-intent': 'reveal' } }); setMessage('เปิดใน File Explorer แล้ว') } catch (error) { setMessage(error.message) } }}><FolderOpen size={13} /> แสดงในโฟลเดอร์</button>}
+          {asset.storageKind === 'LOCAL_FILE' && <button className="btn text-[11px]" type="button" onClick={async () => { const relativePath = window.prompt('พาธสัมพัทธ์ภายในที่เชื่อมต่อที่ใช้งานอยู่', asset.relativePath || ''); if (!relativePath || !activeMounts[0]) return; try { await api(`/api/files/${asset.id}/relink`, { method: 'POST', body: { mountId: activeMounts[0].id, relativePath } }); files.reload() } catch (error) { setMessage(error.message) } }}>เชื่อมไฟล์ใหม่</button>}
+          {knowledgeAsset(asset) && <button className="btn text-[11px]" data-testid={`knowledge-admit-file-${asset.id}`} type="button" onClick={() => admitAsset(asset)} disabled={['QUEUED', 'RUNNING'].includes(knowledgeByAssetId.get(asset.id)?.status)}><UploadCloud size={13} /> {knowledgeByAssetId.get(asset.id) ? 'เพิ่มรุ่นใหม่เข้าคลัง' : 'เพิ่มเข้าคลังความรู้'}</button>}
         </div>
       </Card>}
     />}
-    {knowledge.error && <ErrorState title="Could not load knowledge admissions" detail={knowledge.error} retry={reloadKnowledge} />}
+    {knowledge.error && <ErrorState title="โหลดรายการเพิ่มเข้าคลังความรู้ไม่สำเร็จ" detail={knowledge.error} retry={reloadKnowledge} />}
     {!knowledge.loading && !knowledge.error && <KnowledgeJobs key={`jobs:${businessId}:${projectId || ''}`} data={knowledge.data} onReload={reloadKnowledge} onMessage={setMessage} />}
     {adding && <AddManagedFile businessId={businessId} projectId={projectId} mounts={activeMounts} onSaved={files.reload} onClose={() => setAdding(false)} />}
     {textAdding && <TextKnowledgeModal key={`text:${businessId}:${projectId || ''}`} businessId={businessId} projectId={projectId} onSaved={reloadKnowledge} onClose={() => setTextAdding(false)} />}

@@ -11,7 +11,7 @@ import { useScope } from '@/context/ScopeContext'
 import { api, useFetch } from '../components/useApi'
 import HumanPlanBuilderModal from '../components/HumanPlanBuilderModal'
 
-const SAMPLE_HINT = 'Paste a PlanEnvelope JSON (schemaVersion "1.0") — see contracts/sample-plan.json'
+const SAMPLE_HINT = 'วาง PlanEnvelope JSON (schemaVersion "1.0") — ดูตัวอย่างที่ contracts/sample-plan.json'
 
 export default function PlanImportPanel({ projectId }) {
   const scope = useScope()
@@ -63,7 +63,7 @@ export default function PlanImportPanel({ projectId }) {
     try {
       return JSON.parse(text)
     } catch {
-      setErrors(['Input is not valid JSON'])
+      setErrors(['ข้อมูลที่วางไม่ใช่ JSON ที่ถูกต้อง'])
       return null
     }
   }
@@ -126,7 +126,7 @@ export default function PlanImportPanel({ projectId }) {
     <div>
       <p className="mb-1 text-[10px] font-extrabold uppercase tracking-wide text-muted">{title} ({rows.length})</p>
       {rows.length === 0 ? (
-        <p className="text-[10px] text-muted">none</p>
+        <p className="text-[10px] text-muted">ไม่มี</p>
       ) : (
         <ul className="space-y-1">
           {rows.map((r, i) => (
@@ -142,9 +142,9 @@ export default function PlanImportPanel({ projectId }) {
   return (
     <div>
       <PageHeader
-        eyebrow="Agent plan import"
-        title="Import Plan Envelope"
-        subtitle="Human form, Excel หรือ Agent JSON จะ converge เป็น PlanEnvelope เดียวกัน: validate → dry-run → confirm"
+        eyebrow="นำเข้าแผนจาก Agent"
+        title="นำเข้า Plan Envelope"
+        subtitle="ฟอร์มกรอกเอง ไฟล์ Excel หรือ JSON จาก Agent จะรวมเป็น PlanEnvelope เดียวกัน: ตรวจสอบ → ทดลองนำเข้า (dry run) → ยืนยัน"
         actions={
           <button type="button" className="btn btn-primary flex items-center gap-1.5" onClick={() => setBuilderOpen(true)}>
             <WandSparkles size={13} aria-hidden /> สร้างแผนด้วยฟอร์ม
@@ -155,7 +155,7 @@ export default function PlanImportPanel({ projectId }) {
         <div>
         <Card className="mb-4" warm>
           <SectionTitle caption="ไม่ต้องเขียน JSON เอง — กรอกเป้าหมาย สายงาน และงานเริ่มต้น แล้วระบบจะสร้าง JSON ให้ตรวจสอบ">
-            Human Plan Builder
+            สร้างแผนด้วยฟอร์ม
           </SectionTitle>
           <button type="button" className="btn btn-primary flex items-center gap-1.5" onClick={() => setBuilderOpen(true)}>
             <WandSparkles size={13} aria-hidden /> เปิดฟอร์มสร้าง Plan
@@ -163,7 +163,7 @@ export default function PlanImportPanel({ projectId }) {
         </Card>
         <Card className="mb-4">
           <SectionTitle caption="สำหรับข้อมูลในกระดาษ/ไฟล์เดิม — แบบฟอร์ม generate จาก schema ของระบบ (dropdown ครบ ไม่ drift)">
-            Excel template
+            แบบฟอร์ม Excel
           </SectionTitle>
           <div className="flex flex-wrap items-center gap-2">
             <a className="btn flex items-center gap-1.5" href="/api/import/template" download>
@@ -187,32 +187,32 @@ export default function PlanImportPanel({ projectId }) {
           </p>
         </Card>
         <Card>
-          <SectionTitle caption={SAMPLE_HINT}>Plan JSON</SectionTitle>
+          <SectionTitle caption={SAMPLE_HINT}>JSON ของแผน</SectionTitle>
           <textarea
             className="input h-72 font-mono text-[10px]"
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder='{ "schemaVersion": "1.0", "project": { ... }, "workstreams": [ ... ] }'
-            aria-label="Plan envelope JSON"
+            aria-label="JSON ของ Plan envelope"
           />
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <select className="input w-auto" value={effectiveWorkspaceId} onChange={(e) => setWorkspaceId(e.target.value)} aria-label="Target workspace override">
-              <option value="">Workspace from plan scope</option>
+            <select className="input w-auto" value={effectiveWorkspaceId} onChange={(e) => setWorkspaceId(e.target.value)} aria-label="เลือก Space ปลายทางเอง">
+              <option value="">Space ตามขอบเขตของแผน</option>
               {scope.scopedWorkspaces.map((w) => (
                 <option key={w.id} value={w.id}>{w.code} · {w.name}</option>
               ))}
             </select>
             <button type="button" className="btn" onClick={() => runDry()} disabled={busy || !text.trim()}>
-              {busy ? 'Working…' : 'Validate + dry run'}
+              {busy ? 'กำลังทำงาน…' : 'ตรวจสอบและทดลองนำเข้า (dry run)'}
             </button>
             <button
               type="button"
               className="btn btn-primary"
               onClick={commit}
               disabled={busy || !dryRun || !dryRun.valid}
-              title={!dryRun ? 'Run a dry run first' : !dryRun.valid ? 'Resolve conflicts first' : 'Commit transactionally'}
+              title={!dryRun ? 'ทดลองนำเข้า (dry run) ก่อน' : !dryRun.valid ? 'แก้ไขข้อขัดแย้งก่อน' : 'นำเข้าในธุรกรรมเดียว'}
             >
-              Confirm import
+              ยืนยันนำเข้า
             </button>
           </div>
         </Card>
@@ -220,7 +220,7 @@ export default function PlanImportPanel({ projectId }) {
         <div>
           {errors && (
             <Card className="mb-3" role="alert">
-              <SectionTitle>Validation errors</SectionTitle>
+              <SectionTitle>ข้อผิดพลาดจากการตรวจสอบ</SectionTitle>
               <ul className="space-y-1">
                 {errors.map((e, i) => (
                   <li key={i} className="rounded-lg px-2 py-1 text-[10px]" style={{ background: 'var(--danger-bg)', color: 'var(--danger)' }}>
@@ -232,32 +232,32 @@ export default function PlanImportPanel({ projectId }) {
           )}
           {dryRun?.preview && (
             <Card className="mb-3">
-              <SectionTitle caption={`Target workspace: ${dryRun.workspace?.code || '?'} — no writes performed yet`}>
-                Dry-run preview
+              <SectionTitle caption={`Space ปลายทาง: ${dryRun.workspace?.code || '?'} — ยังไม่มีการเขียนข้อมูลใด ๆ`}>
+                พรีวิวทดลองนำเข้า (dry run)
               </SectionTitle>
               <div className="space-y-3">
-                <PreviewList title="Inserts" rows={dryRun.preview.inserts} tone={{ bg: 'var(--success-bg)', fg: 'var(--success)' }} />
-                <PreviewList title="Updates" rows={dryRun.preview.updates} tone={{ bg: 'var(--rest-blue)', fg: 'var(--rest-blue-text)' }} />
-                <PreviewList title="Conflicts" rows={dryRun.preview.conflicts} tone={{ bg: 'var(--danger-bg)', fg: 'var(--danger)' }} />
-                <p className="text-[10px] text-muted">{dryRun.preview.dependencyCount} dependency edge(s) in plan.</p>
+                <PreviewList title="เพิ่มใหม่" rows={dryRun.preview.inserts} tone={{ bg: 'var(--success-bg)', fg: 'var(--success)' }} />
+                <PreviewList title="อัปเดต" rows={dryRun.preview.updates} tone={{ bg: 'var(--rest-blue)', fg: 'var(--rest-blue-text)' }} />
+                <PreviewList title="ขัดแย้ง" rows={dryRun.preview.conflicts} tone={{ bg: 'var(--danger-bg)', fg: 'var(--danger)' }} />
+                <p className="text-[10px] text-muted">แผนนี้มีเส้นเชื่อมความสัมพันธ์ระหว่างงาน {dryRun.preview.dependencyCount} เส้น</p>
               </div>
             </Card>
           )}
           {committed && (
             <Card>
-              <SectionTitle>{committed.replay ? 'นำเข้าแผนนี้แล้วก่อนหน้านี้' : 'Imported ✓'}</SectionTitle>
+              <SectionTitle>{committed.replay ? 'นำเข้าแผนนี้แล้วก่อนหน้านี้' : 'นำเข้าแล้ว ✓'}</SectionTitle>
               <p className="text-xs">
                 {committed.replay
                   ? 'แผนนี้ถูกนำเข้าแล้ว และไม่มีการเปลี่ยนแปลงในครั้งนี้'
-                  : <>Project <b>{committed.projectCode}</b> committed transactionally. Audit event recorded.</>}
+                  : <>นำเข้าโปรเจกต์ <b>{committed.projectCode}</b> ในธุรกรรมเดียวแล้ว และบันทึกประวัติการตรวจสอบแล้ว</>}
               </p>
               <a className="btn btn-primary mt-3 inline-block" href={`/projects/${committed.projectId}`}>
-                Open project
+                เปิดโปรเจกต์
               </a>
             </Card>
           )}
           {!errors && !dryRun && !committed && (
-            <EmptyState title="No plan analyzed yet" hint="Paste plan JSON and run the dry run to preview inserts, updates and conflicts." />
+            <EmptyState title="ยังไม่ได้วิเคราะห์แผน" hint="วาง JSON ของแผนแล้วทดลองนำเข้า (dry run) เพื่อดูพรีวิวรายการที่เพิ่มใหม่ อัปเดต และขัดแย้ง" />
           )}
         </div>
       </div>

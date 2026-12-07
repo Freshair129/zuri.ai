@@ -87,7 +87,7 @@ test.describe('navigation reachability', () => {
 
       await importAction(page).click()
       await expect(page).toHaveURL(new RegExp(`/projects/${id}/import$`))
-      await expect(page.getByRole('heading', { name: 'Import Plan Envelope' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'นำเข้า Plan Envelope' })).toBeVisible()
       // Import is one shared Project action. It reads as current on its route
       // and exposes an explicit return path to the Project overview.
       await expect(importAction(page)).toHaveAttribute('aria-current', 'page')

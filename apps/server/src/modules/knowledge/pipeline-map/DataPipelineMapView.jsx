@@ -118,7 +118,7 @@ function NodeDetail({ node, map, onSelectChain }) {
       )}
       {node.requirements.length > 0 && (
         <div>
-          <h4 className={styles.subhead}>Requirements</h4>
+          <h4 className={styles.subhead}>ข้อกำหนด (Requirements)</h4>
           <ul className={styles.plainList}>
             {node.requirements.map((r) => (
               <li key={r.id}>
@@ -131,7 +131,7 @@ function NodeDetail({ node, map, onSelectChain }) {
       )}
       {node.surfaces.length > 0 && (
         <div>
-          <h4 className={styles.subhead}>Surfaces</h4>
+          <h4 className={styles.subhead}>ช่องทางใช้งาน (Surfaces)</h4>
           <ul className={styles.plainList}>
             {node.surfaces.map((s) => (
               <li key={`${s.type}-${s.ref}`}>
@@ -778,7 +778,7 @@ export default function DataPipelineMapView({
                       transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
                     }}
                     role="img"
-                    aria-label="Data pipeline map"
+                    aria-label="แผนที่เส้นทางข้อมูล"
                   >
                     <defs>
                       <marker
@@ -1020,7 +1020,7 @@ export default function DataPipelineMapView({
                     type="button"
                     onClick={() => handleZoomBtn(1.15)}
                     className={styles.hudButton}
-                    title="Zoom In"
+                    title="ซูมเข้า"
                   >
                     <ZoomIn className="w-3.5 h-3.5" />
                   </button>
@@ -1028,7 +1028,7 @@ export default function DataPipelineMapView({
                     type="button"
                     onClick={() => handleZoomBtn(0.85)}
                     className={styles.hudButton}
-                    title="Zoom Out"
+                    title="ซูมออก"
                   >
                     <ZoomOut className="w-3.5 h-3.5" />
                   </button>
@@ -1037,7 +1037,7 @@ export default function DataPipelineMapView({
                     type="button"
                     onClick={handleResetView}
                     className={styles.hudResetButton}
-                    title="Reset to 100%"
+                    title="รีเซ็ตเป็น 100%"
                   >
                     <RotateCcw className="w-3 h-3 inline mr-1" /> รีเซ็ต
                   </button>
