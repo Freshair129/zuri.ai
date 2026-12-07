@@ -3483,7 +3483,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-075",
@@ -3603,7 +3603,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 21
+          "testCount": 22
         },
         {
           "id": "FR-121",
@@ -7957,7 +7957,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-075",
@@ -16656,14 +16656,16 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 1,
-          "testCount": 3
+          "testCount": 5
         }
       ],
       "evidence": [
         "apps/server/prisma/seed.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
-        "apps/server/tests/postgres/demo-seed.test.js"
+        "apps/server/tests/integration/demo-provision.test.js",
+        "apps/server/tests/postgres/demo-seed.test.js",
+        "apps/server/tests/unit/demo-provision-cli.test.js"
       ]
     },
     {
@@ -19461,7 +19463,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 6,
-          "testCount": 20
+          "testCount": 21
         }
       ],
       "evidence": [
@@ -19475,6 +19477,7 @@
         "apps/server/tests/e2e/task14-business-two-isolation.spec.js",
         "apps/server/tests/integration/adaptive-shell.test.js",
         "apps/server/tests/integration/business-provisioning-template.test.js",
+        "apps/server/tests/integration/demo-provision.test.js",
         "apps/server/tests/integration/fr001-scope-crud.test.js",
         "apps/server/tests/integration/fr046-entry-contract.test.js",
         "apps/server/tests/integration/fr072-workspace-mutation-authorization.test.js",
@@ -20543,7 +20546,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 21
+          "testCount": 22
         }
       ],
       "evidence": [
@@ -20561,6 +20564,7 @@
         "apps/server/tests/e2e/fr046-entry-contract.spec.js",
         "apps/server/tests/e2e/fr104-password-reset-redemption.spec.js",
         "apps/server/tests/e2e/fr120-signup.spec.js",
+        "apps/server/tests/integration/demo-provision.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/password-reset-flow.test.js",
         "apps/server/tests/postgres/signup-rate-limit-multi-instance.postgres.test.js",
@@ -23278,7 +23282,7 @@
       "title": "Seed idempotent / reset ได้ (db:seed, db:reset)",
       "status": "verified",
       "codeCount": 1,
-      "testCount": 3,
+      "testCount": 4,
       "domains": []
     },
     {
