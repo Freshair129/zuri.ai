@@ -41,6 +41,23 @@ export const DEFAULT_INVITE_ROLE = WORKSPACE_INVITE_ROLES.includes('MEMBER')
 export const MINTED_TOKEN_NOTICE_TH =
   'รหัสนี้แสดงเพียงครั้งเดียว — คัดลอกและส่งให้ผู้รับตอนนี้ ระบบเก็บไว้เฉพาะค่าที่เข้ารหัสแล้ว หากปิดไปต้องออกรหัสใหม่'
 
+/** Thai copy for the invite hand-over box. There is no email transport in this
+ * installation, so the box says plainly that the sender delivers the invite
+ * (LINE, in person) — a person must never assume the system mailed it. */
+export const INVITE_HANDOFF_TH = {
+  title: 'คำเชิญพร้อมส่ง',
+  manualNotice:
+    'ระบบไม่ส่งอีเมลให้ผู้รับ — กรุณาคัดลอกลิงก์และรหัสด้านล่าง แล้วส่งให้ผู้รับเองผ่าน LINE หรือช่องทางอื่น',
+  onceNotice: MINTED_TOKEN_NOTICE_TH,
+  linkLabel: 'ลิงก์รับคำเชิญ',
+  tokenLabel: 'รหัสเชิญ',
+  messageLabel: 'ข้อความพร้อมส่ง (ลิงก์ + รหัส)',
+  copyLink: 'คัดลอกลิงก์',
+  copyToken: 'คัดลอกรหัส',
+  copyMessage: 'คัดลอกข้อความ',
+  copied: 'คัดลอกแล้ว',
+}
+
 const nonEmpty = (value) => typeof value === 'string' && value.trim().length > 0
 
 /**

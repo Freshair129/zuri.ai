@@ -5,10 +5,13 @@
 // this repo, which is precisely why none of this logic is in it.
 // @spec ADR-027 D5/D6/D9, BR-016, SEC-014, SDD-038
 // @tested tests/unit/workspace-collaboration-view.test.js
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { WORKSPACE_INVITE_ROLES } from '@/lib/validation/enums'
 import {
   DEFAULT_INVITE_ROLE,
+  INVITE_HANDOFF_TH,
   MINTABLE_ROLE_OPTIONS,
   buildMintRequest,
   buildRemoveMemberRequest,
@@ -235,5 +238,49 @@ describe('the minted token is handed over once (SEC-014)', () => {
     expect(describeMintResult(null)).toBeNull()
     expect(describeMintResult({ inviteId: 'inv-1' })).toBeNull()
     expect(describeMintResult({ inviteToken: '' })).toBeNull()
+  })
+})
+
+describe('invite hand-over box (no email transport; sent by hand)', () => {
+  const minted = {
+    inviteId: 'inv-1',
+    inviteToken: 'b'.repeat(64),
+    portfolioId: 'pf-1',
+    role: 'MEMBER',
+    expiresAt: '2026-09-09T00:00:00.000Z',
+  }
+
+  it('states in Thai that nothing is emailed and the code is shown once', () => {
+    expect(INVITE_HANDOFF_TH.manualNotice).toMatch(/ไม่ส่งอีเมล/)
+    expect(INVITE_HANDOFF_TH.manualNotice).toMatch(/ส่งให้ผู้รับเอง/)
+    expect(INVITE_HANDOFF_TH.onceNotice).toMatch(/แสดงเพียงครั้งเดียว/)
+  })
+
+  it('keeps the token out of the accept link', () => {
+    const view = describeMintResult(minted, { origin: 'https://app.example.com' })
+    expect(view.acceptUrl).toBe('https://app.example.com/waiting-room')
+    expect(view.acceptUrl).not.toContain(minted.inviteToken)
+    expect(view.acceptUrl).not.toContain('?')
+  })
+
+  it('the page renders link, token and message with copy buttons and never logs the token', () => {
+    const page = readFileSync(
+      resolve(process.cwd(), 'src/app/(entry)/workspace-home/page.jsx'),
+      'utf8',
+    )
+    for (const id of [
+      'invite-handoff-box',
+      'invite-handoff-manual-notice',
+      'invite-handoff-once-notice',
+      'invite-handoff-link',
+      'invite-handoff-token',
+      'invite-handoff-message',
+    ]) {
+      expect(page).toContain(`data-testid="${id}"`)
+    }
+    expect(page).toContain("copyInviteCode(shownInvite.acceptUrl, 'link')")
+    expect(page).toContain("copyInviteCode(shownInvite.inviteToken, 'token')")
+    expect(page).not.toMatch(/console\.\w+\([^)]*(inviteToken|shownInvite)/)
+    expect(page).not.toMatch(/router\.(push|replace)\([^)]*inviteToken/)
   })
 })
