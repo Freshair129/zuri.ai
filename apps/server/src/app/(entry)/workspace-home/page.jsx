@@ -30,7 +30,7 @@ import { classifyViewerFailure, SESSION_UNAVAILABLE_DETAIL_TH, SESSION_UNAVAILAB
 import {
   DEFAULT_INVITE_ROLE,
   MINTABLE_ROLE_OPTIONS,
-  MINTED_TOKEN_NOTICE_TH,
+  INVITE_HANDOFF_TH,
   buildMintRequest,
   buildRemoveMemberRequest,
   buildRevokeRequest,
@@ -64,6 +64,7 @@ export default function WorkspaceHomePage() {
   const [inviteRole, setInviteRole] = useState(DEFAULT_INVITE_ROLE)
   const [invitedEmail, setInvitedEmail] = useState('')
   const [mintedInvite, setMintedInvite] = useState(null)
+  const [copiedField, setCopiedField] = useState(null)
 
   // Derived above every early return, because the roster's useFetch below is a
   // hook and may not sit behind a conditional. `selectAdministrableWorkspaces`
@@ -143,6 +144,7 @@ export default function WorkspaceHomePage() {
     setError(null)
     setNotice(null)
     setMintedInvite(null)
+    setCopiedField(null)
     try {
       const result = await api(built.request.path, { method: built.request.method, body: built.request.body })
       setMintedInvite(describeMintResult(result, {
@@ -200,12 +202,14 @@ export default function WorkspaceHomePage() {
     }
   }
 
-  const copyInviteCode = async (text) => {
+  const copyInviteCode = async (text, field = null) => {
     setError(null)
     try {
       await navigator.clipboard.writeText(text)
+      setCopiedField(field)
       setNotice('คัดลอกรหัสเชิญแล้ว')
     } catch {
+      setCopiedField(null)
       // Clipboard access can be refused by the browser; say so instead of
       // leaving a button that looks like it worked.
       setNotice('คัดลอกอัตโนมัติไม่สำเร็จ — เลือกข้อความในกล่องแล้วคัดลอกด้วยตนเอง')
@@ -374,9 +378,15 @@ export default function WorkspaceHomePage() {
           </form>
 
           {shownInvite ? (
-            <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--brand-tint)] p-3" role="status">
+            <div
+              className="mt-3 rounded-xl border-2 border-[var(--action-primary)] bg-[var(--brand-tint)] p-4"
+              role="status"
+              data-testid="invite-handoff-box"
+            >
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <p className="text-xs font-bold">รหัสเชิญใหม่ (บทบาท {shownInvite.roleLabel})</p>
+                <p className="text-sm font-bold">
+                  {INVITE_HANDOFF_TH.title} (บทบาท {shownInvite.roleLabel})
+                </p>
                 <button
                   type="button"
                   className="btn px-2 py-1 text-[11px]"
@@ -386,28 +396,62 @@ export default function WorkspaceHomePage() {
                   ปิด
                 </button>
               </div>
-              <p className="mt-1 text-[11px] text-muted">{MINTED_TOKEN_NOTICE_TH}</p>
-              <div className="mt-2 flex flex-wrap items-center gap-2">
-                <code className="min-w-0 flex-1 select-all break-all rounded-lg bg-[var(--surface)] px-2 py-1 text-[11px]">
-                  {shownInvite.inviteToken}
-                </code>
-                <button
-                  type="button"
-                  className="btn inline-flex items-center gap-1 px-2 py-1 text-xs"
-                  onClick={() => copyInviteCode(shownInvite.inviteToken)}
-                >
-                  <Copy size={14} aria-hidden /> คัดลอกรหัส
-                </button>
-                <button
-                  type="button"
-                  className="btn inline-flex items-center gap-1 px-2 py-1 text-xs"
-                  onClick={() => copyInviteCode(shownInvite.shareText)}
-                >
-                  <Copy size={14} aria-hidden /> คัดลอกข้อความเชิญ
-                </button>
+              <p className="mt-2 rounded-lg bg-[var(--surface)] p-2 text-xs font-semibold" data-testid="invite-handoff-manual-notice">
+                {INVITE_HANDOFF_TH.manualNotice}
+              </p>
+              <p className="mt-2 text-xs font-semibold text-[var(--danger)]" data-testid="invite-handoff-once-notice">
+                {INVITE_HANDOFF_TH.onceNotice}
+              </p>
+
+              <div className="mt-3 space-y-3">
+                <div>
+                  <p className="text-xs font-bold">{INVITE_HANDOFF_TH.linkLabel}</p>
+                  <div className="mt-1 flex flex-wrap items-center gap-2">
+                    <code className="min-w-0 flex-1 select-all break-all rounded-lg bg-[var(--surface)] px-2 py-1 text-xs" data-testid="invite-handoff-link">
+                      {shownInvite.acceptUrl}
+                    </code>
+                    <button
+                      type="button"
+                      className="btn inline-flex items-center gap-1 px-2 py-1 text-xs"
+                      onClick={() => copyInviteCode(shownInvite.acceptUrl, 'link')}
+                    >
+                      <Copy size={14} aria-hidden /> {copiedField === 'link' ? INVITE_HANDOFF_TH.copied : INVITE_HANDOFF_TH.copyLink}
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-xs font-bold">{INVITE_HANDOFF_TH.tokenLabel}</p>
+                  <div className="mt-1 flex flex-wrap items-center gap-2">
+                    <code className="min-w-0 flex-1 select-all break-all rounded-lg bg-[var(--surface)] px-2 py-1 text-xs" data-testid="invite-handoff-token">
+                      {shownInvite.inviteToken}
+                    </code>
+                    <button
+                      type="button"
+                      className="btn inline-flex items-center gap-1 px-2 py-1 text-xs"
+                      onClick={() => copyInviteCode(shownInvite.inviteToken, 'token')}
+                    >
+                      <Copy size={14} aria-hidden /> {copiedField === 'token' ? INVITE_HANDOFF_TH.copied : INVITE_HANDOFF_TH.copyToken}
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-xs font-bold">{INVITE_HANDOFF_TH.messageLabel}</p>
+                  <div className="mt-1 flex flex-wrap items-start gap-2">
+                    <pre className="min-w-0 flex-1 select-all whitespace-pre-wrap break-all rounded-lg bg-[var(--surface)] px-2 py-1 text-xs" data-testid="invite-handoff-message">
+                      {shownInvite.shareText}
+                    </pre>
+                    <button
+                      type="button"
+                      className="btn inline-flex items-center gap-1 px-2 py-1 text-xs"
+                      onClick={() => copyInviteCode(shownInvite.shareText, 'message')}
+                    >
+                      <Copy size={14} aria-hidden /> {copiedField === 'message' ? INVITE_HANDOFF_TH.copied : INVITE_HANDOFF_TH.copyMessage}
+                    </button>
+                  </div>
+                </div>
               </div>
               <p className="mt-2 text-[11px] text-muted">
-                ผู้รับนำรหัสไปกรอกที่ห้องรอ ({shownInvite.acceptUrl}) · หมดอายุ {thaiDate(shownInvite.expiresAt)}
+                ผู้รับเปิดลิงก์แล้วนำรหัสไปกรอกที่ห้องรอ · หมดอายุ {thaiDate(shownInvite.expiresAt)}
               </p>
             </div>
           ) : null}
