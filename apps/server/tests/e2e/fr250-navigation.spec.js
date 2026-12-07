@@ -15,7 +15,7 @@ async function openProject(page) {
   expect(response.ok()).toBe(true)
   const { id } = await response.json()
   await page.goto(`/projects/${id}`)
-  await expect(page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'ส่วนย่อยของโปรเจกต์ การจัดการโปรเจกต์' })).toBeVisible()
   return id
 }
 
@@ -25,7 +25,7 @@ test.describe('FR-250 navigation boundaries', () => {
       const id = await openProject(page)
       await page.locator(`a[href="/projects/${id}/execution/${mode}"]`).click()
       await expect(page).toHaveURL(new RegExp(`/projects/${id}/execution/${mode}$`))
-      const sections = page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' })
+      const sections = page.getByRole('navigation', { name: 'ส่วนย่อยของโปรเจกต์ การจัดการโปรเจกต์' })
       await expect(sections.getByRole('link', { name: 'ภาพรวมโปรเจกต์', exact: true })).toHaveAttribute('aria-current', 'page')
       await expect(page.getByRole('navigation', { name: 'Project work views' })).toHaveCount(0)
       await expect(page.locator('[data-action-id="pm.import"]')).toHaveCount(1)
@@ -38,7 +38,7 @@ test.describe('FR-250 navigation boundaries', () => {
 
   test('Inventory links directly to the same Project repositories', async ({ page }) => {
     const id = await openProject(page)
-    await page.getByRole('link', { name: 'สินค้าคงคลัง (read only)', exact: true }).click()
+    await page.getByRole('link', { name: 'สินค้าคงคลัง (อ่านอย่างเดียว)', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/inventory$`))
     const repositories = page.getByRole('link', { name: 'Open repositories →', exact: true })
     await expect(repositories).toHaveAttribute('href', `/projects/${id}/repositories`)
@@ -63,7 +63,7 @@ test.describe('FR-250 navigation boundaries', () => {
     const deliveryDesign = page.getByRole('link', { name: 'การออกแบบการส่งมอบ', exact: true })
     await deliveryDesign.press('Enter')
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/domain-view$`))
-    await expect(page.getByRole('group', { name: 'การออกแบบการส่งมอบ planned capabilities' })).toBeVisible()
+    await expect(page.getByRole('group', { name: 'ความสามารถที่วางแผนไว้ของ การออกแบบการส่งมอบ' })).toBeVisible()
     await toggle.click()
     await page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' }).getByRole('link', { name: 'การจัดการงาน', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/structure$`))
@@ -76,6 +76,6 @@ test.describe('FR-250 navigation boundaries', () => {
     await page.screenshot({ path: testInfo.outputPath('mobile-project-work.png'), fullPage: true })
     await importAction.click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/import$`))
-    await expect(page.getByRole('link', { name: 'Return to Project overview' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'กลับไปภาพรวมโปรเจกต์' })).toBeVisible()
   })
 })

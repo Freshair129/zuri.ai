@@ -61,7 +61,7 @@ export default function ProjectTabs({ projectId, activeModule, authorizedProject
     >
       {tabs.length > 0 ? (
         <nav
-          aria-label={`${module.label} project sections`}
+          aria-label={`ส่วนย่อยของโปรเจกต์ ${module.label}`}
           className="flex min-w-0 items-center gap-1 overflow-x-auto"
           data-local-surface-scope="PROJECT"
         >
@@ -78,7 +78,7 @@ export default function ProjectTabs({ projectId, activeModule, authorizedProject
                 key={tab.id}
                 href={href}
                 aria-current={active ? 'page' : undefined}
-                aria-label={tab.readOnly ? `${tab.label} (read only)` : tab.label}
+                aria-label={tab.readOnly ? `${tab.label} (อ่านอย่างเดียว)` : tab.label}
                 className={tabClass(active)}
                 data-local-surface-id={tab.id}
               >
@@ -102,7 +102,7 @@ export default function ProjectTabs({ projectId, activeModule, authorizedProject
         <div
           className="flex min-w-0 flex-wrap items-center gap-1 px-1"
           role="group"
-          aria-label={`${module.label} planned capabilities`}
+          aria-label={`ความสามารถที่วางแผนไว้ของ ${module.label}`}
           data-planned-surface-scope="PROJECT"
         >
           <span className="px-2 text-[10px] font-bold tracking-wide text-[var(--muted)]">วางแผนไว้</span>
@@ -141,7 +141,7 @@ export default function ProjectTabs({ projectId, activeModule, authorizedProject
         {importIsCurrent && (
           <Link
             href={returnHref}
-            aria-label="Return to Project overview"
+            aria-label="กลับไปภาพรวมโปรเจกต์"
             className="flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold text-[var(--muted)] hover:bg-[var(--surface-mid)] hover:text-[var(--text)]"
             data-return-action="project-overview"
           >

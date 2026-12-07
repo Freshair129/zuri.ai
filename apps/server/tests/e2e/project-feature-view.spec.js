@@ -15,7 +15,7 @@ async function openProject(page) {
   expect(response.ok(), `Project fixture resolution returned HTTP ${response.status()}`).toBe(true)
   const project = await response.json()
   await page.goto(`/projects/${project.id}`)
-  await expect(page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'ส่วนย่อยของโปรเจกต์ การจัดการโปรเจกต์' })).toBeVisible()
   return project
 }
 
@@ -106,12 +106,12 @@ test.describe('FR-252 Project Features read-only view', () => {
     await stubFeatureView(page, project.id, featureView(project.id, [featureRecord(project.id)]))
 
     await page.getByRole('link', { name: 'การออกแบบการส่งมอบ', exact: true }).click()
-    await page.getByRole('navigation', { name: 'การออกแบบการส่งมอบ project sections' }).getByRole('link', { name: /ฟีเจอร์/ }).click()
+    await page.getByRole('navigation', { name: 'ส่วนย่อยของโปรเจกต์ การออกแบบการส่งมอบ' }).getByRole('link', { name: /ฟีเจอร์/ }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}/feature-view$`))
 
-    const sections = page.getByRole('navigation', { name: 'การออกแบบการส่งมอบ project sections' })
+    const sections = page.getByRole('navigation', { name: 'ส่วนย่อยของโปรเจกต์ การออกแบบการส่งมอบ' })
     await expect(sections.getByRole('link', { name: /ฟีเจอร์/ })).toHaveAttribute('aria-current', 'page')
-    const planned = page.getByRole('group', { name: 'การออกแบบการส่งมอบ planned capabilities' })
+    const planned = page.getByRole('group', { name: 'ความสามารถที่วางแผนไว้ของ การออกแบบการส่งมอบ' })
     await expect(planned).toBeVisible()
     for (const label of ['ข้อกำหนด', 'สถาปัตยกรรม', 'API', 'เอกสารและการตัดสินใจ']) {
       await expect(planned).toContainText(label)
@@ -124,7 +124,7 @@ test.describe('FR-252 Project Features read-only view', () => {
 
     await page.locator('[data-action-id="pm.import"]').click()
     await expect(page).toHaveURL(new RegExp(`/projects/${project.id}/import$`))
-    await expect(page.getByRole('link', { name: 'Return to Project overview' })).toHaveAttribute('href', `/projects/${project.id}`)
+    await expect(page.getByRole('link', { name: 'กลับไปภาพรวมโปรเจกต์' })).toHaveAttribute('href', `/projects/${project.id}`)
   })
 
   test('renders explicit lifecycle, Domain mapping, Work and unavailable evidence states', async ({ page }) => {

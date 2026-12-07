@@ -54,7 +54,7 @@ async function projectId(page) {
 // screen at the same time as the module-local rows.
 const workViews = (page) => page.getByRole('navigation', { name: 'Project work views' })
 const projectModules = (page) => page.getByRole('navigation', { name: 'โปรเจกต์และงาน modules' })
-const projectSections = (page, moduleLabel) => page.getByRole('navigation', { name: `${moduleLabel} project sections` })
+const projectSections = (page, moduleLabel) => page.getByRole('navigation', { name: `ส่วนย่อยของโปรเจกต์ ${moduleLabel}` })
 const importAction = (page) => page.locator('[data-action-id="pm.import"]')
 
 test.describe('navigation reachability', () => {
@@ -91,8 +91,8 @@ test.describe('navigation reachability', () => {
       // Import is one shared Project action. It reads as current on its route
       // and exposes an explicit return path to the Project overview.
       await expect(importAction(page)).toHaveAttribute('aria-current', 'page')
-      await expect(page.getByRole('link', { name: 'Return to Project overview' })).toHaveAttribute('href', `/projects/${id}`)
-      await page.getByRole('link', { name: 'Return to Project overview' }).click()
+      await expect(page.getByRole('link', { name: 'กลับไปภาพรวมโปรเจกต์' })).toHaveAttribute('href', `/projects/${id}`)
+      await page.getByRole('link', { name: 'กลับไปภาพรวมโปรเจกต์' }).click()
       await expect(page).toHaveURL(new RegExp(`/projects/${id}$`))
     }
   })
@@ -171,14 +171,14 @@ test.describe('navigation reachability', () => {
     const id = await projectId(page)
     await page.goto(`/projects/${id}`)
 
-    const projectSections = page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' })
+    const projectSections = page.getByRole('navigation', { name: 'ส่วนย่อยของโปรเจกต์ การจัดการโปรเจกต์' })
     await projectSections.getByRole('link', { name: 'สินค้าคงคลัง', exact: false }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/inventory$`))
-    await expect(page.getByRole('navigation', { name: 'การจัดการโปรเจกต์ project sections' }).getByRole('link', { name: /สินค้าคงคลัง/ })).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByRole('navigation', { name: 'ส่วนย่อยของโปรเจกต์ การจัดการโปรเจกต์' }).getByRole('link', { name: /สินค้าคงคลัง/ })).toHaveAttribute('aria-current', 'page')
 
     await projectModules(page).getByRole('link', { name: 'การประสานทรัพยากร', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/team$`))
-    const resourceSections = page.getByRole('navigation', { name: 'การประสานทรัพยากร project sections' })
+    const resourceSections = page.getByRole('navigation', { name: 'ส่วนย่อยของโปรเจกต์ การประสานทรัพยากร' })
     await resourceSections.getByRole('link', { name: 'ไฟล์', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/projects/${id}/files$`))
     await resourceSections.getByRole('link', { name: 'คลังซอร์สโค้ด', exact: true }).click()
@@ -191,7 +191,7 @@ test.describe('navigation reachability', () => {
     await chooseBusiness(page)
     const id = await projectId(page)
     await page.goto(`/projects/${id}/team`)
-    const planned = page.getByRole('group', { name: 'การประสานทรัพยากร planned capabilities' })
+    const planned = page.getByRole('group', { name: 'ความสามารถที่วางแผนไว้ของ การประสานทรัพยากร' })
     await expect(planned).toBeVisible()
     await expect(planned).toContainText('ทรัพยากร')
     await expect(planned.getByRole('link')).toHaveCount(0)
