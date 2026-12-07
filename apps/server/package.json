@@ -24,6 +24,7 @@
     "db:push": "prisma db push",
     "db:seed": "node prisma/seed.js",
     "demo:seed": "vite-node --config vitest.config.js scripts/demo-seed.mjs --",
+    "demo:provision": "vite-node --config vitest.config.js scripts/demo-provision.mjs --",
     "db:clean": "prisma db push --force-reset",
     "db:reset": "prisma db push --force-reset && node prisma/seed.js",
     "db:pg:schema": "node scripts/gen-postgres-schema.mjs",

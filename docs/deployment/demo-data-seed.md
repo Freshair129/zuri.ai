@@ -1,8 +1,8 @@
 ---
 id: ZAI:DEPLOY-DEMO-DATA-SEED
-version: "0.2.0"
+version: "0.3.0"
 created_at: "2026-12-03,CLAUDE"
-last_update: "2026-12-03,CLAUDE"
+last_update: "2026-12-08,CLAUDE"
 status: current
 superseded_by: null
 attributes:
@@ -121,6 +121,43 @@ Sign in with the owner e-mail and password you supplied. Because the Business
 was created through the self-service path, the owner sees it like any
 founder-created Business.
 
+## Provisioning a demo tenant for an existing account
+
+A self-served signup confers no authority (FR-120, SEC-008), so a new account lands in the waiting
+room and an account that owns no tenant cannot create a Business. For a customer demo, an **operator**
+can give one already-signed-up account a labelled demo tenant it owns, without changing signup:
+
+```powershell
+cd apps/server
+npm run demo:provision -- --email customer@example.com                       # dry run
+npm run demo:provision -- --email customer@example.com --apply --confirm-target <target as printed>
+```
+
+What it does (through the same services a founder uses: `createOnboardingWorkspace`, then
+`createBusinessInGroup`): one Portfolio, Tenant, Business `DEMO-PROV-<person code>`, Workspace and a
+tenant-wide OWNER Membership for that account, all named with `(ข้อมูลตัวอย่าง)`. It writes one audit event
+`DEMO_TENANT_PROVISIONED`. It loads no sample rows; run `demo:seed` separately if you want data.
+
+Rules:
+
+- **Local only.** `DATABASE_URL` (and `DIRECT_URL` if set) must be a SQLite `file:` or a PostgreSQL URL whose host is
+  `localhost`, `127.0.0.1` or `::1`. Supabase, any other host (including a Docker-network name), any
+  database name containing `prod`, and `NODE_ENV=production` are refused before the database is opened. For
+  the bundled Compose Postgres, publish a loopback port or use a local SQLite database; do not point this
+  at a production stack or its volumes.
+- **Dry run by default**; `--apply` also needs `--confirm-target` equal to the printed target.
+- **Existing account only.** An unknown e-mail, a disabled account or an ambiguous e-mail is refused; it never
+  creates a Person, sets a password or edits a profile. An account that has not completed its profile is refused
+  (`DEMO_PROVISION_PROFILE_INCOMPLETE`): ask them to finish it first.
+- **Idempotent.** A second run finds the Business by its code and reports `already-provisioned`. A `DEMO-PROV-`
+  code held by a non-demo Business, or by a Business the account does not own, is refused, never overwritten.
+- Output is a code, the target and ids only; never a password or e-mail. Errors are printed as a code.
+
+Evidence: [tests/integration/demo-provision.test.js](../../apps/server/tests/integration/demo-provision.test.js)
+(dry run writes nothing, apply makes the account an owner, re-run is a no-op, a bystander gains nothing, refusals)
+and [tests/unit/demo-provision-cli.test.js](../../apps/server/tests/unit/demo-provision-cli.test.js) (target guard).
+Not run against any Docker or hosted stack by the change that added it.
+
 ## Removing it
 
 There is no automatic undo. The data is isolated in its own Tenant, so the
@@ -140,6 +177,7 @@ the KPI series are asserted against the data. The fresh-install path (current
 profile on an empty database) shares the same code and was run once separately. [tests/unit/demo-seed-cli.test.js](../../apps/server/tests/unit/demo-seed-cli.test.js)
 covers the target guard and argument handling.
 
+Version 0.3.0: adds the local-only `demo:provision` command for giving an existing account a demo tenant.
 Version 0.2.0: adds staff, assignees and due dates, milestones, teams, a stock ledger with unit costs,
 strategy/KPI/WIG data, consistent project statuses, top-up semantics and the opt-in `--reconcile` flag; records
 why conversation threads are not seeded.
