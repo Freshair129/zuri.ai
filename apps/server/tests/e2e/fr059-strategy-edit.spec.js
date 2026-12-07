@@ -36,10 +36,10 @@ test.describe('FR-059 Business Strategy editing', () => {
 
     // Create a Goal under the Short term horizon.
     await shortHorizon.getByRole('button', { name: 'เพิ่มเป้าหมาย' }).click()
-    const goalDialog = page.getByRole('dialog', { name: 'Create Goal' })
+    const goalDialog = page.getByRole('dialog', { name: 'สร้างเป้าหมาย' })
     await expect(goalDialog).toBeVisible()
-    await goalDialog.getByLabel('Title').fill(goalTitle)
-    await goalDialog.getByRole('button', { name: 'Save' }).click()
+    await goalDialog.getByLabel('ชื่อเป้าหมาย').fill(goalTitle)
+    await goalDialog.getByRole('button', { name: 'บันทึก' }).click()
     await expect(goalDialog).toBeHidden()
 
     // The new Goal is reflected on Overview via the same FR-041 GET, nested
@@ -49,12 +49,12 @@ test.describe('FR-059 Business Strategy editing', () => {
 
     // Link the seeded Business 01 project to the new Goal.
     await goalCard.getByRole('button', { name: /เชื่อมโปรเจกต์/ }).click()
-    const linkDialog = page.getByRole('dialog', { name: /Link Projects/ })
+    const linkDialog = page.getByRole('dialog', { name: /เชื่อมโปรเจกต์/ })
     await expect(linkDialog).toBeVisible()
-    await linkDialog.getByLabel('Link a project').selectOption({ label: 'PRJ-B01-TRANSFORM · Business 01 Transformation Program' })
-    await linkDialog.getByRole('button', { name: 'Link', exact: true }).click()
+    await linkDialog.getByLabel('เลือกโปรเจกต์ที่จะเชื่อม').selectOption({ label: 'PRJ-B01-TRANSFORM · Business 01 Transformation Program' })
+    await linkDialog.getByRole('button', { name: 'เชื่อม', exact: true }).click()
     await expect(linkDialog.getByText(/PRJ-B01-TRANSFORM/)).toBeVisible()
-    await linkDialog.getByRole('button', { name: 'Close', exact: true }).click()
+    await linkDialog.getByRole('button', { name: 'ปิด', exact: true }).click()
     await expect(linkDialog).toBeHidden()
 
     // Overview reflects the link without a second read path (FR-059 reuses
@@ -69,24 +69,24 @@ test.describe('FR-059 Business Strategy editing', () => {
     await editButton.click()
     let dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
-    const titleField = dialog.getByLabel('Title')
+    const titleField = dialog.getByLabel('ชื่อแผน')
     const originalTitle = await titleField.inputValue()
 
     // Type an edit, then Cancel — the pre-fix bug: RoadmapModal stayed
     // permanently mounted (only `open` toggled), so its `useState(() => ...)`
     // initializer never re-ran and the typed text survived a close/reopen.
     await titleField.fill(`${originalTitle} — DISCARD ME`)
-    await dialog.getByRole('button', { name: 'Cancel' }).click()
+    await dialog.getByRole('button', { name: 'ยกเลิก' }).click()
     await expect(dialog).toBeHidden()
 
     await editButton.click()
     dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
-    await expect(dialog.getByLabel('Title')).toHaveValue(originalTitle)
+    await expect(dialog.getByLabel('ชื่อแผน')).toHaveValue(originalTitle)
 
     // Saving from this freshly-reopened dialog must not resurrect the
     // discarded text either.
-    await dialog.getByRole('button', { name: 'Save' }).click()
+    await dialog.getByRole('button', { name: 'บันทึก' }).click()
     await expect(dialog).toBeHidden()
     await expect(page.getByText(`${originalTitle} — DISCARD ME`)).toHaveCount(0)
   })
@@ -100,20 +100,20 @@ test.describe('FR-059 Business Strategy editing', () => {
     // project select is guaranteed non-empty regardless of what an earlier
     // spec in this file already linked.
     await shortHorizon.getByRole('button', { name: 'เพิ่มเป้าหมาย' }).click()
-    const goalDialog = page.getByRole('dialog', { name: 'Create Goal' })
-    await goalDialog.getByLabel('Title').fill(goalTitle)
-    await goalDialog.getByRole('button', { name: 'Save' }).click()
+    const goalDialog = page.getByRole('dialog', { name: 'สร้างเป้าหมาย' })
+    await goalDialog.getByLabel('ชื่อเป้าหมาย').fill(goalTitle)
+    await goalDialog.getByRole('button', { name: 'บันทึก' }).click()
     await expect(goalDialog).toBeHidden()
 
     const goalCard = shortHorizon.locator('[data-testid^="strategy-goal-"]', { hasText: goalTitle })
     await goalCard.getByRole('button', { name: /เชื่อมโปรเจกต์/ }).click()
-    const linkDialog = page.getByRole('dialog', { name: /Link Projects/ })
+    const linkDialog = page.getByRole('dialog', { name: /เชื่อมโปรเจกต์/ })
     await expect(linkDialog).toBeVisible()
 
-    const select = linkDialog.getByLabel('Link a project')
+    const select = linkDialog.getByLabel('เลือกโปรเจกต์ที่จะเชื่อม')
     await expect(select).toBeFocused()
 
-    await linkDialog.getByRole('button', { name: 'Link', exact: true }).click()
+    await linkDialog.getByRole('button', { name: 'เชื่อม', exact: true }).click()
     // LinkProjectModal deliberately stays open across a link (see its header
     // comment) so an OWNER can work through several Projects in one sitting.
     await expect(linkDialog).toBeVisible()

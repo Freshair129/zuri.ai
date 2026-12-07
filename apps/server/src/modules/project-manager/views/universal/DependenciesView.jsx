@@ -6,6 +6,9 @@ import { Card, StatusPill, EmptyState, ErrorState, Modal, Field } from '@/compon
 import { DEPENDENCY_TYPES, DEPENDENCY_ENDPOINT_TYPES } from '@/lib/validation/enums'
 import { useScope } from '@/context/ScopeContext'
 import { useFetch, api, LoadingCard } from '../../components/useApi'
+import { dependencyTypeLabelTh, dependencyEndpointLabelTh } from '@/lib/presentation/labels-th'
+
+const CONTRACT_STATE_LABEL_TH = { UNDECLARED: 'ยังไม่ระบุสัญญา', DECLARED: 'ระบุสัญญาแล้ว รอการยอมรับ', SATISFIED: 'ยอมรับงานแล้ว', INVALID: 'สัญญาไม่ถูกต้อง' }
 
 // @req FR-084 — a declared handoff is previewed and confirmed in the existing register.
 // @spec ADR-035, BR-017, NFR-008
@@ -17,8 +20,8 @@ async function pipelineRequest(plan, { removeId } = {}) {
   const result = await response.json()
   if (!response.ok || result.valid === false || result.committed === false) {
     const code = result.errors?.[0]?.code
-    const messages = { STALE_PREVIEW: 'The preview is out of date. Preview again.', STALE_ENTITY: 'This dependency changed. Reload it before editing.', SCOPE_UNAVAILABLE: 'This work is unavailable in your current scope.', CYCLE: 'This dependency would create a cycle.', INVALID_CONTRACT: 'Check the acceptance Gate and its predecessor scope.', IDEMPOTENCY_CONFLICT: 'This request changed after confirmation. Preview again.' }
-    throw new Error(messages[code] || result.error || result.errors?.[0]?.message || 'The handoff could not be saved.')
+    const messages = { STALE_PREVIEW: 'ตัวอย่างล้าสมัยแล้ว กรุณาดูตัวอย่างอีกครั้ง', STALE_ENTITY: 'ความเชื่อมโยงนี้ถูกเปลี่ยนแปลงแล้ว โหลดใหม่ก่อนแก้ไข', SCOPE_UNAVAILABLE: 'งานนี้ใช้ไม่ได้ในขอบเขตปัจจุบันของคุณ', CYCLE: 'ความเชื่อมโยงนี้จะทำให้งานวนกลับมารอกันเอง', INVALID_CONTRACT: 'ตรวจสอบด่านตรวจที่ใช้ยอมรับงานและขอบเขตของงานก่อนหน้า', IDEMPOTENCY_CONFLICT: 'คำขอเปลี่ยนไปหลังจากยืนยัน กรุณาดูตัวอย่างอีกครั้ง' }
+    throw new Error(messages[code] || result.error || result.errors?.[0]?.message || 'ไม่สามารถบันทึกการส่งมอบได้')
   }
   return result
 }
@@ -26,7 +29,7 @@ export async function dependencyRegisterProjects({ dependency, projectId, form, 
   if (dependency) {
     const records = await Promise.all([dependency.source, dependency.target].map(async endpoint => {
       const record = await resolve(endpoint.type, endpoint.code, true)
-      if (record.id !== endpoint.id || !record.projectId) throw new Error('Reload this dependency before editing.')
+      if (record.id !== endpoint.id || !record.projectId) throw new Error('โหลดความเชื่อมโยงนี้ใหม่ก่อนแก้ไข')
       return record
     }))
     return [...new Set(records.map(record => record.projectId))].sort()
@@ -72,31 +75,31 @@ export function NewDependencyModal({ open, onClose, onSaved, projectId, dependen
     finally { if (alive.current) setConfirming(false) }
   }
   return (
-    <Modal open={open} onClose={close} title={remove ? 'Remove dependency' : dependency ? 'Edit handoff contract' : 'New dependency'}>
+    <Modal open={open} onClose={close} title={remove ? 'ลบความเชื่อมโยง' : dependency ? 'แก้ไขสัญญาส่งมอบ' : 'สร้างความเชื่อมโยง'}>
       <form onSubmit={previewHandoff}>
         <fieldset disabled={confirming}>
           {!dependency && <>
             <div className="grid grid-cols-2 gap-3">
-              <Field label="Source type"><select aria-label="Source type" className="input" value={form.sourceType} onChange={e => set('sourceType', e.target.value)}>{DEPENDENCY_ENDPOINT_TYPES.map(type => <option key={type} value={type}>{type.replace(/_/g, ' ')}</option>)}</select></Field>
-              <Field label="Source code"><input aria-label="Source code" className="input" value={form.sourceCode} onChange={e => set('sourceCode', e.target.value)} required /></Field>
-              <Field label="Target type"><select aria-label="Target type" className="input" value={form.targetType} onChange={e => set('targetType', e.target.value)}>{DEPENDENCY_ENDPOINT_TYPES.map(type => <option key={type} value={type}>{type.replace(/_/g, ' ')}</option>)}</select></Field>
-              <Field label="Target code"><input aria-label="Target code" className="input" value={form.targetCode} onChange={e => set('targetCode', e.target.value)} required /></Field>
+              <Field label="ประเภทต้นทาง"><select aria-label="ประเภทต้นทาง" className="input" value={form.sourceType} onChange={e => set('sourceType', e.target.value)}>{DEPENDENCY_ENDPOINT_TYPES.map(type => <option key={type} value={type}>{dependencyEndpointLabelTh(type)}</option>)}</select></Field>
+              <Field label="รหัสต้นทาง"><input aria-label="รหัสต้นทาง" className="input" value={form.sourceCode} onChange={e => set('sourceCode', e.target.value)} required /></Field>
+              <Field label="ประเภทปลายทาง"><select aria-label="ประเภทปลายทาง" className="input" value={form.targetType} onChange={e => set('targetType', e.target.value)}>{DEPENDENCY_ENDPOINT_TYPES.map(type => <option key={type} value={type}>{dependencyEndpointLabelTh(type)}</option>)}</select></Field>
+              <Field label="รหัสปลายทาง"><input aria-label="รหัสปลายทาง" className="input" value={form.targetCode} onChange={e => set('targetCode', e.target.value)} required /></Field>
             </div>
-            <Field label="Relation"><select aria-label="Relation" className="input" value={form.dependencyType} onChange={e => set('dependencyType', e.target.value)}>{DEPENDENCY_TYPES.map(type => <option key={type} value={type}>{type.replace(/_/g, ' ')}</option>)}</select></Field>
+            <Field label="ความสัมพันธ์"><select aria-label="ความสัมพันธ์" className="input" value={form.dependencyType} onChange={e => set('dependencyType', e.target.value)}>{DEPENDENCY_TYPES.map(type => <option key={type} value={type}>{dependencyTypeLabelTh(type)}</option>)}</select></Field>
           </>}
-          {!projectId && !dependency && <div className="grid grid-cols-2 gap-3"><Field label="Source Project code"><input aria-label="Source Project code" className="input" value={form.sourceProjectCode} onChange={e => set('sourceProjectCode', e.target.value)} required disabled={confirming} /></Field><Field label="Target Project code"><input aria-label="Target Project code" className="input" value={form.targetProjectCode} onChange={e => set('targetProjectCode', e.target.value)} required disabled={confirming} /></Field></div>}
-          {dependency && <p className="mb-3 text-xs">{dependency.source.code} → {dependency.target.code} · {dependency.dependencyType.replace(/_/g, ' ')}</p>}
-          {remove ? <p className="mb-3 text-xs">Review removal of this obligation before confirming.</p> : <>
-            <Field label="Deliverable"><textarea aria-label="Deliverable" className="input" value={form.deliverable} onChange={e => set('deliverable', e.target.value)} required maxLength={2000} /></Field>
-            <Field label="Acceptance"><select aria-label="Acceptance" className="input" value={form.acceptance} onChange={e => set('acceptance', e.target.value)}><option value="MANUAL">Explicit manual decision</option><option value="GATE">Existing Gate</option></select></Field>
-            {form.acceptance === 'MANUAL' ? <label className="mb-3 flex gap-2 text-xs"><input type="checkbox" checked={form.satisfied} onChange={e => set('satisfied', e.target.checked)} />Acceptance satisfied</label> : <Field label="Acceptance Gate code" hint={form.gateId ? 'Keep the current Gate, or enter another code.' : 'Must govern the predecessor in its Project or Workstream.'}><input aria-label="Acceptance Gate code" className="input" value={form.gateCode} onChange={e => set('gateCode', e.target.value)} required={!form.gateId} /></Field>}
+          {!projectId && !dependency && <div className="grid grid-cols-2 gap-3"><Field label="รหัสโปรเจกต์ต้นทาง"><input aria-label="รหัสโปรเจกต์ต้นทาง" className="input" value={form.sourceProjectCode} onChange={e => set('sourceProjectCode', e.target.value)} required disabled={confirming} /></Field><Field label="รหัสโปรเจกต์ปลายทาง"><input aria-label="รหัสโปรเจกต์ปลายทาง" className="input" value={form.targetProjectCode} onChange={e => set('targetProjectCode', e.target.value)} required disabled={confirming} /></Field></div>}
+          {dependency && <p className="mb-3 text-xs">{dependency.source.code} → {dependency.target.code} · {dependencyTypeLabelTh(dependency.dependencyType)}</p>}
+          {remove ? <p className="mb-3 text-xs">ตรวจสอบการลบข้อผูกพันนี้ก่อนยืนยัน</p> : <>
+            <Field label="สิ่งที่ส่งมอบ"><textarea aria-label="สิ่งที่ส่งมอบ" className="input" value={form.deliverable} onChange={e => set('deliverable', e.target.value)} required maxLength={2000} /></Field>
+            <Field label="การยอมรับงาน"><select aria-label="การยอมรับงาน" className="input" value={form.acceptance} onChange={e => set('acceptance', e.target.value)}><option value="MANUAL">ตัดสินใจยอมรับด้วยตนเอง</option><option value="GATE">ใช้ด่านตรวจที่มีอยู่</option></select></Field>
+            {form.acceptance === 'MANUAL' ? <label className="mb-3 flex gap-2 text-xs"><input type="checkbox" checked={form.satisfied} onChange={e => set('satisfied', e.target.checked)} />ยอมรับงานแล้ว</label> : <Field label="รหัสด่านตรวจที่ใช้ยอมรับงาน" hint={form.gateId ? 'คงด่านตรวจเดิมไว้ หรือกรอกรหัสอื่น' : 'ต้องเป็นด่านตรวจที่กำกับงานก่อนหน้าในโปรเจกต์หรือกลุ่มงานของมัน'}><input aria-label="รหัสด่านตรวจที่ใช้ยอมรับงาน" className="input" value={form.gateCode} onChange={e => set('gateCode', e.target.value)} required={!form.gateId} /></Field>}
           </>}
         </fieldset>
-        {preview && <div role="status" className="mb-3 rounded-lg bg-[var(--brand-tint)] p-3 text-xs">Review ready. Confirm to {remove ? 'remove this dependency' : 'save this handoff'}.</div>}
+        {preview && <div role="status" className="mb-3 rounded-lg bg-[var(--brand-tint)] p-3 text-xs">พร้อมให้ตรวจสอบแล้ว ยืนยันเพื่อ{remove ? 'ลบความเชื่อมโยงนี้' : 'บันทึกการส่งมอบนี้'}</div>}
         {error && <p role="alert" className="mb-3 text-xs text-[var(--danger)]">{error}</p>}
         <div className="flex justify-end gap-2">
-          <button type="button" className="btn" disabled={confirming} onClick={close}>Cancel</button>
-          {preview ? <button type="button" className="btn btn-primary" onClick={confirm} disabled={confirming}>{confirming ? 'Saving…' : remove ? 'Confirm removal' : 'Confirm handoff'}</button> : <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Previewing…' : remove ? 'Preview removal' : 'Preview handoff'}</button>}
+          <button type="button" className="btn" disabled={confirming} onClick={close}>ยกเลิก</button>
+          {preview ? <button type="button" className="btn btn-primary" onClick={confirm} disabled={confirming}>{confirming ? 'กำลังบันทึก…' : remove ? 'ยืนยันการลบ' : 'ยืนยันการส่งมอบ'}</button> : <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'กำลังดูตัวอย่าง…' : remove ? 'ดูตัวอย่างการลบ' : 'ดูตัวอย่างการส่งมอบ'}</button>}
         </div>
       </form>
     </Modal>
@@ -118,7 +121,7 @@ export default function DependenciesView({ projectId }) {
     <div>
       <div className="mb-3 flex justify-end">
         <button type="button" className="btn btn-primary flex items-center gap-1" onClick={() => setOpen(true)}>
-          <Plus size={12} aria-hidden /> New dependency
+          <Plus size={12} aria-hidden /> สร้างความเชื่อมโยง
         </button>
       </div>
       {loading && <LoadingCard />}
@@ -130,23 +133,23 @@ export default function DependenciesView({ projectId }) {
         {(data || []).map((d) => (
           <Card key={d.id} className="flex items-center gap-3 py-3 max-md:flex-wrap">
             <div className="min-w-0 flex-1">
-              <p className="text-[9px] text-muted">{d.source.type.replace(/_/g, ' ')}</p>
+              <p className="text-[9px] text-muted">{dependencyEndpointLabelTh(d.source.type)}</p>
               <p className="truncate text-xs font-bold">{d.source.code} · {d.source.title}</p>
               {d.source.status && <StatusPill status={d.source.status} />}
-              <p className="mt-1 text-xs">{d.contractState === 'UNDECLARED' ? 'contract undeclared' : 'Declared handoff contract'}</p>
-              <p className="text-[10px] text-muted">{d.contractState === 'UNDECLARED' ? 'Legacy · contract undeclared' : d.contractState}</p>
+              <p className="mt-1 text-xs">{d.contractState === 'UNDECLARED' ? 'ยังไม่ระบุสัญญา' : 'ระบุสัญญาส่งมอบแล้ว'}</p>
+              <p className="text-[10px] text-muted">{d.contractState === 'UNDECLARED' ? 'ข้อมูลเดิม · ยังไม่ระบุสัญญา' : (CONTRACT_STATE_LABEL_TH[d.contractState] || d.contractState)}</p>
             </div>
             <div className="flex flex-col items-center px-1">
-              <span className="pill pill-gate">{d.dependencyType.replace(/_/g, ' ')}</span>
+              <span className="pill pill-gate">{dependencyTypeLabelTh(d.dependencyType)}</span>
               <ArrowRight size={14} className="mt-1 text-muted" aria-hidden />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[9px] text-muted">{d.target.type.replace(/_/g, ' ')}</p>
+              <p className="text-[9px] text-muted">{dependencyEndpointLabelTh(d.target.type)}</p>
               <p className="truncate text-xs font-bold">{d.target.code} · {d.target.title}</p>
               {d.target.status && <StatusPill status={d.target.status} />}
             </div>
-            <button type="button" className="btn px-2 py-1" onClick={() => setEditing({ dependency: d, remove: false })}>Edit contract</button>
-            <button type="button" className="btn px-2 py-1" aria-label="Delete dependency" onClick={() => setEditing({ dependency: d, remove: true })}><Trash2 size={12} aria-hidden /></button>
+            <button type="button" className="btn px-2 py-1" onClick={() => setEditing({ dependency: d, remove: false })}>แก้ไขสัญญา</button>
+            <button type="button" className="btn px-2 py-1" aria-label="ลบความเชื่อมโยง" onClick={() => setEditing({ dependency: d, remove: true })}><Trash2 size={12} aria-hidden /></button>
           </Card>
         ))}
       </div>

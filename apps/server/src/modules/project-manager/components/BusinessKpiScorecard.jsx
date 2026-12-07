@@ -260,43 +260,43 @@ function KpiEditorDialog({ businessId, kpi, onClose, onSaved }) {
     }
   }
 
-  const title = kpi ? `Edit KPI · ${kpi.name}` : 'Create Business KPI'
+  const title = kpi ? `แก้ไขตัวชี้วัด · ${kpi.name}` : 'สร้างตัวชี้วัดธุรกิจ'
   return (
     <ScorecardDialog open title={title} onClose={onClose}>
       <form onSubmit={submit}>
-        <Field label="KPI name">
+        <Field label="ชื่อตัวชี้วัด">
           <input className="input" value={form.name} onChange={(event) => set('name', event.target.value)} maxLength={120} required />
         </Field>
         <div className="grid grid-cols-2 gap-3 max-sm:grid-cols-1">
-          <Field label="Perspective">
+          <Field label="มุมมอง">
             <select className="input" value={form.perspective} onChange={(event) => set('perspective', event.target.value)} required>
               {BUSINESS_GOAL_PERSPECTIVES.map((perspective) => <option key={perspective} value={perspective}>{PERSPECTIVE_LABELS[perspective]}</option>)}
             </select>
           </Field>
-          <Field label="Unit">
+          <Field label="หน่วย">
             <input className="input" value={form.unit} onChange={(event) => set('unit', event.target.value)} maxLength={32} required />
           </Field>
-          <Field label="Target">
-            <input className="input" type="number" aria-label="Target" step="any" value={form.target} onChange={(event) => set('target', event.target.value)} required />
+          <Field label="ค่าเป้าหมาย">
+            <input className="input" type="number" aria-label="ค่าเป้าหมาย" step="any" value={form.target} onChange={(event) => set('target', event.target.value)} required />
           </Field>
-          <Field label="Warning threshold" hint={form.direction === 'UP' ? 'Must be below the target.' : 'Must be above the target.'}>
-            <input className="input" type="number" aria-label="Warning threshold" step="any" value={form.warningThreshold} onChange={(event) => set('warningThreshold', event.target.value)} required />
+          <Field label="เกณฑ์เตือน" hint={form.direction === 'UP' ? 'ต้องต่ำกว่าค่าเป้าหมาย' : 'ต้องสูงกว่าค่าเป้าหมาย'}>
+            <input className="input" type="number" aria-label="เกณฑ์เตือน" step="any" value={form.warningThreshold} onChange={(event) => set('warningThreshold', event.target.value)} required />
           </Field>
-          <Field label="Direction">
+          <Field label="ทิศทาง">
             <select className="input" value={form.direction} onChange={(event) => set('direction', event.target.value)} required>
-              {BUSINESS_KPI_DIRECTIONS.map((direction) => <option key={direction} value={direction}>{direction === 'UP' ? 'Higher is better' : 'Lower is better'}</option>)}
+              {BUSINESS_KPI_DIRECTIONS.map((direction) => <option key={direction} value={direction}>{DIRECTION_LABEL_TH[direction]}</option>)}
             </select>
           </Field>
-          <Field label="Cadence">
+          <Field label="รอบเวลา">
             <select className="input" value={form.cadence} onChange={(event) => set('cadence', event.target.value)} required>
-              {BUSINESS_KPI_CADENCES.map((cadence) => <option key={cadence} value={cadence}>{cadence[0]}{cadence.slice(1).toLowerCase()}</option>)}
+              {BUSINESS_KPI_CADENCES.map((cadence) => <option key={cadence} value={cadence}>{CADENCE_LABEL_TH[cadence]}</option>)}
             </select>
           </Field>
         </div>
         {error ? errorMessage(error) : null}
         <div className="flex justify-end gap-2">
-          <button type="button" className="btn" onClick={onClose} disabled={busy}>Cancel</button>
-          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save KPI'}</button>
+          <button type="button" className="btn" onClick={onClose} disabled={busy}>ยกเลิก</button>
+          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'กำลังบันทึก…' : 'บันทึกตัวชี้วัด'}</button>
         </div>
       </form>
     </ScorecardDialog>
@@ -330,19 +330,19 @@ function ObservationDialog({ kpi, onClose, onSaved }) {
   }
 
   return (
-    <ScorecardDialog open title={`Record observation · ${kpi.name}`} onClose={onClose}>
+    <ScorecardDialog open title={`บันทึกค่า · ${kpi.name}`} onClose={onClose}>
       <form onSubmit={submit}>
-        <p className="mb-3 text-[11px] text-muted">Enter a measured value for {kpi.name}{kpi.unit ? ` (${kpi.unit})` : ''}. Observations are append-only.</p>
-        <Field label={`Observed value${kpi.unit ? ` (${kpi.unit})` : ''}`}>
+        <p className="mb-3 text-[11px] text-muted">กรอกค่าที่วัดได้ของ {kpi.name}{kpi.unit ? ` (${kpi.unit})` : ''} ค่าที่บันทึกแล้วจะไม่ถูกแก้ทับ แต่จะเพิ่มต่อท้ายเป็นประวัติ</p>
+        <Field label={`ค่าที่วัดได้${kpi.unit ? ` (${kpi.unit})` : ''}`}>
           <input className="input" type="number" step="any" value={value} onChange={(event) => setValue(event.target.value)} required />
         </Field>
-        <Field label="Observed at (optional)" hint="Leave blank to use the server acceptance time.">
+        <Field label="วัดเมื่อ (ไม่บังคับ)" hint="เว้นว่างไว้เพื่อใช้เวลาที่ระบบรับค่า">
           <input className="input" type="datetime-local" value={observedAt} onChange={(event) => setObservedAt(event.target.value)} />
         </Field>
         {error ? errorMessage(error) : null}
         <div className="flex justify-end gap-2">
-          <button type="button" className="btn" onClick={onClose} disabled={busy}>Cancel</button>
-          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Record observation'}</button>
+          <button type="button" className="btn" onClick={onClose} disabled={busy}>ยกเลิก</button>
+          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'กำลังบันทึก…' : 'บันทึกค่า'}</button>
         </div>
       </form>
     </ScorecardDialog>
