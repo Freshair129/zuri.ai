@@ -83,6 +83,27 @@ export const PERSPECTIVE_LABELS_TH = Object.freeze({
   LEARNING_GROWTH: 'การเรียนรู้และเติบโต',
 })
 
+// Dependency register display names (DEPENDENCY_TYPES / DEPENDENCY_ENDPOINT_TYPES).
+// Stored values and API payloads keep the enum keys.
+export const DEPENDENCY_TYPE_LABELS_TH = Object.freeze({
+  BLOCKS: 'ขวางงานถัดไป',
+  REQUIRES: 'ต้องมีก่อน',
+  RELATES_TO: 'เกี่ยวข้องกับ',
+  START_AFTER: 'เริ่มหลังจาก',
+  FINISH_BEFORE: 'ต้องเสร็จก่อน',
+  SUPERSEDES: 'แทนที่',
+  DERIVES_FROM: 'สืบทอดจาก',
+})
+
+export const DEPENDENCY_ENDPOINT_LABELS_TH = Object.freeze({
+  PROJECT: 'โปรเจกต์',
+  WORKSTREAM: 'กลุ่มงาน',
+  MILESTONE: 'เหตุการณ์สำคัญ',
+  GATE: 'ด่านตรวจ',
+  WORK_CONTAINER: 'กลุ่มรายการงาน',
+  WORK_ITEM: 'รายการงาน',
+})
+
 export const SESSION_STEP_LABELS_TH = Object.freeze({
   report: 'รายงานผล',
   scoreboard: 'อัปเดตตารางคะแนน',
@@ -154,6 +175,8 @@ export const workItemTypeLabelTh = (type) => labelFrom(WORK_ITEM_TYPE_LABELS_TH,
 export const modeLabelTh = (mode) => labelFrom(MODE_LABELS_TH, mode, MODE_LABELS[mode])
 export const modeFlowTh = (mode) => MODE_FLOW_TH[mode] || ''
 export const domainLabelTh = (key, fallback) => DOMAIN_LABELS_TH[key] ?? fallback ?? String(key ?? '')
+export const dependencyTypeLabelTh = (type) => labelFrom(DEPENDENCY_TYPE_LABELS_TH, type)
+export const dependencyEndpointLabelTh = (type) => labelFrom(DEPENDENCY_ENDPOINT_LABELS_TH, type)
 export const perspectiveLabelTh = (perspective) => labelFrom(PERSPECTIVE_LABELS_TH, perspective)
 export const sessionStepLabelTh = (step) => SESSION_STEP_LABELS_TH[step] ?? String(step ?? '')
 

@@ -5,10 +5,12 @@ import { describe, it, expect } from 'vitest'
 import {
   EXECUTION_MODES, ITEM_SUBTYPES, WORK_STATUSES, PROJECT_STATUSES, WORKSTREAM_STATUSES,
   MILESTONE_STATUSES, GATE_STATUSES, GOAL_STATUSES, PROJECT_PRIORITIES, CONTAINER_STATUSES,
+  DEPENDENCY_TYPES, DEPENDENCY_ENDPOINT_TYPES,
 } from '@/lib/validation/enums'
 import {
   STATUS_LABELS_TH, PRIORITY_LABELS_TH, WORK_ITEM_TYPE_LABELS_TH, MODE_LABELS_TH, MODE_FLOW_TH,
   statusLabelTh, workItemTypeLabelTh, modeLabelTh, priorityLabelTh,
+  DEPENDENCY_TYPE_LABELS_TH, DEPENDENCY_ENDPOINT_LABELS_TH, dependencyTypeLabelTh, dependencyEndpointLabelTh,
 } from '@/lib/presentation/labels-th'
 
 const THAI = /[฀-๿]/
@@ -29,6 +31,13 @@ describe('Thai display label maps', () => {
       expect(MODE_LABELS_TH[key], key).toMatch(THAI)
       expect(MODE_FLOW_TH[key], key).toMatch(THAI)
     }
+  })
+
+  it('label every dependency type and endpoint type, falling back readably', () => {
+    for (const key of DEPENDENCY_TYPES) expect(DEPENDENCY_TYPE_LABELS_TH[key], key).toMatch(THAI)
+    for (const key of DEPENDENCY_ENDPOINT_TYPES) expect(DEPENDENCY_ENDPOINT_LABELS_TH[key], key).toMatch(THAI)
+    expect(dependencyTypeLabelTh('BLOCKS')).toBe(DEPENDENCY_TYPE_LABELS_TH.BLOCKS)
+    expect(dependencyEndpointLabelTh('FUTURE_TYPE')).toBe('future type')
   })
 
   it('never carry a key that enums.js does not declare', () => {
