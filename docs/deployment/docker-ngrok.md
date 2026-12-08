@@ -346,6 +346,26 @@ over plain HTTP from another host).
   issues (the plugin consent hand-off, FR-123) carries an `http://` scheme. ngrok
   serves the domain over HTTPS only. This flow was not exercised here and is
   listed under Known limits.
+- **General API rate limit (FR-224 family).** Every `/api/*` request is counted in
+  the existing `RateLimitBucket` table, per viewer (hashed `zuri_session` cookie,
+  else hashed `Authorization` header) and route class, in fixed 60-second windows;
+  an exhausted budget answers `429 API_RATE_LIMITED` with `Retry-After` and a Thai
+  message. Requests with neither credential are counted per client address
+  (`ZURI_TRUSTED_PROXY_HOPS`, same derivation as login) and are not limited at all
+  when no trusted address exists. It fails open: a database error or invalid proxy
+  configuration allows the request. `/api/health`, `/api/auth/*`, `/api/internal/*`,
+  LINE/Notion webhooks, the LINE worker routes and the bearer-gated retention,
+  usage and marketing-report routes are never counted. Tunable in `apps/server/.env`:
+
+  | Variable | Default | Meaning |
+  |---|---|---|
+  | `ZURI_API_RATE_LIMIT` | on | `off`, `0`, `false` or `disabled` is the kill switch |
+  | `ZURI_API_RATE_LIMIT_READ_PER_MIN` | 600 | GET/HEAD/OPTIONS per viewer |
+  | `ZURI_API_RATE_LIMIT_WRITE_PER_MIN` | 240 | other methods per viewer |
+  | `ZURI_API_RATE_LIMIT_EXPENSIVE_PER_MIN` | 60 | backup (any method); knowledge, ingest, import, agent, MCP writes |
+  | `ZURI_API_RATE_LIMIT_ADDRESS_MULTIPLIER` | 5 | per-address ceiling (in this process) = class limit x this, stops credential rotation |
+
+  Invalid numeric values fall back to the default. Restart `web` to apply a change.
 
 ## Moving to a VPS later
 
