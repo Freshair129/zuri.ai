@@ -3789,8 +3789,8 @@
           "title": "Credential-write step-up gate",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 2,
-          "testCount": 16
+          "codeCount": 3,
+          "testCount": 20
         },
         {
           "id": "FR-232",
@@ -4527,7 +4527,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 16
+          "testCount": 20
         },
         {
           "id": "FR-225",
@@ -6100,7 +6100,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 16
+          "testCount": 20
         },
         {
           "id": "FR-225",
@@ -8855,7 +8855,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 16
+          "testCount": 20
         },
         {
           "id": "FR-226",
@@ -14756,8 +14756,8 @@
           "title": "Credential-write step-up gate",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 12,
-          "testCount": 16
+          "codeCount": 14,
+          "testCount": 20
         },
         {
           "id": "FR-225",
@@ -14801,6 +14801,8 @@
         "apps/server/src/app/api/line-oa/connections/route.js",
         "apps/server/src/lib/public-base-url.js",
         "apps/server/src/lib/validation/enums.js",
+        "apps/server/src/middleware.js",
+        "apps/server/src/modules/identity/api-rate-limit.js",
         "apps/server/src/modules/identity/credential-write-gate.js",
         "apps/server/src/modules/identity/rate-limit.js",
         "apps/server/src/modules/integration/application/credential-route.js",
@@ -14873,7 +14875,11 @@
         "apps/server/tests/unit/fr045-backup-contract.test.js",
         "apps/server/tests/unit/fr046-auth-route.test.js",
         "apps/server/tests/unit/fr080-integration-management.test.js",
+        "apps/server/tests/unit/identity/api-rate-limit-middleware.test.js",
+        "apps/server/tests/unit/identity/api-rate-limit.test.js",
         "apps/server/tests/unit/identity/rate-limit-bucket-migration.test.js",
+        "apps/server/tests/unit/identity/same-origin-write.test.js",
+        "apps/server/tests/unit/identity/write-route-coverage.test.js",
         "apps/server/tests/unit/integration/channel-account-claim-migration.test.js",
         "apps/server/tests/unit/integration/credential-route-body-cap.test.js",
         "apps/server/tests/unit/integration/credential-vault-migrations.test.js",
