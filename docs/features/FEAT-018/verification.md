@@ -94,6 +94,7 @@ status: generated
 - [apps/server/tests/unit/line-studio-design-preview-render.test.js](../../../apps/server/tests/unit/line-studio-design-preview-render.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/plan-schema.test.js](../../../apps/server/tests/unit/plan-schema.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/pricing-backup.test.js](../../../apps/server/tests/unit/pricing-backup.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/workspace-collaboration-view.test.js](../../../apps/server/tests/unit/workspace-collaboration-view.test.js) — `verifies` (`transitive`)
 
 ## [ZAI:FR-147](requirements/FR-147.md)
 

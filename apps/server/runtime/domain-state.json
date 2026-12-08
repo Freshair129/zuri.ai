@@ -2940,7 +2940,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 53
+          "testCount": 54
         },
         {
           "id": "FR-078",
@@ -3004,7 +3004,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-147",
@@ -3379,7 +3379,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 4
+          "testCount": 5
         },
         {
           "id": "FR-022",
@@ -3451,7 +3451,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 53
+          "testCount": 54
         },
         {
           "id": "FR-062",
@@ -3662,7 +3662,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-148",
@@ -4441,7 +4441,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-149",
@@ -4811,7 +4811,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 53
+          "testCount": 54
         },
         {
           "id": "FR-072",
@@ -5948,7 +5948,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 4
+          "testCount": 5
         },
         {
           "id": "FR-022",
@@ -5980,7 +5980,15 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 53
+          "testCount": 54
+        },
+        {
+          "id": "FR-067",
+          "title": "Workspace collaboration boundary",
+          "declared": "done",
+          "status": "verified",
+          "codeCount": 1,
+          "testCount": 24
         },
         {
           "id": "FR-079",
@@ -6020,7 +6028,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 29,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-149",
@@ -6508,7 +6516,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 53
+          "testCount": 54
         },
         {
           "id": "FR-092",
@@ -7669,7 +7677,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 4
+          "testCount": 5
         },
         {
           "id": "FR-022",
@@ -7861,7 +7869,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 53
+          "testCount": 54
         },
         {
           "id": "FR-062",
@@ -8424,7 +8432,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-149",
@@ -12524,7 +12532,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 37,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-147",
@@ -12673,7 +12681,8 @@
         "apps/server/tests/unit/plan-schema.test.js",
         "apps/server/tests/unit/platform/server-line-rich-menu-transport.test.js",
         "apps/server/tests/unit/pricing-backup.test.js",
-        "apps/server/tests/unit/server-line-worker-cadence.test.js"
+        "apps/server/tests/unit/server-line-worker-cadence.test.js",
+        "apps/server/tests/unit/workspace-collaboration-view.test.js"
       ]
     },
     {
@@ -16904,7 +16913,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 3,
-          "testCount": 4
+          "testCount": 5
         }
       ],
       "evidence": [
@@ -16914,7 +16923,8 @@
         "apps/server/tests/integration/identity-gate.test.js",
         "apps/server/tests/integration/identity-resolve.test.js",
         "apps/server/tests/integration/line-ingest.test.js",
-        "apps/server/tests/unit/meeting-action-route-contract.test.js"
+        "apps/server/tests/unit/meeting-action-route-contract.test.js",
+        "apps/server/tests/unit/workspace-collaboration-view.test.js"
       ]
     },
     {
@@ -18779,7 +18789,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 53
+          "testCount": 54
         }
       ],
       "evidence": [
@@ -18849,6 +18859,7 @@
         "apps/server/tests/unit/scm-core-facade.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/viewer-gate.test.js",
+        "apps/server/tests/unit/workspace-collaboration-view.test.js",
         "services/market-intelligence/src/core/observation-feed.js",
         "services/market-intelligence/test/observation-feed.test.js"
       ]
@@ -19099,6 +19110,7 @@
       "primaryDomain": "identity",
       "contributorDomains": [
         "identity",
+        "line-oa-studio",
         "project-manager"
       ],
       "useCase": "Workspace owner ส่ง invite แบบหมดอายุและใช้ครั้งเดียวโดยไม่ให้สิทธิ์ Business อัตโนมัติ",
@@ -19112,7 +19124,7 @@
           "title": "Workspace collaboration boundary",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 14,
+          "codeCount": 15,
           "testCount": 24
         }
       ],
@@ -19129,6 +19141,7 @@
         "apps/server/src/modules/identity/ui/OnboardingErrorNote.jsx",
         "apps/server/src/modules/identity/workspace-collaboration-view.js",
         "apps/server/src/modules/identity/workspace-membership-service.js",
+        "apps/server/src/modules/line-oa-studio/ui/LineStudioTeam.jsx",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/backup-service.js",
         "apps/server/tests/e2e/entry-demo-polish.spec.js",

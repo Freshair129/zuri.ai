@@ -284,3 +284,37 @@ describe('invite hand-over box (no email transport; sent by hand)', () => {
     expect(page).not.toMatch(/router\.(push|replace)\([^)]*inviteToken/)
   })
 })
+
+describe('LINE Studio Team invite modal speaks the real API contract (FR-067)', () => {
+  const source = readFileSync(
+    resolve(process.cwd(), 'src/modules/line-oa-studio/ui/LineStudioTeam.jsx'),
+    'utf8',
+  )
+
+  it('builds the request through buildMintRequest with portfolioId, never workspaceId/email/role-by-hand', () => {
+    expect(source).toContain('buildMintRequest')
+    expect(source).not.toMatch(/workspaceId:\s*activeWorkspace/)
+    expect(source).not.toMatch(/JSON\.stringify\(\s*\{\s*email/)
+    expect(buildMintRequest({ portfolioId: 'pf-1', role: 'ADMIN', invitedEmail: 'a@b.co' }).request.body)
+      .toEqual({ portfolioId: 'pf-1', role: 'ADMIN', invitedEmail: 'a@b.co' })
+  })
+
+  it('refuses roles outside the API enum and offers only enum roles', () => {
+    expect(buildMintRequest({ portfolioId: 'pf-1', role: 'DEVELOPER' }).error).toMatch(/ออกรหัสเชิญไม่ได้/)
+    expect(buildMintRequest({ portfolioId: 'pf-1', role: 'OPERATOR' }).request).toBeNull()
+    expect(source).toContain('MINTABLE_ROLE_OPTIONS')
+    expect(source).not.toMatch(/value="(DEVELOPER|OPERATOR)"/)
+  })
+
+  it('surfaces the API failure instead of the old unconditional success', () => {
+    expect(source).not.toContain('ส่งคำเชิญสำเร็จ')
+    expect(source).toContain('describeRefusal("MINT", err.message)')
+    expect(source).toContain('INVITE_HANDOFF_TH.manualNotice')
+    expect(source).toContain('INVITE_HANDOFF_TH.onceNotice')
+    expect(describeRefusal('MINT', 'Invalid input')).toContain('Invalid input')
+  })
+
+  it('never logs the token', () => {
+    expect(source).not.toMatch(/console\.\w+\([^)]*(inviteToken|mintedInvite)/)
+  })
+})
