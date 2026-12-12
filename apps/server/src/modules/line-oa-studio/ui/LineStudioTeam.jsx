@@ -1,9 +1,22 @@
 // @req FR-146, FR-021, FR-061 — LINE Studio Enterprise Team & RBAC
 // @spec SDD-060, SDD-061 — Live Team Directory & Workspace Invites
+// @req FR-067 — the invite modal speaks the real POST /api/workspace-invites
+// contract (portfolioId, role from the invite enum, optional invitedEmail) via
+// buildMintRequest, checks the response, and shows the one-time hand-over box.
+// @tested tests/unit/workspace-collaboration-view.test.js
 "use client";
 
 import React, { useState, useEffect } from "react";
 import { useScope } from "@/context/ScopeContext";
+import { api } from "@/modules/project-manager/components/useApi";
+import {
+  DEFAULT_INVITE_ROLE,
+  INVITE_HANDOFF_TH,
+  MINTABLE_ROLE_OPTIONS,
+  buildMintRequest,
+  describeMintResult,
+  describeRefusal
+} from "@/modules/identity/workspace-collaboration-view";
 import {
   Users,
   UserPlus,
@@ -18,15 +31,17 @@ import {
 
 export default function LineStudioTeam() {
   const scope = useScope();
-  const activeWorkspace = scope?.shell?.activeWorkspace;
+  // The invite API's "portfolioId" is the top-level Workspace (schema Portfolio).
+  const portfolioId = scope?.currentPortfolio?.id || scope?.selection?.portfolioId || "";
 
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [inviteEmail, setInviteEmail] = useState("");
-  const [inviteRole, setInviteRole] = useState("DEVELOPER");
+  const [inviteRole, setInviteRole] = useState(DEFAULT_INVITE_ROLE);
   const [inviting, setInviting] = useState(false);
-  const [inviteSuccess, setInviteSuccess] = useState(false);
+  const [mintedInvite, setMintedInvite] = useState(null);
+  const [copiedField, setCopiedField] = useState(null);
   const [error, setError] = useState("");
 
   const fetchMembers = async () => {
@@ -58,45 +73,59 @@ export default function LineStudioTeam() {
     fetchMembers();
   }, []);
 
+  const closeInviteModal = () => {
+    setShowInviteModal(false);
+    setMintedInvite(null);
+    setCopiedField(null);
+    setError("");
+  };
+
   const handleSendInvite = async (e) => {
     e.preventDefault();
-    if (!inviteEmail.trim()) return;
+
+    const built = buildMintRequest({
+      portfolioId,
+      role: inviteRole,
+      invitedEmail: inviteEmail
+    });
+    if (built.error) {
+      setError(built.error);
+      return;
+    }
 
     setInviting(true);
     setError("");
+    setMintedInvite(null);
+    setCopiedField(null);
     try {
-      const res = await fetch("/api/workspace-invites", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: inviteEmail,
-          role: inviteRole,
-          workspaceId: activeWorkspace?.id
-        })
+      // api() rejects on any non-2xx response with the server's own message.
+      const result = await api(built.request.path, {
+        method: built.request.method,
+        body: built.request.body
       });
-
-      // Add to local state
-      const newMember = {
-        id: `inv-${Date.now()}`,
-        name: inviteEmail.split("@")[0],
-        email: inviteEmail,
-        role: inviteRole,
-        roleColor: inviteRole === "ADMIN" ? "bg-purple-500/15 text-purple-600 border-purple-500/30" : "bg-blue-500/15 text-blue-600 border-blue-500/30",
-        joinedDate: "ส่งคำเชิญแล้ว",
-        lastLogin: "รอยืนยัน"
-      };
-
-      setMembers([...members, newMember]);
-      setInviteSuccess(true);
-      setTimeout(() => {
-        setInviteSuccess(false);
-        setShowInviteModal(false);
-        setInviteEmail("");
-      }, 1500);
+      const minted = describeMintResult(result, {
+        origin: typeof window === "undefined" ? "" : window.location.origin
+      });
+      if (!minted) {
+        setError(describeRefusal("MINT", "ระบบไม่ส่งรหัสเชิญกลับมา"));
+        return;
+      }
+      setMintedInvite(minted);
+      setInviteEmail("");
     } catch (err) {
-      setError(err.message);
+      setError(describeRefusal("MINT", err.message));
     } finally {
       setInviting(false);
+    }
+  };
+
+  const copyText = async (text, field) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedField(field);
+    } catch {
+      setCopiedField(null);
+      setError("คัดลอกอัตโนมัติไม่สำเร็จ — เลือกข้อความในกล่องแล้วคัดลอกด้วยตนเอง");
     }
   };
 
@@ -181,7 +210,7 @@ export default function LineStudioTeam() {
                 <span>เชิญสมาชิกเข้าสู่ LINE Studio</span>
               </h3>
               <button
-                onClick={() => setShowInviteModal(false)}
+                onClick={closeInviteModal}
                 className="p-1 rounded-lg text-slate-400 hover:text-slate-600"
               >
                 <X className="w-4 h-4" />
@@ -194,16 +223,58 @@ export default function LineStudioTeam() {
               </div>
             )}
 
+            {mintedInvite ? (
+              <div className="space-y-3" data-testid="invite-handoff-box">
+                <p className="text-xs font-bold text-slate-900 dark:text-white">
+                  {INVITE_HANDOFF_TH.title} (บทบาท {mintedInvite.roleLabel})
+                </p>
+                <p className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800 text-xs font-semibold" data-testid="invite-handoff-manual-notice">
+                  {INVITE_HANDOFF_TH.manualNotice}
+                </p>
+                <p className="text-xs font-semibold text-rose-600" data-testid="invite-handoff-once-notice">
+                  {INVITE_HANDOFF_TH.onceNotice}
+                </p>
+                {[
+                  { field: "link", label: INVITE_HANDOFF_TH.linkLabel, value: mintedInvite.acceptUrl, button: INVITE_HANDOFF_TH.copyLink, testId: "invite-handoff-link" },
+                  { field: "token", label: INVITE_HANDOFF_TH.tokenLabel, value: mintedInvite.inviteToken, button: INVITE_HANDOFF_TH.copyToken, testId: "invite-handoff-token" },
+                  { field: "message", label: INVITE_HANDOFF_TH.messageLabel, value: mintedInvite.shareText, button: INVITE_HANDOFF_TH.copyMessage, testId: "invite-handoff-message" }
+                ].map((item) => (
+                  <div key={item.field}>
+                    <p className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">{item.label}</p>
+                    <div className="flex items-start gap-2">
+                      <pre className="min-w-0 flex-1 select-all whitespace-pre-wrap break-all rounded-lg bg-slate-50 dark:bg-slate-800 px-2 py-1 text-xs" data-testid={item.testId}>
+                        {item.value}
+                      </pre>
+                      <button
+                        type="button"
+                        onClick={() => copyText(item.value, item.field)}
+                        className="shrink-0 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-600 hover:bg-slate-100"
+                      >
+                        {copiedField === item.field ? INVITE_HANDOFF_TH.copied : item.button}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+                <div className="flex justify-end pt-2">
+                  <button
+                    type="button"
+                    onClick={closeInviteModal}
+                    className="px-4 py-2 rounded-xl bg-brand-amber hover:bg-brand-hover text-white text-xs font-semibold shadow-sm"
+                  >
+                    ปิด
+                  </button>
+                </div>
+              </div>
+            ) : (
             <form onSubmit={handleSendInvite} className="space-y-3">
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">อีเมลผู้รับเชิญ</label>
+                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">อีเมลผู้รับเชิญ (ไม่บังคับ — ระบบไม่ส่งอีเมล)</label>
                 <input
                   type="email"
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
                   placeholder="developer@company.com"
                   className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs focus:ring-2 focus:ring-brand-amber/30 focus:outline-none"
-                  required
                 />
               </div>
 
@@ -214,16 +285,18 @@ export default function LineStudioTeam() {
                   onChange={(e) => setInviteRole(e.target.value)}
                   className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs"
                 >
-                  <option value="DEVELOPER">DEVELOPER (ออกแบบ Flow, Flex, Rich Menu)</option>
-                  <option value="OPERATOR">OPERATOR (ดูแลแชทสด Live CRM & ตอบลูกค้า)</option>
-                  <option value="ADMIN">ADMIN (จัดการบัญชีและสิทธิ์)</option>
+                  {MINTABLE_ROLE_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.value} ({option.label})
+                    </option>
+                  ))}
                 </select>
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-2">
                 <button
                   type="button"
-                  onClick={() => setShowInviteModal(false)}
+                  onClick={closeInviteModal}
                   className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100"
                 >
                   ยกเลิก
@@ -233,10 +306,11 @@ export default function LineStudioTeam() {
                   disabled={inviting}
                   className="px-4 py-2 rounded-xl bg-brand-amber hover:bg-brand-hover text-white text-xs font-semibold shadow-sm"
                 >
-                  {inviting ? "กำลังส่งคำเชิญ..." : inviteSuccess ? "ส่งคำเชิญสำเร็จ!" : "ส่งคำเชิญ"}
+                  {inviting ? "กำลังออกรหัสเชิญ..." : "สร้างลิงก์เชิญ"}
                 </button>
               </div>
             </form>
+            )}
           </div>
         </div>
       )}
