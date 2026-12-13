@@ -249,7 +249,7 @@ The active route inventory removes `/api/agent/heartbeat`, `/api/agent/line-asse
 |---|---|---|---|
 | GET, POST, PUT, PATCH, DELETE, OPTIONS | `/api/unknown-route` | none — internal fallback target | `404 { error: 'Not found', code: 'NOT_FOUND' }`, `Cache-Control: no-store`. `next.config.js` rewrites any `/api/*` request that no handler claims to this route; not a client-facing endpoint |
 
-<!-- api-spec-counts: route_handlers=378 -->
+<!-- api-spec-counts: route_handlers=379 -->
 ### CRM legal-hold compatibility (FR-245 / ADR-093 D6)
 
 POST `/api/crm/customers/[customerId]/legal-hold` preserves the approved CRM
@@ -1332,6 +1332,7 @@ acceptance is claimed.
 | GET | `/api/resolve?system=&value=` | external ID → internal id via ExternalRef; 404 unmapped, 410 dangling (FR-019) |
 | POST | `/api/mcp` | MCP JSON-RPC transport for `initialize`, `notifications/initialized`, `tools/list`, and `tools/call`; resolves the trusted request viewer before any session or tool operation; requires `Mcp-Session-Id` after initialization; exposes `project_manager.plan_dry_run`, `project_manager.plan_commit`, scoped `project_manager.work_read`, and authorized `project_manager.work_status_update`, plus the separate `data_pipeline.*` run/document/event/monitor/replay namespace (FR-069/FR-071) |
 | GET | `/api/health` | FR-142: deployment liveness probe (ADR-058). No session required; runs one trivial `SELECT 1` against the configured database and answers `{status:'ok', db:'ok', uptimeSeconds, dbLatencyMs, checkedAt}` (200) or `{status:'degraded', db:'unreachable', …}` (503), `cache-control: no-store`. Never carries an error message, host or credential (SEC-009). Docker Compose polls it to mark `web` healthy and to start ngrok after it |
+| GET | `/api/health/deep` | FR-142: deep readiness probe. NOT public: requires `Authorization: Bearer <ZURI_HEALTH_DEEP_TOKEN>` (32+ chars, constant-time compare; unset token fails closed). 401 `HEALTH_DEEP_CREDENTIAL_REQUIRED` without it. Returns `{status:'ok'\|'warn'\|'degraded', checks:{database, rateLimitTable, retentionSweep}, config:{ok, problemCount, problems:[{code, variable}]}, latencyMs, checkedAt}`; 200 for ok/warn, 503 when the database or RateLimitBucket is unreachable. Variable names only, never values or error text (SEC-009). Exempt from the API rate limiter (FR-224). |
 | GET | `/api/projects/[id]/tree` | nested project → part-projects → part-tasks → workpackages for the Structure Plan (WBS) canvas |
 
 ## Asset Management intake validation (FR-133..136 — foundation preview)

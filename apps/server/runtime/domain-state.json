@@ -2052,7 +2052,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -2766,7 +2766,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -3955,7 +3955,7 @@
           "details": {
             "routes": 33,
             "inventoried": 31,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 1
           }
         },
@@ -4649,7 +4649,7 @@
           "details": {
             "routes": 19,
             "inventoried": 19,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -5122,7 +5122,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -6309,7 +6309,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -6550,7 +6550,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -6802,7 +6802,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -7046,8 +7046,8 @@
           "title": "Deployment liveness probe and public-origin abstraction (ADR-058)",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 1,
-          "testCount": 4
+          "codeCount": 2,
+          "testCount": 9
         },
         {
           "id": "FR-211",
@@ -7208,9 +7208,9 @@
           ],
           "gaps": [],
           "details": {
-            "routes": 6,
-            "inventoried": 6,
-            "openApiPaths": 379,
+            "routes": 7,
+            "inventoried": 7,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -7340,8 +7340,8 @@
         }
       ],
       "details": {
-        "routes": 10,
-        "apiRoutes": 6,
+        "routes": 11,
+        "apiRoutes": 7,
         "pageRoutes": 4,
         "ownedModels": 4,
         "featureNotes": 2
@@ -7435,7 +7435,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -9591,7 +9591,7 @@
           "details": {
             "routes": 200,
             "inventoried": 200,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -20997,17 +20997,25 @@
           "title": "Deployment liveness probe and public-origin abstraction (ADR-058)",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 3,
-          "testCount": 4
+          "codeCount": 6,
+          "testCount": 9
         }
       ],
       "evidence": [
+        "apps/server/src/app/api/health/deep/route.js",
         "apps/server/src/app/api/health/route.js",
         "apps/server/src/app/layout.jsx",
+        "apps/server/src/instrumentation-node.js",
+        "apps/server/src/lib/config-validation.js",
         "apps/server/src/lib/public-base-url.js",
+        "apps/server/tests/acceptance/knowledge-admission-native.test.js",
+        "apps/server/tests/integration/managed-blob-transfer.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/unit/config-validation.test.js",
         "apps/server/tests/unit/entry-routing-boundary.test.js",
         "apps/server/tests/unit/fr142-health-route.test.js",
+        "apps/server/tests/unit/health-deep-route.test.js",
+        "apps/server/tests/unit/knowledge-runtime-instrumentation.test.js",
         "apps/server/tests/unit/public-base-url.test.js"
       ]
     },
