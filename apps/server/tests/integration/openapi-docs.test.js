@@ -475,12 +475,13 @@ describe('OpenAPI document', () => {
       // ADR-124 adds POST /api/auth/logout-all: one path and operation.
       // FR-019 adds GET /api/docs/reference (the readable HTML page): 377 + 1 = 378.
       // FR-142 adds GET /api/health/deep (bearer-gated deep health): 378 + 1 = 379.
-      pathCount: 380,
+      // FR-298 adds GET /api/tenant/export (OWNER-only Tenant data export): 380 + 1 = 381.
+      pathCount: 381,
       // FR-085 adds release GET on existing /api/work/{id}; no new path.
       // FR-133/FR-135 add GET to the existing /api/assets/intakes path (the
       // Register page's ready-intake list): one operation, no new path.
-      // 494 + 6 (the /api/unknown-route fallback: GET POST PUT PATCH DELETE OPTIONS) = 500; +1 (GET /api/health/deep) = 501.
-      operationCount: 501,
+      // 494 + 6 (the /api/unknown-route fallback: GET POST PUT PATCH DELETE OPTIONS) = 500; +1 (GET /api/health/deep) = 501; +1 (GET /api/tenant/export) = 502.
+      operationCount: 502,
     })
     const archiveExpiry = doc.paths['/api/crm/archive-expiry'].post
     expect(archiveExpiry.security).toEqual([{ RetentionSweepOperator: [] }])

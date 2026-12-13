@@ -227,6 +227,8 @@ export const CURRENT_API_ROUTE_INVENTORY = [
   ['/api/backup/transfers/{jobId}', ['GET']], ['/api/backup/transfers/{jobId}/package', ['GET']],
   ['/api/backup/transfers/{jobId}/confirm', ['POST']], ['/api/backup/transfers/{jobId}/inspect', ['POST']],
   ['/api/backup/transfers/{jobId}/abandon', ['POST']],
+  // @req FR-298 — OWNER-only read-only Tenant data export (allowlisted fields, paged).
+  ['/api/tenant/export', ['GET']],
   ['/api/business/files', ['GET']], ['/api/business/goals', ['POST']], ['/api/business/goals/{id}', ['PATCH']], ['/api/business/goals/{id}/projects', ['POST']], ['/api/business/goals/{id}/projects/{projectId}', ['DELETE']],
   // @req FR-268 (ADR-101) — Business Key Results: create under a goal, patch
   // (including archive via status), and the weekly check-in.

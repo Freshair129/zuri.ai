@@ -91,6 +91,8 @@ describe('classifyApiRoute', () => {
     expect(classifyApiRoute('post', '/api/projects')).toBe('write')
     expect(classifyApiRoute('GET', '/api/backup/export')).toBe('expensive')
     expect(classifyApiRoute('POST', '/api/backup/import')).toBe('expensive')
+    // FR-298 — the Tenant data export is a bulk read, expensive for every method.
+    expect(classifyApiRoute('GET', '/api/tenant/export')).toBe('expensive')
     expect(classifyApiRoute('GET', '/api/knowledge/queries')).toBe('read')
     expect(classifyApiRoute('POST', '/api/knowledge/queries')).toBe('expensive')
     expect(classifyApiRoute('POST', '/api/agent/approval-requests')).toBe('expensive')

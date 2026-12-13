@@ -424,6 +424,7 @@
     "FR-295",
     "FR-296",
     "FR-297",
+    "FR-298",
     "NFR-001",
     "NFR-002",
     "NFR-003",
@@ -5490,6 +5491,19 @@
         {
           "anchor": "totp code verification is rate limited per person",
           "since": "2026-11-08",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-298": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "a0f7951e098ed8c1b35af8b172b92025fc776ebe9338d29445302b98b754550c",
+      "history": [
+        {
+          "anchor": "tenant data export",
+          "since": "2026-12-13",
           "reason": "declared"
         }
       ]

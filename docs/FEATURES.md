@@ -1154,6 +1154,11 @@ also rejects retired classification terminology in live authoritative documents.
     "id": "FR-297",
     "primaryDomain": "identity",
     "useCase": "การกรอกรหัส TOTP ผิดซ้ำถูกจำกัดต่อคน ทำให้เดารหัส 6 หลักเพื่อยกระดับ session ไม่ได้"
+  },
+  {
+    "id": "FR-298",
+    "primaryDomain": "identity",
+    "useCase": "เจ้าของ Tenant ดาวน์โหลดสำเนาข้อมูลองค์กรของตนเองเป็น JSON แบบอ่านอย่างเดียว ไม่รวมรหัสผ่านหรือโทเคน และไม่ปะปนกับ Tenant อื่น"
   }
 ]
 ```

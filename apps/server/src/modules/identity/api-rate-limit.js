@@ -69,7 +69,7 @@ const EXEMPT_PATTERNS = Object.freeze([
 ])
 
 /** Every method is expensive under these prefixes (bulk export/import of a tenant). */
-const EXPENSIVE_ALL_METHODS = Object.freeze(['/backup/'])
+const EXPENSIVE_ALL_METHODS = Object.freeze(['/backup/', '/tenant/export'])
 /** Only state-changing methods are expensive here; plain reads stay in the read class. */
 const EXPENSIVE_WRITE_PREFIXES = Object.freeze([
   '/knowledge/',
