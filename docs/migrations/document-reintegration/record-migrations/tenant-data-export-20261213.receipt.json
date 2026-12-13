@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "migrationId": "tenant-data-export-20261213",
+  "status": "APPLIED",
+  "manifestSha256": "a5748d7e969ed76f4ffd7feb96b8845c4167bb8d95a0ccf951b7b43b3497ef77",
+  "base": {
+    "commit": "bb42a28af84a8153fd3f28b900c3cd8af8ac9664",
+    "indexSha256": "08059d0bb0a9721ff8214c2e082ceab1d5a5496b613dda5e14f9f2d630ba5ae7",
+    "ledgerSha256": "34d7daee8f43f52d7aaceea491ab2d62c08dc78752aa6db62f3ea211f037c670"
+  },
+  "ids": [
+    "FR-298"
+  ],
+  "before": {
+    "docs/migrations/document-reintegration/record-migrations/tenant-data-export-20261213.approval.md": null,
+    "docs/requirements/FR-298.md": null,
+    "registry/document-registry/index.json": "08059d0bb0a9721ff8214c2e082ceab1d5a5496b613dda5e14f9f2d630ba5ae7",
+    "docs/PRD-SDD-v1.0.md": "104a82103bf929284a77565685f4b40313b51288198fd57f2112369a9d532a21",
+    "docs/FEATURES.md": "89792172f121ebf9cfaf07a13a66189235515e9acb0ab8af72ef8ae3e942d9de",
+    "docs/.id-ledger.json": "34d7daee8f43f52d7aaceea491ab2d62c08dc78752aa6db62f3ea211f037c670"
+  },
+  "outputs": {
+    "docs/migrations/document-reintegration/record-migrations/tenant-data-export-20261213.approval.md": "078afa5150f79c957e6ad66fd8c0e00a4f8da6c0eef5c8c28945e5b503159886",
+    "docs/requirements/FR-298.md": "70fb80cb78dfc84cce86ff79ee9acbd7c5a6fcdc6fc2f5c199899e03ecfdfaba",
+    "registry/document-registry/index.json": "7c8cf4673cae6b9f8c1f3e055944bbdf4a0e3f4d8ebe78f2c42e8c4e43ea0fef",
+    "docs/PRD-SDD-v1.0.md": "3f174c0581b30a9668199ac071ff7a6bb0572c8783c76da99e8548e8e422b89e",
+    "docs/FEATURES.md": "89792172f121ebf9cfaf07a13a66189235515e9acb0ab8af72ef8ae3e942d9de",
+    "docs/.id-ledger.json": "1820cd12763ba060034e5b0951699a5378729b4ad4274bebbdeb889756a36b0b"
+  }
+}

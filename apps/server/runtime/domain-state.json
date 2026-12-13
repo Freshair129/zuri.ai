@@ -37,12 +37,12 @@
   "overall": {
     "status": "partial",
     "domainCount": 15,
-    "featureCount": 177,
+    "featureCount": 178,
     "readyFeatureCount": 121,
-    "requirementCount": 282,
+    "requirementCount": 283,
     "verifiedRequirementCount": 246,
     "progressPercent": 93.6,
-    "gapCount": 83,
+    "gapCount": 85,
     "gaps": [
       {
         "domain": "agent",
@@ -527,6 +527,19 @@
           "apps/server/tests/integration/pipeline-request-bounds.test.js",
           "apps/server/tests/unit/api-error-mapping.test.js",
           "apps/server/tests/unit/fr046-auth-route.test.js"
+        ]
+      },
+      {
+        "domain": "identity",
+        "id": "REQ-FR-298",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-298 is partial",
+        "evidence": [
+          "apps/server/src/modules/identity/tenant-data-export-service.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/tenant-data-export.test.js",
+          "apps/server/tests/unit/identity/api-rate-limit.test.js"
         ]
       },
       {
@@ -1612,6 +1625,20 @@
           "apps/server/tests/unit/office-client-origin.test.js",
           "apps/server/tests/unit/office-handoff-retry.test.js"
         ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-298",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-298 is partial",
+        "evidence": [
+          "apps/server/src/app/api/tenant/export/route.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/tenant-data-export.test.js",
+          "apps/server/tests/unit/identity/api-rate-limit.test.js"
+        ]
       }
     ]
   },
@@ -2052,7 +2079,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 380,
+            "openApiPaths": 381,
             "missingFromOpenApi": 0
           }
         },
@@ -2766,7 +2793,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 380,
+            "openApiPaths": 381,
             "missingFromOpenApi": 0
           }
         },
@@ -3912,6 +3939,20 @@
             "apps/server/tests/unit/api-error-mapping.test.js",
             "apps/server/tests/unit/fr046-auth-route.test.js"
           ]
+        },
+        {
+          "id": "FR-298",
+          "title": "Tenant data export",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 1,
+          "testCount": 3,
+          "evidence": [
+            "apps/server/src/modules/identity/tenant-data-export-service.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/tenant-data-export.test.js",
+            "apps/server/tests/unit/identity/api-rate-limit.test.js"
+          ]
         }
       ],
       "checks": {
@@ -3955,7 +3996,7 @@
           "details": {
             "routes": 33,
             "inventoried": 31,
-            "openApiPaths": 380,
+            "openApiPaths": 381,
             "missingFromOpenApi": 1
           }
         },
@@ -4223,6 +4264,18 @@
             "apps/server/tests/unit/api-error-mapping.test.js",
             "apps/server/tests/unit/fr046-auth-route.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-298",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-298 is partial",
+          "evidence": [
+            "apps/server/src/modules/identity/tenant-data-export-service.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/tenant-data-export.test.js",
+            "apps/server/tests/unit/identity/api-rate-limit.test.js"
+          ]
         }
       ],
       "details": {
@@ -4258,11 +4311,12 @@
         "FR-123",
         "FR-281",
         "FR-296",
-        "FR-297"
+        "FR-297",
+        "FR-298"
       ],
-      "featureCount": 26,
+      "featureCount": 27,
       "readyFeatureCount": 18,
-      "progressPercent": 95.4
+      "progressPercent": 95
     },
     "integration": {
       "status": "partial",
@@ -4649,7 +4703,7 @@
           "details": {
             "routes": 19,
             "inventoried": 19,
-            "openApiPaths": 380,
+            "openApiPaths": 381,
             "missingFromOpenApi": 0
           }
         },
@@ -5122,7 +5176,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 380,
+            "openApiPaths": 381,
             "missingFromOpenApi": 0
           }
         },
@@ -6309,7 +6363,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 380,
+            "openApiPaths": 381,
             "missingFromOpenApi": 0
           }
         },
@@ -6550,7 +6604,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 380,
+            "openApiPaths": 381,
             "missingFromOpenApi": 0
           }
         },
@@ -6802,7 +6856,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 380,
+            "openApiPaths": 381,
             "missingFromOpenApi": 0
           }
         },
@@ -7210,7 +7264,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 380,
+            "openApiPaths": 381,
             "missingFromOpenApi": 0
           }
         },
@@ -7435,7 +7489,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 380,
+            "openApiPaths": 381,
             "missingFromOpenApi": 0
           }
         },
@@ -9556,6 +9610,21 @@
             "apps/server/tests/unit/office-client-origin.test.js",
             "apps/server/tests/unit/office-handoff-retry.test.js"
           ]
+        },
+        {
+          "id": "FR-298",
+          "title": "Tenant data export",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 2,
+          "testCount": 3,
+          "evidence": [
+            "apps/server/src/app/api/tenant/export/route.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/tenant-data-export.test.js",
+            "apps/server/tests/unit/identity/api-rate-limit.test.js"
+          ]
         }
       ],
       "checks": {
@@ -9589,9 +9658,9 @@
           ],
           "gaps": [],
           "details": {
-            "routes": 200,
-            "inventoried": 200,
-            "openApiPaths": 380,
+            "routes": 201,
+            "inventoried": 201,
+            "openApiPaths": 381,
             "missingFromOpenApi": 0
           }
         },
@@ -9658,7 +9727,7 @@
           "details": {
             "mutations": 150,
             "guardedMutations": 149,
-            "reads": 93,
+            "reads": 94,
             "unguardedReads": 14
           }
         },
@@ -10353,11 +10422,24 @@
             "apps/server/tests/unit/office-client-origin.test.js",
             "apps/server/tests/unit/office-handoff-retry.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-298",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-298 is partial",
+          "evidence": [
+            "apps/server/src/app/api/tenant/export/route.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/tenant-data-export.test.js",
+            "apps/server/tests/unit/identity/api-rate-limit.test.js"
+          ]
         }
       ],
       "details": {
-        "routes": 247,
-        "apiRoutes": 200,
+        "routes": 248,
+        "apiRoutes": 201,
         "pageRoutes": 47,
         "ownedModels": 53,
         "featureNotes": 45
@@ -23083,6 +23165,45 @@
         "apps/server/tests/integration/pipeline-request-bounds.test.js",
         "apps/server/tests/unit/api-error-mapping.test.js",
         "apps/server/tests/unit/fr046-auth-route.test.js"
+      ]
+    },
+    {
+      "id": "FR-298",
+      "title": "Tenant data export: an authenticated Tenant OWNER (`ownsTenant`, not Business ownership, visibility or operator authority) downloads a read-only, portable JSON export of their own Tenant through `GET /api/tenant/export`. Every exported field is on an explicit per-model allowlist (Tenant, Businesses, Workspaces, Projects, Workstreams, WorkItems, Milestones, People, Memberships as non-secret fields, and a bounded audit-event summary); credentials, tokens, keys, LINE channel secrets and free-form JSON payload columns are never selectable. Each collection is capped at 2000 rows per request and continues by `collection` and `cursor`; the audit summary lists at most 500 recent events. Queries are scoped by the Tenant id alone, a Tenant the viewer does not own answers 404 exactly like one that does not exist, and each export records a TENANT_DATA_EXPORTED audit event. The route is an `expensive` API rate-limit class. No deletion or write of tenant data.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-298"
+      ],
+      "primaryDomain": "identity",
+      "contributorDomains": [
+        "identity",
+        "project-manager"
+      ],
+      "useCase": "เจ้าของ Tenant ดาวน์โหลดสำเนาข้อมูลองค์กรของตนเองเป็น JSON แบบอ่านอย่างเดียว ไม่รวมรหัสผ่านหรือโทเคน และไม่ปะปนกับ Tenant อื่น",
+      "progressPercent": 80,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-298 is partial"
+      ],
+      "requirements": [
+        {
+          "id": "FR-298",
+          "title": "Tenant data export",
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 3,
+          "testCount": 3
+        }
+      ],
+      "evidence": [
+        "apps/server/src/app/api/tenant/export/route.js",
+        "apps/server/src/modules/identity/tenant-data-export-service.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/integration/tenant-data-export.test.js",
+        "apps/server/tests/unit/identity/api-rate-limit.test.js"
       ]
     }
   ],

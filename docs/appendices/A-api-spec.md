@@ -1,5 +1,7 @@
 # Appendix A — API Specification
 
+Version diff 1.131.0b to 1.132.0b (2026-12-13; author Claude): add `GET /api/tenant/export` (FR-298), the OWNER-only read-only Tenant data export. Inventory moves from 379 to 380 Next route handlers.
+
 Version diff 1.130.0b to 1.131.0b (2026-12-03; author Claude): add `GET /api/docs/reference`, a dependency-free HTML rendering of the `/api/docs` OpenAPI document (`?lang=th` for Thai), behind the same access rule (loopback, session or Enterprise API key). `/api/docs` now carries real request/response contracts for 32 customer-facing operations (health, auth, viewer/profile, onboarding, workspaces, projects, workstreams and work items, product SKUs, customer consent, LINE OA accounts) generated from the handlers' Zod schemas and `enums.js`; the other operations stay route-inventory entries. Inventory moves from 376 to 377 Next route handlers and from 380 paths / 496 operations to 381 / 497 in this appendix's counting; the OpenAPI test counts 378 paths and 494 operations.
 
 Version diff 1.129.0b to 1.130.0b (2026-11-13; author Codex): expose the FR-195 AccessInvite service through four session-bound, CSRF-protected HTTP operations. Inventory moves from 375 to 379 Next route handlers and from 376 paths / 492 operations to 380 paths / 496 operations. The existing `/api/workspace-invites` routes remain unchanged.
@@ -249,7 +251,7 @@ The active route inventory removes `/api/agent/heartbeat`, `/api/agent/line-asse
 |---|---|---|---|
 | GET, POST, PUT, PATCH, DELETE, OPTIONS | `/api/unknown-route` | none — internal fallback target | `404 { error: 'Not found', code: 'NOT_FOUND' }`, `Cache-Control: no-store`. `next.config.js` rewrites any `/api/*` request that no handler claims to this route; not a client-facing endpoint |
 
-<!-- api-spec-counts: route_handlers=379 -->
+<!-- api-spec-counts: route_handlers=380 -->
 ### CRM legal-hold compatibility (FR-245 / ADR-093 D6)
 
 POST `/api/crm/customers/[customerId]/legal-hold` preserves the approved CRM
@@ -1250,6 +1252,7 @@ these compatibility reads are not second stable list DTOs and are not used by
 | POST | `/api/import/meeting-actions/dry-run` | `{intake, workspaceId?, projectId?}` → validates a strict FUNG/Lalin AI meeting-action envelope, resolves source identity and target scope, previews WorkItems and reports unresolved/out-of-scope assignees without persistence. |
 | POST | `/api/import/meeting-actions/commit` | Same meeting-action contract after dry-run; commits through the existing PlanEnvelope transaction and AuditEvent path with `trace.idempotencyKey`. |
 | GET | `/api/backup/export` | full snapshot JSON |
+| GET | `/api/tenant/export` | FR-298: read-only portable JSON export of the viewer's OWN Tenant, Tenant OWNER only (`ownsTenant`; Business ownership, membership and operator authority are refused 404, identical to a missing Tenant). Query: `tenantId?` (required when the viewer owns several), `collection?` (businesses, workspaces, projects, workstreams, workItems, milestones, people, memberships) and `cursor?` to page one collection (2000 rows per page). Allowlisted fields only; no credentials, tokens, keys or free-form JSON columns. Includes a 500-event audit summary on the unpaged request. Rate class `expensive`; each call writes a TENANT_DATA_EXPORTED audit event. Responds `Cache-Control: no-store` with an attachment filename. |
 | POST | `/api/backup/import` | `{snapshot}` = preview; `{snapshot, confirm:true}` = restore |
 | GET | `/api/audit` | events (filter: entityType, entityId, limit), plus `entityTypes: [{value, count}]` — every entityType present in the log with how many rows carry it. The facet is **unfiltered**: it counts the whole table, not the current `where`, so choosing one option never removes the others and the counts stay true past the `limit` window. The audit console builds its filter from this instead of a hand-kept list, which covered 15 of the 57 entityTypes the codebase writes (FR-014) |
 

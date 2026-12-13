@@ -8852,6 +8852,31 @@
       "requirementCells": [],
       "exportDocument": "docs/PRD-SDD-v1.0.md",
       "exportOrder": 512
+    },
+    {
+      "id": "FR-298",
+      "namespace": "ZAI",
+      "family": "FR",
+      "recordVersion": 2,
+      "status": "active",
+      "path": "docs/requirements/FR-298.md",
+      "provenance": "authored",
+      "authoredBaseRevision": "bb42a28af84a8153fd3f28b900c3cd8af8ac9664",
+      "approvalRevision": "bb42a28af84a8153fd3f28b900c3cd8af8ac9664",
+      "approvalPath": "docs/change-requests/identity/tenant-data-export-20261213.md",
+      "approvalVersion": "0.1.0",
+      "approvalSha256": "078afa5150f79c957e6ad66fd8c0e00a4f8da6c0eef5c8c28945e5b503159886",
+      "migrationId": "tenant-data-export-20261213",
+      "manifestPath": "docs/migrations/document-reintegration/record-migrations/tenant-data-export-20261213.manifest.json",
+      "manifestSha256": "a5748d7e969ed76f4ffd7feb96b8845c4167bb8d95a0ccf951b7b43b3497ef77",
+      "rowSha256": "99dd528e3901ab1c047633692bc9dd8fe1f414760b4c0a388d229b35826550a2",
+      "statementSha256": "d4b96f247d6f3310f6a76797f0632010f6b04a4cf5e1338ff346e81451f7c5ba",
+      "subjectAnchor": "tenant data export",
+      "recordSha256": "70fb80cb78dfc84cce86ff79ee9acbd7c5a6fcdc6fc2f5c199899e03ecfdfaba",
+      "statementCell": 2,
+      "requirementCells": [],
+      "exportDocument": "docs/PRD-SDD-v1.0.md",
+      "exportOrder": 513
     }
   ]
 }
