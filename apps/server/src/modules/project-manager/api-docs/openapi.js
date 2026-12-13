@@ -333,7 +333,7 @@ export const CURRENT_API_ROUTE_INVENTORY = [
   ['/api/files/{id}/recovery-operations', ['POST']],
   ['/api/files/{id}/recovery-operations/{operationId}', ['GET']],
   ['/api/files/{id}/recovery-operations/{operationId}/{action}', ['POST']],
-  ['/api/gates', ['POST']], ['/api/gates/{id}', ['PATCH']], ['/api/health', ['GET']], ['/api/import/bundle/commit', ['POST']], ['/api/import/bundle/dry-run', ['POST']], ['/api/import/commit', ['POST']], ['/api/import/dry-run', ['POST']], ['/api/import/template', ['GET']], ['/api/import/xlsx', ['POST']], ['/api/ingest/documents', ['GET', 'POST']], ['/api/mcp', ['POST']],
+  ['/api/gates', ['POST']], ['/api/gates/{id}', ['PATCH']], ['/api/health', ['GET']], ['/api/health/deep', ['GET']], ['/api/import/bundle/commit', ['POST']], ['/api/import/bundle/dry-run', ['POST']], ['/api/import/commit', ['POST']], ['/api/import/dry-run', ['POST']], ['/api/import/template', ['GET']], ['/api/import/xlsx', ['POST']], ['/api/ingest/documents', ['GET', 'POST']], ['/api/mcp', ['POST']],
   // @req FR-110, FR-109 — the knowledge ingestion reporter surface (ADR-067):
   // the run read a reporter needs before it can name a step, the Stage 9–16
   // report, the Stage 17 decision, and the close — four paths, four operations.

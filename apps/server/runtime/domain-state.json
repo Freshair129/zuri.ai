@@ -42,7 +42,7 @@
     "requirementCount": 282,
     "verifiedRequirementCount": 246,
     "progressPercent": 93.6,
-    "gapCount": 84,
+    "gapCount": 83,
     "gaps": [
       {
         "domain": "agent",
@@ -924,16 +924,6 @@
           "apps/server/tests/unit/fr045-backup-contract.test.js",
           "apps/server/tests/unit/marketing-report-wire.test.js",
           "apps/server/tests/unit/pricing-backup.test.js"
-        ]
-      },
-      {
-        "domain": "platform-control",
-        "id": "API-OPENAPI-001",
-        "severity": "high",
-        "check": "httpApi",
-        "summary": "API route is not represented in the machine-readable OpenAPI generator",
-        "evidence": [
-          "/api/health/deep"
         ]
       },
       {
@@ -2062,7 +2052,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -2776,7 +2766,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -3965,7 +3955,7 @@
           "details": {
             "routes": 33,
             "inventoried": 31,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 1
           }
         },
@@ -4659,7 +4649,7 @@
           "details": {
             "routes": 19,
             "inventoried": 19,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -5132,7 +5122,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -6319,7 +6309,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -6560,7 +6550,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -6812,7 +6802,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -7211,26 +7201,17 @@
           }
         },
         "httpApi": {
-          "status": "partial",
+          "status": "verified",
           "evidence": [
             "docs/appendices/A-api-spec.md",
             "src/modules/project-manager/api-docs/openapi.js"
           ],
-          "gaps": [
-            {
-              "id": "API-OPENAPI-001",
-              "severity": "high",
-              "summary": "API route is not represented in the machine-readable OpenAPI generator",
-              "evidence": [
-                "/api/health/deep"
-              ]
-            }
-          ],
+          "gaps": [],
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 379,
-            "missingFromOpenApi": 1
+            "openApiPaths": 380,
+            "missingFromOpenApi": 0
           }
         },
         "mcp": {
@@ -7313,15 +7294,6 @@
         "src/modules/project-manager/import/plan-schema.js"
       ],
       "gaps": [
-        {
-          "id": "API-OPENAPI-001",
-          "severity": "high",
-          "check": "httpApi",
-          "summary": "API route is not represented in the machine-readable OpenAPI generator",
-          "evidence": [
-            "/api/health/deep"
-          ]
-        },
         {
           "id": "CONTRACT-001",
           "severity": "medium",
@@ -7463,7 +7435,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },
@@ -9619,7 +9591,7 @@
           "details": {
             "routes": 200,
             "inventoried": 200,
-            "openApiPaths": 379,
+            "openApiPaths": 380,
             "missingFromOpenApi": 0
           }
         },

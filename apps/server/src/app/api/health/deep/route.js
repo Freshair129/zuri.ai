@@ -10,8 +10,8 @@ import { validateRuntimeConfig } from '@/lib/config-validation'
 //   provider, value or count of customer data can leave through this route.
 // @spec SEC-001 — NOT public: a deployment bearer (`ZURI_HEALTH_DEEP_TOKEN`, 32+
 //   chars) compared in constant time before any query runs; unset token fails
-//   closed with 401, like the other deployment-authenticated routes. `/api/health/*`
-//   is exempt from the API rate limiter (FR-224), so a monitor is never throttled.
+//   closed with 401, like the other deployment-authenticated routes. The health routes
+//   are exempt from the API rate limiter (FR-224), so a monitor is never throttled.
 // @tested tests/unit/health-deep-route.test.js
 
 export const dynamic = 'force-dynamic'
