@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "purpose": "Write routes (POST/PUT/PATCH/DELETE) that neither audit within two import hops nor appear in .audit-coverage-exemptions.json. Recorded as accepted debt on 2026-12-14. This list may only shrink: preflight Check 20 is CRITICAL for any new unaudited write route, and for a listed route that is now audited or exempt (remove it so the ratchet keeps its ground). Never add an entry to silence a new route; audit the write in its application service, or exempt it with a reason if it truly writes nothing.",
+  "recorded_at": "2026-12-14",
+  "routes": [
+    "src/app/api/agent/approval-notifications/[id]/route.js",
+    "src/app/api/files/[id]/recovery-operations/[operationId]/[action]/route.js",
+    "src/app/api/files/[id]/recovery-operations/route.js"
+  ]
+}
