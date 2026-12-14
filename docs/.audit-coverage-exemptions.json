@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "purpose": "Write routes (POST/PUT/PATCH/DELETE) that are exempt from the audit-coverage check (preflight Check 20, scripts/audit-coverage.mjs), each with a one-line reason. Exemptions are by exact route-file path and cover every verb in the file. Add one only when the route persists nothing worth auditing, or when it audits through a path the heuristic cannot see; never to silence a route that writes state. An exemption whose route no longer exists or is now detected as audited is stale and fails preflight.",
+  "recorded_at": "2026-12-14",
+  "exemptions": [
+    { "path": "src/app/api/assets/import/sheets/route.js", "reason": "Preview-only: converts a Google Sheets snapshot to envelopes and persists nothing (FR-139, no hidden apply)." },
+    { "path": "src/app/api/assets/import/xlsx/route.js", "reason": "Preview-only: converts an uploaded workbook to envelopes and persists nothing (FR-139, no hidden apply)." },
+    { "path": "src/app/api/assets/intakes/validate/route.js", "reason": "Read-only validation/depreciation preview of an asset intake; writes nothing (FR-134..136)." },
+    { "path": "src/app/api/identity/link-tokens/redeem/route.js", "reason": "Always fails closed with 403; redemption happens only in signature-verified LINE or LIFF paths, so this route writes nothing." },
+    { "path": "src/app/api/unknown-route/route.js", "reason": "Catch-all that answers 404 for unknown API paths; no state is touched." },
+    { "path": "src/app/api/pipelines/knowledge/evidence/pull/route.js", "reason": "Audits three hops away (knowledge-evidence-importer -> recordKnowledgeStageReport -> pipeline-tracking-service recordAudit), beyond the heuristic's two-hop reach." }
+  ]
+}

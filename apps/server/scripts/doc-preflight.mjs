@@ -39,6 +39,7 @@ import {
 import { collectDocumentClaims, isGeneratedDocumentView, requiresSuccessor } from './doc-identities.mjs'
 import { modelSourceFromFrontmatter, readDomainModelSource } from './domain-model-source.mjs'
 import { maskExpectedViewerAssertions } from './viewer-fixture-scan.mjs'
+import { classifyAuditCoverage, auditCoverageVerdict, loadAuditCoverageFiles } from './audit-coverage.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 // Post-flatten: spec pack and module docs are one tree under ROOT/docs.
@@ -1936,6 +1937,48 @@ const STATE_BASELINE = path.join(SPEC_PACK, '.unreachable-state-baseline.json')
         `baseline: ${rel(STATE_BASELINE)}`, [rel(STATE_BASELINE)],
         'Build their writers as the requirements land; the baseline may only shrink')
     }
+  }
+}
+
+// ---- Check 20: every write route must reach an audit writer (ratchet) -----
+// CLAUDE.md: "Every write goes through a service in application/, which records
+// an audit event." Coverage was never measured. This check lists every route
+// exporting POST/PUT/PATCH/DELETE and asks whether the route, or a module it
+// imports within two hops, writes an audit event (rules and known limits in
+// scripts/audit-coverage.mjs). Reachability is not execution: a green result
+// means "an audit writer is wired in", not "every branch audits".
+//
+// Exemptions (docs/.audit-coverage-exemptions.json) need a one-line reason each.
+// The baseline (docs/.audit-coverage-baseline.json) is accepted debt and may
+// only shrink.
+//
+// @req FR-014
+// @spec SEC-003, SDD-095
+{
+  const { exemptions, baseline } = loadAuditCoverageFiles(SPEC_PACK)
+  const result = classifyAuditCoverage({ root: ROOT, exemptions })
+  const verdict = auditCoverageVerdict(result, baseline)
+  const BASE = rel(path.join(SPEC_PACK, '.audit-coverage-baseline.json'))
+  const EXEMPT = rel(path.join(SPEC_PACK, '.audit-coverage-exemptions.json'))
+  if (verdict.introduced.length) {
+    add('critical', 'audit-coverage', `${verdict.introduced.length} write route(s) reach no audit writer`, verdict.introduced.join(', '), verdict.introduced,
+      'Record an audit event in the application service the route calls (recordAudit). If the route truly writes nothing, add it to .audit-coverage-exemptions.json with a reason — never to the baseline')
+  }
+  if (verdict.reasonless.length) {
+    add('critical', 'audit-coverage', `${verdict.reasonless.length} audit-coverage exemption(s) carry no real reason`, verdict.reasonless.join(', '), [EXEMPT],
+      'Write one line saying why the route needs no audit event')
+  }
+  if (verdict.staleExemptions.length) {
+    add('critical', 'audit-coverage', `${verdict.staleExemptions.length} audit-coverage exemption(s) name no write route`, verdict.staleExemptions.join(', '), [EXEMPT],
+      'Remove them so the exemption list keeps meaning what it says')
+  }
+  if (verdict.repaid.length) {
+    add('critical', 'audit-coverage', `${verdict.repaid.length} baseline route(s) are now audited, exempt or gone`, verdict.repaid.join(', '), [BASE],
+      'Remove them from .audit-coverage-baseline.json so the ratchet keeps its ground')
+  }
+  if (verdict.remaining.length) {
+    add('info', 'audit-coverage', `${verdict.remaining.length} write route(s) reach no audit writer (accepted debt)`, `baseline: ${BASE}`, [BASE],
+      'Audit each in its service; the baseline may only shrink')
   }
 }
 

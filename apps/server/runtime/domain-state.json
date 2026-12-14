@@ -7683,7 +7683,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 8
+          "testCount": 9
         },
         {
           "id": "FR-015",
@@ -16679,7 +16679,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 4,
-          "testCount": 8
+          "testCount": 9
         }
       ],
       "evidence": [
@@ -16691,6 +16691,7 @@
         "apps/server/tests/integration/plan-import.test.js",
         "apps/server/tests/integration/project-core.test.js",
         "apps/server/tests/integration/work-listing-scope.test.js",
+        "apps/server/tests/unit/audit-coverage.test.js",
         "apps/server/tests/unit/audit-page.test.js",
         "apps/server/tests/unit/authorization-seam-routes.test.js",
         "apps/server/tests/unit/design-system.test.js",

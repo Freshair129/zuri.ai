@@ -18,6 +18,8 @@ affected filesystem again before any later move or deletion.
 
 | File | Observed role and status | Reader evidence | Disposition |
 |---|---|---|---|
+| [`.audit-coverage-baseline.json`](../.audit-coverage-baseline.json) | Machine baseline for audit-coverage checks (write routes reaching no audit writer); shrink-only accepted debt. | `apps/server/scripts/doc-preflight.mjs`; `apps/server/scripts/audit-coverage.mjs`. | Keep at the consumed path; do not hand-edit to clear a check. |
+| [`.audit-coverage-exemptions.json`](../.audit-coverage-exemptions.json) | Reasoned exemptions for audit-coverage checks (routes that write nothing auditable). | `apps/server/scripts/doc-preflight.mjs`; `apps/server/scripts/audit-coverage.mjs`. | Keep at the consumed path; every entry needs a one-line reason. |
 | [`.client-mutation-baseline.json`](../.client-mutation-baseline.json) | Machine baseline used by the documentation preflight; the file itself has no lifecycle field. | `apps/server/scripts/doc-preflight.mjs`; migration manifest. | Keep at the consumed path; update only through its owning baseline workflow. |
 | [`.enum-copy-baseline.json`](../.enum-copy-baseline.json) | Machine baseline for enum-copy checks; not a prose specification. | `apps/server/scripts/doc-preflight.mjs`; migration manifest. | Keep at the consumed path; do not hand-edit to clear a check. |
 | [`.id-ledger.json`](../.id-ledger.json) | Pinned issued-ID subject ledger; AGENTS.md documents the sanctioned `docs:ids` writer and prohibits manual edits. | `AGENTS.md`; document-ID tooling and registry migration manifests. | Keep fixed; change only through the sanctioned ID-ledger command and review. |
