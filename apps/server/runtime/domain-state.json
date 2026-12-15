@@ -7683,7 +7683,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 9
+          "testCount": 10
         },
         {
           "id": "FR-015",
@@ -16679,7 +16679,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 4,
-          "testCount": 9
+          "testCount": 10
         }
       ],
       "evidence": [
@@ -16688,6 +16688,7 @@
         "apps/server/src/components/ui/index.jsx",
         "apps/server/src/modules/project-manager/application/audit.js",
         "apps/server/tests/e2e/smoke.spec.js",
+        "apps/server/tests/integration/agent-approval-notifications.test.js",
         "apps/server/tests/integration/plan-import.test.js",
         "apps/server/tests/integration/project-core.test.js",
         "apps/server/tests/integration/work-listing-scope.test.js",
