@@ -1,4 +1,5 @@
 import { listActiveDirectBusinessOwnerIds } from '@/modules/identity/authorization-context'
+import { recordAudit } from '@/modules/project-manager/application/audit'
 
 function notificationError(code, status) {
   const error = new Error(code)
@@ -110,26 +111,44 @@ export async function countAgentApprovalUnreadNotifications(db, { personId }) {
  * and leaves the original acknowledgement timestamp unchanged.
  */
 export async function markAgentApprovalNotificationRead(db, { notificationId, personId, now = new Date() }) {
-  const changed = await db.agentApprovalNotification.updateMany({
-    where: { id: notificationId, recipientPersonId: personId, readAt: null },
-    data: { readAt: now },
-  })
-  const row = await db.agentApprovalNotification.findFirst({
-    where: { id: notificationId, recipientPersonId: personId },
-    select: {
-      id: true,
-      businessId: true,
-      approvalRequestId: true,
-      decisionId: true,
-      notificationType: true,
-      decision: true,
-      approvalStatus: true,
-      createdAt: true,
-      readAt: true,
-      approvalRequest: { select: { status: true, expiresAt: true } },
-    },
-  })
-  if (!row) throw notificationError('AGENT_APPROVAL_NOTIFICATION_NOT_FOUND', 404)
-  if (!changed.count && !row.readAt) throw notificationError('AGENT_APPROVAL_NOTIFICATION_UPDATE_FAILED', 409)
-  return safeNotification(row, now)
+  const run = async (tx) => {
+    const changed = await tx.agentApprovalNotification.updateMany({
+      where: { id: notificationId, recipientPersonId: personId, readAt: null },
+      data: { readAt: now },
+    })
+    const row = await tx.agentApprovalNotification.findFirst({
+      where: { id: notificationId, recipientPersonId: personId },
+      select: {
+        id: true,
+        tenantId: true,
+        businessId: true,
+        approvalRequestId: true,
+        decisionId: true,
+        notificationType: true,
+        decision: true,
+        approvalStatus: true,
+        createdAt: true,
+        readAt: true,
+        approvalRequest: { select: { status: true, expiresAt: true } },
+      },
+    })
+    if (!row) throw notificationError('AGENT_APPROVAL_NOTIFICATION_NOT_FOUND', 404)
+    if (!changed.count && !row.readAt) throw notificationError('AGENT_APPROVAL_NOTIFICATION_UPDATE_FAILED', 409)
+    // Audit only the transition; an idempotent repeat changed nothing (FR-014).
+    if (changed.count) {
+      await recordAudit(tx, {
+        entityType: 'AGENT_APPROVAL_NOTIFICATION',
+        entityId: row.id,
+        action: 'READ',
+        actorType: 'LOCAL_USER',
+        actorId: personId,
+        tenantId: row.tenantId,
+        businessId: row.businessId,
+        payload: { approvalRequestId: row.approvalRequestId, notificationType: row.notificationType },
+      })
+    }
+    const { tenantId: _tenantId, ...safe } = row
+    return safeNotification(safe, now)
+  }
+  return typeof db.$transaction === 'function' ? db.$transaction(run) : run(db)
 }

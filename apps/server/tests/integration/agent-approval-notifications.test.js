@@ -231,6 +231,13 @@ describe('Agent approval notifications (TASK-ZAI-011)', () => {
     expect(foreignAck.status).toBe(404)
     expect((await markAgentApprovalNotificationRead(prisma, { notificationId: notice.id, personId: recipient.id })).readAt)
       .toEqual(new Date(firstRow.readAt))
+
+    // FR-014: exactly one READ audit event for the transition, none for repeats or foreign attempts.
+    const audits = await prisma.auditEvent.findMany({
+      where: { entityType: 'AGENT_APPROVAL_NOTIFICATION', entityId: notice.id },
+    })
+    expect(audits).toHaveLength(1)
+    expect(audits[0]).toMatchObject({ action: 'READ', actorId: recipient.id, businessId: notice.businessId })
   })
 
   it('rolls back a vote when notification persistence fails and retries without duplicates', async () => {
