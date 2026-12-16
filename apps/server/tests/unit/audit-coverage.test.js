@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  exportedWriteVerbs, importSpecifiers, mentionsAuditWriter,
+  exportedWriteVerbs, importSpecifiers, mentionsAuditWriter, mentionsWriteCall,
   classifyAuditCoverage, auditCoverageVerdict, loadAuditCoverageFiles,
 } from '../../scripts/audit-coverage.mjs'
 
@@ -100,6 +100,48 @@ describe('classifyAuditCoverage (fixtures)', () => {
     expect(status(r, 'app/api/a/route.js')).toMatchObject({ status: 'exempt' })
     expect(r.staleExemptions).toEqual(['src/app/api/gone/route.js', 'src/app/api/b/route.js'])
     expect(r.reasonless).toEqual(['src/app/api/b/route.js'])
+  })
+})
+
+describe('read-only exemptions', () => {
+  const readRoute = "import { q } from '@/modules/m/svc'\nexport async function POST() { return q() }"
+  const unrelated = { 'modules/m/svc.js': "import { h } from './h'\nexport const q = () => h()", 'modules/m/h.js': 'recordAudit(db, {})' }
+  const REASON = 'Read-only projection; the audit hit is an unrelated import.'
+
+  it('readOnly-marked exemption is accepted and reported exempt although the heuristic sees audit evidence', () => {
+    const r = fixture({ 'app/api/a/route.js': readRoute, ...unrelated }, [{ path: 'src/app/api/a/route.js', reason: REASON, readOnly: true }])
+    expect(status(r, 'app/api/a/route.js')).toMatchObject({ status: 'exempt', readOnly: true })
+    expect(r.totals).toMatchObject({ exempt: 1, audited: 0, unaudited: 0 })
+    expect(r.staleExemptions).toEqual([])
+    expect(r.readOnlyViolations).toEqual([])
+  })
+
+  it('an unmarked exemption that is now detected as audited is stale', () => {
+    const r = fixture({ 'app/api/a/route.js': readRoute, ...unrelated }, [{ path: 'src/app/api/a/route.js', reason: REASON }])
+    expect(r.staleExemptions).toEqual(['src/app/api/a/route.js'])
+  })
+
+  it('an unmarked exemption that is genuinely needed (no audit evidence) is not stale', () => {
+    const r = fixture({ 'app/api/a/route.js': readRoute, 'modules/m/svc.js': 'export const q = () => 1' }, [{ path: 'src/app/api/a/route.js', reason: REASON }])
+    expect(r.staleExemptions).toEqual([])
+  })
+
+  it('a route that visibly writes cannot hide behind the readOnly marker', () => {
+    const writer = 'export async function POST() { await prisma.thing.create({ data: {} }) }'
+    const r = fixture({ 'app/api/a/route.js': writer }, [{ path: 'src/app/api/a/route.js', reason: REASON, readOnly: true }])
+    expect(r.readOnlyViolations).toEqual(['src/app/api/a/route.js'])
+    expect(auditCoverageVerdict(r, []).readOnlyViolations).toEqual(['src/app/api/a/route.js'])
+  })
+
+  it('write-call scan recognises obvious persistence and ignores reads', () => {
+    expect(mentionsWriteCall('await db.x.updateMany({})')).toBe(true)
+    expect(mentionsWriteCall('await prisma.$executeRaw`x`')).toBe(true)
+    expect(mentionsWriteCall('await db.x.findMany({})')).toBe(false)
+  })
+
+  it('readOnly marker does not remove the reason requirement', () => {
+    const r = fixture({ 'app/api/a/route.js': readRoute, ...unrelated }, [{ path: 'src/app/api/a/route.js', reason: 'x', readOnly: true }])
+    expect(r.reasonless).toEqual(['src/app/api/a/route.js'])
   })
 })
 

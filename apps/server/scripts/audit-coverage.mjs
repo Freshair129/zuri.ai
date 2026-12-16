@@ -42,6 +42,20 @@
 // - Dynamic specifiers (`import(variable)`) are not followed.
 // - Exemption by path, not by method: an exempt file is exempt for all verbs.
 //   Add it only when every verb in the file is exempt for the stated reason.
+//
+// ## Read-only exemptions
+//
+// A POST route can be a read (a query body, a façade lookup). If such a route
+// happens to import an unrelated module that mentions an audit writer, the
+// heuristic would count it AUDITED without it writing anything. Record it
+// instead as an exemption with `"readOnly": true` and a reason: it is reported
+// as exempt (never audited) and stays exempt even when the heuristic finds
+// audit evidence. The marker is not a free pass: the route file itself is
+// scanned for obvious write calls (WRITE_CALL_PATTERNS) and a marked route that
+// contains one is reported in `readOnlyViolations` (a preflight CRITICAL).
+// Limit: only the route file is scanned. A write delegated to a service is not
+// detected; that needs review, not a regex. An exemption WITHOUT the marker that
+// is now detected as audited is stale: the audit evidence makes it unnecessary.
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -67,6 +81,18 @@ export const TRAVERSAL_STOP = [
   /(^|\/)api-write-csrf\.js$/,
   /(^|\/)sot-data-plane-auth\.js$/,
 ]
+
+/** Obvious persistence calls; used only to police `readOnly` exemptions. */
+export const WRITE_CALL_PATTERNS = [
+  /\.(create|createMany|update|updateMany|upsert|delete|deleteMany)\s*\(/,
+  /\$(executeRaw|executeRawUnsafe)\b/,
+  /\$transaction\b/,
+  /\b(writeFile|appendFile|unlink|rm)(Sync)?\s*\(/,
+]
+
+export function mentionsWriteCall(source) {
+  return WRITE_CALL_PATTERNS.some((re) => re.test(source))
+}
 
 /** Route file = depth 0; route -> service = 1; service -> helper = 2. */
 export const MAX_IMPORT_DEPTH = 2
@@ -154,7 +180,7 @@ export function findAuditEvidence(routeFile, { srcDir, files, readFile, maxDepth
 
 /**
  * Classify every write route under `apiDir`.
- * @param {{root:string, exemptions?:Array<{path:string,reason:string}>,
+ * @param {{root:string, exemptions?:Array<{path:string,reason:string,readOnly?:boolean}>,
  *          readFile?:(f:string)=>string, listFiles?:()=>string[]}} opts
  * @returns {{routes:Array<{path:string,verbs:string[],status:string,evidence?:string,reason?:string}>,
  *            totals:object, staleExemptions:string[], reasonless:string[]}}
@@ -165,16 +191,26 @@ export function classifyAuditCoverage({ root, exemptions = [], readFile = (f) =>
   const all = listFiles ? listFiles() : SOURCE_EXT.flatMap((e) => walkFiles(srcDir, e))
   const files = new Set(all)
   const rel = (f) => path.relative(root, f).split(path.sep).join('/')
-  const exempt = new Map(exemptions.map((e) => [e.path, e.reason || '']))
+  const exempt = new Map(exemptions.map((e) => [e.path, e]))
   const routes = []
   const live = new Set()
+  const readOnlyViolations = []
+  const redundantExemptions = []
   for (const file of [...files].sort()) {
     if (path.basename(file) !== 'route.js' || !file.startsWith(apiDir + path.sep)) continue
     const verbs = exportedWriteVerbs(readFile(file))
     if (!verbs.length) continue
     const p = rel(file)
     live.add(p)
-    if (exempt.has(p)) { routes.push({ path: p, verbs, status: 'exempt', reason: exempt.get(p) }); continue }
+    if (exempt.has(p)) {
+      const e = exempt.get(p)
+      const readOnly = e.readOnly === true
+      if (readOnly && mentionsWriteCall(readFile(file))) readOnlyViolations.push(p)
+      // An unmarked exemption that the heuristic now covers is redundant (stale).
+      if (!readOnly && findAuditEvidence(file, { srcDir, files, readFile })) redundantExemptions.push(p)
+      routes.push({ path: p, verbs, status: 'exempt', reason: e.reason || '', readOnly })
+      continue
+    }
     const evidence = findAuditEvidence(file, { srcDir, files, readFile })
     routes.push(evidence
       ? { path: p, verbs, status: 'audited', evidence: rel(evidence.file), depth: evidence.depth }
@@ -189,7 +225,8 @@ export function classifyAuditCoverage({ root, exemptions = [], readFile = (f) =>
       auditedWithinOneHop: routes.filter((r) => r.status === 'audited' && r.depth <= 1).length,
       auditedAtTwoHops: routes.filter((r) => r.status === 'audited' && r.depth === 2).length,
     },
-    staleExemptions: exemptions.map((e) => e.path).filter((p) => !live.has(p)),
+    staleExemptions: [...exemptions.map((e) => e.path).filter((p) => !live.has(p)), ...redundantExemptions],
+    readOnlyViolations,
     reasonless: exemptions.filter((e) => !e.reason || e.reason.trim().length < 15).map((e) => e.path),
   }
 }
@@ -204,6 +241,7 @@ export function auditCoverageVerdict(result, baselineRoutes = []) {
     remaining: unaudited.filter((p) => known.has(p)),
     staleExemptions: result.staleExemptions,
     reasonless: result.reasonless,
+    readOnlyViolations: result.readOnlyViolations || [],
   }
 }
 
