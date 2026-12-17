@@ -3,7 +3,9 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   PASSWORD_MIN_LENGTH,
+  RESET_ERROR_NETWORK,
   RESET_ERROR_PASSWORD,
+  RESET_ERROR_RATE_LIMITED,
   RESET_ERROR_TOKEN,
   resetErrorMessage,
 } from '@/modules/identity/password-reset-copy'
@@ -31,6 +33,15 @@ describe('FR-104 reset copy keeps the route\'s single generic token failure', ()
   it('names the password rule, because that is the caller\'s own typing', () => {
     expect(resetErrorMessage({ error: 'PASSWORD_INVALID' })).toBe(RESET_ERROR_PASSWORD)
     expect(RESET_ERROR_PASSWORD).toContain(String(PASSWORD_MIN_LENGTH))
+  })
+
+  it('tells a throttled or unavailable caller so, instead of blaming the token', () => {
+    // The route meters by address before it reads the token, so these two
+    // answers carry no information about the token and must not be shown as
+    // "your token is invalid".
+    expect(resetErrorMessage({ success: false, error: 'PASSWORD_RESET_RATE_LIMITED', retryAfterSeconds: 30 })).toBe(RESET_ERROR_RATE_LIMITED)
+    expect(resetErrorMessage({ success: false, error: 'AUTH_UNAVAILABLE' })).toBe(RESET_ERROR_NETWORK)
+    expect(RESET_ERROR_RATE_LIMITED).not.toBe(RESET_ERROR_TOKEN)
   })
 
   it('collapses unknown, used and expired into one sentence', () => {

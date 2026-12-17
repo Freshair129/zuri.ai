@@ -46,8 +46,18 @@ export function requireSessionSecret(env = process.env) {
   return secret
 }
 
-export function hashPassword(password, salt = randomBytes(PASSWORD_SALT_BYTES).toString('hex')) {
+/**
+ * The cheap half of password acceptance: shape and length only, no key
+ * derivation. Callers that must refuse a bad password before spending scrypt on
+ * it (the public reset consumer) call this first; `hashPassword` repeats it so
+ * no caller can reach the derivation with an unacceptable password.
+ */
+export function assertPasswordAcceptable(password) {
   if (typeof password !== 'string' || password.length < PASSWORD_MIN_LENGTH) throw new Error('PASSWORD_INVALID')
+}
+
+export function hashPassword(password, salt = randomBytes(PASSWORD_SALT_BYTES).toString('hex')) {
+  assertPasswordAcceptable(password)
   const derivedKey = scryptSync(password, salt, PASSWORD_KEY_LENGTH).toString('hex')
   return `${PASSWORD_HASH_PREFIX}$${salt}$${derivedKey}`
 }
@@ -380,9 +390,15 @@ export async function resetPassword({ token, newPassword, db = prisma, now = Dat
     return { success: false, error: 'TOKEN_AND_PASSWORD_REQUIRED' }
   }
 
-  let passwordHash
+  // Cheap checks first, scrypt last. This route is public, so an unknown token
+  // must cost one indexed lookup and a SHA-256, never a key derivation.
+  //
+  // Order is deliberate: password shape is judged BEFORE the token lookup, and
+  // independently of it. PASSWORD_INVALID therefore says nothing about the
+  // token (a weak password gets it whether the token is real or not). Checking
+  // the token first would make PASSWORD_INVALID mean "your token was valid".
   try {
-    passwordHash = hashPassword(newPassword)
+    assertPasswordAcceptable(newPassword)
   } catch {
     return { success: false, error: 'PASSWORD_INVALID' }
   }
@@ -395,6 +411,10 @@ export async function resetPassword({ token, newPassword, db = prisma, now = Dat
   if (!record || record.usedAt || record.expiresAt <= nowDate) {
     return { success: false, error: 'INVALID_OR_EXPIRED_TOKEN' }
   }
+
+  // Derived only for a live token, and before the claim so the window between
+  // burning the token and committing the credential stays as short as before.
+  const passwordHash = hashPassword(newPassword)
 
   // The conditional UPDATE is the atomic single-use claim. Keep it outside the
   // interactive transaction so waiting contenders do not hold transaction

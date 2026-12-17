@@ -4,9 +4,11 @@
 //   retryAfterSeconds.
 // @req FR-094, FR-095, FR-296, FR-297 — durable passkey/password login buckets and
 //   the shared per-Person TOTP bucket.
-// @spec ADR-045, ADR-089 D4; ADR-058 (a table, not Redis); SEC-018, SEC-026
+// @req FR-104 — the per-address bucket in front of the public password-reset consumer.
+// @spec ADR-045, ADR-089 D4; ADR-058 (a table, not Redis); SEC-008, SEC-014, SEC-018, SEC-026
 // @tested tests/integration/credential-rate-limit.test.js, tests/integration/auth-rate-limit.test.js,
-//   tests/integration/passkey-login-rate-limit.test.js, tests/unit/identity/passkey-login-rate-limit.test.js
+//   tests/integration/passkey-login-rate-limit.test.js, tests/unit/identity/passkey-login-rate-limit.test.js,
+//   tests/integration/password-reset-rate-limit.test.js
 
 import { createHash } from 'node:crypto'
 import { isIP } from 'node:net'
@@ -30,6 +32,13 @@ export const AUTHENTICATION_RATE_LIMITS = Object.freeze({
   }),
   totpVerification: Object.freeze({
     person: Object.freeze({ limit: 5, windowSeconds: 15 * 60 }),
+  }),
+  // The public reset consumer has no identifier worth keying on (the token is
+  // the credential and must never become a bucket key), so the address is the
+  // only budget. Resets are rare and an operator may hand several to one office
+  // behind one NAT, hence a window wider than login's per-identifier budget.
+  passwordReset: Object.freeze({
+    address: Object.freeze({ limit: 20, windowSeconds: 15 * 60 }),
   }),
 })
 
@@ -103,6 +112,18 @@ export function passkeyLoginRateLimitKeys(identifier, headers, env = process.env
       ? `AUTH_RATE_LIMIT:PASSKEY_LOGIN:IDENTIFIER:${hashRateLimitKeyPart(normalizedIdentifier)}`
       : null,
   }
+}
+
+/**
+ * Address-only bucket for the public password-reset consumer. Requests with no
+ * usable trusted-hop address share one installation-wide `unknown` bucket (the
+ * signup convention) instead of skipping the limit: this route exists to be
+ * unauthenticated, so a missing address must not become an unmetered path.
+ * The token is deliberately never part of the key.
+ */
+export function passwordResetRateLimitKey(headers, env = process.env) {
+  const address = passwordLoginClientAddress(headers, env) || 'unknown'
+  return `AUTH_RATE_LIMIT:PASSWORD_RESET:ADDRESS:${hashRateLimitKeyPart(address)}`
 }
 
 export function totpVerificationRateLimitKey(personId) {
@@ -222,6 +243,24 @@ export async function consumePasskeyLoginRateLimits({ identifier, headers, db = 
         : 1
       throw limited(retry)
     }
+  }
+}
+
+/** Consume the per-address budget in front of the public password-reset consumer. */
+export async function consumePasswordResetRateLimits({ headers, db = prisma, now = () => new Date() } = {}) {
+  try {
+    await consumeRateLimit({
+      key: passwordResetRateLimitKey(headers),
+      ...AUTHENTICATION_RATE_LIMITS.passwordReset.address,
+      db,
+      now,
+    })
+  } catch (error) {
+    if (!isRateLimitError(error)) throw error
+    const retry = Number.isInteger(error.retryAfterSeconds) && error.retryAfterSeconds > 0
+      ? error.retryAfterSeconds
+      : 1
+    throw limited(retry)
   }
 }
 

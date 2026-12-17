@@ -636,6 +636,15 @@ function genericResponses(path, method) {
       503: json(zError, 'Session resolution unavailable.'),
     }
   }
+  // @req FR-104 — the public reset consumer: one generic 400, a per-address 429, and a
+  // fail-closed 503 when the limiter store is unavailable. No 401/403/404: the token is
+  // the credential and every refusal is the same 400.
+  if (path === '/api/auth/reset-password') return {
+    200: json(zRouteInventoryResponse, 'Password replaced, token burned and every active session revoked.'),
+    400: json(zError, 'TOKEN_AND_PASSWORD_REQUIRED, PASSWORD_INVALID, or INVALID_OR_EXPIRED_TOKEN (one generic answer for an unknown, used or expired token).'),
+    429: json(zError, 'PASSWORD_RESET_RATE_LIMITED, per client address, with retryAfterSeconds and a Retry-After header.'),
+    503: json(zError, 'AUTH_UNAVAILABLE: the rate-limit store could not be consulted; nothing was consumed.'),
+  }
   if (path === '/api/files/{id}/content') return { 200: { description: 'Authorized file content stream', content: { 'application/octet-stream': { schema: zBinaryResponse } } } }
   return {
     200: json(zRouteInventoryResponse, 'Route-specific success response; fields are intentionally not generalized here'),

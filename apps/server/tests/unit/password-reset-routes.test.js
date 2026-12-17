@@ -5,7 +5,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { makeViewer } from '../factories/viewer'
 
-const { mintPasswordReset, resetPassword, resolveRequestViewer } = vi.hoisted(() => ({
+const { consumePasswordResetRateLimits, mintPasswordReset, resetPassword, resolveRequestViewer } = vi.hoisted(() => ({
+  consumePasswordResetRateLimits: vi.fn(),
   mintPasswordReset: vi.fn(),
   resetPassword: vi.fn(),
   resolveRequestViewer: vi.fn(),
@@ -15,6 +16,10 @@ vi.mock('@/modules/identity/auth-service', async (importOriginal) => ({
   ...(await importOriginal()),
   mintPasswordReset,
   resetPassword,
+}))
+vi.mock('@/modules/identity/rate-limit', async (importOriginal) => ({
+  ...(await importOriginal()),
+  consumePasswordResetRateLimits,
 }))
 vi.mock('@/modules/identity/request-viewer', () => ({ resolveRequestViewer }))
 
@@ -31,6 +36,7 @@ const post = (handler, url, body) => handler(new Request(url, {
 
 beforeEach(() => {
   vi.clearAllMocks()
+  consumePasswordResetRateLimits.mockResolvedValue(undefined)
   resolveRequestViewer.mockResolvedValue(viewer)
 })
 
@@ -70,5 +76,38 @@ describe('POST /api/auth/reset-password', () => {
     const res = await post(CONSUME, 'http://local/api/auth/reset-password', { token: 'bad', newPassword: 'p'.repeat(10) })
     expect(res.status).toBe(400)
     await expect(res.json()).resolves.toEqual({ error: 'INVALID_OR_EXPIRED_TOKEN' })
+  })
+
+  it('meters the caller by request headers before any body parse or service call', async () => {
+    resetPassword.mockResolvedValue({ success: true })
+    const req = new Request('http://local/api/auth/reset-password', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-forwarded-for': '198.51.100.7' },
+      body: JSON.stringify({ token: 'secret-token', newPassword: 'p'.repeat(10) }),
+    })
+    await CONSUME(req)
+    const arg = consumePasswordResetRateLimits.mock.calls[0][0]
+    expect(arg.headers.get('x-forwarded-for')).toBe('198.51.100.7')
+    // The token is never part of what the limiter sees.
+    expect(JSON.stringify(Object.keys(arg))).not.toContain('token')
+  })
+
+  it('answers 429 PASSWORD_RESET_RATE_LIMITED with Retry-After and never reaches the service', async () => {
+    consumePasswordResetRateLimits.mockRejectedValue(Object.assign(new Error('CREDENTIAL_RATE_LIMITED'), {
+      status: 429, code: 'CREDENTIAL_RATE_LIMITED', retryAfterSeconds: 42,
+    }))
+    const res = await post(CONSUME, 'http://local/api/auth/reset-password', { token: 't', newPassword: 'p'.repeat(10) })
+    expect(res.status).toBe(429)
+    expect(res.headers.get('retry-after')).toBe('42')
+    await expect(res.json()).resolves.toEqual({ success: false, error: 'PASSWORD_RESET_RATE_LIMITED', retryAfterSeconds: 42 })
+    expect(resetPassword).not.toHaveBeenCalled()
+  })
+
+  it('fails closed with a bare 503 when the limiter store is unavailable', async () => {
+    consumePasswordResetRateLimits.mockRejectedValue(new Error('db down'))
+    const res = await post(CONSUME, 'http://local/api/auth/reset-password', { token: 't', newPassword: 'p'.repeat(10) })
+    expect(res.status).toBe(503)
+    await expect(res.json()).resolves.toEqual({ success: false, error: 'AUTH_UNAVAILABLE' })
+    expect(resetPassword).not.toHaveBeenCalled()
   })
 })
