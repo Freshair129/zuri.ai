@@ -56,6 +56,11 @@ async function existingTenantOwner(label = 'BP') {
     role: 'OWNER',
     actorId: person.id,
   })
+  // The owner also owns the Workspace (Portfolio) their Tenant sits under,
+  // which is what lets the self-service path place a second Tenant there.
+  await prisma.workspaceMembership.create({
+    data: { portfolioId: portfolio.id, personId: person.id, role: 'OWNER', status: 'ACTIVE' },
+  })
   const viewer = makeViewer({
     role: 'OWNER',
     visibleBusinessIds: [],
@@ -221,7 +226,8 @@ describe('FR-286 Standard Business provisioning', () => {
     const code = `BU-BP-RB-${key}`
     const captured = {}
     const db = {
-      portfolio: { findUnique: async () => null, findFirst: async () => null },
+      portfolio: { findUnique: async () => null, findFirst: async () => null, count: async () => 0 },
+      workspaceMembership: { findMany: async () => [] },
       tenant: prisma.tenant,
       business: prisma.business,
       workspace: prisma.workspace,
@@ -261,6 +267,7 @@ describe('FR-286 Standard Business provisioning', () => {
     await expect(createBusinessInGroup({ name: `Rollback ${key}`, code }, { viewer: target.viewer, db }))
       .rejects.toThrow('INJECTED_TEMPLATE_AUDIT_FAILURE')
     expect(await prisma.portfolio.findUnique({ where: { id: captured.portfolioId } })).toBeNull()
+    expect(await prisma.workspaceMembership.count({ where: { portfolioId: captured.portfolioId } })).toBe(0)
     expect(await prisma.tenant.findUnique({ where: { id: captured.tenantId } })).toBeNull()
     expect(await prisma.business.findUnique({ where: { id: captured.businessId } })).toBeNull()
     expect(await prisma.workspace.findUnique({ where: { id: captured.workspaceId } })).toBeNull()

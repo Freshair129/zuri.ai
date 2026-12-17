@@ -120,8 +120,9 @@ export default function WorkspaceHomePage() {
           entity: 'businessInGroup',
           data: {
             name: businessName.trim(),
-            // Always anchored to one of the caller's own Workspaces — never the
-            // server's "first portfolio" fallback, which could be someone else's.
+            // Always anchored to one of the caller's own Workspaces. The server
+            // refuses any other (FR-074): a founder places a Tenant only in a
+            // Workspace they own.
             portfolioId: businessWorkspace || ownedWorkspaces[0]?.portfolioId,
           },
         },

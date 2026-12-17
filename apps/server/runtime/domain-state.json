@@ -1770,7 +1770,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 84
+          "testCount": 85
         },
         {
           "id": "FR-079",
@@ -2015,7 +2015,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-291",
@@ -2709,7 +2709,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 31
+          "testCount": 32
         },
         {
           "id": "FR-196",
@@ -3437,16 +3437,16 @@
           "title": "Project Team (/projects/{id}/team) lists Memberships in the project’s business scope, adds/removes business-scoped members, changes…",
           "declared": "done",
           "status": "verified",
-          "codeCount": 1,
-          "testCount": 5
+          "codeCount": 2,
+          "testCount": 6
         },
         {
           "id": "FR-038",
           "title": "My Profile (/profile) shows the resolved local account, language preference, LINE-link state, and local session",
           "declared": "done",
           "status": "verified",
-          "codeCount": 4,
-          "testCount": 20
+          "codeCount": 5,
+          "testCount": 22
         },
         {
           "id": "FR-044",
@@ -3494,7 +3494,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 14,
-          "testCount": 21
+          "testCount": 22
         },
         {
           "id": "FR-067",
@@ -3502,15 +3502,15 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 12,
-          "testCount": 24
+          "testCount": 25
         },
         {
           "id": "FR-074",
           "title": "Scope-creation authorization",
           "declared": "done",
           "status": "verified",
-          "codeCount": 3,
-          "testCount": 21
+          "codeCount": 4,
+          "testCount": 28
         },
         {
           "id": "FR-075",
@@ -3518,7 +3518,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 48
+          "testCount": 49
         },
         {
           "id": "FR-076",
@@ -3597,8 +3597,8 @@
           "title": "Owner-assisted password reset",
           "declared": "done",
           "status": "verified",
-          "codeCount": 4,
-          "testCount": 11
+          "codeCount": 5,
+          "testCount": 12
         },
         {
           "id": "FR-105",
@@ -3745,7 +3745,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 44
+          "testCount": 47
         },
         {
           "id": "FR-192",
@@ -3769,7 +3769,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-196",
@@ -3809,7 +3809,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 12
+          "testCount": 13
         },
         {
           "id": "FR-224",
@@ -4873,7 +4873,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 84
+          "testCount": 85
         },
         {
           "id": "FR-154",
@@ -6042,7 +6042,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 24
+          "testCount": 25
         },
         {
           "id": "FR-079",
@@ -7077,7 +7077,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 48
+          "testCount": 49
         },
         {
           "id": "FR-095",
@@ -7579,7 +7579,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 18
+          "testCount": 19
         },
         {
           "id": "FR-002",
@@ -7723,7 +7723,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 19
+          "testCount": 20
         },
         {
           "id": "FR-021",
@@ -7795,7 +7795,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 5
+          "testCount": 6
         },
         {
           "id": "FR-037",
@@ -7810,8 +7810,8 @@
           "title": "My Profile (/profile) shows the resolved local account, language preference, LINE-link state, and local session",
           "declared": "done",
           "status": "verified",
-          "codeCount": 7,
-          "testCount": 20
+          "codeCount": 8,
+          "testCount": 22
         },
         {
           "id": "FR-039",
@@ -7963,7 +7963,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 24
+          "testCount": 25
         },
         {
           "id": "FR-068",
@@ -8003,7 +8003,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 31,
-          "testCount": 84
+          "testCount": 85
         },
         {
           "id": "FR-073",
@@ -8018,8 +8018,8 @@
           "title": "Scope-creation authorization",
           "declared": "done",
           "status": "verified",
-          "codeCount": 3,
-          "testCount": 21
+          "codeCount": 4,
+          "testCount": 28
         },
         {
           "id": "FR-075",
@@ -8027,7 +8027,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 48
+          "testCount": 49
         },
         {
           "id": "FR-077",
@@ -8342,7 +8342,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 11
+          "testCount": 12
         },
         {
           "id": "FR-105",
@@ -8773,7 +8773,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 44
+          "testCount": 47
         },
         {
           "id": "FR-193",
@@ -8789,7 +8789,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 31
+          "testCount": 32
         },
         {
           "id": "FR-195",
@@ -8797,7 +8797,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-197",
@@ -9351,7 +9351,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-286",
@@ -9359,7 +9359,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 27
+          "testCount": 28
         },
         {
           "id": "FR-289",
@@ -13958,7 +13958,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 44
+          "testCount": 47
         },
         {
           "id": "FR-192",
@@ -13997,7 +13997,9 @@
         "apps/server/tests/integration/crm-customer-erasure.test.js",
         "apps/server/tests/integration/domain-visibility-server.test.js",
         "apps/server/tests/integration/fr001-scope-crud.test.js",
+        "apps/server/tests/integration/fr038-business-membership-add.test.js",
         "apps/server/tests/integration/fr072-workspace-mutation-authorization.test.js",
+        "apps/server/tests/integration/fr074-portfolio-placement.test.js",
         "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
         "apps/server/tests/integration/fr191-access-grant-lifecycle.test.js",
         "apps/server/tests/integration/fr193-remove-controls.test.js",
@@ -14017,6 +14019,7 @@
         "apps/server/tests/integration/project-feature-read-routes.test.js",
         "apps/server/tests/integration/scope-and-isolation.test.js",
         "apps/server/tests/integration/server-line-jobs.test.js",
+        "apps/server/tests/integration/tenant-relationship-boundary.test.js",
         "apps/server/tests/integration/workspace-onboarding-flow.test.js",
         "apps/server/tests/integration/xlsx-intake.test.js",
         "apps/server/tests/unit/auth-service.test.js",
@@ -14079,7 +14082,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 31
+          "testCount": 32
         }
       ],
       "evidence": [
@@ -14108,6 +14111,7 @@
         "apps/server/tests/integration/domain-visibility-server.test.js",
         "apps/server/tests/integration/fr001-scope-crud.test.js",
         "apps/server/tests/integration/fr072-workspace-mutation-authorization.test.js",
+        "apps/server/tests/integration/fr074-portfolio-placement.test.js",
         "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
         "apps/server/tests/integration/fr075-restore-authorization.test.js",
         "apps/server/tests/integration/fr097-line-channel-onboarding.test.js",
@@ -14175,7 +14179,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-196",
@@ -14199,7 +14203,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 5,
-          "testCount": 12
+          "testCount": 13
         }
       ],
       "evidence": [
@@ -14235,6 +14239,7 @@
         "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
         "apps/server/tests/integration/backup.test.js",
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
+        "apps/server/tests/integration/fr074-portfolio-placement.test.js",
         "apps/server/tests/integration/fr075-restore-authorization.test.js",
         "apps/server/tests/integration/fr163-payment.test.js",
         "apps/server/tests/integration/fr165-goods-receipt.test.js",
@@ -16053,7 +16058,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 7,
-          "testCount": 18
+          "testCount": 19
         }
       ],
       "evidence": [
@@ -16070,6 +16075,7 @@
         "apps/server/tests/integration/fr001-scope-crud.test.js",
         "apps/server/tests/integration/fr072-project-service-authorization.test.js",
         "apps/server/tests/integration/fr072-workspace-mutation-authorization.test.js",
+        "apps/server/tests/integration/fr074-portfolio-placement.test.js",
         "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/phase-b-recovery.test.js",
@@ -16944,7 +16950,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 19
+          "testCount": 20
         }
       ],
       "evidence": [
@@ -16962,6 +16968,7 @@
         "apps/server/tests/integration/adaptive-shell.test.js",
         "apps/server/tests/integration/fr001-scope-crud.test.js",
         "apps/server/tests/integration/fr072-workspace-mutation-authorization.test.js",
+        "apps/server/tests/integration/fr074-portfolio-placement.test.js",
         "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
         "apps/server/tests/integration/fr169-business-capability.test.js",
         "apps/server/tests/integration/plan-delta.test.js",
@@ -17695,16 +17702,18 @@
           "title": "Project Team (/projects/{id}/team) lists Memberships in the project’s business scope, adds/removes business-scoped members, changes…",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 4,
-          "testCount": 5
+          "codeCount": 5,
+          "testCount": 6
         }
       ],
       "evidence": [
         "apps/server/src/app/(pm)/projects/[projectId]/team/page.jsx",
         "apps/server/src/app/api/projects/[id]/team/route.js",
+        "apps/server/src/modules/identity/tenant-relationship.js",
         "apps/server/src/modules/identity/viewer-authority.js",
         "apps/server/src/modules/project-manager/application/project-team-service.js",
         "apps/server/tests/integration/fr193-remove-controls.test.js",
+        "apps/server/tests/integration/tenant-relationship-boundary.test.js",
         "apps/server/tests/unit/fr036-team-authorization.test.js",
         "apps/server/tests/unit/fr089-br018-team-grants-nothing.test.js",
         "apps/server/tests/unit/project-team-service.test.js",
@@ -17735,8 +17744,8 @@
           "title": "My Profile (/profile) shows the resolved local account, language preference, LINE-link state, and local session",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 12,
-          "testCount": 20
+          "codeCount": 14,
+          "testCount": 22
         }
       ],
       "evidence": [
@@ -17750,13 +17759,16 @@
         "apps/server/src/modules/identity/platform-users-view.js",
         "apps/server/src/modules/identity/profile-permission-service.js",
         "apps/server/src/modules/identity/resolve-viewer.js",
+        "apps/server/src/modules/identity/tenant-relationship.js",
         "apps/server/src/modules/identity/viewer-authority.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
+        "apps/server/src/modules/project-manager/application/project-team-service.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/integration/fr038-business-membership-add.test.js",
         "apps/server/tests/integration/fr072-file-asset-authorization.test.js",
         "apps/server/tests/integration/fr193-remove-controls.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/integration/tenant-relationship-boundary.test.js",
         "apps/server/tests/integration/workspace-onboarding-flow.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
         "apps/server/tests/unit/entry-page-titles.test.js",
@@ -17770,6 +17782,7 @@
         "apps/server/tests/unit/platform-users-page-render.test.js",
         "apps/server/tests/unit/platform-users-view.test.js",
         "apps/server/tests/unit/profile-permission-service.test.js",
+        "apps/server/tests/unit/project-team-service.test.js",
         "apps/server/tests/unit/viewer-authority.test.js",
         "apps/server/tests/unit/viewer-gate.test.js"
       ]
@@ -19146,7 +19159,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 16,
-          "testCount": 21
+          "testCount": 22
         }
       ],
       "evidence": [
@@ -19170,6 +19183,7 @@
         "apps/server/tests/e2e/fr046-entry-contract.spec.js",
         "apps/server/tests/e2e/fr066-waiting-room.spec.js",
         "apps/server/tests/e2e/fr120-signup.spec.js",
+        "apps/server/tests/integration/fr074-portfolio-placement.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/workspace-onboarding-flow.test.js",
         "apps/server/tests/unit/api-reference-contracts.test.js",
@@ -19215,7 +19229,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 24
+          "testCount": 25
         }
       ],
       "evidence": [
@@ -19237,6 +19251,7 @@
         "apps/server/tests/e2e/entry-demo-polish.spec.js",
         "apps/server/tests/integration/backup.test.js",
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
+        "apps/server/tests/integration/fr074-portfolio-placement.test.js",
         "apps/server/tests/integration/fr075-restore-authorization.test.js",
         "apps/server/tests/integration/fr195-access-invite.test.js",
         "apps/server/tests/integration/line-non-text-admission.test.js",
@@ -19367,7 +19382,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 33,
-          "testCount": 84
+          "testCount": 85
         }
       ],
       "evidence": [
@@ -19429,6 +19444,7 @@
         "apps/server/tests/integration/fr072-work-service-authorization.test.js",
         "apps/server/tests/integration/fr072-workspace-mutation-authorization.test.js",
         "apps/server/tests/integration/fr073-repository-scope.test.js",
+        "apps/server/tests/integration/fr074-portfolio-placement.test.js",
         "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
         "apps/server/tests/integration/fr089-team-scope.test.js",
         "apps/server/tests/integration/fr146-line-oa-account.test.js",
@@ -19565,18 +19581,21 @@
           "title": "Scope-creation authorization",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 6,
-          "testCount": 21
+          "codeCount": 8,
+          "testCount": 28
         }
       ],
       "evidence": [
+        "apps/server/src/app/(pm)/settings/page.jsx",
         "apps/server/src/app/api/scope/route.js",
         "apps/server/src/modules/identity/entry-read-model.js",
         "apps/server/src/modules/identity/resolve-viewer.js",
         "apps/server/src/modules/identity/viewer-authority.js",
+        "apps/server/src/modules/identity/workspace-membership-service.js",
         "apps/server/src/modules/project-manager/application/business-provisioning-service.js",
         "apps/server/src/modules/project-manager/application/scope-service.js",
         "apps/server/tests/e2e/compact-core.spec.js",
+        "apps/server/tests/e2e/smoke.spec.js",
         "apps/server/tests/e2e/task14-business-two-isolation.spec.js",
         "apps/server/tests/integration/adaptive-shell.test.js",
         "apps/server/tests/integration/business-provisioning-template.test.js",
@@ -19584,19 +19603,25 @@
         "apps/server/tests/integration/fr001-scope-crud.test.js",
         "apps/server/tests/integration/fr046-entry-contract.test.js",
         "apps/server/tests/integration/fr072-workspace-mutation-authorization.test.js",
+        "apps/server/tests/integration/fr074-portfolio-placement.test.js",
         "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
         "apps/server/tests/integration/fr106-api-access-key-listing.test.js",
+        "apps/server/tests/integration/fr169-business-capability.test.js",
         "apps/server/tests/integration/fr193-remove-controls.test.js",
         "apps/server/tests/integration/scope-and-isolation.test.js",
+        "apps/server/tests/integration/workspace-collaboration-roster.test.js",
         "apps/server/tests/integration/workspace-onboarding-flow.test.js",
         "apps/server/tests/unit/api-access-auth.test.js",
         "apps/server/tests/unit/authorization-seam-routes.test.js",
+        "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/fr046-entry-read-model.test.js",
         "apps/server/tests/unit/fr061-per-business-domain-visibility.test.js",
         "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+        "apps/server/tests/unit/platform-control-guard.test.js",
         "apps/server/tests/unit/platform-users-view.test.js",
         "apps/server/tests/unit/viewer-authority.test.js",
-        "apps/server/tests/unit/viewer-gate.test.js"
+        "apps/server/tests/unit/viewer-gate.test.js",
+        "apps/server/tests/unit/workspace-invite-service.test.js"
       ]
     },
     {
@@ -19625,7 +19650,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 12,
-          "testCount": 48
+          "testCount": 49
         }
       ],
       "evidence": [
@@ -19650,6 +19675,7 @@
         "apps/server/tests/integration/fr072-file-asset-authorization.test.js",
         "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
         "apps/server/tests/integration/fr072-workspace-mutation-authorization.test.js",
+        "apps/server/tests/integration/fr074-portfolio-placement.test.js",
         "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
         "apps/server/tests/integration/fr075-restore-authorization.test.js",
         "apps/server/tests/integration/fr169-business-capability.test.js",
@@ -20126,8 +20152,8 @@
           "title": "Owner-assisted password reset",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 7,
-          "testCount": 11
+          "codeCount": 8,
+          "testCount": 12
         }
       ],
       "evidence": [
@@ -20138,9 +20164,11 @@
         "apps/server/src/components/forms/PasswordField.jsx",
         "apps/server/src/modules/identity/auth-service.js",
         "apps/server/src/modules/identity/password-reset-copy.js",
+        "apps/server/src/modules/identity/tenant-relationship.js",
         "apps/server/tests/e2e/entry-demo-polish.spec.js",
         "apps/server/tests/e2e/fr104-password-reset-redemption.spec.js",
         "apps/server/tests/integration/password-reset-flow.test.js",
+        "apps/server/tests/integration/tenant-relationship-boundary.test.js",
         "apps/server/tests/unit/auth-service.test.js",
         "apps/server/tests/unit/entry-page-titles.test.js",
         "apps/server/tests/unit/entry-surfaces.test.js",
@@ -22507,7 +22535,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 6,
-          "testCount": 23
+          "testCount": 24
         }
       ],
       "evidence": [
@@ -22525,6 +22553,7 @@
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
         "apps/server/tests/integration/fr001-scope-crud.test.js",
         "apps/server/tests/integration/fr072-workspace-mutation-authorization.test.js",
+        "apps/server/tests/integration/fr074-portfolio-placement.test.js",
         "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
         "apps/server/tests/integration/fr075-restore-authorization.test.js",
         "apps/server/tests/integration/line-non-text-admission.test.js",
@@ -22566,7 +22595,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 4,
-          "testCount": 27
+          "testCount": 28
         }
       ],
       "evidence": [
@@ -22581,6 +22610,7 @@
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
         "apps/server/tests/integration/fr001-scope-crud.test.js",
         "apps/server/tests/integration/fr072-workspace-mutation-authorization.test.js",
+        "apps/server/tests/integration/fr074-portfolio-placement.test.js",
         "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
         "apps/server/tests/integration/fr075-restore-authorization.test.js",
         "apps/server/tests/integration/fr269-business-kpi-mutation.test.js",

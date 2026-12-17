@@ -53,3 +53,27 @@ Three deliberate limits, each of which could have been relaxed and should not be
 The new column is an additive schema change. Like FR-037, the project has no
 Prisma migration baseline, so an additive SQL artifact accompanies the existing
 `db:push` local workflow and the generated Postgres schema is kept equivalent.
+
+## Revision 2026-12-17 — the Person must already be related to the Tenant
+
+The 2026-09-02 section was written for one organisation in which every account
+was a colleague. With public signup (FR-120) the installation holds unrelated
+Tenants, so "an existing Person" is no longer enough: the lookup behind
+`POST /api/platform/users/memberships` now matches only a Person who already
+has a relationship with the Business's Tenant —
+
+- an ACTIVE `WorkspaceMembership` in that Tenant's Portfolio (they accepted an
+  FR-067 invitation into the Workspace, or own it), or
+- an ACTIVE, unexpired `Membership` anywhere in the same Tenant.
+
+A registered Person with neither is answered exactly as an identifier that
+matches nobody (`404 PERSON_NOT_FOUND`, same body), from the same query, so the
+form neither attaches a stranger without their consent nor confirms that an
+account exists. A Person already on this Business's roster in any status still
+answers `409`; the roster already shows that row to the caller. Limits 1–3
+above are unchanged, and so is the order: authority over the Business is
+decided before any Person is looked up.
+
+The working flow is therefore: the owner mints a Workspace invitation, the
+colleague signs up and accepts it, and the owner attaches them by email or code.
+Recorded in [the change request](../../../change-requests/identity/tenant-relationship-boundary-20261217.md).

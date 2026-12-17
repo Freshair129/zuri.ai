@@ -117,6 +117,14 @@ describe('the legitimate owner is unaffected', () => {
     })
     const owner = await resolveViewer({ principalId: boss.id, db: prisma })
     expect(owner.ownedBusinessIds).toContain(w.target.id)
+    // The person being added already belongs with this Tenant — here through
+    // the Workspace (Portfolio) they were invited into. A Person with no such
+    // standing is refused as if absent
+    // (tests/integration/tenant-relationship-boundary.test.js).
+    const { portfolioId } = await prisma.tenant.findUnique({ where: { id: w.tenantId }, select: { portfolioId: true } })
+    await prisma.workspaceMembership.create({
+      data: { portfolioId, personId: w.victim.id, role: 'MEMBER', status: 'ACTIVE' },
+    })
 
     // @req FR-191 — `role` is gone from this screen's input (ADR-077 D8). It
     // could previously pass OWNER straight through `zMembershipRole` into

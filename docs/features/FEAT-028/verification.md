@@ -85,6 +85,7 @@ status: generated
 - [apps/server/tests/integration/crm-conversation-analysis.test.js](../../../apps/server/tests/integration/crm-conversation-analysis.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr001-scope-crud.test.js](../../../apps/server/tests/integration/fr001-scope-crud.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr072-workspace-mutation-authorization.test.js](../../../apps/server/tests/integration/fr072-workspace-mutation-authorization.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/integration/fr074-portfolio-placement.test.js](../../../apps/server/tests/integration/fr074-portfolio-placement.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr074-scope-creation-authorization.test.js](../../../apps/server/tests/integration/fr074-scope-creation-authorization.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr075-restore-authorization.test.js](../../../apps/server/tests/integration/fr075-restore-authorization.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr097-line-channel-onboarding.test.js](../../../apps/server/tests/integration/fr097-line-channel-onboarding.test.js) — `verifies` (`transitive`)

@@ -6,6 +6,7 @@ import prisma from '@/lib/db'
 import { createBusinessInGroup } from '@/modules/project-manager/application/scope-service'
 import { exportSnapshot, importSnapshot, previewImport, previewSnapshot } from '@/modules/project-manager/application/backup-service'
 import { makeOperatorViewer, makeViewer } from '../factories/viewer'
+import { ownWorkspace } from '../factories/scope'
 
 const markerFields = ['provisioningTemplateId', 'provisioningTemplateVersion', 'provisioningTemplateDigest', 'provisioningSnapshotJson']
 const previewUse = () => prisma.auditEvent.count({ where: {
@@ -15,6 +16,8 @@ const previewUse = () => prisma.auditEvent.count({ where: {
 async function provision() {
   const key = randomUUID().replaceAll('-', '').slice(0, 12)
   const actor = await prisma.person.create({ data: { code: `PB-${key}`, displayName: `Backup ${key}` } })
+  // Each founder provisions inside a Workspace of their own.
+  await ownWorkspace(actor.id)
   return createBusinessInGroup({ name: `Business ${key}`, code: `BB-${key}` }, {
     viewer: makeViewer({ principal: actor }),
   })

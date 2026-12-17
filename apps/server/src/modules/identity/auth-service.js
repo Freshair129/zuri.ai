@@ -1,6 +1,7 @@
 import { createHash, createHmac, randomBytes, randomUUID, scryptSync, timingSafeEqual } from 'node:crypto'
 import prisma from '@/lib/db'
 import { isInstallationOperator } from './viewer-authority'
+import { ownerMayResetPerson } from './tenant-relationship'
 import { STEP_UP_WINDOW_SECONDS } from './session-assurance'
 import { recordAudit } from '@/modules/project-manager/application/audit'
 
@@ -16,7 +17,7 @@ import { recordAudit } from '@/modules/project-manager/application/audit'
 // @tested tests/unit/auth-service.test.js, tests/unit/iam-session.test.js, tests/unit/fr046-auth-route.test.js,
 //   tests/unit/session-idle-timeout.test.js, tests/integration/session-idle-multi-instance.test.js
 // @tested tests/unit/password-reset-service.test.js, tests/integration/password-reset-flow.test.js,
-//   tests/integration/passkey-lifecycle.test.js
+//   tests/integration/passkey-lifecycle.test.js, tests/integration/tenant-relationship-boundary.test.js
 // @spec SEC-014
 
 export const AUTH_SESSION_COOKIE = 'zuri_session'
@@ -321,11 +322,18 @@ function failure(status, message) {
 /**
  * Mint a single-use, expiring reset token for one Person.
  *
- * Authority mirrors FR-038's membership administration: the installation
- * operator, or an owner of a Business where the target holds a Membership.
+ * Authority: the installation operator, or an owner of a Business where the
+ * target holds an ACTIVE Membership — and, for that owner, only when the
+ * target's whole standing lies inside the scope the owner governs
+ * (`ownerMayResetPerson`): no platform grant, nothing in another Tenant, and
+ * no ownership the caller does not share. A reset hands over the account, so
+ * governing one of its Memberships is not authority over the rest of it.
  * `viewer.role === 'OWNER'` alone is never enough — it is the global label
  * (resolve-viewer.js), and an OWNER-of-somewhere-else must not reset the
  * password of a person they have no authority over.
+ *
+ * Every owner refusal is the same 403 with the same message, whichever
+ * condition failed, so it discloses nothing about where else the target stands.
  *
  * The raw token is returned exactly once, to this authenticated caller, for
  * out-of-band handover. It is not persisted, logged, or ever shown again.
@@ -339,13 +347,8 @@ export async function mintPasswordReset({ targetPersonId, viewer, db = prisma, n
   })
   if (!target) throw failure(404, 'PERSON_NOT_FOUND')
 
-  if (!isInstallationOperator(viewer)) {
-    const owned = Array.isArray(viewer?.ownedBusinessIds) ? viewer.ownedBusinessIds : []
-    const governs = owned.length > 0 && await db.membership.findFirst({
-      where: { personId: target.id, businessId: { in: owned } },
-      select: { id: true },
-    })
-    if (!governs) throw failure(403, 'Minting a password reset requires owner authority over a Business this person belongs to')
+  if (!isInstallationOperator(viewer) && !(await ownerMayResetPerson(viewer, target.id, { db, now }))) {
+    throw failure(403, 'Minting a password reset requires owner authority over a Business this person belongs to')
   }
 
   const raw = randomBytes(32).toString('hex')

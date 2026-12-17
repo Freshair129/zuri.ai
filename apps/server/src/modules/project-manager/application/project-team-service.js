@@ -1,12 +1,14 @@
 // @req FR-036 — project-context membership list, business-scoped mutations, and assignee load.
 // @spec SDD-015, BR-001, SEC-003, docs/features/FR-036-project-team.md
 // @tested tests/unit/project-team-service.test.js
+// @tested tests/integration/tenant-relationship-boundary.test.js
 import prisma from '@/lib/db'
 import { z } from 'zod'
 import { zMembershipRole } from '@/lib/validation/enums'
 import { ownsBusiness, seesBusiness } from '@/modules/identity/viewer-authority'
 import { revokeMembership } from '@/modules/identity/membership-lifecycle-service'
 import { grantBusinessMembership } from '@/modules/identity/membership-grant-service'
+import { findPersonRelatedToTenant } from '@/modules/identity/tenant-relationship'
 import { recordAudit } from './audit'
 
 // @req FR-036 — team mutations are authorized per Business.
@@ -120,7 +122,19 @@ export async function addProjectTeamMember(projectId, input, { db = prisma, view
   const workspace = await projectWorkspace(db, projectId)
   if (!workspace.businessId) throw new Error('Group project team memberships are read-only')
   assertTeamWritable(workspace.businessId, viewer)
-  const person = await db.person.findUnique({ where: { id: personId } })
+  // @req FR-036 — the same rule the permissions surface applies (FR-038): the
+  // Person must already be related to this Tenant. A Person id from another
+  // Tenant answers exactly as one that does not exist, so this screen can
+  // neither bind a stranger nor confirm that an id is registered. The picker
+  // only ever offers people who already hold a Membership in the Tenant.
+  const person = await findPersonRelatedToTenant({
+    match: { id: personId },
+    tenantId: workspace.tenantId,
+    // Someone already on this Business keeps the "already in this project
+    // scope" answer below, whatever the status of that row.
+    rosterBusinessId: workspace.businessId,
+    db,
+  })
   if (!person) throw new Error('Person not found')
   const existing = await db.membership.findFirst({ where: { personId, ...membershipScopeForWorkspace(workspace) } })
   if (existing) throw new Error('Person is already in this project scope')

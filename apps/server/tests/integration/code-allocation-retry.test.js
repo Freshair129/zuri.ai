@@ -8,7 +8,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { randomUUID } from 'node:crypto'
 import prisma from '@/lib/db'
 import { humanCode } from '@/lib/ids'
-import { createPortfolio, createTenant, createBusiness, createWorkspace } from '../factories/scope'
+import { createPortfolio, createTenant, createBusiness, createWorkspace, ownWorkspace } from '../factories/scope'
 import { makeViewer } from '../factories/viewer'
 import { staleCodeReads } from '../factories/stale-code-reads'
 import { createSupplier } from '@/modules/procurement/application/supplier-service'
@@ -401,6 +401,7 @@ describe('human-code allocation retries', () => {
       visibleBusinessIds: [],
       ownedBusinessIds: [],
     })
+    await ownWorkspace(founderPerson.id, { portfolioId: portfolio.id })
     const stale = staleCodeReads(prisma, { reads: { tenant: ['findUnique'] } })
 
     const result = await createBusinessInGroup({ name, code: 'BUS-C9-GROUP-RETRY' }, { viewer, db: stale })
@@ -421,6 +422,7 @@ describe('human-code allocation retries', () => {
       ownedBusinessIds: [],
     })
     const input = { name: 'First Explicit Group C9', code: 'BUS-C9-GROUP-DUP' }
+    await ownWorkspace(founderPerson.id, { portfolioId: portfolio.id })
     await createBusinessInGroup(input, { viewer })
     const countingDb = staleCodeReads(prisma)
 

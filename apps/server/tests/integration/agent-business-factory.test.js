@@ -316,7 +316,8 @@ describe('FR-285 Business agent factory persistence', () => {
     const db = {
       // Force the empty-installation branch while all writes still use the
       // real isolated database and interactive transaction below.
-      portfolio: { findUnique: async () => null, findFirst: async () => null },
+      portfolio: { findUnique: async () => null, findFirst: async () => null, count: async () => 0 },
+      workspaceMembership: { findMany: async () => [] },
       tenant: prisma.tenant,
       business: prisma.business,
       workspace: prisma.workspace,
@@ -360,6 +361,7 @@ describe('FR-285 Business agent factory persistence', () => {
     })).rejects.toThrow(`INJECTED_CONFIG_${failurePoint === 'config' ? 'WRITE' : 'AUDIT'}_FAILURE`)
 
     expect(await prisma.portfolio.count({ where: { id: captured.portfolioId } })).toBe(0)
+    expect(await prisma.workspaceMembership.count({ where: { portfolioId: captured.portfolioId } })).toBe(0)
     expect(await prisma.tenant.count({ where: { id: captured.tenantId } })).toBe(0)
     expect(await prisma.business.count({ where: { id: captured.businessId } })).toBe(0)
     expect(await prisma.workspace.count({ where: { businessId: captured.businessId } })).toBe(0)

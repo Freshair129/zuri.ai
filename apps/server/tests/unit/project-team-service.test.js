@@ -25,7 +25,9 @@ describe('project team service', () => {
     const auditEvent = { create: vi.fn().mockResolvedValue({}) }
     const db = {
       project: { findUnique: vi.fn().mockResolvedValue({ deletedAt: null, workspace: { id: 'workspace-a', tenantId: 'tenant-a', businessId: 'business-a' } }) },
-      person: { findUnique: vi.fn().mockResolvedValue({ id: 'person-a' }) },
+      // The Person is looked up together with their standing in the Tenant.
+      tenant: { findUnique: vi.fn().mockResolvedValue({ portfolioId: 'portfolio-a' }) },
+      person: { findFirst: vi.fn().mockResolvedValue({ id: 'person-a' }) },
       membership: {
         findFirst: vi.fn().mockResolvedValue(null),
         create: vi.fn().mockResolvedValue({ id: 'membership-a', person: { id: 'person-a', displayName: 'A' } }),
@@ -37,5 +39,22 @@ describe('project team service', () => {
       data: expect.objectContaining({ tenantId: 'tenant-a', businessId: 'business-a', role: 'MEMBER' }),
     }))
     expect(auditEvent.create).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ action: 'TEAM_MEMBER_ADDED' }) }))
+  })
+
+  it('refuses a Person with no standing in the Tenant exactly as an unknown one, and writes nothing', async () => {
+    const db = {
+      project: { findUnique: vi.fn().mockResolvedValue({ deletedAt: null, workspace: { id: 'workspace-a', tenantId: 'tenant-a', businessId: 'business-a' } }) },
+      tenant: { findUnique: vi.fn().mockResolvedValue({ portfolioId: 'portfolio-a' }) },
+      // The relationship-scoped lookup returns nothing for both cases.
+      person: { findFirst: vi.fn().mockResolvedValue(null) },
+      membership: { findFirst: vi.fn(), create: vi.fn() },
+      auditEvent: { create: vi.fn() },
+    }
+    await expect(addProjectTeamMember('project-a', { personId: 'person-elsewhere' }, { db, viewer: owner }))
+      .rejects.toThrow('Person not found')
+    expect(db.person.findFirst).toHaveBeenCalledWith(expect.objectContaining({
+      where: expect.objectContaining({ AND: expect.arrayContaining([{ id: 'person-elsewhere' }]) }),
+    }))
+    expect(db.membership.create).not.toHaveBeenCalled()
   })
 })

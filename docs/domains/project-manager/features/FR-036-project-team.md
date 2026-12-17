@@ -23,3 +23,12 @@ may mutate only memberships attached to that exact business. Tenant-wide
 memberships, including every Group-workspace team, are read-only here so a
 project action cannot silently revoke an entitlement with wider scope. Every
 permitted mutation records an immutable audit event.
+
+## Revision 2026-12-17 — adding a member requires a relationship with the Tenant
+
+Adding a Person to a business Team creates a Membership, so it follows the same
+rule as FR-038's attach form: the Person must already hold an ACTIVE Workspace
+membership in the Tenant's Portfolio or an ACTIVE Membership in the same Tenant
+(or already be on this Business's roster). A Person id with no such relationship
+answers exactly as an unknown id. Recorded in
+[the change request](../../../change-requests/identity/tenant-relationship-boundary-20261217.md).
