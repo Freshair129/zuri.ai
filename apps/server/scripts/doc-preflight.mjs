@@ -1969,8 +1969,12 @@ const STATE_BASELINE = path.join(SPEC_PACK, '.unreachable-state-baseline.json')
       'Write one line saying why the route needs no audit event')
   }
   if (verdict.staleExemptions.length) {
-    add('critical', 'audit-coverage', `${verdict.staleExemptions.length} audit-coverage exemption(s) name no write route`, verdict.staleExemptions.join(', '), [EXEMPT],
-      'Remove them so the exemption list keeps meaning what it says')
+    add('critical', 'audit-coverage', `${verdict.staleExemptions.length} audit-coverage exemption(s) name no write route or are now detected as audited`, verdict.staleExemptions.join(', '), [EXEMPT],
+      'Remove them so the exemption list keeps meaning what it says (a read-only route that only passes by an unrelated import should be marked "readOnly": true instead)')
+  }
+  if (verdict.readOnlyViolations.length) {
+    add('critical', 'audit-coverage', `${verdict.readOnlyViolations.length} readOnly exemption(s) contain a write call in the route file`, verdict.readOnlyViolations.join(', '), [EXEMPT],
+      'A route that writes must be audited, not marked readOnly: drop the marker and audit it in its service')
   }
   if (verdict.repaid.length) {
     add('critical', 'audit-coverage', `${verdict.repaid.length} baseline route(s) are now audited, exempt or gone`, verdict.repaid.join(', '), [BASE],
