@@ -3628,8 +3628,8 @@
           "title": "Owner-assisted password reset",
           "declared": "done",
           "status": "verified",
-          "codeCount": 5,
-          "testCount": 12
+          "codeCount": 6,
+          "testCount": 16
         },
         {
           "id": "FR-105",
@@ -8386,8 +8386,8 @@
           "title": "Owner-assisted password reset",
           "declared": "done",
           "status": "verified",
-          "codeCount": 1,
-          "testCount": 12
+          "codeCount": 2,
+          "testCount": 16
         },
         {
           "id": "FR-105",
@@ -20273,8 +20273,8 @@
           "title": "Owner-assisted password reset",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 8,
-          "testCount": 12
+          "codeCount": 10,
+          "testCount": 16
         }
       ],
       "evidence": [
@@ -20285,10 +20285,16 @@
         "apps/server/src/components/forms/PasswordField.jsx",
         "apps/server/src/modules/identity/auth-service.js",
         "apps/server/src/modules/identity/password-reset-copy.js",
+        "apps/server/src/modules/identity/rate-limit.js",
         "apps/server/src/modules/identity/tenant-relationship.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/tests/e2e/entry-demo-polish.spec.js",
         "apps/server/tests/e2e/fr104-password-reset-redemption.spec.js",
+        "apps/server/tests/integration/auth-rate-limit.test.js",
+        "apps/server/tests/integration/credential-rate-limit.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/password-reset-flow.test.js",
+        "apps/server/tests/integration/password-reset-rate-limit.test.js",
         "apps/server/tests/integration/tenant-relationship-boundary.test.js",
         "apps/server/tests/unit/auth-service.test.js",
         "apps/server/tests/unit/entry-page-titles.test.js",

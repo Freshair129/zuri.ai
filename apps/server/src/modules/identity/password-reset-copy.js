@@ -16,6 +16,7 @@ export const RESET_ERROR_TOKEN = 'รหัสรีเซ็ตไม่ถู�
 export const RESET_ERROR_PASSWORD = `รหัสผ่านต้องมีอย่างน้อย ${PASSWORD_MIN_LENGTH} ตัวอักษร`
 export const RESET_ERROR_MISMATCH = 'รหัสผ่านทั้งสองช่องไม่ตรงกัน'
 export const RESET_ERROR_NETWORK = 'ไม่สามารถตั้งรหัสผ่านใหม่ได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง'
+export const RESET_ERROR_RATE_LIMITED = 'ลองตั้งรหัสผ่านใหม่หลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่อีกครั้ง'
 export const RESET_SUCCESS = 'ตั้งรหัสผ่านใหม่เรียบร้อย ทุกอุปกรณ์ที่เข้าสู่ระบบค้างไว้ถูกออกจากระบบแล้ว'
 
 /**
@@ -28,5 +29,9 @@ export const RESET_SUCCESS = 'ตั้งรหัสผ่านใหม่�
  * oracle the route withheld.
  */
 export function resetErrorMessage(result) {
+  // The per-address limit and the fail-closed limiter outage both fire before
+  // the token is read, so naming them says nothing about the token.
+  if (result?.error === 'PASSWORD_RESET_RATE_LIMITED') return RESET_ERROR_RATE_LIMITED
+  if (result?.error === 'AUTH_UNAVAILABLE') return RESET_ERROR_NETWORK
   return result?.error === 'PASSWORD_INVALID' ? RESET_ERROR_PASSWORD : RESET_ERROR_TOKEN
 }

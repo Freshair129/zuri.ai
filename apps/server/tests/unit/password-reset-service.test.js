@@ -1,4 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
+
+// Wraps (never replaces) scryptSync so the consumer's cost can be asserted
+// structurally — "was a key derived?" — instead of by timing.
+const { scryptSpy } = vi.hoisted(() => ({ scryptSpy: vi.fn() }))
+vi.mock('node:crypto', async (importOriginal) => {
+  const actual = await importOriginal()
+  scryptSpy.mockImplementation(actual.scryptSync)
+  return { ...actual, scryptSync: scryptSpy, default: { ...actual, scryptSync: scryptSpy } }
+})
 import { makeOperatorViewer, makeViewer, ownsElsewhere } from '../factories/viewer'
 import {
   PASSWORD_RESET_TTL_MS,
@@ -271,8 +280,46 @@ describe('resetPassword consumption', () => {
 
   it('rejects a weak password before touching the database', async () => {
     const db = consumeDb(liveRecord())
+    scryptSpy.mockClear()
     const result = await resetPassword({ token: 'raw-token', newPassword: 'short', db })
     expect(result).toEqual({ success: false, error: 'PASSWORD_INVALID' })
     expect(db.passwordResetToken.findUnique).not.toHaveBeenCalled()
+    expect(scryptSpy).not.toHaveBeenCalled()
+  })
+
+  // The CPU-DoS guard: the route is public, so a token that cannot succeed must
+  // cost a lookup, never a key derivation.
+  it.each([
+    ['unknown', null],
+    ['already used', { ...liveRecord(), usedAt: new Date() }],
+    ['expired', { ...liveRecord(), expiresAt: new Date(Date.now() - 1000) }],
+  ])('derives no key (no scrypt) for a %s token', async (_label, record) => {
+    const db = consumeDb(record)
+    scryptSpy.mockClear()
+    const result = await resetPassword({ token: 'garbage-token', newPassword: 'a-new-password', db })
+    expect(result).toEqual({ success: false, error: 'INVALID_OR_EXPIRED_TOKEN' })
+    expect(db.passwordResetToken.findUnique).toHaveBeenCalledTimes(1)
+    expect(scryptSpy).not.toHaveBeenCalled()
+  })
+
+  it('derives exactly one key, and only after the token proved live', async () => {
+    const db = consumeDb(liveRecord())
+    scryptSpy.mockClear()
+    db.passwordResetToken.findUnique.mockImplementation(async () => {
+      expect(scryptSpy).not.toHaveBeenCalled() // the lookup precedes the derivation
+      return liveRecord()
+    })
+    const result = await resetPassword({ token: 'raw-token', newPassword: 'a-new-password', db })
+    expect(result).toEqual({ success: true })
+    expect(scryptSpy).toHaveBeenCalledTimes(1)
+  })
+
+  // PASSWORD_INVALID is judged independently of the token, so it never means
+  // "your token was real": an attacker gets the same answer for a garbage token.
+  it('answers a weak password identically whether or not the token is real', async () => {
+    const real = await resetPassword({ token: 'raw-token', newPassword: 'short', db: consumeDb(liveRecord()) })
+    const garbage = await resetPassword({ token: 'garbage', newPassword: 'short', db: consumeDb(null) })
+    expect(real).toEqual({ success: false, error: 'PASSWORD_INVALID' })
+    expect(garbage).toEqual(real)
   })
 })
