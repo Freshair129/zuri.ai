@@ -89,7 +89,7 @@ function prismaErrorStatus(err) {
  */
 export const INTERNAL_ERROR_MESSAGE = 'เกิดข้อผิดพลาดภายในระบบ กรุณาลองใหม่อีกครั้ง (Internal server error)'
 
-function internalErrorResponse(err) {
+export function internalErrorResponse(err) {
   const requestId = randomUUID()
   try {
     // The fingerprint (name + message + first call site) lets an operator group

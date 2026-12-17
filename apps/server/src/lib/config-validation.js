@@ -7,6 +7,8 @@
 //   demo with partial configuration keeps running.
 // @tested tests/unit/config-validation.test.js
 
+import { localFileBridgeEnabled, parseApprovedMountRoots } from '@/modules/project-manager/local-files/mount-policy'
+
 const POSTGRES_URL_KEYS = ['POSTGRES_PRISMA_URL', 'POSTGRES_URL', 'POSTGRES_URL_NON_POOLING', 'DATABASE_POSTGRES_URL', 'DATABASE_URL']
 const POSITIVE_INTEGER_KEYS = [
   'ZURI_API_RATE_LIMIT_READ_PER_MIN',
@@ -19,6 +21,12 @@ const POSITIVE_INTEGER_KEYS = [
 // silently turns its route into a permanent 401.
 const BEARER_TOKEN_KEYS = ['ZURI_HEALTH_DEEP_TOKEN', 'ZURI_RETENTION_SWEEP_TOKEN', 'ZURI_LINE_WORKER_TOKEN']
 const MIN_SECRET_LENGTH = 32
+// @req FR-045 — the local file bridge needs an operator allowlist of mount roots;
+// a bridge with none, or an allowlist entry that is not an absolute root, is named
+// here. Enforcement fails closed on its own — this only makes the reason visible.
+// @spec SEC-007
+// @tested tests/unit/config-validation.test.js
+const LOCAL_FILE_MOUNT_ROOTS_KEY = 'ZURI_LOCAL_FILE_MOUNT_ROOTS'
 
 const isSet = value => typeof value === 'string' ? value.trim() !== '' : value !== undefined && value !== null
 
@@ -49,6 +57,10 @@ export function validateRuntimeConfig(env = process.env) {
   for (const key of BEARER_TOKEN_KEYS) {
     if (isSet(source[key]) && String(source[key]).length < MIN_SECRET_LENGTH) add('BEARER_TOKEN_TOO_SHORT', key)
   }
+
+  const mountRoots = parseApprovedMountRoots(source)
+  if (localFileBridgeEnabled(source) && mountRoots.approved.length === 0) add('LOCAL_FILE_MOUNT_ROOTS_MISSING', LOCAL_FILE_MOUNT_ROOTS_KEY)
+  if (mountRoots.invalidCount > 0) add('LOCAL_FILE_MOUNT_ROOT_INVALID', LOCAL_FILE_MOUNT_ROOTS_KEY)
 
   return { ok: problems.length === 0, problems }
 }

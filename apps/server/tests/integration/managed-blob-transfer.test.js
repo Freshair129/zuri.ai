@@ -382,7 +382,10 @@ describe('FR-293 PM managed-blob backup transfer on disposable PostgreSQL', () =
     const runtimeEnv = { ...env, NODE_ENV: 'production', ZURI_BUILD_REVISION: 'a'.repeat(40),
       ZURI_MANAGED_BLOB_TRANSFER_DATA_DIRECTORY: root,
       ZURI_MANAGED_BLOB_TRANSFER_TEST_ADMISSION_FILE: path.join(root, 'test-admission.json'),
-      ZURI_MANAGED_BLOB_TRANSFER_TEST_ADMISSION_PUBLIC_KEY_FILE: path.join(root, 'test-admission-public.pem') }
+      ZURI_MANAGED_BLOB_TRANSFER_TEST_ADMISSION_PUBLIC_KEY_FILE: path.join(root, 'test-admission-public.pem'),
+      // @req FR-045 — the target-local remount below lives in this run's disposable
+      // directory, which is the one root this TEST installation's operator approved (SEC-007).
+      ZURI_LOCAL_FILE_BRIDGE: '1', ZURI_LOCAL_FILE_MOUNT_ROOTS: root }
     let exportAuditPresentAtProviderRead = false, restoreAuditPresentAtProviderWrite = false
     let loseFirstRestorePutResponse = false
     const auditedStorageFactory = (purpose, maxReadBytes) => {

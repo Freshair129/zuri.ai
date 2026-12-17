@@ -10,6 +10,7 @@ import prisma from '@/lib/db'
 // @req FR-078 — customer import ledger, review case and decision tables must be
 // included in snapshots.
 import { makeOperatorViewer } from '../factories/viewer'
+import { localFileEnv } from '../factories/local-file-env'
 import {
   exportSnapshot,
   previewImport,
@@ -511,6 +512,7 @@ describe('snapshot backup round trip', () => {
   // @spec SDD-113
   it.skipIf(process.platform === 'win32')('restores included managed binary content to a POSIX remount', async () => {
     const fixtureRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'zuri-backup-posix-'))
+    const env = localFileEnv(fixtureRoot)
     const sourceRoot = path.join(fixtureRoot, 'source')
     const restoreRoot = path.join(fixtureRoot, 'restored')
     const sourceDeviceKey = `backup-source-${randomUUID()}`
@@ -531,7 +533,7 @@ describe('snapshot backup round trip', () => {
       } })
       assetId = asset.id
 
-      const snapshot = await exportSnapshot({ includeBinaryContent: true })
+      const snapshot = await exportSnapshot({ includeBinaryContent: true, env })
       expect(snapshot.fileContentManifest).toContainEqual(expect.objectContaining({
         fileId: asset.id, contentIncluded: true, contentBase64: content.toString('base64'),
       }))
@@ -539,6 +541,7 @@ describe('snapshot backup round trip', () => {
         confirm: true,
         remounts: [{ businessId: business.id, deviceKey: restoreDeviceKey, rootPath: restoreRoot }],
         viewer: makeOperatorViewer(),
+        env,
       })
       expect(result.restored).toBe(true)
       expect(result.unresolvedContentFileIds).not.toContain(asset.id)
@@ -557,6 +560,7 @@ describe('snapshot backup round trip', () => {
   // @spec SDD-113
   it('reports committed metadata and marks content missing when promotion crosses devices', async () => {
     const fixtureRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'zuri-backup-exdev-'))
+    const env = localFileEnv(fixtureRoot)
     const sourceRoot = path.join(fixtureRoot, 'source')
     const restoreRoot = path.join(fixtureRoot, 'restored')
     const sourceDeviceKey = `backup-exdev-source-${randomUUID()}`
@@ -564,7 +568,7 @@ describe('snapshot backup round trip', () => {
     const relativePath = 'Documents/failure.bin'
     const content = Buffer.from([0, 255, 3, 65, 0, 128])
     let assetId
-    const realFilesystemPort = createLocalFilesystemPort()
+    const realFilesystemPort = createLocalFilesystemPort({ env })
     const crossDeviceError = Object.assign(new Error('cross-device rename'), { code: 'EXDEV' })
     const filesystemPort = {
       ...realFilesystemPort,
@@ -589,7 +593,7 @@ describe('snapshot backup round trip', () => {
       } })
       assetId = asset.id
 
-      const snapshot = await exportSnapshot({ includeBinaryContent: true })
+      const snapshot = await exportSnapshot({ includeBinaryContent: true, env })
       expect(snapshot.fileContentManifest).toContainEqual(expect.objectContaining({
         fileId: asset.id, contentIncluded: true, contentBase64: content.toString('base64'),
       }))
@@ -597,6 +601,7 @@ describe('snapshot backup round trip', () => {
         confirm: true,
         remounts: [{ businessId: business.id, deviceKey: restoreDeviceKey, rootPath: restoreRoot }],
         viewer: makeOperatorViewer(),
+        env,
         filesystemPort,
       })
 
@@ -631,6 +636,7 @@ describe('snapshot backup round trip', () => {
     ['absent bytes', false, true],
   ])('preserves quarantined FileAsset state with %s', async (_caseName, includeBinaryContent, contentIsUnresolved) => {
     const fixtureRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'zuri-backup-quarantine-'))
+    const env = localFileEnv(fixtureRoot)
     const sourceRoot = path.join(fixtureRoot, 'source')
     const restoreRoot = path.join(fixtureRoot, 'restored')
     const sourceDeviceKey = `backup-quarantine-source-${randomUUID()}`
@@ -659,7 +665,7 @@ describe('snapshot backup round trip', () => {
         fileId: asset.id, entityType: 'PROJECT', entityId: project.id, relationType: 'ATTACHMENT',
       } })
 
-      const snapshot = await exportSnapshot({ includeBinaryContent })
+      const snapshot = await exportSnapshot({ includeBinaryContent, env })
       expect(snapshot.fileContentManifest).toContainEqual(expect.objectContaining({
         fileId: asset.id,
         contentIncluded: includeBinaryContent,
@@ -669,6 +675,7 @@ describe('snapshot backup round trip', () => {
         confirm: true,
         remounts: [{ businessId: business.id, deviceKey: restoreDeviceKey, rootPath: restoreRoot }],
         viewer: makeOperatorViewer(),
+        env,
       })
 
       expect(result.restored).toBe(true)

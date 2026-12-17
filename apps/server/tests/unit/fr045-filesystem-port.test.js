@@ -7,9 +7,12 @@ import os from 'node:os'
 import path from 'node:path'
 import { createLocalFilesystemPort } from '@/modules/project-manager/local-files/filesystem-port'
 import { scanLocalFiles } from '@/modules/project-manager/application/file-reconcile-cache-service'
+import { localFileEnv } from '../factories/local-file-env'
 
 const MOUNT_ROOT = 'D:\\zuri-workspace\\client-01'
 const STAGING_ROOT = 'D:\\zuri-workspace\\client-01\\.zuri\\temp'
+// The operator approved one Windows and one POSIX root; every mount below sits inside one.
+const env = localFileEnv('D:\\zuri-workspace', '/srv/workspace')
 
 function createFs(overrides = {}) {
   return {
@@ -28,21 +31,57 @@ function createFs(overrides = {}) {
 describe('FR-045 local filesystem port', () => {
   it('stages to the caller-provided root and name without generating either', async () => {
     const fs = createFs()
-    const port = createLocalFilesystemPort({ fs })
+    const port = createLocalFilesystemPort({ fs, env })
 
     await expect(port.stageWrite({
+      mountRoot: MOUNT_ROOT,
       stagingRoot: STAGING_ROOT,
       stagingName: 'ingest\\upload-001.tmp',
       content: Buffer.from('contents'),
     })).resolves.toBe(`${STAGING_ROOT}\\ingest\\upload-001.tmp`)
 
-    expect(fs.mkdir).toHaveBeenCalledWith(`${STAGING_ROOT}\\ingest`, { recursive: true })
+    expect(fs.mkdir).toHaveBeenCalledWith(`${STAGING_ROOT}\\ingest`)
     expect(fs.writeFile).toHaveBeenCalledWith(`${STAGING_ROOT}\\ingest\\upload-001.tmp`, Buffer.from('contents'), { flag: 'wx' })
+  })
+
+  it('performs no filesystem IO without a mount root, the bridge or an approved root', async () => {
+    const input = { mountRoot: MOUNT_ROOT, relativePath: 'Projects/P-001/Documents/brief.pdf' }
+    const staged = { stagingRoot: STAGING_ROOT, stagingName: 'upload-001.tmp', content: Buffer.from('contents') }
+    const refusals = [
+      // The mount-less staging mode is gone: a write always names its mount.
+      [env, (port) => port.stageWrite(staged), 'mount root is required'],
+      [env, (port) => port.cleanupStaged(staged), 'mount root is required'],
+      [{}, (port) => port.read(input), 'Local file bridge is disabled'],
+      [{ ZURI_LOCAL_FILE_BRIDGE: '1' }, (port) => port.read(input), 'not approved'],
+      [localFileEnv('D:\\zuri'), (port) => port.read(input), 'not approved'],
+      [localFileEnv('D:\\zuri'), (port) => port.stat(input), 'not approved'],
+      [localFileEnv('D:\\zuri'), (port) => port.cleanup(input), 'not approved'],
+      [localFileEnv('D:\\zuri'), (port) => port.stageWrite({ ...staged, mountRoot: MOUNT_ROOT }), 'not approved'],
+      [localFileEnv('D:\\zuri'), (port) => port.promote({ ...staged, ...input }), 'not approved'],
+      [localFileEnv('D:\\zuri'), (port) => port.cleanupStaged({ ...staged, mountRoot: MOUNT_ROOT }), 'not approved'],
+    ]
+    for (const [refusingEnv, operation, message] of refusals) {
+      const fs = createFs()
+      await expect(operation(createLocalFilesystemPort({ fs, env: refusingEnv }))).rejects.toThrow(message)
+      for (const io of ['mkdir', 'writeFile', 'rename', 'readFile', 'stat', 'rm']) expect(fs[io]).not.toHaveBeenCalled()
+    }
+  })
+
+  it('refuses a mount whose real location leaves the approved root through a link', async () => {
+    const fs = createFs({
+      realpath: vi.fn().mockImplementation(async (candidate) => candidate.startsWith(MOUNT_ROOT)
+        ? candidate.replace(MOUNT_ROOT, 'C:\\Windows')
+        : candidate),
+    })
+    const port = createLocalFilesystemPort({ fs, env })
+
+    await expect(port.read({ mountRoot: MOUNT_ROOT, relativePath: 'System32/config/SAM' })).rejects.toThrow('not approved')
+    expect(fs.readFile).not.toHaveBeenCalled()
   })
 
   it('atomically promotes a staged file only to a contained final path', async () => {
     const fs = createFs()
-    const port = createLocalFilesystemPort({ fs })
+    const port = createLocalFilesystemPort({ fs, env })
 
     await expect(port.promote({
       mountRoot: MOUNT_ROOT,
@@ -69,7 +108,7 @@ describe('FR-045 local filesystem port', () => {
         return candidate === destinationParent ? 'D:\\outside' : 'D:\\outside\\brief.pdf'
       }),
     })
-    const port = createLocalFilesystemPort({ fs })
+    const port = createLocalFilesystemPort({ fs, env })
 
     await expect(port.promote({
       mountRoot: MOUNT_ROOT,
@@ -90,7 +129,7 @@ describe('FR-045 local filesystem port', () => {
         ? verifiedParent
         : candidate),
     })
-    const port = createLocalFilesystemPort({ fs })
+    const port = createLocalFilesystemPort({ fs, env })
 
     await expect(port.promote({
       mountRoot: MOUNT_ROOT,
@@ -114,7 +153,7 @@ describe('FR-045 local filesystem port', () => {
         return candidate
       }),
     })
-    const port = createLocalFilesystemPort({ fs })
+    const port = createLocalFilesystemPort({ fs, env })
 
     await expect(port.promote({
       mountRoot: MOUNT_ROOT,
@@ -129,7 +168,7 @@ describe('FR-045 local filesystem port', () => {
   it('propagates POSIX EXDEV without a copy-and-delete fallback', async () => {
     const crossDevice = Object.assign(new Error('cross-device rename'), { code: 'EXDEV' })
     const fs = createFs({ rename: vi.fn().mockRejectedValue(crossDevice) })
-    const port = createLocalFilesystemPort({ fs })
+    const port = createLocalFilesystemPort({ fs, env })
 
     await expect(port.promote({
       mountRoot: '/srv/workspace',
@@ -144,7 +183,7 @@ describe('FR-045 local filesystem port', () => {
 
   it('reads, stats and cleans up only after containment validation', async () => {
     const fs = createFs()
-    const port = createLocalFilesystemPort({ fs })
+    const port = createLocalFilesystemPort({ fs, env })
     const input = { mountRoot: MOUNT_ROOT, relativePath: 'Projects/P-001/Documents/brief.pdf' }
 
     await expect(port.read(input)).resolves.toEqual(Buffer.from('contents'))
@@ -158,11 +197,11 @@ describe('FR-045 local filesystem port', () => {
 
   it('does not perform filesystem IO when the final real path escapes the mount', async () => {
     const fs = createFs({
-      realpath: vi.fn().mockImplementation(async (candidate) => candidate === MOUNT_ROOT
-        ? candidate
-        : 'D:\\outside\\brief.pdf'),
+      realpath: vi.fn().mockImplementation(async (candidate) => candidate.startsWith(`${MOUNT_ROOT}\\`)
+        ? 'D:\\outside\\brief.pdf'
+        : candidate),
     })
-    const port = createLocalFilesystemPort({ fs })
+    const port = createLocalFilesystemPort({ fs, env })
 
     await expect(port.read({
       mountRoot: MOUNT_ROOT,
@@ -176,7 +215,8 @@ describe('FR-045 local filesystem port', () => {
     const mountRoot = path.posix.join(fixtureRoot, 'workspace')
     const stagingRoot = path.posix.join(mountRoot, '.zuri', 'temp')
     const content = Buffer.from('portable managed file')
-    const port = createLocalFilesystemPort()
+    const fixtureEnv = localFileEnv(fixtureRoot)
+    const port = createLocalFilesystemPort({ env: fixtureEnv })
 
     try {
       await port.stageWrite({ mountRoot, stagingRoot, stagingName: 'asset-a.tmp', content })
@@ -184,7 +224,7 @@ describe('FR-045 local filesystem port', () => {
 
       await expect(port.read({ mountRoot, relativePath: 'docs/brief.txt' })).resolves.toEqual(content)
       await expect(port.stat({ mountRoot, relativePath: 'docs/brief.txt' })).resolves.toMatchObject({ size: content.length })
-      await expect(scanLocalFiles(mountRoot)).resolves.toEqual(['docs/brief.txt'])
+      await expect(scanLocalFiles(mountRoot, { env: fixtureEnv })).resolves.toEqual(['docs/brief.txt'])
     } finally {
       await fsPromises.rm(fixtureRoot, { recursive: true, force: true })
     }
@@ -197,7 +237,7 @@ describe('FR-045 local filesystem port', () => {
     const stagingRoot = path.posix.join(mountRoot, '.zuri', 'temp')
     const outsideFile = path.posix.join(outsideRoot, 'secret.txt')
     const outsideNewFile = path.posix.join(outsideRoot, 'new', 'upload.txt')
-    const port = createLocalFilesystemPort()
+    const port = createLocalFilesystemPort({ env: localFileEnv(fixtureRoot) })
 
     try {
       await fsPromises.mkdir(mountRoot)

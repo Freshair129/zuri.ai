@@ -183,7 +183,10 @@ export async function createKnowledgeAdmissionHarness({
     })
     native = await startNative(nativeFixture)
     const resolvedPort = port || await reservePort()
-    const env = { ...nativeEnv, MSP_PIPELINE_WORKER_URL: blackholeWorkerUrl }
+    // The managed-file case mounts one folder under this run's disposable
+    // directory; local file access is otherwise refused (FR-045 / SEC-007).
+    const env = { ...nativeEnv, MSP_PIPELINE_WORKER_URL: blackholeWorkerUrl,
+      ZURI_LOCAL_FILE_BRIDGE: '1', ZURI_LOCAL_FILE_MOUNT_ROOTS: path.join(temp.dir, 'managed-file-mount') }
     next = await launchNext({ env, port: resolvedPort })
     api = await playwrightRequest.newContext({ baseURL: `http://127.0.0.1:${resolvedPort}` })
 
