@@ -56,6 +56,13 @@ import { createLocalFilesystemPort } from '../local-files/filesystem-port'
 // @req FR-284 — restore uses the selected mount's native path dialect.
 // @spec SDD-113
 import { normalizeMountRoot, resolveLexicalContainedPath } from '../local-files/path-security'
+// @req FR-045 — binary export and restore read and write through a mount root,
+// so they obey the same bridge flag and operator allowlist as every other local
+// file operation: an unapproved stored mount contributes no content, and a
+// restore never registers or writes an unapproved remount.
+// @spec SEC-007, ADR-016 D7/D8
+// @tested tests/integration/local-file-mount-boundary.test.js, tests/integration/backup.test.js
+import { assertLocalMountRootApproved, pathFreeLocalFileError } from '../local-files/mount-policy'
 import { requireViewer } from './project-authorization'
 import { assertOperator, assertOperatorAndRecordUse } from '@/modules/identity/operator-use'
 // @req FR-282, FR-283 — fail closed before legacy export/replacement loses evidence.
@@ -2072,7 +2079,8 @@ export async function assertManagedBlobTransferRetentionSafe(db, snapshot) {
 export async function extractSnapshot({
   db,
   includeBinaryContent = false,
-  filesystemPort = createLocalFilesystemPort(),
+  env = process.env,
+  filesystemPort = createLocalFilesystemPort({ env }),
   transferPermit = null,
 } = {}) {
   if (!db) throw new Error('SNAPSHOT_DATABASE_REQUIRED')
@@ -2147,11 +2155,13 @@ export async function extractSnapshot({
       const mount = mountByBusiness.get(asset.businessId)
       if (mount) {
         try {
+          assertLocalMountRootApproved(mount.rootPath, { env })
           const content = await filesystemPort.read({ mountRoot: mount.rootPath, relativePath: asset.relativePath })
           entry.contentIncluded = true
           entry.contentBase64 = content.toString('base64')
         } catch (error) {
-          entry.contentError = error?.message || 'Content unavailable'
+          // The manifest travels with the snapshot; it never carries a host path.
+          entry.contentError = pathFreeLocalFileError(error)?.message || 'Content unavailable'
         }
       } else entry.contentError = 'Active remount unavailable'
     }
@@ -2163,9 +2173,10 @@ export async function extractSnapshot({
 export async function exportSnapshot({
   db = prisma,
   includeBinaryContent = false,
-  filesystemPort = createLocalFilesystemPort(),
+  env = process.env,
+  filesystemPort = createLocalFilesystemPort({ env }),
 } = {}) {
-  const extract = tx => extractSnapshot({ db: tx, includeBinaryContent, filesystemPort })
+  const extract = tx => extractSnapshot({ db: tx, includeBinaryContent, env, filesystemPort })
   const snapshot = typeof db.$transaction === 'function'
     ? await db.$transaction(extract, { isolationLevel: 'Serializable', maxWait: 10_000, timeout: 120_000 })
     : await extract(db)
@@ -2565,8 +2576,13 @@ export function restoredRow(model, row, { lineWorkerMemoryRecovery } = {}) {
   return restored
 }
 
-async function restoreFileAssetPostpass(snapshot, { db, filesystemPort, normalizedRemounts }) {
-  const remountByBusiness = new Map(normalizedRemounts.map(mount => [mount.businessId, mount]))
+async function restoreFileAssetPostpass(snapshot, { db, filesystemPort, normalizedRemounts, env }) {
+  // A remount the installation does not approve restores no content: its assets
+  // are reported unresolved exactly like a business that was given no remount.
+  const usableRemounts = normalizedRemounts.filter((mount) => {
+    try { assertLocalMountRootApproved(mount.rootPath, { env }); return true } catch { return false }
+  })
+  const remountByBusiness = new Map(usableRemounts.map(mount => [mount.businessId, mount]))
   const manifestByFile = new Map(contentManifest(snapshot).map(entry => [entry.fileId, entry]))
   const unresolvedContentFileIds = []
   for (const asset of localAssets(snapshot)) {
@@ -2604,10 +2620,16 @@ function normalizedRestoreMounts(remounts) {
   })
 }
 
-export function normalizeManagedBlobTransferRemounts(snapshot, remounts) {
+/**
+ * `env` is passed when a new remount plan is being accepted: every root must
+ * then be operator-approved. A plan already persisted by an earlier accepted
+ * step is re-read without it and is still re-checked wherever it is used.
+ */
+export function normalizeManagedBlobTransferRemounts(snapshot, remounts, { env } = {}) {
   if (!Array.isArray(remounts) || remounts.length > 128) throw new Error('Invalid target-local remount plan')
   const availableBusinessIds = new Set(localAssets(snapshot).map(asset => asset.businessId))
   const normalized = normalizedRestoreMounts(remounts)
+  if (env) for (const mount of normalized) assertLocalMountRootApproved(mount.rootPath, { env })
   const seen = new Set()
   for (const mount of normalized) {
     if (!availableBusinessIds.has(mount.businessId) || seen.has(mount.businessId)) {
@@ -2619,14 +2641,14 @@ export function normalizeManagedBlobTransferRemounts(snapshot, remounts) {
 }
 
 export async function completeManagedBlobTransferPostpass(snapshot, { db = prisma, restoreClaim,
-  filesystemPort = createLocalFilesystemPort(), remounts = [] } = {}) {
+  env = process.env, filesystemPort = createLocalFilesystemPort({ env }), remounts = [] } = {}) {
   if (!restoreClaim?.transferJobId || typeof restoreClaim.restoreAttemptId !== 'string') {
     throw new BackupRestoreSafetyError('MANAGED_BLOB_TRANSFER_REQUIRED', 'Managed blob transfer refused')
   }
   let normalizedRemounts
   try { normalizedRemounts = normalizeManagedBlobTransferRemounts(snapshot, remounts) }
   catch { throw new BackupRestoreSafetyError('MANAGED_BLOB_TRANSFER_REQUIRED', 'Managed blob transfer refused') }
-  const postpass = await restoreFileAssetPostpass(snapshot, { db, filesystemPort, normalizedRemounts })
+  const postpass = await restoreFileAssetPostpass(snapshot, { db, filesystemPort, normalizedRemounts, env })
   await finishRecoverySnapshotRestore(db, restoreClaim, { transferJobId: restoreClaim.transferJobId, postpass })
   return postpass
 }
@@ -2636,7 +2658,8 @@ export async function importSnapshot(snapshot, {
   remounts = [],
   db = prisma,
   viewer,
-  filesystemPort = createLocalFilesystemPort(),
+  env = process.env,
+  filesystemPort = createLocalFilesystemPort({ env }),
   transferPermit = null,
 } = {}) {
   // @req FR-197 — authority now, the use record later. Recording it here would
@@ -2652,6 +2675,9 @@ export async function importSnapshot(snapshot, {
   if (!preview.valid) return { restored: false, ...preview }
   if (!confirm) return { restored: false, needsConfirmation: true, ...preview }
   const normalizedRemounts = normalizedRestoreMounts(remounts)
+  // Refused before the restore claim and before any row is replaced: a restore
+  // never registers a mount the installation operator has not approved.
+  for (const mount of normalizedRemounts) assertLocalMountRootApproved(mount.rootPath, { env })
 
   const recoveryRestore = transferState?.restoreClaim ?? await beginRecoverySnapshotRestore(db)
   try {
@@ -2770,7 +2796,7 @@ export async function importSnapshot(snapshot, {
     throw error
   }
 
-  const postpass = await restoreFileAssetPostpass(snapshot, { db, filesystemPort, normalizedRemounts })
+  const postpass = await restoreFileAssetPostpass(snapshot, { db, filesystemPort, normalizedRemounts, env })
   if (transferState) {
     await finishRecoverySnapshotRestore(db, recoveryRestore, { transferJobId: transferState.jobId, postpass })
   } else await finishRecoverySnapshotRestore(db, recoveryRestore)

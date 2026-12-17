@@ -173,6 +173,7 @@
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
@@ -233,6 +234,7 @@
           "apps/server/tests/integration/fr072-file-asset-authorization.test.js",
           "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
           "apps/server/tests/integration/fr072-project-file-authorization.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
           "apps/server/tests/integration/pipeline-bundle-handoff.test.js",
           "apps/server/tests/integration/pipeline-contract-regressions.test.js",
@@ -259,6 +261,7 @@
           "apps/server/tests/unit/fr046-auth-route.test.js",
           "apps/server/tests/unit/handoff-contract.test.js",
           "apps/server/tests/unit/handoff-migration.test.js",
+          "apps/server/tests/unit/local-file-mount-policy.test.js",
           "apps/server/tests/unit/pipeline-edge-interactions.test.js",
           "apps/server/tests/unit/pipeline-finite-progress.test.js",
           "apps/server/tests/unit/pipeline-handoff-recovery.test.js",
@@ -306,6 +309,7 @@
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
@@ -466,6 +470,7 @@
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
           "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
           "apps/server/tests/integration/managed-blob-recovery-http.test.js",
@@ -619,6 +624,7 @@
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
@@ -729,6 +735,7 @@
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
@@ -819,6 +826,7 @@
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
@@ -898,6 +906,7 @@
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
           "apps/server/tests/integration/marketing-report-native.test.js",
@@ -928,6 +937,7 @@
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
           "apps/server/tests/integration/marketing-report-native.test.js",
@@ -1107,6 +1117,7 @@
           "apps/server/tests/integration/fr072-file-asset-authorization.test.js",
           "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
           "apps/server/tests/integration/fr072-project-file-authorization.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
           "apps/server/tests/integration/pipeline-bundle-handoff.test.js",
           "apps/server/tests/integration/pipeline-contract-regressions.test.js",
@@ -1133,6 +1144,7 @@
           "apps/server/tests/unit/fr046-auth-route.test.js",
           "apps/server/tests/unit/handoff-contract.test.js",
           "apps/server/tests/unit/handoff-migration.test.js",
+          "apps/server/tests/unit/local-file-mount-policy.test.js",
           "apps/server/tests/unit/pipeline-edge-interactions.test.js",
           "apps/server/tests/unit/pipeline-finite-progress.test.js",
           "apps/server/tests/unit/pipeline-handoff-recovery.test.js",
@@ -1212,6 +1224,7 @@
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
@@ -1261,6 +1274,7 @@
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
@@ -1306,6 +1320,7 @@
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
           "apps/server/tests/integration/marketing-report-native.test.js",
@@ -1334,6 +1349,7 @@
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
           "apps/server/tests/integration/marketing-report-native.test.js",
@@ -1366,6 +1382,7 @@
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
@@ -1379,6 +1396,7 @@
           "apps/server/tests/unit/fr045-filesystem-port.test.js",
           "apps/server/tests/unit/fr045-path-security.test.js",
           "apps/server/tests/unit/fr045-reconcile-cache.test.js",
+          "apps/server/tests/unit/local-file-mount-policy.test.js",
           "apps/server/tests/unit/pricing-backup.test.js"
         ]
       },
@@ -1423,6 +1441,7 @@
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
@@ -1476,6 +1495,7 @@
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
           "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
           "apps/server/tests/integration/managed-blob-recovery-http.test.js",
@@ -1492,6 +1512,7 @@
           "apps/server/tests/unit/fr045-backup-contract.test.js",
           "apps/server/tests/unit/fr045-file-asset-service.test.js",
           "apps/server/tests/unit/fr058-file-manager-views-ui.test.js",
+          "apps/server/tests/unit/local-file-mount-policy.test.js",
           "apps/server/tests/unit/managed-blob-recovery-contract.test.js",
           "apps/server/tests/unit/pricing-backup.test.js",
           "apps/server/tests/unit/private-business-object-storage.test.js"
@@ -1547,6 +1568,7 @@
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
           "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
           "apps/server/tests/integration/managed-blob-recovery-http.test.js",
@@ -1590,6 +1612,7 @@
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
           "apps/server/tests/integration/office-design-next-http.test.js",
@@ -1652,7 +1675,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 58
+          "testCount": 59
         },
         {
           "id": "FR-025",
@@ -1668,7 +1691,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-027",
@@ -1762,7 +1785,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-072",
@@ -1770,7 +1793,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 85
+          "testCount": 87
         },
         {
           "id": "FR-079",
@@ -1895,7 +1918,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 83
+          "testCount": 84
         },
         {
           "id": "FR-150",
@@ -1927,7 +1950,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 41
+          "testCount": 42
         },
         {
           "id": "FR-232",
@@ -1967,7 +1990,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 74
+          "testCount": 75
         },
         {
           "id": "FR-256",
@@ -2007,7 +2030,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-285",
@@ -2015,7 +2038,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 24
+          "testCount": 25
         },
         {
           "id": "FR-291",
@@ -2023,7 +2046,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 4,
-          "testCount": 31,
+          "testCount": 32,
           "evidence": [
             "apps/server/src/modules/agent/line-product-facts-command.js",
             "apps/server/src/modules/agent/line-product-facts-language.js",
@@ -2042,6 +2065,7 @@
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -2295,6 +2319,7 @@
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -2357,7 +2382,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 43,
+          "testCount": 45,
           "evidence": [
             "apps/server/src/modules/asset-management/application/asset-lifecycle-service.js",
             "apps/server/tests/e2e/dependency-handoff.spec.js",
@@ -2367,6 +2392,7 @@
             "apps/server/tests/integration/fr072-file-asset-authorization.test.js",
             "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
             "apps/server/tests/integration/fr072-project-file-authorization.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/pipeline-bundle-handoff.test.js",
             "apps/server/tests/integration/pipeline-contract-regressions.test.js",
@@ -2393,6 +2419,7 @@
             "apps/server/tests/unit/fr046-auth-route.test.js",
             "apps/server/tests/unit/handoff-contract.test.js",
             "apps/server/tests/unit/handoff-migration.test.js",
+            "apps/server/tests/unit/local-file-mount-policy.test.js",
             "apps/server/tests/unit/pipeline-edge-interactions.test.js",
             "apps/server/tests/unit/pipeline-finite-progress.test.js",
             "apps/server/tests/unit/pipeline-handoff-recovery.test.js",
@@ -2411,7 +2438,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 12,
-          "testCount": 50
+          "testCount": 51
         },
         {
           "id": "FR-134",
@@ -2419,7 +2446,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-135",
@@ -2427,7 +2454,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 14,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-136",
@@ -2435,7 +2462,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-137",
@@ -2597,6 +2624,7 @@
             "apps/server/tests/integration/fr072-file-asset-authorization.test.js",
             "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
             "apps/server/tests/integration/fr072-project-file-authorization.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/pipeline-bundle-handoff.test.js",
             "apps/server/tests/integration/pipeline-contract-regressions.test.js",
@@ -2623,6 +2651,7 @@
             "apps/server/tests/unit/fr046-auth-route.test.js",
             "apps/server/tests/unit/handoff-contract.test.js",
             "apps/server/tests/unit/handoff-migration.test.js",
+            "apps/server/tests/unit/local-file-mount-policy.test.js",
             "apps/server/tests/unit/pipeline-edge-interactions.test.js",
             "apps/server/tests/unit/pipeline-finite-progress.test.js",
             "apps/server/tests/unit/pipeline-handoff-recovery.test.js",
@@ -2661,7 +2690,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 38
+          "testCount": 39
         },
         {
           "id": "FR-166",
@@ -2669,7 +2698,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-175",
@@ -2701,7 +2730,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 17
+          "testCount": 18
         },
         {
           "id": "FR-194",
@@ -2709,7 +2738,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-196",
@@ -2725,7 +2754,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 18,
-          "testCount": 47
+          "testCount": 48
         },
         {
           "id": "FR-291",
@@ -2733,7 +2762,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 31,
+          "testCount": 32,
           "evidence": [
             "apps/server/src/modules/commerce/application/line-published-price-reader.js",
             "apps/server/tests/integration/backup.test.js",
@@ -2749,6 +2778,7 @@
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -2904,6 +2934,7 @@
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -2951,7 +2982,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 11,
-          "testCount": 58
+          "testCount": 59
         },
         {
           "id": "FR-023",
@@ -2975,7 +3006,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-080",
@@ -3023,7 +3054,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 21
+          "testCount": 22
         },
         {
           "id": "FR-146",
@@ -3031,7 +3062,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-147",
@@ -3055,7 +3086,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-152",
@@ -3063,7 +3094,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-153",
@@ -3071,7 +3102,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-161",
@@ -3079,7 +3110,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-166",
@@ -3087,7 +3118,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-229",
@@ -3095,7 +3126,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-230",
@@ -3103,7 +3134,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 41
+          "testCount": 42
         },
         {
           "id": "FR-232",
@@ -3143,7 +3174,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-243",
@@ -3151,7 +3182,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-245",
@@ -3159,7 +3190,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 31
+          "testCount": 32
         },
         {
           "id": "FR-246",
@@ -3414,7 +3445,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 58
+          "testCount": 59
         },
         {
           "id": "FR-026",
@@ -3422,7 +3453,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-031",
@@ -3462,7 +3493,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 17,
-          "testCount": 99
+          "testCount": 100
         },
         {
           "id": "FR-059",
@@ -3502,7 +3533,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 12,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-074",
@@ -3518,7 +3549,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 49
+          "testCount": 51
         },
         {
           "id": "FR-076",
@@ -3534,7 +3565,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-094",
@@ -3542,7 +3573,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 24,
-          "testCount": 34
+          "testCount": 35
         },
         {
           "id": "FR-095",
@@ -3550,7 +3581,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 29,
-          "testCount": 61
+          "testCount": 62
         },
         {
           "id": "FR-096",
@@ -3582,7 +3613,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 19
+          "testCount": 20
         },
         {
           "id": "FR-103",
@@ -3614,7 +3645,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 31
+          "testCount": 32
         },
         {
           "id": "FR-107",
@@ -3622,7 +3653,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-120",
@@ -3654,7 +3685,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-127",
@@ -3662,7 +3693,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 21
+          "testCount": 22
         },
         {
           "id": "FR-144",
@@ -3689,7 +3720,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-148",
@@ -3705,7 +3736,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-161",
@@ -3713,7 +3744,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-163",
@@ -3721,7 +3752,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 38
+          "testCount": 39
         },
         {
           "id": "FR-164",
@@ -3729,7 +3760,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 47
+          "testCount": 48
         },
         {
           "id": "FR-166",
@@ -3737,7 +3768,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-191",
@@ -3761,7 +3792,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-195",
@@ -3769,7 +3800,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-196",
@@ -3785,7 +3816,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 18
+          "testCount": 19
         },
         {
           "id": "FR-198",
@@ -3850,7 +3881,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-293",
@@ -3858,7 +3889,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 34,
+          "testCount": 35,
           "evidence": [
             "apps/server/src/modules/identity/erase-principal.js",
             "apps/server/tests/acceptance/knowledge-admission-native.test.js",
@@ -3875,6 +3906,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
             "apps/server/tests/integration/managed-blob-recovery-http.test.js",
@@ -4204,6 +4236,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
             "apps/server/tests/integration/managed-blob-recovery-http.test.js",
@@ -4327,7 +4360,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 58
+          "testCount": 59
         },
         {
           "id": "FR-028",
@@ -4383,7 +4416,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 27
+          "testCount": 28
         },
         {
           "id": "FR-092",
@@ -4391,7 +4424,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 53
+          "testCount": 54
         },
         {
           "id": "FR-099",
@@ -4407,7 +4440,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-101",
@@ -4423,7 +4456,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 19
+          "testCount": 20
         },
         {
           "id": "FR-109",
@@ -4431,7 +4464,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 64
+          "testCount": 65
         },
         {
           "id": "FR-110",
@@ -4439,7 +4472,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-118",
@@ -4487,7 +4520,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-146",
@@ -4495,7 +4528,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-149",
@@ -4503,7 +4536,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 83
+          "testCount": 84
         },
         {
           "id": "FR-152",
@@ -4511,7 +4544,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-173",
@@ -4519,7 +4552,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 69
+          "testCount": 70
         },
         {
           "id": "FR-187",
@@ -4573,7 +4606,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 16,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-224",
@@ -4597,7 +4630,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-227",
@@ -4613,7 +4646,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 41
+          "testCount": 42
         },
         {
           "id": "FR-236",
@@ -4621,7 +4654,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-242",
@@ -4873,7 +4906,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 85
+          "testCount": 87
         },
         {
           "id": "FR-154",
@@ -4881,7 +4914,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 14,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-155",
@@ -4889,7 +4922,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-156",
@@ -4897,7 +4930,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 34
+          "testCount": 35
         },
         {
           "id": "FR-163",
@@ -4905,7 +4938,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 38
+          "testCount": 39
         },
         {
           "id": "FR-164",
@@ -4913,7 +4946,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 47
+          "testCount": 48
         },
         {
           "id": "FR-165",
@@ -4921,7 +4954,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 40
+          "testCount": 41
         },
         {
           "id": "FR-166",
@@ -4929,7 +4962,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-168",
@@ -4945,7 +4978,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 11,
-          "testCount": 19
+          "testCount": 20
         },
         {
           "id": "FR-175",
@@ -4961,7 +4994,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 21
+          "testCount": 22
         },
         {
           "id": "FR-177",
@@ -4969,7 +5002,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-178",
@@ -4993,7 +5026,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 19
+          "testCount": 20
         },
         {
           "id": "FR-182",
@@ -5017,7 +5050,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-201",
@@ -5041,7 +5074,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-204",
@@ -5049,7 +5082,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-205",
@@ -5081,7 +5114,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-209",
@@ -5105,7 +5138,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 3,
-          "testCount": 31,
+          "testCount": 32,
           "evidence": [
             "apps/server/src/app/api/inventory/line-stock-disclosure/route.js",
             "apps/server/src/modules/inventory/application/line-stock-disclosure-policy-service.js",
@@ -5123,6 +5156,7 @@
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -5304,6 +5338,7 @@
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -5410,7 +5445,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 64
+          "testCount": 65
         },
         {
           "id": "FR-110",
@@ -5418,7 +5453,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-111",
@@ -5506,7 +5541,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 14,
-          "testCount": 69
+          "testCount": 70
         },
         {
           "id": "FR-187",
@@ -5608,7 +5643,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 41
+          "testCount": 42
         },
         {
           "id": "FR-232",
@@ -5640,7 +5675,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 74
+          "testCount": 75
         },
         {
           "id": "FR-236",
@@ -5648,7 +5683,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-237",
@@ -5672,7 +5707,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 47
+          "testCount": 48
         },
         {
           "id": "FR-254",
@@ -5702,7 +5737,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 31,
+          "testCount": 32,
           "evidence": [
             "apps/server/src/modules/knowledge/corpus-knowledge-reader.js",
             "apps/server/tests/integration/backup.test.js",
@@ -5718,6 +5753,7 @@
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -5941,6 +5977,7 @@
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -6010,7 +6047,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 58
+          "testCount": 59
         },
         {
           "id": "FR-026",
@@ -6018,7 +6055,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-057",
@@ -6026,7 +6063,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-061",
@@ -6042,7 +6079,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-079",
@@ -6082,7 +6119,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 29,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-149",
@@ -6090,7 +6127,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 25,
-          "testCount": 83
+          "testCount": 84
         },
         {
           "id": "FR-150",
@@ -6106,7 +6143,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 21,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-152",
@@ -6114,7 +6151,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 12,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-153",
@@ -6122,7 +6159,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 13,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-171",
@@ -6154,7 +6191,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-224",
@@ -6178,7 +6215,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-227",
@@ -6202,7 +6239,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-231",
@@ -6228,7 +6265,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 74
+          "testCount": 75
         },
         {
           "id": "FR-238",
@@ -6244,7 +6281,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-244",
@@ -6292,7 +6329,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-291",
@@ -6300,7 +6337,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 4,
-          "testCount": 31,
+          "testCount": 32,
           "evidence": [
             "apps/server/src/app/api/line-oa/worker/route.js",
             "apps/server/src/modules/line-oa-studio/application/conversation-runtime-core.js",
@@ -6319,6 +6356,7 @@
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -6523,6 +6561,7 @@
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -6578,7 +6617,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 23,
-          "testCount": 53
+          "testCount": 54
         }
       ],
       "checks": {
@@ -6692,7 +6731,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 18,
-          "testCount": 35
+          "testCount": 36
         },
         {
           "id": "FR-158",
@@ -6700,7 +6739,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-159",
@@ -6708,7 +6747,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 19,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-160",
@@ -6716,7 +6755,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 20,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-162",
@@ -6732,7 +6771,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 15,
-          "testCount": 24
+          "testCount": 25
         },
         {
           "id": "FR-275",
@@ -6776,7 +6815,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 6,
-          "testCount": 18,
+          "testCount": 19,
           "evidence": [
             "apps/server/src/app/api/growth/external-marketing-reports/route.js",
             "apps/server/src/modules/marketing/application/marketing-report-backup.js",
@@ -6790,6 +6829,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/marketing-report-native.test.js",
@@ -6810,7 +6850,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 3,
-          "testCount": 15,
+          "testCount": 16,
           "evidence": [
             "apps/server/src/modules/marketing/application/marketing-report-backup.js",
             "apps/server/src/modules/marketing/application/marketing-report-read.js",
@@ -6821,6 +6861,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/marketing-report-native.test.js",
@@ -7000,6 +7041,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/marketing-report-native.test.js",
@@ -7029,6 +7071,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/marketing-report-native.test.js",
@@ -7069,7 +7112,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 99
+          "testCount": 100
         },
         {
           "id": "FR-075",
@@ -7077,7 +7120,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 49
+          "testCount": 51
         },
         {
           "id": "FR-095",
@@ -7085,7 +7128,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 61
+          "testCount": 62
         },
         {
           "id": "FR-105",
@@ -7133,7 +7176,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-219",
@@ -7193,7 +7236,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 21
+          "testCount": 22
         },
         {
           "id": "FR-248",
@@ -7201,7 +7244,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 24
+          "testCount": 25
         },
         {
           "id": "FR-249",
@@ -7209,7 +7252,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 24
+          "testCount": 25
         },
         {
           "id": "FR-258",
@@ -7423,7 +7466,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-164",
@@ -7431,7 +7474,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 20,
-          "testCount": 47
+          "testCount": 48
         },
         {
           "id": "FR-165",
@@ -7439,7 +7482,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 40
+          "testCount": 41
         },
         {
           "id": "FR-168",
@@ -7675,7 +7718,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 15
+          "testCount": 16
         },
         {
           "id": "FR-014",
@@ -7739,7 +7782,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 58
+          "testCount": 59
         },
         {
           "id": "FR-026",
@@ -7747,7 +7790,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-031",
@@ -7866,8 +7909,8 @@
           "title": "Managed local file workspace",
           "declared": "done",
           "status": "verified",
-          "codeCount": 27,
-          "testCount": 52
+          "codeCount": 29,
+          "testCount": 56
         },
         {
           "id": "FR-046",
@@ -7875,7 +7918,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 72,
-          "testCount": 99
+          "testCount": 100
         },
         {
           "id": "FR-056",
@@ -7891,7 +7934,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-058",
@@ -7963,7 +8006,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-068",
@@ -8003,7 +8046,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 31,
-          "testCount": 85
+          "testCount": 87
         },
         {
           "id": "FR-073",
@@ -8027,7 +8070,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 49
+          "testCount": 51
         },
         {
           "id": "FR-077",
@@ -8043,7 +8086,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-079",
@@ -8067,7 +8110,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 27
+          "testCount": 28
         },
         {
           "id": "FR-082",
@@ -8123,7 +8166,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 20,
-          "testCount": 43,
+          "testCount": 45,
           "evidence": [
             "apps/server/src/app/api/resolve/route.js",
             "apps/server/src/modules/project-manager/api-docs/pipeline-contract.js",
@@ -8152,6 +8195,7 @@
             "apps/server/tests/integration/fr072-file-asset-authorization.test.js",
             "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
             "apps/server/tests/integration/fr072-project-file-authorization.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/pipeline-bundle-handoff.test.js",
             "apps/server/tests/integration/pipeline-contract-regressions.test.js",
@@ -8178,6 +8222,7 @@
             "apps/server/tests/unit/fr046-auth-route.test.js",
             "apps/server/tests/unit/handoff-contract.test.js",
             "apps/server/tests/unit/handoff-migration.test.js",
+            "apps/server/tests/unit/local-file-mount-policy.test.js",
             "apps/server/tests/unit/pipeline-edge-interactions.test.js",
             "apps/server/tests/unit/pipeline-finite-progress.test.js",
             "apps/server/tests/unit/pipeline-handoff-recovery.test.js",
@@ -8262,7 +8307,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 18
+          "testCount": 19
         },
         {
           "id": "FR-090",
@@ -8270,7 +8315,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 12
+          "testCount": 13
         },
         {
           "id": "FR-091",
@@ -8286,7 +8331,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 53
+          "testCount": 54
         },
         {
           "id": "FR-094",
@@ -8294,7 +8339,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 34
+          "testCount": 35
         },
         {
           "id": "FR-095",
@@ -8302,7 +8347,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 61
+          "testCount": 62
         },
         {
           "id": "FR-097",
@@ -8318,7 +8363,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-102",
@@ -8326,7 +8371,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 19
+          "testCount": 20
         },
         {
           "id": "FR-103",
@@ -8358,7 +8403,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 12,
-          "testCount": 31
+          "testCount": 32
         },
         {
           "id": "FR-107",
@@ -8366,7 +8411,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-108",
@@ -8382,7 +8427,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 64
+          "testCount": 65
         },
         {
           "id": "FR-110",
@@ -8390,7 +8435,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-123",
@@ -8398,7 +8443,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-124",
@@ -8414,7 +8459,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 21
+          "testCount": 22
         },
         {
           "id": "FR-133",
@@ -8422,7 +8467,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 16,
-          "testCount": 50
+          "testCount": 51
         },
         {
           "id": "FR-134",
@@ -8430,7 +8475,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-135",
@@ -8438,7 +8483,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 17,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-136",
@@ -8446,7 +8491,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-137",
@@ -8486,7 +8531,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-149",
@@ -8494,7 +8539,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 83
+          "testCount": 84
         },
         {
           "id": "FR-150",
@@ -8510,7 +8555,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-152",
@@ -8518,7 +8563,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-153",
@@ -8526,7 +8571,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-154",
@@ -8534,7 +8579,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-155",
@@ -8542,7 +8587,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-156",
@@ -8550,7 +8595,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 34
+          "testCount": 35
         },
         {
           "id": "FR-157",
@@ -8558,7 +8603,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 35
+          "testCount": 36
         },
         {
           "id": "FR-158",
@@ -8566,7 +8611,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-159",
@@ -8574,7 +8619,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-160",
@@ -8582,7 +8627,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-161",
@@ -8590,7 +8635,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-163",
@@ -8598,7 +8643,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 38
+          "testCount": 39
         },
         {
           "id": "FR-164",
@@ -8606,7 +8651,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 47
+          "testCount": 48
         },
         {
           "id": "FR-165",
@@ -8614,7 +8659,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 40
+          "testCount": 41
         },
         {
           "id": "FR-166",
@@ -8622,7 +8667,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-167",
@@ -8654,7 +8699,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 69
+          "testCount": 70
         },
         {
           "id": "FR-174",
@@ -8662,7 +8707,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 19
+          "testCount": 20
         },
         {
           "id": "FR-176",
@@ -8670,7 +8715,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 21
+          "testCount": 22
         },
         {
           "id": "FR-177",
@@ -8678,7 +8723,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-180",
@@ -8686,7 +8731,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 19
+          "testCount": 20
         },
         {
           "id": "FR-182",
@@ -8710,7 +8755,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-185",
@@ -8718,7 +8763,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 24
+          "testCount": 25
         },
         {
           "id": "FR-186",
@@ -8726,7 +8771,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 17
+          "testCount": 18
         },
         {
           "id": "FR-187",
@@ -8781,7 +8826,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-194",
@@ -8789,7 +8834,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-195",
@@ -8797,7 +8842,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-197",
@@ -8805,7 +8850,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 18
+          "testCount": 19
         },
         {
           "id": "FR-198",
@@ -8829,7 +8874,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-204",
@@ -8837,7 +8882,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-206",
@@ -8861,7 +8906,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-209",
@@ -8901,7 +8946,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-223",
@@ -8909,7 +8954,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-224",
@@ -8925,7 +8970,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-229",
@@ -8933,7 +8978,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-230",
@@ -8941,7 +8986,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 41
+          "testCount": 42
         },
         {
           "id": "FR-233",
@@ -8957,7 +9002,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 74
+          "testCount": 75
         },
         {
           "id": "FR-236",
@@ -8965,7 +9010,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-237",
@@ -8989,7 +9034,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-245",
@@ -8997,7 +9042,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 31
+          "testCount": 32
         },
         {
           "id": "FR-246",
@@ -9013,7 +9058,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 21
+          "testCount": 22
         },
         {
           "id": "FR-248",
@@ -9021,7 +9066,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 24
+          "testCount": 25
         },
         {
           "id": "FR-249",
@@ -9029,7 +9074,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 24
+          "testCount": 25
         },
         {
           "id": "FR-250",
@@ -9053,7 +9098,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 23,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-253",
@@ -9061,7 +9106,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 47
+          "testCount": 48
         },
         {
           "id": "FR-254",
@@ -9085,7 +9130,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 11,
-          "testCount": 33
+          "testCount": 34
         },
         {
           "id": "FR-269",
@@ -9093,7 +9138,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 9,
-          "testCount": 26,
+          "testCount": 27,
           "evidence": [
             "apps/server/src/app/api/business/kpis/[id]/observations/route.js",
             "apps/server/src/app/api/business/kpis/[id]/route.js",
@@ -9114,6 +9159,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -9138,7 +9184,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 14,
-          "testCount": 22,
+          "testCount": 23,
           "evidence": [
             "apps/server/src/app/api/business/goals/[id]/lead-measures/route.js",
             "apps/server/src/app/api/business/goals/[id]/wig/route.js",
@@ -9164,6 +9210,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -9224,7 +9271,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-278",
@@ -9257,7 +9304,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 2,
-          "testCount": 18,
+          "testCount": 19,
           "evidence": [
             "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/src/modules/project-manager/application/backup-service.js",
@@ -9267,6 +9314,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/marketing-report-native.test.js",
@@ -9287,7 +9335,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 15,
+          "testCount": 16,
           "evidence": [
             "apps/server/src/modules/project-manager/application/backup-service.js",
             "apps/server/tests/integration/backup.test.js",
@@ -9296,6 +9344,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/marketing-report-native.test.js",
@@ -9313,7 +9362,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 5,
-          "testCount": 23,
+          "testCount": 25,
           "evidence": [
             "apps/server/src/modules/project-manager/application/backup-service.js",
             "apps/server/src/modules/project-manager/application/file-asset-service.js",
@@ -9329,6 +9378,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
@@ -9342,6 +9392,7 @@
             "apps/server/tests/unit/fr045-filesystem-port.test.js",
             "apps/server/tests/unit/fr045-path-security.test.js",
             "apps/server/tests/unit/fr045-reconcile-cache.test.js",
+            "apps/server/tests/unit/local-file-mount-policy.test.js",
             "apps/server/tests/unit/pricing-backup.test.js"
           ]
         },
@@ -9351,7 +9402,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 24
+          "testCount": 25
         },
         {
           "id": "FR-286",
@@ -9359,7 +9410,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-289",
@@ -9386,7 +9437,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 3,
-          "testCount": 31,
+          "testCount": 32,
           "evidence": [
             "apps/server/src/app/api/internal/conversation-runtime/v2/[operation]/route.js",
             "apps/server/src/modules/project-manager/api-docs/openapi.js",
@@ -9404,6 +9455,7 @@
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -9430,7 +9482,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 15,
-          "testCount": 30,
+          "testCount": 32,
           "evidence": [
             "apps/server/src/app/api/files/[id]/recovery-operations/[operationId]/[action]/route.js",
             "apps/server/src/app/api/files/[id]/recovery-operations/[operationId]/route.js",
@@ -9458,6 +9510,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
             "apps/server/tests/integration/managed-blob-recovery-http.test.js",
@@ -9474,6 +9527,7 @@
             "apps/server/tests/unit/fr045-backup-contract.test.js",
             "apps/server/tests/unit/fr045-file-asset-service.test.js",
             "apps/server/tests/unit/fr058-file-manager-views-ui.test.js",
+            "apps/server/tests/unit/local-file-mount-policy.test.js",
             "apps/server/tests/unit/managed-blob-recovery-contract.test.js",
             "apps/server/tests/unit/pricing-backup.test.js",
             "apps/server/tests/unit/private-business-object-storage.test.js"
@@ -9485,7 +9539,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 29,
-          "testCount": 34,
+          "testCount": 35,
           "evidence": [
             "apps/server/src/app/(pm)/backup/page.jsx",
             "apps/server/src/app/api/backup/transfers/[jobId]/abandon/route.js",
@@ -9530,6 +9584,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
             "apps/server/tests/integration/managed-blob-recovery-http.test.js",
@@ -9558,7 +9613,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 8,
-          "testCount": 22,
+          "testCount": 23,
           "evidence": [
             "apps/server/src/app/api/businesses/[id]/office-designs/assets/[sha256]/route.js",
             "apps/server/src/app/api/businesses/[id]/office-designs/route.js",
@@ -9574,6 +9629,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/office-design-next-http.test.js",
@@ -9917,6 +9973,7 @@
             "apps/server/tests/integration/fr072-file-asset-authorization.test.js",
             "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
             "apps/server/tests/integration/fr072-project-file-authorization.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/pipeline-bundle-handoff.test.js",
             "apps/server/tests/integration/pipeline-contract-regressions.test.js",
@@ -9943,6 +10000,7 @@
             "apps/server/tests/unit/fr046-auth-route.test.js",
             "apps/server/tests/unit/handoff-contract.test.js",
             "apps/server/tests/unit/handoff-migration.test.js",
+            "apps/server/tests/unit/local-file-mount-policy.test.js",
             "apps/server/tests/unit/pipeline-edge-interactions.test.js",
             "apps/server/tests/unit/pipeline-finite-progress.test.js",
             "apps/server/tests/unit/pipeline-handoff-recovery.test.js",
@@ -10020,6 +10078,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -10068,6 +10127,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -10111,6 +10171,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/marketing-report-native.test.js",
@@ -10138,6 +10199,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/marketing-report-native.test.js",
@@ -10169,6 +10231,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
@@ -10182,6 +10245,7 @@
             "apps/server/tests/unit/fr045-filesystem-port.test.js",
             "apps/server/tests/unit/fr045-path-security.test.js",
             "apps/server/tests/unit/fr045-reconcile-cache.test.js",
+            "apps/server/tests/unit/local-file-mount-policy.test.js",
             "apps/server/tests/unit/pricing-backup.test.js"
           ]
         },
@@ -10224,6 +10288,7 @@
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
@@ -10276,6 +10341,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
             "apps/server/tests/integration/managed-blob-recovery-http.test.js",
@@ -10292,6 +10358,7 @@
             "apps/server/tests/unit/fr045-backup-contract.test.js",
             "apps/server/tests/unit/fr045-file-asset-service.test.js",
             "apps/server/tests/unit/fr058-file-manager-views-ui.test.js",
+            "apps/server/tests/unit/local-file-mount-policy.test.js",
             "apps/server/tests/unit/managed-blob-recovery-contract.test.js",
             "apps/server/tests/unit/pricing-backup.test.js",
             "apps/server/tests/unit/private-business-object-storage.test.js"
@@ -10346,6 +10413,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
             "apps/server/tests/integration/managed-blob-recovery-http.test.js",
@@ -10388,6 +10456,7 @@
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
             "apps/server/tests/integration/office-design-next-http.test.js",
@@ -10542,8 +10611,8 @@
           "title": "Managed local file workspace",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 28,
-          "testCount": 52
+          "codeCount": 31,
+          "testCount": 56
         },
         {
           "id": "FR-058",
@@ -10574,17 +10643,20 @@
         "apps/server/src/app/api/projects/[id]/files/route.js",
         "apps/server/src/config/domains.js",
         "apps/server/src/config/modules.js",
+        "apps/server/src/lib/config-validation.js",
         "apps/server/src/modules/project-manager/application/backup-service.js",
         "apps/server/src/modules/project-manager/application/file-asset-service.js",
         "apps/server/src/modules/project-manager/application/file-manager-read-model.js",
         "apps/server/src/modules/project-manager/application/file-reconcile-cache-service.js",
         "apps/server/src/modules/project-manager/application/local-file-reveal-service.js",
+        "apps/server/src/modules/project-manager/application/managed-blob-transfer-service.js",
         "apps/server/src/modules/project-manager/application/project-authorization.js",
         "apps/server/src/modules/project-manager/application/project-file-service.js",
         "apps/server/src/modules/project-manager/components/FileManagerViews.jsx",
         "apps/server/src/modules/project-manager/components/ManagedFilesPanel.jsx",
         "apps/server/src/modules/project-manager/components/useApi.js",
         "apps/server/src/modules/project-manager/local-files/filesystem-port.js",
+        "apps/server/src/modules/project-manager/local-files/mount-policy.js",
         "apps/server/src/modules/project-manager/local-files/path-security.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr045-files.spec.js",
@@ -10603,6 +10675,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
         "apps/server/tests/integration/managed-blob-transfer.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
@@ -10617,8 +10690,10 @@
         "apps/server/tests/unit/authorization-seam-list-routes.test.js",
         "apps/server/tests/unit/authorization-seam-routes.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
+        "apps/server/tests/unit/config-validation.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
+        "apps/server/tests/unit/file-content-route-errors.test.js",
         "apps/server/tests/unit/file-content-route-headers.test.js",
         "apps/server/tests/unit/fr045-api-ui-contract.test.js",
         "apps/server/tests/unit/fr045-backup-contract.test.js",
@@ -10635,6 +10710,7 @@
         "apps/server/tests/unit/fr058-file-manager-views-ui.test.js",
         "apps/server/tests/unit/inventory-routes.test.js",
         "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+        "apps/server/tests/unit/local-file-mount-policy.test.js",
         "apps/server/tests/unit/marketing-navigation.test.js",
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
@@ -10691,7 +10767,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 13,
-          "testCount": 33
+          "testCount": 34
         },
         {
           "id": "FR-269",
@@ -10699,7 +10775,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 10,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-270",
@@ -10707,7 +10783,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 14,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-271",
@@ -10781,6 +10857,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -11161,7 +11238,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 4,
-          "testCount": 22
+          "testCount": 23
         }
       ],
       "evidence": [
@@ -11175,6 +11252,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
@@ -11244,7 +11322,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 23,
-          "testCount": 43
+          "testCount": 45
         },
         {
           "id": "FR-085",
@@ -11313,6 +11391,7 @@
         "apps/server/tests/integration/fr072-project-file-authorization.test.js",
         "apps/server/tests/integration/fr072-work-service-authorization.test.js",
         "apps/server/tests/integration/line-project-work-tools.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/pipeline-bundle-handoff.test.js",
@@ -11350,6 +11429,7 @@
         "apps/server/tests/unit/global-view-drilldown.test.js",
         "apps/server/tests/unit/handoff-contract.test.js",
         "apps/server/tests/unit/handoff-migration.test.js",
+        "apps/server/tests/unit/local-file-mount-policy.test.js",
         "apps/server/tests/unit/pipeline-edge-interactions.test.js",
         "apps/server/tests/unit/pipeline-finite-progress.test.js",
         "apps/server/tests/unit/pipeline-handoff-recovery.test.js",
@@ -11420,7 +11500,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 18
+          "testCount": 19
         }
       ],
       "evidence": [
@@ -11457,6 +11537,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
@@ -11628,7 +11709,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 26,
-          "testCount": 34
+          "testCount": 35
         },
         {
           "id": "FR-095",
@@ -11636,7 +11717,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 34,
-          "testCount": 61
+          "testCount": 62
         },
         {
           "id": "FR-096",
@@ -11752,6 +11833,7 @@
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
         "apps/server/tests/integration/line-worker-memory.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/mfa-totp-lifecycle.test.js",
@@ -11840,7 +11922,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 6,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-101",
@@ -11870,6 +11952,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
@@ -11968,7 +12051,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 21,
-          "testCount": 64
+          "testCount": 65
         },
         {
           "id": "FR-110",
@@ -11976,7 +12059,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 18,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-111",
@@ -11992,7 +12075,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 32,
-          "testCount": 69
+          "testCount": 70
         },
         {
           "id": "FR-254",
@@ -12105,6 +12188,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
         "apps/server/tests/integration/managed-blob-recovery.test.js",
         "apps/server/tests/integration/managed-blob-transfer.test.js",
@@ -12236,7 +12320,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 6,
-          "testCount": 21
+          "testCount": 22
         },
         {
           "id": "FR-128",
@@ -12262,6 +12346,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -12309,7 +12394,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 29,
-          "testCount": 50
+          "testCount": 51
         },
         {
           "id": "FR-134",
@@ -12317,7 +12402,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 7,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-135",
@@ -12325,7 +12410,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 32,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-136",
@@ -12333,7 +12418,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 25
+          "testCount": 26
         }
       ],
       "evidence": [
@@ -12384,6 +12469,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -12614,7 +12700,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 37,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-147",
@@ -12630,7 +12716,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 26,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-152",
@@ -12638,7 +12724,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 17,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-153",
@@ -12646,7 +12732,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 18,
-          "testCount": 22
+          "testCount": 23
         }
       ],
       "evidence": [
@@ -12724,6 +12810,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -12808,7 +12895,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 49,
-          "testCount": 83
+          "testCount": 84
         },
         {
           "id": "FR-150",
@@ -12920,6 +13007,7 @@
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
         "apps/server/tests/integration/line-worker-memory.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -13010,7 +13098,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 29,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-155",
@@ -13018,7 +13106,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-156",
@@ -13026,7 +13114,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 12,
-          "testCount": 34
+          "testCount": 35
         }
       ],
       "evidence": [
@@ -13092,6 +13180,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -13155,7 +13244,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 21,
-          "testCount": 35
+          "testCount": 36
         },
         {
           "id": "FR-158",
@@ -13163,7 +13252,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-159",
@@ -13171,7 +13260,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 23,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-160",
@@ -13179,7 +13268,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 22,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-162",
@@ -13195,7 +13284,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 17,
-          "testCount": 24
+          "testCount": 25
         }
       ],
       "evidence": [
@@ -13302,6 +13391,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-broadcast-intent.test.js",
         "apps/server/tests/integration/marketing-campaign-execution.test.js",
@@ -13382,7 +13472,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 32
+          "testCount": 33
         }
       ],
       "evidence": [
@@ -13406,6 +13496,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -13460,7 +13551,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 38
+          "testCount": 39
         },
         {
           "id": "FR-166",
@@ -13468,7 +13559,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 37
+          "testCount": 38
         }
       ],
       "evidence": [
@@ -13505,6 +13596,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -13566,7 +13658,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 28,
-          "testCount": 47
+          "testCount": 48
         },
         {
           "id": "FR-165",
@@ -13574,7 +13666,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 16,
-          "testCount": 40
+          "testCount": 41
         }
       ],
       "evidence": [
@@ -13625,6 +13717,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -13700,7 +13793,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 12,
-          "testCount": 19
+          "testCount": 20
         },
         {
           "id": "FR-175",
@@ -13716,7 +13809,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 21
+          "testCount": 22
         },
         {
           "id": "FR-177",
@@ -13724,7 +13817,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 11,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-178",
@@ -13748,7 +13841,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 19
+          "testCount": 20
         },
         {
           "id": "FR-181",
@@ -13772,7 +13865,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 22
+          "testCount": 23
         }
       ],
       "evidence": [
@@ -13850,6 +13943,7 @@
         "apps/server/tests/integration/line-product-facts.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -14074,7 +14168,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-194",
@@ -14082,7 +14176,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 32
+          "testCount": 33
         }
       ],
       "evidence": [
@@ -14126,6 +14220,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -14179,7 +14274,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-196",
@@ -14195,7 +14290,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 5,
-          "testCount": 18
+          "testCount": 19
         },
         {
           "id": "FR-200",
@@ -14251,6 +14346,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -14401,7 +14497,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-204",
@@ -14409,7 +14505,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 11,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-205",
@@ -14476,6 +14572,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -14533,7 +14630,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 12,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-209",
@@ -14592,6 +14689,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -14761,7 +14859,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 7,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-219",
@@ -14791,6 +14889,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -14845,7 +14944,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 23,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-224",
@@ -14869,7 +14968,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 6,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-227",
@@ -14952,6 +15051,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -15040,7 +15140,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 5,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-230",
@@ -15048,7 +15148,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 17,
-          "testCount": 41
+          "testCount": 42
         },
         {
           "id": "FR-231",
@@ -15161,6 +15261,7 @@
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
         "apps/server/tests/integration/line-worker-memory.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/msp-retention-fence.test.js",
@@ -15241,7 +15342,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 32,
-          "testCount": 74
+          "testCount": 75
         },
         {
           "id": "FR-236",
@@ -15249,7 +15350,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 16,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-237",
@@ -15360,6 +15461,7 @@
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
         "apps/server/tests/integration/line-worker-memory.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/main-dev-test-rag-delivery.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
@@ -15514,7 +15616,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 13,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-244",
@@ -15566,6 +15668,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
@@ -15617,7 +15720,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 11,
-          "testCount": 31
+          "testCount": 32
         },
         {
           "id": "FR-246",
@@ -15660,6 +15763,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -15709,7 +15813,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 21
+          "testCount": 22
         },
         {
           "id": "FR-248",
@@ -15717,7 +15821,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 24
+          "testCount": 25
         },
         {
           "id": "FR-249",
@@ -15725,7 +15829,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 24
+          "testCount": 25
         }
       ],
       "evidence": [
@@ -15754,6 +15858,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -16636,7 +16741,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 4,
-          "testCount": 15
+          "testCount": 16
         }
       ],
       "evidence": [
@@ -16650,6 +16755,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/managed-blob-transfer.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
@@ -17053,7 +17159,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 36,
-          "testCount": 58
+          "testCount": 59
         }
       ],
       "evidence": [
@@ -17129,6 +17235,7 @@
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
         "apps/server/tests/integration/line-worker-memory.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/managed-blob-transfer.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
@@ -17309,7 +17416,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 14,
-          "testCount": 26
+          "testCount": 27
         }
       ],
       "evidence": [
@@ -17343,6 +17450,7 @@
         "apps/server/tests/integration/line-project-work-tools.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -18152,7 +18260,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 94,
-          "testCount": 99
+          "testCount": 100
         }
       ],
       "evidence": [
@@ -18303,6 +18411,7 @@
         "apps/server/tests/unit/entry-page-titles.test.js",
         "apps/server/tests/unit/entry-routing-boundary.test.js",
         "apps/server/tests/unit/entry-surfaces.test.js",
+        "apps/server/tests/unit/file-content-route-errors.test.js",
         "apps/server/tests/unit/file-content-route-headers.test.js",
         "apps/server/tests/unit/fr036-team-authorization.test.js",
         "apps/server/tests/unit/fr045-api-ui-contract.test.js",
@@ -18755,7 +18864,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 32
+          "testCount": 33
         }
       ],
       "evidence": [
@@ -18785,6 +18894,7 @@
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
         "apps/server/tests/integration/line-worker-memory.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/memory-trace-linkage.test.js",
@@ -19229,7 +19339,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 25
+          "testCount": 26
         }
       ],
       "evidence": [
@@ -19257,6 +19367,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -19382,7 +19493,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 33,
-          "testCount": 85
+          "testCount": 87
         }
       ],
       "evidence": [
@@ -19473,6 +19584,7 @@
         "apps/server/tests/integration/fr238-line-studio-description-admission.test.js",
         "apps/server/tests/integration/line-channel-credential-routes.test.js",
         "apps/server/tests/integration/line-project-work-tools.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
         "apps/server/tests/integration/pipeline-canvas-adapter.test.js",
         "apps/server/tests/integration/pipeline-contract-regressions.test.js",
@@ -19494,6 +19606,7 @@
         "apps/server/tests/unit/global-view-drilldown.test.js",
         "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
         "apps/server/tests/unit/inventory-recipe-ui.test.js",
+        "apps/server/tests/unit/local-file-mount-policy.test.js",
         "apps/server/tests/unit/people-service.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/project-dependency-service.test.js",
@@ -19650,7 +19763,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 12,
-          "testCount": 49
+          "testCount": 51
         }
       ],
       "evidence": [
@@ -19684,6 +19797,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
@@ -19704,6 +19818,7 @@
         "apps/server/tests/unit/fr046-api-ui-contract.test.js",
         "apps/server/tests/unit/fr061-per-business-domain-visibility.test.js",
         "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+        "apps/server/tests/unit/local-file-mount-policy.test.js",
         "apps/server/tests/unit/operator-bootstrap.test.js",
         "apps/server/tests/unit/platform-control-entry-link.test.js",
         "apps/server/tests/unit/platform-control-guard.test.js",
@@ -19791,7 +19906,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 11,
-          "testCount": 27
+          "testCount": 28
         }
       ],
       "evidence": [
@@ -19816,6 +19931,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/market-intelligence-translation-run.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
@@ -19859,7 +19975,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 1,
-          "testCount": 12
+          "testCount": 13
         }
       ],
       "evidence": [
@@ -19870,6 +19986,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
@@ -19904,7 +20021,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 41,
-          "testCount": 53
+          "testCount": 54
         }
       ],
       "evidence": [
@@ -19941,6 +20058,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/market-core-facade-http.test.js",
         "apps/server/tests/integration/market-intelligence-observation-feed.test.js",
         "apps/server/tests/integration/market-intelligence-persistence.test.js",
@@ -20030,7 +20148,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 3,
-          "testCount": 19
+          "testCount": 20
         }
       ],
       "evidence": [
@@ -20044,6 +20162,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
@@ -20270,7 +20389,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 14,
-          "testCount": 31
+          "testCount": 32
         }
       ],
       "evidence": [
@@ -20298,6 +20417,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -20346,7 +20466,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 3,
-          "testCount": 23
+          "testCount": 24
         }
       ],
       "evidence": [
@@ -20360,6 +20480,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
@@ -20818,7 +20939,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 12,
-          "testCount": 22
+          "testCount": 23
         }
       ],
       "evidence": [
@@ -20843,6 +20964,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -21554,7 +21676,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 11,
-          "testCount": 17
+          "testCount": 18
         }
       ],
       "evidence": [
@@ -21578,6 +21700,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -21880,7 +22003,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 30,
-          "testCount": 54
+          "testCount": 55
         }
       ],
       "evidence": [
@@ -21932,6 +22055,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -21996,7 +22120,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 23,
-          "testCount": 47
+          "testCount": 48
         }
       ],
       "evidence": [
@@ -22038,6 +22162,7 @@
         "apps/server/tests/integration/line-published-price-reader.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
         "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
         "apps/server/tests/integration/managed-blob-recovery.test.js",
@@ -22209,7 +22334,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 6,
-          "testCount": 28
+          "testCount": 29
         }
       ],
       "evidence": [
@@ -22232,6 +22357,7 @@
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
         "apps/server/tests/integration/line-worker-memory.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/phase-b-recovery.test.js",
@@ -22366,7 +22492,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 8,
-          "testCount": 18
+          "testCount": 19
         }
       ],
       "evidence": [
@@ -22384,6 +22510,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/marketing-report-native.test.js",
@@ -22425,7 +22552,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 4,
-          "testCount": 15
+          "testCount": 16
         }
       ],
       "evidence": [
@@ -22439,6 +22566,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/marketing-report-native.test.js",
@@ -22476,7 +22604,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 5,
-          "testCount": 23
+          "testCount": 25
         }
       ],
       "evidence": [
@@ -22494,6 +22622,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
@@ -22507,6 +22636,7 @@
         "apps/server/tests/unit/fr045-filesystem-port.test.js",
         "apps/server/tests/unit/fr045-path-security.test.js",
         "apps/server/tests/unit/fr045-reconcile-cache.test.js",
+        "apps/server/tests/unit/local-file-mount-policy.test.js",
         "apps/server/tests/unit/pricing-backup.test.js"
       ]
     },
@@ -22535,7 +22665,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 6,
-          "testCount": 24
+          "testCount": 25
         }
       ],
       "evidence": [
@@ -22559,6 +22689,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -22595,7 +22726,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 4,
-          "testCount": 28
+          "testCount": 29
         }
       ],
       "evidence": [
@@ -22618,6 +22749,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/phase-b-recovery.test.js",
@@ -22776,7 +22908,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 17,
-          "testCount": 31
+          "testCount": 32
         }
       ],
       "evidence": [
@@ -22809,6 +22941,7 @@
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-disclosure-policy.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -22856,7 +22989,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 16,
-          "testCount": 30
+          "testCount": 32
         }
       ],
       "evidence": [
@@ -22887,6 +23020,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
         "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
         "apps/server/tests/integration/managed-blob-recovery-http.test.js",
@@ -22903,6 +23037,7 @@
         "apps/server/tests/unit/fr045-backup-contract.test.js",
         "apps/server/tests/unit/fr045-file-asset-service.test.js",
         "apps/server/tests/unit/fr058-file-manager-views-ui.test.js",
+        "apps/server/tests/unit/local-file-mount-policy.test.js",
         "apps/server/tests/unit/managed-blob-recovery-contract.test.js",
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/private-business-object-storage.test.js"
@@ -22935,7 +23070,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 31,
-          "testCount": 34
+          "testCount": 35
         }
       ],
       "evidence": [
@@ -22984,6 +23119,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
         "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
         "apps/server/tests/integration/managed-blob-recovery-http.test.js",
@@ -23032,7 +23168,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 8,
-          "testCount": 22
+          "testCount": 23
         }
       ],
       "evidence": [
@@ -23050,6 +23186,7 @@
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
         "apps/server/tests/integration/office-design-next-http.test.js",
@@ -23613,7 +23750,7 @@
       "title": "Person-attributed usage retention is bounded",
       "status": "verified",
       "codeCount": 3,
-      "testCount": 13,
+      "testCount": 14,
       "domains": [
         "platform-control",
         "project-manager"

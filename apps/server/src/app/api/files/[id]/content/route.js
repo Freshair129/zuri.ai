@@ -9,6 +9,12 @@
 // as plain text, everything else downloads, and every response carries nosniff and a
 // sandboxing CSP.
 // @tested tests/unit/file-content-route-headers.test.js
+// @req FR-045 — a failed read answers with a known refusal or a generic error:
+// filesystem and storage failures carry absolute paths and object keys, so their
+// text is logged server-side and never returned to the caller.
+// @spec SEC-007
+// @tested tests/unit/file-content-route-errors.test.js
+import { handle, httpError, internalErrorResponse } from '../../../_helpers'
 import { resolveRequestViewer } from '@/modules/identity/request-viewer'
 import { resolveFileAssetContent } from '@/modules/project-manager/application/file-asset-service'
 
@@ -30,10 +36,43 @@ function presentation(mime) {
   return { type: 'application/octet-stream', disposition: 'attachment', csp: SANDBOX_CSP }
 }
 
+// The refusals `resolveFileAssetContent` raises on purpose. Their text names a
+// rule or a state, never a location, so it is safe to return. Anything else —
+// a filesystem error, an object-storage error, a database error — is unexpected
+// here and answers with the shared generic 500.
+const KNOWN_REFUSALS = [
+  [/^File asset not found$/, 404],
+  [/^Active local workspace mount not found$/, 404],
+  [/^Business access denied \(not visible\)$/, 400],
+  [/^File asset is [A-Z_]+$/, 400],
+  [/^Only active local files and managed blobs expose managed content$/, 400],
+  [/^Managed blob reference is missing$/, 400],
+  [/^Recovered managed blob content evidence is invalid$/, 400],
+]
+// Local-file errors that are path-free by construction (local-files/mount-policy.js,
+// local-files/path-security.js) and carry the status their author chose.
+const PATH_FREE_LOCAL_ERRORS = new Set(['LocalFileAccessError', 'LocalPathSecurityError', 'LocalFilesystemError'])
+
+function knownRefusal(error) {
+  const message = typeof error?.message === 'string' ? error.message : ''
+  const status = Number(error?.status)
+  if (PATH_FREE_LOCAL_ERRORS.has(error?.name) && status >= 400 && status < 500) return httpError(status, message)
+  const known = KNOWN_REFUSALS.find(([pattern]) => pattern.test(message))
+  return known ? httpError(known[1], message) : null
+}
+
 export async function GET(request, { params }) {
-  try {
+  return handle(async () => {
     const viewer = await resolveRequestViewer(request)
-    const { asset, content } = await resolveFileAssetContent(params.id, { visibleBusinessIds: viewer.visibleBusinessIds })
+    let resolved
+    try {
+      resolved = await resolveFileAssetContent(params.id, { visibleBusinessIds: viewer.visibleBusinessIds })
+    } catch (error) {
+      const refusal = knownRefusal(error)
+      if (refusal) throw refusal
+      return internalErrorResponse(error)
+    }
+    const { asset, content } = resolved
     const safeName = asset.name.replace(/["\r\n]/g, '_')
     const { type, disposition, csp } = presentation(asset.mime)
     const headers = {
@@ -45,7 +84,5 @@ export async function GET(request, { params }) {
     }
     if (csp) headers['Content-Security-Policy'] = csp
     return new Response(content, { headers })
-  } catch (error) {
-    return Response.json({ error: error?.message || 'Unable to read file' }, { status: /not found/i.test(error?.message || '') ? 404 : 400 })
-  }
+  })
 }
