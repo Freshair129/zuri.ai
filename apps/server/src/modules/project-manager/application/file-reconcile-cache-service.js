@@ -13,6 +13,16 @@ import { buildBusinessFileManagerReadModel } from './file-manager-read-model'
 import { createLocalFilesystemPort } from '../local-files/filesystem-port'
 import { normalizeClientRelativePath, normalizeMountRoot, pathFlavorForRoot, resolveContainedPath, resolveLexicalContainedPath } from '../local-files/path-security'
 import { assertBusinessWritable } from './project-authorization'
+// @req FR-045 — scan, reconcile and cache rebuild walk or write the server's own
+// filesystem, so each re-checks the stored mount root against the bridge flag
+// and the operator allowlist before any IO.
+// @spec SEC-007, ADR-016 D7/D8
+// @tested tests/unit/local-file-mount-policy.test.js, tests/integration/local-file-mount-boundary.test.js
+import {
+  assertLocalMountRootApproved,
+  assertLocalMountRootContained,
+  pathFreeLocalFileError,
+} from '../local-files/mount-policy'
 
 async function activeMount(db, mountId, businessId) {
   const mount = await db.localWorkspaceMount.findUnique({ where: { id: mountId } })
@@ -20,7 +30,8 @@ async function activeMount(db, mountId, businessId) {
   return mount
 }
 
-export async function scanLocalFiles(mountRoot, { fs = fsPromises } = {}) {
+export async function scanLocalFiles(mountRoot, { fs = fsPromises, env = process.env } = {}) {
+  await assertLocalMountRootContained(mountRoot, { env, realpath: fs.realpath })
   const found = []
   const walk = async (absoluteDir, relativeDir = '') => {
     const entries = await fs.readdir(absoluteDir, { withFileTypes: true })
@@ -44,12 +55,19 @@ export async function scanLocalFiles(mountRoot, { fs = fsPromises } = {}) {
 export async function reconcileLocalFiles({ businessId, mountId, confirm = false }, {
   db = prisma,
   viewer,
-  scan = scanLocalFiles,
+  env = process.env,
+  scan = (mountRoot) => scanLocalFiles(mountRoot, { env }),
 } = {}) {
   await assertBusinessWritable(viewer, businessId, { db })
   const mount = await activeMount(db, mountId, businessId)
+  assertLocalMountRootApproved(mount.rootPath, { env })
   const assets = await db.fileAsset.findMany({ where: { businessId, storageKind: 'LOCAL_FILE', deletedAt: null } })
-  const observed = await scan(mount.rootPath)
+  let observed
+  try {
+    observed = await scan(mount.rootPath)
+  } catch (error) {
+    throw pathFreeLocalFileError(error)
+  }
   const foldCase = pathFlavorForRoot(mount.rootPath) === 'windows'
   const pathKey = (value) => {
     const normalized = normalizeClientRelativePath(value)
@@ -74,10 +92,12 @@ export async function reconcileLocalFiles({ businessId, mountId, confirm = false
 export async function rebuildBusinessFileCache({ businessId, mountId }, {
   db = prisma,
   viewer,
-  filesystemPort = createLocalFilesystemPort(),
+  env = process.env,
+  filesystemPort = createLocalFilesystemPort({ env }),
 } = {}) {
   await assertBusinessWritable(viewer, businessId, { db })
   const mount = await activeMount(db, mountId, businessId)
+  assertLocalMountRootApproved(mount.rootPath, { env })
   const [projects, assets] = await Promise.all([
     db.project.findMany({ where: { businessId, deletedAt: null }, select: { id: true, code: true, name: true, businessId: true, deletedAt: true } }),
     db.fileAsset.findMany({ where: { businessId, deletedAt: null }, orderBy: { code: 'asc' } }),
@@ -89,8 +109,12 @@ export async function rebuildBusinessFileCache({ businessId, mountId }, {
   const relativePath = '.zuri/cache/business-overview/files.json'
   const stagingRoot = resolveLexicalContainedPath({ mountRoot: mount.rootPath, relativePath: '.zuri/temp' }).absolutePath
   const stagingName = `cache-${randomUUID()}.tmp`
-  await filesystemPort.stageWrite({ mountRoot: mount.rootPath, stagingRoot, stagingName, content: payload })
-  await filesystemPort.promote({ mountRoot: mount.rootPath, stagingRoot, stagingName, relativePath })
+  try {
+    await filesystemPort.stageWrite({ mountRoot: mount.rootPath, stagingRoot, stagingName, content: payload })
+    await filesystemPort.promote({ mountRoot: mount.rootPath, stagingRoot, stagingName, relativePath })
+  } catch (error) {
+    throw pathFreeLocalFileError(error)
+  }
   await recordAudit(db, { entityType: 'FILE_CACHE', entityId: businessId, action: 'REBUILT', payload: { sourceRevision, assetCount: readModel.assets.length } })
   return { businessId, mountId, sourceRevision, assetCount: readModel.assets.length, relativePath }
 }

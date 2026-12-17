@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { launchExplorer, revealFileAsset } from '@/modules/project-manager/application/local-file-reveal-service'
 import { buildOsChildEnv, OS_CHILD_ENV_NAMES } from '@/lib/os-child-env'
 import { makeViewer, ownsElsewhere } from '../factories/viewer'
+import { localFileEnv } from '../factories/local-file-env'
 
 const owner = makeViewer({ visibleBusinessIds: ['business-a'], ownedBusinessIds: ['business-a'] })
 
@@ -32,7 +33,7 @@ describe('FR-045 local reveal capability', () => {
     const realpath = vi.fn(async (value) => value)
     await expect(revealFileAsset('a', {
       requestUrl: 'http://127.0.0.1:3100/api/files/a/reveal', origin: 'http://127.0.0.1:3100', intent: 'reveal',
-    }, { db, viewer: owner, env: { ZURI_LOCAL_FILE_BRIDGE: '1' }, launcher, realpath })).resolves.toMatchObject({ revealed: true })
+    }, { db, viewer: owner, env: localFileEnv('D:\\workspace'), launcher, realpath })).resolves.toMatchObject({ revealed: true })
     expect(launcher).toHaveBeenCalledWith('D:\\workspace\\Projects\\P\\file.txt')
   })
 

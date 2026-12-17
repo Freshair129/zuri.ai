@@ -3,6 +3,7 @@
 // @tested tests/unit/fr045-file-asset-service.test.js
 import { describe, expect, it, vi } from 'vitest'
 import { makeViewer, makeOperatorViewer } from '../factories/viewer'
+import { identityRealpath, localFileEnv } from '../factories/local-file-env'
 import {
   createManagedFileAsset,
   deleteManagedFileAsset,
@@ -124,7 +125,7 @@ describe('FR-045 FileAsset service', () => {
       code: 'FIL-LOCAL', businessId: 'business-a', projectId: 'project-a', storageKind: 'LOCAL_FILE',
       mountId: 'mount-a', relativePath: 'Projects/P-A/Documents/file.txt', contentBase64: 'aGVsbG8=',
       name: 'file.txt', mime: 'text/plain', size: 5,
-    }, { db, viewer: owner, filesystemPort: port })).rejects.toMatchObject({ code: 'EXDEV' })
+    }, { db, viewer: owner, filesystemPort: port, env: localFileEnv('D:\\workspace') })).rejects.toMatchObject({ code: 'EXDEV' })
     expect(updates).toContainEqual(expect.objectContaining({ status: 'QUARANTINED' }))
     expect(port.cleanupStaged).toHaveBeenCalled()
     expect(port.stageWrite).toHaveBeenCalledWith(expect.objectContaining({ mountRoot: 'D:\\workspace' }))
@@ -138,7 +139,7 @@ describe('FR-045 FileAsset service', () => {
       localWorkspaceMount: { upsert },
       auditEvent: { create: vi.fn().mockResolvedValue({}) },
     }
-    await expect(upsertLocalWorkspaceMount({ businessId: 'business-a', deviceKey: 'desktop-a', rootPath: 'E:\\zuri' }, { db, viewer: owner }))
+    await expect(upsertLocalWorkspaceMount({ businessId: 'business-a', deviceKey: 'desktop-a', rootPath: 'E:\\zuri' }, { db, viewer: owner, env: localFileEnv('E:\\zuri'), realpath: identityRealpath }))
       .resolves.toMatchObject({ rootPath: 'E:\\zuri' })
     expect(upsert).toHaveBeenCalledWith(expect.objectContaining({
       where: { businessId_deviceKey: { businessId: 'business-a', deviceKey: 'desktop-a' } },
@@ -155,7 +156,7 @@ describe('FR-045 FileAsset service', () => {
 
     await upsertLocalWorkspaceMount({
       businessId: 'business-a', deviceKey: 'linux-host', rootPath: '/tmp/team/temporary/../workspace',
-    }, { db, viewer: owner })
+    }, { db, viewer: owner, env: localFileEnv('/tmp/team'), realpath: identityRealpath })
 
     expect(upsert).toHaveBeenCalledWith(expect.objectContaining({
       create: expect.objectContaining({ rootPath: '/tmp/team/workspace' }),
@@ -171,8 +172,9 @@ describe('FR-045 FileAsset service', () => {
       auditEvent: { create: vi.fn().mockResolvedValue({}) },
     }
     const filesystemPort = { read: vi.fn().mockResolvedValue(Buffer.from('ok')), stat: vi.fn().mockResolvedValue({ size: 2 }) }
-    await expect(resolveFileAssetContent('asset-a', { db, visibleBusinessIds: ['business-a'], filesystemPort })).resolves.toMatchObject({ content: Buffer.from('ok') })
-    await expect(relinkFileAsset('asset-a', { mountId: 'mount-a', relativePath: 'new.txt' }, { db, viewer: owner, filesystemPort })).resolves.toMatchObject({ relativePath: 'new.txt', status: 'ACTIVE' })
+    const env = localFileEnv('D:\\workspace')
+    await expect(resolveFileAssetContent('asset-a', { db, visibleBusinessIds: ['business-a'], filesystemPort, env })).resolves.toMatchObject({ content: Buffer.from('ok') })
+    await expect(relinkFileAsset('asset-a', { mountId: 'mount-a', relativePath: 'new.txt' }, { db, viewer: owner, filesystemPort, env })).resolves.toMatchObject({ relativePath: 'new.txt', status: 'ACTIVE' })
     await expect(deleteManagedFileAsset('asset-a', { db, viewer: owner })).resolves.toMatchObject({ status: 'MISSING' })
     expect(filesystemPort.stat).toHaveBeenCalledWith({ mountRoot: 'D:\\workspace', relativePath: 'new.txt' })
   })

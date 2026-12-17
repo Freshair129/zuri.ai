@@ -11,12 +11,17 @@ import prisma from '@/lib/db'
 import { recordAudit } from './audit'
 import { resolveContainedPath } from '../local-files/path-security'
 import { assertFileAssetWritable } from './project-authorization'
+// @req FR-045 — reveal resolves a path under the stored mount root, so it shares
+// the bridge flag and operator allowlist every other local file operation uses.
+// @spec SEC-007, ADR-016 D7/D8
+// @tested tests/unit/local-file-mount-policy.test.js, tests/unit/fr045-reveal.test.js
+import { assertLocalFileBridgeEnabled, assertLocalMountRootContained, pathFreeLocalFileError } from '../local-files/mount-policy'
 import fsPromises from 'node:fs/promises'
 
 const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]', '::1'])
 
 function validateLocalRequest({ requestUrl, origin, intent }, env) {
-  if (env.ZURI_LOCAL_FILE_BRIDGE !== '1') throw new Error('Local file bridge is disabled')
+  assertLocalFileBridgeEnabled(env)
   if (intent !== 'reveal') throw new Error('Explicit reveal intent is required')
   const request = new URL(requestUrl)
   if (!LOOPBACK.has(request.hostname)) throw new Error('Local file bridge requires loopback')
@@ -54,7 +59,13 @@ export async function revealFileAsset(fileId, requestContext, {
   if (asset.status !== 'ACTIVE') throw new Error(`File asset is ${asset.status}`)
   const mount = await db.localWorkspaceMount.findFirst({ where: { businessId: asset.businessId, status: 'ACTIVE' }, orderBy: { updatedAt: 'desc' } })
   if (!mount) throw new Error('Active local workspace mount not found')
-  const target = await resolveContainedPath({ mountRoot: mount.rootPath, relativePath: asset.relativePath, realpath })
+  let target
+  try {
+    await assertLocalMountRootContained(mount.rootPath, { env, realpath })
+    target = await resolveContainedPath({ mountRoot: mount.rootPath, relativePath: asset.relativePath, realpath })
+  } catch (error) {
+    throw pathFreeLocalFileError(error)
+  }
   await launcher(target.absolutePath)
   await recordAudit(db, { entityType: 'FILE_ASSET', entityId: asset.id, action: 'REVEALED', payload: { businessId: asset.businessId } })
   return { revealed: true, fileId: asset.id }

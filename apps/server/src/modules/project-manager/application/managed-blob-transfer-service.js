@@ -201,7 +201,7 @@ export function createManagedBlobBackupTransferService({ db = prisma, env = proc
       await recordAudit(tx, { entityType: 'OPERATOR_ACTION', entityId: 'local', action: 'BACKUP_EXPORT',
         actorId: proof.actorId, payload: { transferJobId: id, generation: fence.generation, includeBinaryContent } })
       const permit = createManagedBlobTransferSnapshotPermit(job.id)
-      const snapshot = await extractSnapshot({ db: tx, includeBinaryContent, transferPermit: permit })
+      const snapshot = await extractSnapshot({ db: tx, env, includeBinaryContent, transferPermit: permit })
       const sources = buildSourceList(snapshot)
       if (!sources.length || sources.length > codecProfile.maxEntries) throw unavailable(409, 'MANAGED_BLOB_TRANSFER_REQUIRED')
       const snapshotBytes = Buffer.from(canonicalJSON(snapshot))
@@ -765,7 +765,8 @@ export function createManagedBlobBackupTransferService({ db = prisma, env = proc
 
     let restoreRemounts
     try {
-      if (job.state === 'PREVIEWED') restoreRemounts = normalizeManagedBlobTransferRemounts(decoded.snapshot, input.remounts ?? [])
+      // @req FR-045 — a new remount plan is accepted only for operator-approved roots (SEC-007).
+      if (job.state === 'PREVIEWED') restoreRemounts = normalizeManagedBlobTransferRemounts(decoded.snapshot, input.remounts ?? [], { env })
       else {
         const persisted = JSON.parse(job.restoreRemountsJson || 'null')
         if (!Array.isArray(persisted)) throw new Error('Missing restore remount plan')
@@ -784,7 +785,7 @@ export function createManagedBlobBackupTransferService({ db = prisma, env = proc
       const entries = await db.managedBlobBackupTransferEntry.findMany({ where: { jobId: job.id }, orderBy: { objectId: 'asc' } })
       if (!entries.length || entries.some(entry => entry.state !== 'VERIFIED')) throw unavailable(409, 'MANAGED_BLOB_TRANSFER_RECONCILIATION_REQUIRED')
       const targetSnapshot = targetSnapshotWithRefs(decoded, entries)
-      const postpass = await completeManagedBlobTransferPostpass(targetSnapshot, { db, restoreClaim: claim, remounts: restoreRemounts })
+      const postpass = await completeManagedBlobTransferPostpass(targetSnapshot, { db, env, restoreClaim: claim, remounts: restoreRemounts })
       const done = await clearCompletedPackage(job.id)
       return { ...transferJobDTO(done), postpass }
     }
@@ -849,7 +850,7 @@ export function createManagedBlobBackupTransferService({ db = prisma, env = proc
         restoreClaim: claim, operatorProof: proof, workerId: worker.workerId, workerEpoch: worker.epoch,
         expectedJobVersion: currentJob.version, snapshotSha256: job.snapshotSha256, packageSha256: job.packageSha256,
         admissionSha256: digest(Buffer.from(canonicalJSON(admission))) })
-      const restored = await importSnapshot(targetSnapshot, { db, viewer, confirm: true, transferPermit: permit,
+      const restored = await importSnapshot(targetSnapshot, { db, viewer, env, confirm: true, transferPermit: permit,
         remounts: restoreRemounts })
       if (!restored?.restored) throw unavailable(409, 'MANAGED_BLOB_TRANSFER_METADATA_REFUSED')
       let done = await db.managedBlobBackupTransferJob.findUnique({ where: { id: job.id } })

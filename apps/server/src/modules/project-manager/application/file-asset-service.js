@@ -14,7 +14,19 @@ import prisma from '@/lib/db'
 import { retryOnCodeConflict, uniqueHumanCode } from '@/lib/ids'
 import { recordAudit } from './audit'
 import { createLocalFilesystemPort } from '../local-files/filesystem-port'
-import { normalizeMountRoot, resolveLexicalContainedPath } from '../local-files/path-security'
+import { resolveLexicalContainedPath } from '../local-files/path-security'
+// @req FR-045 — server-side local filesystem access requires the enabled bridge
+// and a mount root inside an operator-approved root, checked at mount upsert and
+// again against the stored root on every create, relink and content read.
+// @spec SEC-007, ADR-016 D7/D8
+// @tested tests/unit/local-file-mount-policy.test.js, tests/integration/local-file-mount-boundary.test.js
+import fsPromises from 'node:fs/promises'
+import {
+  assertLocalMountRootApproved,
+  assertLocalMountRootContained,
+  localFileBridgeEnabled,
+  pathFreeLocalFileError,
+} from '../local-files/mount-policy'
 import { createConfiguredManagedBlobObjectStoragePort } from '@/platform/storage/supabase-object-storage'
 import { parseBusinessObjectRef } from '@/platform/storage/private-business-object-storage'
 import { assertBusinessWritable, assertFileAssetWritable, assertInstallationOperatorWritable } from './project-authorization'
@@ -90,7 +102,7 @@ async function nextCode(db, name, explicit) {
 }
 
 export function localFileCapability(env = process.env) {
-  return env.ZURI_LOCAL_FILE_BRIDGE === '1'
+  return localFileBridgeEnabled(env)
     ? { available: true, reason: null }
     : { available: false, reason: 'Local file bridge is disabled' }
 }
@@ -103,7 +115,8 @@ export async function createManagedFileAsset(input, {
   // RBAC permission grant, not only ownership) may pass that predicate so this
   // gate agrees with it instead of re-narrowing to plain ownership.
   authorize,
-  filesystemPort = createLocalFilesystemPort(),
+  env = process.env,
+  filesystemPort = createLocalFilesystemPort({ env }),
 } = {}) {
   const value = fileInput.parse(input)
   await assertBusinessWritable(viewer, value.businessId, { db, ...(authorize ? { authorize } : {}) })
@@ -112,6 +125,9 @@ export async function createManagedFileAsset(input, {
     ? await db.localWorkspaceMount.findFirst({ where: { id: value.mountId, businessId: value.businessId, status: 'ACTIVE' } })
     : null
   if (value.storageKind === 'LOCAL_FILE' && !mount) throw new Error('Active local workspace mount not found')
+  // Refused before any row is written: the stored root is re-checked, so a mount
+  // that predates the allowlist (or was edited in the database) grants nothing.
+  if (mount) assertLocalMountRootApproved(mount.rootPath, { env })
 
   const content = value.storageKind === 'LOCAL_FILE' ? Buffer.from(value.contentBase64, 'base64') : null
   if (content && content.length !== value.size) throw new Error('Declared size does not match decoded content')
@@ -166,7 +182,7 @@ export async function createManagedFileAsset(input, {
   } catch (error) {
     await db.fileAsset.update({ where: { id: asset.id }, data: { status: 'QUARANTINED' } })
     await filesystemPort.cleanupStaged({ mountRoot: mount.rootPath, stagingRoot, stagingName }).catch(() => {})
-    throw error
+    throw pathFreeLocalFileError(error)
   }
 }
 
@@ -207,10 +223,22 @@ export async function listManagedFileAssets({ businessId, projectId = null }, {
     : buildBusinessFileManagerReadModel(args)
 }
 
-export async function upsertLocalWorkspaceMount(input, { db = prisma, viewer } = {}) {
+export async function upsertLocalWorkspaceMount(input, {
+  db = prisma,
+  viewer,
+  env = process.env,
+  realpath = fsPromises.realpath,
+} = {}) {
   const value = z.object({ businessId: z.string().min(1), deviceKey: z.string().min(1), rootPath: z.string().min(1) }).parse(input)
+  // Authorization first: a caller who does not own the Business learns nothing
+  // about how this installation is configured.
   const business = await assertBusinessWritable(viewer, value.businessId, { db })
-  const rootPath = normalizeMountRoot(value.rootPath)
+  let rootPath
+  try {
+    rootPath = await assertLocalMountRootContained(value.rootPath, { env, realpath })
+  } catch (error) {
+    throw pathFreeLocalFileError(error)
+  }
   const mount = await db.localWorkspaceMount.upsert({
     where: { businessId_deviceKey: { businessId: value.businessId, deviceKey: value.deviceKey } },
     create: { tenantId: business.tenantId, businessId: value.businessId, deviceKey: value.deviceKey, rootPath },
@@ -228,7 +256,8 @@ export async function listLocalWorkspaceMounts(businessId, { db = prisma, visibl
 export async function resolveFileAssetContent(fileId, {
   db = prisma,
   visibleBusinessIds,
-  filesystemPort = createLocalFilesystemPort(),
+  env = process.env,
+  filesystemPort = createLocalFilesystemPort({ env }),
   objectStoragePort = null,
 } = {}) {
   const asset = await db.fileAsset.findUnique({ where: { id: fileId } })
@@ -259,7 +288,13 @@ export async function resolveFileAssetContent(fileId, {
     orderBy: { updatedAt: 'desc' },
   })
   if (!mount) throw new Error('Active local workspace mount not found')
-  const content = await filesystemPort.read({ mountRoot: mount.rootPath, relativePath: asset.relativePath })
+  assertLocalMountRootApproved(mount.rootPath, { env })
+  let content
+  try {
+    content = await filesystemPort.read({ mountRoot: mount.rootPath, relativePath: asset.relativePath })
+  } catch (error) {
+    throw pathFreeLocalFileError(error)
+  }
   return { asset, content }
 }
 
@@ -272,7 +307,8 @@ export async function createManagedBlobFileAsset(input, options = {}) {
 export async function relinkFileAsset(fileId, { mountId, relativePath }, {
   db = prisma,
   viewer,
-  filesystemPort = createLocalFilesystemPort(),
+  env = process.env,
+  filesystemPort = createLocalFilesystemPort({ env }),
 } = {}) {
   const asset = await db.fileAsset.findUnique({ where: { id: fileId } })
   if (!asset || asset.deletedAt) throw new Error('File asset not found')
@@ -280,7 +316,12 @@ export async function relinkFileAsset(fileId, { mountId, relativePath }, {
   if (asset.storageKind !== 'LOCAL_FILE') throw new Error('Only local files can be relinked')
   const mount = await db.localWorkspaceMount.findFirst({ where: { id: mountId, businessId: asset.businessId, status: 'ACTIVE' } })
   if (!mount) throw new Error('Active local workspace mount not found')
-  await filesystemPort.stat({ mountRoot: mount.rootPath, relativePath })
+  assertLocalMountRootApproved(mount.rootPath, { env })
+  try {
+    await filesystemPort.stat({ mountRoot: mount.rootPath, relativePath })
+  } catch (error) {
+    throw pathFreeLocalFileError(error)
+  }
   const updated = await db.fileAsset.update({
     where: { id: asset.id },
     data: { relativePath, status: 'ACTIVE', version: { increment: 1 } },

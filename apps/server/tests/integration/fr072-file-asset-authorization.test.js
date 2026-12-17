@@ -23,6 +23,7 @@ import { randomUUID } from 'node:crypto'
 import prisma from '@/lib/db'
 import { makeViewer, makeDevViewer, ownsElsewhere } from '../factories/viewer'
 import { createPortfolio, createTenant, createBusiness, createWorkspace } from '../factories/scope'
+import { localFileEnv } from '../factories/local-file-env'
 import {
   createManagedFileAsset,
   deleteManagedFileAsset,
@@ -36,6 +37,9 @@ let root
 let business, otherBusiness
 let owner, attacker, dev
 let mount
+// The installation operator approved this run's disposable folder; every refusal
+// below is therefore an authorization refusal, never a configuration one.
+let env
 
 async function refusalFrom(fn) {
   try {
@@ -49,6 +53,7 @@ async function refusalFrom(fn) {
 describe('FR-072 FileAsset/mount/reconcile/cache/reveal authorization', () => {
   beforeAll(async () => {
     root = await fs.mkdtemp(path.join(os.tmpdir(), 'zuri-fr072-fa-'))
+    env = localFileEnv(root)
     const suffix = randomUUID().slice(0, 8).toUpperCase()
     const portfolio = await createPortfolio({ name: `W7 FileAsset ${suffix}`, code: `PF-W7FA-${suffix}` })
     const tenant = await createTenant({ portfolioId: portfolio.id, name: `W7 FileAsset ${suffix}`, code: `TNT-W7FA-${suffix}` })
@@ -62,7 +67,7 @@ describe('FR-072 FileAsset/mount/reconcile/cache/reveal authorization', () => {
 
     mount = await upsertLocalWorkspaceMount(
       { businessId: business.id, deviceKey: `test-${suffix}`, rootPath: root },
-      { viewer: owner },
+      { viewer: owner, env },
     )
   })
 
@@ -74,7 +79,7 @@ describe('FR-072 FileAsset/mount/reconcile/cache/reveal authorization', () => {
     it('refuses a visible-but-not-owning attacker and a platform DEV, and permits the owner', async () => {
       for (const viewer of [attacker, dev]) {
         const error = await refusalFrom(() =>
-          upsertLocalWorkspaceMount({ businessId: business.id, deviceKey: 'attacker-device', rootPath: root }, { viewer }),
+          upsertLocalWorkspaceMount({ businessId: business.id, deviceKey: 'attacker-device', rootPath: root }, { viewer, env }),
         )
         expect(error.status).toBe(404)
         expect(error.message).toBe('Business not found')
@@ -85,17 +90,17 @@ describe('FR-072 FileAsset/mount/reconcile/cache/reveal authorization', () => {
 
       const remounted = await upsertLocalWorkspaceMount(
         { businessId: business.id, deviceKey: 'owner-device', rootPath: root },
-        { viewer: owner },
+        { viewer: owner, env },
       )
       expect(remounted.id).toBeTruthy()
     })
 
     it('refuses an unowned real Business identically to a fabricated one (no oracle)', async () => {
       const real = await refusalFrom(() =>
-        upsertLocalWorkspaceMount({ businessId: business.id, deviceKey: 'x', rootPath: root }, { viewer: attacker }),
+        upsertLocalWorkspaceMount({ businessId: business.id, deviceKey: 'x', rootPath: root }, { viewer: attacker, env }),
       )
       const fabricated = await refusalFrom(() =>
-        upsertLocalWorkspaceMount({ businessId: 'no-such-business-id', deviceKey: 'x', rootPath: root }, { viewer: attacker }),
+        upsertLocalWorkspaceMount({ businessId: 'no-such-business-id', deviceKey: 'x', rootPath: root }, { viewer: attacker, env }),
       )
       expect(real.status).toBe(404)
       expect(Number(fabricated.status) || 404).toBe(404)
@@ -135,18 +140,18 @@ describe('FR-072 FileAsset/mount/reconcile/cache/reveal authorization', () => {
         code: `FIL-W7FA-TARGET-${randomUUID().slice(0, 6)}`, businessId: business.id, storageKind: 'LOCAL_FILE',
         mountId: mount.id, relativePath: 'linked.txt', contentBase64: Buffer.from('hello').toString('base64'),
         name: 'linked.txt', mime: 'text/plain', size: 5,
-      }, { viewer: owner })
+      }, { viewer: owner, env })
     })
 
     it('refuses relink to the attacker and a platform DEV exactly like a nonexistent asset', async () => {
       const real = await refusalFrom(() =>
-        relinkFileAsset(asset.id, { mountId: mount.id, relativePath: 'linked.txt' }, { viewer: attacker }),
+        relinkFileAsset(asset.id, { mountId: mount.id, relativePath: 'linked.txt' }, { viewer: attacker, env }),
       )
       const devError = await refusalFrom(() =>
-        relinkFileAsset(asset.id, { mountId: mount.id, relativePath: 'linked.txt' }, { viewer: dev }),
+        relinkFileAsset(asset.id, { mountId: mount.id, relativePath: 'linked.txt' }, { viewer: dev, env }),
       )
       const fabricated = await refusalFrom(() =>
-        relinkFileAsset('no-such-file-id', { mountId: mount.id, relativePath: 'linked.txt' }, { viewer: attacker }),
+        relinkFileAsset('no-such-file-id', { mountId: mount.id, relativePath: 'linked.txt' }, { viewer: attacker, env }),
       )
       expect(real.status).toBe(404)
       expect(real.message).toBe('File asset not found')
@@ -162,7 +167,7 @@ describe('FR-072 FileAsset/mount/reconcile/cache/reveal authorization', () => {
             requestUrl: 'http://localhost:3100/api/files/x/reveal',
             origin: 'http://localhost:3100',
             intent: 'reveal',
-          }, { viewer, env: { ZURI_LOCAL_FILE_BRIDGE: '1' }, launcher: async () => { throw new Error('must not launch') } }),
+          }, { viewer, env, launcher: async () => { throw new Error('must not launch') } }),
         )
         expect(error.status).toBe(404)
         expect(error.message).toBe('File asset not found')
@@ -186,23 +191,23 @@ describe('FR-072 FileAsset/mount/reconcile/cache/reveal authorization', () => {
     it('refuses the attacker and a platform DEV, and permits the owner', async () => {
       for (const viewer of [attacker, dev]) {
         const reconcileError = await refusalFrom(() =>
-          reconcileLocalFiles({ businessId: business.id, mountId: mount.id }, { viewer }),
+          reconcileLocalFiles({ businessId: business.id, mountId: mount.id }, { viewer, env }),
         )
         expect(reconcileError.status).toBe(404)
         expect(reconcileError.message).toBe('Business not found')
 
         const cacheError = await refusalFrom(() =>
-          rebuildBusinessFileCache({ businessId: business.id, mountId: mount.id }, { viewer }),
+          rebuildBusinessFileCache({ businessId: business.id, mountId: mount.id }, { viewer, env }),
         )
         expect(cacheError.status).toBe(404)
         expect(cacheError.message).toBe('Business not found')
       }
 
       await expect(
-        reconcileLocalFiles({ businessId: business.id, mountId: mount.id }, { viewer: owner }),
+        reconcileLocalFiles({ businessId: business.id, mountId: mount.id }, { viewer: owner, env }),
       ).resolves.toMatchObject({ confirmed: false })
       await expect(
-        rebuildBusinessFileCache({ businessId: business.id, mountId: mount.id }, { viewer: owner }),
+        rebuildBusinessFileCache({ businessId: business.id, mountId: mount.id }, { viewer: owner, env }),
       ).resolves.toMatchObject({ businessId: business.id })
     })
   })

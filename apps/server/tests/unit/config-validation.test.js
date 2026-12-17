@@ -39,14 +39,34 @@ describe('validateRuntimeConfig', () => {
     ])
   })
 
+  // @req FR-045 — the local file bridge is useless, and silently so, without an
+  // operator allowlist of mount roots; boot names the variable.
+  // @spec SEC-007
+  it('names the mount-root allowlist when the local file bridge has none or a malformed entry', () => {
+    expect(validateRuntimeConfig({ ZURI_LOCAL_FILE_BRIDGE: '1' }).problems)
+      .toEqual([{ code: 'LOCAL_FILE_MOUNT_ROOTS_MISSING', variable: 'ZURI_LOCAL_FILE_MOUNT_ROOTS' }])
+    expect(validateRuntimeConfig({ ZURI_LOCAL_FILE_BRIDGE: '1', ZURI_LOCAL_FILE_MOUNT_ROOTS: ' ; ' }).problems.map(p => p.code))
+      .toEqual(['LOCAL_FILE_MOUNT_ROOTS_MISSING'])
+    expect(validateRuntimeConfig({ ZURI_LOCAL_FILE_BRIDGE: '1', ZURI_LOCAL_FILE_MOUNT_ROOTS: 'relative/dir;D:\\zuri-files' }).problems)
+      .toEqual([{ code: 'LOCAL_FILE_MOUNT_ROOT_INVALID', variable: 'ZURI_LOCAL_FILE_MOUNT_ROOTS' }])
+    expect(validateRuntimeConfig({ ZURI_LOCAL_FILE_BRIDGE: '1', ZURI_LOCAL_FILE_MOUNT_ROOTS: 'relative/dir' }).problems.map(p => p.code))
+      .toEqual(['LOCAL_FILE_MOUNT_ROOTS_MISSING', 'LOCAL_FILE_MOUNT_ROOT_INVALID'])
+    expect(validateRuntimeConfig({ ZURI_LOCAL_FILE_BRIDGE: '1', ZURI_LOCAL_FILE_MOUNT_ROOTS: 'D:\\zuri-files;/srv/zuri-files' }).ok).toBe(true)
+    // The bridge off needs no allowlist; a stray allowlist is still checked for shape.
+    expect(validateRuntimeConfig({ ZURI_LOCAL_FILE_MOUNT_ROOTS: '/srv/zuri-files' }).ok).toBe(true)
+    expect(validateRuntimeConfig({ ZURI_LOCAL_FILE_MOUNT_ROOTS: 'secret-relative-dir' }).problems.map(p => p.code)).toEqual(['LOCAL_FILE_MOUNT_ROOT_INVALID'])
+  })
+
   it('never includes a value in its output or log lines', () => {
-    const env = { ZURI_TRUSTED_PROXY_HOPS: 'sekret-value-123', NODE_ENV: 'production', ZURI_SESSION_SECRET: 'tiny-secret-xyz' }
+    const env = { ZURI_TRUSTED_PROXY_HOPS: 'sekret-value-123', NODE_ENV: 'production', ZURI_SESSION_SECRET: 'tiny-secret-xyz',
+      ZURI_LOCAL_FILE_BRIDGE: '1', ZURI_LOCAL_FILE_MOUNT_ROOTS: 'private-relative-root' }
     const result = validateRuntimeConfig(env)
     const warn = vi.fn()
     logConfigProblems(result, warn)
     const text = JSON.stringify(result) + warn.mock.calls.flat().join('\n')
     expect(text).not.toContain('sekret-value-123')
     expect(text).not.toContain('tiny-secret-xyz')
+    expect(text).not.toContain('private-relative-root')
     expect(warn).toHaveBeenCalledWith('[config] NUMERIC_ENV_INVALID: ZURI_TRUSTED_PROXY_HOPS')
   })
 })

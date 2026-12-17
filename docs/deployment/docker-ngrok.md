@@ -1,7 +1,7 @@
 ---
-version: "1.3.5b"
+version: "1.3.6b"
 created_at: "2026-09-03T21:30:00+07:00,CLAUDE"
-last_update: "2026-10-20,SOL"
+last_update: "2026-12-17,CLAUDE"
 status: "current"
 superseded_by: null
 attributes:
@@ -367,6 +367,16 @@ over plain HTTP from another host).
 
   Invalid numeric values fall back to the default. Restart `web` to apply a change.
 
+- **Managed local files (FR-045 / SEC-007).** The `web` container refuses every
+  operation that would read or write its own filesystem through a Business mount
+  unless `ZURI_LOCAL_FILE_BRIDGE=1` **and** the mount root lies inside a root
+  listed in `ZURI_LOCAL_FILE_MOUNT_ROOTS` (absolute roots separated by `;`). Both
+  are unset in the template, which is the right setting for any deployment that
+  accepts signups: a mount root is typed by a Business owner. Enable them only for
+  a dedicated, separately mounted data folder — never `/`, `/app` or a path that
+  holds configuration. Details:
+  [FR-045](../domains/project-manager/features/FR-045-managed-local-file-workspace.md#server-filesystem-boundary).
+
 ## Moving to a VPS later
 
 No application change is needed:
@@ -410,14 +420,19 @@ not being Vercel. Leave it unset otherwise.
 
 ## Known limits
 
-- FR-045 local file mounts use Windows path semantics on purpose (SEC-007); the
-  feature is unavailable inside the Linux container.
+- FR-045 local file mounts are off in the container unless the operator sets the
+  bridge and an approved root (see Security notes) and mounts that folder into
+  `web`; the default Compose file mounts none, so the feature is unavailable.
 - Ollama on the host is not reachable as a container "loopback" provider; the
   Phase 1 runtime should use its production provider path.
 - The edge-device heartbeat registry is process-local (FR-141); one container is
   one instance, which is the simplest case.
 
 ## Publication containment revision
+
+2026-12-17, version 1.3.5b → 1.3.6b: documents that managed local file access is
+refused unless the bridge and an operator-approved mount root are configured, and
+corrects the stale Windows-only limit. No Compose, image or environment change.
 
 2026-10-20, version 1.3.3b → 1.3.4b: public ingress requires explicit profile
 selection, an authtoken and an assigned domain; default deploy is local-only. A

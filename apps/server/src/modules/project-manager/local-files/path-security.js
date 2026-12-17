@@ -9,6 +9,9 @@ export class LocalPathSecurityError extends Error {
   constructor(message) {
     super(message)
     this.name = 'LocalPathSecurityError'
+    // A malformed or escaping path is the caller's input, never a server fault.
+    // Messages from this module name the rule that failed, never a path.
+    this.status = 400
   }
 }
 

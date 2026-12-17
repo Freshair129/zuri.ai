@@ -3,9 +3,9 @@ domain: project-manager
 feature: FR-045
 module: project-manager
 source: v2-native
-version: "0.3.0b"
+version: "0.4.0b"
 created_at: "2026-08-14T00:39:27+07:00,ATHER"
-last_update: "2026-08-14T01:35:58+07:00,ATHER"
+last_update: "2026-12-17T05:20:00+07:00,CLAUDE"
 status: "beta"
 ---
 
@@ -68,7 +68,7 @@ a mount plus normalized relative path. An external URL never grants filesystem I
 | `MISSING` | metadata remains; content operation explains missing path and offers authorized relink |
 | `QUARANTINED` | content is withheld pending validation/reconcile |
 | cache `STALE` | canonical SQLite query is used or cache is rebuilt; stale data is not presented as current |
-| local bridge unavailable | reveal action is disabled with capability explanation; content download remains separate |
+| local bridge unavailable | every server-side local file operation is refused with 403 and a capability explanation (see "Server filesystem boundary"); metadata listing, managed blobs and external URLs are unaffected |
 
 ## Implemented data design (SDD-023)
 
@@ -102,8 +102,51 @@ validation. New entity types are not accepted by free-form input.
 | POST | `/api/files/cache/rebuild` | rebuild disposable derived projections |
 
 All endpoints use the resolved viewer boundary. Local content and reveal additionally
-require an active Business/device mount; reveal remains disabled unless the local
-bridge capability is explicitly enabled on a same-origin loopback runtime.
+require an active Business/device mount, the enabled local bridge and an
+operator-approved mount root; reveal also requires a same-origin loopback runtime.
+
+## Server filesystem boundary
+
+A mount root is supplied by a Business owner, and on an installation with public
+signup a Business owner does not operate the machine. Mounted-root containment
+alone would then bound a file to a folder the caller picked. Two installation
+settings, read from the server environment, close that
+([change request](../../../change-requests/project-manager/local-file-operator-approved-roots-20261217.md)):
+
+| Variable | Meaning |
+|---|---|
+| `ZURI_LOCAL_FILE_BRIDGE` | `1` enables server-side local file access. Any other value, or unset, refuses it. |
+| `ZURI_LOCAL_FILE_MOUNT_ROOTS` | Absolute roots a mount may live in, separated by `;` — for example `D:\zuri-files;E:\shared\zuri` or `/srv/zuri-files;/mnt/team/zuri`. `:` is not a separator because it is part of a Windows drive root; a root whose name contains `;` cannot be listed. |
+
+- **Bridge off (default).** Registering or changing a mount, creating a
+  `LOCAL_FILE` asset, relink, content read, reconcile, cache rebuild, reveal and
+  the local content of binary backup export/restore are refused with 403
+  `Local file bridge is disabled`. Listing mounts and file metadata still works.
+  `MANAGED_BLOB` and `EXTERNAL_URL` behave exactly as before.
+- **Bridge on.** A mount root is accepted only when its normalised form equals or
+  is inside an approved root, compared segment by segment in the root's own path
+  flavour: Windows drive and UNC roots ignore case and separator style, POSIX
+  roots are case-sensitive, and a Windows root never matches a POSIX one. `/data`
+  does not approve `/database`; `..` is resolved before the comparison. An unset
+  or empty list refuses every root, and a filesystem root (`/`, `C:\`) is
+  accepted only if that root itself is listed. Refusal is 403
+  `Local file mount root is not approved for this installation`.
+- **Re-checked on every use.** The stored root of the mount is tested again on
+  each create, relink, read, reconcile, cache rebuild, reveal, export and restore,
+  and inside the filesystem port, so a mount row that predates the allowlist or
+  was edited in the database grants nothing. Where the filesystem is about to be
+  touched the test also runs on resolved real paths: a symlink or junction inside
+  an approved root cannot lead a mount out of it.
+- **Operator guidance.** List dedicated data folders. Never list `/`, a drive
+  root, the application directory or any folder holding configuration or secrets:
+  an approved root is readable and writable by every Business owner who registers
+  a mount inside it, and one Business can register a mount that overlaps another's.
+  Boot-time configuration validation names `ZURI_LOCAL_FILE_MOUNT_ROOTS` when the
+  bridge is on without a usable list or an entry is not an absolute root.
+
+Failures never return a host path: known refusals keep their 4xx, filesystem
+errors are replaced by `Local file not found` (404) or a generic failure, and the
+content route answers anything unexpected with the shared generic 500.
 
 ## Acceptance criteria
 
@@ -153,3 +196,4 @@ feature remains candidate and FR-037 stays operational.
 | 0.1.0b | 2026-08-14 | candidate | Initial stories, TDD, AC, security and compatibility boundary | — | ATHER |
 | 0.2.0b | 2026-08-14 | beta | Added verified W0-W3 delivery status without promoting full AC | — | ATHER |
 | 0.3.0b | 2026-08-14 | beta | Completed W4-W9, all AC, compatibility, backup/remount and retained-reference decision | fb5906a | ATHER |
+| 0.4.0b | 2026-12-17 | beta | Server filesystem boundary: local file operations require the bridge and an operator-approved mount root, re-checked on every use; path-free errors | — | CLAUDE |
