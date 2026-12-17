@@ -1,8 +1,8 @@
 ---
 id: ZAI:DEPLOY-DEMO-DATA-SEED
-version: "0.3.0"
+version: "0.3.1"
 created_at: "2026-12-03,CLAUDE"
-last_update: "2026-12-08,CLAUDE"
+last_update: "2026-12-17,CLAUDE"
 status: current
 superseded_by: null
 attributes:
@@ -133,10 +133,21 @@ npm run demo:provision -- --email customer@example.com                       # d
 npm run demo:provision -- --email customer@example.com --apply --confirm-target <target as printed>
 ```
 
-What it does (through the same services a founder uses: `createOnboardingWorkspace`, then
-`createBusinessInGroup`): one Portfolio, Tenant, Business `DEMO-PROV-<person code>`, Workspace and a
-tenant-wide OWNER Membership for that account, all named with `(ข้อมูลตัวอย่าง)`. It writes one audit event
-`DEMO_TENANT_PROVISIONED`. It loads no sample rows; run `demo:seed` separately if you want data.
+What it does (through the same services a founder uses: `createOnboardingWorkspace` first, which creates
+the Workspace group (Portfolio) the account owns, then `createBusinessInGroup` with that Portfolio's id, so the
+tenant is placed only in a group the account owns): one Portfolio, Tenant, Business `DEMO-PROV-<person code>`,
+one **empty** starter Space (Workspace) and a tenant-wide OWNER Membership for that account, all named with
+`(ข้อมูลตัวอย่าง)`, plus the standard Business template snapshot and default agent configuration every new
+Business receives. It writes one audit event `DEMO_TENANT_PROVISIONED`.
+
+**What it does not create:** no projects, workstreams or work items, and no staff, customers, products, stock,
+KPIs, goals or other sample rows. The account lands in an empty Business. Both the dry run and the applied run
+print this in English (the `DRY RUN` / `APPLIED` summary after the JSON lines).
+
+**Next UI step:** sign in as that account, open `/projects` and create the first project with the wizard. Use a
+Latin (A-Z, 0-9) token in the project and workstream names on a build that predates the wizard-codes change
+(a Thai-only name then gets a generic code); current builds give such names a unique code automatically. For
+sample data run `demo:seed` separately.
 
 Rules:
 
@@ -177,6 +188,8 @@ the KPI series are asserted against the data. The fresh-install path (current
 profile on an empty database) shares the same code and was run once separately. [tests/unit/demo-seed-cli.test.js](../../apps/server/tests/unit/demo-seed-cli.test.js)
 covers the target guard and argument handling.
 
+Version 0.3.1: documents exactly what `demo:provision` creates and does not create (an empty Business and Space, no
+project or sample rows), the next UI step, and that its printed output now says so.
 Version 0.3.0: adds the local-only `demo:provision` command for giving an existing account a demo tenant.
 Version 0.2.0: adds staff, assignees and due dates, milestones, teams, a stock ledger with unit costs,
 strategy/KPI/WIG data, consistent project statuses, top-up semantics and the opt-in `--reconcile` flag; records

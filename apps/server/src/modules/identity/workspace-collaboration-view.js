@@ -56,9 +56,46 @@ export const INVITE_HANDOFF_TH = {
   copyToken: 'คัดลอกรหัส',
   copyMessage: 'คัดลอกข้อความ',
   copied: 'คัดลอกแล้ว',
+  // Accepting an invite only creates the WorkspaceMembership. Business access is a
+  // separate grant made by the Business owner, so the sender has to be told the
+  // second step exists — otherwise the invitee lands on a dead end.
+  nextStep:
+    'หลังผู้รับกดรับคำเชิญแล้ว ยังต้องเพิ่มเขาเข้าธุรกิจอีกขั้นหนึ่งจึงจะเห็นงานของธุรกิจ — ไปที่หน้า "เพิ่มสมาชิกเข้าธุรกิจ" เพื่อมอบสิทธิ์',
+  nextStepLink: 'ไปหน้าเพิ่มสมาชิกเข้าธุรกิจ',
+}
+
+/** Where the owner grants Business access (the "เพิ่มสมาชิก" form). */
+export const BUSINESS_MEMBER_ADD_PATH = '/platform/users'
+
+/** Shown to a teammate who accepted an invite but holds no Business membership yet. */
+export const NO_BUSINESS_ACCESS_TH = {
+  title: 'ยังไม่มีสิทธิ์เข้าถึงธุรกิจ',
+  body:
+    'คุณเข้าร่วม Workspace แล้ว แต่เจ้าของ Workspace ยังไม่ได้เพิ่มคุณเข้าธุรกิจใด — กรุณาแจ้งเจ้าของ Workspace ให้เพิ่มคุณเข้าธุรกิจ แล้วกลับมาเปิดหน้านี้อีกครั้ง',
+  // A Workspace owner can create a Business themselves, so telling them to ask the
+  // owner would send them in a circle.
+  ownerBody: 'คุณเป็นเจ้าของ Workspace แล้ว แต่ยังไม่มีธุรกิจ — สร้างธุรกิจแรกด้วยแบบฟอร์ม "เพิ่มธุรกิจเมื่อพร้อม" ด้านบน',
 }
 
 const nonEmpty = (value) => typeof value === 'string' && value.trim().length > 0
+
+/**
+ * A timestamp as a readable Thai date and time (Buddhist year, Bangkok time), or null
+ * when it cannot be parsed. Used in text the owner copies and sends, where an ISO
+ * string reads as noise.
+ */
+export function formatThaiDateTime(value) {
+  const ms = Date.parse(value)
+  if (!Number.isFinite(ms)) return null
+  const date = new Date(ms)
+  const day = new Intl.DateTimeFormat('th-TH', {
+    timeZone: 'Asia/Bangkok', day: 'numeric', month: 'long', year: 'numeric',
+  }).format(date)
+  const time = new Intl.DateTimeFormat('th-TH', {
+    timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', hour12: false,
+  }).format(date)
+  return `${day} เวลา ${time} น.`
+}
 
 /**
  * The Workspaces this viewer may administer, taken from the read model the page
@@ -252,12 +289,53 @@ export function describeMintResult(result, { origin = '' } = {}) {
     role: result.role || null,
     roleLabel: label,
     expiresAt: result.expiresAt || null,
+    expiresAtLabel: formatThaiDateTime(result.expiresAt),
     acceptUrl,
     shareText: [
       `คำเชิญเข้าร่วม Workspace (บทบาท ${label})`,
       `รหัสเชิญ: ${result.inviteToken}`,
       `นำรหัสไปกรอกที่ ${acceptUrl}`,
-      `รหัสใช้ได้ครั้งเดียว หมดอายุ ${result.expiresAt || 'ตามกำหนดของระบบ'}`,
+      `รหัสใช้ได้ครั้งเดียว หมดอายุ ${formatThaiDateTime(result.expiresAt) || 'ตามกำหนดของระบบ'}`,
+      'หลังรับคำเชิญแล้ว ให้แจ้งเจ้าของ Workspace เพื่อเพิ่มคุณเข้าธุรกิจ จึงจะเห็นงานของธุรกิจ',
     ].join('\n'),
   }
+}
+
+const TEAM_ROLE_BADGE = {
+  OWNER: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+  ADMIN: 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30',
+  MEMBER: 'bg-slate-500/10 text-slate-600 dark:text-slate-300 border-slate-500/30',
+}
+
+/**
+ * The LINE Studio team list. The real roster (`GET /api/workspace-memberships`) is
+ * owner-only, so a non-owner gets a refusal there; in that case the list falls back
+ * to the signed-in person from `GET /api/viewer`, whose shape is `{ principal, role }`
+ * (resolve-viewer.js) — there is no `user` key and no e-mail on it.
+ */
+export function buildTeamMembers({ roster = null, viewer = null } = {}) {
+  const fromRoster = buildRosterView(roster).members
+  if (fromRoster.length > 0) {
+    return fromRoster.map((member) => ({
+      id: member.membershipId || member.personId,
+      name: member.displayName || member.code || 'สมาชิก',
+      code: member.code || '',
+      role: member.role,
+      roleLabel: member.roleLabel,
+      roleColor: TEAM_ROLE_BADGE[member.role] || TEAM_ROLE_BADGE.MEMBER,
+      note: member.isSelf ? 'คุณ' : '',
+    }))
+  }
+  const principal = viewer?.principal
+  if (!principal || !nonEmpty(principal.id)) return []
+  const role = viewer.role === 'OWNER' ? 'OWNER' : 'MEMBER'
+  return [{
+    id: principal.id,
+    name: principal.displayName || principal.code || 'สมาชิก',
+    code: principal.code || '',
+    role,
+    roleLabel: workspaceRoleLabel(role),
+    roleColor: TEAM_ROLE_BADGE[role],
+    note: 'คุณ',
+  }]
 }

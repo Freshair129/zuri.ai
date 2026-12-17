@@ -23,6 +23,49 @@ export const DEMO_PROVISION_WORKSPACE_NAME = `พื้นที่ทำงา�
 
 export const demoProvisionBusinessCode = (personCode) => `DEMO-PROV-${personCode}`
 
+// What a run does and does not leave behind, in plain English for the operator. Kept next to the
+// code that creates it so the printed text cannot drift from the writes above. It is the same for
+// every status except the first line, which says whether anything was (or would be) written.
+const CREATED_ROWS = [
+  'a Workspace group (Portfolio) owned by the account',
+  'a Tenant and one Business named with "(ข้อมูลตัวอย่าง)", code DEMO-PROV-<person code>',
+  'one empty starter Space (Workspace) inside that Business',
+  'the account\'s tenant-wide OWNER membership',
+  'the standard Business template snapshot and default agent configuration every new Business gets',
+  'one audit event (DEMO_TENANT_PROVISIONED)',
+]
+const NOT_CREATED_ROWS = [
+  'projects, workstreams or work items',
+  'staff, customers, products, stock, KPIs, goals or any other sample rows',
+  'a Person, password or profile (the account must already exist and have a completed profile)',
+]
+const NEXT_STEP_ROWS = [
+  'Sign in as that account, open /projects and create the first project with the wizard (it will show "เริ่มจากเป้าหมาย").',
+  'On a build without the wizard-codes change, a Thai-only project name gets a generic code: put a Latin (A-Z, 0-9) token in the project and workstream names.',
+  'For sample data run `npm run demo:seed` separately (see docs/deployment/demo-data-seed.md).',
+]
+
+/**
+ * Plain-English lines describing the outcome of {@link runDemoProvision}.
+ * @param {{mode:'dry-run'|'apply', status:'created'|'would-create'|'already-provisioned'}} result
+ * @returns {string[]}
+ */
+export function describeProvisionOutcome(result) {
+  const headline = result.status === 'created'
+    ? 'APPLIED: created the following (nothing else was written):'
+    : result.status === 'would-create'
+      ? 'DRY RUN: nothing was written. With --apply it would create:'
+      : 'ALREADY PROVISIONED: nothing was written. This account already owns:'
+  return [
+    headline,
+    ...CREATED_ROWS.map((row) => `  + ${row}`),
+    'NOT created (this command adds no data):',
+    ...NOT_CREATED_ROWS.map((row) => `  - ${row}`),
+    'Next step:',
+    ...NEXT_STEP_ROWS.map((row, index) => `  ${index + 1}. ${row}`),
+  ]
+}
+
 function refusal(code, status = 409) {
   return Object.assign(new Error(code), { status, code })
 }

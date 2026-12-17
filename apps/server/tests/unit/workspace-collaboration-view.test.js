@@ -10,17 +10,21 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { WORKSPACE_INVITE_ROLES } from '@/lib/validation/enums'
 import {
+  BUSINESS_MEMBER_ADD_PATH,
   DEFAULT_INVITE_ROLE,
   INVITE_HANDOFF_TH,
   MINTABLE_ROLE_OPTIONS,
+  NO_BUSINESS_ACCESS_TH,
   buildMintRequest,
   buildRemoveMemberRequest,
   buildRevokeRequest,
   buildRosterView,
+  buildTeamMembers,
   confirmRemoveMemberMessage,
   confirmRevokeInviteMessage,
   describeMintResult,
   describeRefusal,
+  formatThaiDateTime,
   rosterPath,
   selectAdministrableWorkspaces,
   workspaceRoleLabel,
@@ -229,7 +233,10 @@ describe('the minted token is handed over once (SEC-014)', () => {
     expect(view.acceptUrl).toBe('https://app.example.com/waiting-room')
     expect(view.shareText).toContain(minted.inviteToken)
     expect(view.shareText).toContain('https://app.example.com/waiting-room')
-    expect(view.shareText).toContain(minted.expiresAt)
+    // A readable Thai date, never the ISO string (2026-09-09T00:00:00.000Z = 9 Sep, 07:00 in Bangkok).
+    expect(view.shareText).not.toContain(minted.expiresAt)
+    expect(view.shareText).toContain('9 กันยายน 2569 เวลา 07:00 น.')
+    expect(view.expiresAtLabel).toBe('9 กันยายน 2569 เวลา 07:00 น.')
     // Bound to its Workspace, so switching Workspaces cannot show it again.
     expect(view.portfolioId).toBe('pf-1')
   })
@@ -316,5 +323,76 @@ describe('LINE Studio Team invite modal speaks the real API contract (FR-067)', 
 
   it('never logs the token', () => {
     expect(source).not.toMatch(/console\.\w+\([^)]*(inviteToken|mintedInvite)/)
+  })
+})
+
+describe('what happens after an invite is accepted (membership is not Business access)', () => {
+  it('tells the owner a second step is needed, and where it is', () => {
+    expect(INVITE_HANDOFF_TH.nextStep).toMatch(/เพิ่มเขาเข้าธุรกิจ/)
+    expect(BUSINESS_MEMBER_ADD_PATH).toBe('/platform/users')
+    const view = describeMintResult(
+      { inviteToken: 'c'.repeat(64), role: 'MEMBER', expiresAt: '2026-09-09T00:00:00.000Z' },
+      { origin: 'https://app.example.com' },
+    )
+    expect(view.shareText).toMatch(/เพิ่มคุณเข้าธุรกิจ/)
+  })
+
+  it('falls back to a plain phrase when the expiry is missing or unreadable', () => {
+    expect(formatThaiDateTime('not a date')).toBeNull()
+    const view = describeMintResult({ inviteToken: 'd'.repeat(64), role: 'MEMBER' })
+    expect(view.shareText).toContain('ตามกำหนดของระบบ')
+    expect(view.expiresAtLabel).toBeNull()
+  })
+
+  it('tells a teammate without Business access to ask the Workspace owner', () => {
+    expect(NO_BUSINESS_ACCESS_TH.body).toMatch(/แจ้งเจ้าของ Workspace/)
+    expect(NO_BUSINESS_ACCESS_TH.body).toMatch(/เพิ่มคุณเข้าธุรกิจ/)
+  })
+
+  it('both owner surfaces show the next step with a link to /platform/users, and the dead end shows the notice', () => {
+    const home = readFileSync(resolve(process.cwd(), 'src/app/(entry)/workspace-home/page.jsx'), 'utf8')
+    const team = readFileSync(resolve(process.cwd(), 'src/modules/line-oa-studio/ui/LineStudioTeam.jsx'), 'utf8')
+    for (const source of [home, team]) {
+      expect(source).toContain('INVITE_HANDOFF_TH.nextStep')
+      expect(source).toContain('BUSINESS_MEMBER_ADD_PATH')
+    }
+    expect(home).toContain('NO_BUSINESS_ACCESS_TH.body')
+  })
+})
+
+describe('LINE Studio team list reads the real viewer shape', () => {
+  const viewer = { principal: { id: 'p-1', code: 'PER-001', displayName: 'สมชาย ใจดี' }, role: 'OWNER' }
+
+  it('GET /api/viewer answers { principal }, not { user } — the signed-in person is listed', () => {
+    const members = buildTeamMembers({ viewer })
+    expect(members).toHaveLength(1)
+    expect(members[0]).toMatchObject({ id: 'p-1', name: 'สมชาย ใจดี', role: 'OWNER', roleLabel: 'เจ้าของ', note: 'คุณ' })
+  })
+
+  it('lists the whole roster when the owner roster loaded', () => {
+    const roster = {
+      portfolioId: 'pf-1',
+      members: [
+        { membershipId: 'm-1', personId: 'p-1', code: 'PER-001', displayName: 'สมชาย ใจดี', role: 'OWNER', isSelf: true, joinedAt: '2026-09-01T00:00:00.000Z' },
+        { membershipId: 'm-2', personId: 'p-2', code: 'PER-002', displayName: 'สมหญิง รักงาน', role: 'MEMBER', joinedAt: '2026-09-02T00:00:00.000Z' },
+      ],
+      pendingInvites: [],
+    }
+    const members = buildTeamMembers({ roster, viewer })
+    expect(members.map((m) => m.name)).toEqual(['สมชาย ใจดี', 'สมหญิง รักงาน'])
+    expect(members.map((m) => m.roleLabel)).toEqual(['เจ้าของ', 'สมาชิก'])
+  })
+
+  it('is empty, not fabricated, when nothing loaded', () => {
+    expect(buildTeamMembers({})).toEqual([])
+    expect(buildTeamMembers({ viewer: { role: 'OWNER' } })).toEqual([])
+  })
+
+  it('the component no longer reads data.user or carries English placeholder identities', () => {
+    const source = readFileSync(resolve(process.cwd(), 'src/modules/line-oa-studio/ui/LineStudioTeam.jsx'), 'utf8')
+    expect(source).not.toContain('data.user')
+    expect(source).not.toMatch(/admin@zuri\.ai|developer@company\.com|Owner Admin/)
+    expect(source).toContain('buildTeamMembers')
+    expect(source).toContain('rosterPath(portfolioId)')
   })
 })

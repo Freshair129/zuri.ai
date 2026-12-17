@@ -10,12 +10,15 @@ import React, { useState, useEffect } from "react";
 import { useScope } from "@/context/ScopeContext";
 import { api } from "@/modules/project-manager/components/useApi";
 import {
+  BUSINESS_MEMBER_ADD_PATH,
   DEFAULT_INVITE_ROLE,
   INVITE_HANDOFF_TH,
   MINTABLE_ROLE_OPTIONS,
   buildMintRequest,
+  buildTeamMembers,
   describeMintResult,
-  describeRefusal
+  describeRefusal,
+  rosterPath
 } from "@/modules/identity/workspace-collaboration-view";
 import {
   Users,
@@ -47,21 +50,12 @@ export default function LineStudioTeam() {
   const fetchMembers = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/viewer");
-      const data = await res.json();
-      if (res.ok && data.user) {
-        setMembers([
-          {
-            id: data.user.id,
-            name: data.user.name || data.user.email?.split("@")[0] || "Owner Admin",
-            email: data.user.email || "admin@zuri.ai",
-            role: "OWNER",
-            roleColor: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
-            joinedDate: "ผู้ดูแลระบบปัจจุบัน",
-            lastLogin: "ออนไลน์ขณะนี้"
-          }
-        ]);
-      }
+      // /api/viewer answers { principal, role, ... } — there is no `user` key. The full
+      // roster is owner-only, so a refusal there falls back to the signed-in person.
+      const viewer = await api("/api/viewer").catch(() => null);
+      const path = rosterPath(portfolioId);
+      const roster = path ? await api(path).catch(() => null) : null;
+      setMembers(buildTeamMembers({ roster, viewer }));
     } catch (err) {
       console.error(err);
     } finally {
@@ -71,7 +65,8 @@ export default function LineStudioTeam() {
 
   useEffect(() => {
     fetchMembers();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [portfolioId]);
 
   const closeInviteModal = () => {
     setShowInviteModal(false);
@@ -181,19 +176,19 @@ export default function LineStudioTeam() {
                   <h4 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
                     <span>{member.name}</span>
                     {member.role === "OWNER" && <Crown className="w-3.5 h-3.5 text-amber-500" />}
+                    {member.note ? <span className="text-[11px] font-normal text-slate-400">({member.note})</span> : null}
                   </h4>
                   <p className="text-xs text-slate-400 flex items-center gap-1">
                     <Mail className="w-3 h-3" />
-                    <span>{member.email}</span>
+                    <span>{member.code}</span>
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-3 text-xs">
                 <span className={`px-2.5 py-1 rounded-xl text-[10px] font-bold border ${member.roleColor}`}>
-                  {member.role}
+                  {member.roleLabel}
                 </span>
-                <span className="text-slate-400 text-[11px]">{member.lastLogin}</span>
               </div>
             </div>
           ))}
@@ -255,6 +250,12 @@ export default function LineStudioTeam() {
                     </div>
                   </div>
                 ))}
+                <p className="text-xs text-slate-600 dark:text-slate-300" data-testid="invite-handoff-next-step">
+                  {INVITE_HANDOFF_TH.nextStep}{" "}
+                  <a href={BUSINESS_MEMBER_ADD_PATH} className="font-semibold underline underline-offset-2">
+                    {INVITE_HANDOFF_TH.nextStepLink}
+                  </a>
+                </p>
                 <div className="flex justify-end pt-2">
                   <button
                     type="button"
@@ -273,7 +274,7 @@ export default function LineStudioTeam() {
                   type="email"
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
-                  placeholder="developer@company.com"
+                  placeholder="เช่น name@example.com"
                   className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 p-2.5 text-xs focus:ring-2 focus:ring-brand-amber/30 focus:outline-none"
                 />
               </div>

@@ -114,7 +114,7 @@ export default function WorkspacesPage() {
         }
       />
       {scope.scopedWorkspaces.length === 0 ? (
-        <EmptyState title="No workspaces" hint="Run npm run db:seed for the demo dataset, or create a Workspace." />
+        <EmptyState title="ยังไม่มีพื้นที่ทำงาน" hint="สร้างพื้นที่ทำงานใหม่ด้วยปุ่มด้านบน หรือเปลี่ยนธุรกิจที่เลือกอยู่" />
       ) : (
         <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
           {scope.scopedWorkspaces.map((ws) => (
