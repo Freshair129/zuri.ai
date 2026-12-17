@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest'
 import prisma from '@/lib/db'
 import { makeViewer, makeOperatorViewer, ownsElsewhere } from '../factories/viewer'
+import { ownWorkspace } from '../factories/scope'
 // The real service on purpose: this suite's subject IS who may create scope, so
 // it must not go through tests/factories/scope.js, which exists to authorize
 // arrangement elsewhere.
@@ -230,7 +231,12 @@ describe('FR-074 scope creation authorization', () => {
         visibleBusinessIds: ['b-none'],
         ownedBusinessIds: [],
       })
+      // Self-service covers the Tenant, which is new. It is placed in a
+      // Workspace (Portfolio) the founder already owns — which Portfolio a
+      // founder may use is tests/integration/fr074-portfolio-placement.test.js.
+      const ownPortfolioId = await ownWorkspace(founderPerson.id)
       const result = await createBusinessInGroup({ name: 'Self Serve', code: 'BUS-AZS-SELF' }, { viewer: founder })
+      expect(result.portfolio.id).toBe(ownPortfolioId)
 
       const membership = await prisma.membership.findFirst({
         where: { tenantId: result.tenant.id, personId: founderPerson.id },

@@ -82,3 +82,30 @@ while the post-reset login's session stays `ACTIVE`.
   of the draft.
 - **Rate limiting on consume.** Tokens are 32 random bytes with a one-hour
   life; brute force is not the live risk. Revisit if the TTL ever grows.
+
+## Revision 2026-12-17 — an owner resets only an account that lies wholly inside their scope
+
+Decision 2 answered "who may mint for whom" with FR-038's boundary: an owner of a
+Business where the target holds a Membership. That holds while one organisation
+shares the installation. Once Tenants are unrelated, a Membership is one row
+among possibly several, and a reset takes over the whole account — every Tenant
+the Person can reach, not the one Membership the caller administers.
+
+The installation operator is unchanged. A non-operator owner now mints only when
+all of these hold for the target:
+
+1. an ACTIVE, unexpired Membership on a Business the caller owns (a suspended,
+   pending, expired or revoked row is not enough);
+2. no platform grant of any capability — an operator or platform principal is
+   never reset by a Business owner;
+3. no live Membership or role binding in a Tenant other than the Tenants of the
+   caller's owned Businesses;
+4. no OWNER authority over a Business or Tenant the caller does not own;
+5. no ACTIVE Workspace membership in a Portfolio other than the Portfolios of
+   the caller's owned Businesses.
+
+Every refusal is the existing `403` with the existing message, so the response
+does not say which condition failed. A Person outside these limits is reset by
+the installation operator. The route, the token storage and the consume leg are
+unchanged. Recorded in
+[the change request](../../../change-requests/identity/tenant-relationship-boundary-20261217.md).

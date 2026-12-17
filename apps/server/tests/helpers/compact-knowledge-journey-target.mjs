@@ -136,6 +136,8 @@ export async function createCompactKnowledgeJourney({ packageDirectory, retained
       assert.deepEqual(await counts(), { grants: 0, memberships: 0 })
       const initialScope = checkedJourneyResponse(await http.request('GET', '/api/scope')); assert.equal(initialScope.businesses.length, 0)
       checkedJourneyResponse(await http.request('POST', '/api/onboarding/profile', { firstName: 'Compact', lastName: label, phone: '0000000000' }))
+      // Each actor provisions inside a Workspace of their own (FR-074): self-provisioning never places a Tenant in another founder's Portfolio.
+      checkedJourneyResponse(await http.request('POST', '/api/onboarding/workspaces', { name: `Compact Workspace ${label}` }))
       const provisioned = checkedJourneyResponse(await http.request('POST', '/api/scope', { entity: 'businessInGroup', data: { name: `Compact ${label}` } }))
       const businessId = provisioned.business.id
       const ids = (await f.query('SELECT b.id AS "businessId",b."tenantId",t."portfolioId" FROM "Business" b JOIN "Tenant" t ON t.id=b."tenantId" WHERE b.id=$1', [businessId])).rows[0]

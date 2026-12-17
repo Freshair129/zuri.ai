@@ -40,6 +40,7 @@ Generated navigation for current source documents in the governance grouping. A 
 - [Password login and TOTP rate limits](../change-requests/identity/authentication-rate-limits-20261108.md)
 - [Platform Control login and forbidden response](../change-requests/identity/CONTROL-ACCESS-RESPONSE-20261015.md)
 - [Tenant data export](../change-requests/identity/tenant-data-export-20261213.md)
+- [Tenant relationship boundary for membership grants, owner resets and Tenant placement](../change-requests/identity/tenant-relationship-boundary-20261217.md)
 - [LINE agent: stock availability and published sell-price facts](../change-requests/integration/line-agent-stock-price-facts-20261023.md)
 - [LINE customer product disclosure from GenesisRAG17](../change-requests/integration/line-customer-product-disclosure-20261024.md)
 - [LINE metadata-only ProductMaster disclosure from managed uploads](../change-requests/integration/line-customer-product-metadata-disclosure-20261024.md)

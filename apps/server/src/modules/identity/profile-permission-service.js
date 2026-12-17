@@ -1,6 +1,8 @@
 // @req FR-038 — profile read and owner-governed Membership role/domain grants.
 // @spec SDD-017, SEC-003, docs/features/FR-038-profile-and-permissions.md
 // @tested tests/unit/profile-permission-service.test.js
+// @tested tests/integration/fr038-business-membership-add.test.js,
+//   tests/integration/tenant-relationship-boundary.test.js
 import prisma from '@/lib/db'
 import { z } from 'zod'
 import { DOMAINS } from '@/config/domains'
@@ -8,6 +10,7 @@ import { zMembershipRole } from '@/lib/validation/enums'
 import { resolveViewer } from './resolve-viewer'
 import { ownsBusiness } from './viewer-authority'
 import { grantBusinessMembership } from './membership-grant-service'
+import { findPersonRelatedToTenant } from './tenant-relationship'
 import { recordAudit } from '@/modules/project-manager/application/audit'
 
 const DOMAIN_KEYS = DOMAINS.map((domain) => domain.key)
@@ -18,7 +21,7 @@ const zPermissionUpdate = z.object({
 })
 
 // @req FR-038 — the same owner authority that edits a Membership's role and
-// domains also attaches an existing Person to a Business as MEMBER. One
+// domains also attaches a Person already related to the Tenant as MEMBER. One
 // identifier field, matched EXACTLY against `Person.code` or `Person.email`:
 // no prefix, no contains, no case folding, because a fuzzy people-search on an
 // administrative surface is a directory-enumeration tool wearing an invite
@@ -174,6 +177,13 @@ export async function updateUserPermissions(input, { db = prisma, resolve = reso
  * @req FR-038 — attach an EXISTING Person to a Business the caller owns, as an
  * ACTIVE MEMBER with a chosen subset of domain keys.
  *
+ * The Person must already have an established relationship with the Business's
+ * Tenant (./tenant-relationship): an ACTIVE WorkspaceMembership in its
+ * Portfolio — they accepted an invitation, or created the Workspace — or an
+ * ACTIVE Membership elsewhere in the same Tenant. Existing in the installation
+ * is not enough: signup is public, so an owner is not entitled to bind a
+ * stranger to their Business, and the stranger never agreed to be bound.
+ *
  * This closes the one hole in the Membership lifecycle: every other path
  * produced a Membership only for the person performing it (FR-074(c) binds the
  * creator as OWNER of a Business they just made), so a second person could
@@ -210,15 +220,23 @@ export async function addBusinessMembership(input, { db = prisma, resolve = reso
     throw error
   }
 
-  const person = await db.person.findFirst({
-    where: { OR: [{ code: data.identifier }, { email: data.identifier }] },
-    select: { id: true, code: true, displayName: true },
+  // One lookup answers both "is there such a Person" and "do they already
+  // belong with this Tenant". A Person registered elsewhere in the installation
+  // comes back as nothing at all — the same nothing an unregistered identifier
+  // produces — so this form cannot be used to learn which addresses hold an
+  // account (SEC-001).
+  const person = await findPersonRelatedToTenant({
+    match: { OR: [{ code: data.identifier }, { email: data.identifier }] },
+    tenantId: business.tenantId,
+    // Someone already on this Business's roster keeps the 409 below: the roster
+    // the caller is looking at already lists them, in any status.
+    rosterBusinessId: business.id,
+    db,
   })
   // Distinct from the scope refusal above on purpose: by the time execution
-  // reaches here the caller has already proven ownership of this Business, so
-  // "no such person" discloses nothing they could not read off the roster in
-  // front of them — and an owner typing a colleague's code needs to know
-  // whether the miss was the code or their own authority.
+  // reaches here the caller has already proven ownership of this Business, and
+  // an owner typing a colleague's code needs to know whether the miss was the
+  // code or their own authority. It says only "nobody you may add matches".
   if (!person) {
     const error = new Error('PERSON_NOT_FOUND')
     error.status = 404

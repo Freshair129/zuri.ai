@@ -75,6 +75,16 @@ beforeAll(async () => {
   await prisma.membership.create({
     data: { personId: memberOnly.id, tenantId: home.tenant.id, businessId: side.id, role: 'MEMBER', status: 'ACTIVE', domainKeysJson: '["projects"]' },
   })
+  // The people this suite attaches have each accepted an invitation into the
+  // Tenant's Workspace (its Portfolio). That standing is what makes them
+  // addable at all: a Person with no relationship to the Tenant is refused
+  // exactly as an unknown one is, which
+  // tests/integration/tenant-relationship-boundary.test.js proves.
+  for (const person of [newbieByCode, newbieByEmail, stranger]) {
+    await prisma.workspaceMembership.create({
+      data: { portfolioId: home.portfolio.id, personId: person.id, role: 'MEMBER', status: 'ACTIVE' },
+    })
+  }
 
   const viewer = await resolveViewer({ principalId: caller.id, db: prisma })
   const memberViewer = await resolveViewer({ principalId: memberOnly.id, db: prisma })

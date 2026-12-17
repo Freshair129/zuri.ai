@@ -291,7 +291,7 @@ export async function runDemoSeed({ db, apply = false, reconcile = false, profil
     portfolio = await db.portfolio.findUnique({ where: { id: tenant.portfolioId } })
   } else if (person) {
     const membership = await db.workspaceMembership.findFirst({
-      where: { personId: person.id, role: 'OWNER', portfolio: { name: DEMO_PORTFOLIO_NAME } },
+      where: { personId: person.id, role: 'OWNER', status: 'ACTIVE', portfolio: { name: DEMO_PORTFOLIO_NAME } },
       include: { portfolio: true },
     })
     portfolio = membership?.portfolio ?? null

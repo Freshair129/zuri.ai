@@ -20,6 +20,8 @@
 // easier and would also be the shape that hid three privilege escalations here
 // before — a fixture that cannot fail teaches nothing.
 
+import { randomUUID } from 'node:crypto'
+import prisma from '@/lib/db'
 import * as service from '@/modules/project-manager/application/scope-service'
 import { makeViewer, makeOperatorViewer } from './viewer'
 
@@ -64,9 +66,34 @@ export const createWorkspace = (input) => {
 }
 
 /**
+ * Arrange the Workspace (Portfolio) a founder owns: an ACTIVE OWNER
+ * WorkspaceMembership, the row `createOnboardingWorkspace` writes when a person
+ * presses "สร้าง Workspace".
+ *
+ * @req FR-074 — self-service provisioning places a new Tenant only in a
+ * Portfolio its founder owns, so a suite that provisions for a founder who is
+ * not the first one in its database has to give that founder somewhere to put
+ * it. Pass `portfolioId` to make them the owner of a Portfolio the suite
+ * already built; omit it for a fresh one. Returns the Portfolio id.
+ */
+export async function ownWorkspace(personId, { portfolioId = null, name = 'Founder Workspace' } = {}) {
+  const id = portfolioId ?? (await prisma.portfolio.create({
+    data: { code: `PF-OWN-${randomUUID().slice(0, 8).toUpperCase()}`, name },
+  })).id
+  await prisma.workspaceMembership.upsert({
+    where: { portfolioId_personId: { portfolioId: id, personId } },
+    update: { role: 'OWNER', status: 'ACTIVE' },
+    create: { portfolioId: id, personId, role: 'OWNER', status: 'ACTIVE' },
+  })
+  return id
+}
+
+/**
  * Self-service provisioning (FR-074(c)). Needs only an authenticated principal,
  * but the Membership it writes points at `viewer.principal.id`, so that must be
  * a Person that exists — callers pass a viewer built from a real seeded Person.
+ * In a database that already holds a Portfolio the founder must own one
+ * (`ownWorkspace`); only the first founder of an empty one is given theirs.
  */
 export const createBusinessInGroup = (input, { viewer } = {}) =>
   service.createBusinessInGroup(input, { viewer })

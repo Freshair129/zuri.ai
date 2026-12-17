@@ -15,12 +15,30 @@ import {
 
 const TARGET = { id: 'per-target', code: 'PER-TARGET', displayName: 'Staff' }
 
-function mintDb({ membership = { id: 'mem-1' } } = {}) {
+// The target's standing, as rows. The default is the one shape an owner may
+// reset: a single ACTIVE MEMBER grant on a Business the caller owns, and
+// nothing anywhere else.
+const MEMBER_OF_B1 = { tenantId: 't-1', businessId: 'b-1', scopeType: 'BUSINESS', role: 'MEMBER', status: 'ACTIVE', expiresAt: null }
+
+function mintDb({
+  memberships = [MEMBER_OF_B1],
+  platformGrant = null,
+  foreignRole = null,
+  foreignWorkspace = null,
+} = {}) {
   const created = []
   return {
     created,
     person: { findUnique: vi.fn().mockResolvedValue(TARGET) },
-    membership: { findFirst: vi.fn().mockResolvedValue(membership) },
+    business: {
+      findMany: vi.fn(async ({ where }) => where.id.in.map((id) => ({
+        id, tenantId: id === 'b-1' ? 't-1' : `t-of-${id}`, tenant: { portfolioId: id === 'b-1' ? 'pf-1' : `pf-of-${id}` },
+      }))),
+    },
+    membership: { findMany: vi.fn().mockResolvedValue(memberships) },
+    platformGrant: { findFirst: vi.fn().mockResolvedValue(platformGrant) },
+    roleBinding: { findFirst: vi.fn().mockResolvedValue(foreignRole) },
+    workspaceMembership: { findFirst: vi.fn().mockResolvedValue(foreignWorkspace) },
     passwordResetToken: {
       create: vi.fn(async ({ data }) => { created.push(data); return { id: 'prt-1', ...data } }),
     },
@@ -39,24 +57,76 @@ describe('mintPasswordReset authority', () => {
     // The stored column carries the digest, never the raw secret (SEC-014).
     expect(db.created[0].token).toBe(hashPasswordResetToken(result.resetToken))
     expect(db.created[0].token).not.toBe(result.resetToken)
-    expect(db.membership.findFirst).toHaveBeenCalledWith(expect.objectContaining({
-      where: { personId: TARGET.id, businessId: { in: ['b-1'] } },
+    // The authority read is scoped to the target, and to grants still live.
+    expect(db.membership.findMany).toHaveBeenCalledWith(expect.objectContaining({
+      where: expect.objectContaining({ personId: TARGET.id }),
     }))
   })
 
   it('lets the installation operator mint without a membership lookup', async () => {
-    const db = mintDb({ membership: null })
+    const db = mintDb({ memberships: [] })
     const result = await mintPasswordReset({ targetPersonId: TARGET.id, viewer: makeOperatorViewer(), db })
     expect(result.resetToken).toBeTruthy()
-    expect(db.membership.findFirst).not.toHaveBeenCalled()
+    expect(db.membership.findMany).not.toHaveBeenCalled()
+  })
+
+  // The operator path is unconditional: none of the owner-only confinement
+  // tests below apply to it.
+  it('lets the installation operator mint for a platform principal with standing everywhere', async () => {
+    const db = mintDb({
+      memberships: [{ ...MEMBER_OF_B1, tenantId: 't-9', businessId: 'b-9', role: 'OWNER' }],
+      platformGrant: { id: 'pg-1' },
+    })
+    const result = await mintPasswordReset({ targetPersonId: TARGET.id, viewer: makeOperatorViewer(), db })
+    expect(result.resetToken).toBeTruthy()
+    expect(db.platformGrant.findFirst).not.toHaveBeenCalled()
   })
 
   it('refuses an owner of somewhere else — the global OWNER label is not authority here', async () => {
-    const db = mintDb({ membership: null })
+    const db = mintDb()
     await expect(
       mintPasswordReset({ targetPersonId: TARGET.id, viewer: ownsElsewhere(), db }),
     ).rejects.toMatchObject({ status: 403 })
     expect(db.passwordResetToken.create).not.toHaveBeenCalled()
+  })
+
+  // @req FR-104 — governing one Membership is not authority over the account.
+  // Each row is a way the target stands outside the caller's scope; every one
+  // of them answers with the same status and the same message.
+  const REFUSAL = 'Minting a password reset requires owner authority over a Business this person belongs to'
+  const owner = () => makeViewer({ ownedBusinessIds: ['b-1'], visibleBusinessIds: ['b-1'] })
+  it.each([
+    ['no Membership on a Business the caller owns', { memberships: [] }],
+    ['only a SUSPENDED Membership there', { memberships: [{ ...MEMBER_OF_B1, status: 'SUSPENDED' }] }],
+    ['only an expired Membership there', { memberships: [{ ...MEMBER_OF_B1, expiresAt: new Date(Date.now() - 1000) }] }],
+    ['an ACTIVE Membership in another Tenant as well', {
+      memberships: [MEMBER_OF_B1, { ...MEMBER_OF_B1, tenantId: 't-2', businessId: 'b-2' }],
+    }],
+    ['a SUSPENDED Membership in another Tenant as well', {
+      memberships: [MEMBER_OF_B1, { ...MEMBER_OF_B1, tenantId: 't-2', businessId: 'b-2', status: 'SUSPENDED' }],
+    }],
+    ['OWNER of a sibling Business the caller does not own', {
+      memberships: [MEMBER_OF_B1, { ...MEMBER_OF_B1, businessId: 'b-sibling', role: 'OWNER' }],
+    }],
+    ['tenant-wide OWNER of a Tenant the caller does not own', {
+      memberships: [MEMBER_OF_B1, { ...MEMBER_OF_B1, businessId: null, scopeType: 'TENANT', role: 'OWNER' }],
+    }],
+    ['a platform grant', { platformGrant: { id: 'pg-1' } }],
+    ['a role binding in another Tenant', { foreignRole: { id: 'rb-1' } }],
+    ['a Workspace membership outside the caller\'s Portfolios', { foreignWorkspace: { id: 'wm-1' } }],
+  ])('refuses an owner when the target has %s', async (_label, standing) => {
+    const db = mintDb(standing)
+    await expect(
+      mintPasswordReset({ targetPersonId: TARGET.id, viewer: owner(), db }),
+    ).rejects.toMatchObject({ status: 403, message: REFUSAL })
+    expect(db.passwordResetToken.create).not.toHaveBeenCalled()
+    expect(db.auditEvent.create).not.toHaveBeenCalled()
+  })
+
+  it('still lets an owner mint for a co-owner whose ownership the caller shares', async () => {
+    const db = mintDb({ memberships: [{ ...MEMBER_OF_B1, role: 'OWNER' }] })
+    const result = await mintPasswordReset({ targetPersonId: TARGET.id, viewer: owner(), db })
+    expect(result.resetToken).toBeTruthy()
   })
 
   it('refuses a plain member', async () => {

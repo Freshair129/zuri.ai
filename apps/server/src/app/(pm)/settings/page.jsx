@@ -40,6 +40,16 @@ function DataUtilitiesCard() {
   )
 }
 
+// @req FR-074 — this form names no Workspace: the server places the new
+// Business in the one the caller owns. When it cannot — the caller owns none,
+// or owns several — it says which, and these lines say where to go instead of
+// showing the refusal code. The codes themselves are asserted in
+// tests/integration/fr074-portfolio-placement.test.js; this copy is not.
+const ADD_BUSINESS_REFUSALS = {
+  WORKSPACE_REQUIRED: 'คุณยังไม่มี Workspace ของตัวเอง กรุณาสร้าง Workspace ที่หน้า "ห้องรอ" (/waiting-room) ก่อน แล้วจึงเพิ่มธุรกิจ',
+  PORTFOLIO_REQUIRED: 'คุณเป็นเจ้าของมากกว่าหนึ่ง Workspace กรุณาเพิ่มธุรกิจจากหน้า Workspace (/workspace-home) เพื่อเลือกว่าจะอยู่ใน Workspace ใด',
+}
+
 // @req FR-020 — the A → B transition lives here: the word "เครือ" appears for
 // the first time when the owner adds a second business.
 // @tested tests/e2e/smoke.spec.js, tests/integration/adaptive-shell.test.js
@@ -66,7 +76,7 @@ function AddBusinessCard({ scope }) {
       await scope.refresh()
       scope.select({ businessId: result.business.id })
     } catch (err) {
-      setError(err.message)
+      setError(ADD_BUSINESS_REFUSALS[err.message] || err.message)
     } finally {
       setBusy(false)
     }

@@ -33,6 +33,7 @@ status: generated
 
 - [apps/server/tests/integration/backup.test.js](../../../apps/server/tests/integration/backup.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/crm-conversation-analysis.test.js](../../../apps/server/tests/integration/crm-conversation-analysis.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/integration/fr074-portfolio-placement.test.js](../../../apps/server/tests/integration/fr074-portfolio-placement.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr075-restore-authorization.test.js](../../../apps/server/tests/integration/fr075-restore-authorization.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr195-access-invite-http.test.js](../../../apps/server/tests/integration/fr195-access-invite-http.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr195-access-invite.test.js](../../../apps/server/tests/integration/fr195-access-invite.test.js) — `verifies` (`test-reference`)
@@ -133,6 +134,7 @@ status: generated
 
 ### Test paths — graph bindings
 
+- [apps/server/tests/integration/fr074-portfolio-placement.test.js](../../../apps/server/tests/integration/fr074-portfolio-placement.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/superadmin-access.test.js](../../../apps/server/tests/integration/superadmin-access.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/workspace-collaboration-roster.test.js](../../../apps/server/tests/integration/workspace-collaboration-roster.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/workspace-onboarding-flow.test.js](../../../apps/server/tests/integration/workspace-onboarding-flow.test.js) — `verifies` (`transitive`)

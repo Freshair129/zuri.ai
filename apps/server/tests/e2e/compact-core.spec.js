@@ -53,6 +53,10 @@ test('fresh Compact operator, signup, Business/PM scope, seven views and restart
     expect(ownerSignup.status).toBe(201)
     expect(await f.authorityCounts(ownerSignup.body.user.id)).toEqual({ grants: 0, memberships: 0 })
     await checked(await request(page, 'POST', '/api/onboarding/profile', { firstName: 'Compact', lastName: 'Owner', phone: '0000000000' }))
+    // The founder path as the app walks it: a Workspace of their own first, then
+    // a Business inside it. Self-provisioning places a Tenant only in a Workspace
+    // its founder owns (FR-074), never in whichever one the installation lists first.
+    await checked(await request(page, 'POST', '/api/onboarding/workspaces', { name: 'Compact Workspace A' }))
     const a = await checked(await request(page, 'POST', '/api/scope', { entity: 'businessInGroup', data: { name: 'Compact Business A' } }))
     expect(await f.authorityCounts(ownerSignup.body.user.id)).toEqual({ grants: 0, memberships: 1 })
     await checked(await request(page, 'PATCH', '/api/scope', { entity: 'business', id: a.business.id, expectedVersion: a.business.version, data: { name: 'Compact Business Updated' } }))
@@ -82,6 +86,9 @@ test('fresh Compact operator, signup, Business/PM scope, seven views and restart
     expect(emptyScope.businesses ?? []).toHaveLength(0)
     expect(await f.authorityCounts(signup.user.id)).toEqual({ grants: 0, memberships: 0 })
     await checked(await request(strangerPage, 'POST', '/api/onboarding/profile', { firstName: 'Compact', lastName: 'Stranger', phone: '0000000000' }))
+    // The stranger provisions inside a Workspace of their own, never beside
+    // the first owner's Tenant.
+    await checked(await request(strangerPage, 'POST', '/api/onboarding/workspaces', { name: 'Compact Workspace B' }))
     await checked(await request(strangerPage, 'POST', '/api/scope', { entity: 'businessInGroup', data: { name: 'Compact Business B' } }))
     expect((await request(strangerPage, 'GET', `/api/projects/${project.id}`)).status).toBe(404)
     expect((await request(strangerPage, 'PATCH', `/api/projects/${project.id}`, { name: 'Foreign change' })).status).toBe(404)

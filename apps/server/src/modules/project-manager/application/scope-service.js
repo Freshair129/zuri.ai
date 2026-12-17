@@ -16,6 +16,10 @@ import {
   zBranchUpdate,
 } from '@/lib/validation/entities'
 import { grantBusinessMembership } from '@/modules/identity/membership-grant-service'
+import {
+  grantFounderWorkspaceMembership,
+  listOwnedWorkspacePortfolioIds,
+} from '@/modules/identity/workspace-membership-service'
 import { provisionBusinessAgentConfig } from '@/modules/agent/business-agent-factory'
 import { provisionStandardBusinessTemplate } from './business-provisioning-service'
 import { recordAudit } from './audit'
@@ -36,12 +40,15 @@ import { ownsBusiness, ownsTenant, isInstallationOperator } from '@/modules/iden
 // Membership that already existed and was only ever read on the way to
 // `ownedBusinessIds`) and FR-075's installation-operator capability.
 // @req FR-075 — the primitives above any Tenant require operator authority.
+// @req FR-074 — self-service provisioning places its new Tenant only in a
+// Portfolio the founder owns (`provisioningPortfolio`).
 // @spec BR-001, SEC-001 — tenant = isolation; cross-scope access denied
 // @spec SEC-008
 // @tested tests/integration/scope-and-isolation.test.js
 // @tested tests/integration/fr072-workspace-mutation-authorization.test.js
 // @tested tests/integration/fr074-scope-creation-authorization.test.js
 // @tested tests/integration/fr001-scope-crud.test.js
+// @tested tests/integration/fr074-portfolio-placement.test.js
 // Scope model: Portfolio → Tenant → Business → Workspace.
 // tenant_id = isolation boundary; business_id = operating business; branch_id = location.
 // A branch is NEVER modeled as a tenant.
@@ -262,6 +269,52 @@ export async function createBusiness(input, { viewer } = {}) {
 }
 
 /**
+ * The Portfolio a self-service founder may place a new Tenant in.
+ *
+ * @req FR-074(c) — self-service covers the Tenant, which is new and has no
+ * prior owner. It never covered the Portfolio, which usually is not new: a
+ * Portfolio is the Workspace other people were invited into, and a Tenant placed
+ * under it reaches that Workspace's administration and its shared Projects. So
+ * the founder may only name a Portfolio they already own (an ACTIVE OWNER
+ * WorkspaceMembership), and a Portfolio they do not own answers exactly as one
+ * that does not exist.
+ *
+ * With none named: the founder's own Portfolio when there is exactly one;
+ * otherwise a refusal that says what to supply. There is no "first Portfolio in
+ * the installation" for a founder — that row belongs to whoever signed up first.
+ *
+ * Returns `null` only for the empty installation, where the caller creates the
+ * first Portfolio inside its own transaction.
+ *
+ * The installation operator is unchanged: it administers every Portfolio.
+ */
+async function provisioningPortfolio(data, viewer, db) {
+  if (isInstallationOperator(viewer)) {
+    return (
+      (data.portfolioId && (await db.portfolio.findUnique({ where: { id: data.portfolioId } }))) ||
+      (await db.portfolio.findFirst({ orderBy: { code: 'asc' } }))
+    )
+  }
+
+  const ownedPortfolioIds = await listOwnedWorkspacePortfolioIds({ personId: viewer.principal.id, db })
+  if (data.portfolioId) {
+    const portfolio = ownedPortfolioIds.includes(data.portfolioId)
+      ? await db.portfolio.findUnique({ where: { id: data.portfolioId } })
+      : null
+    if (!portfolio) throw refusal(404, 'Portfolio not found')
+    return portfolio
+  }
+  if (ownedPortfolioIds.length === 1) {
+    const portfolio = await db.portfolio.findUnique({ where: { id: ownedPortfolioIds[0] } })
+    if (!portfolio) throw refusal(404, 'Portfolio not found')
+    return portfolio
+  }
+  if (ownedPortfolioIds.length > 1) throw refusal(400, 'PORTFOLIO_REQUIRED')
+  if ((await db.portfolio.count()) === 0) return null
+  throw refusal(400, 'WORKSPACE_REQUIRED')
+}
+
+/**
  * @req FR-020 — "เพิ่มธุรกิจ": the A → B transition in one step.
  * A new business gets its own tenant (isolation boundary) under the existing
  * portfolio plus a starter workspace, so the objective wizard has somewhere to
@@ -281,9 +334,7 @@ export async function createBusinessInGroup(input, { viewer, db = prisma } = {})
   // is not anonymous: the viewer is resolved, the Membership below attributes
   // the scope to them, and the audit event records it.
   requireViewer(viewer, 'createBusinessInGroup')
-  const selectedPortfolio =
-    (data.portfolioId && (await db.portfolio.findUnique({ where: { id: data.portfolioId } }))) ||
-    (await db.portfolio.findFirst({ orderBy: { code: 'asc' } }))
+  const selectedPortfolio = await provisioningPortfolio(data, viewer, db)
 
   // If this is an empty installation, create the first Portfolio inside the
   // provisioning transaction below. Its audit then rolls back with later scope
@@ -295,6 +346,12 @@ export async function createBusinessInGroup(input, { viewer, db = prisma } = {})
     const tenantCode = await uniqueHumanCode('TNT', data.name, codeExists('tenant', tx))
     const workspaceCode = await uniqueHumanCode('WS', data.name, codeExists('workspace', tx))
     const portfolio = selectedPortfolio || await insertPortfolio('กลุ่มธุรกิจของฉัน', tx)
+    // A founder who bootstraps the installation's first Portfolio owns it, so
+    // the next Business they add lands in the same group. The operator needs no
+    // row: it already administers every Portfolio.
+    if (!selectedPortfolio && !isInstallationOperator(viewer)) {
+      await grantFounderWorkspaceMembership({ portfolioId: portfolio.id, personId: viewer.principal.id }, { db: tx })
+    }
     const tenant = await tx.tenant.create({
       data: { code: tenantCode, name: data.name, portfolioId: portfolio.id },
     })

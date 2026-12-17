@@ -378,6 +378,57 @@ export async function listWorkspaceCollaboration({ viewer, portfolioId, db = pri
 }
 
 /**
+ * The Workspaces (Portfolios) this person OWNS: an ACTIVE OWNER
+ * WorkspaceMembership. This is the set a self-service founder may place a new
+ * Tenant in (FR-074(c)).
+ *
+ * OWNER only, deliberately. Owning a Tenant under a Portfolio confers Workspace
+ * administration (`assertWorkspaceAdminAuthority`) and reaches its
+ * PORTFOLIO-shared Projects, so letting an invited ADMIN or MEMBER place a
+ * Tenant there would turn a collaboration grant into both — the opposite of
+ * BR-016 and of ADR-027 D4, where creating a Business is the owner path.
+ */
+// @req FR-074 — the Portfolio half of self-service provisioning.
+// @tested tests/integration/fr074-portfolio-placement.test.js
+export async function listOwnedWorkspacePortfolioIds({ personId, db = prisma } = {}) {
+  if (typeof personId !== 'string' || !personId) return []
+  const memberships = await db.workspaceMembership.findMany({
+    where: { personId, role: 'OWNER', status: 'ACTIVE' },
+    orderBy: { createdAt: 'asc' },
+    select: { portfolioId: true },
+  })
+  return [...new Set(memberships.map((membership) => membership.portfolioId))]
+}
+
+/**
+ * Bind the founder of a Portfolio that was just created on their behalf as its
+ * OWNER — the same row `createOnboardingWorkspace` writes for a Workspace made
+ * from the Waiting Room. Authority is the caller's, by construction: it calls
+ * this only inside the transaction that created the Portfolio.
+ *
+ * Without it the first founder of an empty installation would own a Tenant
+ * under a Portfolio nobody holds, and could not add a second Business to their
+ * own group.
+ */
+// @req FR-074 — identity owns the WorkspaceMembership row (ADR-025 D3).
+// @tested tests/integration/fr074-portfolio-placement.test.js
+export async function grantFounderWorkspaceMembership({ portfolioId, personId } = {}, { db = prisma } = {}) {
+  if (typeof portfolioId !== 'string' || !portfolioId) throw failure(400, 'PORTFOLIO_REQUIRED')
+  if (typeof personId !== 'string' || !personId) throw failure(401, 'AUTH_REQUIRED')
+  const membership = await db.workspaceMembership.create({
+    data: { portfolioId, personId, role: 'OWNER', status: 'ACTIVE' },
+  })
+  await recordAudit(db, {
+    entityType: 'WORKSPACE_MEMBERSHIP',
+    entityId: membership.id,
+    action: 'WORKSPACE_MEMBERSHIP_ADDED',
+    actorId: personId,
+    payload: { portfolioId, role: 'OWNER', via: 'add-business' },
+  })
+  return membership
+}
+
+/**
  * The Workspaces this person has joined — collaboration visibility only
  * (AC-067.4): Workspace identity and the member's own role, never Tenant,
  * Business, Space, Project, file or domain data.
