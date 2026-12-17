@@ -10,6 +10,8 @@
     { "path": "src/app/api/assets/intakes/validate/route.js", "reason": "Read-only validation/depreciation preview of an asset intake; writes nothing (FR-134..136)." },
     { "path": "src/app/api/identity/link-tokens/redeem/route.js", "reason": "Always fails closed with 403; redemption happens only in signature-verified LINE or LIFF paths, so this route writes nothing." },
     { "path": "src/app/api/unknown-route/route.js", "reason": "Catch-all that answers 404 for unknown API paths; no state is touched." },
-    { "path": "src/app/api/pipelines/knowledge/evidence/pull/route.js", "reason": "Audits three hops away (knowledge-evidence-importer -> recordKnowledgeStageReport -> pipeline-tracking-service recordAudit), beyond the heuristic's two-hop reach." }
+    { "path": "src/app/api/pipelines/knowledge/evidence/pull/route.js", "reason": "Audits three hops away (knowledge-evidence-importer -> recordKnowledgeStageReport -> pipeline-tracking-service recordAudit), beyond the heuristic's two-hop reach." },
+    { "path": "src/app/api/internal/scm/v1/[operation]/route.js", "readOnly": true, "reason": "Read-only scm-core.v1 facade: scm-core-facade.js only resolves viewer scope and reads Branch/Customer/Conversation facts; the heuristic's two-hop hit (identity/auth-service.js) is unrelated to this route." },
+    { "path": "src/app/api/growth/ask-marketing/route.js", "readOnly": true, "reason": "Deterministic read-only AskMarketing projection (FR-185): marketing-insights-service.js has no writes; the heuristic's two-hop hit via integration-management-service.js is unrelated." }
   ]
 }
