@@ -7741,8 +7741,8 @@
           "title": "UI wizard intake (\"เริ่มจากเป้าหมาย\") → สร้าง envelope เข้า pipeline เดิม; direct modal creation is edit-only",
           "declared": "done",
           "status": "verified",
-          "codeCount": 8,
-          "testCount": 12
+          "codeCount": 9,
+          "testCount": 13
         },
         {
           "id": "FR-018",
@@ -16902,8 +16902,8 @@
           "title": "UI wizard intake (\"เริ่มจากเป้าหมาย\") → สร้าง envelope เข้า pipeline เดิม; direct modal creation is edit-only",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 8,
-          "testCount": 12
+          "codeCount": 9,
+          "testCount": 13
         }
       ],
       "evidence": [
@@ -16912,6 +16912,7 @@
         "apps/server/src/modules/project-manager/components/HumanPlanBuilderModal.jsx",
         "apps/server/src/modules/project-manager/components/PlanModeCustomizerModal.jsx",
         "apps/server/src/modules/project-manager/components/StandaloneTaskModal.jsx",
+        "apps/server/src/modules/project-manager/components/wizard-codes.js",
         "apps/server/src/modules/project-manager/import/human-plan-builder.js",
         "apps/server/src/modules/project-manager/import/plan-mode-envelope.js",
         "apps/server/src/modules/project-manager/import/task-envelope.js",
@@ -16926,6 +16927,7 @@
         "apps/server/tests/unit/plan-intake-flow.test.js",
         "apps/server/tests/unit/project-structure-tree.test.js",
         "apps/server/tests/unit/task-intake-modal.test.js",
+        "apps/server/tests/unit/wizard-codes.test.js",
         "apps/server/tests/unit/work-surface-scope-inventory.test.js"
       ]
     },

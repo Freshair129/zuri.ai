@@ -85,10 +85,19 @@ describe('demo provision for an existing account', () => {
     const env = { DATABASE_URL: 'file:./test.db' }
     await main(['--email', emailFor('cli')], env, { db: prisma, log })
     expect(await prisma.business.findUnique({ where: { code: demoProvisionBusinessCode(account.code) } })).toBeNull()
+    // The dry run says in English that nothing was written, what it would create, what it never
+    // creates, and the next UI step.
+    const dryOutput = lines.join('\n')
+    expect(dryOutput).toContain('DRY RUN: nothing was written')
+    expect(dryOutput).toContain('NOT created')
+    expect(dryOutput).toContain('/projects')
     await main(['--email', emailFor('cli'), '--apply', '--confirm-target', 'sqlite:test.db'], env, { db: prisma, log })
     expect(await prisma.business.findUnique({ where: { code: demoProvisionBusinessCode(account.code) } })).not.toBeNull()
     const output = lines.join('\n')
     expect(output).toContain('demo-provision.result')
+    expect(output).toContain('APPLIED: created the following')
+    expect(output).toContain('one empty starter Space')
+    expect(output).toContain('projects, workstreams or work items')
     expect(output).not.toContain('Provision-password-123')
     expect(output).not.toContain(emailFor('cli'))
   })

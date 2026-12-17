@@ -14,6 +14,7 @@ import { useScope } from '@/context/ScopeContext'
 import { EXECUTION_MODES, MODE_DEFAULT_STRATEGY } from '@/lib/validation/enums'
 import { modeLabelTh } from '@/lib/presentation/labels-th'
 import { api } from '@/modules/project-manager/components/useApi'
+import { createCodeSpace, newCodeToken } from '@/modules/project-manager/components/wizard-codes'
 
 // Plain-language framing: the user picks what kind of WORK each stream is —
 // execution mode belongs to the workstream, never to the project.
@@ -37,18 +38,6 @@ const DEFAULT_ITEM_SUBTYPE = {
   BUSINESS_EXPANSION: 'SETUP_ACTION',
 }
 
-function slug(name, maxLen = 18) {
-  const s = String(name)
-    .normalize('NFKD')
-    .replace(/[^\w\s-]/g, '')
-    .trim()
-    .replace(/[\s_]+/g, '-')
-    .toUpperCase()
-    .slice(0, maxLen)
-    .replace(/-+$/g, '')
-  return s || 'X'
-}
-
 export default function ProjectWizardPage() {
   const scope = useScope()
   const router = useRouter()
@@ -61,6 +50,12 @@ export default function ProjectWizardPage() {
   const [dry, setDry] = useState(null)
   const [errors, setErrors] = useState(null)
   const [busy, setBusy] = useState(false)
+  // Codes are global keys and the import pipeline UPDATES a record whose code it
+  // already knows. A name with no ASCII letters (e.g. Thai-only) therefore takes a
+  // per-session token instead of a shared constant, and the wizard refuses to
+  // continue when the server says a generated code already exists (see below).
+  const [codeToken, setCodeToken] = useState(() => newCodeToken())
+  const [salted, setSalted] = useState(false)
 
   // Spaces are narrowed to the active business by the shell (FR-020); this
   // selection stays inside Development and never becomes shell context (FR-039).
@@ -86,22 +81,14 @@ export default function ProjectWizardPage() {
   const removeStream = (i) => setStreams((s) => s.filter((_, idx) => idx !== i))
 
   // Envelope builder — the wizard's entire output is this one object.
-  const envelope = useMemo(() => {
-    const projectSlug = slug(objective)
-    const usedCodes = new Set()
-    const unique = (base) => {
-      let code = base
-      let n = 2
-      while (usedCodes.has(code)) code = `${base}-${n++}`
-      usedCodes.add(code)
-      return code
-    }
+  const buildEnvelope = (token, useSalt) => {
+    const codes = createCodeSpace({ token, salted: useSalt })
     return {
       schemaVersion: '1.0',
       generatedBy: 'zuri-v2 UI wizard',
       scope: workspace ? { workspaceCode: workspace.code } : {},
       project: {
-        code: unique(`PRJ-${projectSlug}`),
+        code: codes.project(objective),
         name: objective || 'Untitled objective',
         description: description || undefined,
         type: 'GENERAL',
@@ -111,13 +98,13 @@ export default function ProjectWizardPage() {
       workstreams: streams
         .filter((st) => st.name.trim())
         .map((st) => {
-          const wsCode = unique(`WST-${slug(st.name)}`)
+          const wsCode = codes.workstream(st.name)
           const items = st.itemsText
             .split('\n')
             .map((t) => t.trim())
             .filter(Boolean)
             .map((title) => ({
-              code: unique(`${wsCode.replace(/^WST-/, 'WI-')}-${slug(title, 12)}`),
+              code: codes.item(wsCode, title),
               subtype: DEFAULT_ITEM_SUBTYPE[st.mode],
               title,
               status: 'PLANNED',
@@ -132,16 +119,21 @@ export default function ProjectWizardPage() {
           }
         }),
     }
-  }, [objective, description, streams, workspace])
+  }
+  const envelope = useMemo(
+    () => buildEnvelope(codeToken, salted),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [objective, description, targetAt, streams, workspace, codeToken, salted]
+  )
 
-  const runDry = async () => {
+  const runDry = async (plan = envelope) => {
     setBusy(true)
     setErrors(null)
     setDry(null)
     try {
       const result = await api('/api/import/dry-run', {
         method: 'POST',
-        body: { plan: envelope, workspaceId: effectiveWorkspaceId || undefined },
+        body: { plan, workspaceId: effectiveWorkspaceId || undefined },
       })
       if (!result.valid && !result.preview) setErrors(result.errors)
       else {
@@ -156,7 +148,19 @@ export default function ProjectWizardPage() {
     }
   }
 
+  // This is a creation flow. The import pipeline treats a known code as "update that
+  // record", so if the preview reports any update the generated codes belong to
+  // something that already exists — confirming would silently rewrite it.
+  const existingCount = dry?.preview?.summary?.updateCount || 0
+  const useFreshCodes = async () => {
+    const token = newCodeToken()
+    setCodeToken(token)
+    setSalted(true)
+    await runDry(buildEnvelope(token, true))
+  }
+
   const commit = async () => {
+    if (existingCount > 0) return
     setBusy(true)
     setErrors(null)
     try {
@@ -345,6 +349,21 @@ export default function ProjectWizardPage() {
               ))}
             </ul>
           )}
+          {existingCount > 0 && (
+            <div
+              className="mb-3 rounded-lg px-3 py-2 text-[11px]"
+              style={{ background: 'var(--danger-bg)', color: 'var(--danger)' }}
+              role="alert"
+            >
+              <p>
+                รหัสที่ระบบสร้างให้ ({envelope.project.code}) ตรงกับรายการที่มีอยู่แล้วใน Space นี้ {existingCount} รายการ —
+                ถ้ายืนยัน ระบบจะแก้ไขของเดิมแทนที่จะสร้างโปรเจกต์ใหม่ จึงยังยืนยันไม่ได้
+              </p>
+              <button type="button" className="btn mt-2" disabled={busy} onClick={useFreshCodes}>
+                ใช้รหัสใหม่แล้วตรวจสอบอีกครั้ง
+              </button>
+            </div>
+          )}
           {dry?.preview ? (
             <>
               <p className="mb-2 text-xs">
@@ -372,7 +391,7 @@ export default function ProjectWizardPage() {
             <button
               type="button"
               className="btn btn-primary"
-              disabled={busy || !dry?.valid}
+              disabled={busy || !dry?.valid || existingCount > 0}
               onClick={commit}
             >
               {busy ? 'กำลังสร้าง…' : 'ยืนยัน สร้างโปรเจกต์'}

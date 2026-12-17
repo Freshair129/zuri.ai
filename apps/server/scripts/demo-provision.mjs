@@ -9,8 +9,9 @@
 //   Supabase / non-loopback / production-named target is refused, and the target is named back before a write.
 // @tested tests/unit/demo-provision-cli.test.js (guard) and tests/integration/demo-provision.test.js (service)
 //
-// Prints a code, a target (never credentials) and ids; never a password, e-mail or row content.
-import { runDemoProvision } from './lib/demo-provision.mjs'
+// Prints a code, a target (never credentials) and ids, then a plain-English summary of what was and was not
+// created and the next UI step; never a password, e-mail or row content.
+import { describeProvisionOutcome, runDemoProvision } from './lib/demo-provision.mjs'
 
 const USAGE = 'DEMO_PROVISION_USAGE — demo-provision.mjs --email <email> [--apply --confirm-target <target>]'
 
@@ -80,6 +81,7 @@ export async function main(argv = process.argv.slice(2), env = process.env, deps
   try {
     const result = await runDemoProvision({ db, email: args.email, apply: args.apply })
     log(JSON.stringify({ event: 'demo-provision.result', mode: result.mode, status: result.status, ids: result.ids }))
+    for (const line of describeProvisionOutcome(result)) log(line)
     return result
   } finally {
     if (!deps.db) await db.$disconnect()

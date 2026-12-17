@@ -30,7 +30,9 @@ import { classifyViewerFailure, SESSION_UNAVAILABLE_DETAIL_TH, SESSION_UNAVAILAB
 import {
   DEFAULT_INVITE_ROLE,
   MINTABLE_ROLE_OPTIONS,
+  BUSINESS_MEMBER_ADD_PATH,
   INVITE_HANDOFF_TH,
+  NO_BUSINESS_ACCESS_TH,
   buildMintRequest,
   buildRemoveMemberRequest,
   buildRevokeRequest,
@@ -454,6 +456,12 @@ export default function WorkspaceHomePage() {
               <p className="mt-2 text-[11px] text-muted">
                 ผู้รับเปิดลิงก์แล้วนำรหัสไปกรอกที่ห้องรอ · หมดอายุ {thaiDate(shownInvite.expiresAt)}
               </p>
+              <p className="mt-2 text-[11px]" data-testid="invite-handoff-next-step">
+                {INVITE_HANDOFF_TH.nextStep}{' '}
+                <Link href={BUSINESS_MEMBER_ADD_PATH} className="font-semibold underline underline-offset-2">
+                  {INVITE_HANDOFF_TH.nextStepLink}
+                </Link>
+              </p>
             </div>
           ) : null}
         </Card>
@@ -507,9 +515,12 @@ export default function WorkspaceHomePage() {
             ไปที่ Business Routing <ArrowRight size={14} aria-hidden />
           </Link>
         ) : (
-          <p className="text-xs text-muted">
-            ยังไม่มีสิทธิ์เข้าถึงธุรกิจ — เจ้าของธุรกิจต้องมอบหมายสิทธิ์ให้คุณแยกต่างหาก
-          </p>
+          <div className="text-xs text-muted" data-testid="no-business-access-notice">
+            <p className="font-semibold">{NO_BUSINESS_ACCESS_TH.title}</p>
+            <p className="mt-0.5">
+              {ownedWorkspaces.length > 0 ? NO_BUSINESS_ACCESS_TH.ownerBody : NO_BUSINESS_ACCESS_TH.body}
+            </p>
+          </div>
         )}
       </div>
     </BusinessRoutingShell>

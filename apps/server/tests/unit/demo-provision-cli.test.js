@@ -3,6 +3,7 @@
 // @tested tests/unit/demo-provision-cli.test.js
 import { describe, expect, it, vi } from 'vitest'
 import { describeLocalTarget, main, parseArgs } from '../../scripts/demo-provision.mjs'
+import { describeProvisionOutcome } from '../../scripts/lib/demo-provision.mjs'
 
 describe('demo provision CLI guard', () => {
   it('parses flags and rejects unknown ones', () => {
@@ -50,5 +51,21 @@ describe('demo provision CLI guard', () => {
     await expect(main(['--email', 'a@example.com', '--apply', '--confirm-target', 'wrong'], { DATABASE_URL: 'file:./dev.db' }, { db, log }))
       .rejects.toMatchObject({ code: expect.stringContaining('CONFIRM_TARGET_MISMATCH') })
     expect(log.mock.calls[0][0]).toContain('demo-provision.target')
+  })
+})
+
+describe('demo provision printed summary', () => {
+  it.each([
+    ['would-create', 'DRY RUN: nothing was written'],
+    ['created', 'APPLIED: created the following'],
+    ['already-provisioned', 'ALREADY PROVISIONED: nothing was written'],
+  ])('%s says what was and was not created and the next UI step', (status, headline) => {
+    const text = describeProvisionOutcome({ mode: status === 'would-create' ? 'dry-run' : 'apply', status }).join('\n')
+    expect(text).toContain(headline)
+    expect(text).toContain('one empty starter Space')
+    expect(text).toContain('NOT created')
+    expect(text).toContain('projects, workstreams or work items')
+    expect(text).toContain('open /projects')
+    expect(text).not.toMatch(/@|password:/i)
   })
 })
