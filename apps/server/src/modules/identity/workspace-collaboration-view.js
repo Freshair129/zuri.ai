@@ -301,7 +301,7 @@ export function describeMintResult(result, { origin = '' } = {}) {
   }
 }
 
-const TEAM_ROLE_BADGE = {
+const ROSTER_ROLE_BADGE = {
   OWNER: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
   ADMIN: 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30',
   MEMBER: 'bg-slate-500/10 text-slate-600 dark:text-slate-300 border-slate-500/30',
@@ -313,7 +313,7 @@ const TEAM_ROLE_BADGE = {
  * to the signed-in person from `GET /api/viewer`, whose shape is `{ principal, role }`
  * (resolve-viewer.js) — there is no `user` key and no e-mail on it.
  */
-export function buildTeamMembers({ roster = null, viewer = null } = {}) {
+export function buildRosterMembers({ roster = null, viewer = null } = {}) {
   const fromRoster = buildRosterView(roster).members
   if (fromRoster.length > 0) {
     return fromRoster.map((member) => ({
@@ -322,7 +322,7 @@ export function buildTeamMembers({ roster = null, viewer = null } = {}) {
       code: member.code || '',
       role: member.role,
       roleLabel: member.roleLabel,
-      roleColor: TEAM_ROLE_BADGE[member.role] || TEAM_ROLE_BADGE.MEMBER,
+      roleColor: ROSTER_ROLE_BADGE[member.role] || ROSTER_ROLE_BADGE.MEMBER,
       note: member.isSelf ? 'คุณ' : '',
     }))
   }
@@ -335,7 +335,7 @@ export function buildTeamMembers({ roster = null, viewer = null } = {}) {
     code: principal.code || '',
     role,
     roleLabel: workspaceRoleLabel(role),
-    roleColor: TEAM_ROLE_BADGE[role],
+    roleColor: ROSTER_ROLE_BADGE[role],
     note: 'คุณ',
   }]
 }

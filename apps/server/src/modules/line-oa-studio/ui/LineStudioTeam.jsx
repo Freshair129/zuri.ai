@@ -15,7 +15,7 @@ import {
   INVITE_HANDOFF_TH,
   MINTABLE_ROLE_OPTIONS,
   buildMintRequest,
-  buildTeamMembers,
+  buildRosterMembers,
   describeMintResult,
   describeRefusal,
   rosterPath
@@ -55,7 +55,7 @@ export default function LineStudioTeam() {
       const viewer = await api("/api/viewer").catch(() => null);
       const path = rosterPath(portfolioId);
       const roster = path ? await api(path).catch(() => null) : null;
-      setMembers(buildTeamMembers({ roster, viewer }));
+      setMembers(buildRosterMembers({ roster, viewer }));
     } catch (err) {
       console.error(err);
     } finally {

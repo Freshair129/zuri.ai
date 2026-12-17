@@ -19,7 +19,7 @@ import {
   buildRemoveMemberRequest,
   buildRevokeRequest,
   buildRosterView,
-  buildTeamMembers,
+  buildRosterMembers,
   confirmRemoveMemberMessage,
   confirmRevokeInviteMessage,
   describeMintResult,
@@ -364,7 +364,7 @@ describe('LINE Studio team list reads the real viewer shape', () => {
   const viewer = { principal: { id: 'p-1', code: 'PER-001', displayName: 'สมชาย ใจดี' }, role: 'OWNER' }
 
   it('GET /api/viewer answers { principal }, not { user } — the signed-in person is listed', () => {
-    const members = buildTeamMembers({ viewer })
+    const members = buildRosterMembers({ viewer })
     expect(members).toHaveLength(1)
     expect(members[0]).toMatchObject({ id: 'p-1', name: 'สมชาย ใจดี', role: 'OWNER', roleLabel: 'เจ้าของ', note: 'คุณ' })
   })
@@ -378,21 +378,21 @@ describe('LINE Studio team list reads the real viewer shape', () => {
       ],
       pendingInvites: [],
     }
-    const members = buildTeamMembers({ roster, viewer })
+    const members = buildRosterMembers({ roster, viewer })
     expect(members.map((m) => m.name)).toEqual(['สมชาย ใจดี', 'สมหญิง รักงาน'])
     expect(members.map((m) => m.roleLabel)).toEqual(['เจ้าของ', 'สมาชิก'])
   })
 
   it('is empty, not fabricated, when nothing loaded', () => {
-    expect(buildTeamMembers({})).toEqual([])
-    expect(buildTeamMembers({ viewer: { role: 'OWNER' } })).toEqual([])
+    expect(buildRosterMembers({})).toEqual([])
+    expect(buildRosterMembers({ viewer: { role: 'OWNER' } })).toEqual([])
   })
 
   it('the component no longer reads data.user or carries English placeholder identities', () => {
     const source = readFileSync(resolve(process.cwd(), 'src/modules/line-oa-studio/ui/LineStudioTeam.jsx'), 'utf8')
     expect(source).not.toContain('data.user')
     expect(source).not.toMatch(/admin@zuri\.ai|developer@company\.com|Owner Admin/)
-    expect(source).toContain('buildTeamMembers')
+    expect(source).toContain('buildRosterMembers')
     expect(source).toContain('rosterPath(portfolioId)')
   })
 })
