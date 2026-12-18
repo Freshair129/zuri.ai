@@ -3572,16 +3572,16 @@
           "title": "Canonical IAM principal",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 24,
-          "testCount": 35
+          "codeCount": 25,
+          "testCount": 37
         },
         {
           "id": "FR-095",
           "title": "Persisted session lifecycle",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 29,
-          "testCount": 62
+          "codeCount": 30,
+          "testCount": 64
         },
         {
           "id": "FR-096",
@@ -3628,8 +3628,8 @@
           "title": "Owner-assisted password reset",
           "declared": "done",
           "status": "verified",
-          "codeCount": 6,
-          "testCount": 16
+          "codeCount": 7,
+          "testCount": 18
         },
         {
           "id": "FR-105",
@@ -3847,8 +3847,8 @@
           "title": "Credential-write step-up gate",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 3,
-          "testCount": 20
+          "codeCount": 4,
+          "testCount": 22
         },
         {
           "id": "FR-232",
@@ -4614,7 +4614,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 20
+          "testCount": 22
         },
         {
           "id": "FR-225",
@@ -6199,7 +6199,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 20
+          "testCount": 22
         },
         {
           "id": "FR-225",
@@ -7128,7 +7128,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 62
+          "testCount": 64
         },
         {
           "id": "FR-105",
@@ -8339,7 +8339,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 35
+          "testCount": 37
         },
         {
           "id": "FR-095",
@@ -8347,7 +8347,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 62
+          "testCount": 64
         },
         {
           "id": "FR-097",
@@ -8387,7 +8387,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 16
+          "testCount": 18
         },
         {
           "id": "FR-105",
@@ -8962,7 +8962,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 20
+          "testCount": 22
         },
         {
           "id": "FR-226",
@@ -11708,16 +11708,16 @@
           "title": "Canonical IAM principal",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 26,
-          "testCount": 35
+          "codeCount": 27,
+          "testCount": 37
         },
         {
           "id": "FR-095",
           "title": "Persisted session lifecycle",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 34,
-          "testCount": 62
+          "codeCount": 35,
+          "testCount": 64
         },
         {
           "id": "FR-096",
@@ -11779,6 +11779,7 @@
         "apps/server/src/modules/identity/channel-identity.js",
         "apps/server/src/modules/identity/credential-write-gate.js",
         "apps/server/src/modules/identity/erase-principal.js",
+        "apps/server/src/modules/identity/expired-auth-rows-sweep.js",
         "apps/server/src/modules/identity/link-line-identity.js",
         "apps/server/src/modules/identity/link-token-authority.js",
         "apps/server/src/modules/identity/mfa-secret-reseal.js",
@@ -11814,6 +11815,7 @@
         "apps/server/tests/integration/crm-archive-legal-hold.test.js",
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
         "apps/server/tests/integration/crm-customer-erasure.test.js",
+        "apps/server/tests/integration/expired-auth-rows-sweep.test.js",
         "apps/server/tests/integration/fr075-restore-authorization.test.js",
         "apps/server/tests/integration/fr097-line-channel-onboarding.test.js",
         "apps/server/tests/integration/fr191-access-grant-lifecycle.test.js",
@@ -11864,6 +11866,7 @@
         "apps/server/tests/unit/identity/passkey-login-rate-limit.test.js",
         "apps/server/tests/unit/identity/seal-mfa-factor-secrets-cli.test.js",
         "apps/server/tests/unit/identity/session-assurance.test.js",
+        "apps/server/tests/unit/identity/sweep-expired-auth-rows-cli.test.js",
         "apps/server/tests/unit/identity/totp.test.js",
         "apps/server/tests/unit/identity/webauthn-cbor.test.js",
         "apps/server/tests/unit/identity/webauthn.test.js",
@@ -14951,8 +14954,8 @@
           "title": "Credential-write step-up gate",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 14,
-          "testCount": 20
+          "codeCount": 15,
+          "testCount": 22
         },
         {
           "id": "FR-225",
@@ -14999,6 +15002,7 @@
         "apps/server/src/middleware.js",
         "apps/server/src/modules/identity/api-rate-limit.js",
         "apps/server/src/modules/identity/credential-write-gate.js",
+        "apps/server/src/modules/identity/expired-auth-rows-sweep.js",
         "apps/server/src/modules/identity/rate-limit.js",
         "apps/server/src/modules/integration/application/credential-route.js",
         "apps/server/src/modules/integration/application/integration-management-service.js",
@@ -15039,6 +15043,7 @@
         "apps/server/tests/integration/credential-vault-lifecycle.test.js",
         "apps/server/tests/integration/credential-vault.postgres.test.js",
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
+        "apps/server/tests/integration/expired-auth-rows-sweep.test.js",
         "apps/server/tests/integration/fr075-restore-authorization.test.js",
         "apps/server/tests/integration/fr146-line-oa-account.test.js",
         "apps/server/tests/integration/fr149-line-server-configuration.test.js",
@@ -15075,6 +15080,7 @@
         "apps/server/tests/unit/identity/api-rate-limit.test.js",
         "apps/server/tests/unit/identity/rate-limit-bucket-migration.test.js",
         "apps/server/tests/unit/identity/same-origin-write.test.js",
+        "apps/server/tests/unit/identity/sweep-expired-auth-rows-cli.test.js",
         "apps/server/tests/unit/identity/write-route-coverage.test.js",
         "apps/server/tests/unit/integration/channel-account-claim-migration.test.js",
         "apps/server/tests/unit/integration/credential-route-body-cap.test.js",
@@ -20273,8 +20279,8 @@
           "title": "Owner-assisted password reset",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 10,
-          "testCount": 16
+          "codeCount": 11,
+          "testCount": 18
         }
       ],
       "evidence": [
@@ -20284,6 +20290,7 @@
         "apps/server/src/app/reset-password/page.jsx",
         "apps/server/src/components/forms/PasswordField.jsx",
         "apps/server/src/modules/identity/auth-service.js",
+        "apps/server/src/modules/identity/expired-auth-rows-sweep.js",
         "apps/server/src/modules/identity/password-reset-copy.js",
         "apps/server/src/modules/identity/rate-limit.js",
         "apps/server/src/modules/identity/tenant-relationship.js",
@@ -20292,6 +20299,7 @@
         "apps/server/tests/e2e/fr104-password-reset-redemption.spec.js",
         "apps/server/tests/integration/auth-rate-limit.test.js",
         "apps/server/tests/integration/credential-rate-limit.test.js",
+        "apps/server/tests/integration/expired-auth-rows-sweep.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/password-reset-flow.test.js",
         "apps/server/tests/integration/password-reset-rate-limit.test.js",
@@ -20301,6 +20309,7 @@
         "apps/server/tests/unit/entry-surfaces.test.js",
         "apps/server/tests/unit/fr046-auth-route.test.js",
         "apps/server/tests/unit/iam-session.test.js",
+        "apps/server/tests/unit/identity/sweep-expired-auth-rows-cli.test.js",
         "apps/server/tests/unit/password-reset-page.test.js",
         "apps/server/tests/unit/password-reset-routes.test.js",
         "apps/server/tests/unit/password-reset-service.test.js"
