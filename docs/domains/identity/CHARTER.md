@@ -257,6 +257,19 @@ remains in the schema as historical data.
   `RateLimitBucket` (shared across instances, fail-closed), no longer in process
   memory. The passkey challenge store remains per-process; a shared store would
   need a new table and migration and is not part of this charter's current scope.
+- **Expired authentication rows (FR-094, FR-095, FR-104, FR-224, SEC-018).**
+  `RateLimitBucket`, `PasswordResetToken` and `Session` rows would otherwise grow
+  without bound. The operator sweep `sweepExpiredAuthenticationRows`
+  (`expired-auth-rows-sweep.js`, run by `scripts/sweep-expired-auth-rows.mjs`;
+  dry run unless `--write`) is their only bulk deleter. It removes rate-limit buckets
+  untouched for 24 hours (96 times the longest declared window, so a live lockout is
+  never cleared early), reset tokens used or expired more than 7 days ago, and
+  Sessions expired or revoked more than 30 days ago, all with strict cut-offs, in
+  bounded batches that re-assert eligibility on delete. No model has a foreign key
+  to `Session` and a missing row already means "not authenticated". It never touches
+  Person, credentials, grants, factors, passkeys or `AuditEvent`, and a run that
+  deletes rows writes one count-only `AUTHENTICATION_ROW_SWEEP` audit event. It is
+  not scheduled by the repository; scheduling is an operator decision.
 - **Erasure fan-out (FR-232, [ADR-091](../../decisions/ADR-091-CHAT-RECORD-AND-AGENT-MEMORY-SPLIT-AND-THE-CONTEXT-COMPOSER.md) D6).**
   `erasePrincipal` stays the one erasure transaction. It will additionally compose
   the knowledge lane's candidate tombstone writer and leave durable work items for
