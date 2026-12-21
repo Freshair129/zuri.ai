@@ -20,8 +20,13 @@ describe('sidebar sub-domain visibility', () => {
     expect(sidebar).not.toContain('onMouseLeave')
   })
 
-  it('uses icon-only presentation only at the mobile breakpoint', () => {
-    expect(sidebar).toContain('max-md:opacity-0')
+  // @req FR-299 — the icon-only rail is gone below 768px: the domain sidebar is
+  // hidden there and its destinations move to the local tabs (ADR-125 D1).
+  it('renders no rail below 768px and hands the sub-pages to the mobile section tabs', () => {
+    expect(sidebar).toContain('border-white/10 shadow-2xl max-md:hidden')
+    expect(sidebar).not.toContain('max-md:w-16')
+    const appShell = readFileSync(resolve(process.cwd(), 'src/components/layouts/AppShell.jsx'), 'utf8')
+    expect(appShell).toContain('<MobileSectionNav />')
   })
 
   // @req FR-060, FR-250 — the heading stays static; the first Projects & Work
