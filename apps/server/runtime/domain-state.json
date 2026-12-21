@@ -37,11 +37,11 @@
   "overall": {
     "status": "partial",
     "domainCount": 15,
-    "featureCount": 178,
+    "featureCount": 179,
     "readyFeatureCount": 121,
-    "requirementCount": 283,
+    "requirementCount": 284,
     "verifiedRequirementCount": 246,
-    "progressPercent": 93.6,
+    "progressPercent": 93.2,
     "gapCount": 85,
     "gaps": [
       {
@@ -10576,11 +10576,12 @@
         "FR-292",
         "FR-293",
         "FR-294",
-        "FR-295"
+        "FR-295",
+        "FR-299"
       ],
-      "featureCount": 57,
+      "featureCount": 58,
       "readyFeatureCount": 48,
-      "progressPercent": 97.1
+      "progressPercent": 95.8
     }
   },
   "features": [
@@ -23413,6 +23414,35 @@
         "apps/server/tests/integration/tenant-data-export.test.js",
         "apps/server/tests/unit/identity/api-rate-limit.test.js"
       ]
+    },
+    {
+      "id": "FR-299",
+      "title": "Mobile app shell below 768px: the guarded Business shell renders one 56px header (Business quick switch, search, notifications), a labelled bottom navigation and a menu sheet instead of the domain bar, sidebar rail and breadcrumb strip. The bottom navigation puts Business Home first and the menu last, with up to three domains visible to the viewer in the selected Business between them in the fixed priority `commerce`, `inventory`, `projects`, `customer`, `procurement`, without user pinning; the menu sheet lists every other granted domain and holds profile and sign-out. A bottom sheet switches Business within the current Organization. Redesigned collection surfaces show cards instead of tables, and primary buttons use dark ink on amber. Desktop presentation, URLs, grants, route guards and business rules are unchanged.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-299"
+      ],
+      "primaryDomain": "project-manager",
+      "contributorDomains": [],
+      "useCase": "ใช้งานบนโทรศัพท์ได้ด้วยหัวจอแถวเดียว แถบล่างที่มีชื่อ และเมนูรวม โดยไม่ต้องเลื่อนจอแนวนอน",
+      "progressPercent": 0,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-299 is planned"
+      ],
+      "requirements": [
+        {
+          "id": "FR-299",
+          "title": "Mobile app shell below 768px",
+          "status": "planned",
+          "progressPercent": 0,
+          "codeCount": 0,
+          "testCount": 0
+        }
+      ],
+      "evidence": []
     }
   ],
   "historicalFeatures": [

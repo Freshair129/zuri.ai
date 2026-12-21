@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "migrationId": "mobile-app-shell-20261222",
+  "base": {
+    "commit": "39d80bbee224eeabfcfcc0a9fd89f854dc0d3bfa",
+    "indexSha256": "7c8cf4673cae6b9f8c1f3e055944bbdf4a0e3f4d8ebe78f2c42e8c4e43ea0fef",
+    "ledgerSha256": "7b8270b129951014e264cac3d342b2588d60aa5bd35f3185763d2d5b80564120"
+  },
+  "approval": {
+    "path": "docs/change-requests/project-manager/mobile-app-shell-20261222.md",
+    "revision": "39d80bbee224eeabfcfcc0a9fd89f854dc0d3bfa",
+    "version": "0.1.0",
+    "sha256": "8460d802e97f54307c85dd11aee108b4cb2b4435e1c6cec4168224f4aeb7434a"
+  },
+  "records": [
+    {
+      "id": "FR-299",
+      "family": "FR",
+      "statement": "Mobile app shell below 768px: the guarded Business shell renders one 56px header (Business quick switch, search, notifications), a labelled bottom navigation and a menu sheet instead of the domain bar, sidebar rail and breadcrumb strip. The bottom navigation puts Business Home first and the menu last, with up to three domains visible to the viewer in the selected Business between them in the fixed priority `commerce`, `inventory`, `projects`, `customer`, `procurement`, without user pinning; the menu sheet lists every other granted domain and holds profile and sign-out. A bottom sheet switches Business within the current Organization. Redesigned collection surfaces show cards instead of tables, and primary buttons use dark ink on amber. Desktop presentation, URLs, grants, route guards and business rules are unchanged.",
+      "statementSha256": "3655d4306bb129d6d1d9827d4b4871aba21d5425513c7cb217370e0cdcf7045a",
+      "subjectAnchor": "mobile app shell below 768px"
+    }
+  ]
+}

@@ -8877,6 +8877,31 @@
       "requirementCells": [],
       "exportDocument": "docs/PRD-SDD-v1.0.md",
       "exportOrder": 513
+    },
+    {
+      "id": "FR-299",
+      "namespace": "ZAI",
+      "family": "FR",
+      "recordVersion": 2,
+      "status": "active",
+      "path": "docs/requirements/FR-299.md",
+      "provenance": "authored",
+      "authoredBaseRevision": "39d80bbee224eeabfcfcc0a9fd89f854dc0d3bfa",
+      "approvalRevision": "39d80bbee224eeabfcfcc0a9fd89f854dc0d3bfa",
+      "approvalPath": "docs/change-requests/project-manager/mobile-app-shell-20261222.md",
+      "approvalVersion": "0.1.0",
+      "approvalSha256": "8460d802e97f54307c85dd11aee108b4cb2b4435e1c6cec4168224f4aeb7434a",
+      "migrationId": "mobile-app-shell-20261222",
+      "manifestPath": "docs/migrations/document-reintegration/record-migrations/mobile-app-shell-20261222.manifest.json",
+      "manifestSha256": "6aeca945950d37e3fa1d74b881f227abde30bb73683fa97622e1192cd98f25ff",
+      "rowSha256": "7cede17bb8aeab132c2117080b4adaf915abac44b4fe7b2a510afdcf287e5374",
+      "statementSha256": "3655d4306bb129d6d1d9827d4b4871aba21d5425513c7cb217370e0cdcf7045a",
+      "subjectAnchor": "mobile app shell below 768px",
+      "recordSha256": "733d4ecfb1ed94c78decd202fae4395fb3ba439f41dd79453e7f297d7c189263",
+      "statementCell": 2,
+      "requirementCells": [],
+      "exportDocument": "docs/PRD-SDD-v1.0.md",
+      "exportOrder": 514
     }
   ]
 }

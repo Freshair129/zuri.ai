@@ -425,6 +425,7 @@
     "FR-296",
     "FR-297",
     "FR-298",
+    "FR-299",
     "NFR-001",
     "NFR-002",
     "NFR-003",
@@ -5505,6 +5506,19 @@
         {
           "anchor": "tenant data export",
           "since": "2026-12-13",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-299": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "0fbfd62de576df3538b48330849173456dad0b35a3a835704f2b0852995da625",
+      "history": [
+        {
+          "anchor": "mobile app shell below 768px",
+          "since": "2026-12-21",
           "reason": "declared"
         }
       ]

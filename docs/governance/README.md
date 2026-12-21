@@ -74,6 +74,7 @@ Generated navigation for current source documents in the governance grouping. A 
 - [Compact OR0 recovery and backup transfer canonical adoption](../change-requests/project-manager/compact-managed-blob-recovery-adoption-20261030.md)
 - [Compact managed-blob recovery OR0 contract proposal](../change-requests/project-manager/compact-managed-blob-recovery-or0-20261029.md)
 - [Local file storage requires the bridge and an operator-approved root](../change-requests/project-manager/local-file-operator-approved-roots-20261217.md)
+- [Mobile app shell below 768px](../change-requests/project-manager/mobile-app-shell-20261222.md)
 - [Visual Office design handoff receiver](../change-requests/project-manager/office-design-receiver-20261031.md)
 - [Visual Office handoff client](../change-requests/project-manager/office-handoff-client-20261031.md)
 - [Portable managed file content](../change-requests/project-manager/portable-managed-files-20261014.md)
