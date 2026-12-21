@@ -201,6 +201,32 @@ describe('the team list stops handing out every Person in the database', () => {
     expect(picker.slice(0, picker.indexOf('}),'))).not.toContain('email')
   })
 
+  it('tells the screen who may manage the team, and hands a MEMBER no picker list', async () => {
+    // Found in the 2026-12-21 invite rehearsal: a MEMBER saw the role picker and the
+    // add form and met a 404 on every click, and the response carried every
+    // tenant Person's name and code for a control they could not use.
+    const w = await world()
+    const boss = await prisma.person.create({ data: { id: randomUUID(), code: `PER-B4-${tag()}`, displayName: 'Boss4' } })
+    await prisma.membership.create({
+      data: { id: randomUUID(), tenantId: w.tenantId, businessId: w.target.id, personId: boss.id, role: 'OWNER', domainKeysJson: '[]' },
+    })
+    const staff = await prisma.person.create({ data: { id: randomUUID(), code: `PER-S4-${tag()}`, displayName: 'Staff4' } })
+    await prisma.membership.create({
+      data: { id: randomUUID(), tenantId: w.tenantId, businessId: w.target.id, personId: staff.id, role: 'MEMBER', domainKeysJson: JSON.stringify(['PROJECT']) },
+    })
+    const owner = await resolveViewer({ principalId: boss.id, db: prisma })
+    const member = await resolveViewer({ principalId: staff.id, db: prisma })
+
+    const asOwner = await listProjectTeam(w.project.id, { db: prisma, viewer: owner })
+    expect(asOwner.canManage).toBe(true)
+    expect(asOwner.availablePeople.length).toBeGreaterThan(0)
+
+    const asMember = await listProjectTeam(w.project.id, { db: prisma, viewer: member })
+    expect(asMember.canManage).toBe(false)
+    expect(asMember.availablePeople).toEqual([])
+    expect(asMember.members.length).toBe(asOwner.members.length) // still sees the roster
+  })
+
   it('still returns email for people already on the team, which the roster does show', async () => {
     const w = await world()
     const boss = await prisma.person.create({

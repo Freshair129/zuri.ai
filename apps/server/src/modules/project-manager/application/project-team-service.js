@@ -79,6 +79,9 @@ export async function listProjectTeam(projectId, { db = prisma, viewer } = {}) {
     include: { person: { select: { id: true, code: true, displayName: true, email: true } } },
   })
   const teamPersonIds = new Set(memberships.map((membership) => membership.personId))
+  // The same predicate the write paths assert (assertTeamWritable), computed once
+  // so the screen can hide controls the server would refuse anyway.
+  const canManage = Boolean(workspace.businessId && ownsBusiness(viewer, workspace.businessId))
   const [loads, people] = await Promise.all([
     Promise.all(
       memberships.map(async (membership) => ({
@@ -98,15 +101,21 @@ export async function listProjectTeam(projectId, { db = prisma, viewer } = {}) {
     // details the surface never shows. Same rule as FR-062/SDD-035 — a response
     // carries no field its surface displays. `members` below keeps `email`
     // precisely because the roster line does render it.
-    db.person.findMany({
-      where: { memberships: { some: { tenantId: workspace.tenantId } } },
-      orderBy: { displayName: 'asc' },
-      select: { id: true, code: true, displayName: true },
-    }),
+    // Only an owner can add anybody, so only an owner is handed the picker list:
+    // a MEMBER would otherwise read every tenant Person's name and code for a
+    // control they cannot use.
+    canManage
+      ? db.person.findMany({
+        where: { memberships: { some: { tenantId: workspace.tenantId } } },
+        orderBy: { displayName: 'asc' },
+        select: { id: true, code: true, displayName: true },
+      })
+      : Promise.resolve([]),
   ])
   const loadByMembershipId = new Map(loads.map((load) => [load.membershipId, load.activeWorkItems]))
   return {
     businessId: workspace.businessId,
+    canManage,
     workspace: { id: workspace.id, businessId: workspace.businessId, tenantId: workspace.tenantId },
     members: memberships.map((membership) => ({
       ...membership,
