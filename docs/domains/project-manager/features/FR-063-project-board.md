@@ -74,3 +74,11 @@ Fix `KanbanBoard.jsx` to derive its columns from `WORK_STATUSES`, decide
 explicitly what happens to `CANCELLED`, and flip this FR to ✅. Tracked in
 `.brain/waves/2026-08-17-wave-0-1-ledger.md` — deliberately **not** folded into
 the Lane G annotation sweep, which is mechanical and must stay that way.
+
+## Narrow viewports (ADR-125, 2026-12-22)
+
+Approved, not yet implemented: below 768px the board shows one status at a time
+(swipe or arrows), with a single bar showing the share of every status. Columns
+still come from `WORK_STATUSES`. A card's status can be moved from a sheet
+without drag, through the same FR-005 services; nothing new is persisted. See
+[ADR-125](../../../decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md) (FR-299).

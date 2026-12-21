@@ -1,0 +1,168 @@
+---
+id: ZAI:ADR-125
+title: Below 768px the Business shell becomes a mobile app shell
+version: "1.0.0"
+status: accepted
+created_at: "2026-12-22"
+last_update: "2026-12-22"
+author: Claude
+superseded_by: null
+approval_scope: mobile-app-shell-below-768px-presentation-only
+approved_on: "2026-12-22"
+approved_by: "Owner decision 2026-12-22, given in chat to the lead Claude session and relayed to the authoring agent. This is a human owner decision; it is not a delegated decision"
+attributes:
+  doc_type: architecture-decision
+  domain: project-manager
+  scope: "Presentation of the Business shell and redesigned surfaces at viewport widths below 768px; no URL, grant, route-guard, schema or business-rule change"
+relations:
+  - type: relates_to
+    target: ZAI:ADR-008
+  - type: relates_to
+    target: ZAI:ADR-010
+  - type: relates_to
+    target: ZAI:ADR-011
+  - type: relates_to
+    target: ZAI:ADR-096
+  - type: relates_to
+    target: ZAI:FR-299
+---
+
+# ADR-125 — Below 768px the Business shell becomes a mobile app shell
+
+**Status:** Accepted on 2026-12-22 (owner). Implementation has not started.
+Amends [ADR-008](ADR-008-BUSINESS-CENTRIC-SHELL-AND-SCOPE-LENS.md),
+[ADR-010](ADR-010-ZURI-HERITAGE-DESIGN-SYSTEM.md) and
+[ADR-011](ADR-011-CONTEXT-BAR-AND-BUSINESS-SCOPE-CEILING.md) for viewports
+narrower than 768px only.
+
+## Context
+
+The owner found the web application unusable on phones. At 375px the shell
+stacks a topbar, a horizontally scrolling domain bar and a breadcrumb strip,
+keeps an unlabelled icon rail beside the content, and shows desktop tables and
+forms at a smaller size. The owner approved an 18-frame design with Thai
+captions, kept verbatim as
+[approved-mockup-20261222.html](../architecture/mobile-app-shell/approved-mockup-20261222.html).
+Every name, code and figure in it is fictional. Its own header text says no code
+or document had been changed when it was drawn.
+
+## Decision
+
+### D1 — One header, a labelled bottom bar and a menu sheet
+
+Below 768px the Business shell renders:
+
+- one 56px header: Business name (opens the switcher), search (command palette)
+  and notifications;
+- content at full width, starting with the page title and the domain's local
+  tabs;
+- a bottom navigation whose items are all labelled;
+- a "เมนู" sheet listing every granted domain that is not on the bottom bar,
+  keeping the existing groups, with profile and sign-out.
+
+It renders no sidebar rail, no domain bar and no breadcrumb strip. At 768px and
+above nothing changes. URLs, route keys, grants, capability gates, route guards
+and business rules are unchanged at every width.
+
+### D2 — Bottom bar composition is derived from grants
+
+`หน้าหลัก` (Business Home) is always first and `เมนู` always last. Between them
+come at most three domains that the viewer is granted in the selected Business,
+taken in this fixed priority:
+
+`commerce`, `inventory`, `projects`, `customer`, `procurement`
+
+The existing visibility rules apply before the priority does (FR-061, the
+`physicalStock` capability gate, reserved slots). A viewer with fewer eligible
+domains gets fewer items. Users cannot pin or reorder items. Short labels in the
+design: ขาย, สต็อก, งาน, แชท, จัดซื้อ. The bar is a presentation projection, not
+a new grant.
+
+### D3 — A mobile-only Business quick-switch sheet
+
+Tapping the Business name opens a bottom sheet of the viewer's Businesses in the
+current Organization, with the viewer's role in each, and a button to the
+existing Business picker. Switching keeps the current page when the target
+Business has the domain and the viewer is granted it; otherwise the existing
+rule applies (land on Business Overview with a notice).
+
+This is a scoped exception to ADR-011 and to ADR-008 D4's "no persistent topbar
+scope dropdowns". The sheet is transient, exists only below 768px, switches
+Business only, and adds no context level. Business remains the scope ceiling.
+
+### D4 — Cards replace tables
+
+Below 768px a redesigned collection surface shows cards or list rows, not a
+horizontally scrolling table. A redesigned page never scrolls horizontally as a
+whole: boards show one status at a time and overflow tabs fold into
+"เพิ่มเติม". A surface not yet redesigned keeps its current behaviour until it
+is migrated.
+
+### D5 — Touch and contrast rules
+
+Touch targets are at least 44px and the primary button is 48px. Text inputs use
+16px type and are 48px high, with the label above and the correction below.
+There is one primary action per screen, within thumb reach (floating at bottom
+right on lists, a sticky bar on forms). Primary buttons use dark ink on amber
+(about 6.5:1) instead of white on amber (about 2.8:1).
+
+### D6 — Designed scope, and what is not accepted
+
+The design covers the shell, switcher, Business overview, order list, new order,
+receive payment, order detail and payment verification, empty and error states,
+the product list, goods receipt, the project board and work list, and member
+list and permissions (frames 1-17).
+
+**Frame 18, the FEFO/FIFO stock-method template, is not accepted for this
+round.** Stock issue stays FEFO as FR-155 states. POS, the CRM inbox,
+procurement, LINE OA Studio and knowledge screens are not designed; they get the
+shell only.
+
+## Open items
+
+None of these is promised. Each needs its own check before the page that uses it
+is built. Findings are from a source reading at `ce2a8498`.
+
+1. **Overview attention items for pending payments and low stock** (frame 4).
+   The Business Home attention queue has no such rows today. This needs new
+   read-model data.
+2. **Lot expiry on the receive form** (frame 13). The movement contract
+   (`zRecordMovement`) has no `expiresAt`, and a receipt that names a new
+   `lotCode` creates the lot without one. The lot route accepts `expiresAt`. The
+   page needs either two calls or a reviewed contract extension.
+3. **"สร้างออเดอร์และรับชำระ"** (frame 7). Whether this action also confirms
+   the order is not decided. A payment can currently be recorded on a DRAFT
+   order.
+4. **Barcode scan on the new-order screen** (frame 6). An identifier resolve
+   route exists; camera scanning on this screen has not been assessed.
+5. **Controls with no place in the design:** the ERP/PM lens toggle (ADR-008
+   D3), the topbar Roadmap control (FR-105) and the TH/EN marker. The proposed
+   home is the menu sheet; the owner has not decided.
+6. **Order detail** (frame 9) is a full-screen view. It must not add or change a
+   URL.
+7. **Desktop button contrast.** D5 applies below 768px. Whether desktop primary
+   buttons follow is not decided.
+
+## Alternatives and consequences
+
+Keeping the desktop chrome and only shrinking it was rejected: the stacked bars
+and unlabelled rail are the problem. User-pinned tabs were not chosen. A new
+mobile route tree or a separate client was not chosen, so grants and URLs have
+one implementation.
+
+The shell gains a second presentation that tests must cover at a narrow
+viewport. Below 768px, FR-250's "sidebar modules" are presented as module
+navigation without a sidebar; the six modules and every destination remain.
+
+## Verification
+
+Implementation is accepted against FR-299 with browser tests at 375-390px and at
+desktop width: no horizontal page overflow, bottom-bar composition for owner and
+restricted members, every granted domain reachable through the bar or the sheet,
+and unchanged desktop navigation.
+
+## CHANGELOG
+
+| Version | Date | Status | Summary | Commit Hash | Agent |
+|---|---|---|---|---|---|
+| 1.0.0 | 2026-12-22 | accepted | Record the owner-approved mobile shell decisions | uncommitted | Claude |

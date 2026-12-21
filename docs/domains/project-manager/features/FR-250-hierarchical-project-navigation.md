@@ -100,3 +100,12 @@ No new API, database schema, resource calculation, risk register, agent executor
 | 0.2.0b | 2026-09-16 | beta | Record implemented navigation, independent source review, runtime evidence and release limits | implementation d33254aa | RWANG |
 | 0.2.1b | 2026-09-16 | beta | Record owner-authorized cross-domain fixes and normal full browser pass; retain original failed run as historical evidence | correction 86de7f61 | RWANG |
 | 0.2.2b | 2026-09-16 | beta | Cross-reference the separately approved FR-251 Project-only Delivery Design extension without changing the original navigation subject | reviewed baseline 7465080f | RWANG |
+
+## Narrow viewports (ADR-125, 2026-12-22)
+
+Approved, not yet implemented: below 768px there is no sidebar, so the six
+modules of [FR-250](../../../requirements/FR-250.md) are presented as module
+navigation inside the [mobile shell](../../../decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md)
+(FR-299). Destinations, Project context, grants and URLs are unchanged, and the
+desktop sidebar stays. The approved design shows the Work views as
+บอร์ด · รายการ · มุมมองอื่น; all views stay reachable.

@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| **Version** | 2.0.0 |
+| **Version** | 2.1.0 |
 | **Status** | Accepted |
-| **Date** | 2026-08-13 |
+| **Date** | 2026-12-22 |
 | **Applies to** | Zuri V2 web back-office surfaces |
-| **Governing decision** | ADR-010 |
+| **Governing decision** | ADR-010, amended below 768px by [ADR-125](decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md) |
 
 Zuri is a task-focused, offline-capable back-office application. The web UI prioritises
 clear context, predictable controls, and dense operational data. It is not a visual
@@ -121,6 +121,11 @@ interactive component supplies default, hover, focus-visible, disabled, and load
 states. Input controls additionally define filled, read-only, and error states.
 
 - One visual group has at most one primary action.
+- Below 768px (ADR-125): primary buttons use dark ink `#1A1710` on amber, are
+  48px high, and a screen has one primary action within thumb reach (floating at
+  bottom right on lists, a sticky bar on forms). Other touch targets are at
+  least 44px. Inputs are 48px high with 16px type, the label above and the
+  correction below.
 - Primary, secondary, ghost, destructive, and icon buttons are the only button
   variants.
 - Validation explains how to correct input; it does not only say that input is invalid.
@@ -143,9 +148,31 @@ The shell is governed by ADR-008: topbar, domain bar, breadcrumb, contextual sid
 and content. Scope selection happens on pages and through breadcrumb destinations;
 this design system does not add persistent scope dropdowns.
 
-Tables retain table semantics on smaller screens: full table, then horizontal scroll.
-They do not automatically become a grid of cards. Their density is Compact 36px,
-Default 44px, or Comfortable 52px.
+At 768px and above, tables retain table semantics: full table, then horizontal
+scroll. Their density is Compact 36px, Default 44px, or Comfortable 52px.
+
+Below 768px (ADR-125), a redesigned collection surface renders cards or list rows
+instead of a table: identifier, the figure that matters, status as text, and at
+most one next-step action per card. A redesigned page never scrolls horizontally
+as a whole. A surface not yet redesigned keeps its earlier behaviour until it is
+migrated.
+
+### Mobile shell (below 768px)
+
+Approved by ADR-125; see the
+[approved design](architecture/mobile-app-shell/approved-mockup-20261222.html).
+Not implemented at the time of this revision.
+
+- One 56px header: Business switch, search, notifications. No breadcrumb strip,
+  domain bar or sidebar rail.
+- Labelled bottom navigation: Business Home first, menu last, up to three granted
+  domains between them (`commerce`, `inventory`, `projects`, `customer`,
+  `procurement`).
+- A menu sheet holds every other granted domain, profile and sign-out.
+- Create and settings forms sit behind a button; detail and short actions open as
+  full-screen views or bottom sheets without changing URLs.
+- Empty states say what the page is for and offer one action. Errors say what
+  happened, whether entered data is kept, and what to press next.
 
 For route-level visual orientation, see the [UI page dimensional atlas](UI-PAGE-DIMENSIONAL-ATLAS.html)
 alongside the [Interface Inventory](INTERFACE-INVENTORY.md). The atlas is a dated
@@ -156,7 +183,8 @@ application source for implementation values and preserve its `[TBD]` and
 ## 6. Responsive and accessibility baseline
 
 Breakpoints are `640`, `768`, `1024`, `1280`, and `1536`px. Behaviour is structural:
-sidebar 240px to 64px to overlay, grids reduce columns, and tables scroll horizontally.
+sidebar 240px to 64px, grids reduce columns, and tables scroll horizontally at 768px
+and above. Below 768px the mobile shell and card rules in §5 apply (ADR-125).
 
 All newly changed V2 UI must meet WCAG 2.2 AA: semantic HTML, keyboard access,
 visible 2px focus ring with 2px offset, ARIA where semantic HTML is insufficient,
