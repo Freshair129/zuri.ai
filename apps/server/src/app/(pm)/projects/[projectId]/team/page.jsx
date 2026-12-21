@@ -19,7 +19,7 @@ function MemberRow({ member, onRoleChange, onRemove }) {
         <p className="truncate text-xs font-bold">{member.person.displayName}</p>
         <p className="truncate text-[10px] text-muted">{member.person.code}{member.person.email ? ` · ${member.person.email}` : ''}</p>
       </div>
-      <span className="hidden text-[11px] text-muted sm:block">{member.activeWorkItems} active items</span>
+      <span className="hidden text-[11px] text-muted sm:block">งานที่กำลังทำ {member.activeWorkItems} รายการ</span>
       {member.mutable ? (
         <>
           <select

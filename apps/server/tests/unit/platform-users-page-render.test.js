@@ -97,7 +97,7 @@ describe('/platform/users renders both owner surfaces', () => {
   it('still renders the existing roster it was grafted onto', () => {
     const { html } = render()
     expect(html).toContain('เจ้าของ')
-    expect(html).toContain('Memberships')
-    expect(html).toContain('Enterprise API keys')
+    expect(html).toContain('การเป็นสมาชิก')
+    expect(html).toContain('คีย์ Enterprise API')
   })
 })

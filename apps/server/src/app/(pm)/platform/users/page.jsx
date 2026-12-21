@@ -47,7 +47,7 @@ function PermissionRow({ membership, onSaved }) {
       // This `catch` is the point of the fix: without it a rejected save became
       // an unhandled rejection — the button un-greyed, nothing was written, and
       // the page reported success by saying nothing at all.
-      setError(caught?.message || 'Save failed')
+      setError(caught?.message || 'บันทึกไม่สำเร็จ')
     } finally {
       setBusy(false)
     }
@@ -56,11 +56,11 @@ function PermissionRow({ membership, onSaved }) {
   return (
     <Card>
       <div className="flex flex-wrap items-center gap-3">
-        <div className="min-w-[180px] flex-1"><p className="text-sm font-bold">{membership.person.displayName}</p><p className="text-[10px] text-muted">{membership.person.code} · {membership.business?.name || 'Tenant-wide'}</p></div>
-        <select className="input w-auto" value={role} disabled={!manageable} onChange={(event) => setRole(event.target.value)} aria-label={`Role for ${membership.person.displayName}`}><option value="OWNER">Owner</option><option value="MEMBER">Member</option></select>
+        <div className="min-w-[180px] flex-1"><p className="text-sm font-bold">{membership.person.displayName}</p><p className="text-[10px] text-muted">{membership.person.code} · {membership.business?.name || 'ทั้ง Tenant'}</p></div>
+        <select className="input w-auto" value={role} disabled={!manageable} onChange={(event) => setRole(event.target.value)} aria-label={`บทบาทของ ${membership.person.displayName}`}><option value="OWNER">เจ้าของ</option><option value="MEMBER">สมาชิก</option></select>
         {manageable
-          ? <button type="button" className="btn btn-primary" disabled={busy} onClick={save}>Save</button>
-          : <span className="text-[10px] text-muted">Read-only</span>}
+          ? <button type="button" className="btn btn-primary" disabled={busy} onClick={save}>บันทึก</button>
+          : <span className="text-[10px] text-muted">อ่านอย่างเดียว</span>}
       </div>
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 border-t border-[var(--border)] pt-3">
         {DOMAINS.map((domain) => (
@@ -69,8 +69,8 @@ function PermissionRow({ membership, onSaved }) {
           </label>
         ))}
       </div>
-      {role === 'OWNER' && <p className="mt-2 text-[10px] text-muted">Owner visibility is role-bound to all current domains.</p>}
-      {!manageable && <p className="mt-2 text-[10px] text-muted">Tenant-wide Membership — visible here, but administered outside this surface.</p>}
+      {role === 'OWNER' && <p className="mt-2 text-[10px] text-muted">สิทธิ์การมองเห็นของเจ้าของผูกกับบทบาท ครอบคลุมทุกโดเมนในปัจจุบัน</p>}
+      {!manageable && <p className="mt-2 text-[10px] text-muted">การเป็นสมาชิกระดับ Tenant — แสดงไว้ที่นี่ แต่ต้องจัดการนอกหน้านี้</p>}
       {error && <p className="mt-2 text-[10px] text-[var(--danger)]" role="alert">{error}</p>}
     </Card>
   )
@@ -373,19 +373,19 @@ function AccessHistoryPanel() {
 export default function UsersPermissionsPage() {
   const users = useFetch('/api/platform/users')
   if (users.loading) return <LoadingCard />
-  if (users.error) return <ErrorState title="Access denied" detail={users.error} retry={users.reload} />
+  if (users.error) return <ErrorState title="ไม่มีสิทธิ์เข้าถึง" detail={users.error} retry={users.reload} />
   return (
     <div>
-      <PageHeader eyebrow="Platform" title="Users & permissions" subtitle="Owner-only Membership role and domain visibility grants." />
+      <PageHeader eyebrow="แพลตฟอร์ม" title="ผู้ใช้และสิทธิ์" subtitle="บทบาทสมาชิกและสิทธิ์มองเห็นรายโดเมน — เฉพาะเจ้าของเท่านั้น" />
       <SectionTitle caption="เพิ่มบุคคลที่มีบัญชีอยู่แล้วเข้าธุรกิจที่คุณเป็นเจ้าของ เป็น MEMBER พร้อมสิทธิ์โดเมนที่เลือก">เพิ่มสมาชิกเข้าธุรกิจ</SectionTitle>
       <AddMemberCard onAdded={users.reload} />
-      <SectionTitle caption="Changes are audited. MEMBER is deny-by-default until one or more domains are granted.">Memberships</SectionTitle>
+      <SectionTitle caption="ทุกการเปลี่ยนแปลงถูกบันทึกตรวจสอบ MEMBER จะไม่เห็นอะไรเลยจนกว่าจะได้รับสิทธิ์อย่างน้อยหนึ่งโดเมน">การเป็นสมาชิก</SectionTitle>
       <div className="space-y-3">{users.data.map((membership) => <PermissionRow key={membership.id} membership={membership} onSaved={users.reload} />)}</div>
-      <SectionTitle caption="คีย์สำหรับ Enterprise API — ผูกกับ Tenant เดียว แสดงค่าเต็มครั้งเดียวตอนสร้าง และเพิกถอนได้ทันที">Enterprise API keys</SectionTitle>
+      <SectionTitle caption="คีย์สำหรับ Enterprise API — ผูกกับ Tenant เดียว แสดงค่าเต็มครั้งเดียวตอนสร้าง และเพิกถอนได้ทันที">คีย์ Enterprise API</SectionTitle>
       <ApiKeyPanel />
-      <SectionTitle caption="อ่านอย่างเดียว — ใครมีสิทธิ์เข้าถึงธุรกิจนี้อยู่ตอนนี้ และมีการเปลี่ยนแปลงอะไรเกิดขึ้นบ้าง การแก้ไขทำที่รายการด้านบนเท่านั้น"><History size={14} aria-hidden className="mr-1 inline" />Access history</SectionTitle>
+      <SectionTitle caption="อ่านอย่างเดียว — ใครมีสิทธิ์เข้าถึงธุรกิจนี้อยู่ตอนนี้ และมีการเปลี่ยนแปลงอะไรเกิดขึ้นบ้าง การแก้ไขทำที่รายการด้านบนเท่านั้น"><History size={14} aria-hidden className="mr-1 inline" />ประวัติการเข้าถึง</SectionTitle>
       <AccessHistoryPanel />
-      <p className="mt-3 flex items-center gap-1.5 text-[10px] text-muted"><ShieldCheck size={13} aria-hidden /> DEV is a separate platform grant and never appears as a Membership role.</p>
+      <p className="mt-3 flex items-center gap-1.5 text-[10px] text-muted"><ShieldCheck size={13} aria-hidden /> DEV เป็นสิทธิ์ระดับแพลตฟอร์มที่แยกต่างหาก และจะไม่ปรากฏเป็นบทบาทของการเป็นสมาชิก</p>
     </div>
   )
 }
