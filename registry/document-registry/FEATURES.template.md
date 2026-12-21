@@ -1113,6 +1113,11 @@ also rejects retired classification terminology in live authoritative documents.
     "id": "FR-298",
     "primaryDomain": "identity",
     "useCase": "เจ้าของ Tenant ดาวน์โหลดสำเนาข้อมูลองค์กรของตนเองเป็น JSON แบบอ่านอย่างเดียว ไม่รวมรหัสผ่านหรือโทเคน และไม่ปะปนกับ Tenant อื่น"
+  },
+  {
+    "id": "FR-299",
+    "primaryDomain": "project-manager",
+    "useCase": "ใช้งานบนโทรศัพท์ได้ด้วยหัวจอแถวเดียว แถบล่างที่มีชื่อ และเมนูรวม โดยไม่ต้องเลื่อนจอแนวนอน"
   }
 ]
 ```

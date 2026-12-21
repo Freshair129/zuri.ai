@@ -3,6 +3,7 @@
 **Status:** Accepted
 **Date:** 2026-08-13
 **Decided by:** Owen (owner)
+**Amended by:** [ADR-125](ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md) (2026-12-22): below 768px one header replaces the context bar and a Business-only switch sheet is allowed
 **Amends:** [ADR-008](ADR-008-BUSINESS-CENTRIC-SHELL-AND-SCOPE-LENS.md) §D3–D6 and [SITEMAP-V2](../SITEMAP-DOMAIN-NAV.md) §1–§2
 **Relates to:** FR-001, FR-020, FR-033, FR-034, FR-039, FR-041, FR-042; BR-001; ADR-003, ADR-013, [ADR-027](ADR-027-PROFILE-FIRST-WORKSPACE-ONBOARDING.md)
 

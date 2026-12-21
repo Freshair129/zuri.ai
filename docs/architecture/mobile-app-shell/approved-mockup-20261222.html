@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuri บนมือถือ — แบบร่างเพื่อขออนุมัติ</title>
+<style>
+:root{
+  --amber:#E8820C;--amber7:#B86A08;--amber1:#FDE8D0;--amber0:#FFF8F0;--onamber:#1A1710;
+  --ink:#1F2937;--mut:#6B7280;--line:#E5E7EB;--line2:#ECEEF1;--canvas:#F7F8FA;--mid:#EFF1F3;--nav:#1F2937;
+  --ok:#1B6B43;--okbg:#EAF7EF;--okc:#238553;--bad:#A83232;--badbg:#FDECEC;--badc:#C84B4B;
+  --warn:#8A5A12;--warnbg:#FFF6DE;--info:#2C5F7C;--infobg:#D6ECFA;--must:#6D5318;--mustbg:#F5ECD7;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#E9ECF0;color:var(--ink);font:15px/1.55 'IBM Plex Sans Thai','Sarabun','Noto Sans Thai','Leelawadee UI','Thonburi','Segoe UI',Tahoma,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer}
+h1,h2,h3,p,figure{margin:0}
+.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i.s{width:16px;height:16px}.i.l{width:24px;height:24px}
+
+/* ---------- page ---------- */
+.wrap{max-width:1600px;margin:0 auto;padding:20px 16px 64px}
+.top{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.top h1{font-size:22px;line-height:1.3}
+.top p{margin-top:6px;color:#4B5563;max-width:70ch}
+.idx{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.idx a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;background:var(--mid);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none}
+.sec{margin:34px 0 14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2{font-size:19px}
+.sec span{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,360px));gap:30px 26px;justify-content:center}
+.cap{margin-top:12px;font-size:14px;line-height:1.55}
+.cap b{display:block;font-size:15px;margin-bottom:2px}
+.cap i{font-style:normal;font-weight:700;color:var(--amber7)}
+.ba{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
+.ba>div{flex:1 1 280px;display:flex;gap:12px;align-items:flex-start;background:var(--canvas);border:1px solid var(--line);border-radius:14px;padding:12px}
+.mini{width:132px;height:260px;border-radius:14px;border:3px solid #111827;overflow:hidden;display:flex;flex-direction:column;flex:none;font-size:10.5px;line-height:1.2;color:#fff;background:#fff}
+.mini div{display:flex;align-items:center;justify-content:center;text-align:center}
+.mini .x1{height:22px;background:#1F2937}.mini .x2{height:26px;background:#2b3646}.mini .x3{height:13px;background:#F0F1F3;color:var(--mut)}
+.mini .mb{flex:1;align-items:stretch}.mini .rail{width:20px;background:#1F2937}.mini .ct{flex:1;color:var(--ink);background:var(--canvas);padding:4px}
+.mini .nb{height:24px;background:#fff;color:var(--ink);border-top:1px solid var(--line)}
+.ba ul{margin:0;padding-left:18px;font-size:13.5px}
+.ba h3{font-size:14.5px;margin-bottom:4px}
+.rules{margin-top:36px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.rules h2{font-size:18px;margin-bottom:8px}
+.rules ul{margin:0;padding-left:20px}
+.rules li{margin:4px 0}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+
+/* ---------- phone ---------- */
+.phone{width:100%;height:724px;border:7px solid #111827;border-radius:32px;background:var(--canvas);overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 10px 30px rgba(15,23,42,.18);font-size:15px;line-height:1.45}
+.sb{height:20px;flex:none;background:var(--nav);color:rgba(255,255,255,.75);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.hd{height:56px;flex:none;background:var(--nav);color:#fff;display:flex;align-items:center;gap:2px;padding:0 4px 0 8px}
+.biz{display:flex;align-items:center;gap:8px;min-width:0;flex:1;height:44px;padding:0 8px 0 6px;border-radius:12px;background:rgba(255,255,255,.09);text-align:left;position:relative}
+.av{width:32px;height:32px;border-radius:9px;background:var(--amber);color:var(--onamber);display:grid;place-items:center;font-weight:800;flex:none}
+.av.o{border-radius:50%;background:var(--amber1);color:var(--amber7)}
+.av.g{background:var(--mid);color:var(--mut)}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;position:relative;flex:none}
+.dot{position:absolute;top:7px;right:6px;min-width:16px;height:16px;border-radius:8px;background:var(--amber);color:var(--onamber);font-size:10.5px;font-weight:800;display:grid;place-items:center;padding:0 3px}
+.ht{flex:1;min-width:0;font-weight:700;font-size:16.5px;line-height:1.2}
+.ht small{display:block;font-weight:500;font-size:12px;color:rgba(255,255,255,.65)}
+.bd{flex:1;min-height:0;overflow:hidden;padding:14px 14px 0;position:relative}
+.bd.cut::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(rgba(247,248,250,0),var(--canvas))}
+.tb{flex:none;height:64px;background:#fff;border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:relative}
+.tb span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--mut)}
+.tb em{font-style:normal;width:54px;height:30px;border-radius:15px;display:grid;place-items:center}
+.tb .on{color:var(--ink);font-weight:800}
+.tb .on em{background:var(--amber1);color:var(--amber7)}
+.cb{flex:none;background:#fff;border-top:1px solid var(--line);padding:10px 14px 14px;display:flex;gap:10px;align-items:center}
+.fab{position:absolute;right:14px;bottom:14px;height:52px;border-radius:26px;padding:0 20px 0 16px;background:var(--amber);color:var(--onamber);font-weight:800;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(184,106,8,.42);z-index:2}
+
+/* ---------- parts ---------- */
+.b{height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:15px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);white-space:nowrap}
+.b.p{background:var(--amber);border-color:var(--amber);color:var(--onamber)}
+.b.md{height:44px;font-size:14px;padding:0 14px}
+.b.w{flex:1;min-width:0}
+.b.off{background:var(--mid);border-color:var(--mid);color:#9CA3AF}
+.c{background:#fff;border:1px solid var(--line2);border-radius:14px;padding:12px}
+.s>*+*{margin-top:var(--g,10px)}
+.r{display:flex;align-items:center;gap:10px;min-width:0}
+.g1{flex:1;min-width:0}
+.tr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h1{font-size:20px;font-weight:800;line-height:1.25}
+.h3{font-size:14px;font-weight:800}
+.ey{font-size:12px;font-weight:700;color:var(--amber7)}
+.m{color:var(--mut);font-size:12.5px}
+.b7{font-weight:700}
+.n{font-variant-numeric:tabular-nums;font-weight:800}
+.mono{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:12px;color:var(--mut)}
+.pl{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:6px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pl.ok{background:var(--okbg);color:var(--ok)}.pl.wn{background:var(--warnbg);color:var(--warn)}.pl.bd2{background:var(--badbg);color:var(--bad)}
+.pl.in{background:var(--infobg);color:var(--info)}.pl.mu{background:var(--mid);color:var(--mut)}.pl.ms{background:var(--mustbg);color:var(--must)}
+.chs{display:flex;gap:8px;overflow:hidden;padding:4px 0}
+.ch{position:relative;height:36px;padding:0 13px;border-radius:18px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:#4B5563;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
+.ch::after{content:"";position:absolute;inset:-4px -2px}
+.ch.on,.ch[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.st{display:flex;gap:18px;border-bottom:1px solid var(--line);margin:4px -14px 0;padding:0 14px;overflow:hidden}
+.st span{height:44px;display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap;border-bottom:3px solid transparent}
+.st .on{color:var(--ink);border-color:var(--amber);font-weight:800}
+.k2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.k{background:#fff;border:1px solid var(--line2);border-radius:14px;padding:10px 12px}
+.k b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.ss{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line2);border-radius:14px}
+.ss div{padding:var(--ssp,9px) 6px;text-align:center;min-height:var(--ssh,56px)}
+.ss div+div{border-left:1px solid var(--line2)}
+.ss .on{background:var(--amber0);box-shadow:inset 0 -3px 0 var(--amber);border-radius:13px 0 0 13px}
+.ss b{display:block;font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--mid);border-radius:12px;padding:3px}
+.sg span{height:44px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--mut)}
+.sg .on{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 1px 2px rgba(15,23,42,.12)}
+.lb{font-size:12.5px;font-weight:700;display:block;margin-bottom:4px}
+.in2{height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:16px;min-width:0}
+.in2.ph{color:#9CA3AF}
+.in2.er{border-color:var(--badc);box-shadow:0 0 0 3px var(--badbg)}
+.et{color:var(--bad);font-size:12.5px;font-weight:600;margin-top:4px}
+.sp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fff;height:46px;flex:none}
+.sp button{width:44px;height:44px;display:grid;place-items:center}
+.sp b{min-width:30px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+.scr{position:absolute;inset:0;background:rgba(17,24,39,.58);display:flex;align-items:flex-end;z-index:5}
+.sh{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:8px 14px 16px}
+.hdl{width:40px;height:4px;border-radius:2px;background:#CBD5E1;margin:0 auto 10px}
+.sw{width:46px;height:28px;border-radius:14px;background:#CBD5E1;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:var(--okc)}.sw.on::after{left:21px}
+.lr{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 0;border-top:1px solid var(--line2)}
+.lr:first-child,.lr.nf{border-top:0}
+.gh{font-size:12px;font-weight:800;color:var(--mut);margin:12px 0 4px}
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tl{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 1px;min-height:78px;border-radius:12px;font-size:11.5px;font-weight:600;text-align:center;line-height:1.25}
+.tl em{font-style:normal;width:42px;height:42px;border-radius:13px;background:var(--amber0);color:var(--amber7);display:grid;place-items:center}
+.tl.off{color:#9CA3AF}.tl.off em{background:var(--mid);color:#9CA3AF}
+.pin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#111827;color:#fff;font-size:12px;font-weight:800;border:2px solid #fff;flex:none}
+.pin.a{position:absolute;z-index:6}
+.pb{border:1.5px dashed #CBD5E1;border-radius:12px;padding:10px 12px;color:var(--mut);font-size:13px;display:flex;gap:8px;align-items:flex-start}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px}
+.bar i{display:block}
+.ic3{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.rd{width:22px;height:22px;border-radius:50%;border:2px solid #CBD5E1;flex:none;display:grid;place-items:center}
+.rd.on{border-color:var(--amber)}.rd.on::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--amber)}
+.og{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.og span{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;display:flex;align-items:center;gap:10px}
+.og .on{border:2px solid var(--amber);background:var(--amber0);font-weight:700}
+.prop{background:var(--mustbg);color:var(--must);border:1.5px dashed #C6A052;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center}
+.ck{width:22px;height:22px;border-radius:6px;border:2px solid #CBD5E1;flex:none}
+@media (max-width:420px){.wrap{padding:12px 8px 48px}.top{padding:14px}.phone{border-width:5px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20.5 7H6"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+<symbol id="tasks" viewBox="0 0 24 24"><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17M11 6h10M11 12h10M11 18h10"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="cd" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="cr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="cl" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19zM12 10v4.5M12 17.5v.01"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+<symbol id="truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
+<symbol id="mega" viewBox="0 0 24 24"><path d="M3 10v4l11 4V6zM14 8a4 4 0 0 1 0 8M6 15v3a2 2 0 0 0 4 0v-1.5"/></symbol>
+<symbol id="brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20.5 14v.01M20.5 20.5v.01M17 20.5h.01M20.5 17.5v.01"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h18M17 12l4 4-4 4M21 16H3"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4L3 9M3 4v5h5M4 13a8 8 0 0 0 14.5 4L21 15M21 20v-5h-5"/></symbol>
+<symbol id="store" viewBox="0 0 24 24"><path d="M3 9 4.5 4h15L21 9M4 9v11h16V9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 20v-6h6v6"/></symbol>
+<symbol id="logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></symbol>
+<symbol id="trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+<symbol id="cols" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M5 3h14v18H5a2 2 0 0 1 0-4h14M5 3a2 2 0 0 0-2 2v14"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="filter" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+
+<div class="top">
+  <h1>Zuri บนมือถือ — แบบร่างเพื่อขออนุมัติ</h1>
+  <p>แบบร่างโครงแอปและหน้าจอหลักสำหรับจอกว้าง 360–390px ยังไม่มีการแก้โค้ดหรือเอกสารใด ๆ ทุกชื่อ ร้าน รหัส และตัวเลขในหน้านี้เป็น<strong>ข้อมูลสมมติ</strong> สีและชื่อเมนูใช้ของจริงในระบบ (Zuri Heritage · Amber Citrus)</p>
+
+  <div class="ba">
+    <div>
+      <div class="mini" aria-hidden="true">
+        <div class="x1">แถบบน</div><div class="x2">แถบโดเมน + สกรอลบาร์</div><div class="x3">เส้นทาง</div>
+        <div class="mb"><div class="rail"></div><div class="ct">หัวข้อใหญ่ 2–3 บรรทัด<br><br>เนื้อหาแรกเริ่มที่ ~285px</div></div>
+      </div>
+      <div><h3>วันนี้ที่ 375px</h3>
+        <ul><li>แถบซ้อน 3 ชั้น + หัวข้อใหญ่ กินจอราว 1 ใน 3</li><li>รางไอคอนด้านซ้ายไม่มีชื่อ กินความกว้าง 56px</li><li>แถบโดเมนต้องเลื่อนแนวนอน มีสกรอลบาร์</li><li>ตารางและฟอร์มเป็นของเดสก์ท็อปที่ย่อลง</li></ul></div>
+    </div>
+    <div>
+      <div class="mini" aria-hidden="true">
+        <div class="x1">ธุรกิจ ▾ · ค้นหา · แจ้งเตือน</div>
+        <div class="mb"><div class="ct">เนื้อหาเต็มความกว้าง<br>เริ่มที่ 56px<br><br>ปุ่มหลักอยู่ล่างขวา</div></div>
+        <div class="nb">5 แท็บมีชื่อกำกับ</div>
+      </div>
+      <div><h3>แบบใหม่</h3>
+        <ul><li>หัวจอแถวเดียว 56px: สลับธุรกิจ ค้นหา แจ้งเตือน</li><li>แถบล่าง 4–5 แท็บมีชื่อ ตามสิทธิ์ของผู้ใช้</li><li>“เมนู” เปิดแผ่นรวมทุกโดเมนที่เหลือ</li><li>การ์ดแทนตาราง ฟอร์มคอลัมน์เดียว ปุ่มหลักอยู่ในระยะนิ้วโป้ง</li></ul></div>
+    </div>
+  </div>
+
+  <nav class="idx" aria-label="ไปยังส่วน">
+    <a href="#a">A โครงแอป</a><a href="#b">B ภาพรวม</a><a href="#c">C ขาย</a><a href="#d">D สต็อก</a><a href="#e">E งาน</a><a href="#f">F สมาชิก</a><a href="#g">G ข้อเสนอ FEFO/FIFO</a><a href="#rules">กติกาที่ใช้ทุกจอ</a>
+  </nav>
+</div>
+
+<!-- ================= A ================= -->
+<div class="sec" id="a"><h2>A · โครงแอป</h2><span>หัวจอ แถบล่าง เมนูรวม และการสลับธุรกิจ</span></div>
+<div class="grid">
+
+<figure>
+  <div class="phone">
+    <header class="hd"><button class="biz"><span class="av">ต</span><span class="g1 tr b7">ร้านขนมบ้านตะวัน</span><svg class="i s"><use href="#cd"/></svg><span class="pin a" style="top:-5px;right:-5px">1</span></button>
+      <button class="ib" aria-label="ค้นหา"><svg class="i"><use href="#search"/></svg></button>
+      <button class="ib" aria-label="การแจ้งเตือน"><svg class="i"><use href="#bell"/></svg><span class="dot">3</span></button></header>
+    <div class="bd s">
+      <div class="pb"><span class="pin">2</span><span><b>ชื่อหน้า + แท็บย่อยของโดเมน</b><br>แทนเส้นทาง (breadcrumb) และรางไอคอนด้านซ้าย</span></div>
+      <div class="pb" style="min-height:300px"><span class="pin">3</span><span><b>เนื้อหาเต็มความกว้าง</b><br>การ์ดและรายการ เรียงเรื่องที่ต้องทำก่อนไว้บนสุด เลื่อนแนวตั้งอย่างเดียว</span></div>
+      <button class="fab" style="bottom:22px"><svg class="i"><use href="#plus"/></svg>ปุ่มหลักของหน้า <span class="pin">4</span></button>
+    </div>
+    <nav class="tb" id="roleTabs" aria-label="แถบล่าง"></nav>
+    <span class="pin a" style="bottom:54px;left:calc(50% - 11px)">5</span>
+  </div>
+  <figcaption class="cap"><b>1 · โครงแอปบนมือถือ</b>
+    <i>เปลี่ยน</i> ① ชื่อธุรกิจกดเพื่อสลับ ② ชื่อหน้าและแท็บย่อยอยู่ในเนื้อหา ③ เนื้อหาเริ่มที่ 56px ④ ปุ่มหลักลอยล่างขวา ⑤ แถบล่างมีชื่อทุกแท็บ
+    <br><i>เพราะ</i> ของเดิมใช้ 3 แถบซ้อนและรางไอคอนไม่มีชื่อ ผู้ใช้เดาไม่ออกว่าอยู่ที่ไหนและกดอะไรได้
+    <div class="roles" role="group" aria-label="ลองเปลี่ยนสิทธิ์เพื่อดูแถบล่าง">
+      <button class="ch" data-role="owner" aria-pressed="true">เจ้าของ</button>
+      <button class="ch" data-role="sales" aria-pressed="false">สมาชิก · ขาย</button>
+      <button class="ch" data-role="stock" aria-pressed="false">สมาชิก · คลัง</button>
+      <button class="ch" data-role="proj" aria-pressed="false">สมาชิก · โปรเจกต์</button>
+    </div>
+    <span class="m">กดเพื่อดูแถบล่างตามสิทธิ์: “หน้าหลัก” และ “เมนู” อยู่เสมอ ช่องกลางเติมจากโดเมนที่ได้รับสิทธิ์ในธุรกิจนี้</span>
+  </figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <header class="hd" data-shell></header>
+    <div class="bd"></div>
+    <nav class="tb" data-on="menu"></nav>
+    <div class="scr"><div class="sh">
+      <div class="hdl"></div>
+      <div class="in2 ph"><svg class="i"><use href="#search"/></svg>ค้นหาเมนูหรือหน้า</div>
+      <p class="gh">ซัพพลายเชน</p>
+      <div class="tg">
+        <span class="tl"><em><svg class="i"><use href="#cart"/></svg></em>จัดการคำสั่งซื้อ</span>
+        <span class="tl"><em><svg class="i"><use href="#box"/></svg></em>สินค้าคงคลัง</span>
+        <span class="tl"><em><svg class="i"><use href="#truck"/></svg></em>จัดซื้อ</span>
+        <span class="tl off"><em><svg class="i"><use href="#menu"/></svg></em>คลังสินค้า<br>เร็ว ๆ นี้</span>
+      </div>
+      <p class="gh">ลูกค้าสัมพันธ์</p>
+      <div class="tg">
+        <span class="tl"><em><svg class="i"><use href="#users"/></svg></em>ลูกค้า</span>
+        <span class="tl"><em><svg class="i"><use href="#trend"/></svg></em>ข้อมูลตลาด</span>
+      </div>
+      <p class="gh">ด้านอื่นของธุรกิจ</p>
+      <div class="tg">
+        <span class="tl"><em><svg class="i"><use href="#brief"/></svg></em>โปรเจกต์และงาน</span>
+        <span class="tl"><em><svg class="i"><use href="#mega"/></svg></em>การตลาด</span>
+        <span class="tl"><em><svg class="i"><use href="#users"/></svg></em>ทีมงานและบุคลากร</span>
+        <span class="tl"><em><svg class="i"><use href="#shield"/></svg></em>จัดการทรัพย์สิน</span>
+        <span class="tl"><em><svg class="i"><use href="#chat"/></svg></em>สตูดิโอ LINE OA</span>
+        <span class="tl"><em><svg class="i"><use href="#book"/></svg></em>ฐานความรู้</span>
+        <span class="tl"><em><svg class="i"><use href="#gear"/></svg></em>ระบบแพลตฟอร์ม</span>
+      </div>
+      <div class="lr" style="margin-top:10px"><span class="av o">ต</span><span class="g1"><span class="b7">คุณตะวัน</span><br><span class="m">เจ้าของ · โปรไฟล์ของฉัน</span></span><button class="b md"><svg class="i s"><use href="#logout"/></svg>ออกจากระบบ</button></div>
+    </div></div>
+  </div>
+  <figcaption class="cap"><b>2 · เมนู — ทุกโดเมนที่ไม่อยู่บนแถบล่าง</b>
+    <i>เปลี่ยน</i> แถบโดเมนที่ต้องเลื่อนแนวนอนกลายเป็นแผ่นเมนูแบบตาราง จัดกลุ่มตามของเดิม (ซัพพลายเชน ลูกค้าสัมพันธ์) แสดงเฉพาะโดเมนที่มีสิทธิ์ โปรไฟล์และออกจากระบบย้ายมาอยู่ที่นี่
+    <br><i>เพราะ</i> 13 โดเมนไม่มีทางพอดีในแถวเดียว และปุ่มออกจากระบบไม่ควรอยู่ข้างปุ่มที่กดบ่อย
+  </figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <header class="hd" data-shell></header>
+    <div class="bd"></div>
+    <nav class="tb" data-on="home"></nav>
+    <div class="scr"><div class="sh">
+      <div class="hdl"></div>
+      <p class="h1" style="font-size:18px">เปลี่ยนธุรกิจ</p>
+      <p class="m" style="margin:2px 0 6px">กลุ่มตะวัน › บริษัท ตะวันฟู้ดส์ (สมมติ)</p>
+      <div class="lr nf"><span class="av">ต</span><span class="g1"><span class="b7 tr" style="display:block">ร้านขนมบ้านตะวัน</span><span class="m">เจ้าของ · กำลังใช้งาน</span></span><svg class="i" style="color:var(--amber7)"><use href="#check"/></svg></div>
+      <div class="lr"><span class="av g">ค</span><span class="g1"><span class="b7 tr" style="display:block">คาเฟ่ตะวันริมคลอง</span><span class="m">เจ้าของ</span></span></div>
+      <div class="lr"><span class="av g">ก</span><span class="g1"><span class="b7 tr" style="display:block">ครัวกลางตะวัน</span><span class="m">สมาชิก · สินค้าคงคลัง, จัดซื้อ</span></span></div>
+      <button class="b" style="width:100%;margin-top:10px">ดูทุกองค์กรและธุรกิจ<svg class="i s"><use href="#arrow"/></svg></button>
+      <p class="m" style="margin-top:8px">สลับแล้วยังอยู่หน้าเดิม ถ้าธุรกิจนั้นเปิดโดเมนนี้และคุณมีสิทธิ์</p>
+    </div></div>
+  </div>
+  <figcaption class="cap"><b>3 · สลับธุรกิจ</b>
+    <i>เปลี่ยน</i> กดชื่อธุรกิจบนหัวจอเพื่อเปิดแผ่นรายชื่อธุรกิจในองค์กรเดียวกัน พร้อมบทบาทของเราในแต่ละธุรกิจ ปุ่มล่างพาไปหน้าเลือกธุรกิจเดิม
+    <br><i>เพราะ</i> บนมือถือไม่มีที่ให้แสดง กลุ่ม › องค์กร › ธุรกิจ ตลอดเวลา และการกลับไปหน้าเลือกธุรกิจทุกครั้งช้าเกินไป <span class="m">(ขัดกับกติกา “ไม่มี dropdown เลือกขอบเขต” ใน ADR-011 — ต้องให้เจ้าของตัดสิน)</span>
+  </figcaption>
+</figure>
+</div>
+
+<!-- ================= B ================= -->
+<div class="sec" id="b"><h2>B · ภาพรวมธุรกิจ</h2><span>หน้าแรกหลังเลือกธุรกิจ</span></div>
+<div class="grid">
+<figure>
+  <div class="phone">
+    <header class="hd" data-shell></header>
+    <div class="bd cut s">
+      <div><p class="ey">อังคาร 22 ธ.ค.</p><p class="h1">ภาพรวมธุรกิจ</p></div>
+      <div class="c" style="padding:4px 12px">
+        <div class="lr"><span class="ic3" style="background:var(--badbg);color:var(--bad)"><svg class="i"><use href="#alert"/></svg></span><span class="g1"><span class="b7">ด่านตรวจเลยกำหนด 1 รายการ</span><br><span class="m tr" style="display:block">เปิดสาขา 2 · ตรวจรับงานตกแต่ง</span></span><svg class="i s" style="color:var(--mut)"><use href="#cr"/></svg></div>
+        <div class="lr"><span class="ic3" style="background:var(--warnbg);color:var(--warn)"><svg class="i"><use href="#cash"/></svg></span><span class="g1"><span class="b7">การชำระรอตรวจ 2 รายการ</span><br><span class="m">จัดการคำสั่งซื้อ</span></span><svg class="i s" style="color:var(--mut)"><use href="#cr"/></svg></div>
+        <div class="lr"><span class="ic3" style="background:var(--warnbg);color:var(--warn)"><svg class="i"><use href="#box"/></svg></span><span class="g1"><span class="b7">สินค้าต่ำกว่าขั้นต่ำ 3 SKU</span><br><span class="m">สินค้าคงคลัง</span></span><svg class="i s" style="color:var(--mut)"><use href="#cr"/></svg></div>
+      </div>
+      <div class="k2">
+        <div class="k"><span class="m">โปรเจกต์ที่กำลังดำเนินการ</span><b>2</b></div>
+        <div class="k"><span class="m">กลุ่มงาน</span><b>5</b></div>
+        <div class="k"><span class="m">ด่านตรวจที่ยังไม่ผ่าน</span><b style="color:var(--warn)">1</b></div>
+        <div class="k"><span class="m">เหตุการณ์สำคัญที่เสร็จ</span><b>4/9</b></div>
+      </div>
+      <p class="h3" style="margin-top:14px">ด้านของธุรกิจ</p>
+      <div class="c" style="padding:4px 12px">
+        <div class="lr"><span class="g1 b7">จัดการคำสั่งซื้อ</span><span class="pl wn">ควรดู</span><svg class="i s" style="color:var(--mut)"><use href="#cr"/></svg></div>
+        <div class="lr"><span class="g1 b7">สินค้าคงคลัง</span><span class="pl wn">ควรดู</span><svg class="i s" style="color:var(--mut)"><use href="#cr"/></svg></div>
+        <div class="lr"><span class="g1 b7">โปรเจกต์และงาน</span><span class="pl ok">ตามแผน</span><svg class="i s" style="color:var(--mut)"><use href="#cr"/></svg></div>
+      </div>
+    </div>
+    <nav class="tb" data-on="home"></nav>
+  </div>
+  <figcaption class="cap"><b>4 · ภาพรวม</b>
+    <i>เปลี่ยน</i> “เรื่องที่ต้องดูแล” ขึ้นมาอยู่บนสุดและกดเข้าไปจัดการได้ทันที ตัวเลขสรุปเรียง 2 คอลัมน์ หัวข้อเหลือบรรทัดเดียว รายการเริ่มต้นใช้งานและแผนธุรกิจอยู่ถัดลงไป
+    <br><i>เพราะ</i> ของเดิมต้องเลื่อน 2 หน้าจอกว่าจะเห็นตัวเลขแรก และการ์ดตัวเลขเรียงใบละแถว
+  </figcaption>
+</figure>
+</div>
+
+<!-- ================= C ================= -->
+<div class="sec" id="c"><h2>C · ขาย</h2><span>รายการออเดอร์ → ออเดอร์ใหม่ → รับชำระ → ตรวจการชำระ</span></div>
+<div class="grid">
+
+<figure>
+  <div class="phone">
+    <header class="hd" data-shell></header>
+    <div class="bd cut">
+      <div class="r"><p class="h1 g1">คำสั่งซื้อ</p><button class="ib" style="color:var(--ink);margin:-8px -8px -8px 0" aria-label="ตัวกรองเพิ่มเติม รวมออเดอร์ที่ปิดแล้ว"><svg class="i"><use href="#filter"/></svg></button></div>
+      <div class="st"><span>ภาพรวม</span><span class="on">คำสั่งซื้อ</span><span>การเรียกเก็บเงิน</span><span>POS</span></div>
+      <div class="s" style="margin-top:10px">
+        <div class="ss" role="group" aria-label="ตัวกรอง"><div class="on"><b>7</b><span class="m">ที่เปิดอยู่</span></div><div><b style="color:var(--warn)">3</b><span class="m">ยังชำระไม่ครบ</span></div><div><b style="color:var(--warn)">2</b><span class="m">รอตรวจ</span></div></div>
+        <div class="c"><div class="r"><span class="mono g1 tr">ORD-20261222-003</span><span class="n">฿1,250.00</span></div>
+          <div class="r" style="margin-top:2px"><span class="g1 b7 tr">คุณมะลิ · แชท</span><span class="pl wn">ชำระบางส่วน</span></div>
+          <div class="r" style="margin-top:8px"><span class="g1 m">ยืนยันแล้ว · คงค้าง ฿450.00</span><button class="b md p">รับชำระ</button></div></div>
+        <div class="c"><div class="r"><span class="mono g1 tr">ORD-20261222-002</span><span class="n">฿305.00</span></div>
+          <div class="r" style="margin-top:2px"><span class="g1 b7 tr">ลูกค้าหน้าร้าน</span><span class="pl bd2">ยังไม่ชำระ</span></div>
+          <div class="r" style="margin-top:8px"><span class="g1 m">ร่าง · คงค้าง ฿305.00</span><button class="b md">ยืนยัน</button></div></div>
+        <div class="c"><div class="r"><span class="mono g1 tr">ORD-20261221-011</span><span class="n">฿890.00</span></div>
+          <div class="r" style="margin-top:2px"><span class="g1 b7 tr">คุณต้นกล้า · ออนไลน์</span><span class="pl ok">ชำระครบ</span></div></div>
+      </div>
+      <button class="fab"><svg class="i"><use href="#plus"/></svg>ออเดอร์ใหม่</button>
+    </div>
+    <nav class="tb" data-on="sell"></nav>
+  </div>
+  <figcaption class="cap"><b>5 · รายการออเดอร์</b>
+    <i>เปลี่ยน</i> ตาราง 8 คอลัมน์เป็นการ์ด: รหัส ยอดรวม ลูกค้า สถานะชำระ และปุ่มขั้นถัดไปเพียงปุ่มเดียวต่อใบ ตัวเลขสรุป 3 ตัวอยู่แถวเดียวและเป็นตัวกรองในตัว (ออเดอร์ที่ปิดแล้วอยู่หลังปุ่มตัวกรอง) ฟอร์มสร้างออเดอร์ย้ายไปหลังปุ่ม “ออเดอร์ใหม่”
+    <br><i>เพราะ</i> ตารางกว้างอ่านไม่ได้บนจอแคบ และฟอร์มยาวท้ายหน้าทำให้หาปุ่มสร้างไม่เจอ
+  </figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <header class="hd"><button class="ib" aria-label="ปิด"><svg class="i"><use href="#x"/></svg></button><span class="ht">ออเดอร์ใหม่<small>ขั้น 1 จาก 2 · เลือกรายการ</small></span></header>
+    <div class="bd s">
+      <div class="r"><div class="in2 ph g1"><svg class="i"><use href="#search"/></svg><span class="tr">ค้นหาสินค้า (SKU)</span></div><button class="b" style="width:48px;padding:0" aria-label="สแกนบาร์โค้ด"><svg class="i"><use href="#scan"/></svg></button></div>
+      <div class="c">
+        <div class="r"><span class="g1"><span class="b7 tr" style="display:block">คุกกี้เนย กล่องเล็ก</span><span class="m">SKU-CK-S · คงเหลือ 24 กล่อง</span></span><button class="ib" style="color:var(--mut)" aria-label="ลบรายการ"><svg class="i"><use href="#x"/></svg></button></div>
+        <div class="r" style="margin-top:8px"><span class="sp"><button aria-label="ลด"><svg class="i s"><use href="#minus"/></svg></button><b>3</b><button aria-label="เพิ่ม"><svg class="i s"><use href="#plus"/></svg></button></span>
+          <div class="in2 g1" style="height:46px"><span class="m">฿/หน่วย</span><span class="g1 n" style="text-align:right">85.00</span></div></div>
+        <p class="m" style="text-align:right;margin-top:6px">รวม <span class="n" style="color:var(--ink)">฿255.00</span></p>
+      </div>
+      <div class="c">
+        <div class="r"><span class="g1"><span class="b7 tr" style="display:block">ขนมปังเนยสด</span><span class="m">SKU-BR-01 · คงเหลือ 12 ชิ้น</span></span><button class="ib" style="color:var(--mut)" aria-label="ลบรายการ"><svg class="i"><use href="#x"/></svg></button></div>
+        <div class="r" style="margin-top:8px"><span class="sp"><button aria-label="ลด"><svg class="i s"><use href="#minus"/></svg></button><b>1</b><button aria-label="เพิ่ม"><svg class="i s"><use href="#plus"/></svg></button></span>
+          <div class="in2 er g1" style="height:46px"><span class="m">฿/หน่วย</span><span class="g1" style="text-align:right;color:#9CA3AF">0.00</span></div></div>
+        <p class="et">ใส่ราคาต่อหน่วยของรายการนี้ก่อน</p>
+      </div>
+      <div class="r"><button class="b md w"><svg class="i s"><use href="#plus"/></svg>เพิ่มสินค้า</button><button class="b md w"><svg class="i s"><use href="#plus"/></svg>รายการระบุเอง</button></div>
+    </div>
+    <div class="cb"><span class="g1"><span class="m">2 รายการ</span><br><span class="n" style="font-size:18px">฿255.00</span></span><button class="b off" style="min-width:132px">ถัดไป<svg class="i s"><use href="#arrow"/></svg></button></div>
+  </div>
+  <figcaption class="cap"><b>6 · ออเดอร์ใหม่ — เลือกรายการ</b>
+    <i>เปลี่ยน</i> แถวกรอก 5 ช่องต่อรายการเป็นการ์ดต่อสินค้า มีปุ่ม −/+ จำนวน ช่องราคา และสแกนบาร์โค้ด ยอดรวมกับปุ่ม “ถัดไป” ติดอยู่ล่างจอ ข้อผิดพลาดบอกที่ช่องนั้นและบอกวิธีแก้
+    <br><i>เพราะ</i> ราคาต่อหน่วยต้องระบุเองทุกครั้ง จึงต้องเห็นชัดว่ารายการไหนยังขาด ก่อนจะกดไปต่อ
+  </figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <header class="hd"><button class="ib" aria-label="ย้อนกลับ"><svg class="i"><use href="#cl"/></svg></button><span class="ht">ออเดอร์ใหม่<small>ขั้น 2 จาก 2 · ตรวจและสร้าง</small></span></header>
+    <div class="bd s">
+      <div><span class="lb">ที่มา</span><div class="sg"><span class="on">หน้าร้าน</span><span>แชท</span><span>ออนไลน์</span></div></div>
+      <div class="c" style="padding:4px 12px">
+        <div class="lr"><span class="g1"><span class="b7">บทสนทนากับลูกค้า</span><br><span class="m">ไม่ผูก — ผูกแล้วที่มาเป็น “แชท”</span></span><svg class="i s" style="color:var(--mut)"><use href="#cr"/></svg></div>
+        <div class="lr"><span class="g1 b7">ส่วนลดทั้งออเดอร์</span><span class="m">เพิ่ม</span><svg class="i s" style="color:var(--mut)"><use href="#plus"/></svg></div>
+        <div class="lr"><span class="g1 b7">หมายเหตุ</span><span class="m">เพิ่ม</span><svg class="i s" style="color:var(--mut)"><use href="#plus"/></svg></div>
+      </div>
+      <div class="c">
+        <p class="h3">รายการ (2)</p>
+        <div class="r" style="margin-top:8px"><span class="g1 tr">คุกกี้เนย กล่องเล็ก <span class="m">× 3</span></span><span class="n">฿255.00</span></div>
+        <div class="r" style="margin-top:6px"><span class="g1 tr">ขนมปังเนยสด <span class="m">× 1</span></span><span class="n">฿50.00</span></div>
+        <div class="r" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line2)"><span class="g1 b7">ยอดรวม</span><span class="n" style="font-size:20px">฿305.00</span></div>
+      </div>
+      <p class="m">รหัสออเดอร์ ORD-ปีเดือนวัน-ลำดับ ออกให้อัตโนมัติ</p>
+    </div>
+    <div class="cb" style="flex-direction:column;align-items:stretch">
+      <button class="b p">สร้างออเดอร์และรับชำระ</button>
+      <button class="b" style="border-color:transparent;height:44px">สร้างเป็นร่างไว้ก่อน</button>
+    </div>
+  </div>
+  <figcaption class="cap"><b>7 · ออเดอร์ใหม่ — ตรวจและสร้าง</b>
+    <i>เปลี่ยน</i> ช่องที่ไม่ได้ใช้ทุกครั้ง (บทสนทนา ส่วนลด หมายเหตุ) พับเป็นแถวกดเปิด ปุ่มหลักสร้างออเดอร์แล้วพาไปรับชำระต่อเลย
+    <br><i>เพราะ</i> การขายหน้าร้านส่วนใหญ่จบที่ “สร้างแล้วรับเงิน” ไม่ควรต้องกลับไปหาออเดอร์ในรายการอีกรอบ
+  </figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <header class="hd"><button class="ib" aria-label="ย้อนกลับ"><svg class="i"><use href="#cl"/></svg></button><span class="ht">ORD-20261222-004</span></header>
+    <div class="bd"></div>
+    <div class="scr"><div class="sh s">
+      <div class="hdl"></div>
+      <div class="r"><span class="g1"><span class="m">ยอดคงค้าง · ORD-20261222-004</span><br><span class="n" style="font-size:30px;line-height:1.1">฿305.00</span></span><button class="ib" aria-label="ปิด"><svg class="i"><use href="#x"/></svg></button></div>
+      <div><span class="lb">ช่องทาง</span>
+        <div class="tg">
+          <span class="tl" style="border:2px solid var(--amber);background:var(--amber0);min-height:70px"><svg class="i l" style="color:var(--amber7)"><use href="#swap"/></svg>โอน</span>
+          <span class="tl" style="border:1px solid var(--line);min-height:70px"><svg class="i l"><use href="#qr"/></svg>QR</span>
+          <span class="tl" style="border:1px solid var(--line);min-height:70px"><svg class="i l"><use href="#cash"/></svg>เงินสด</span>
+          <span class="tl" style="border:1px solid var(--line);min-height:70px"><svg class="i l"><use href="#card"/></svg>บัตร</span>
+        </div></div>
+      <div><span class="lb">จำนวนเงิน</span><div class="r"><div class="in2 g1"><span class="m">฿</span><span class="n g1">305.00</span></div><button class="b md">เต็มจำนวน</button></div></div>
+      <div><span class="lb">อ้างอิงธนาคาร</span><div class="in2 ph">เลขอ้างอิงบนสลิป</div></div>
+      <div class="r m"><svg class="i s"><use href="#info"/></svg><span>บันทึกแล้วสถานะเป็น “รอตรวจ” ยอดชำระนับเมื่อตรวจแล้วเท่านั้น</span></div>
+      <button class="b p" style="width:100%">บันทึกการชำระ ฿305.00</button>
+    </div></div>
+  </div>
+  <figcaption class="cap"><b>8 · รับชำระ</b>
+    <i>เปลี่ยน</i> ช่องกรอก 5 ช่องแนวนอนเป็นแผ่นล่างจอ: ยอดคงค้างตัวใหญ่ ช่องทางเป็นปุ่มกด จำนวนเงินเติมให้แล้ว ปุ่มบันทึกบอกยอดที่จะบันทึก
+    <br><i>เพราะ</i> เป็นงานที่ทำบ่อยที่สุดและทำตอนลูกค้ายืนรอ ต้องจบได้ด้วยมือเดียวใน 2–3 ครั้งกด
+  </figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <header class="hd"><button class="ib" aria-label="ย้อนกลับ"><svg class="i"><use href="#cl"/></svg></button><span class="ht">ORD-20261222-004<small>ลูกค้าหน้าร้าน</small></span><button class="ib" aria-label="เพิ่มเติม"><svg class="i"><use href="#more"/></svg></button></header>
+    <div class="bd s">
+      <div class="c"><div class="r"><span class="pl in">ยืนยันแล้ว</span><span class="pl bd2">ยังไม่ชำระ</span><span class="pl wn">รอตรวจ ฿305.00</span></div>
+        <div class="ss" style="border:0;margin-top:8px"><div><span class="m">ยอดรวม</span><b>305.00</b></div><div><span class="m">ชำระแล้ว</span><b>0.00</b></div><div><span class="m">คงค้าง</span><b style="color:var(--bad)">305.00</b></div></div></div>
+      <div class="c"><p class="h3">การชำระเงิน</p>
+        <div class="r" style="margin-top:8px"><span class="ic3" style="background:var(--warnbg);color:var(--warn)"><svg class="i"><use href="#clock"/></svg></span><span class="g1"><span class="b7">โอน · ฿305.00</span><br><span class="mono">PAY-20261222-006</span></span><span class="pl wn">รอตรวจ</span></div>
+        <div class="r" style="margin-top:10px;align-items:flex-start;min-height:44px"><span class="ck"></span><span class="m g1">ฉันเป็นผู้บันทึกรายการนี้และยืนยันตรวจด้วยตนเอง (ใช้ครั้งเดียว บันทึกไว้ในประวัติ)</span></div>
+        <div class="r" style="margin-top:8px"><button class="b md w">ปฏิเสธ</button><button class="b md p w"><svg class="i s"><use href="#check"/></svg>ตรวจแล้ว</button></div></div>
+      <div class="c" style="padding:4px 12px">
+        <div class="lr"><span class="g1 b7">รายการสินค้า (2)</span><span class="n">฿305.00</span><svg class="i s" style="color:var(--mut)"><use href="#cd"/></svg></div>
+      </div>
+    </div>
+    <div class="cb"><button class="b w">รับชำระเพิ่ม</button><button class="b p w">ปิดออเดอร์</button></div>
+  </div>
+  <figcaption class="cap"><b>9 · รายละเอียดออเดอร์และตรวจการชำระ</b>
+    <i>เปลี่ยน</i> รายละเอียดที่เคยแทรกใต้ตารางเป็นหน้าของตัวเอง สถานะและยอด 3 ตัวอยู่บนสุด การชำระที่รอตรวจมีปุ่ม ตรวจแล้ว/ปฏิเสธ ในการ์ด กติกาเดิมคงไว้ทั้งหมด (ผู้บันทึกตรวจเองได้ต่อเมื่อติ๊กยืนยัน) ตัวเลือก “ตัดสต๊อกเมื่อเสร็จสิ้น” ถามตอนกดปิดออเดอร์
+    <br><i>เพราะ</i> ของเดิมต้องเลื่อนตารางแนวนอนเพื่อหาปุ่มตรวจ และช่องติ๊กตัดสต๊อกอยู่ไกลจากปุ่มที่มันมีผล
+  </figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <header class="hd" data-shell></header>
+    <div class="bd">
+      <p class="h1">คำสั่งซื้อ</p>
+      <div class="st"><span>ภาพรวม</span><span class="on">คำสั่งซื้อ</span><span>การเรียกเก็บเงิน</span><span>POS</span></div>
+      <div style="text-align:center;padding:64px 16px 0">
+        <span class="ic3" style="width:72px;height:72px;border-radius:24px;background:var(--amber0);color:var(--amber7);margin:0 auto"><svg class="i" style="width:34px;height:34px"><use href="#cart"/></svg></span>
+        <p class="h1" style="font-size:18px;margin-top:16px">ยังไม่มีออเดอร์</p>
+        <p class="m" style="font-size:14px;margin-top:6px">สร้างออเดอร์แรกเพื่อเริ่มรับชำระและติดตามยอดคงค้างของร้านนี้</p>
+        <button class="b p" style="margin-top:18px"><svg class="i"><use href="#plus"/></svg>สร้างออเดอร์แรก</button>
+      </div>
+    </div>
+    <nav class="tb" data-on="sell"></nav>
+  </div>
+  <figcaption class="cap"><b>10 · สถานะว่าง</b>
+    <i>เปลี่ยน</i> หน้าที่ยังไม่มีข้อมูลบอกว่าหน้านี้ใช้ทำอะไร และมีปุ่มเริ่มต้นปุ่มเดียวตรงกลาง ไม่แสดงตัวเลขสรุปเป็น 0 สามใบ
+    <br><i>เพราะ</i> ธุรกิจใหม่เปิดมาเจอ “0 0 0” กับตารางเปล่า ไม่รู้ว่าต้องทำอะไรต่อ
+  </figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <header class="hd" data-shell></header>
+    <div class="bd s">
+      <p class="m b7">ก · โหลดข้อมูลไม่สำเร็จ</p>
+      <div class="c" style="text-align:center;padding:18px 14px">
+        <p class="b7">โหลดออเดอร์ไม่สำเร็จ</p><p class="m" style="margin-top:2px">ตรวจสัญญาณอินเทอร์เน็ตแล้วลองอีกครั้ง</p>
+        <button class="b md" style="margin-top:10px"><svg class="i s"><use href="#refresh"/></svg>ลองใหม่</button></div>
+      <p class="m b7">ข · บันทึกไม่สำเร็จ (ข้อมูลที่กรอกยังอยู่)</p>
+      <div class="c" style="border-color:var(--badc);background:var(--badbg)"><div class="r" style="align-items:flex-start"><svg class="i" style="color:var(--bad)"><use href="#alert"/></svg><span class="g1"><span class="b7" style="color:var(--bad)">บันทึกการชำระไม่สำเร็จ</span><br><span style="font-size:13px">ออเดอร์นี้ถูกแก้ไขจากอีกเครื่องหนึ่ง โหลดข้อมูลล่าสุดแล้วบันทึกอีกครั้ง</span></span></div>
+        <button class="b md" style="margin-top:10px;width:100%">โหลดข้อมูลล่าสุด</button></div>
+      <p class="m b7">ค · ไม่มีสิทธิ์</p>
+      <div class="c"><div class="r" style="align-items:flex-start"><span class="ic3" style="background:var(--mid);color:var(--mut)"><svg class="i"><use href="#lock"/></svg></span><span class="g1"><span class="b7">คุณยังไม่มีสิทธิ์ดูสินค้าคงคลังของธุรกิจนี้</span><br><span class="m">ขอสิทธิ์จากเจ้าของธุรกิจ หรือกลับไปหน้าหลัก</span></span></div>
+        <button class="b md" style="margin-top:10px;width:100%">กลับหน้าหลัก</button></div>
+    </div>
+    <nav class="tb" data-on="sell"></nav>
+  </div>
+  <figcaption class="cap"><b>11 · สถานะผิดพลาด 3 แบบ</b>
+    <i>เปลี่ยน</i> ทุกข้อผิดพลาดบอก 3 อย่าง: เกิดอะไรขึ้น ข้อมูลที่กรอกหายไหม และกดอะไรต่อ โดยมีปุ่มแก้ไขอยู่ในกล่องเดียวกัน
+    <br><i>เพราะ</i> ของเดิมแสดงข้อความสีแดงบรรทัดเดียวบนสุดของหน้า ซึ่งบนมือถือมักเลื่อนพ้นจอไปแล้ว
+  </figcaption>
+</figure>
+</div>
+
+<!-- ================= D ================= -->
+<div class="sec" id="d"><h2>D · สต็อก</h2><span>รายการสินค้า → รับสินค้าเข้า</span></div>
+<div class="grid">
+
+<figure>
+  <div class="phone">
+    <header class="hd" data-shell></header>
+    <div class="bd cut">
+      <div class="r"><p class="h1 g1">สินค้าคงคลัง</p><button class="ib" style="color:var(--ink)" aria-label="สร้างหมวดหมู่ สินค้าหลัก หรือ SKU"><svg class="i"><use href="#more"/></svg></button></div>
+      <div class="st"><span class="on">ภาพรวม</span><span>สถานที่เก็บ</span><span>ตรวจนับสต็อก</span><span>เพิ่มเติม<svg class="i s"><use href="#cd"/></svg></span></div>
+      <div class="s" style="margin-top:10px">
+        <div class="r"><div class="in2 ph g1"><svg class="i"><use href="#search"/></svg><span class="tr">ชื่อ รหัส หรือบาร์โค้ด</span></div><button class="b" style="width:48px;padding:0" aria-label="สแกนบาร์โค้ด"><svg class="i"><use href="#scan"/></svg></button></div>
+        <div class="chs"><span class="ch on">ทั้งหมด 42</span><span class="ch">ต่ำกว่าขั้นต่ำ 3</span><span class="ch"><svg class="i s"><use href="#filter"/></svg>ตัวกรอง</span></div>
+        <div class="c"><div class="r"><span class="g1"><span class="b7 tr" style="display:block">นมสดพาสเจอร์ไรซ์ 1 ลิตร</span><span class="m">SKU-MLK-1L · ตาม Lot</span></span><span style="text-align:right"><span class="n" style="font-size:18px;color:var(--bad)">6</span> <span class="m">ขวด</span></span></div>
+          <div class="r" style="margin-top:6px"><span class="pl bd2">ต่ำกว่าขั้นต่ำ (10)</span><span class="pl wn">ล็อตหมดอายุ 25 ธ.ค.</span></div></div>
+        <div class="c"><div class="r"><span class="g1"><span class="b7 tr" style="display:block">แป้งสาลีอเนกประสงค์ 1 กก.</span><span class="m">SKU-FL-1K · นับจำนวนรวม</span></span><span style="text-align:right"><span class="n" style="font-size:18px">48</span> <span class="m">ถุง</span></span></div></div>
+        <div class="c"><div class="r"><span class="g1"><span class="b7 tr" style="display:block">บริการจัดส่งในเมือง</span><span class="m">SVC-DLV · บริการ</span></span><span style="text-align:right"><span class="n" style="font-size:18px;color:var(--mut)">—</span><br><span class="m">ไม่นับสต๊อก</span></span></div></div>
+      </div>
+      <button class="fab"><svg class="i"><use href="#plus"/></svg>รับเข้า</button>
+    </div>
+    <nav class="tb" data-on="stock"></nav>
+  </div>
+  <figcaption class="cap"><b>12 · รายการสินค้า</b>
+    <i>เปลี่ยน</i> ตาราง 7 คอลัมน์เป็นการ์ด: ชื่อ รหัส ยอดคงเหลือตัวใหญ่ และป้ายเตือนเฉพาะเมื่อมีเรื่อง ค้นหา/สแกนอยู่บนสุด แท็บย่อย 8 แท็บเหลือ 3 + “เพิ่มเติม” ฟอร์มสร้างหมวดหมู่ สินค้าหลัก และ SKU ย้ายไปหลังปุ่ม ⋯ สินค้าที่ไม่นับสต๊อกยังแสดง “—” ไม่ใช่ 0
+    <br><i>เพราะ</i> คนหน้างานถามแค่ “เหลือเท่าไร ต้องสั่งไหม” ส่วนฟอร์มตั้งค่า 4 ชุดบนหน้าเดียวกันทำให้หน้ายาวเกิน 10 จอ
+  </figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <header class="hd"><button class="ib" aria-label="ปิด"><svg class="i"><use href="#x"/></svg></button><span class="ht">รับสินค้าเข้า</span></header>
+    <div class="bd s">
+      <div class="c"><div class="r"><span class="ic3" style="background:var(--amber0);color:var(--amber7)"><svg class="i"><use href="#box"/></svg></span><span class="g1"><span class="b7 tr" style="display:block">นมสดพาสเจอร์ไรซ์ 1 ลิตร</span><span class="m">SKU-MLK-1L · คงเหลือ 6 ขวด</span></span><button class="b md">เปลี่ยน</button></div></div>
+      <div><span class="lb">จำนวนที่รับ</span>
+        <div class="r"><span class="sp" style="height:48px"><button aria-label="ลด" style="height:46px"><svg class="i s"><use href="#minus"/></svg></button><b style="font-size:20px;min-width:44px">2</b><button aria-label="เพิ่ม" style="height:46px"><svg class="i s"><use href="#plus"/></svg></button></span>
+          <div class="sg g1"><span>ขวด</span><span class="on">ลัง (12)</span></div></div>
+        <div class="r" style="margin-top:8px;background:var(--okbg);color:var(--ok);border-radius:10px;padding:8px 12px;font-weight:700"><span class="g1">= 24 ขวด</span><span>คงเหลือ 6 → 30</span></div></div>
+      <div class="r" style="align-items:flex-start"><div class="g1"><span class="lb">Lot</span><div class="in2"><span class="tr">LOT-2026-12-B</span></div></div>
+        <div class="g1"><span class="lb">วันหมดอายุ</span><div class="in2"><span class="g1 tr">5 ม.ค. 70</span><svg class="i s" style="color:var(--mut)"><use href="#cal"/></svg></div></div></div>
+      <p class="m">ช่อง Lot และวันหมดอายุแสดงเฉพาะสินค้าที่นับตาม Lot</p>
+      <div class="c" style="padding:4px 12px"><div class="lr"><span class="g1 b7">อ้างอิง (PO / ใบส่งของ)</span><span class="m">เพิ่ม</span><svg class="i s" style="color:var(--mut)"><use href="#plus"/></svg></div></div>
+    </div>
+    <div class="cb"><button class="b p w">บันทึกรับเข้า 24 ขวด</button></div>
+  </div>
+  <figcaption class="cap"><b>13 · รับสินค้าเข้า</b>
+    <i>เปลี่ยน</i> ฟอร์ม “ความเคลื่อนไหวสต๊อก” 8 ช่องเป็นงานเดียวต่อจอ: เลือก/สแกนสินค้า → จำนวนและหน่วย → เห็นยอดก่อนและหลังทันที ช่อง Lot/Serial โผล่เฉพาะสินค้าที่ต้องใช้ จ่ายออกและปรับยอดใช้โครงเดียวกันผ่านปุ่ม ⋯
+    <br><i>เพราะ</i> รับของทำหน้าคลังด้วยมือเดียว และตัวเลข “6 → 30” คือสิ่งที่กันการคีย์ผิดหน่วยได้ดีที่สุด
+  </figcaption>
+</figure>
+</div>
+
+<!-- ================= E ================= -->
+<div class="sec" id="e"><h2>E · งาน</h2><span>บอร์ดและรายการงานของโปรเจกต์</span></div>
+<div class="grid">
+
+<figure>
+  <div class="phone">
+    <header class="hd"><button class="ib" aria-label="ย้อนกลับ"><svg class="i"><use href="#cl"/></svg></button><span class="ht tr">เปิดสาขา 2<small>PRJ-0007 · การทำงาน</small></span><button class="ib" aria-label="ค้นหา"><svg class="i"><use href="#search"/></svg></button></header>
+    <div class="bd cut s">
+      <div class="sg"><span class="on"><svg class="i s"><use href="#cols"/></svg>บอร์ด</span><span><svg class="i s"><use href="#list"/></svg>รายการ</span><span>มุมมองอื่น<svg class="i s"><use href="#cd"/></svg></span></div>
+      <div><div class="bar" aria-hidden="true"><i style="flex:4;background:#9CA3AF"></i><i style="flex:2;background:#3b82f6"></i><i style="flex:3;background:#2563eb"></i><i style="flex:1;background:#f59e0b"></i><i style="flex:1;background:#C84B4B"></i><i style="flex:6;background:#238553"></i></div>
+        <p class="m" style="margin-top:4px">17 งาน · เสร็จแล้ว 6 · ติดขัด 1</p></div>
+      <div class="r"><button class="b" style="width:44px;height:44px;padding:0" aria-label="สถานะก่อนหน้า"><svg class="i"><use href="#cl"/></svg></button>
+        <span class="g1" style="text-align:center"><span class="b7" style="font-size:16px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#2563eb;margin-right:6px"></span>กำลังทำ · 3</span><br><span class="m">3 จาก 7 สถานะ · ปัดซ้าย-ขวา</span></span>
+        <button class="b" style="width:44px;height:44px;padding:0" aria-label="สถานะถัดไป"><svg class="i"><use href="#cr"/></svg></button></div>
+      <div class="c"><div class="r"><span class="g1"><span class="pl mu">งานส่งมอบ</span></span><button class="ib" style="color:var(--mut);margin:-10px -8px -10px 0" aria-label="ย้ายสถานะ"><svg class="i"><use href="#more"/></svg></button></div>
+        <p class="b7" style="margin-top:4px">ติดตั้งเคาน์เตอร์และตู้โชว์</p><div class="r m" style="margin-top:4px"><span class="g1 tr">งานตกแต่งร้าน</span><span>น้ำหนัก 3</span></div></div>
+      <div class="c"><div class="r"><span class="g1"><span class="pl mu">งานส่งมอบ</span></span><button class="ib" style="color:var(--mut);margin:-10px -8px -10px 0" aria-label="ย้ายสถานะ"><svg class="i"><use href="#more"/></svg></button></div>
+        <p class="b7" style="margin-top:4px">ขอใบอนุญาตจำหน่ายอาหาร</p><div class="r m" style="margin-top:4px"><span class="g1 tr">เอกสารและใบอนุญาต</span><span>น้ำหนัก 2</span></div>
+        <div class="r" style="margin-top:8px;background:var(--warnbg);color:var(--warn);border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600"><svg class="i s"><use href="#info"/></svg><span class="g1">พักไว้: รอด่านตรวจก่อนหน้า</span></div></div>
+      <div class="c"><div class="r"><span class="g1"><span class="pl mu">งานส่งมอบ</span></span><button class="ib" style="color:var(--mut);margin:-10px -8px -10px 0" aria-label="ย้ายสถานะ"><svg class="i"><use href="#more"/></svg></button></div>
+        <p class="b7" style="margin-top:4px">อบรมพนักงานหน้าร้านรุ่นแรก</p><div class="r m" style="margin-top:4px"><span class="g1 tr">ทีมงาน</span><span>น้ำหนัก 1</span></div></div>
+    </div>
+    <nav class="tb" data-on="work"></nav>
+  </div>
+  <figcaption class="cap"><b>14 · บอร์ดงาน</b>
+    <i>เปลี่ยน</i> บอร์ด 7 คอลัมน์ที่ต้องเลื่อนแนวนอนเป็น “ทีละสถานะ” ปัดซ้าย-ขวาหรือกดลูกศร แถบสีด้านบนบอกสัดส่วนทุกสถานะในบรรทัดเดียว แท็บมุมมอง 7 แท็บเหลือ บอร์ด · รายการ · มุมมองอื่น ย้ายสถานะด้วยปุ่ม ⋯ ไม่ต้องลาก
+    <br><i>เพราะ</i> บนจอ 375px เห็นได้คอลัมน์เดียวอยู่แล้ว การเลื่อนแนวนอนอิสระทำให้หลงว่าอยู่คอลัมน์ไหน และการลากการ์ดด้วยนิ้วพลาดง่าย
+  </figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <header class="hd"><button class="ib" aria-label="ย้อนกลับ"><svg class="i"><use href="#cl"/></svg></button><span class="ht tr">เปิดสาขา 2<small>PRJ-0007 · งานทั้งหมด</small></span><button class="ib" aria-label="ค้นหา"><svg class="i"><use href="#search"/></svg></button></header>
+    <div class="bd s">
+      <div class="sg"><span><svg class="i s"><use href="#cols"/></svg>บอร์ด</span><span class="on"><svg class="i s"><use href="#list"/></svg>รายการ</span><span>มุมมองอื่น<svg class="i s"><use href="#cd"/></svg></span></div>
+      <div class="chs"><span class="ch on">ยังไม่เสร็จ 11</span><span class="ch">ติดขัด 1</span><span class="ch">รอตรวจ 1</span><span class="ch"><svg class="i s"><use href="#filter"/></svg></span></div>
+      <p class="gh" style="margin-top:2px">งานตกแต่งร้าน · 4 งาน</p>
+      <div class="c" style="padding:2px 12px">
+        <div class="lr"><span class="g1"><span class="b7 tr" style="display:block">ติดตั้งเคาน์เตอร์และตู้โชว์</span><span class="m">งานส่งมอบ · น้ำหนัก 3</span></span><span class="pl in">กำลังทำ</span></div>
+        <div class="lr"><span class="g1"><span class="b7 tr" style="display:block">เดินระบบไฟและแสงสว่าง</span><span class="m">งานส่งมอบ · น้ำหนัก 2</span></span><span class="pl bd2">ติดขัด</span></div>
+      </div>
+    </div>
+    <nav class="tb" data-on="work"></nav>
+    <div class="scr"><div class="sh">
+      <div class="hdl"></div>
+      <p class="m">ย้ายสถานะ</p><p class="h1" style="font-size:17px">ติดตั้งเคาน์เตอร์และตู้โชว์</p>
+      <div class="og">
+        <span><i class="rd"></i>รอทำ</span>
+        <span><i class="rd"></i>พร้อมเริ่ม</span>
+        <span class="on"><i class="rd on"></i>กำลังทำ</span>
+        <span><i class="rd"></i>รอตรวจ</span>
+        <span><i class="rd"></i>ติดขัด</span>
+        <span><i class="rd"></i>เสร็จแล้ว</span>
+        <span><i class="rd"></i>ยกเลิก</span>
+      </div>
+      <div class="r" style="margin-top:8px"><button class="b w">เปิดรายละเอียดงาน</button><button class="b p w">ย้าย</button></div>
+    </div></div>
+  </div>
+  <figcaption class="cap"><b>15 · รายการงาน + ย้ายสถานะ</b>
+    <i>เปลี่ยน</i> ตารางงานเป็นรายการจัดกลุ่มตามกลุ่มงาน มีป้ายสถานะท้ายแถวและตัวกรองที่ใช้บ่อย 3 ตัว แตะงานเพื่อเปิดแผ่น “ย้ายสถานะ” ที่มีครบ 7 สถานะเดิม
+    <br><i>เพราะ</i> คนทำงานเปิดมือถือเพื่ออัปเดตสถานะเป็นหลัก ควรทำได้โดยไม่ต้องเปิดหน้าแก้ไขเต็ม
+  </figcaption>
+</figure>
+</div>
+
+<!-- ================= F ================= -->
+<div class="sec" id="f"><h2>F · สมาชิก</h2><span>ระบบแพลตฟอร์ม → ผู้ใช้งาน</span></div>
+<div class="grid">
+
+<figure>
+  <div class="phone">
+    <header class="hd"><button class="ib" aria-label="ย้อนกลับ"><svg class="i"><use href="#cl"/></svg></button><span class="ht">ผู้ใช้งาน<small>ร้านขนมบ้านตะวัน</small></span></header>
+    <div class="bd cut s">
+      <div class="in2 ph"><svg class="i"><use href="#search"/></svg>ค้นหาชื่อหรือรหัสบุคคล</div>
+      <div class="chs"><span class="ch on">ทั้งหมด 4</span><span class="ch">เจ้าของ 1</span><span class="ch">สมาชิก 3</span></div>
+      <div class="c"><div class="r"><span class="av o">ต</span><span class="g1"><span class="b7 tr" style="display:block">คุณตะวัน</span><span class="m">PER-0001 · ทุกโดเมน</span></span><span class="pl ms">เจ้าของ</span><svg class="i s" style="color:var(--mut)"><use href="#cr"/></svg></div></div>
+      <div class="c"><div class="r"><span class="av o">ม</span><span class="g1"><span class="b7 tr" style="display:block">คุณมะลิ</span><span class="m tr" style="display:block">PER-0004 · จัดการคำสั่งซื้อ, ลูกค้า</span></span><span class="pl mu">สมาชิก</span><svg class="i s" style="color:var(--mut)"><use href="#cr"/></svg></div></div>
+      <div class="c"><div class="r"><span class="av o">ก</span><span class="g1"><span class="b7 tr" style="display:block">คุณต้นกล้า</span><span class="m tr" style="display:block">PER-0007 · สินค้าคงคลัง, จัดซื้อ</span></span><span class="pl mu">สมาชิก</span><svg class="i s" style="color:var(--mut)"><use href="#cr"/></svg></div></div>
+      <div class="c" style="background:var(--canvas)"><div class="r"><span class="av o g">ข</span><span class="g1"><span class="b7 tr" style="display:block">คุณข้าวหอม</span><span class="m tr" style="display:block">PER-0002 · สมาชิกระดับองค์กร</span></span><span class="pl mu"><svg class="i s" style="width:12px;height:12px"><use href="#lock"/></svg>อ่านอย่างเดียว</span></div>
+        <p class="m" style="margin-top:6px">จัดการนอกหน้านี้ — แสดงไว้เพื่อให้เห็นว่าใครเข้าถึงได้</p></div>
+      <button class="fab"><svg class="i"><use href="#plus"/></svg>เพิ่มสมาชิก</button>
+    </div>
+    <nav class="tb" data-on="menu"></nav>
+  </div>
+  <figcaption class="cap"><b>16 · รายชื่อสมาชิก</b>
+    <i>เปลี่ยน</i> การ์ดสมาชิกที่กางช่องติ๊ก 13 โดเมนทุกใบ เป็นแถวสรุป: ชื่อ รหัส บทบาท และโดเมนที่เห็น แตะเพื่อแก้ไข แถวที่แก้ไม่ได้ติดป้าย “อ่านอย่างเดียว” ชัดเจน ฟอร์มเพิ่มสมาชิกอยู่หลังปุ่มล่างขวา
+    <br><i>เพราะ</i> หน้านี้ใช้ “ดูว่าใครมีสิทธิ์อะไร” บ่อยกว่าแก้ไข การกางทุกช่องทำให้ 4 คนยาว 5 จอ
+  </figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <header class="hd"><button class="ib" aria-label="ย้อนกลับ"><svg class="i"><use href="#cl"/></svg></button><span class="ht">ผู้ใช้งาน<small>ร้านขนมบ้านตะวัน</small></span></header>
+    <div class="bd"></div>
+    <nav class="tb" data-on="menu"></nav>
+    <div class="scr"><div class="sh">
+      <div class="hdl"></div>
+      <div class="r"><span class="av o">ม</span><span class="g1"><span class="b7">คุณมะลิ</span><br><span class="m">PER-0004</span></span><button class="ib" aria-label="ปิด"><svg class="i"><use href="#x"/></svg></button></div>
+      <span class="lb" style="margin-top:10px">บทบาท</span>
+      <div class="sg"><span>เจ้าของ</span><span class="on">สมาชิก</span></div>
+      <p class="gh">โดเมนที่มองเห็น · เปิดอยู่ 2 จาก 13</p>
+      <div>
+        <div class="lr nf"><span class="g1 b7">จัดการคำสั่งซื้อ</span><span class="sw on" role="switch" aria-checked="true"></span></div>
+        <div class="lr"><span class="g1 b7">ลูกค้า</span><span class="sw on" role="switch" aria-checked="true"></span></div>
+        <div class="lr"><span class="g1">สินค้าคงคลัง</span><span class="sw" role="switch" aria-checked="false"></span></div>
+        <div class="lr"><span class="g1">จัดซื้อ</span><span class="sw" role="switch" aria-checked="false"></span></div>
+        <div class="lr"><span class="g1">โปรเจกต์และงาน</span><span class="sw" role="switch" aria-checked="false"></span></div>
+        <div class="lr"><span class="g1 m" style="font-size:14px">อีก 8 โดเมน — เลื่อนเพื่อดู</span><svg class="i s" style="color:var(--mut)"><use href="#cd"/></svg></div>
+      </div>
+      <button class="b p" style="width:100%;margin-top:8px">บันทึกสิทธิ์</button>
+    </div></div>
+  </div>
+  <figcaption class="cap"><b>17 · แก้ไขสิทธิ์สมาชิก</b>
+    <i>เปลี่ยน</i> ช่องติ๊กเล็ก ๆ เป็นสวิตช์สูง 52px ต่อแถว บทบาทเป็นปุ่มสองทาง เลือก “เจ้าของ” แล้วสวิตช์ทั้งหมดเปิดและล็อก (กติกาเดิม) ผลบันทึกสำเร็จ/ไม่สำเร็จแจ้งในแผ่นนี้
+    <br><i>เพราะ</i> ช่องติ๊กขนาด 13px ที่เรียงติดกันกดพลาดง่าย และการให้สิทธิ์ผิดคนเป็นความผิดพลาดที่แพง
+  </figcaption>
+</figure>
+</div>
+
+<!-- ================= G ================= -->
+<div class="sec" id="g"><h2>G · ข้อเสนอ: แม่แบบวิธีตัดสต็อก</h2><span>ยังไม่ใช่การทำงานปัจจุบันของระบบ</span></div>
+<div class="grid">
+<figure>
+  <div class="phone">
+    <header class="hd"><button class="ib" aria-label="ย้อนกลับ"><svg class="i"><use href="#cl"/></svg></button><span class="ht">วิธีตัดสต็อก<small>ตั้งค่าสินค้าคงคลัง</small></span></header>
+    <div class="bd s">
+      <div class="prop"><svg class="i"><use href="#info"/></svg><span>ข้อเสนอ — ยังไม่มีในระบบ วันนี้ระบบตัดแบบ FEFO อย่างเดียว</span></div>
+      <p class="m" style="font-size:13.5px">เลือกแม่แบบที่ตรงกับสินค้าของร้าน ระบบจะใช้เลือกล็อตให้เองตอนจ่ายออกโดยไม่ระบุล็อต</p>
+      <div class="c" style="border:2px solid var(--amber);background:var(--amber0)">
+        <div class="r" style="align-items:flex-start"><span class="rd on" style="margin-top:2px"></span><span class="g1"><span class="b7">ของสด · มีวันหมดอายุ</span> <span class="pl ok">ใช้อยู่ตอนนี้</span><br><span class="b7" style="font-size:13px;color:var(--amber7)">FEFO — หมดอายุก่อน ออกก่อน</span><br><span class="m">ล็อตที่ไม่มีวันหมดอายุ ตัดตามลำดับที่สร้างล็อต</span></span></div></div>
+      <div class="c">
+        <div class="r" style="align-items:flex-start"><span class="rd" style="margin-top:2px"></span><span class="g1"><span class="b7">สินค้าทั่วไป · ไม่มีวันหมดอายุ</span> <span class="pl ms">เสนอเพิ่ม</span><br><span class="b7" style="font-size:13px;color:var(--mut)">FIFO — รับเข้าก่อน ออกก่อน</span><br><span class="m">ไม่ดูวันหมดอายุ ตัดตามลำดับที่รับเข้า</span></span></div></div>
+      <div class="c" style="background:var(--canvas)">
+        <p class="h3">ตัวอย่าง: จ่ายออก 10 ชิ้น</p>
+        <p class="m" style="margin-top:4px">ล็อต A รับ 1 ธ.ค. หมดอายุ 30 ธ.ค. · ล็อต B รับ 5 ธ.ค. หมดอายุ 20 ธ.ค.</p>
+        <div class="r" style="margin-top:6px"><span class="pl ok">FEFO</span><span class="g1">ตัดล็อต B ก่อน</span></div>
+        <div class="r" style="margin-top:4px"><span class="pl ms">FIFO</span><span class="g1">ตัดล็อต A ก่อน</span></div></div>
+      <div class="c" style="padding:4px 12px"><div class="lr"><svg class="i" style="color:var(--mut)"><use href="#lock"/></svg><span class="g1"><span class="b7">ต้นทุน: ถัวเฉลี่ยเคลื่อนที่</span><br><span class="m">เหมือนเดิมทั้งสองแม่แบบ ไม่เปลี่ยนตามวิธีตัด</span></span></div></div>
+    </div>
+    <div class="cb"><button class="b off w">บันทึกแม่แบบ (ตัวอย่าง)</button></div>
+  </div>
+  <figcaption class="cap"><b>18 · ข้อเสนอ — แม่แบบ FEFO / FIFO</b>
+    <i>เสนอ</i> ให้เจ้าของเลือกวิธีเลือกล็อตจากแม่แบบ 2 แบบ ตั้งชื่อตามประเภทสินค้าก่อน แล้วค่อยบอกชื่อวิธี พร้อมตัวอย่างที่เห็นผลต่างทันที ต้นทุนแสดงเป็นแถวล็อกเพื่อบอกตรง ๆ ว่าไม่เปลี่ยน
+    <br><i>เพราะ</i> วันนี้ระบบทำ FEFO อย่างเดียว (ล็อตไม่มีวันหมดอายุเรียงตามลำดับสร้าง) และคิดต้นทุนแบบถัวเฉลี่ยเคลื่อนที่ ร้านที่ขายของไม่มีวันหมดอายุอาจคาดหวัง FIFO — จอนี้มีไว้ถามว่าควรทำหรือไม่ ไม่ได้ยืนยันว่าจะทำ
+  </figcaption>
+</figure>
+</div>
+
+<div class="rules" id="rules">
+  <h2>กติกาที่ใช้ทุกจอ</h2>
+  <ul>
+    <li><strong>ขนาดกด:</strong> ทุกปุ่มและแถวที่กดได้สูงอย่างน้อย 44px ปุ่มหลัก 48px ชิปตัวกรองสูง 36px แต่พื้นที่รับนิ้ว 44px</li>
+    <li><strong>ปุ่มหลักอยู่ล่าง:</strong> หน้ารายการใช้ปุ่มลอยล่างขวา หน้ากรอกข้อมูลใช้แถบปุ่มติดล่างจอ หนึ่งจอมีปุ่มหลักปุ่มเดียว</li>
+    <li><strong>ไม่มีการเลื่อนแนวนอนของทั้งหน้า:</strong> ตารางเป็นการ์ด บอร์ดเป็นทีละสถานะ แท็บที่เกินยุบเป็น “เพิ่มเติม”</li>
+    <li><strong>เปิดเผยทีละชั้น:</strong> ช่องที่ไม่ใช้ทุกครั้งพับไว้ ฟอร์มสร้าง/ตั้งค่าอยู่หลังปุ่ม ไม่ปนกับรายการ</li>
+    <li><strong>ช่องกรอก:</strong> ตัวอักษร 16px (กันเบราว์เซอร์มือถือซูมเอง) สูง 48px ป้ายอยู่เหนือช่อง ข้อผิดพลาดอยู่ใต้ช่องและบอกวิธีแก้</li>
+    <li><strong>สี:</strong> ใช้ชุดสี Zuri Heritage เดิม ส้ม Amber Citrus เป็นสีหลักสีเดียว สถานะมีข้อความกำกับเสมอ ไม่ใช้สีอย่างเดียว</li>
+    <li><strong>เดสก์ท็อปไม่เปลี่ยน:</strong> แบบนี้ใช้กับจอแคบกว่า 768px เท่านั้น เส้นทางหน้า (URL) สิทธิ์ และกติกาธุรกิจคงเดิมทั้งหมด</li>
+  </ul>
+</div>
+
+</div>
+
+<script>
+(function(){
+  var ic=function(n){return '<svg class="i"><use href="#'+n+'"/></svg>'};
+  var T={home:['home','หน้าหลัก'],sell:['cart','ขาย'],stock:['box','สต็อก'],work:['tasks','งาน'],chat:['chat','แชท'],buy:['truck','จัดซื้อ'],menu:['menu','เมนู']};
+  var SETS={owner:['home','sell','stock','work','menu'],sales:['home','sell','chat','menu'],stock:['home','stock','buy','menu'],proj:['home','work','menu']};
+  function tabs(keys,on){return keys.map(function(k){return '<span'+(k===on?' class="on" aria-current="page"':'')+'><em>'+ic(T[k][0])+'</em>'+T[k][1]+'</span>'}).join('')}
+  document.querySelectorAll('.phone').forEach(function(p){
+    p.insertAdjacentHTML('afterbegin','<div class="sb" aria-hidden="true"><span>9:41</span><span>4G ▮▮▮</span></div>');
+  });
+  document.querySelectorAll('nav.tb[data-on]').forEach(function(n){n.setAttribute('aria-label','แถบล่าง');n.innerHTML=tabs(SETS.owner,n.dataset.on)});
+  document.querySelectorAll('header.hd[data-shell]').forEach(function(h){
+    h.innerHTML='<button class="biz"><span class="av">ต</span><span class="g1 tr b7">ร้านขนมบ้านตะวัน</span><svg class="i s"><use href="#cd"/></svg></button>'+
+      '<button class="ib" aria-label="ค้นหา">'+ic('search')+'</button><button class="ib" aria-label="การแจ้งเตือน">'+ic('bell')+'<span class="dot">3</span></button>';
+  });
+  var rt=document.getElementById('roleTabs');
+  function setRole(r){rt.innerHTML=tabs(SETS[r],'home');
+    document.querySelectorAll('[data-role]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.role===r))})}
+  document.querySelectorAll('[data-role]').forEach(function(b){b.addEventListener('click',function(){setRole(b.dataset.role)})});
+  setRole('owner');
+})();
+</script>
+</body>
+</html>

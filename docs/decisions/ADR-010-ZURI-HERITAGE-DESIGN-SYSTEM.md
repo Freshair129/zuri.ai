@@ -3,6 +3,7 @@
 **Status:** Accepted
 **Date:** 2026-08-13
 **Decided by:** Owen (owner)
+**Amended by:** [ADR-125](ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md) (2026-12-22) for viewports below 768px: cards instead of tables, dark ink on amber primary buttons
 **Relates to:** ADR-003, ADR-006, ADR-008, NFR-008, SDD-010
 
 ## Context

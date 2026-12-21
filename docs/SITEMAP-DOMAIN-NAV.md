@@ -2,10 +2,10 @@
 
 | Field | Value |
 |-------|-------|
-| **Version** | 0.9.1b |
+| **Version** | 0.10.0b |
 | **Status** | Accepted |
 | **Author** | Claude |
-| **Date** | 2026-09-16 |
+| **Date** | 2026-12-22 |
 | **Relates to** | ADR-011 (context-bar and Business scope ceiling — authoritative), ADR-055, ADR-060 (LINE OA Studio — local implementation slices), ADR-008, ADR-003, ADR-006, FR-020, FR-039, FR-133, PARITY-INVENTORY.md, ROUTES-SITEMAP.md |
 
 Adopts V1's information architecture — **top-level = domain, sidebar = the domain's
@@ -39,6 +39,12 @@ sub-features, with an explicit root contract per domain** — and binds it to V2
 > Business remains the scope ceiling. Domain keys, grants and URLs are unchanged.
 > Implementation evidence is recorded in the
 > [FR-250 note](domains/project-manager/features/FR-250-hierarchical-project-navigation.md).
+
+> **Approved mobile amendment (FR-299 / [ADR-125](decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md), 2026-12-22; not yet implemented):**
+> below 768px only, one 56px header, a labelled bottom navigation and a "เมนู"
+> sheet replace the context bar, domain bar, breadcrumb and sidebar rail, and a
+> Business-only switch sheet is allowed. Section 2.1 gives the rules. The domain
+> map, URLs and grants below are unchanged.
 
 ## 1. The three navigation tiers
 
@@ -132,6 +138,21 @@ flowchart TD
   D1 --> C1[POS] --> C2[Inventory] --> C3[Products] --> C4[Invoices] --> C5[Delivery] --> C6[Procurement]
 ```
 
+## 2.1 Layout below 768px (FR-299, ADR-125)
+
+| Place | Content |
+|---|---|
+| Header, 56px | Business name (switch sheet) · search · notifications |
+| Content | page title and the domain's local tabs, then content |
+| Bottom bar | `หน้าหลัก` first · up to three granted domains · `เมนู` last |
+| `เมนู` sheet | every other granted domain (same groups), profile, sign-out |
+
+The middle slots follow the fixed priority `commerce`, `inventory`, `projects`,
+`customer`, `procurement`, after grant and capability filtering. There is no
+user pinning. The switch sheet lists Businesses in the current Organization and
+links to the Business picker; it keeps the current page only when the target
+Business offers it to the viewer.
+
 ## 2b. Navigation journey & selection-by-page
 
 Selection happens on **pages**, never in a topbar dropdown. The Base Context Bar and breadcrumb
@@ -161,7 +182,8 @@ shell scope. The active lens changes labels, never identity or isolation.
 - **The context bar is the shell boundary.** To change Workspace, Organization, or Business, return
   to Home. Project navigation stays in Development.
 - **Desktop sidebar is always labelled.** It exposes the active domain's sub-domains without hover;
-  icon-only presentation is reserved for the mobile breakpoint.
+  icon-only presentation is reserved for the mobile breakpoint. ADR-125 approves removing
+  the rail below 768px; the icon-only rail remains only until that is implemented.
 - **Adaptive (FR-020).** A single visible context level may be shown as static identity, but the
   Base Context Bar never gains a fourth Space or Project level.
 - Single-business owners effectively land on their Business Overview; multi-business owners pass
@@ -419,3 +441,6 @@ Version diff 0.8.0b → 0.8.1b: reconcile LINE OA Studio from a reserved slot to
 
 Version diff 0.9.0b → 0.9.1b: hide the reserved Operations domain-bar slot at the
 owner's request while preserving its registry identity and future reservation.
+
+Version diff 0.9.1b → 0.10.0b (2026-12-22): record the owner-approved mobile shell
+below 768px (FR-299, ADR-125). Documentation only; desktop navigation is unchanged.
