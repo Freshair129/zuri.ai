@@ -3469,7 +3469,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 6
+          "testCount": 7
         },
         {
           "id": "FR-038",
@@ -3477,7 +3477,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-044",
@@ -7838,7 +7838,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 6
+          "testCount": 7
         },
         {
           "id": "FR-037",
@@ -7854,7 +7854,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-039",
@@ -17823,7 +17823,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 5,
-          "testCount": 6
+          "testCount": 7
         }
       ],
       "evidence": [
@@ -17837,6 +17837,7 @@
         "apps/server/tests/unit/fr036-team-authorization.test.js",
         "apps/server/tests/unit/fr089-br018-team-grants-nothing.test.js",
         "apps/server/tests/unit/project-team-service.test.js",
+        "apps/server/tests/unit/team-invite-ui-polish.test.js",
         "apps/server/tests/unit/viewer-authority.test.js"
       ]
     },
@@ -17865,7 +17866,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 14,
-          "testCount": 22
+          "testCount": 23
         }
       ],
       "evidence": [
@@ -17903,6 +17904,7 @@
         "apps/server/tests/unit/platform-users-view.test.js",
         "apps/server/tests/unit/profile-permission-service.test.js",
         "apps/server/tests/unit/project-team-service.test.js",
+        "apps/server/tests/unit/team-invite-ui-polish.test.js",
         "apps/server/tests/unit/viewer-authority.test.js",
         "apps/server/tests/unit/viewer-gate.test.js"
       ]

@@ -82,7 +82,7 @@ function PermissionRow({ membership, onSaved }) {
  * edited, never added to, so a colleague with an account had no path to a first
  * Business-level grant (D3-identity-onboarding-forms-12).
  */
-function AddMemberCard({ onAdded }) {
+function AddMemberCard({ added, onResult, onAdded }) {
   const scope = useScope()
   const { options, defaultId } = inviteBusinessOptions({
     businesses: scope.businesses,
@@ -93,14 +93,13 @@ function AddMemberCard({ onAdded }) {
   const [domainKeys, setDomainKeys] = useState([])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
-  const [added, setAdded] = useState(null)
   const selected = businessId || defaultId || ''
   const toggle = (key) => setDomainKeys((current) => current.includes(key) ? current.filter((item) => item !== key) : [...current, key])
 
   const submit = async (event) => {
     event.preventDefault()
     setError(null)
-    setAdded(null)
+    onResult(null)
     const check = validateMemberInvite({ businessId: selected, identifier, domainKeys })
     if (!check.ok) {
       setError(check.error)
@@ -109,7 +108,10 @@ function AddMemberCard({ onAdded }) {
     setBusy(true)
     try {
       const created = await api('/api/platform/users/memberships', { method: 'POST', body: check.payload })
-      setAdded(created)
+      // The confirmation lives on the page, not in this card: `onAdded` reloads the
+      // roster, the page swaps to its loading card while it does, and this card
+      // unmounts — state kept here was lost before anyone could read it.
+      onResult(created)
       setIdentifier('')
       setDomainKeys([])
       onAdded()
@@ -372,13 +374,14 @@ function AccessHistoryPanel() {
 
 export default function UsersPermissionsPage() {
   const users = useFetch('/api/platform/users')
+  const [added, setAdded] = useState(null)
   if (users.loading) return <LoadingCard />
   if (users.error) return <ErrorState title="ไม่มีสิทธิ์เข้าถึง" detail={users.error} retry={users.reload} />
   return (
     <div>
       <PageHeader eyebrow="แพลตฟอร์ม" title="ผู้ใช้และสิทธิ์" subtitle="บทบาทสมาชิกและสิทธิ์มองเห็นรายโดเมน — เฉพาะเจ้าของเท่านั้น" />
       <SectionTitle caption="เพิ่มบุคคลที่มีบัญชีอยู่แล้วเข้าธุรกิจที่คุณเป็นเจ้าของ เป็น MEMBER พร้อมสิทธิ์โดเมนที่เลือก">เพิ่มสมาชิกเข้าธุรกิจ</SectionTitle>
-      <AddMemberCard onAdded={users.reload} />
+      <AddMemberCard added={added} onResult={setAdded} onAdded={users.reload} />
       <SectionTitle caption="ทุกการเปลี่ยนแปลงถูกบันทึกตรวจสอบ MEMBER จะไม่เห็นอะไรเลยจนกว่าจะได้รับสิทธิ์อย่างน้อยหนึ่งโดเมน">การเป็นสมาชิก</SectionTitle>
       <div className="space-y-3">{users.data.map((membership) => <PermissionRow key={membership.id} membership={membership} onSaved={users.reload} />)}</div>
       <SectionTitle caption="คีย์สำหรับ Enterprise API — ผูกกับ Tenant เดียว แสดงค่าเต็มครั้งเดียวตอนสร้าง และเพิกถอนได้ทันที">คีย์ Enterprise API</SectionTitle>

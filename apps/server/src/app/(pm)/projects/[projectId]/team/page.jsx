@@ -9,7 +9,7 @@ import { UserMinus, UserPlus } from 'lucide-react'
 import { Card, EmptyState, ErrorState, PageHeader, SectionTitle, StatusPill } from '@/components/ui'
 import { api, LoadingCard, useFetch } from '@/modules/project-manager/components/useApi'
 
-function MemberRow({ member, onRoleChange, onRemove }) {
+function MemberRow({ member, canManage, onRoleChange, onRemove }) {
   return (
     <div className="flex items-center gap-3 border-t border-[var(--border)] py-3 first:border-t-0">
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--brand-tint)] text-xs font-bold text-[var(--brand-dark)]" aria-hidden>
@@ -20,7 +20,7 @@ function MemberRow({ member, onRoleChange, onRemove }) {
         <p className="truncate text-[10px] text-muted">{member.person.code}{member.person.email ? ` · ${member.person.email}` : ''}</p>
       </div>
       <span className="hidden text-[11px] text-muted sm:block">งานที่กำลังทำ {member.activeWorkItems} รายการ</span>
-      {member.mutable ? (
+      {canManage && member.mutable ? (
         <>
           <select
             className="input w-auto py-1 text-[11px]"
@@ -73,13 +73,16 @@ export default function ProjectTeamPage() {
   }
   const data = team.data
   const mutable = Boolean(data.businessId ?? data.workspace?.businessId)
+  // The server computes this with the same predicate its write paths assert, so a
+  // MEMBER is never shown a role picker or an add form that would only be refused.
+  const canManage = mutable && Boolean(data.canManage)
 
   return (
     <div>
       <PageHeader
         eyebrow={project.data?.code || 'โปรเจกต์'}
         title="ทีม"
-        subtitle={mutable ? 'คนที่เข้าถึงธุรกิจนี้ได้ และงานที่ได้รับมอบหมายอยู่' : 'สมาชิกโปรเจกต์ระดับกลุ่มใช้ร่วมทั้งองค์กร และดูได้อย่างเดียวที่นี่'}
+        subtitle={canManage ? 'คนที่เข้าถึงธุรกิจนี้ได้ และงานที่ได้รับมอบหมายอยู่' : mutable ? 'คนที่เข้าถึงธุรกิจนี้ได้ ดูได้อย่างเดียว — เฉพาะเจ้าของธุรกิจที่แก้ไขทีมได้' : 'สมาชิกโปรเจกต์ระดับกลุ่มใช้ร่วมทั้งองค์กร และดูได้อย่างเดียวที่นี่'}
       />
       {error && <ErrorState detail={error} retry={() => setError(null)} />}
       <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
@@ -92,6 +95,7 @@ export default function ProjectTeamPage() {
               <MemberRow
                 key={member.id}
                 member={member}
+                canManage={canManage}
                 onRoleChange={(membershipId, nextRole) => mutate(() => api(`/api/projects/${projectId}/team`, { method: 'PATCH', body: { membershipId, role: nextRole } }))}
                 onRemove={(membershipId) => mutate(() => api(`/api/projects/${projectId}/team`, { method: 'DELETE', body: { membershipId } }))}
               />
@@ -99,10 +103,10 @@ export default function ProjectTeamPage() {
           )}
         </Card>
         <Card>
-          <SectionTitle caption={mutable ? 'เพิ่มสมาชิกระดับธุรกิจและบันทึกประวัติการแก้ไข' : 'ต้องมีระบบสมาชิกเฉพาะโปรเจกต์ก่อน จึงจะแก้ไขในขอบเขตนี้ได้'}>
+          <SectionTitle caption={canManage ? 'เพิ่มสมาชิกระดับธุรกิจและบันทึกประวัติการแก้ไข' : mutable ? 'เฉพาะเจ้าของธุรกิจที่เพิ่มสมาชิกได้' : 'ต้องมีระบบสมาชิกเฉพาะโปรเจกต์ก่อน จึงจะแก้ไขในขอบเขตนี้ได้'}>
             เพิ่มสมาชิกทีม
           </SectionTitle>
-          {mutable ? (
+          {canManage ? (
             <form
               className="space-y-3"
               onSubmit={(event) => {
@@ -127,7 +131,7 @@ export default function ProjectTeamPage() {
               </button>
             </form>
           ) : (
-            <p className="text-xs text-muted">เพื่อไม่ให้แก้สิทธิ์ระดับองค์กรจากหน้าโปรเจกต์เดียว</p>
+            <p className="text-xs text-muted">{mutable ? 'ขอให้เจ้าของธุรกิจเป็นผู้เพิ่มสมาชิกหรือเปลี่ยนบทบาท' : 'เพื่อไม่ให้แก้สิทธิ์ระดับองค์กรจากหน้าโปรเจกต์เดียว'}</p>
           )}
         </Card>
       </div>
