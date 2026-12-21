@@ -483,6 +483,7 @@
           "apps/server/tests/integration/server-line-jobs.test.js",
           "apps/server/tests/postgres/managed-blob-recovery-races.test.js",
           "apps/server/tests/unit/agent-mission-recovery.test.js",
+          "apps/server/tests/unit/demo-walkthrough-findings.test.js",
           "apps/server/tests/unit/fr045-backup-contract.test.js",
           "apps/server/tests/unit/knowledge-runtime-instrumentation.test.js",
           "apps/server/tests/unit/managed-blob-transfer-contract.test.js",
@@ -1581,6 +1582,7 @@
           "apps/server/tests/integration/server-line-jobs.test.js",
           "apps/server/tests/postgres/managed-blob-recovery-races.test.js",
           "apps/server/tests/unit/agent-mission-recovery.test.js",
+          "apps/server/tests/unit/demo-walkthrough-findings.test.js",
           "apps/server/tests/unit/fr045-backup-contract.test.js",
           "apps/server/tests/unit/knowledge-runtime-instrumentation.test.js",
           "apps/server/tests/unit/managed-blob-transfer-contract.test.js",
@@ -2698,7 +2700,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 38
+          "testCount": 39
         },
         {
           "id": "FR-175",
@@ -3118,7 +3120,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 38
+          "testCount": 39
         },
         {
           "id": "FR-229",
@@ -3768,7 +3770,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 38
+          "testCount": 39
         },
         {
           "id": "FR-191",
@@ -3889,7 +3891,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 35,
+          "testCount": 36,
           "evidence": [
             "apps/server/src/modules/identity/erase-principal.js",
             "apps/server/tests/acceptance/knowledge-admission-native.test.js",
@@ -3919,6 +3921,7 @@
             "apps/server/tests/integration/server-line-jobs.test.js",
             "apps/server/tests/postgres/managed-blob-recovery-races.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/demo-walkthrough-findings.test.js",
             "apps/server/tests/unit/fr045-backup-contract.test.js",
             "apps/server/tests/unit/knowledge-runtime-instrumentation.test.js",
             "apps/server/tests/unit/managed-blob-transfer-contract.test.js",
@@ -4249,6 +4252,7 @@
             "apps/server/tests/integration/server-line-jobs.test.js",
             "apps/server/tests/postgres/managed-blob-recovery-races.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/demo-walkthrough-findings.test.js",
             "apps/server/tests/unit/fr045-backup-contract.test.js",
             "apps/server/tests/unit/knowledge-runtime-instrumentation.test.js",
             "apps/server/tests/unit/managed-blob-transfer-contract.test.js",
@@ -4962,7 +4966,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 38
+          "testCount": 39
         },
         {
           "id": "FR-168",
@@ -7726,7 +7730,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 10
+          "testCount": 11
         },
         {
           "id": "FR-015",
@@ -7958,7 +7962,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 35
+          "testCount": 36
         },
         {
           "id": "FR-061",
@@ -8667,7 +8671,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 38
+          "testCount": 39
         },
         {
           "id": "FR-167",
@@ -9539,7 +9543,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 29,
-          "testCount": 35,
+          "testCount": 36,
           "evidence": [
             "apps/server/src/app/(pm)/backup/page.jsx",
             "apps/server/src/app/api/backup/transfers/[jobId]/abandon/route.js",
@@ -9597,6 +9601,7 @@
             "apps/server/tests/integration/server-line-jobs.test.js",
             "apps/server/tests/postgres/managed-blob-recovery-races.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/demo-walkthrough-findings.test.js",
             "apps/server/tests/unit/fr045-backup-contract.test.js",
             "apps/server/tests/unit/knowledge-runtime-instrumentation.test.js",
             "apps/server/tests/unit/managed-blob-transfer-contract.test.js",
@@ -10426,6 +10431,7 @@
             "apps/server/tests/integration/server-line-jobs.test.js",
             "apps/server/tests/postgres/managed-blob-recovery-races.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/demo-walkthrough-findings.test.js",
             "apps/server/tests/unit/fr045-backup-contract.test.js",
             "apps/server/tests/unit/knowledge-runtime-instrumentation.test.js",
             "apps/server/tests/unit/managed-blob-transfer-contract.test.js",
@@ -10759,7 +10765,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 35
+          "testCount": 36
         },
         {
           "id": "FR-268",
@@ -10876,6 +10882,7 @@
         "apps/server/tests/unit/context-composer.test.js",
         "apps/server/tests/unit/conversation-analysis-contract.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
+        "apps/server/tests/unit/demo-walkthrough-findings.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
         "apps/server/tests/unit/first-run-checklist.test.js",
         "apps/server/tests/unit/fr045-api-ui-contract.test.js",
@@ -13561,8 +13568,8 @@
           "title": "Sales orders (commerce)",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 15,
-          "testCount": 38
+          "codeCount": 16,
+          "testCount": 39
         }
       ],
       "evidence": [
@@ -13575,6 +13582,7 @@
         "apps/server/src/app/api/commerce/revenue/route.js",
         "apps/server/src/app/api/internal/scm/v1/[operation]/route.js",
         "apps/server/src/config/domains.js",
+        "apps/server/src/lib/commerce-refusal-ui.js",
         "apps/server/src/modules/commerce/application/commerce-authority.js",
         "apps/server/src/modules/commerce/application/payment-service.js",
         "apps/server/src/modules/commerce/application/revenue-read-model.js",
@@ -13614,6 +13622,7 @@
         "apps/server/tests/unit/commerce-routes.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
         "apps/server/tests/unit/crm/scm-reference-reader.test.js",
+        "apps/server/tests/unit/demo-walkthrough-findings.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
         "apps/server/tests/unit/domain-state.test.js",
         "apps/server/tests/unit/fr045-api-ui-contract.test.js",
@@ -16799,13 +16808,14 @@
           "title": "Audit log (immutable) + UI browser",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 4,
-          "testCount": 10
+          "codeCount": 5,
+          "testCount": 11
         }
       ],
       "evidence": [
         "apps/server/src/app/(pm)/audit/page.jsx",
         "apps/server/src/app/api/audit/route.js",
+        "apps/server/src/components/operator-only-notice.jsx",
         "apps/server/src/components/ui/index.jsx",
         "apps/server/src/modules/project-manager/application/audit.js",
         "apps/server/tests/e2e/smoke.spec.js",
@@ -16816,6 +16826,7 @@
         "apps/server/tests/unit/audit-coverage.test.js",
         "apps/server/tests/unit/audit-page.test.js",
         "apps/server/tests/unit/authorization-seam-routes.test.js",
+        "apps/server/tests/unit/demo-walkthrough-findings.test.js",
         "apps/server/tests/unit/design-system.test.js",
         "apps/server/tests/unit/module-tabs.test.js"
       ]
@@ -23095,8 +23106,8 @@
           "title": "Managed-blob backup transfer preserves complete original-byte and metadata evidence for reserved recovery refs through a bounded operator…",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 31,
-          "testCount": 35
+          "codeCount": 32,
+          "testCount": 36
         }
       ],
       "evidence": [
@@ -23111,6 +23122,7 @@
         "apps/server/src/app/api/backup/transfers/route.js",
         "apps/server/src/app/api/files/[id]/recovery-operations/[operationId]/[action]/route.js",
         "apps/server/src/app/api/files/[id]/recovery-operations/route.js",
+        "apps/server/src/components/operator-only-notice.jsx",
         "apps/server/src/instrumentation-node.js",
         "apps/server/src/modules/identity/erase-principal.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
@@ -23158,6 +23170,7 @@
         "apps/server/tests/integration/server-line-jobs.test.js",
         "apps/server/tests/postgres/managed-blob-recovery-races.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
+        "apps/server/tests/unit/demo-walkthrough-findings.test.js",
         "apps/server/tests/unit/fr045-backup-contract.test.js",
         "apps/server/tests/unit/knowledge-runtime-instrumentation.test.js",
         "apps/server/tests/unit/managed-blob-transfer-contract.test.js",

@@ -9,7 +9,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Download, Upload, RefreshCw, Search, Trash2 } from 'lucide-react'
 import { PageHeader, Card, SectionTitle, EmptyState } from '@/components/ui'
 import { useScope } from '@/context/ScopeContext'
-import { api } from '@/modules/project-manager/components/useApi'
+import { useFetch, api } from '@/modules/project-manager/components/useApi'
+import { OperatorOnlyNotice } from '@/components/operator-only-notice'
 
 async function transferResponse(response) {
   const value = await response.json().catch(() => null)
@@ -33,6 +34,7 @@ function downloadBlob(blob, name) {
 
 export default function BackupPage() {
   const scope = useScope()
+  const viewer = useFetch('/api/viewer')
   const [snapshotText, setSnapshotText] = useState('')
   const [preview, setPreview] = useState(null)
   const [error, setError] = useState(null)
@@ -254,6 +256,8 @@ export default function BackupPage() {
       setBusy(false)
     }
   }
+
+  if (viewer.data?.isOperator === false) return <OperatorOnlyNotice eyebrow="Backup" title="Snapshot Export / Import" />
 
   return (
     <div>

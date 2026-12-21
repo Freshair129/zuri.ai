@@ -38,15 +38,25 @@ const STEP_DEFS = [
     id: 'invite-teammate',
     label: 'เชิญเพื่อนร่วมทีม',
     hint: 'เพิ่มสมาชิกให้ช่วยดูแลธุรกิจนี้',
-    href: '/people',
-    count: (c) => c.peopleCount,
-    // The owner is themself one person; a teammate means more than one.
+    href: '/platform/users',
+    count: (c) => c.memberCount,
+    // The owner is themself one member; a teammate means more than one.
     done: (n) => n >= 2,
   },
 ]
 
 /**
- * @param {{projectCount?:number, productCount?:number, lineAccountCount?:number, peopleCount?:number}} counts
+ * Members with access to one Business, counting the viewer once. HR people
+ * records are not members, so they do not complete the invite step.
+ */
+export function countBusinessMembers(memberships, { businessId, viewerId }) {
+  if (!Array.isArray(memberships)) return undefined
+  const others = memberships.filter((m) => m.businessId === businessId && m.personId !== viewerId)
+  return 1 + new Set(others.map((m) => m.personId)).size
+}
+
+/**
+ * @param {{projectCount?:number, productCount?:number, lineAccountCount?:number, memberCount?:number}} counts
  * @returns {{steps: Array<{id,label,hint,href,done:boolean}>, doneCount:number, total:number, visible:boolean}}
  */
 export function buildFirstRunChecklist(counts = {}) {

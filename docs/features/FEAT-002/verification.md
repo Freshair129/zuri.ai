@@ -78,6 +78,7 @@ status: generated
 - [apps/server/tests/unit/business-capability-navigation.test.js](../../../apps/server/tests/unit/business-capability-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/business-shell-guard.test.js](../../../apps/server/tests/unit/business-shell-guard.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/crm-group-navigation.test.js](../../../apps/server/tests/unit/crm-group-navigation.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/demo-walkthrough-findings.test.js](../../../apps/server/tests/unit/demo-walkthrough-findings.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/domain-navigation.test.js](../../../apps/server/tests/unit/domain-navigation.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/first-run-checklist.test.js](../../../apps/server/tests/unit/first-run-checklist.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/fr045-api-ui-contract.test.js](../../../apps/server/tests/unit/fr045-api-ui-contract.test.js) — `verifies` (`transitive`)

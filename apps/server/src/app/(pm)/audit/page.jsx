@@ -11,6 +11,7 @@
 import { useState } from 'react'
 import { PageHeader, DataTable, StatusPill, EmptyState, ErrorState, TruncationNotice } from '@/components/ui'
 import { useFetch, LoadingCard } from '@/modules/project-manager/components/useApi'
+import { OperatorOnlyNotice } from '@/components/operator-only-notice'
 
 // The filter's options come from the LOG, not from a list kept here.
 //
@@ -178,6 +179,9 @@ export default function AuditPage() {
   const [entityType, setEntityType] = useState('')
   const url = entityType ? `/api/audit?entityType=${entityType}&limit=200` : '/api/audit?limit=200'
   const { data, loading, error, reload } = useFetch(url, [entityType])
+  const viewer = useFetch('/api/viewer')
+
+  if (viewer.data?.isOperator === false) return <OperatorOnlyNotice eyebrow="Audit" title="Audit Log" />
 
   return (
     <div>
