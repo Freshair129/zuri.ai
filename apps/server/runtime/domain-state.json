@@ -3847,8 +3847,8 @@
           "title": "Credential-write step-up gate",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 4,
-          "testCount": 22
+          "codeCount": 5,
+          "testCount": 24
         },
         {
           "id": "FR-232",
@@ -3880,8 +3880,8 @@
           "title": "Project Feature authority",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 6,
-          "testCount": 55
+          "codeCount": 7,
+          "testCount": 57
         },
         {
           "id": "FR-293",
@@ -4614,7 +4614,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 22
+          "testCount": 24
         },
         {
           "id": "FR-225",
@@ -6199,7 +6199,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 22
+          "testCount": 24
         },
         {
           "id": "FR-225",
@@ -8962,7 +8962,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 22
+          "testCount": 24
         },
         {
           "id": "FR-226",
@@ -9098,7 +9098,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 23,
-          "testCount": 55
+          "testCount": 57
         },
         {
           "id": "FR-253",
@@ -14954,8 +14954,8 @@
           "title": "Credential-write step-up gate",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 15,
-          "testCount": 22
+          "codeCount": 16,
+          "testCount": 24
         },
         {
           "id": "FR-225",
@@ -15004,6 +15004,7 @@
         "apps/server/src/modules/identity/credential-write-gate.js",
         "apps/server/src/modules/identity/expired-auth-rows-sweep.js",
         "apps/server/src/modules/identity/rate-limit.js",
+        "apps/server/src/modules/identity/request-body-limit.js",
         "apps/server/src/modules/integration/application/credential-route.js",
         "apps/server/src/modules/integration/application/integration-management-service.js",
         "apps/server/src/modules/integration/application/line-channel-connection-service.js",
@@ -15079,6 +15080,8 @@
         "apps/server/tests/unit/identity/api-rate-limit-middleware.test.js",
         "apps/server/tests/unit/identity/api-rate-limit.test.js",
         "apps/server/tests/unit/identity/rate-limit-bucket-migration.test.js",
+        "apps/server/tests/unit/identity/request-body-limit-middleware.test.js",
+        "apps/server/tests/unit/identity/request-body-limit.test.js",
         "apps/server/tests/unit/identity/same-origin-write.test.js",
         "apps/server/tests/unit/identity/sweep-expired-auth-rows-cli.test.js",
         "apps/server/tests/unit/identity/write-route-coverage.test.js",
@@ -22019,8 +22022,8 @@
           "title": "Project Feature authority",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 30,
-          "testCount": 55
+          "codeCount": 31,
+          "testCount": 57
         }
       ],
       "evidence": [
@@ -22039,6 +22042,7 @@
         "apps/server/src/modules/identity/api-write-csrf.js",
         "apps/server/src/modules/identity/erase-customer-principal.js",
         "apps/server/src/modules/identity/erase-principal.js",
+        "apps/server/src/modules/identity/request-body-limit.js",
         "apps/server/src/modules/identity/same-origin-write.js",
         "apps/server/src/modules/identity/session-port.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
@@ -22096,6 +22100,8 @@
         "apps/server/tests/unit/iam-session.test.js",
         "apps/server/tests/unit/identity/api-write-csrf-route.test.js",
         "apps/server/tests/unit/identity/api-write-csrf.test.js",
+        "apps/server/tests/unit/identity/request-body-limit-middleware.test.js",
+        "apps/server/tests/unit/identity/request-body-limit.test.js",
         "apps/server/tests/unit/identity/same-origin-write.test.js",
         "apps/server/tests/unit/identity/write-client-origin-contract.test.js",
         "apps/server/tests/unit/identity/write-route-coverage.test.js",
