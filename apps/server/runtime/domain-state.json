@@ -7742,7 +7742,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 13
+          "testCount": 14
         },
         {
           "id": "FR-018",
@@ -16912,7 +16912,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 13
+          "testCount": 14
         }
       ],
       "evidence": [
@@ -16935,6 +16935,7 @@
         "apps/server/tests/unit/mode-default-subtype.test.js",
         "apps/server/tests/unit/plan-intake-flow.test.js",
         "apps/server/tests/unit/project-structure-tree.test.js",
+        "apps/server/tests/unit/project-wizard-preview-click.test.js",
         "apps/server/tests/unit/task-intake-modal.test.js",
         "apps/server/tests/unit/wizard-codes.test.js",
         "apps/server/tests/unit/work-surface-scope-inventory.test.js"
