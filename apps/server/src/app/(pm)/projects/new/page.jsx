@@ -319,6 +319,15 @@ export default function ProjectWizardPage() {
           <button type="button" className="btn flex items-center gap-1" onClick={addStream}>
             <Plus size={12} aria-hidden /> เพิ่มสายงาน
           </button>
+          {step === 1 && errors && (
+            <ul className="mt-3 space-y-1" role="alert">
+              {errors.map((e, i) => (
+                <li key={i} className="rounded-lg px-2 py-1 text-[10px]" style={{ background: 'var(--danger-bg)', color: 'var(--danger)' }}>
+                  {e}
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="mt-4 flex justify-between">
             <button type="button" className="btn flex items-center gap-1" onClick={() => setStep(0)}>
               <ArrowLeft size={13} aria-hidden /> ย้อนกลับ
@@ -327,7 +336,7 @@ export default function ProjectWizardPage() {
               type="button"
               className="btn btn-primary"
               disabled={busy || streams.every((s) => !s.name.trim())}
-              onClick={runDry}
+              onClick={() => runDry()}
             >
               {busy ? 'กำลังตรวจ…' : 'ตรวจสอบ + พรีวิว'}
             </button>
