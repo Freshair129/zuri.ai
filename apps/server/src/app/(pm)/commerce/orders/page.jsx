@@ -5,6 +5,7 @@ import { RefreshCw } from 'lucide-react'
 import { Card, DataTable, Kpi, ModuleTabs, PageHeader, SectionTitle } from '@/components/ui'
 import { COMMERCE_TABS } from '@/lib/module-tabs'
 import { selfVerificationRefusalMessage } from '@/lib/self-verification-ui'
+import { commerceRefusalMessage } from '@/lib/commerce-refusal-ui'
 import { useScope } from '@/context/ScopeContext'
 import { PAYMENT_KINDS, PAYMENT_METHODS, SALES_ORDER_ACTIONS, SALES_ORDER_ORIGINS } from '@/lib/validation/enums'
 
@@ -22,7 +23,7 @@ import { PAYMENT_KINDS, PAYMENT_METHODS, SALES_ORDER_ACTIONS, SALES_ORDER_ORIGIN
 async function api(url, method = 'GET', body) {
   const response = await fetch(url, { method, ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) })
   const result = await response.json()
-  if (!response.ok) throw new Error(selfVerificationRefusalMessage(result.error) || result.issues?.join(' · ') || result.error || 'Request failed')
+  if (!response.ok) throw new Error(selfVerificationRefusalMessage(result.error) || commerceRefusalMessage(result.error) || result.issues?.join(' · ') || result.error || 'Request failed')
   return result
 }
 

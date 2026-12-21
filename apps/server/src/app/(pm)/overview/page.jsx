@@ -30,7 +30,7 @@ import { formatDateTh, formatNumberTh } from '@/lib/presentation/format-th'
 import { useScope } from '@/context/ScopeContext'
 import { useFetch, LoadingCard } from '@/modules/project-manager/components/useApi'
 import FirstRunChecklistCard from '@/modules/project-manager/components/FirstRunChecklistCard'
-import { buildFirstRunChecklist } from '@/modules/business/application/first-run-checklist'
+import { buildFirstRunChecklist, countBusinessMembers } from '@/modules/business/application/first-run-checklist'
 import BusinessKpiScorecard from '@/modules/project-manager/components/BusinessKpiScorecard'
 import BusinessWigExecution from '@/modules/project-manager/components/BusinessWigExecution'
 import { RoadmapModal, GoalModal, LinkProjectModal, KeyResultModal, CheckInModal } from '@/modules/project-manager/components/StrategyEditModals'
@@ -444,12 +444,18 @@ function BusinessOverview({ scope }) {
     peopleCount: Array.isArray(people.data) ? people.data.length : people.data?.people?.length,
   })
 
+  // @req FR-060 — the invite step counts members, the thing inviting creates.
+  const members = useFetch(
+    businessId && isOwner ? '/api/platform/users' : null,
+    [businessId, isOwner],
+  )
+
   const arrayLength = (r) => (!r.error && Array.isArray(r.data) ? r.data.length : undefined)
   const firstRun = buildFirstRunChecklist({
     projectCount: projects ? projects.length : undefined,
     productCount: arrayLength(products),
     lineAccountCount: arrayLength(lineAccounts),
-    peopleCount: Array.isArray(people.data) ? people.data.length : people.data?.people?.length,
+    memberCount: countBusinessMembers(members.data, { businessId, viewerId: viewer.data?.principal?.id }),
   })
 
   return (
