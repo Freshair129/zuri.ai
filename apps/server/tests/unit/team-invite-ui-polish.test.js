@@ -24,7 +24,10 @@ describe('add-member confirmation survives the roster reload', () => {
 describe('team controls are shown only to someone the server would let use them', () => {
   it('gates the role picker, remove button and add form on canManage', () => {
     expect(teamPage).toContain('const canManage = mutable && Boolean(data.canManage)')
-    expect(teamPage).toContain('{canManage && member.mutable ? (')
+    // The picker sits behind the gate on an active row; an inactive row never
+    // gets one, and its remove button sits behind the same gate.
+    expect(teamPage).toContain(') : canManage && member.mutable ? (')
+    expect(teamPage).toContain("{canManage && member.mutable && member.accessState !== 'REVOKED' && removeButton}")
     expect(teamPage).toContain('{canManage ? (')
   })
 })
