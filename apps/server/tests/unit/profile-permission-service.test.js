@@ -41,7 +41,7 @@ describe('profile and permission service', () => {
   it('writes Membership role and domain allow-list with an audit event', async () => {
     const db = {
       membership: {
-        findUnique: vi.fn().mockResolvedValue({ id: 'membership-a', businessId: 'business-a' }),
+        findUnique: vi.fn().mockResolvedValue({ id: 'membership-a', businessId: 'business-a', status: 'ACTIVE' }),
         update: vi.fn().mockResolvedValue({ id: 'membership-a', role: 'MEMBER', domainKeysJson: '["projects"]' }),
       },
       auditEvent: { create: vi.fn().mockResolvedValue({}) },

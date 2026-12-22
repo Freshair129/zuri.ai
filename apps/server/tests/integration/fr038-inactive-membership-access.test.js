@@ -7,8 +7,8 @@ import { resolveAuthorizationContext } from '@/modules/identity/authorization-co
 import { updateUserPermissions } from '@/modules/identity/profile-permission-service'
 
 // @req FR-038, FR-191 — what a non-active Membership actually gives, and what
-//   the permission write does when it is aimed at one. The roster says
-//   "no access" on such a row; this is the evidence that the statement is true.
+//   the permission write does when it is aimed at one (it refuses). The roster
+//   says "no access" on such a row; this is the evidence that it is true.
 // @spec ADR-077 D2, BR-033, SEC-003
 // @tested tests/integration/fr038-inactive-membership-access.test.js
 
@@ -68,11 +68,13 @@ describe('a Membership that is not active', () => {
     await expectNoAccess(person.id)
   })
 
-  it.each(CASES)('%s: a permission update changes role and domains but not the state or the access', async (tag, data) => {
+  it.each(CASES)('%s: a permission update is refused and writes nothing', async (tag, data) => {
     const { person, membership } = await grant(`U-${tag}`, { ...data, role: 'MEMBER' })
-    await updateUserPermissions({ membershipId: membership.id, role: 'OWNER', domainKeys: ['projects'] }, { resolve: ownerViewer })
+    await expect(updateUserPermissions({ membershipId: membership.id, role: 'OWNER', domainKeys: [] }, { resolve: ownerViewer }))
+      .rejects.toMatchObject({ status: 409, message: 'MEMBERSHIP_NOT_ACTIVE' })
     const stored = await prisma.membership.findUnique({ where: { id: membership.id } })
-    expect(stored).toMatchObject({ role: 'OWNER', status: membership.status, expiresAt: membership.expiresAt, revokedAt: membership.revokedAt, suspendedAt: membership.suspendedAt })
+    expect(stored).toMatchObject({ role: 'MEMBER', domainKeysJson: '["projects"]', status: membership.status, expiresAt: membership.expiresAt })
+    expect(await prisma.auditEvent.count({ where: { entityId: membership.id, action: 'PERMISSIONS_UPDATED' } })).toBe(0)
     await expectNoAccess(person.id)
   })
 })
