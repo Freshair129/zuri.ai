@@ -8,7 +8,8 @@
 //
 // Not used for Projects & Work, whose module menu is already its own mobile
 // navigation (FR-250). Pages that render in-canvas module tabs (FR-170) only get
-// the sidebar destinations those tabs do not carry.
+// the sidebar destinations those tabs do not carry. A redesigned page that draws
+// its own phone tab row folds those destinations into it instead.
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -18,6 +19,7 @@ import { COMMERCE_TABS, INVENTORY_TABS, PROCUREMENT_TABS } from '@/lib/module-ta
 
 const IN_CANVAS_TABS = { commerce: COMMERCE_TABS, inventory: INVENTORY_TABS, procurement: PROCUREMENT_TABS }
 const VISIBLE_TABS = 3
+const OWN_TAB_ROW = new Set(['/commerce/orders'])
 
 export function sectionNavItems(pathname) {
   const domain = domainForPath(pathname)
@@ -37,7 +39,7 @@ export default function MobileSectionNav() {
   useEffect(() => setExpanded(false), [pathname])
 
   const items = sectionNavItems(pathname)
-  if (items.length === 0) return null
+  if (items.length === 0 || OWN_TAB_ROW.has(pathname)) return null
 
   const isActive = (item) => pathname === item.path || (!item.exact && pathname.startsWith(`${item.path}/`))
   const fold = items.length > VISIBLE_TABS + 1

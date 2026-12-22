@@ -8,6 +8,13 @@ import { selfVerificationRefusalMessage } from '@/lib/self-verification-ui'
 import { commerceRefusalMessage } from '@/lib/commerce-refusal-ui'
 import { useScope } from '@/context/ScopeContext'
 import { PAYMENT_KINDS, PAYMENT_METHODS, SALES_ORDER_ACTIONS, SALES_ORDER_ORIGINS } from '@/lib/validation/enums'
+import { KIND_LABEL, METHOD_LABEL, ORIGIN_LABEL, PAY_STATE_LABEL, PAY_STATUS_LABEL, STATUS_LABEL, baht, isOpenOrder as isOpen } from '@/lib/commerce-orders-view'
+import { useIsPhone } from '@/lib/use-is-phone'
+import { useBackLayers } from '@/lib/use-back-layers'
+import OrderList from '@/modules/commerce/components/phone/OrderList'
+import OrderDetail, { PaymentSheet } from '@/modules/commerce/components/phone/OrderDetail'
+import PhoneScreen from '@/modules/commerce/components/phone/PhoneScreen'
+import { Feedback, LoadFailure } from '@/modules/commerce/components/phone/OrderNotices'
 
 // @req FR-166 — the orders console: create a sales order (lines that may name
 //   an inventory SKU, a conversation, a customer), confirm it, complete it
@@ -16,32 +23,29 @@ import { PAYMENT_KINDS, PAYMENT_METHODS, SALES_ORDER_ACTIONS, SALES_ORDER_ORIGIN
 // @req FR-163 — record a payment or refund on an order (PENDING) and verify or
 //   reject it; the order's paid / balance / payment state follow.
 // @req FR-196 — self-verification stays refused unless this payment explicitly opts in.
+// @req FR-299 — below 768px the same state and writes present as cards, a
+//   full-screen order, a payment sheet and a full-screen new-order form; the
+//   desktop tree is the one that was here before.
+//   Back closes the top overlay first.
+// @spec ADR-125 D4, D5, D6
 // @spec ADR-065; SEC-001 — every request names the selected Business as a
 //   selector the server validates against the trusted viewer.
-// @tested tests/e2e/fr166-commerce-orders.spec.js, tests/unit/commerce-routes.test.js
+// @tested tests/e2e/fr166-commerce-orders.spec.js, tests/unit/commerce-routes.test.js, tests/e2e/fr299-mobile-orders.spec.js
 
 async function api(url, method = 'GET', body) {
   const response = await fetch(url, { method, ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) })
   const result = await response.json()
-  if (!response.ok) throw new Error(selfVerificationRefusalMessage(result.error) || commerceRefusalMessage(result.error) || result.issues?.join(' · ') || result.error || 'Request failed')
+  if (!response.ok) throw Object.assign(new Error(selfVerificationRefusalMessage(result.error) || commerceRefusalMessage(result.error) || result.issues?.join(' · ') || result.error || 'Request failed'), { status: response.status })
   return result
 }
 
 const fieldClass = 'w-full rounded-lg border border-[var(--border)] bg-white p-2 text-sm'
-const STATUS_LABEL = { DRAFT: 'ร่าง', CONFIRMED: 'ยืนยันแล้ว', COMPLETED: 'เสร็จสิ้น', CANCELLED: 'ยกเลิก' }
-const ORIGIN_LABEL = { CHAT: 'แชท', WALK_IN: 'หน้าร้าน', ONLINE: 'ออนไลน์' }
-const PAY_STATE_LABEL = { UNPAID: 'ยังไม่ชำระ', PARTIAL: 'ชำระบางส่วน', PAID: 'ชำระครบ', OVERPAID: 'ชำระเกิน', REFUNDED: 'คืนเงินแล้ว' }
-const PAY_STATUS_LABEL = { PENDING: 'รอตรวจ', VERIFIED: 'ตรวจแล้ว', REJECTED: 'ปฏิเสธ' }
-const KIND_LABEL = { PAYMENT: 'ชำระ', REFUND: 'คืนเงิน' }
-const METHOD_LABEL = { TRANSFER: 'โอน', CASH: 'เงินสด', QR: 'QR', CARD: 'บัตร', OTHER: 'อื่น ๆ' }
 // Row buttons, derived from the action registry: which actions an order offers depends only on its status.
-const isOpen = (status) => status === 'DRAFT' || status === 'CONFIRMED'
 const ORDER_ACTION_UI = {
   CONFIRM: { label: 'ยืนยัน', when: (s) => s === 'DRAFT' },
   COMPLETE: { label: 'เสร็จสิ้น', primary: true, when: (s) => s === 'CONFIRMED' },
   CANCEL: { label: 'ยกเลิก', when: isOpen },
 }
-const baht = (n) => new Intl.NumberFormat('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n ?? 0)
 const FILTERS = [['open', 'ที่เปิดอยู่', ''], ['all', 'ทั้งหมด', '&includeClosed=true']]
 
 function Input({ label, ...props }) {
@@ -73,6 +77,13 @@ export default function CommerceOrdersPage() {
   const bind = (state, set) => (name) => ({ name, value: state[name] ?? '', onChange: (e) => set((f) => ({ ...f, [name]: e.target.value })) })
   const bindForm = bind(form, setForm)
   const bindPay = bind(pay, setPay)
+  // Phone presentation only: which overlay is open, and what a failure was about.
+  const isPhone = useIsPhone()
+  const [composing, setComposing] = useState(false)
+  const [sheet, setSheet] = useState(null) // 'pay' | 'close' | 'more'
+  const [errorStatus, setErrorStatus] = useState(null)
+  const [errorTitle, setErrorTitle] = useState('')
+  const [payFor, setPayFor] = useState(null)
 
   const refresh = useCallback(async () => {
     if (!businessId) { setData(null); return }
@@ -86,21 +97,31 @@ export default function CommerceOrdersPage() {
     setData(orders); setProducts(Array.isArray(skus) ? skus : []); setConversations(inbox.conversations ?? [])
   }, [businessId, filter])
 
-  useEffect(() => { refresh().catch((err) => setError(err.message)) }, [refresh])
+  const loadFailed = useCallback((err) => {
+    setError(err.message); setErrorStatus(err.status ?? null); setErrorTitle('โหลดข้อมูลล่าสุดไม่สำเร็จ')
+  }, [])
+  useEffect(() => { refresh().catch(loadFailed) }, [refresh, loadFailed])
 
   useEffect(() => {
     setOpenId(null)
     setPaymentSelfAttestations({})
+    setComposing(false)
+    setSheet(null)
   }, [businessId])
 
   useEffect(() => { setPaymentSelfAttestations({}) }, [openId])
 
-  async function run(fn) {
-    if (!businessId || busy) return
+  // Answers whether the write itself succeeded, so a phone overlay closes only then.
+  async function run(fn, failureTitle = 'บันทึกไม่สำเร็จ') {
+    if (!businessId || busy) return false
+    let written = false
     setBusy(true); setError(''); setMessage('')
-    try { setMessage(await fn()); await refresh() }
-    catch (err) { setError(err.message) }
-    finally { setBusy(false) }
+    try { setMessage(await fn()); written = true; await refresh() }
+    catch (err) {
+      setError(err.message); setErrorStatus(err.status ?? null)
+      setErrorTitle(written ? 'โหลดข้อมูลล่าสุดไม่สำเร็จ' : failureTitle)
+    } finally { setBusy(false) }
+    return written
   }
 
   const setLine = (i, name, value) => setLines((ls) => ls.map((l, idx) => (idx === i ? { ...l, [name]: value } : l)))
@@ -130,12 +151,12 @@ export default function CommerceOrdersPage() {
     })
     setLines([emptyLine()]); setForm((f) => ({ ...f, discount: '', notes: '' }))
     return `สร้างออเดอร์ ${order.code} ยอดรวม ${baht(order.total)} บาท`
-  })
+  }, 'สร้างออเดอร์ไม่สำเร็จ')
 
   const act = (order, action) => run(async () => {
     const result = await api(`/api/commerce/orders/${order.id}`, 'PATCH', { action, version: order.version, ...(action === 'COMPLETE' ? { issueStock } : {}) })
     return `${result.code}: ${STATUS_LABEL[result.status]}`
-  })
+  }, 'เปลี่ยนสถานะออเดอร์ไม่สำเร็จ')
 
   const record = (order) => run(async () => {
     const result = await api(`/api/commerce/orders/${order.id}/payments`, 'POST', {
@@ -143,7 +164,7 @@ export default function CommerceOrdersPage() {
     })
     setPay((p) => ({ ...p, amount: '', bankReference: '', note: '' }))
     return `บันทึก ${result.code} (${KIND_LABEL[result.kind]} ${baht(result.amount)} บาท) รอตรวจสอบ`
-  })
+  }, 'บันทึกการชำระไม่สำเร็จ')
 
   const verify = (payment, action) => run(async () => {
     const selfVerifyAttested = action === 'VERIFY' && isPaymentSelfAttested(payment)
@@ -157,7 +178,7 @@ export default function CommerceOrdersPage() {
       return next
     })
     return `${result.payment.code}: ${PAY_STATUS_LABEL[result.payment.status]} · ออเดอร์ ${result.order.code} ${PAY_STATE_LABEL[result.order.paymentState]}`
-  })
+  }, 'ตรวจการชำระไม่สำเร็จ')
 
   const columns = [
     { key: 'code', label: 'รหัส', render: (o) => <button type="button" className="font-mono text-xs underline" onClick={() => selectOrder(o.id)}>{o.code}</button> },
@@ -175,6 +196,113 @@ export default function CommerceOrdersPage() {
   ]
 
   const open = data?.orders.find((o) => o.id === openId)
+
+  const canCreate = lines.some((l) => (l.productId || l.description) && l.unitPrice !== '')
+  // The phone overlays, bottom to top. The on-screen close controls and Back share these.
+  const clearFeedback = () => { setError(''); setMessage('') }
+  const closeCompose = () => { clearFeedback(); setComposing(false) }
+  const closeOrder = () => { clearFeedback(); setSheet(null); setOpenId(null) }
+  const closeSheet = () => setSheet(null)
+  useBackLayers(!isPhone ? [] : [
+    ...(composing ? [closeCompose] : []),
+    ...(open ? [closeOrder] : []),
+    ...(open && sheet ? [closeSheet] : []),
+  ])
+
+  const orderFields = (
+    <fieldset disabled={busy} className="grid gap-3 md:grid-cols-3">
+      <Select label="ที่มา" options={SALES_ORDER_ORIGINS.map((o) => [o, ORIGIN_LABEL[o]])} {...bindForm('origin')} />
+      <div className="md:col-span-2"><Select label="บทสนทนา" options={[['', '— ไม่ผูกบทสนทนา —'], ...conversations.map((c) => [c.id, `${c.customer?.displayName ?? c.id} · ${c.channel}`])]} {...bindForm('conversationId')} /></div>
+      {lines.map((line, i) => <div key={i} className="grid gap-2 md:col-span-3 md:grid-cols-5">
+        <label className="grid gap-1 text-xs font-semibold">สินค้า (SKU)<select className={fieldClass} aria-label={`สินค้า ${i + 1}`} value={line.productId} onChange={(e) => setLine(i, 'productId', e.target.value)}><option value="">— ระบุเอง —</option>{products.map((p) => <option key={p.id} value={p.id}>{p.code}{p.name ? ` · ${p.name}` : ''}</option>)}</select></label>
+        <label className="grid gap-1 text-xs font-semibold">รายการ<input className={fieldClass} aria-label={`รายการ ${i + 1}`} value={line.description} onChange={(e) => setLine(i, 'description', e.target.value)} /></label>
+        <label className="grid gap-1 text-xs font-semibold">จำนวน<input className={fieldClass} aria-label={`จำนวน ${i + 1}`} type="number" min="1" value={line.qty} onChange={(e) => setLine(i, 'qty', e.target.value)} /></label>
+        <label className="grid gap-1 text-xs font-semibold">ราคา/หน่วย<input className={fieldClass} aria-label={`ราคา ${i + 1}`} type="number" min="0" step="0.01" value={line.unitPrice} onChange={(e) => setLine(i, 'unitPrice', e.target.value)} /></label>
+        <label className="grid gap-1 text-xs font-semibold">ส่วนลด<input className={fieldClass} aria-label={`ส่วนลด ${i + 1}`} type="number" min="0" step="0.01" value={line.discount} onChange={(e) => setLine(i, 'discount', e.target.value)} /></label>
+      </div>)}
+      <div className="md:col-span-3"><button type="button" className="btn" onClick={() => setLines((ls) => [...ls, emptyLine()])}>+ เพิ่มรายการ</button></div>
+      <Input label="ส่วนลดทั้งออเดอร์" type="number" min="0" step="0.01" {...bindForm('discount')} />
+      <div className="md:col-span-2"><Input label="หมายเหตุ" {...bindForm('notes')} /></div>
+    </fieldset>
+  )
+
+  if (isPhone) {
+    const reload = () => { setError(''); setErrorStatus(null); refresh().catch(loadFailed) }
+    const notices = <Feedback error={data ? error : ''} errorTitle={errorTitle} message={message} onReload={reload} />
+    const openSheet = (name) => { if (name) clearFeedback(); setSheet(name) }
+    const openPayment = (order) => {
+      // Typed values survive closing the sheet, but never move to another order.
+      const full = order.balanceDue > 0 ? String(order.balanceDue) : ''
+      setPay((p) => (payFor === order.id && p.amount
+        ? p
+        : { ...p, kind: 'PAYMENT', bankReference: payFor === order.id ? p.bankReference : '', note: '', amount: full }))
+      setPayFor(order.id)
+      openSheet('pay')
+    }
+    const openOrder = (order) => { clearFeedback(); setSheet(null); setOpenId(order.id) }
+    const actAndClose = async (order, action) => {
+      if (!(await act(order, action))) return
+      setSheet(null)
+      // A finished order leaves the screen, so a later filter change cannot reopen it.
+      if (action === 'COMPLETE' || action === 'CANCEL') setOpenId(null)
+    }
+    const onStep = (order, key) => {
+      if (key === 'CONFIRM') { act(order, 'CONFIRM'); return }
+      openOrder(order)
+      if (key === 'PAY') openPayment(order)
+      if (key === 'COMPLETE') setSheet('close')
+    }
+    return <div>
+      <OrderList
+        data={data}
+        hasBusiness={Boolean(business)}
+        includeClosed={filter === 'all'}
+        busy={busy}
+        notices={open || composing ? null : <>{error && !data && <LoadFailure status={errorStatus} onRetry={reload} />}{notices}</>}
+        onToggleClosed={() => setFilter((value) => (value === 'all' ? 'open' : 'all'))}
+        onReload={reload}
+        onOpen={openOrder}
+        onStep={onStep}
+        onNew={() => { clearFeedback(); setComposing(true) }}
+      />
+      {open && <OrderDetail
+        order={open}
+        busy={busy}
+        notices={sheet === 'pay' ? null : notices}
+        sheet={sheet}
+        setSheet={openSheet}
+        issueStock={issueStock}
+        setIssueStock={setIssueStock}
+        onClose={closeOrder}
+        onAct={actAndClose}
+        onPay={openPayment}
+        isAttested={isPaymentSelfAttested}
+        onAttest={setPaymentSelfAttested}
+        onVerify={verify}
+      />}
+      {open && sheet === 'pay' && <PaymentSheet
+        order={open}
+        pay={pay}
+        setPay={setPay}
+        busy={busy}
+        notices={notices}
+        onRecord={async (order) => { if (await record(order)) setSheet(null) }}
+        onClose={closeSheet}
+      />}
+      {composing && <PhoneScreen
+        title="ออเดอร์ใหม่"
+        closeLabel="ปิด"
+        onClose={closeCompose}
+        bar={<div className="w-full">
+          {!canCreate && <p className="mb-1.5 text-[12px] text-muted">ใส่รายการและราคาต่อหน่วยก่อนสร้างออเดอร์</p>}
+          <button type="button" className="btn btn-primary h-[48px] w-full" onClick={async () => { if (await create()) setComposing(false) }} disabled={busy || !canCreate}>สร้างออเดอร์</button>
+        </div>}
+      >
+        {notices}
+        <div className="[&_input]:h-[48px] [&_input]:text-[16px] [&_select]:h-[48px] [&_select]:text-[16px]">{orderFields}</div>
+      </PhoneScreen>}
+    </div>
+  }
 
   return <div>
     <ModuleTabs tabs={COMMERCE_TABS} />
@@ -243,21 +371,8 @@ export default function CommerceOrdersPage() {
 
     {business && <Card>
       <SectionTitle caption="ORD-YYYYMMDD-NNN ออกให้อัตโนมัติ · ผูกบทสนทนาแล้วที่มาเป็น 'แชท' และลูกค้าตามมา · ราคาต่อหน่วยระบุเองเสมอ">ออเดอร์ใหม่</SectionTitle>
-      <fieldset disabled={busy} className="grid gap-3 md:grid-cols-3">
-        <Select label="ที่มา" options={SALES_ORDER_ORIGINS.map((o) => [o, ORIGIN_LABEL[o]])} {...bindForm('origin')} />
-        <div className="md:col-span-2"><Select label="บทสนทนา" options={[['', '— ไม่ผูกบทสนทนา —'], ...conversations.map((c) => [c.id, `${c.customer?.displayName ?? c.id} · ${c.channel}`])]} {...bindForm('conversationId')} /></div>
-        {lines.map((line, i) => <div key={i} className="grid gap-2 md:col-span-3 md:grid-cols-5">
-          <label className="grid gap-1 text-xs font-semibold">สินค้า (SKU)<select className={fieldClass} aria-label={`สินค้า ${i + 1}`} value={line.productId} onChange={(e) => setLine(i, 'productId', e.target.value)}><option value="">— ระบุเอง —</option>{products.map((p) => <option key={p.id} value={p.id}>{p.code}{p.name ? ` · ${p.name}` : ''}</option>)}</select></label>
-          <label className="grid gap-1 text-xs font-semibold">รายการ<input className={fieldClass} aria-label={`รายการ ${i + 1}`} value={line.description} onChange={(e) => setLine(i, 'description', e.target.value)} /></label>
-          <label className="grid gap-1 text-xs font-semibold">จำนวน<input className={fieldClass} aria-label={`จำนวน ${i + 1}`} type="number" min="1" value={line.qty} onChange={(e) => setLine(i, 'qty', e.target.value)} /></label>
-          <label className="grid gap-1 text-xs font-semibold">ราคา/หน่วย<input className={fieldClass} aria-label={`ราคา ${i + 1}`} type="number" min="0" step="0.01" value={line.unitPrice} onChange={(e) => setLine(i, 'unitPrice', e.target.value)} /></label>
-          <label className="grid gap-1 text-xs font-semibold">ส่วนลด<input className={fieldClass} aria-label={`ส่วนลด ${i + 1}`} type="number" min="0" step="0.01" value={line.discount} onChange={(e) => setLine(i, 'discount', e.target.value)} /></label>
-        </div>)}
-        <div className="md:col-span-3"><button type="button" className="btn" onClick={() => setLines((ls) => [...ls, emptyLine()])}>+ เพิ่มรายการ</button></div>
-        <Input label="ส่วนลดทั้งออเดอร์" type="number" min="0" step="0.01" {...bindForm('discount')} />
-        <div className="md:col-span-2"><Input label="หมายเหตุ" {...bindForm('notes')} /></div>
-      </fieldset>
-      <div className="mt-3"><button type="button" className="btn btn-primary" onClick={create} disabled={busy || !lines.some((l) => (l.productId || l.description) && l.unitPrice !== '')}>สร้างออเดอร์</button></div>
+      {orderFields}
+      <div className="mt-3"><button type="button" className="btn btn-primary" onClick={create} disabled={busy || !canCreate}>สร้างออเดอร์</button></div>
     </Card>}
   </div>
 }
