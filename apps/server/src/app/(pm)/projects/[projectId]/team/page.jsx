@@ -7,9 +7,17 @@ import { useState } from 'react'
 import { useParams } from 'next/navigation'
 import { UserMinus, UserPlus } from 'lucide-react'
 import { Card, EmptyState, ErrorState, PageHeader, SectionTitle, StatusPill } from '@/components/ui'
+import { inactiveState } from '@/modules/identity/member-list-view'
 import { api, LoadingCard, useFetch } from '@/modules/project-manager/components/useApi'
 
 function MemberRow({ member, canManage, onRoleChange, onRemove }) {
+  // @req FR-038 — a row that gives no access says so instead of showing a role.
+  const inactive = inactiveState(member)
+  const removeButton = (
+    <button type="button" className="btn px-2 py-1 text-[11px]" onClick={() => onRemove(member.id)} aria-label={`นำ ${member.person.displayName} ออก`}>
+      <UserMinus size={14} aria-hidden />
+    </button>
+  )
   return (
     <div className="flex items-center gap-3 border-t border-[var(--border)] py-3 first:border-t-0">
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--brand-tint)] text-xs font-bold text-[var(--brand-dark)]" aria-hidden>
@@ -20,10 +28,16 @@ function MemberRow({ member, canManage, onRoleChange, onRemove }) {
         <p className="truncate text-[10px] text-muted">{member.person.code}{member.person.email ? ` · ${member.person.email}` : ''}</p>
       </div>
       <span className="hidden text-[11px] text-muted sm:block">งานที่กำลังทำ {member.activeWorkItems} รายการ</span>
-      {canManage && member.mutable ? (
+      {inactive ? (
+        <>
+          <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[11px] text-muted">{inactive.label}</span>
+          {/* Removing revokes the grant; a revoked one has nothing left to revoke. */}
+          {canManage && member.mutable && member.accessState !== 'REVOKED' && removeButton}
+        </>
+      ) : canManage && member.mutable ? (
         <>
           <select
-            className="input w-auto py-1 text-[11px]"
+            className="input !w-auto shrink-0 py-1 text-[11px]"
             value={member.role}
             aria-label={`บทบาทของ ${member.person.displayName}`}
             onChange={(event) => onRoleChange(member.id, event.target.value)}
@@ -31,9 +45,7 @@ function MemberRow({ member, canManage, onRoleChange, onRemove }) {
             <option value="OWNER">เจ้าของ</option>
             <option value="MEMBER">สมาชิก</option>
           </select>
-          <button type="button" className="btn px-2 py-1 text-[11px]" onClick={() => onRemove(member.id)} aria-label={`นำ ${member.person.displayName} ออก`}>
-            <UserMinus size={14} aria-hidden />
-          </button>
+          {removeButton}
         </>
       ) : (
         <StatusPill status={member.role} />

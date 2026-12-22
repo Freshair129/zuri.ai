@@ -25,6 +25,13 @@ describe('demo walkthrough findings', () => {
     expect(countBusinessMembers(null, { businessId: 'b1', viewerId: 'owner' })).toBeUndefined()
   })
 
+  it('does not count a member whose Membership gives no access', () => {
+    const row = (personId, accessState) => ({ businessId: 'b1', personId, accessState })
+    const rows = [row('owner', 'ACTIVE'), row('gone', 'REVOKED'), row('paused', 'SUSPENDED'), row('late', 'EXPIRED'), row('asked', 'PENDING')]
+    expect(countBusinessMembers(rows, { businessId: 'b1', viewerId: 'owner' })).toBe(1)
+    expect(countBusinessMembers([...rows, row('mate', 'ACTIVE')], { businessId: 'b1', viewerId: 'owner' })).toBe(2)
+  })
+
   it('shows a notice to non-operators on the installation-wide pages', () => {
     for (const page of ['audit', 'backup']) {
       expect(src(`src/app/(pm)/${page}/page.jsx`)).toContain('viewer.data?.isOperator === false')

@@ -19,6 +19,7 @@ const STATES = [
   ['E', 'สิทธิ์หมดอายุ', 'MEMBER', { status: 'ACTIVE', expiresAt: new Date(Date.now() - 86_400_000) }],
 ]
 let active
+let project
 const people = {}
 
 const shot = (page, name) => page.screenshot({
@@ -41,13 +42,15 @@ test.beforeAll(async () => {
     people[tag] = await person(tag, `คุณ${label} ${suffix}`)
     await grant(people[tag].id, { role, ...data })
   }
+  const workspace = await prisma.workspace.create({ data: { code: `E2E-SW-${suffix}`, name: 'Status', scopeType: 'BUSINESS', tenantId: tenant.id, businessId: business.id } })
+  project = await prisma.project.create({ data: { code: `E2E-SP-${suffix}`, name: `โปรเจกต์สถานะ ${suffix}`, workspaceId: workspace.id, businessId: business.id } })
 })
 test.afterAll(async () => { await prisma.$disconnect() })
 
-async function openUsers(page, width) {
+async function openUsers(page, width, businessName = 'Business 01') {
   await page.setViewportSize({ width, height: 812 })
   await loginAsOwner(page)
-  await page.getByRole('button', { name: 'Open Business Business 01', exact: true }).click()
+  await page.getByRole('button', { name: `Open Business ${businessName}`, exact: true }).click()
   await expect(page).toHaveURL(/\/overview$/)
   await page.goto('/platform/users')
 }
@@ -110,4 +113,24 @@ test('phone rows, chips and sheet keep inactive rows apart from current access',
   for (const control of await sheet.getByRole('radio').all()) await expect(control).toBeDisabled()
   await expect(sheet.getByRole('button', { name: 'บันทึกสิทธิ์' })).toHaveCount(0)
   await shot(page, 'member-status-375-sheet')
+})
+
+test('the project Team tab labels rows that give no access', async ({ page }) => {
+  await openUsers(page, 1280, `ร้านสถานะ ${suffix}`)
+  await page.goto(`/projects/${project.id}/team`)
+  for (const [tag, label] of STATES) {
+    await expect(page.getByText(label, { exact: true })).toBeVisible()
+    await expect(page.getByRole('combobox', { name: `บทบาทของ ${people[tag].displayName}` })).toHaveCount(0)
+    // A revoked grant has nothing left to revoke; the others can still be removed.
+    await expect(page.getByRole('button', { name: `นำ ${people[tag].displayName} ออก` })).toHaveCount(tag === 'R' ? 0 : 1)
+  }
+  await expect(page.getByRole('combobox', { name: `บทบาทของ ${active.displayName}` })).toBeVisible()
+  // The role picker must not squeeze the name out of an editable row.
+  const nameWidth = async () => (await page.getByText(active.displayName, { exact: true }).boundingBox())?.width || 0
+  expect(await nameWidth()).toBeGreaterThan(80)
+  await shot(page, 'member-status-team')
+  await page.setViewportSize({ width: 375, height: 812 })
+  expect(await nameWidth()).toBeGreaterThan(80)
+  await expect(page.getByText('ถูกถอนสิทธิ์', { exact: true })).toBeVisible()
+  await shot(page, 'member-status-team-375')
 })
