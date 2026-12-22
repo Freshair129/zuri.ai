@@ -62,7 +62,14 @@ export function appendMovement(sql, scope, input, { now }) {
     lot = repo.lotByCode(sql, product.id, data.lotCode)
     if (lot?.status === 'CLOSED' && data.kind === 'RECEIPT') throw failure(409, 'PRODUCT_LOT_CLOSED')
     if (!lot && data.kind !== 'RECEIPT') throw failure(422, 'PRODUCT_LOT_NOT_FOUND')
-    lot ??= repo.createLot(sql, { code: data.lotCode, tenantId: business.tenantId, businessId: business.id, productId: product.id, now })
+    // @req FR-155 — a receipt's expiry: stored on a new lot, filled on an undated one, refused when it names another UTC day.
+    const expiresAt = data.expiresAt ? iso(data.expiresAt) : null
+    if (lot && expiresAt) {
+      if (!lot.expiresAt) setLotExpiryIfUnset(sql, scope, { businessId: business.id, lotId: lot.id, expiresAt, expectedVersion: Number(lot.version) }, { now, requestId: data.requestId })
+      else if (lot.expiresAt.slice(0, 10) !== expiresAt.slice(0, 10)) throw failure(409, 'PRODUCT_LOT_EXPIRY_CONFLICT')
+    }
+    const fresh = { code: data.lotCode, tenantId: business.tenantId, businessId: business.id, productId: product.id, now }
+    lot ??= expiresAt ? repo.insertLot(sql, { ...fresh, expiresAt }) : repo.createLot(sql, fresh)
   }
   const occurredAt = data.occurredAt ?? now
   const occurredDate = new Date(occurredAt)
@@ -126,7 +133,7 @@ export function appendMovement(sql, scope, input, { now }) {
   recordAudit(sql, {
     entityType: STOCK_MOVEMENT_ENTITY, entityId: rows[0].id, action: `STOCK_${data.kind}_RECORDED`, actorId: scope.actorId,
     tenantId: business.tenantId, businessId: business.id, requestId: data.requestId, now,
-    payload: { businessId: business.id, productId: product.id, code: product.code, kind: data.kind, quantity: delta, lotId: lot?.id ?? null, allocations: allocations.length ? allocations : undefined, serials: data.serialNos?.length ?? 0, onHandBefore: before, onHandAfter: after, reference: data.reference ?? null, sourceLocationId: base.sourceLocationId, targetLocationId: base.targetLocationId, costSatang: base.costSatang, customerId: base.customerId, salesOrderId: base.salesOrderId, workOrderId: base.workOrderId, ...(unitConversion ? { unitConversion } : {}) },
+    payload: { businessId: business.id, productId: product.id, code: product.code, kind: data.kind, quantity: delta, lotId: lot?.id ?? null, allocations: allocations.length ? allocations : undefined, serials: data.serialNos?.length ?? 0, onHandBefore: before, onHandAfter: after, reference: data.reference ?? null, sourceLocationId: base.sourceLocationId, targetLocationId: base.targetLocationId, costSatang: base.costSatang, customerId: base.customerId, salesOrderId: base.salesOrderId, workOrderId: base.workOrderId, ...(unitConversion ? { unitConversion } : {}), ...(data.expiresAt ? { expiresAt: iso(data.expiresAt) } : {}) },
   })
   if (repo.advanceFence(sql, { tenantId: business.tenantId, businessId: business.id }) !== 1) throw failure(409, 'INVENTORY_LEDGER_FENCE_EXHAUSTED')
   return { productId: product.id, kind: data.kind, quantity: delta, onHandBefore: before, onHandAfter: after, lotId: lot?.id ?? null, allocations, movements: rows, costSatang: base.costSatang, unitConversion }

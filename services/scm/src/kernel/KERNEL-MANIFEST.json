@@ -52,8 +52,8 @@
     {
       "source": "apps/server/src/modules/inventory/domain/inventory.js",
       "kernel": "src/kernel/inventory/inventory.js",
-      "sourceSha256": "bc7a2bf3a0e57af77018758e6e5ccfd5d3d0561be321755c158038c05652845a",
-      "kernelSha256": "53c83419126bf5389b22e4b7ca2bb661dd00f49f60df23830eed1a044f32ca58"
+      "sourceSha256": "16d991bc0b32bd72c6212dcfada229be9fe4bb665071aef3806c4188a7384901",
+      "kernelSha256": "f6c7979c232cc2339b1c8a0cea2f69be43a9bb0265b681f3518c31798b999b6d"
     },
     {
       "source": "apps/server/src/modules/inventory/domain/inventory-costing.js",
