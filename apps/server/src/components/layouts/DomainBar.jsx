@@ -50,7 +50,7 @@ export default function DomainBar() {
   return (
     <nav
       aria-label="Domains"
-      className="flex h-14 shrink-0 items-center gap-1 overflow-x-auto border-b border-black/25 px-3 text-white"
+      className="flex h-14 shrink-0 items-center gap-1 overflow-x-auto border-b border-black/25 px-3 text-white max-md:hidden"
       style={{ background: '#2b3646' }}
     >
       {/* @req FR-167 — a group stands in the bar for its children (ADR-069 D1).

@@ -19,7 +19,8 @@ import {
 // @spec SDD-018, ADR-011, SITEMAP-V2-DOMAIN-NAV §3
 // @tested tests/unit/sidebar-visible-subdomains.test.js
 // Tier 3 (SITEMAP-V2): the active domain's labelled sub-domains. Desktop keeps this
-// in-flow menu open; the compact icon-only form is reserved for mobile.
+// in-flow menu open; below 768px there is no rail and these destinations are
+// presented by MobileSectionNav and the menu sheet (FR-299, ADR-125 D1).
 // @req FR-167 — for a domain that belongs to a group this lists the WHOLE group
 // (ADR-069 D1): each sibling's label as a section header over its own pages, so
 // a child reached from the bar can reach the other three. The section header is
@@ -40,15 +41,15 @@ export default function Sidebar() {
 
   return (
     <aside
-      className="nav-glass relative z-30 flex w-64 shrink-0 flex-col overflow-hidden border-r border-white/10 shadow-2xl max-md:w-16"
+      className="nav-glass relative z-30 flex w-64 shrink-0 flex-col overflow-hidden border-r border-white/10 shadow-2xl max-md:hidden"
     >
       <>
         {/* Header: domain context (icon + label + "menu") */}
-        <div className="flex h-14 shrink-0 items-center gap-3 border-b border-white/10 px-5 max-md:px-3">
+        <div className="flex h-14 shrink-0 items-center gap-3 border-b border-white/10 px-5">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/5 font-bold text-[var(--brand)] shadow-inner">
             <domain.icon className="h-5 w-5" aria-hidden />
           </span>
-          <span className="min-w-0 max-md:pointer-events-none max-md:opacity-0">
+          <span className="min-w-0">
             <span className="block whitespace-nowrap text-base font-bold tracking-tight text-white">{domain.label}</span>
             <span className="mt-0.5 block text-[10px] leading-none text-white/70">menu</span>
           </span>
@@ -67,7 +68,7 @@ export default function Sidebar() {
             return (
               <Fragment key={item.label}>
                 {startsGroup && (
-                  <p className="px-3 pb-1 pt-4 text-[9px] font-bold uppercase tracking-[0.14em] text-white/40 max-md:hidden">
+                  <p className="px-3 pb-1 pt-4 text-[9px] font-bold uppercase tracking-[0.14em] text-white/40">
                     {item.group}
                   </p>
                 )}
@@ -79,10 +80,10 @@ export default function Sidebar() {
                   aria-label={item.label}
                   aria-disabled="true"
                   title={`${item.label} — Reserved, not available yet`}
-                  className="group relative flex cursor-default items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-white/25 max-md:justify-center"
+                  className="group relative flex cursor-default items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-white/25"
                 >
                   <Icon className="h-5 w-5 shrink-0" aria-hidden />
-                  <span className="truncate font-bold max-md:pointer-events-none max-md:opacity-0">
+                  <span className="truncate font-bold">
                     {item.label}
                   </span>
                 </span>
@@ -92,14 +93,14 @@ export default function Sidebar() {
                 aria-label={item.label}
                 title={item.label}
                 aria-current={active ? 'page' : undefined}
-                className={`group relative flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all duration-300 max-md:justify-center ${
+                className={`group relative flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all duration-300 ${
                   active
                     ? 'bg-[var(--brand)] text-[#1A1710] shadow-[0_0_15px_var(--brand-glow)]'
                     : 'text-white/60 hover:bg-white/5 hover:text-white'
                 }`}
               >
                 <Icon className={`h-5 w-5 shrink-0 transition-transform ${active ? 'scale-110' : 'group-hover:scale-110'}`} aria-hidden />
-                <span className="truncate font-bold max-md:pointer-events-none max-md:opacity-0">
+                <span className="truncate font-bold">
                   {item.label}
                 </span>
               </Link>
@@ -170,7 +171,7 @@ function ProjectManagerSidebar({ pathname, scope, domain }) {
         <button
           ref={mobileTriggerRef}
           type="button"
-          className="hidden shrink-0 rounded-lg p-2 text-white/70 hover:bg-white/10 hover:text-white max-md:block"
+          className="hidden shrink-0 rounded-lg p-2 text-white/70 hover:bg-white/10 hover:text-white max-md:grid max-md:h-[44px] max-md:w-[44px] max-md:place-items-center"
           aria-expanded={mobileOpen}
           aria-controls={`${panelPrefix}-modules`}
           aria-label="สลับเมนูโปรเจกต์และงาน"

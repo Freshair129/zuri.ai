@@ -265,3 +265,21 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* @req FR-299 — below 768px only: primary buttons are dark ink on amber
+   (about 6.5:1 instead of 2.8:1) and shared controls are at least 44px tall.
+   The ink is the #1A1710 the amber navigation states already use. */
+/* @spec ADR-125 D5 */
+@media (max-width: 767px) {
+  .btn { min-height: 44px; }
+  .btn-primary,
+  .btn-primary:hover:not(:disabled),
+  .btn-primary:active:not(:disabled),
+  [class*='bg-[var(--brand)]'].text-white,
+  .bg-brand.text-white,
+  .bg-brand-amber.text-white { color: #1A1710; }
+  main :is(button, a):is([class*='bg-[var(--brand)]'], .bg-brand, .bg-brand-amber),
+  main nav[aria-label='Views'] > a,
+  main :is(input:not([type='checkbox'], [type='radio']), select) { min-height: 44px; }
+  main nav[aria-label='Views'] > a { display: flex; align-items: center; }
+}
