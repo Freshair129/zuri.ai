@@ -20,11 +20,14 @@ export default function ProjectLayout({ children }) {
 
   return (
     <div>
-      <ProjectTabs
-        projectId={projectId}
-        activeModule={activeModule}
-        authorizedProject={authorizedProject}
-      />
+      {/* @req FR-299 — the board and work list draw their own phone header. */}
+      <div className={/\/(board|all-work)$/.test(pathname) ? 'max-md:hidden' : undefined}>
+        <ProjectTabs
+          projectId={projectId}
+          activeModule={activeModule}
+          authorizedProject={authorizedProject}
+        />
+      </div>
       {children}
     </div>
   )

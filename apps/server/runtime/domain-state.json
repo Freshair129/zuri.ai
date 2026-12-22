@@ -79,6 +79,7 @@
         "summary": "FR-085 is partial",
         "evidence": [
           "apps/server/src/modules/agent/line-project-work-tools.js",
+          "apps/server/tests/e2e/fr299-mobile-work.spec.js",
           "apps/server/tests/e2e/pipeline-release-holds.spec.js",
           "apps/server/tests/integration/conversation-runtime-work-tool-port.test.js",
           "apps/server/tests/integration/fr072-work-service-authorization.test.js",
@@ -94,12 +95,11 @@
           "apps/server/tests/unit/authorization-seam-routes.test.js",
           "apps/server/tests/unit/context-composer.test.js",
           "apps/server/tests/unit/conversation-analysis-contract.test.js",
-          "apps/server/tests/unit/global-view-drilldown.test.js",
           "apps/server/tests/unit/plan-schema.test.js",
           "apps/server/tests/unit/status-select-release-batch.test.js",
+          "apps/server/tests/unit/work-board-phone.test.js",
           "apps/server/tests/unit/work-list-business-scope.test.js",
-          "apps/server/tests/unit/work-release-policy.test.js",
-          "apps/server/tests/unit/work-surface-scope-inventory.test.js"
+          "apps/server/tests/unit/work-release-policy.test.js"
         ]
       },
       {
@@ -347,7 +347,11 @@
           "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
           "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-work.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
+          "apps/server/tests/e2e/pipeline-release-holds.spec.js",
+          "apps/server/tests/e2e/smoke.spec.js",
+          "apps/server/tests/integration/work-release-gates.test.js",
           "apps/server/tests/unit/back-layers.test.js",
           "apps/server/tests/unit/commerce-new-order.test.js",
           "apps/server/tests/unit/commerce-orders-phone.test.js",
@@ -356,8 +360,13 @@
           "apps/server/tests/unit/inventory-routes.test.js",
           "apps/server/tests/unit/mobile-nav.test.js",
           "apps/server/tests/unit/mobile-shell-render.test.js",
+          "apps/server/tests/unit/project-execution-backpath.test.js",
+          "apps/server/tests/unit/project-roadmap-ui.test.js",
+          "apps/server/tests/unit/project-work-route.test.js",
+          "apps/server/tests/unit/route-reachability.test.js",
           "apps/server/tests/unit/scm-console-routes.test.js",
-          "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
+          "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+          "apps/server/tests/unit/work-board-phone.test.js"
         ]
       },
       {
@@ -694,7 +703,11 @@
           "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
           "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-work.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
+          "apps/server/tests/e2e/pipeline-release-holds.spec.js",
+          "apps/server/tests/e2e/smoke.spec.js",
+          "apps/server/tests/integration/work-release-gates.test.js",
           "apps/server/tests/unit/back-layers.test.js",
           "apps/server/tests/unit/commerce-new-order.test.js",
           "apps/server/tests/unit/commerce-orders-phone.test.js",
@@ -703,8 +716,13 @@
           "apps/server/tests/unit/inventory-routes.test.js",
           "apps/server/tests/unit/mobile-nav.test.js",
           "apps/server/tests/unit/mobile-shell-render.test.js",
+          "apps/server/tests/unit/project-execution-backpath.test.js",
+          "apps/server/tests/unit/project-roadmap-ui.test.js",
+          "apps/server/tests/unit/project-work-route.test.js",
+          "apps/server/tests/unit/route-reachability.test.js",
           "apps/server/tests/unit/scm-console-routes.test.js",
-          "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
+          "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+          "apps/server/tests/unit/work-board-phone.test.js"
         ]
       },
       {
@@ -1235,8 +1253,11 @@
           "apps/server/src/modules/project-manager/components/StatusSelect.jsx",
           "apps/server/src/modules/project-manager/components/WorkReleaseNotice.jsx",
           "apps/server/src/modules/project-manager/components/WorkpackageModal.jsx",
+          "apps/server/src/modules/project-manager/components/phone/MoveStatusSheet.jsx",
+          "apps/server/src/modules/project-manager/components/phone/PhoneBoard.jsx",
           "apps/server/src/modules/project-manager/views/KanbanBoard.jsx",
           "apps/server/src/modules/project-manager/views/universal/AllWorkView.jsx",
+          "apps/server/tests/e2e/fr299-mobile-work.spec.js",
           "apps/server/tests/e2e/pipeline-release-holds.spec.js",
           "apps/server/tests/integration/conversation-runtime-work-tool-port.test.js",
           "apps/server/tests/integration/fr072-work-service-authorization.test.js",
@@ -1252,12 +1273,11 @@
           "apps/server/tests/unit/authorization-seam-routes.test.js",
           "apps/server/tests/unit/context-composer.test.js",
           "apps/server/tests/unit/conversation-analysis-contract.test.js",
-          "apps/server/tests/unit/global-view-drilldown.test.js",
           "apps/server/tests/unit/plan-schema.test.js",
           "apps/server/tests/unit/status-select-release-batch.test.js",
+          "apps/server/tests/unit/work-board-phone.test.js",
           "apps/server/tests/unit/work-list-business-scope.test.js",
-          "apps/server/tests/unit/work-release-policy.test.js",
-          "apps/server/tests/unit/work-surface-scope-inventory.test.js"
+          "apps/server/tests/unit/work-release-policy.test.js"
         ]
       },
       {
@@ -1733,17 +1753,31 @@
         "check": "requirements",
         "summary": "FR-299 is partial",
         "evidence": [
+          "apps/server/src/app/(pm)/projects/[projectId]/all-work/page.jsx",
+          "apps/server/src/app/(pm)/projects/[projectId]/board/page.jsx",
+          "apps/server/src/app/(pm)/work/page.jsx",
           "apps/server/src/components/layouts/AppShell.jsx",
           "apps/server/src/components/layouts/BottomSheet.jsx",
           "apps/server/src/components/layouts/MobileSectionNav.jsx",
           "apps/server/src/components/layouts/MobileShell.jsx",
+          "apps/server/src/modules/project-manager/components/WorkViewTabs.jsx",
+          "apps/server/src/modules/project-manager/components/phone/MoveStatusSheet.jsx",
+          "apps/server/src/modules/project-manager/components/phone/PhoneBoard.jsx",
+          "apps/server/src/modules/project-manager/components/phone/PhoneWorkList.jsx",
+          "apps/server/src/modules/project-manager/components/phone/PhoneWorkViews.jsx",
+          "apps/server/src/modules/project-manager/views/KanbanBoard.jsx",
+          "apps/server/src/modules/project-manager/views/universal/AllWorkView.jsx",
           "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
           "apps/server/tests/e2e/fr250-navigation.spec.js",
           "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
           "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
           "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-work.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
+          "apps/server/tests/e2e/pipeline-release-holds.spec.js",
+          "apps/server/tests/e2e/smoke.spec.js",
+          "apps/server/tests/integration/work-release-gates.test.js",
           "apps/server/tests/unit/back-layers.test.js",
           "apps/server/tests/unit/commerce-new-order.test.js",
           "apps/server/tests/unit/commerce-orders-phone.test.js",
@@ -1752,8 +1786,13 @@
           "apps/server/tests/unit/inventory-routes.test.js",
           "apps/server/tests/unit/mobile-nav.test.js",
           "apps/server/tests/unit/mobile-shell-render.test.js",
+          "apps/server/tests/unit/project-execution-backpath.test.js",
+          "apps/server/tests/unit/project-roadmap-ui.test.js",
+          "apps/server/tests/unit/project-work-route.test.js",
+          "apps/server/tests/unit/route-reachability.test.js",
           "apps/server/tests/unit/scm-console-routes.test.js",
-          "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
+          "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+          "apps/server/tests/unit/work-board-phone.test.js"
         ]
       }
     ]
@@ -1913,6 +1952,7 @@
           "testCount": 21,
           "evidence": [
             "apps/server/src/modules/agent/line-project-work-tools.js",
+            "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/pipeline-release-holds.spec.js",
             "apps/server/tests/integration/conversation-runtime-work-tool-port.test.js",
             "apps/server/tests/integration/fr072-work-service-authorization.test.js",
@@ -1928,12 +1968,11 @@
             "apps/server/tests/unit/authorization-seam-routes.test.js",
             "apps/server/tests/unit/context-composer.test.js",
             "apps/server/tests/unit/conversation-analysis-contract.test.js",
-            "apps/server/tests/unit/global-view-drilldown.test.js",
             "apps/server/tests/unit/plan-schema.test.js",
             "apps/server/tests/unit/status-select-release-batch.test.js",
+            "apps/server/tests/unit/work-board-phone.test.js",
             "apps/server/tests/unit/work-list-business-scope.test.js",
-            "apps/server/tests/unit/work-release-policy.test.js",
-            "apps/server/tests/unit/work-surface-scope-inventory.test.js"
+            "apps/server/tests/unit/work-release-policy.test.js"
           ]
         },
         {
@@ -2323,6 +2362,7 @@
           "summary": "FR-085 is partial",
           "evidence": [
             "apps/server/src/modules/agent/line-project-work-tools.js",
+            "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/pipeline-release-holds.spec.js",
             "apps/server/tests/integration/conversation-runtime-work-tool-port.test.js",
             "apps/server/tests/integration/fr072-work-service-authorization.test.js",
@@ -2338,12 +2378,11 @@
             "apps/server/tests/unit/authorization-seam-routes.test.js",
             "apps/server/tests/unit/context-composer.test.js",
             "apps/server/tests/unit/conversation-analysis-contract.test.js",
-            "apps/server/tests/unit/global-view-drilldown.test.js",
             "apps/server/tests/unit/plan-schema.test.js",
             "apps/server/tests/unit/status-select-release-batch.test.js",
+            "apps/server/tests/unit/work-board-phone.test.js",
             "apps/server/tests/unit/work-list-business-scope.test.js",
-            "apps/server/tests/unit/work-release-policy.test.js",
-            "apps/server/tests/unit/work-surface-scope-inventory.test.js"
+            "apps/server/tests/unit/work-release-policy.test.js"
           ]
         },
         {
@@ -2898,7 +2937,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 4,
-          "testCount": 17,
+          "testCount": 26,
           "evidence": [
             "apps/server/src/app/(pm)/commerce/orders/page.jsx",
             "apps/server/src/modules/commerce/components/phone/NewOrder.jsx",
@@ -2910,7 +2949,11 @@
             "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/e2e/pipeline-release-holds.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/work-release-gates.test.js",
             "apps/server/tests/unit/back-layers.test.js",
             "apps/server/tests/unit/commerce-new-order.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
@@ -2919,8 +2962,13 @@
             "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/mobile-nav.test.js",
             "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/project-execution-backpath.test.js",
+            "apps/server/tests/unit/project-roadmap-ui.test.js",
+            "apps/server/tests/unit/project-work-route.test.js",
+            "apps/server/tests/unit/route-reachability.test.js",
             "apps/server/tests/unit/scm-console-routes.test.js",
-            "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
+            "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/work-board-phone.test.js"
           ]
         }
       ],
@@ -3095,7 +3143,11 @@
             "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/e2e/pipeline-release-holds.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/work-release-gates.test.js",
             "apps/server/tests/unit/back-layers.test.js",
             "apps/server/tests/unit/commerce-new-order.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
@@ -3104,8 +3156,13 @@
             "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/mobile-nav.test.js",
             "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/project-execution-backpath.test.js",
+            "apps/server/tests/unit/project-roadmap-ui.test.js",
+            "apps/server/tests/unit/project-work-route.test.js",
+            "apps/server/tests/unit/route-reachability.test.js",
             "apps/server/tests/unit/scm-console-routes.test.js",
-            "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
+            "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/work-board-phone.test.js"
           ]
         }
       ],
@@ -5338,7 +5395,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 5,
-          "testCount": 17,
+          "testCount": 26,
           "evidence": [
             "apps/server/src/app/(pm)/inventory/page.jsx",
             "apps/server/src/modules/inventory/components/phone/MovementScreen.jsx",
@@ -5351,7 +5408,11 @@
             "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/e2e/pipeline-release-holds.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/work-release-gates.test.js",
             "apps/server/tests/unit/back-layers.test.js",
             "apps/server/tests/unit/commerce-new-order.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
@@ -5360,8 +5421,13 @@
             "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/mobile-nav.test.js",
             "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/project-execution-backpath.test.js",
+            "apps/server/tests/unit/project-roadmap-ui.test.js",
+            "apps/server/tests/unit/project-work-route.test.js",
+            "apps/server/tests/unit/route-reachability.test.js",
             "apps/server/tests/unit/scm-console-routes.test.js",
-            "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
+            "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/work-board-phone.test.js"
           ]
         }
       ],
@@ -5563,7 +5629,11 @@
             "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/e2e/pipeline-release-holds.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/work-release-gates.test.js",
             "apps/server/tests/unit/back-layers.test.js",
             "apps/server/tests/unit/commerce-new-order.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
@@ -5572,8 +5642,13 @@
             "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/mobile-nav.test.js",
             "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/project-execution-backpath.test.js",
+            "apps/server/tests/unit/project-roadmap-ui.test.js",
+            "apps/server/tests/unit/project-work-route.test.js",
+            "apps/server/tests/unit/route-reachability.test.js",
             "apps/server/tests/unit/scm-console-routes.test.js",
-            "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
+            "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/work-board-phone.test.js"
           ]
         }
       ],
@@ -7870,8 +7945,8 @@
           "title": "Neutral work model",
           "declared": "done",
           "status": "verified",
-          "codeCount": 15,
-          "testCount": 21
+          "codeCount": 16,
+          "testCount": 23
         },
         {
           "id": "FR-006",
@@ -8086,8 +8161,8 @@
           "title": "Project Work views",
           "declared": "done",
           "status": "verified",
-          "codeCount": 11,
-          "testCount": 18
+          "codeCount": 12,
+          "testCount": 19
         },
         {
           "id": "FR-041",
@@ -8198,8 +8273,8 @@
           "title": "Project Board",
           "declared": "done",
           "status": "verified",
-          "codeCount": 2,
-          "testCount": 4
+          "codeCount": 3,
+          "testCount": 6
         },
         {
           "id": "FR-064",
@@ -8214,8 +8289,8 @@
           "title": "Import target authorization",
           "declared": "done",
           "status": "verified",
-          "codeCount": 7,
-          "testCount": 13
+          "codeCount": 8,
+          "testCount": 14
         },
         {
           "id": "FR-067",
@@ -8457,7 +8532,7 @@
           "title": "Contract-gated release on the Board",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 11,
+          "codeCount": 13,
           "testCount": 21,
           "evidence": [
             "apps/server/src/app/api/work/[id]/route.js",
@@ -8469,8 +8544,11 @@
             "apps/server/src/modules/project-manager/components/StatusSelect.jsx",
             "apps/server/src/modules/project-manager/components/WorkReleaseNotice.jsx",
             "apps/server/src/modules/project-manager/components/WorkpackageModal.jsx",
+            "apps/server/src/modules/project-manager/components/phone/MoveStatusSheet.jsx",
+            "apps/server/src/modules/project-manager/components/phone/PhoneBoard.jsx",
             "apps/server/src/modules/project-manager/views/KanbanBoard.jsx",
             "apps/server/src/modules/project-manager/views/universal/AllWorkView.jsx",
+            "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/pipeline-release-holds.spec.js",
             "apps/server/tests/integration/conversation-runtime-work-tool-port.test.js",
             "apps/server/tests/integration/fr072-work-service-authorization.test.js",
@@ -8486,12 +8564,11 @@
             "apps/server/tests/unit/authorization-seam-routes.test.js",
             "apps/server/tests/unit/context-composer.test.js",
             "apps/server/tests/unit/conversation-analysis-contract.test.js",
-            "apps/server/tests/unit/global-view-drilldown.test.js",
             "apps/server/tests/unit/plan-schema.test.js",
             "apps/server/tests/unit/status-select-release-batch.test.js",
+            "apps/server/tests/unit/work-board-phone.test.js",
             "apps/server/tests/unit/work-list-business-scope.test.js",
-            "apps/server/tests/unit/work-release-policy.test.js",
-            "apps/server/tests/unit/work-surface-scope-inventory.test.js"
+            "apps/server/tests/unit/work-release-policy.test.js"
           ]
         },
         {
@@ -9905,20 +9982,34 @@
           "title": "Mobile app shell below 768px",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 4,
-          "testCount": 17,
+          "codeCount": 14,
+          "testCount": 26,
           "evidence": [
+            "apps/server/src/app/(pm)/projects/[projectId]/all-work/page.jsx",
+            "apps/server/src/app/(pm)/projects/[projectId]/board/page.jsx",
+            "apps/server/src/app/(pm)/work/page.jsx",
             "apps/server/src/components/layouts/AppShell.jsx",
             "apps/server/src/components/layouts/BottomSheet.jsx",
             "apps/server/src/components/layouts/MobileSectionNav.jsx",
             "apps/server/src/components/layouts/MobileShell.jsx",
+            "apps/server/src/modules/project-manager/components/WorkViewTabs.jsx",
+            "apps/server/src/modules/project-manager/components/phone/MoveStatusSheet.jsx",
+            "apps/server/src/modules/project-manager/components/phone/PhoneBoard.jsx",
+            "apps/server/src/modules/project-manager/components/phone/PhoneWorkList.jsx",
+            "apps/server/src/modules/project-manager/components/phone/PhoneWorkViews.jsx",
+            "apps/server/src/modules/project-manager/views/KanbanBoard.jsx",
+            "apps/server/src/modules/project-manager/views/universal/AllWorkView.jsx",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
             "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
             "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/e2e/pipeline-release-holds.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/work-release-gates.test.js",
             "apps/server/tests/unit/back-layers.test.js",
             "apps/server/tests/unit/commerce-new-order.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
@@ -9927,8 +10018,13 @@
             "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/mobile-nav.test.js",
             "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/project-execution-backpath.test.js",
+            "apps/server/tests/unit/project-roadmap-ui.test.js",
+            "apps/server/tests/unit/project-work-route.test.js",
+            "apps/server/tests/unit/route-reachability.test.js",
             "apps/server/tests/unit/scm-console-routes.test.js",
-            "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
+            "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/work-board-phone.test.js"
           ]
         }
       ],
@@ -10277,8 +10373,11 @@
             "apps/server/src/modules/project-manager/components/StatusSelect.jsx",
             "apps/server/src/modules/project-manager/components/WorkReleaseNotice.jsx",
             "apps/server/src/modules/project-manager/components/WorkpackageModal.jsx",
+            "apps/server/src/modules/project-manager/components/phone/MoveStatusSheet.jsx",
+            "apps/server/src/modules/project-manager/components/phone/PhoneBoard.jsx",
             "apps/server/src/modules/project-manager/views/KanbanBoard.jsx",
             "apps/server/src/modules/project-manager/views/universal/AllWorkView.jsx",
+            "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/pipeline-release-holds.spec.js",
             "apps/server/tests/integration/conversation-runtime-work-tool-port.test.js",
             "apps/server/tests/integration/fr072-work-service-authorization.test.js",
@@ -10294,12 +10393,11 @@
             "apps/server/tests/unit/authorization-seam-routes.test.js",
             "apps/server/tests/unit/context-composer.test.js",
             "apps/server/tests/unit/conversation-analysis-contract.test.js",
-            "apps/server/tests/unit/global-view-drilldown.test.js",
             "apps/server/tests/unit/plan-schema.test.js",
             "apps/server/tests/unit/status-select-release-batch.test.js",
+            "apps/server/tests/unit/work-board-phone.test.js",
             "apps/server/tests/unit/work-list-business-scope.test.js",
-            "apps/server/tests/unit/work-release-policy.test.js",
-            "apps/server/tests/unit/work-surface-scope-inventory.test.js"
+            "apps/server/tests/unit/work-release-policy.test.js"
           ]
         },
         {
@@ -10761,17 +10859,31 @@
           "check": "requirements",
           "summary": "FR-299 is partial",
           "evidence": [
+            "apps/server/src/app/(pm)/projects/[projectId]/all-work/page.jsx",
+            "apps/server/src/app/(pm)/projects/[projectId]/board/page.jsx",
+            "apps/server/src/app/(pm)/work/page.jsx",
             "apps/server/src/components/layouts/AppShell.jsx",
             "apps/server/src/components/layouts/BottomSheet.jsx",
             "apps/server/src/components/layouts/MobileSectionNav.jsx",
             "apps/server/src/components/layouts/MobileShell.jsx",
+            "apps/server/src/modules/project-manager/components/WorkViewTabs.jsx",
+            "apps/server/src/modules/project-manager/components/phone/MoveStatusSheet.jsx",
+            "apps/server/src/modules/project-manager/components/phone/PhoneBoard.jsx",
+            "apps/server/src/modules/project-manager/components/phone/PhoneWorkList.jsx",
+            "apps/server/src/modules/project-manager/components/phone/PhoneWorkViews.jsx",
+            "apps/server/src/modules/project-manager/views/KanbanBoard.jsx",
+            "apps/server/src/modules/project-manager/views/universal/AllWorkView.jsx",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
             "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
             "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/e2e/pipeline-release-holds.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/work-release-gates.test.js",
             "apps/server/tests/unit/back-layers.test.js",
             "apps/server/tests/unit/commerce-new-order.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
@@ -10780,8 +10892,13 @@
             "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/mobile-nav.test.js",
             "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/project-execution-backpath.test.js",
+            "apps/server/tests/unit/project-roadmap-ui.test.js",
+            "apps/server/tests/unit/project-work-route.test.js",
+            "apps/server/tests/unit/route-reachability.test.js",
             "apps/server/tests/unit/scm-console-routes.test.js",
-            "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
+            "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/work-board-phone.test.js"
           ]
         }
       ],
@@ -11610,7 +11727,7 @@
           "title": "Contract-gated release on the Board",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 13,
+          "codeCount": 15,
           "testCount": 21
         }
       ],
@@ -11646,6 +11763,8 @@
         "apps/server/src/modules/project-manager/components/StructureCanvas.jsx",
         "apps/server/src/modules/project-manager/components/WorkReleaseNotice.jsx",
         "apps/server/src/modules/project-manager/components/WorkpackageModal.jsx",
+        "apps/server/src/modules/project-manager/components/phone/MoveStatusSheet.jsx",
+        "apps/server/src/modules/project-manager/components/phone/PhoneBoard.jsx",
         "apps/server/src/modules/project-manager/components/pipeline-edge-interactions.js",
         "apps/server/src/modules/project-manager/components/pipeline-structure-interactions.js",
         "apps/server/src/modules/project-manager/import/bundle/bundle-handoff-service.js",
@@ -11659,6 +11778,7 @@
         "apps/server/src/modules/project-manager/views/universal/AllWorkView.jsx",
         "apps/server/src/modules/project-manager/views/universal/DependenciesView.jsx",
         "apps/server/tests/e2e/dependency-handoff.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-work.spec.js",
         "apps/server/tests/e2e/pipeline-edge-editing.spec.js",
         "apps/server/tests/e2e/pipeline-release-holds.spec.js",
         "apps/server/tests/e2e/pipeline-structure-editing.spec.js",
@@ -11707,7 +11827,6 @@
         "apps/server/tests/unit/dependency-map-view.test.js",
         "apps/server/tests/unit/fr045-file-asset-service.test.js",
         "apps/server/tests/unit/fr046-auth-route.test.js",
-        "apps/server/tests/unit/global-view-drilldown.test.js",
         "apps/server/tests/unit/handoff-contract.test.js",
         "apps/server/tests/unit/handoff-migration.test.js",
         "apps/server/tests/unit/local-file-mount-policy.test.js",
@@ -11725,9 +11844,9 @@
         "apps/server/tests/unit/project-structure-tree.test.js",
         "apps/server/tests/unit/status-select-release-batch.test.js",
         "apps/server/tests/unit/wbs-structure.test.js",
+        "apps/server/tests/unit/work-board-phone.test.js",
         "apps/server/tests/unit/work-list-business-scope.test.js",
-        "apps/server/tests/unit/work-release-policy.test.js",
-        "apps/server/tests/unit/work-surface-scope-inventory.test.js"
+        "apps/server/tests/unit/work-release-policy.test.js"
       ]
     },
     {
@@ -16668,8 +16787,8 @@
           "title": "Neutral work model",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 18,
-          "testCount": 21
+          "codeCount": 19,
+          "testCount": 23
         }
       ],
       "evidence": [
@@ -16688,9 +16807,11 @@
         "apps/server/src/modules/project-manager/application/work-service.js",
         "apps/server/src/modules/project-manager/components/StandaloneTaskModal.jsx",
         "apps/server/src/modules/project-manager/components/WorkViewTabs.jsx",
+        "apps/server/src/modules/project-manager/components/phone/PhoneWorkList.jsx",
         "apps/server/src/modules/project-manager/import/task-envelope.js",
         "apps/server/src/modules/project-manager/views/KanbanBoard.jsx",
         "apps/server/src/modules/project-manager/views/universal/AllWorkView.jsx",
+        "apps/server/tests/e2e/fr299-mobile-work.spec.js",
         "apps/server/tests/e2e/pipeline-release-holds.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
         "apps/server/tests/integration/fr072-work-service-authorization.test.js",
@@ -16710,6 +16831,7 @@
         "apps/server/tests/unit/project-work-route.test.js",
         "apps/server/tests/unit/route-reachability.test.js",
         "apps/server/tests/unit/task-intake-modal.test.js",
+        "apps/server/tests/unit/work-board-phone.test.js",
         "apps/server/tests/unit/work-list-business-scope.test.js",
         "apps/server/tests/unit/work-surface-scope-inventory.test.js"
       ]
@@ -18310,8 +18432,8 @@
           "title": "Project Work views",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 11,
-          "testCount": 18
+          "codeCount": 12,
+          "testCount": 19
         }
       ],
       "evidence": [
@@ -18324,9 +18446,11 @@
         "apps/server/src/modules/project-manager/application/dependency-service.js",
         "apps/server/src/modules/project-manager/application/project-dependency-map.js",
         "apps/server/src/modules/project-manager/components/WorkViewTabs.jsx",
+        "apps/server/src/modules/project-manager/components/phone/PhoneWorkViews.jsx",
         "apps/server/src/modules/project-manager/views/DependencyMap.jsx",
         "apps/server/src/modules/project-manager/views/WbsCanvas.jsx",
         "apps/server/tests/e2e/fr040-project-work.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-work.spec.js",
         "apps/server/tests/e2e/pipeline-edge-editing.spec.js",
         "apps/server/tests/e2e/pipeline-structure-editing.spec.js",
         "apps/server/tests/integration/fr072-dependency-authorization.test.js",
@@ -19474,17 +19598,21 @@
           "title": "Project Board",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 2,
-          "testCount": 4
+          "codeCount": 4,
+          "testCount": 6
         }
       ],
       "evidence": [
         "apps/server/src/app/(pm)/projects/[projectId]/board/page.jsx",
+        "apps/server/src/lib/work-board-view.js",
+        "apps/server/src/modules/project-manager/components/phone/PhoneBoard.jsx",
         "apps/server/src/modules/project-manager/views/KanbanBoard.jsx",
+        "apps/server/tests/e2e/fr299-mobile-work.spec.js",
         "apps/server/tests/e2e/pipeline-release-holds.spec.js",
         "apps/server/tests/integration/work-release-gates.test.js",
         "apps/server/tests/unit/fr063-board-columns.test.js",
-        "apps/server/tests/unit/plan-status-vocabulary.test.js"
+        "apps/server/tests/unit/plan-status-vocabulary.test.js",
+        "apps/server/tests/unit/work-board-phone.test.js"
       ]
     },
     {
@@ -19552,8 +19680,8 @@
           "title": "Import target authorization",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 7,
-          "testCount": 13
+          "codeCount": 8,
+          "testCount": 14
         }
       ],
       "evidence": [
@@ -19561,9 +19689,11 @@
         "apps/server/src/app/api/import/dry-run/route.js",
         "apps/server/src/app/api/import/xlsx/route.js",
         "apps/server/src/modules/project-manager/components/ProjectTabs.jsx",
+        "apps/server/src/modules/project-manager/components/phone/PhoneWorkViews.jsx",
         "apps/server/src/modules/project-manager/import/import-authorization.js",
         "apps/server/src/modules/project-manager/import/meeting-action-intake.js",
         "apps/server/src/modules/project-manager/import/plan-import-service.js",
+        "apps/server/tests/e2e/fr299-mobile-work.spec.js",
         "apps/server/tests/e2e/project-domain-view.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
         "apps/server/tests/integration/external-ref-import.test.js",
@@ -23757,13 +23887,17 @@
           "title": "Mobile app shell below 768px",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 22,
-          "testCount": 17
+          "codeCount": 34,
+          "testCount": 26
         }
       ],
       "evidence": [
         "apps/server/src/app/(pm)/commerce/orders/page.jsx",
         "apps/server/src/app/(pm)/inventory/page.jsx",
+        "apps/server/src/app/(pm)/projects/[projectId]/all-work/page.jsx",
+        "apps/server/src/app/(pm)/projects/[projectId]/board/page.jsx",
+        "apps/server/src/app/(pm)/projects/[projectId]/layout.jsx",
+        "apps/server/src/app/(pm)/work/page.jsx",
         "apps/server/src/components/layouts/AppShell.jsx",
         "apps/server/src/components/layouts/BottomSheet.jsx",
         "apps/server/src/components/layouts/MobileSectionNav.jsx",
@@ -23777,6 +23911,7 @@
         "apps/server/src/lib/phone-failure.js",
         "apps/server/src/lib/use-back-layers.js",
         "apps/server/src/lib/use-is-phone.js",
+        "apps/server/src/lib/work-board-view.js",
         "apps/server/src/modules/commerce/components/phone/NewOrder.jsx",
         "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
         "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
@@ -23784,13 +23919,24 @@
         "apps/server/src/modules/inventory/components/phone/PhoneInventory.jsx",
         "apps/server/src/modules/inventory/components/phone/ProductList.jsx",
         "apps/server/src/modules/inventory/ui/stock-phone-view.js",
+        "apps/server/src/modules/project-manager/components/WorkViewTabs.jsx",
+        "apps/server/src/modules/project-manager/components/phone/MoveStatusSheet.jsx",
+        "apps/server/src/modules/project-manager/components/phone/PhoneBoard.jsx",
+        "apps/server/src/modules/project-manager/components/phone/PhoneWorkList.jsx",
+        "apps/server/src/modules/project-manager/components/phone/PhoneWorkViews.jsx",
+        "apps/server/src/modules/project-manager/views/KanbanBoard.jsx",
+        "apps/server/src/modules/project-manager/views/universal/AllWorkView.jsx",
         "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
         "apps/server/tests/e2e/fr250-navigation.spec.js",
         "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
         "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
         "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
         "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-work.spec.js",
         "apps/server/tests/e2e/navigation-reachability.spec.js",
+        "apps/server/tests/e2e/pipeline-release-holds.spec.js",
+        "apps/server/tests/e2e/smoke.spec.js",
+        "apps/server/tests/integration/work-release-gates.test.js",
         "apps/server/tests/unit/back-layers.test.js",
         "apps/server/tests/unit/commerce-new-order.test.js",
         "apps/server/tests/unit/commerce-orders-phone.test.js",
@@ -23799,8 +23945,13 @@
         "apps/server/tests/unit/inventory-routes.test.js",
         "apps/server/tests/unit/mobile-nav.test.js",
         "apps/server/tests/unit/mobile-shell-render.test.js",
+        "apps/server/tests/unit/project-execution-backpath.test.js",
+        "apps/server/tests/unit/project-roadmap-ui.test.js",
+        "apps/server/tests/unit/project-work-route.test.js",
+        "apps/server/tests/unit/route-reachability.test.js",
         "apps/server/tests/unit/scm-console-routes.test.js",
-        "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
+        "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+        "apps/server/tests/unit/work-board-phone.test.js"
       ]
     }
   ],

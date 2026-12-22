@@ -9,7 +9,10 @@ import AllWorkView from '@/modules/project-manager/views/universal/AllWorkView'
 export default function GlobalWorkPage() {
   return (
     <div>
-      <PageHeader eyebrow="ทุกโปรเจกต์" title="งานทั้งหมด" subtitle="รายการงานทั้งหมดที่ติดตามอยู่ ทุกโปรเจกต์และทุกรูปแบบการทำงาน" />
+      {/* @req FR-299 — the phone list draws its own compact title. */}
+      <div className="max-md:hidden">
+        <PageHeader eyebrow="ทุกโปรเจกต์" title="งานทั้งหมด" subtitle="รายการงานทั้งหมดที่ติดตามอยู่ ทุกโปรเจกต์และทุกรูปแบบการทำงาน" />
+      </div>
       <AllWorkView />
     </div>
   )
