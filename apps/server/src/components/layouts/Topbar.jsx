@@ -107,7 +107,7 @@ export default function Topbar({ onOpenPalette }) {
   }
 
   return (
-    <header className="nav-glass relative z-50 flex items-center gap-3 border-b border-white/10 px-4 py-2.5 text-white max-md:flex-wrap">
+    <header className="nav-glass relative z-50 flex items-center gap-3 border-b border-white/10 px-4 py-2.5 text-white max-md:hidden">
       <div className="flex h-11 items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3" aria-label="Zuri">
         <span className="grid h-7 w-7 place-items-center rounded-lg bg-[var(--brand)] text-[#1A1710]" aria-hidden>
           <Sparkles size={15} />

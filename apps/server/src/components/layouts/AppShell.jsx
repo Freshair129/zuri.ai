@@ -2,8 +2,10 @@
 
 // @req FR-250 — Projects & Work composes module-local Business navigation and
 // a compact mobile module menu inside the existing guarded shell.
-// @spec ADR-096, SDD-019
-// @tested tests/e2e/fr250-navigation.spec.js, tests/e2e/navigation-reachability.spec.js
+// @req FR-299 — below 768px the same guarded shell presents one header, the
+// bottom navigation and local tabs instead of the desktop chrome.
+// @spec ADR-096, ADR-125, SDD-019
+// @tested tests/e2e/fr250-navigation.spec.js, tests/e2e/navigation-reachability.spec.js, tests/e2e/fr299-mobile-shell.spec.js
 
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
@@ -12,6 +14,8 @@ import Topbar from './Topbar'
 import DomainBar from './DomainBar'
 import Breadcrumb from './Breadcrumb'
 import CommandPalette from './CommandPalette'
+import { MobileBottomNav, MobileHeader } from './MobileShell'
+import MobileSectionNav from './MobileSectionNav'
 import ProjectManagerBusinessNav from '@/modules/project-manager/components/ProjectManagerBusinessNav'
 import { domainForPath } from '@/config/domains'
 
@@ -32,20 +36,23 @@ export default function AppShell({ children }) {
   }, [])
 
   return (
-    <div className="flex h-screen flex-col">
+    <div className="flex h-screen flex-col max-md:h-[100dvh]">
       {/* Row 1 — workspace/scope bar, full width, topmost layer (carries the viewed domain icon). */}
       <Topbar onOpenPalette={() => setPaletteOpen(true)} />
       {/* Row 2 — domain bar, full width horizontal, no longer split by the sidebar. */}
       <DomainBar />
+      {/* Below 768px these two rows give way to one header (ADR-125 D1). */}
+      <MobileHeader onOpenPalette={() => setPaletteOpen(true)} />
       {/* Row 3 — sidebar (in-flow) + content. Expanding the rail pushes content, never overlays it. */}
       <div className={`flex min-h-0 flex-1 ${isProjectsPath ? 'max-md:flex-col' : ''}`}>
         <Sidebar />
         <div className="flex min-w-0 flex-1 flex-col">
           {/* "You are here" strip — scope › domain › page. */}
-          <div className="flex h-9 shrink-0 items-center border-b border-[var(--border)] bg-[var(--surface)] px-6 max-md:px-4">
+          <div className="flex h-9 shrink-0 items-center border-b border-[var(--border)] bg-[var(--surface)] px-6 max-md:hidden">
             <Breadcrumb />
           </div>
           <main className="flex-1 overflow-y-auto p-6 max-md:p-4">
+            <MobileSectionNav />
             <ProjectManagerBusinessNav />
             {children}
           </main>
@@ -64,11 +71,12 @@ export default function AppShell({ children }) {
               in the page footer exactly what that route is careful to withhold.
               An operator who needs the runtime picture has the health probe and
               the platform surfaces; a footer is not where that belongs. */}
-          <footer className="flex h-7 items-center gap-3 border-t border-[var(--border)] bg-white px-3 text-[10px] text-[#7B8490]">
+          <footer className="flex h-7 items-center gap-3 border-t border-[var(--border)] bg-white px-3 text-[10px] text-[#7B8490] max-md:hidden">
             <span className="ml-auto">zuri-ai</span>
           </footer>
         </div>
       </div>
+      <MobileBottomNav onOpenPalette={() => setPaletteOpen(true)} />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   )

@@ -41,8 +41,8 @@
     "readyFeatureCount": 121,
     "requirementCount": 284,
     "verifiedRequirementCount": 246,
-    "progressPercent": 93.2,
-    "gapCount": 85,
+    "progressPercent": 93.5,
+    "gapCount": 86,
     "gaps": [
       {
         "domain": "agent",
@@ -1663,6 +1663,25 @@
           "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/tenant-data-export.test.js",
           "apps/server/tests/unit/identity/api-rate-limit.test.js"
+        ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-299",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-299 is partial",
+        "evidence": [
+          "apps/server/src/components/layouts/AppShell.jsx",
+          "apps/server/src/components/layouts/BottomSheet.jsx",
+          "apps/server/src/components/layouts/MobileSectionNav.jsx",
+          "apps/server/src/components/layouts/MobileShell.jsx",
+          "apps/server/tests/e2e/fr250-navigation.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+          "apps/server/tests/e2e/navigation-reachability.spec.js",
+          "apps/server/tests/unit/mobile-nav.test.js",
+          "apps/server/tests/unit/mobile-shell-render.test.js",
+          "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
         ]
       }
     ]
@@ -3495,7 +3514,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 17,
-          "testCount": 100
+          "testCount": 103
         },
         {
           "id": "FR-059",
@@ -3551,7 +3570,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 51
+          "testCount": 52
         },
         {
           "id": "FR-076",
@@ -3583,7 +3602,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 30,
-          "testCount": 64
+          "testCount": 67
         },
         {
           "id": "FR-096",
@@ -3639,7 +3658,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 20
+          "testCount": 23
         },
         {
           "id": "FR-106",
@@ -7116,7 +7135,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 100
+          "testCount": 103
         },
         {
           "id": "FR-075",
@@ -7124,7 +7143,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 51
+          "testCount": 52
         },
         {
           "id": "FR-095",
@@ -7132,7 +7151,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 64
+          "testCount": 67
         },
         {
           "id": "FR-105",
@@ -7140,7 +7159,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 20
+          "testCount": 23
         },
         {
           "id": "FR-142",
@@ -7921,8 +7940,8 @@
           "title": "Production viewer entry contract",
           "declared": "done",
           "status": "verified",
-          "codeCount": 72,
-          "testCount": 100
+          "codeCount": 73,
+          "testCount": 103
         },
         {
           "id": "FR-056",
@@ -8074,7 +8093,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 51
+          "testCount": 52
         },
         {
           "id": "FR-077",
@@ -8350,8 +8369,8 @@
           "title": "Persisted session lifecycle",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 5,
-          "testCount": 64
+          "codeCount": 6,
+          "testCount": 67
         },
         {
           "id": "FR-097",
@@ -8398,8 +8417,8 @@
           "title": "Platform Programme Roadmap",
           "declared": "done",
           "status": "verified",
-          "codeCount": 5,
-          "testCount": 20
+          "codeCount": 6,
+          "testCount": 23
         },
         {
           "id": "FR-106",
@@ -9086,7 +9105,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 14
+          "testCount": 16
         },
         {
           "id": "FR-251",
@@ -9685,6 +9704,26 @@
             "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/tenant-data-export.test.js",
             "apps/server/tests/unit/identity/api-rate-limit.test.js"
+          ]
+        },
+        {
+          "id": "FR-299",
+          "title": "Mobile app shell below 768px",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 4,
+          "testCount": 6,
+          "evidence": [
+            "apps/server/src/components/layouts/AppShell.jsx",
+            "apps/server/src/components/layouts/BottomSheet.jsx",
+            "apps/server/src/components/layouts/MobileSectionNav.jsx",
+            "apps/server/src/components/layouts/MobileShell.jsx",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
           ]
         }
       ],
@@ -10510,6 +10549,24 @@
             "apps/server/tests/integration/tenant-data-export.test.js",
             "apps/server/tests/unit/identity/api-rate-limit.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-299",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-299 is partial",
+          "evidence": [
+            "apps/server/src/components/layouts/AppShell.jsx",
+            "apps/server/src/components/layouts/BottomSheet.jsx",
+            "apps/server/src/components/layouts/MobileSectionNav.jsx",
+            "apps/server/src/components/layouts/MobileShell.jsx",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
+          ]
         }
       ],
       "details": {
@@ -10581,7 +10638,7 @@
       ],
       "featureCount": 58,
       "readyFeatureCount": 48,
-      "progressPercent": 95.8
+      "progressPercent": 96.8
     }
   },
   "features": [
@@ -11724,8 +11781,8 @@
           "title": "Persisted session lifecycle",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 35,
-          "testCount": 64
+          "codeCount": 36,
+          "testCount": 67
         },
         {
           "id": "FR-096",
@@ -11769,6 +11826,7 @@
         "apps/server/src/app/api/identity/link-tokens/redeem/route.js",
         "apps/server/src/app/api/identity/link-tokens/route.js",
         "apps/server/src/components/layouts/BusinessRoutingShell.jsx",
+        "apps/server/src/components/layouts/MobileShell.jsx",
         "apps/server/src/components/layouts/PlatformControlShell.jsx",
         "apps/server/src/components/layouts/Topbar.jsx",
         "apps/server/src/lib/validation/entities.js",
@@ -11809,6 +11867,7 @@
         "apps/server/src/modules/project-manager/application/backup-service.js",
         "apps/server/tests/e2e/entry-demo-polish.spec.js",
         "apps/server/tests/e2e/fr044-entry-routing.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
         "apps/server/tests/integration/agent-action-gate.test.js",
         "apps/server/tests/integration/agent-context.test.js",
         "apps/server/tests/integration/agent-msp-thread-memory.test.js",
@@ -11882,6 +11941,8 @@
         "apps/server/tests/unit/line-channel-binding.test.js",
         "apps/server/tests/unit/logout-all-card.test.js",
         "apps/server/tests/unit/mfa-security-card-render.test.js",
+        "apps/server/tests/unit/mobile-nav.test.js",
+        "apps/server/tests/unit/mobile-shell-render.test.js",
         "apps/server/tests/unit/operator-bootstrap.test.js",
         "apps/server/tests/unit/password-reset-service.test.js",
         "apps/server/tests/unit/person-rls-hardening-migration.test.js",
@@ -18285,8 +18346,8 @@
           "title": "Production viewer entry contract",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 94,
-          "testCount": 100
+          "codeCount": 95,
+          "testCount": 103
         }
       ],
       "evidence": [
@@ -18367,6 +18428,7 @@
         "apps/server/src/components/forms/PasswordField.jsx",
         "apps/server/src/components/layouts/BusinessRoutingShell.jsx",
         "apps/server/src/components/layouts/BusinessShellGuard.jsx",
+        "apps/server/src/components/layouts/MobileShell.jsx",
         "apps/server/src/components/layouts/PlatformControlGuard.jsx",
         "apps/server/src/components/layouts/PlatformControlSessionRetry.jsx",
         "apps/server/src/components/layouts/PlatformControlShell.jsx",
@@ -18389,6 +18451,7 @@
         "apps/server/tests/e2e/fr046-entry-contract.spec.js",
         "apps/server/tests/e2e/fr104-password-reset-redemption.spec.js",
         "apps/server/tests/e2e/fr124-product-readiness.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
         "apps/server/tests/e2e/operations-business-read-view.spec.js",
         "apps/server/tests/e2e/pipeline-release-holds.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
@@ -18458,6 +18521,8 @@
         "apps/server/tests/unit/iam-session.test.js",
         "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
         "apps/server/tests/unit/logout-all-card.test.js",
+        "apps/server/tests/unit/mobile-nav.test.js",
+        "apps/server/tests/unit/mobile-shell-render.test.js",
         "apps/server/tests/unit/operator-bootstrap.test.js",
         "apps/server/tests/unit/password-reset-page.test.js",
         "apps/server/tests/unit/password-reset-service.test.js",
@@ -19789,7 +19854,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 12,
-          "testCount": 51
+          "testCount": 52
         }
       ],
       "evidence": [
@@ -19845,6 +19910,7 @@
         "apps/server/tests/unit/fr061-per-business-domain-visibility.test.js",
         "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
         "apps/server/tests/unit/local-file-mount-policy.test.js",
+        "apps/server/tests/unit/mobile-shell-render.test.js",
         "apps/server/tests/unit/operator-bootstrap.test.js",
         "apps/server/tests/unit/platform-control-entry-link.test.js",
         "apps/server/tests/unit/platform-control-guard.test.js",
@@ -20358,8 +20424,8 @@
           "title": "Platform Programme Roadmap",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 14,
-          "testCount": 20
+          "codeCount": 15,
+          "testCount": 23
         }
       ],
       "evidence": [
@@ -20367,6 +20433,7 @@
         "apps/server/src/app/(control)/layout.jsx",
         "apps/server/src/app/(pm)/settings/page.jsx",
         "apps/server/src/app/access-denied/route.js",
+        "apps/server/src/components/layouts/MobileShell.jsx",
         "apps/server/src/components/layouts/PlatformControlGuard.jsx",
         "apps/server/src/components/layouts/PlatformControlSessionRetry.jsx",
         "apps/server/src/components/layouts/PlatformControlShell.jsx",
@@ -20379,10 +20446,13 @@
         "apps/server/src/modules/platform-control/roadmap-sot.js",
         "apps/server/tests/e2e/fr105-control-access-response.spec.js",
         "apps/server/tests/e2e/fr211-control-domain-map.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
         "apps/server/tests/integration/adaptive-shell.test.js",
         "apps/server/tests/integration/fr169-business-capability.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
+        "apps/server/tests/unit/mobile-nav.test.js",
+        "apps/server/tests/unit/mobile-shell-render.test.js",
         "apps/server/tests/unit/platform-control-access-denied.test.js",
         "apps/server/tests/unit/platform-control-domain-map.test.js",
         "apps/server/tests/unit/platform-control-entry-link.test.js",
@@ -21943,7 +22013,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 5,
-          "testCount": 14
+          "testCount": 16
         }
       ],
       "evidence": [
@@ -21958,11 +22028,13 @@
         "apps/server/tests/e2e/fr045-files.spec.js",
         "apps/server/tests/e2e/fr058-file-views.spec.js",
         "apps/server/tests/e2e/fr250-navigation.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
         "apps/server/tests/e2e/navigation-reachability.spec.js",
         "apps/server/tests/e2e/project-domain-view.spec.js",
         "apps/server/tests/e2e/project-feature-view.spec.js",
         "apps/server/tests/unit/domain-navigation.test.js",
         "apps/server/tests/unit/fr250-navigation.test.js",
+        "apps/server/tests/unit/mobile-shell-render.test.js",
         "apps/server/tests/unit/project-execution-backpath.test.js",
         "apps/server/tests/unit/project-work-route.test.js",
         "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
@@ -23424,25 +23496,39 @@
         "FR-299"
       ],
       "primaryDomain": "project-manager",
-      "contributorDomains": [],
+      "contributorDomains": [
+        "project-manager"
+      ],
       "useCase": "ใช้งานบนโทรศัพท์ได้ด้วยหัวจอแถวเดียว แถบล่างที่มีชื่อ และเมนูรวม โดยไม่ต้องเลื่อนจอแนวนอน",
-      "progressPercent": 0,
+      "progressPercent": 80,
       "ready": false,
       "readiness": "not_ready",
       "blockers": [
-        "FR-299 is planned"
+        "FR-299 is partial"
       ],
       "requirements": [
         {
           "id": "FR-299",
           "title": "Mobile app shell below 768px",
-          "status": "planned",
-          "progressPercent": 0,
-          "codeCount": 0,
-          "testCount": 0
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 5,
+          "testCount": 6
         }
       ],
-      "evidence": []
+      "evidence": [
+        "apps/server/src/components/layouts/AppShell.jsx",
+        "apps/server/src/components/layouts/BottomSheet.jsx",
+        "apps/server/src/components/layouts/MobileSectionNav.jsx",
+        "apps/server/src/components/layouts/MobileShell.jsx",
+        "apps/server/src/lib/mobile-nav.js",
+        "apps/server/tests/e2e/fr250-navigation.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+        "apps/server/tests/e2e/navigation-reachability.spec.js",
+        "apps/server/tests/unit/mobile-nav.test.js",
+        "apps/server/tests/unit/mobile-shell-render.test.js",
+        "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
+      ]
     }
   ],
   "historicalFeatures": [
