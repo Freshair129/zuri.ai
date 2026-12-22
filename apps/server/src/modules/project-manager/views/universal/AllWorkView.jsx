@@ -14,7 +14,10 @@
 // screen reader nothing about where it goes, so it carries an explicit label.
 // @spec SDD-018 — the Business filter tabs list the shell's scope inventory
 // (ScopeContext), never a second broad list endpoint.
-// @tested tests/unit/global-view-drilldown.test.js, tests/unit/work-surface-scope-inventory.test.js
+// @req FR-299 — below 768px the same rows, filters and intake actions are drawn
+// by `PhoneWorkList`.
+// @tested tests/e2e/fr299-mobile-work.spec.js,
+// tests/unit/global-view-drilldown.test.js, tests/unit/work-surface-scope-inventory.test.js
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
@@ -28,6 +31,9 @@ import StatusSelect from '../../components/StatusSelect'
 import StandaloneTaskModal from '../../components/StandaloneTaskModal'
 import PlanModeCustomizerModal from '../../components/PlanModeCustomizerModal'
 import UploadPlanModal from '../../components/UploadPlanModal'
+import PhoneWorkList from '../../components/phone/PhoneWorkList'
+import { COLUMNS } from '../KanbanBoard'
+import { useIsPhone } from '@/lib/use-is-phone'
 
 /**
  * The Project cell of a global row: the project's code, linked into the same
@@ -124,6 +130,7 @@ export default function AllWorkView({ projectId }) {
   const [taskModalOpen, setTaskModalOpen] = useState(false)
   const [planModalOpen, setPlanModalOpen] = useState(false)
   const [uploadModalOpen, setUploadModalOpen] = useState(false)
+  const phone = useIsPhone()
 
   const params = new URLSearchParams({release: '1'})
   if (projectId) params.set('projectId', projectId)
@@ -131,7 +138,7 @@ export default function AllWorkView({ projectId }) {
   if (status) params.set('status', status)
   if (subtype) params.set('subtype', subtype)
   if (mode) params.set('executionMode', mode)
-  const { data, loading, error, reload } = useFetch(`/api/work?${params.toString()}`)
+  const { data, loading, error, errorStatus, reload } = useFetch(`/api/work?${params.toString()}`)
 
   // @req FR-005 — `/api/work` returns { items, limit, truncated } so the cap it
   // applied is visible. This search box filters CLIENT-side over exactly those
@@ -146,8 +153,39 @@ export default function AllWorkView({ projectId }) {
     )
   }, [data, q])
 
+  // @req FR-299 — one Back press closes whichever intake dialog is open.
+  const openClose = (taskModalOpen && (() => setTaskModalOpen(false)))
+    || (planModalOpen && (() => setPlanModalOpen(false)))
+    || (uploadModalOpen && (() => setUploadModalOpen(false)))
+    || null
+
   return (
     <div>
+      {phone ? (
+        <PhoneWorkList
+          projectId={projectId}
+          columns={COLUMNS}
+          {...{ data, loading, error, errorStatus, reload, rows }}
+          businesses={projectId ? [] : businesses}
+          filters={{
+            q, setQ, status, subtype, mode,
+            businessId: selectedBusinessId,
+            setBusinessId: setSelectedBusinessId,
+            selects: [
+              { label: 'สถานะ', all: 'ทุกสถานะ', value: status, onChange: setStatus, options: COLUMNS.map((c) => [c.key, c.label]) },
+              { label: 'ประเภท', all: 'ทุกประเภท', value: subtype, onChange: setSubtype, options: ITEM_SUBTYPES.map((s) => [s, workItemTypeLabelTh(s)]) },
+              { label: 'รูปแบบการทำงาน', all: 'ทุกรูปแบบ', value: mode, onChange: setMode, options: Object.keys(MODE_LABELS).map((k) => [k, modeLabelTh(k)]) },
+            ],
+          }}
+          intake={{
+            openClose,
+            task: () => setTaskModalOpen(true),
+            plan: () => setPlanModalOpen(true),
+            upload: () => setUploadModalOpen(true),
+          }}
+        />
+      ) : (
+      <>
       {/* Top Action Bar for Unbundled Work/Plan Intake */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#ECEEF1] bg-white p-3 shadow-sm">
         <div className="flex items-center gap-2">
@@ -255,8 +293,11 @@ export default function AllWorkView({ projectId }) {
           empty={<EmptyState title="ไม่พบรายการงาน" hint="สร้างงานใหม่ หรือให้ระบบช่วยวางแผนจากปุ่มด้านบน" />}
         />
       )}
+      </>
+      )}
 
       {/* Modals */}
+      <div className="phone-work-form">
       <StandaloneTaskModal
         open={taskModalOpen}
         onClose={() => setTaskModalOpen(false)}
@@ -272,6 +313,7 @@ export default function AllWorkView({ projectId }) {
         onClose={() => setUploadModalOpen(false)}
         onUploaded={reload}
       />
+      </div>
     </div>
   )
 }

@@ -64,8 +64,10 @@ test('legacy null creates no hold; keyboard StatusSelect remains the equivalent 
  await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});await arrange(page,'BLOCKS',true)
  await expect(card(page).getByText('พักการปล่อยงาน',{exact:true})).toHaveCount(0)
  await page.goto(`/projects/${project.id}/all-work`)
- const row=page.getByRole('row').filter({hasText:item.code});const select=row.getByRole('combobox',{name:'work status'})
- await select.focus();await page.keyboard.press('Alt+ArrowDown');for(let i=0;i<5;i++)await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');await expect(select).toHaveValue('DONE');expect((await db.workItem.findUnique({where:{id:item.id}})).status).toBe('DONE')
+ // @req FR-299 — below 768px the row opens the move-status sheet instead of an inline select.
+ await page.getByTestId('work-row').filter({hasText:item.title}).press('Enter')
+ const sheet=page.getByRole('dialog',{name:'ย้ายสถานะ'});await sheet.getByRole('radio',{name:'เสร็จแล้ว'}).press('Space')
+ await sheet.getByRole('button',{name:'ย้าย',exact:true}).press('Enter');await expect(sheet).toHaveCount(0);expect((await db.workItem.findUnique({where:{id:item.id}})).status).toBe('DONE')
 })
 test('restricted predecessor metadata never appears on the real Board projection',async({page})=>{
  await arrange(page)

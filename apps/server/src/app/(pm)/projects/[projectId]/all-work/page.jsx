@@ -20,12 +20,15 @@ export default function ProjectAllWorkPage() {
   const { projectId } = useParams()
   return (
     <div>
+      {/* @req FR-299 — the phone header replaces this one below 768px. */}
+      <div className="max-md:hidden">
       <PageHeader
         eyebrow="งานโปรเจกต์"
         title="งานทั้งหมด"
         subtitle="งานทุกรายการที่ติดตามในโปรเจกต์นี้ ทุกรูปแบบการทำงาน"
         actions={<Link className="btn" href="/work" aria-label="ดูงานทั้งหมดของทุกโปรเจกต์">ทุกโปรเจกต์</Link>}
       />
+      </div>
       <WorkViewTabs projectId={projectId} />
       <AllWorkView projectId={projectId} />
     </div>

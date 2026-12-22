@@ -1,3 +1,4 @@
+// @req FR-299 — below 768px the same data is drawn one status at a time.
 // @req FR-085 — shared release holds and pre-attempt explanation on existing work surfaces.
 // @tested tests/integration/work-release-gates.test.js, tests/e2e/pipeline-release-holds.spec.js
 'use client'
@@ -8,6 +9,8 @@ import { useFetch, LoadingCard } from '../components/useApi'
 import { ErrorState, TruncationNotice } from '@/components/ui'
 import WorkReleaseNotice from '../components/WorkReleaseNotice'
 import WorkpackageModal from '../components/WorkpackageModal'
+import PhoneBoard from '../components/phone/PhoneBoard'
+import { useIsPhone } from '@/lib/use-is-phone'
 import { WORK_STATUSES } from '@/lib/validation/enums'
 import { workItemTypeLabelTh } from '@/lib/presentation/labels-th'
 
@@ -24,7 +27,7 @@ const COLUMN_META = {
   DONE: { label: 'เสร็จแล้ว', color: '#238553', Icon: CircleCheck },
   CANCELLED: { label: 'ยกเลิก', color: '#6B7280', Icon: XCircle },
 }
-const COLUMNS = WORK_STATUSES.map((key) => ({
+export const COLUMNS = WORK_STATUSES.map((key) => ({
   key,
   ...(COLUMN_META[key] || { label: key, color: '#9CA3AF', Icon: CircleDashed }),
 }))
@@ -54,8 +57,9 @@ function Card({ item, onOpen }) {
 }
 
 export default function KanbanBoard({ projectId }) {
-  const { data, loading, error, reload } = useFetch(`/api/work?projectId=${projectId}&release=1`)
+  const { data, loading, error, errorStatus, reload } = useFetch(`/api/work?projectId=${projectId}&release=1`)
   const [selected, setSelected] = useState(null)
+  const phone = useIsPhone()
 
   const byStatus = useMemo(() => {
     const map = Object.fromEntries(COLUMNS.map((c) => [c.key, []]))
@@ -65,6 +69,7 @@ export default function KanbanBoard({ projectId }) {
     return map
   }, [data])
 
+  if (phone) return <PhoneBoard projectId={projectId} columns={COLUMNS} {...{ data, loading, error, errorStatus, reload }} />
   if (loading) return <LoadingCard />
   if (error) return <ErrorState detail={error} retry={reload} />
 

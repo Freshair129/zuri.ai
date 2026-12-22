@@ -10,11 +10,15 @@
 // @req FR-005 — the project-scoped All Work browser is a Work sub-view too:
 // the project layout already claimed `/all-work` for the Work tab, but only
 // Inventory linked to it, so arriving there dropped every sibling view.
-// @spec SDD-019, SDD-039, ADR-012, ADR-028
+// @req FR-299 — below 768px the board and work list draw the phone switch; the
+// other five views keep this bar until they are redesigned.
+// @spec SDD-019, SDD-039, ADR-012, ADR-028, ADR-125
 // @tested tests/unit/project-work-route.test.js, tests/unit/project-roadmap-ui.test.js
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { PM_WORK_VIEWS } from '@/modules/project-manager/navigation'
+import { useIsPhone } from '@/lib/use-is-phone'
+import PhoneWorkViews, { PHONE_WORK_SUFFIXES } from './phone/PhoneWorkViews'
 
 // Sub-views of the project "Work" tab (Execution Roadmap · Structure Plan ·
 // Board · Work Items · Schedule · Milestones · Dependency Map).
@@ -30,6 +34,10 @@ import { PM_WORK_VIEWS } from '@/modules/project-manager/navigation'
 // use Network — that icon is the sidebar's Dependencies entry.
 export default function WorkViewTabs({ projectId }) {
   const pathname = usePathname()
+  const phone = useIsPhone()
+  if (phone && PHONE_WORK_SUFFIXES.some((suffix) => pathname?.endsWith(suffix))) {
+    return <PhoneWorkViews projectId={projectId} pathname={pathname} />
+  }
   const views = PM_WORK_VIEWS.map((view) => ({
     ...view,
     href: `/projects/${projectId}${view.suffix}`,

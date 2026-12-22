@@ -146,6 +146,8 @@ status: generated
 - [apps/server/src/modules/project-manager/application/pipeline-state.js](../../../apps/server/src/modules/project-manager/application/pipeline-state.js) — `implements` (`annotation`)
 - [apps/server/src/modules/project-manager/application/work-release-policy.js](../../../apps/server/src/modules/project-manager/application/work-release-policy.js) — `implements` (`annotation`)
 - [apps/server/src/modules/project-manager/application/work-service.js](../../../apps/server/src/modules/project-manager/application/work-service.js) — `implements` (`annotation`)
+- [apps/server/src/modules/project-manager/components/phone/MoveStatusSheet.jsx](../../../apps/server/src/modules/project-manager/components/phone/MoveStatusSheet.jsx) — `implements` (`annotation`)
+- [apps/server/src/modules/project-manager/components/phone/PhoneBoard.jsx](../../../apps/server/src/modules/project-manager/components/phone/PhoneBoard.jsx) — `implements` (`annotation`)
 - [apps/server/src/modules/project-manager/components/StatusSelect.jsx](../../../apps/server/src/modules/project-manager/components/StatusSelect.jsx) — `implements` (`annotation`)
 - [apps/server/src/modules/project-manager/components/WorkpackageModal.jsx](../../../apps/server/src/modules/project-manager/components/WorkpackageModal.jsx) — `implements` (`annotation`)
 - [apps/server/src/modules/project-manager/components/WorkReleaseNotice.jsx](../../../apps/server/src/modules/project-manager/components/WorkReleaseNotice.jsx) — `implements` (`annotation`)
@@ -154,6 +156,7 @@ status: generated
 
 ### Test paths — graph bindings
 
+- [apps/server/tests/e2e/fr299-mobile-work.spec.js](../../../apps/server/tests/e2e/fr299-mobile-work.spec.js) — `verifies` (`test-reference`)
 - [apps/server/tests/e2e/pipeline-release-holds.spec.js](../../../apps/server/tests/e2e/pipeline-release-holds.spec.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/conversation-runtime-work-tool-port.test.js](../../../apps/server/tests/integration/conversation-runtime-work-tool-port.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr072-work-service-authorization.test.js](../../../apps/server/tests/integration/fr072-work-service-authorization.test.js) — `verifies` (`transitive`)
@@ -169,12 +172,11 @@ status: generated
 - [apps/server/tests/unit/authorization-seam-routes.test.js](../../../apps/server/tests/unit/authorization-seam-routes.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/context-composer.test.js](../../../apps/server/tests/unit/context-composer.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/conversation-analysis-contract.test.js](../../../apps/server/tests/unit/conversation-analysis-contract.test.js) — `verifies` (`transitive`)
-- [apps/server/tests/unit/global-view-drilldown.test.js](../../../apps/server/tests/unit/global-view-drilldown.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/plan-schema.test.js](../../../apps/server/tests/unit/plan-schema.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/status-select-release-batch.test.js](../../../apps/server/tests/unit/status-select-release-batch.test.js) — `verifies` (`test-reference`)
+- [apps/server/tests/unit/work-board-phone.test.js](../../../apps/server/tests/unit/work-board-phone.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/work-list-business-scope.test.js](../../../apps/server/tests/unit/work-list-business-scope.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/work-release-policy.test.js](../../../apps/server/tests/unit/work-release-policy.test.js) — `verifies` (`test-reference`)
-- [apps/server/tests/unit/work-surface-scope-inventory.test.js](../../../apps/server/tests/unit/work-surface-scope-inventory.test.js) — `verifies` (`transitive`)
 
 ## Limits
 

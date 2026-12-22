@@ -96,7 +96,7 @@ export function useFetch(path, deps = [], scopeKey = path) {
       }
     } catch (err) {
       if (sequence === requestSequence.current && currentScope.current === requestKey) {
-        setState({ data: null, loading: false, error: err.message, requestKey, requestPath: path })
+        setState({ data: null, loading: false, error: err.message, errorStatus: err.status, requestKey, requestPath: path })
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -107,7 +107,7 @@ export function useFetch(path, deps = [], scopeKey = path) {
     return () => { requestSequence.current += 1 }
   }, [reload])
 
-  return { data: state.data, loading: state.loading, error: state.error, requestKey: state.requestKey, reload }
+  return { data: state.data, loading: state.loading, error: state.error, errorStatus: state.errorStatus, requestKey: state.requestKey, reload }
 }
 
 // Written with createElement instead of JSX (this file keeps the plain .js

@@ -14,7 +14,8 @@ export default function ProjectBoardPage() {
   const { projectId } = useParams()
   return (
     <div>
-      <div className="mb-1">
+      {/* @req FR-299 — the phone header names the project instead. */}
+      <div className="mb-1 max-md:hidden">
         <h1 className="text-lg font-extrabold tracking-tight">การทำงาน</h1>
         <p className="text-xs text-muted">ลงมือทำงาน บันทึกผล และติดตามความคืบหน้าอย่างโปร่งใส</p>
       </div>
