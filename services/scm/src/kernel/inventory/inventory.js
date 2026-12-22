@@ -274,7 +274,13 @@ export const zRecordMovement = z.object({
   //   means base units; anything else must be a conversion the product
   //   declares, and the ledger row is written in base units (BR-037).
   unit: z.string().trim().min(1).max(20).nullable().optional(),
+  // @req FR-155 — the expiry printed on the received batch, parsed exactly as
+  //   the lot route parses it. Only a receipt that names its lot by code takes it.
+  expiresAt: zDate.nullable().optional(),
 }).strict().superRefine((value, ctx) => {
+  if (value.expiresAt && (value.kind !== 'RECEIPT' || !value.lotCode || value.lotId)) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['expiresAt'], message: 'expiresAt is accepted only on a RECEIPT that names a lotCode (and no lotId)' })
+  }
   if (value.kind !== 'ADJUSTMENT' && value.quantity <= 0) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['quantity'], message: 'RECEIPT and ISSUE take a positive quantity' })
   }

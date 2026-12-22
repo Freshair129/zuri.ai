@@ -8,9 +8,11 @@ import { listMovements, recordMovement } from '@/modules/inventory/application/i
 //   under manager authority, refusing by code an UNTRACKED product, a
 //   tracking-mode mismatch, an unknown or already-issued serial, and an ISSUE
 //   that would take on-hand below zero. Nothing here is ever edited or
-//   deleted. Refusals of scope are the FR-072 404.
+//   deleted. Refusals of scope are the FR-072 404. A lot receipt may carry
+//   `expiresAt` (the rules live with the writer).
 // @spec BR-002; SEC-001; BR-012
-// @tested tests/unit/inventory-routes.test.js, tests/integration/fr155-inventory-stock.test.js
+// @tested tests/unit/inventory-routes.test.js, tests/integration/fr155-inventory-stock.test.js,
+//   tests/integration/fr155-stock-movement-contract.test.js
 
 export const dynamic = 'force-dynamic'
 

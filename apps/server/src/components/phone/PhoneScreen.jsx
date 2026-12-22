@@ -3,7 +3,8 @@
 // @req FR-299 — a full-screen view below 768px with a back control, its own
 //   scroll and a sticky action bar. It is component state: no URL is added.
 // @spec ADR-125 D5, D6
-// @tested tests/unit/commerce-orders-phone.test.js, tests/e2e/fr299-mobile-orders.spec.js
+// @tested tests/unit/commerce-orders-phone.test.js, tests/e2e/fr299-mobile-orders.spec.js,
+//   tests/e2e/fr299-mobile-inventory.spec.js
 
 import { useEffect, useRef } from 'react'
 import { ChevronLeft, X } from 'lucide-react'

@@ -1,4 +1,4 @@
-// @req FR-155, FR-165 — public stock movements preserve Inventory policy and reserve the Procurement receipt reason.
+// @req FR-155, FR-165 — public stock movements (including a receipt expiry date) preserve Inventory policy and reserve the Procurement receipt reason.
 // @spec ADR-074 D3 — callers cannot bypass recorded receipt cost provenance through Inventory.
 // @tested test/component/inventory-stock.test.js
 // The stock core (FR-155) through the real SCM commands and queries: RECEIPT,
@@ -145,5 +145,20 @@ describe('[legacy] FR-155 Inventory stock ledger', () => {
     assert.deepEqual(after.movements.map((row) => row.id), before.movements.map((row) => row.id))
     const manual = await record({ productId: plain.id, kind: 'RECEIPT', quantity: 1, costSatang: 1234, reason: 'MANUAL_RECEIPT' })
     assert.deepEqual([manual.movements[0].reason, manual.movements[0].costSatang], ['MANUAL_RECEIPT', 1234])
+  })
+  test('a receipt expiry dates a new lot, fills an undated one, and another day refuses the whole receipt', async () => {
+    const row = await h.store.read((sql) => sql.get('SELECT productMasterId AS id FROM Product WHERE id = ?', lotted.id))
+    const { product } = await run('owner', 'inventory.product.create', { businessId: BIZ, code: 'TEA-DATED', productMasterId: row.id, trackingMode: 'LOT' })
+    const receive = (lotCode, expiresAt) => record({ productId: product.id, kind: 'RECEIPT', quantity: 1, lotCode, ...(expiresAt ? { expiresAt } : {}) })
+    const lotOf = async (code) => (await lots(product.id)).find((l) => l.code === code)
+    await receive('EXP-NEW', '2028-01-05')
+    assert.equal(String((await lotOf('EXP-NEW')).expiresAt).slice(0, 10), '2028-01-05')
+    await receive('EXP-LATE')
+    await receive('EXP-LATE', '2028-02-01')
+    assert.equal(String((await lotOf('EXP-LATE')).expiresAt).slice(0, 10), '2028-02-01')
+    await receive('EXP-LATE', '2028-02-01')
+    const before = await h.snapshot()
+    await rejects(receive('EXP-LATE', '2028-03-01'), { status: 409, code: 'PRODUCT_LOT_EXPIRY_CONFLICT' })
+    assert.deepEqual(await h.snapshot(), before)
   })
 })

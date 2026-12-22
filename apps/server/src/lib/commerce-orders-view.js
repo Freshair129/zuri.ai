@@ -5,6 +5,8 @@
 // @spec ADR-125 D4, D5 — presentation only; every rule stays on the server.
 // @tested tests/unit/commerce-orders-phone.test.js
 
+import { failureDetail as phoneFailureDetail } from '@/lib/phone-failure'
+
 export const STATUS_LABEL = { DRAFT: 'ร่าง', CONFIRMED: 'ยืนยันแล้ว', COMPLETED: 'เสร็จสิ้น', CANCELLED: 'ยกเลิก' }
 export const ORIGIN_LABEL = { CHAT: 'แชท', WALK_IN: 'หน้าร้าน', ONLINE: 'ออนไลน์' }
 export const PAY_STATE_LABEL = { UNPAID: 'ยังไม่ชำระ', PARTIAL: 'ชำระบางส่วน', PAID: 'ชำระครบ', OVERPAID: 'ชำระเกิน', REFUNDED: 'คืนเงินแล้ว' }
@@ -46,11 +48,8 @@ export function amountCorrection(value) {
   return ''
 }
 
-/** A failed write in Thai: what happened and what to do, never only a server code. */
+/** The shared phone failure text, plus the one refusal only Commerce has. */
 export function failureDetail(message) {
-  if (/VERSION_CONFLICT/.test(message)) return 'รายการนี้ถูกแก้ไขจากอีกเครื่องหนึ่ง โหลดข้อมูลล่าสุดแล้วทำอีกครั้ง'
   if (message === 'PAYMENT_REFERENCE_TAKEN') return 'เลขอ้างอิงธนาคารนี้ถูกใช้แล้ว ตรวจเลขบนสลิปอีกครั้ง'
-  if (/[\u0E00-\u0E7F]/.test(message)) return message
-  if (/fetch|network|Request failed/i.test(message)) return 'ติดต่อระบบไม่ได้ ตรวจสัญญาณอินเทอร์เน็ตแล้วลองอีกครั้ง'
-  return `ระบบไม่รับรายการนี้ โหลดข้อมูลล่าสุดแล้วลองอีกครั้ง (${message})`
+  return phoneFailureDetail(message)
 }

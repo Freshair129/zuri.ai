@@ -7,9 +7,8 @@
 // @tested tests/unit/commerce-orders-phone.test.js, tests/e2e/fr299-mobile-orders.spec.js
 
 import { useState } from 'react'
-import Link from 'next/link'
 import { ListFilter, Plus, RefreshCw, ShoppingCart } from 'lucide-react'
-import { sectionNavItems } from '@/components/layouts/MobileSectionNav'
+import PhoneTabs from '@/components/phone/PhoneTabs'
 import { COMMERCE_TABS } from '@/lib/module-tabs'
 import { PAY_STATE_LABEL, STATUS_LABEL, baht, customerLine, nextStep, ordersForCell } from '@/lib/commerce-orders-view'
 
@@ -23,35 +22,6 @@ export const PAY_STATE_TONE = {
   REFUNDED: 'bg-[var(--surface-mid)] text-muted',
 }
 export const pill = 'inline-flex shrink-0 items-center rounded-md px-2 py-0.5 text-[11.5px] font-bold'
-
-/** The Commerce tabs, with the sidebar-only destinations folded into "เพิ่มเติม". */
-function OrderTabs() {
-  const [open, setOpen] = useState(false)
-  const extra = sectionNavItems(PATH)
-  const tab = 'flex h-[44px] shrink-0 items-center whitespace-nowrap border-b-[3px] px-1 text-[13px]'
-  return (
-    <div className="mb-3">
-      <nav aria-label="Views" className="flex justify-between border-b border-[var(--border)]">
-        {COMMERCE_TABS.map((item) => {
-          const active = item.path === PATH
-          return (
-            <Link key={item.key} href={item.path} aria-current={active ? 'page' : undefined} className={`${tab} ${active ? 'border-[var(--brand)] font-extrabold text-[var(--text)]' : 'border-transparent font-semibold text-muted'}`}>
-              {item.label}
-            </Link>
-          )
-        })}
-        {extra.length > 0 && (
-          <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)} className={`${tab} border-transparent font-semibold text-muted`}>เพิ่มเติม</button>
-        )}
-      </nav>
-      {open && (
-        <div className="mt-1.5 flex flex-wrap justify-end gap-1.5">
-          {extra.map((item) => <Link key={item.path} href={item.path} className="btn flex items-center">{item.label}</Link>)}
-        </div>
-      )}
-    </div>
-  )
-}
 
 function OrderCard({ order, busy, onOpen, onStep }) {
   const step = nextStep(order)
@@ -117,7 +87,7 @@ export default function OrderList({ data, hasBusiness, includeClosed, busy, noti
           </>
         )}
       </div>
-      <OrderTabs />
+      <PhoneTabs path={PATH} tabs={COMMERCE_TABS} />
       {notices}
       {!hasBusiness && <p className="rounded-2xl border border-[var(--border)] bg-white p-4 text-[14px] text-muted">เลือกธุรกิจก่อนเพื่อดูออเดอร์</p>}
       {empty && <EmptyOrders includeClosed={includeClosed} onNew={onNew} onShowClosed={onToggleClosed} />}

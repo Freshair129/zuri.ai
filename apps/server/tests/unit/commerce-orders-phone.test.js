@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import OrderList from '@/modules/commerce/components/phone/OrderList'
 import OrderDetail, { PaymentSheet } from '@/modules/commerce/components/phone/OrderDetail'
-import { Feedback, LoadFailure } from '@/modules/commerce/components/phone/OrderNotices'
+import { Feedback, LoadFailure } from '@/components/phone/PhoneNotices'
 import { amountCorrection, customerLine, failureDetail, nextStep, ordersForCell } from '@/lib/commerce-orders-view'
 
 globalThis.React = React
@@ -136,8 +136,8 @@ describe('phone order detail and payment', () => {
 
 describe('phone error states', () => {
   it('offers a retry for a failed load and a way home without permission', () => {
-    expect(html(LoadFailure, { status: 500, onRetry: noop })).toContain('ลองใหม่')
-    const denied = html(LoadFailure, { status: 404, onRetry: noop })
+    expect(html(LoadFailure, { deniedTitle: "คุณยังไม่มีสิทธิ์ดูคำสั่งซื้อของธุรกิจนี้", failedTitle: "โหลดออเดอร์ไม่สำเร็จ", status: 500, onRetry: noop })).toContain('ลองใหม่')
+    const denied = html(LoadFailure, { deniedTitle: "คุณยังไม่มีสิทธิ์ดูคำสั่งซื้อของธุรกิจนี้", failedTitle: "โหลดออเดอร์ไม่สำเร็จ", status: 404, onRetry: noop })
     expect(denied).toContain('ยังไม่มีสิทธิ์')
     expect(denied).toContain('href="/overview"')
   })
