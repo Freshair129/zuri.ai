@@ -1,10 +1,10 @@
 ---
 id: ZAI:ADR-125
 title: Below 768px the Business shell becomes a mobile app shell
-version: "1.2.0"
+version: "1.3.0"
 status: accepted
 created_at: "2026-12-22"
-last_update: "2026-12-22"
+last_update: "2026-12-23"
 author: Claude
 superseded_by: null
 approval_scope: mobile-app-shell-below-768px-presentation-only
@@ -125,7 +125,9 @@ is built. Findings are from a source reading at `ce2a8498`.
 
 1. **Overview attention items for pending payments and low stock** (frame 4).
    The Business Home attention queue has no such rows today. This needs new
-   read-model data.
+   read-model data. **Still open (2026-12-23):** the phone overview shows the
+   existing attention rows only; neither row is built. Recorded by the
+   implementing agent; no decision or human approval is implied.
 2. **Lot expiry on the receive form** (frame 13). **Resolved 2026-12-22 by
    owner decision, relayed by the lead session: a reviewed contract extension.**
    `zRecordMovement` takes an optional `expiresAt` on a receipt that names a
@@ -178,3 +180,4 @@ and unchanged desktop navigation.
 | 1.0.0 | 2026-12-22 | accepted | Record the owner-approved mobile shell decisions | uncommitted | Claude |
 | 1.1.0 | 2026-12-22 | accepted | Resolve open item 2: a lot receipt may carry an expiry date | uncommitted | Claude |
 | 1.2.0 | 2026-12-22 | accepted | Open item 3: delegated default, create does not confirm (lead session, not a human approval) | uncommitted | Claude |
+| 1.3.0 | 2026-12-23 | accepted | Open item 1 note: overview built without the two rows, item stays open | uncommitted | Claude |
