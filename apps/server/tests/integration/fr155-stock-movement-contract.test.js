@@ -51,6 +51,20 @@ describe('FR-155 stock movement route contract', () => {
     expect(JSON.parse(audit.payloadJson)).not.toHaveProperty('expiresAt')
   })
 
+  it('takes an optional expiresAt on a lot receipt and keeps the response shape', async () => {
+    const { status, body } = await post({ businessId: business.id, productId: lotted.id, kind: 'RECEIPT', quantity: 2, lotCode: 'CON-DATED', expiresAt: '2027-03-05' })
+    expect(status).toBe(200)
+    expect(Object.keys(body).sort()).toEqual(RESPONSE_KEYS)
+    const lot = await prisma.productLot.findUnique({ where: { id: body.lotId } })
+    expect(lot.expiresAt.toISOString()).toBe('2027-03-05T00:00:00.000Z')
+  })
+
+  it('refuses expiresAt anywhere but a receipt that names a lotCode', async () => {
+    const { status, body } = await post({ businessId: business.id, productId: plain.id, kind: 'RECEIPT', quantity: 1, expiresAt: '2027-03-05' })
+    expect(status).toBe(400)
+    expect(body.issues.join(' ')).toContain('expiresAt is accepted only on a RECEIPT that names a lotCode')
+  })
+
   it('refuses a field it does not declare with a 400 that names it', async () => {
     const { status, body } = await post({ businessId: business.id, productId: plain.id, kind: 'RECEIPT', quantity: 1, colour: 'red' })
     expect(status).toBe(400)

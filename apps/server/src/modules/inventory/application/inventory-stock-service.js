@@ -48,6 +48,11 @@ import { INT32_MAX } from '../domain/inventory-stocktake'
 //   unit is converted through the product's ACTIVE unit conversions before a
 //   row is written, so the ledger only ever counts base units (BR-037); an
 //   unknown unit is refused, and a serial-tracked product accepts none.
+// @req FR-155 — a receipt that names a lot by code may carry `expiresAt`. A new
+//   lot is created with it; an existing undated lot takes it (audited with the
+//   previous value, `PRODUCT_LOT_EXPIRY_SET`); a lot dated another day refuses
+//   the whole receipt (`PRODUCT_LOT_EXPIRY_CONFLICT`); the same UTC day is
+//   accepted and the stored value kept.
 // @req FR-201, FR-205 — the summary counts services apart from uncounted goods
 //   and reports the phased-out SKUs; a phased-out SKU refuses a receipt
 //   through `movementRule`.
@@ -55,7 +60,8 @@ import { INT32_MAX } from '../domain/inventory-stocktake'
 //   ADR-074 D1, D2, D3, D4, D7; BR-026, BR-027, BR-028, BR-030
 // @tested tests/integration/fr155-inventory-stock.test.js,
 //   tests/integration/fr174-warehouse-locations.test.js,
-//   tests/integration/fr179-shelf-life-guard.test.js
+//   tests/integration/fr179-shelf-life-guard.test.js,
+//   tests/integration/fr155-receipt-lot-expiry.test.js
 
 const failure = (status, message) => Object.assign(new Error(message), { status })
 const actor = (viewer) => viewer?.principal?.id ?? null
@@ -176,7 +182,9 @@ export async function listSerialUnits({ businessId, productId, lotId, status, vi
 
 // ── Movement ────────────────────────────────────────────────────────────────
 
-async function resolveLot(tx, business, product, data) {
+const utcDay = (date) => date.toISOString().slice(0, 10)
+
+async function resolveLot(tx, business, product, data, { viewer } = {}) {
   if (data.lotId) {
     const lot = await tx.productLot.findUnique({ where: { id: data.lotId }, select: LOT_SELECT })
     if (!lot || lot.productId !== product.id) throw failure(422, 'PRODUCT_LOT_NOT_FOUND')
@@ -187,10 +195,14 @@ async function resolveLot(tx, business, product, data) {
     const existing = await tx.productLot.findUnique({ where: { productId_code: { productId: product.id, code: data.lotCode } }, select: LOT_SELECT })
     if (existing) {
       if (existing.status === 'CLOSED' && data.kind === 'RECEIPT') throw failure(409, 'PRODUCT_LOT_CLOSED')
+      if (data.expiresAt) {
+        if (!existing.expiresAt) await setLotExpiryIfUnset(tx, { businessId: business.id, lotId: existing.id, expiresAt: data.expiresAt, expectedVersion: existing.version }, { viewer })
+        else if (utcDay(existing.expiresAt) !== utcDay(data.expiresAt)) throw failure(409, 'PRODUCT_LOT_EXPIRY_CONFLICT')
+      }
       return existing
     }
     if (data.kind !== 'RECEIPT') throw failure(422, 'PRODUCT_LOT_NOT_FOUND')
-    return tx.productLot.create({ data: { code: data.lotCode, tenantId: business.tenantId, businessId: business.id, productId: product.id }, select: LOT_SELECT })
+    return tx.productLot.create({ data: { code: data.lotCode, tenantId: business.tenantId, businessId: business.id, productId: product.id, expiresAt: data.expiresAt ?? null }, select: LOT_SELECT })
   }
   return null
 }
@@ -230,7 +242,7 @@ export async function appendMovement(tx, input, { viewer } = {}) {
   const before = await onHandOf(tx, product.id)
   if (before + delta < 0) throw failure(409, 'INVENTORY_INSUFFICIENT_STOCK')
 
-  const lot = await resolveLot(tx, business, product, data)
+  const lot = await resolveLot(tx, business, product, data, { viewer })
   const occurredAt = data.occurredAt ?? new Date()
 
   // @req FR-176 — a customer-dedicated SKU (BR-028) leaves stock only for the
@@ -337,6 +349,7 @@ export async function appendMovement(tx, input, { viewer } = {}) {
       sourceLocationId: base.sourceLocationId, targetLocationId: base.targetLocationId, costSatang: base.costSatang,
       customerId: base.customerId, salesOrderId: base.salesOrderId, workOrderId: base.workOrderId,
       ...(unitConversion ? { unitConversion } : {}),
+      ...(data.expiresAt ? { expiresAt: data.expiresAt } : {}),
     },
   })
   await advanceLedgerFence(tx, { tenantId: business.tenantId, businessId: business.id })

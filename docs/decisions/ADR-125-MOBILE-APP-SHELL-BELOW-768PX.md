@@ -1,7 +1,7 @@
 ---
 id: ZAI:ADR-125
 title: Below 768px the Business shell becomes a mobile app shell
-version: "1.0.0"
+version: "1.1.0"
 status: accepted
 created_at: "2026-12-22"
 last_update: "2026-12-22"
@@ -126,10 +126,15 @@ is built. Findings are from a source reading at `ce2a8498`.
 1. **Overview attention items for pending payments and low stock** (frame 4).
    The Business Home attention queue has no such rows today. This needs new
    read-model data.
-2. **Lot expiry on the receive form** (frame 13). The movement contract
-   (`zRecordMovement`) has no `expiresAt`, and a receipt that names a new
-   `lotCode` creates the lot without one. The lot route accepts `expiresAt`. The
-   page needs either two calls or a reviewed contract extension.
+2. **Lot expiry on the receive form** (frame 13). **Resolved 2026-12-22 by
+   owner decision, relayed by the lead session: a reviewed contract extension.**
+   `zRecordMovement` takes an optional `expiresAt` on a receipt that names a
+   `lotCode`. A new lot is created with it; an existing lot without an expiry
+   takes it, audited with the previous value; the same date is accepted; a
+   different date refuses the whole receipt. No schema change. The wording of
+   ZAI:FR-155 does not mention an expiry on a receipt and was not amended: it
+   is a source-preserved record, so a wording change needs its own reviewed
+   requirement.
 3. **"สร้างออเดอร์และรับชำระ"** (frame 7). Whether this action also confirms
    the order is not decided. A payment can currently be recorded on a DRAFT
    order.
@@ -166,3 +171,4 @@ and unchanged desktop navigation.
 | Version | Date | Status | Summary | Commit Hash | Agent |
 |---|---|---|---|---|---|
 | 1.0.0 | 2026-12-22 | accepted | Record the owner-approved mobile shell decisions | uncommitted | Claude |
+| 1.1.0 | 2026-12-22 | accepted | Resolve open item 2: a lot receipt may carry an expiry date | uncommitted | Claude |
