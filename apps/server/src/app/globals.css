@@ -290,3 +290,11 @@ body {
   .phone-work-form .modal-surface .input { min-height: 48px; font-size: 16px; }
   .phone-work-form .modal-surface .btn-primary { min-height: 48px; color: #1A1710; }
 }
+
+/* @req FR-299 — the phone Business overview and the plan and KPI dialogs it
+   opens: 48px fields with 16px text, 44px buttons, 48px primary buttons. */
+@media (max-width: 767px) {
+  :where(.phone-overview button) { min-height: 44px; }
+  .phone-overview :is(input:not([type='checkbox'], [type='radio']), select, textarea) { min-height: 48px; font-size: 16px; }
+  .phone-overview .btn-primary { min-height: 48px; color: #1A1710; }
+}
