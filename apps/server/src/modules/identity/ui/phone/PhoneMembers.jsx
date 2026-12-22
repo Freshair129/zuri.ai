@@ -6,7 +6,8 @@
 // @req FR-038, FR-062 — the same rows, the same writes and the same read-only
 //   rule as the desktop cards; the form state is owned by the page.
 // @spec ADR-125 D4, D5, D6, SDD-035 — presentation only.
-// @tested tests/e2e/fr299-mobile-members.spec.js, tests/unit/member-list-view.test.js
+// @tested tests/e2e/fr299-mobile-members.spec.js, tests/unit/member-list-view.test.js,
+//   tests/e2e/fr038-member-status.spec.js
 
 import { useState } from 'react'
 import { ChevronDown, ChevronRight, History, KeyRound, Lock, Plus, Search, ShieldCheck } from 'lucide-react'
@@ -14,7 +15,7 @@ import BottomSheet from '@/components/layouts/BottomSheet'
 import PhoneScreen from '@/components/phone/PhoneScreen'
 import { DOMAINS } from '@/config/domains'
 import { useBackLayers } from '@/lib/use-back-layers'
-import { domainSummary, matchingMemberIds, memberCounts, scopeLabel, spansBusinesses, visibleDomainKeys } from '../../member-list-view'
+import { domainSummary, inactiveState, matchingMemberIds, memberCounts, scopeLabel, spansBusinesses, visibleDomainKeys } from '../../member-list-view'
 
 const card = 'rounded-2xl border border-[var(--border)] bg-white'
 const field = 'input !h-[48px] w-full !text-[16px]'
@@ -31,7 +32,7 @@ function Failure({ title, children }) {
 }
 
 /** One row per domain, the whole row is the switch. */
-function DomainSwitches({ keys, disabled, onToggle }) {
+function DomainSwitches({ keys, disabled, muted, onToggle }) {
   return (
     <div>
       {DOMAINS.map((domain) => {
@@ -40,7 +41,7 @@ function DomainSwitches({ keys, disabled, onToggle }) {
           <button key={domain.key} type="button" role="switch" aria-checked={on} aria-label={domain.label} disabled={disabled} onClick={() => onToggle(domain.key)}
             className="flex min-h-[52px] w-full items-center gap-3 border-b border-[var(--border)] text-left disabled:opacity-60">
             <span className={`min-w-0 flex-1 text-[14px] ${on ? 'font-bold' : ''}`}>{domain.label}</span>
-            <span aria-hidden className={`relative h-[28px] w-[48px] shrink-0 rounded-full ${on ? 'bg-[var(--brand)]' : 'bg-[#CBD5E1]'}`}>
+            <span aria-hidden className={`relative h-[28px] w-[48px] shrink-0 rounded-full ${on ? (muted ? 'bg-[#64748B]' : 'bg-[var(--brand)]') : 'bg-[#CBD5E1]'}`}>
               <span className={`absolute top-[3px] h-[22px] w-[22px] rounded-full bg-white shadow ${on ? 'left-[23px]' : 'left-[3px]'}`} />
             </span>
           </button>
@@ -55,18 +56,22 @@ const avatar = (name) => (
 )
 
 /** One member: the summary row, and its sheet while it is the open one. */
-export function PhoneMember({ membership, showBusiness, hidden, open, onOpen, onClose, manageable, role, setRole, domainKeys, toggle, busy, error, saved, dirty, save }) {
+export function PhoneMember({ membership, showBusiness, hidden, open, onOpen, onClose, manageable, inactive, editable, role, setRole, domainKeys, toggle, busy, error, saved, dirty, save }) {
   const { person } = membership
-  const effective = visibleDomainKeys(role, domainKeys)
+  // An inactive row shows what was stored on it, never an owner's "every domain".
+  const effective = visibleDomainKeys(inactive ? 'MEMBER' : role, domainKeys)
   const name = person.displayName
-  const meta = [person.code, manageable ? domainSummary(membership) : scopeLabel(membership)]
-  if (!manageable) meta.push(membership.role === 'OWNER' ? 'เจ้าของ' : 'สมาชิก')
+  const roleLabel = membership.role === 'OWNER' ? 'เจ้าของ' : 'สมาชิก'
+  const meta = [person.code]
+  if (!manageable) meta.push(scopeLabel(membership))
+  else if (!inactive) meta.push(domainSummary(membership))
+  if (!inactive && !manageable) meta.push(roleLabel)
   return (
     <>
       {!hidden && (
         <li data-testid="member-row">
-          <button type="button" onClick={onOpen} aria-label={`${manageable ? 'แก้ไขสิทธิ์' : 'ดูสิทธิ์'}ของ ${name}`}
-            className={`w-full rounded-2xl border border-[var(--border)] p-3 text-left ${manageable ? 'bg-white' : 'bg-[var(--bg-subtle)]'}`}>
+          <button type="button" onClick={onOpen} aria-label={`${editable ? 'แก้ไขสิทธิ์' : 'ดูสิทธิ์'}ของ ${name}${inactive ? ` (${inactive.label})` : ''}`}
+            className={`w-full rounded-2xl border border-[var(--border)] p-3 text-left ${editable ? 'bg-white' : 'bg-[var(--bg-subtle)]'}`}>
             <span className="flex items-center gap-2.5">
               {avatar(name)}
               <span className="min-w-0 flex-1">
@@ -74,12 +79,14 @@ export function PhoneMember({ membership, showBusiness, hidden, open, onOpen, on
                 <span className="block truncate text-[12px] text-muted">{meta.join(' · ')}</span>
                 {showBusiness && membership.business && <span className="block truncate text-[12px] text-muted">{membership.business.name}</span>}
               </span>
-              {manageable
+              {inactive
+                ? <span className={`${pill} bg-[var(--status-danger-bg)] text-[var(--status-danger)]`}>{inactive.label}</span>
+                : manageable
                 ? <span className={`${pill} ${membership.role === 'OWNER' ? 'bg-[var(--brand-surface)] text-[var(--brand-dark)]' : 'bg-[var(--surface-mid)] text-muted'}`}>{membership.role === 'OWNER' ? 'เจ้าของ' : 'สมาชิก'}</span>
                 : <span className={`${pill} bg-[var(--surface-mid)] text-muted`}><Lock size={12} aria-hidden /> อ่านอย่างเดียว</span>}
               <ChevronRight size={16} aria-hidden className="shrink-0 text-muted" />
             </span>
-            {!manageable && <span className="mt-1.5 block text-[12px] text-muted">จัดการนอกหน้านี้ — แสดงไว้เพื่อให้เห็นว่าใครเข้าถึงได้</span>}
+            {!inactive && !manageable && <span className="mt-1.5 block text-[12px] text-muted">จัดการนอกหน้านี้ — แสดงไว้เพื่อให้เห็นว่าใครเข้าถึงได้</span>}
             {error && <span className="mt-1.5 block text-[12px] font-bold text-[var(--status-danger)]">บันทึกไม่สำเร็จ — แตะเพื่อดู</span>}
           </button>
         </li>
@@ -90,19 +97,20 @@ export function PhoneMember({ membership, showBusiness, hidden, open, onOpen, on
           <p id="member-role" className="mt-2.5 text-[12px] font-bold">บทบาท</p>
           <div role="radiogroup" aria-labelledby="member-role" className="mt-1 grid grid-cols-2 gap-1 rounded-xl bg-[var(--surface-mid)] p-1">
             {[['OWNER', 'เจ้าของ'], ['MEMBER', 'สมาชิก']].map(([value, label]) => (
-              <button key={value} type="button" role="radio" aria-checked={role === value} disabled={!manageable} onClick={() => setRole(value)}
+              <button key={value} type="button" role="radio" aria-checked={role === value} disabled={!editable} onClick={() => setRole(value)}
                 className={`h-[44px] rounded-lg text-[14px] disabled:opacity-60 ${role === value ? 'bg-white font-extrabold shadow-sm' : 'text-muted'}`}>{label}</button>
             ))}
           </div>
-          <p className="mb-1 mt-3 text-[12px] font-bold text-muted">โดเมนที่มองเห็น · เปิดอยู่ {effective.length} จาก {DOMAINS.length}</p>
-          {role === 'OWNER' && <p className="mb-1 text-[12px] text-muted">สิทธิ์การมองเห็นของเจ้าของผูกกับบทบาท ครอบคลุมทุกโดเมนในปัจจุบัน</p>}
-          <DomainSwitches keys={effective} disabled={!manageable || role === 'OWNER'} onToggle={toggle} />
+          <p className="mb-1 mt-3 text-[12px] font-bold text-muted">{inactive ? 'โดเมนที่บันทึกไว้ในรายการนี้ (ไม่มีผล)' : `โดเมนที่มองเห็น · เปิดอยู่ ${effective.length} จาก ${DOMAINS.length}`}</p>
+          {!inactive && role === 'OWNER' && <p className="mb-1 text-[12px] text-muted">สิทธิ์การมองเห็นของเจ้าของผูกกับบทบาท ครอบคลุมทุกโดเมนในปัจจุบัน</p>}
+          <DomainSwitches keys={effective} disabled={!editable || role === 'OWNER'} muted={Boolean(inactive)} onToggle={toggle} />
           <div className="sticky bottom-[-16px] -mx-4 -mb-4 border-t border-[var(--border)] bg-white px-4 pb-4 pt-2.5">
-            {!manageable && <p className="text-[12px] text-muted">การเป็นสมาชิกระดับ Tenant — แสดงไว้ที่นี่ แต่ต้องจัดการนอกหน้านี้</p>}
+            {inactive && <p className="text-[13px] font-bold text-[var(--status-danger)]">{inactive.reason}</p>}
+            {!inactive && !manageable && <p className="text-[12px] text-muted">การเป็นสมาชิกระดับ Tenant — แสดงไว้ที่นี่ แต่ต้องจัดการนอกหน้านี้</p>}
             {error && <Failure title="บันทึกไม่สำเร็จ">{error}</Failure>}
             {saved && !dirty && !error && <p role="status" className="mb-2 rounded-xl bg-[var(--status-success-bg)] px-3 py-2 text-[13px]">บันทึกสิทธิ์แล้ว</p>}
-            {manageable && dirty && !busy && <p className="mb-2 text-[12px] text-muted">ยังไม่ได้บันทึกการแก้ไข</p>}
-            {manageable && <button type="button" className={primary} disabled={busy} onClick={save}>{busy ? 'กำลังบันทึก…' : 'บันทึกสิทธิ์'}</button>}
+            {editable && dirty && !busy && <p className="mb-2 text-[12px] text-muted">ยังไม่ได้บันทึกการแก้ไข</p>}
+            {editable && <button type="button" className={primary} disabled={busy} onClick={save}>{busy ? 'กำลังบันทึก…' : 'บันทึกสิทธิ์'}</button>}
           </div>
         </BottomSheet>
       )}
@@ -167,6 +175,7 @@ export default function PhoneMembers({ memberships, added, renderMember, renderA
   const showBusiness = spansBusinesses(memberships)
   const businessName = showBusiness ? null : memberships.find((row) => row.business)?.business.name
   const chips = [['all', 'ทั้งหมด'], ['OWNER', 'เจ้าของ'], ['MEMBER', 'สมาชิก']]
+  if (counts.INACTIVE) chips.push(['INACTIVE', 'ไม่ได้ใช้งาน'])
 
   return (
     <div className="pb-20">

@@ -2,12 +2,13 @@
 // @spec SDD-017, SEC-003, docs/features/FR-038-profile-and-permissions.md
 // @tested tests/unit/profile-permission-service.test.js
 // @tested tests/integration/fr038-business-membership-add.test.js,
-//   tests/integration/tenant-relationship-boundary.test.js
+//   tests/integration/tenant-relationship-boundary.test.js,
+//   tests/integration/fr038-inactive-membership-access.test.js
 import prisma from '@/lib/db'
 import { z } from 'zod'
 import { DOMAINS } from '@/config/domains'
 import { zMembershipRole } from '@/lib/validation/enums'
-import { resolveViewer } from './resolve-viewer'
+import { isExpired, resolveViewer } from './resolve-viewer'
 import { ownsBusiness } from './viewer-authority'
 import { grantBusinessMembership } from './membership-grant-service'
 import { findPersonRelatedToTenant } from './tenant-relationship'
@@ -141,8 +142,13 @@ export async function listUserPermissions({ db = prisma, resolve = resolveViewer
       business: { select: { id: true, code: true, name: true } },
     },
   })
+  const now = Date.now()
   return memberships.map((membership) => ({
     ...membership,
+    // Every state stays listed, so each row has to say whether it grants
+    // anything. Judged here, by the clock and the expiry rule the resolver
+    // uses: an ACTIVE row past `expiresAt` gives no access either.
+    accessState: membership.status === 'ACTIVE' && isExpired(membership, now) ? 'EXPIRED' : membership.status,
     domainKeys: parseDomainKeys(membership.domainKeysJson),
     // The server states authority; the client must not infer it. Tenant-wide
     // rows are shown read-only rather than dropped, because a hidden grant is

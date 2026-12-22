@@ -17,6 +17,27 @@ describe('profile and permission service', () => {
     await expect(listUserPermissions({ db: {}, resolve: async () => makeViewer() })).rejects.toMatchObject({ status: 403 })
   })
 
+  it('keeps every state listed and states which rows give access', async () => {
+    const past = new Date(Date.now() - 1000)
+    const rows = [
+      { id: 'active', status: 'ACTIVE', expiresAt: null },
+      { id: 'future', status: 'ACTIVE', expiresAt: new Date(Date.now() + 60_000) },
+      { id: 'expired', status: 'ACTIVE', expiresAt: past },
+      { id: 'pending', status: 'PENDING', expiresAt: null },
+      { id: 'suspended', status: 'SUSPENDED', expiresAt: null },
+      { id: 'revoked', status: 'REVOKED', expiresAt: past },
+    ].map((row) => ({ ...row, businessId: 'business-a', domainKeysJson: '[]' }))
+    const db = {
+      business: { findMany: vi.fn().mockResolvedValue([{ tenantId: 'tenant-a' }]) },
+      membership: { findMany: vi.fn().mockResolvedValue(rows) },
+    }
+    const listed = await listUserPermissions({ db, resolve: owner })
+    expect(listed.map((row) => [row.id, row.accessState])).toEqual([
+      ['active', 'ACTIVE'], ['future', 'ACTIVE'], ['expired', 'EXPIRED'],
+      ['pending', 'PENDING'], ['suspended', 'SUSPENDED'], ['revoked', 'REVOKED'],
+    ])
+  })
+
   it('writes Membership role and domain allow-list with an audit event', async () => {
     const db = {
       membership: {
