@@ -7,8 +7,12 @@ const path = require('node:path')
 const { test, expect } = require('@playwright/test')
 const { loginAsOwner, readScope } = require('./e2e-auth')
 
-const SHOTS = path.resolve(__dirname, '../../../../.playwright-mcp/mobile-orders')
-const shot = (page, name) => page.screenshot({ path: path.join(SHOTS, `${name}.png`) })
+// Screenshots stay in Playwright's output unless a reviewer asks for them elsewhere.
+const shot = (page, name) => page.screenshot({
+  path: process.env.ZURI_E2E_SHOTS_DIR
+    ? path.resolve(process.env.ZURI_E2E_SHOTS_DIR, `${name}.png`)
+    : test.info().outputPath(`${name}.png`),
+})
 const ORDERS_URL = /\/api\/commerce\/orders\?/
 
 /** Neither the page nor any open overlay may scroll sideways. */
@@ -121,6 +125,78 @@ test.describe('FR-299 mobile orders', () => {
     await expect(card).toContainText('เสร็จสิ้น')
     await card.getByRole('button', { name: `เปิดออเดอร์ ${code}` }).click()
     await detail.getByRole('button', { name: 'ย้อนกลับ' }).click()
+    await expect(detail).toHaveCount(0)
+  })
+
+  test('closes one overlay per Back press and leaves no stale history entry', async ({ page }) => {
+    test.setTimeout(120000)
+    await openOrders(page)
+    await page.goto('/commerce')
+    await page.getByRole('navigation', { name: 'Views' }).getByRole('link', { name: 'คำสั่งซื้อ', exact: true }).click()
+    await expect(page).toHaveURL(/\/commerce\/orders$/)
+    const order = await createOrder(page, 'ปุ่มย้อนกลับ', 40)
+    await page.getByRole('button', { name: 'โหลดใหม่' }).click()
+    const level = () => page.evaluate(() => window.history.state?.zuriLayer || 0)
+    const card = page.getByTestId('order-card').filter({ hasText: order.code })
+    const detail = page.getByRole('dialog', { name: order.code })
+    const sheet = page.getByRole('dialog', { name: 'รับชำระ' })
+    const compose = page.getByRole('dialog', { name: 'ออเดอร์ใหม่' })
+
+    // New-order form: Back closes it, and what was typed is still there.
+    await page.getByRole('button', { name: 'ออเดอร์ใหม่', exact: true }).click()
+    await compose.getByLabel('รายการ 1', { exact: true }).fill('ค้างไว้')
+    await expect.poll(level).toBe(1)
+    await page.goBack()
+    await expect(compose).toHaveCount(0)
+    await expect(page).toHaveURL(/\/commerce\/orders$/)
+    await page.getByRole('button', { name: 'ออเดอร์ใหม่', exact: true }).click()
+    await expect(compose.getByLabel('รายการ 1', { exact: true })).toHaveValue('ค้างไว้')
+    await compose.getByRole('button', { name: 'ปิด', exact: true }).click()
+    await expect.poll(level).toBe(0)
+
+    // Sheet over order detail: one layer per Back.
+    await card.getByRole('button', { name: `เปิดออเดอร์ ${order.code}` }).click()
+    await detail.getByRole('button', { name: 'รับชำระ', exact: true }).click()
+    await sheet.getByLabel('อ้างอิงธนาคาร', { exact: true }).fill('BACK-REF')
+    await expect.poll(level).toBe(2)
+    await page.goBack()
+    await expect(sheet).toHaveCount(0)
+    await expect(detail).toBeVisible()
+    await detail.getByRole('button', { name: 'รับชำระ', exact: true }).click()
+    await expect(sheet.getByLabel('อ้างอิงธนาคาร', { exact: true })).toHaveValue('BACK-REF')
+    await page.goBack()
+    await expect(sheet).toHaveCount(0)
+    await page.goBack()
+    await expect(detail).toHaveCount(0)
+    await expect(card).toBeVisible()
+    await expect(page).toHaveURL(/\/commerce\/orders$/)
+    expect(await level()).toBe(0)
+
+    // A card button that opens both layers at once, then closed on screen.
+    await card.getByRole('button', { name: 'ยืนยัน', exact: true }).click()
+    await expect(card).toContainText('ยืนยันแล้ว')
+    await card.getByRole('button', { name: 'รับชำระ', exact: true }).click()
+    await expect.poll(level).toBe(2)
+    await sheet.getByRole('button', { name: 'ปิด', exact: true }).click()
+    await expect.poll(level).toBe(1)
+    await detail.getByRole('button', { name: 'ย้อนกลับ' }).click()
+    await expect.poll(level).toBe(0)
+
+    // Nothing stale is left: one Back now leaves for the page before this one,
+    // and the App Router still navigates both ways.
+    await page.goBack()
+    await expect(page).toHaveURL(/\/commerce$/)
+    await page.goForward()
+    await expect(page).toHaveURL(/\/commerce\/orders$/)
+    await expect(card).toBeVisible()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+
+    // A reload with an overlay open lands on a clean list with no leftover entry.
+    await card.getByRole('button', { name: `เปิดออเดอร์ ${order.code}` }).click()
+    await expect.poll(level).toBe(1)
+    await page.reload()
+    await expect(card).toBeVisible()
+    await expect.poll(level).toBe(0)
     await expect(detail).toHaveCount(0)
   })
 

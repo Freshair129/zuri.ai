@@ -10,6 +10,7 @@ import { useScope } from '@/context/ScopeContext'
 import { PAYMENT_KINDS, PAYMENT_METHODS, SALES_ORDER_ACTIONS, SALES_ORDER_ORIGINS } from '@/lib/validation/enums'
 import { KIND_LABEL, METHOD_LABEL, ORIGIN_LABEL, PAY_STATE_LABEL, PAY_STATUS_LABEL, STATUS_LABEL, baht, isOpenOrder as isOpen } from '@/lib/commerce-orders-view'
 import { useIsPhone } from '@/lib/use-is-phone'
+import { useBackLayers } from '@/lib/use-back-layers'
 import OrderList from '@/modules/commerce/components/phone/OrderList'
 import OrderDetail, { PaymentSheet } from '@/modules/commerce/components/phone/OrderDetail'
 import PhoneScreen from '@/modules/commerce/components/phone/PhoneScreen'
@@ -25,6 +26,7 @@ import { Feedback, LoadFailure } from '@/modules/commerce/components/phone/Order
 // @req FR-299 — below 768px the same state and writes present as cards, a
 //   full-screen order, a payment sheet and a full-screen new-order form; the
 //   desktop tree is the one that was here before.
+//   Back closes the top overlay first.
 // @spec ADR-125 D4, D5, D6
 // @spec ADR-065; SEC-001 — every request names the selected Business as a
 //   selector the server validates against the trusted viewer.
@@ -196,6 +198,17 @@ export default function CommerceOrdersPage() {
   const open = data?.orders.find((o) => o.id === openId)
 
   const canCreate = lines.some((l) => (l.productId || l.description) && l.unitPrice !== '')
+  // The phone overlays, bottom to top. The on-screen close controls and Back share these.
+  const clearFeedback = () => { setError(''); setMessage('') }
+  const closeCompose = () => { clearFeedback(); setComposing(false) }
+  const closeOrder = () => { clearFeedback(); setSheet(null); setOpenId(null) }
+  const closeSheet = () => setSheet(null)
+  useBackLayers(!isPhone ? [] : [
+    ...(composing ? [closeCompose] : []),
+    ...(open ? [closeOrder] : []),
+    ...(open && sheet ? [closeSheet] : []),
+  ])
+
   const orderFields = (
     <fieldset disabled={busy} className="grid gap-3 md:grid-cols-3">
       <Select label="ที่มา" options={SALES_ORDER_ORIGINS.map((o) => [o, ORIGIN_LABEL[o]])} {...bindForm('origin')} />
@@ -215,7 +228,6 @@ export default function CommerceOrdersPage() {
 
   if (isPhone) {
     const reload = () => { setError(''); setErrorStatus(null); refresh().catch(loadFailed) }
-    const clearFeedback = () => { setError(''); setMessage('') }
     const notices = <Feedback error={data ? error : ''} errorTitle={errorTitle} message={message} onReload={reload} />
     const openSheet = (name) => { if (name) clearFeedback(); setSheet(name) }
     const openPayment = (order) => {
@@ -261,7 +273,7 @@ export default function CommerceOrdersPage() {
         setSheet={openSheet}
         issueStock={issueStock}
         setIssueStock={setIssueStock}
-        onClose={() => { clearFeedback(); setSheet(null); setOpenId(null) }}
+        onClose={closeOrder}
         onAct={actAndClose}
         onPay={openPayment}
         isAttested={isPaymentSelfAttested}
@@ -275,12 +287,12 @@ export default function CommerceOrdersPage() {
         busy={busy}
         notices={notices}
         onRecord={async (order) => { if (await record(order)) setSheet(null) }}
-        onClose={() => setSheet(null)}
+        onClose={closeSheet}
       />}
       {composing && <PhoneScreen
         title="ออเดอร์ใหม่"
         closeLabel="ปิด"
-        onClose={() => { clearFeedback(); setComposing(false) }}
+        onClose={closeCompose}
         bar={<div className="w-full">
           {!canCreate && <p className="mb-1.5 text-[12px] text-muted">ใส่รายการและราคาต่อหน่วยก่อนสร้างออเดอร์</p>}
           <button type="button" className="btn btn-primary h-[48px] w-full" onClick={async () => { if (await create()) setComposing(false) }} disabled={busy || !canCreate}>สร้างออเดอร์</button>
