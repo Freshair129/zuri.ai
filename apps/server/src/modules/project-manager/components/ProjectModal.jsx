@@ -32,7 +32,11 @@ export default function ProjectModal({ open, onClose, workspaces = [], project, 
   // (`.brain/rca/2026-08-17-read-scope-outran-the-write-scope.md`).
   // `members` are Membership rows with their Person included.
   const team = useFetch(project?.id ? `/api/projects/${project.id}/team` : null, [project?.id])
-  const candidates = (team.data?.members || []).map((membership) => membership.person).filter(Boolean)
+  // Someone without access is not offered; the current PIC stays selectable so
+  // saving an unrelated field does not clear it.
+  const candidates = (team.data?.members || [])
+    .filter((membership) => membership.accessState === 'ACTIVE' || membership.person?.id === form.picPersonId)
+    .map((membership) => membership.person).filter(Boolean)
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }))

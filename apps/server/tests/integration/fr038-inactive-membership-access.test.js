@@ -5,6 +5,7 @@ import { makeViewer } from '../factories/viewer'
 import { resolveViewer } from '@/modules/identity/resolve-viewer'
 import { resolveAuthorizationContext } from '@/modules/identity/authorization-context'
 import { updateUserPermissions } from '@/modules/identity/profile-permission-service'
+import { listProjectTeam } from '@/modules/project-manager/application/project-team-service'
 
 // @req FR-038, FR-191 — what a non-active Membership actually gives, and what
 //   the permission write does when it is aimed at one (it refuses). The roster
@@ -66,6 +67,19 @@ describe('a Membership that is not active', () => {
   it.each(CASES)('%s gives no access, even as OWNER', async (tag, data) => {
     const { person } = await grant(`N-${tag}`, data)
     await expectNoAccess(person.id)
+  })
+
+  it('the project Team tab read states which listed rows give no access', async () => {
+    const expected = []
+    for (const [tag, data] of [['ACTIVE', { status: 'ACTIVE' }], ...CASES]) {
+      const { membership } = await grant(`T-${tag}`, data)
+      expected.push([membership.id, tag])
+    }
+    const workspace = await prisma.workspace.create({ data: { code: `WS-I${suffix}`, name: 'W', scopeType: 'BUSINESS', tenantId: tenant.id, businessId: business.id } })
+    const project = await prisma.project.create({ data: { code: `PRJ-I${suffix}`, name: 'P', workspaceId: workspace.id, businessId: business.id } })
+    const team = await listProjectTeam(project.id, { viewer: await ownerViewer() })
+    const states = new Map(team.members.map((member) => [member.id, member.accessState]))
+    expect(expected.map(([id]) => [id, states.get(id)])).toEqual(expected)
   })
 
   it.each(CASES)('%s: a permission update is refused and writes nothing', async (tag, data) => {

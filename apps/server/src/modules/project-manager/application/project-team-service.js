@@ -6,6 +6,7 @@ import prisma from '@/lib/db'
 import { z } from 'zod'
 import { zMembershipRole } from '@/lib/validation/enums'
 import { ownsBusiness, seesBusiness } from '@/modules/identity/viewer-authority'
+import { isExpired } from '@/modules/identity/resolve-viewer'
 import { revokeMembership } from '@/modules/identity/membership-lifecycle-service'
 import { grantBusinessMembership } from '@/modules/identity/membership-grant-service'
 import { findPersonRelatedToTenant } from '@/modules/identity/tenant-relationship'
@@ -113,12 +114,16 @@ export async function listProjectTeam(projectId, { db = prisma, viewer } = {}) {
       : Promise.resolve([]),
   ])
   const loadByMembershipId = new Map(loads.map((load) => [load.membershipId, load.activeWorkItems]))
+  const now = Date.now()
   return {
     businessId: workspace.businessId,
     canManage,
     workspace: { id: workspace.id, businessId: workspace.businessId, tenantId: workspace.tenantId },
     members: memberships.map((membership) => ({
       ...membership,
+      // @req FR-038 — a row stays listed after it stops giving access (it can
+      // still hold assigned work), so the server says which rows those are.
+      accessState: membership.status === 'ACTIVE' && isExpired(membership, now) ? 'EXPIRED' : membership.status,
       activeWorkItems: loadByMembershipId.get(membership.id) || 0,
       mutable: Boolean(workspace.businessId && membership.businessId === workspace.businessId),
     })),

@@ -47,11 +47,13 @@ const STEP_DEFS = [
 
 /**
  * Members with access to one Business, counting the viewer once. HR people
- * records are not members, so they do not complete the invite step.
+ * records are not members, so they do not complete the invite step, and nor
+ * does a row the roster states is not ACTIVE (revoked, suspended, expired).
  */
 export function countBusinessMembers(memberships, { businessId, viewerId }) {
   if (!Array.isArray(memberships)) return undefined
-  const others = memberships.filter((m) => m.businessId === businessId && m.personId !== viewerId)
+  const others = memberships.filter((m) => m.businessId === businessId && m.personId !== viewerId
+    && (!m.accessState || m.accessState === 'ACTIVE'))
   return 1 + new Set(others.map((m) => m.personId)).size
 }
 

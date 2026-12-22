@@ -8399,7 +8399,7 @@
           "title": "My Profile (/profile) shows the resolved local account, language preference, LINE-link state, and local session",
           "declared": "done",
           "status": "verified",
-          "codeCount": 8,
+          "codeCount": 9,
           "testCount": 27
         },
         {
@@ -18600,7 +18600,7 @@
           "title": "My Profile (/profile) shows the resolved local account, language preference, LINE-link state, and local session",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 16,
+          "codeCount": 17,
           "testCount": 27
         }
       ],
@@ -18608,6 +18608,7 @@
         "apps/server/src/app/(pm)/platform/users/page.jsx",
         "apps/server/src/app/(pm)/profile/layout.jsx",
         "apps/server/src/app/(pm)/profile/page.jsx",
+        "apps/server/src/app/(pm)/projects/[projectId]/team/page.jsx",
         "apps/server/src/app/api/platform/users/memberships/route.js",
         "apps/server/src/app/api/platform/users/route.js",
         "apps/server/src/app/api/profile/route.js",
