@@ -12,6 +12,10 @@
 // once, with a copy affordance), and revoke behind a confirmation.
 // @spec SEC-006
 // @tested tests/unit/platform-users-view.test.js
+// @req FR-299 — below 768px the same page draws summary rows and a permission
+// sheet; the form state and the writes below are shared with the desktop cards.
+// @spec ADR-125 D4, D6
+// @tested tests/e2e/fr299-mobile-members.spec.js
 import { useState } from 'react'
 import { ShieldCheck, KeyRound, Copy, UserPlus, History } from 'lucide-react'
 import { Card, ErrorState, Field, PageHeader, SectionTitle } from '@/components/ui'
@@ -25,12 +29,16 @@ import {
   inviteBusinessOptions,
   validateMemberInvite,
 } from '@/modules/identity/platform-users-view'
+import PhoneMembers, { PhoneAddMember, PhoneMember } from '@/modules/identity/ui/phone/PhoneMembers'
+import { LoadFailure } from '@/components/phone/PhoneNotices'
+import { useIsPhone } from '@/lib/use-is-phone'
 
-function PermissionRow({ membership, onSaved }) {
+function usePermissionForm(membership, onSaved) {
   const [role, setRole] = useState(membership.role)
   const [domainKeys, setDomainKeys] = useState(membership.domainKeys)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
+  const [saved, setSaved] = useState(false)
   // @req FR-062 — authority is the server's statement, not a client inference.
   // A row the server did not mark manageable is read-only here; previously every
   // row rendered a working-looking Save, and three quarters of them could only
@@ -40,8 +48,10 @@ function PermissionRow({ membership, onSaved }) {
   const save = async () => {
     setBusy(true)
     setError(null)
+    setSaved(false)
     try {
       await api('/api/platform/users', { method: 'PATCH', body: { membershipId: membership.id, role, domainKeys } })
+      setSaved(true)
       onSaved()
     } catch (caught) {
       // This `catch` is the point of the fix: without it a rejected save became
@@ -52,6 +62,12 @@ function PermissionRow({ membership, onSaved }) {
       setBusy(false)
     }
   }
+  const dirty = role !== membership.role || [...domainKeys].sort().join() !== [...membership.domainKeys].sort().join()
+  return { manageable, role, setRole, domainKeys, toggle, busy, error, saved, dirty, save }
+}
+
+function PermissionRow({ membership, onSaved }) {
+  const { manageable, role, setRole, domainKeys, toggle, busy, error, save } = usePermissionForm(membership, onSaved)
   const effectiveKeys = role === 'OWNER' ? DOMAINS.map((domain) => domain.key) : domainKeys
   return (
     <Card>
@@ -82,7 +98,7 @@ function PermissionRow({ membership, onSaved }) {
  * edited, never added to, so a colleague with an account had no path to a first
  * Business-level grant (D3-identity-onboarding-forms-12).
  */
-function AddMemberCard({ added, onResult, onAdded }) {
+function useAddMemberForm({ onResult, onAdded }) {
   const scope = useScope()
   const { options, defaultId } = inviteBusinessOptions({
     businesses: scope.businesses,
@@ -115,12 +131,18 @@ function AddMemberCard({ added, onResult, onAdded }) {
       setIdentifier('')
       setDomainKeys([])
       onAdded()
+      return created
     } catch (caught) {
       setError(describeInviteFailure(caught))
     } finally {
       setBusy(false)
     }
   }
+  return { options, selected, setBusinessId, identifier, setIdentifier, domainKeys, toggle, busy, error, submit }
+}
+
+function AddMemberCard({ added, onResult, onAdded }) {
+  const { options, selected, setBusinessId, identifier, setIdentifier, domainKeys, toggle, busy, error, submit } = useAddMemberForm({ onResult, onAdded })
 
   return (
     <Card>
@@ -155,6 +177,28 @@ function AddMemberCard({ added, onResult, onAdded }) {
         {error && <p className="mt-2 text-[10px] text-[var(--danger)]" role="alert">{error}</p>}
       </form>
     </Card>
+  )
+}
+
+function PhoneMemberForm({ membership, onSaved, ...view }) {
+  return <PhoneMember membership={membership} {...usePermissionForm(membership, onSaved)} {...view} />
+}
+
+/**
+ * The add form's state is held here, above the screen that shows it, so a
+ * half-typed or refused invite is still there after the screen is closed.
+ */
+function PhoneUsers({ memberships, added, onResult, reload }) {
+  const form = useAddMemberForm({ onResult, onAdded: reload })
+  return (
+    <PhoneMembers
+      memberships={memberships}
+      added={added}
+      renderMember={(membership, { key, ...view }) => <PhoneMemberForm key={key} membership={membership} onSaved={reload} {...view} />}
+      renderAdd={(view) => <PhoneAddMember {...form} {...view} />}
+      apiKeys={<ApiKeyPanel />}
+      accessHistory={<AccessHistoryPanel />}
+    />
   )
 }
 
@@ -375,8 +419,15 @@ function AccessHistoryPanel() {
 export default function UsersPermissionsPage() {
   const users = useFetch('/api/platform/users')
   const [added, setAdded] = useState(null)
-  if (users.loading) return <LoadingCard />
-  if (users.error) return <ErrorState title="ไม่มีสิทธิ์เข้าถึง" detail={users.error} retry={users.reload} />
+  const isPhone = useIsPhone()
+  // On a phone the list stays up while it reloads, so the open sheet and its
+  // "saved" line are not thrown away by the save that triggered the reload.
+  if (users.loading && !(isPhone && users.data)) return <LoadingCard />
+  if (users.error) {
+    if (isPhone) return <LoadFailure status={users.errorStatus} deniedTitle="คุณยังไม่มีสิทธิ์ดูผู้ใช้และสิทธิ์" failedTitle="โหลดรายชื่อสมาชิกไม่สำเร็จ" onRetry={users.reload} />
+    return <ErrorState title="ไม่มีสิทธิ์เข้าถึง" detail={users.error} retry={users.reload} />
+  }
+  if (isPhone) return <PhoneUsers memberships={users.data} added={added} onResult={setAdded} reload={users.reload} />
   return (
     <div>
       <PageHeader eyebrow="แพลตฟอร์ม" title="ผู้ใช้และสิทธิ์" subtitle="บทบาทสมาชิกและสิทธิ์มองเห็นรายโดเมน — เฉพาะเจ้าของเท่านั้น" />
