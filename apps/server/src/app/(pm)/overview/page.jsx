@@ -18,6 +18,9 @@
 // @tested tests/unit/overview-split.test.js, tests/e2e/fr041-business-first.spec.js
 // @tested tests/unit/fr059-strategy-edit-ui.test.js, tests/e2e/fr059-strategy-edit.spec.js
 // @tested tests/unit/fr060-business-home-read-model.test.js, tests/unit/fr060-business-home-visibility.test.js
+// @req FR-299 — below 768px the same data renders through PhoneOverview.
+// @spec ADR-125 D1, D4, D5
+// @tested tests/unit/overview-phone.test.js, tests/e2e/fr299-mobile-overview.spec.js
 
 import { useState } from 'react'
 import Link from 'next/link'
@@ -40,6 +43,11 @@ import { buildBusinessHomeReadModel, DOMAIN_STATE } from '@/modules/business/app
 // its Key-Result row (business-home-read-model.js), so a card's pill and an
 // attention-queue entry about the same Key Result never disagree.
 import { keyResultStatus } from '@/modules/project-manager/progress/key-result-progress'
+import PhoneOverview from '@/modules/project-manager/components/phone/PhoneOverview'
+import { isEmptyBusiness, overviewDateTh, overviewDomainRows } from '@/lib/overview-phone-view'
+import { useIsPhone } from '@/lib/use-is-phone'
+import { domainsForBusiness } from '@/modules/identity/viewer-domains'
+import { isDomainVisible } from '@/config/domains'
 
 // @req FR-060 — the cross-domain half of Business Home: briefing, per-domain
 // health and the attention queue. Every figure comes from the pure projection in
@@ -136,6 +144,22 @@ function ProjectProgressRow({ project }) {
         {(project.workstreams || []).map((ws) => <span key={ws.id} className="pill pill-planned">{modeLabelTh(ws.executionMode)}</span>)}
       </div>
     </Link>
+  )
+}
+
+function ExecutionModesCard({ projects }) {
+  return (
+    <Card>
+      <SectionTitle caption="รูปแบบการทำงานมาตรฐาน 7 แบบ">รูปแบบการทำงาน</SectionTitle>
+      <div className="space-y-1.5">
+        {Object.entries(MODE_LABELS).map(([mode, label], i) => (
+          <Link key={mode} href={`/execution/${SLUG_BY_MODE[mode]}`} className="flex items-center justify-between rounded-xl border border-[#ECEEF1] p-2.5 hover:bg-brand-surface">
+            <span className="text-[11px] font-bold">{i + 1}. {modeLabelTh(mode)}</span>
+            <span className="pill pill-planned">{(projects || []).reduce((s, p) => s + (p.workstreams || []).filter((w) => w.executionMode === mode).length, 0)} กลุ่มงาน</span>
+          </Link>
+        ))}
+      </div>
+    </Card>
   )
 }
 
@@ -386,7 +410,7 @@ function BusinessOverview({ scope }) {
     // explicit while the /projects page uses the stable list DTO.
     params.set('view', 'overview')
   }
-  const { data: projects, loading, error, reload } = useFetch(
+  const { data: projects, loading, error, errorStatus, reload } = useFetch(
     businessId ? `/api/projects?${params.toString()}` : null,
     [businessId],
   )
@@ -395,6 +419,7 @@ function BusinessOverview({ scope }) {
     [businessId],
   )
   const router = useRouter()
+  const isPhone = useIsPhone()
   const refreshStrategy = async () => {
     // The strategy response owns the grouped KPI projection and attention rows.
     // Re-read it after every write; refresh the route projection as well.
@@ -458,6 +483,85 @@ function BusinessOverview({ scope }) {
     memberCount: countBusinessMembers(members.data, { businessId, viewerId: viewer.data?.principal?.id }),
   })
 
+  const activeProjects = (projects || []).filter((p) => p.status === 'ACTIVE').length
+  const kpiScorecard = (
+    <BusinessKpiScorecard
+      businessId={businessId}
+      kpiGroups={strategy.data?.kpis || []}
+      canManage={isOwner}
+      loading={strategy.loading}
+      error={strategy.error}
+      retry={strategy.reload}
+      onSaved={refreshStrategy}
+    />
+  )
+  const wigExecution = (
+    <BusinessWigExecution
+      businessId={businessId}
+      execution={strategy.data?.wigExecution}
+      goals={strategy.data?.goals || []}
+      canManage={isOwner}
+      onSaved={refreshStrategy}
+    />
+  )
+  const strategyCard = (
+    <StrategyCard
+      strategy={strategy.data}
+      loading={strategy.loading}
+      error={strategy.error}
+      reload={strategy.reload}
+      businessId={businessId}
+      isOwner={isOwner}
+      projects={projects}
+    />
+  )
+
+  if (isPhone) {
+    // Offer no domain until the viewer lands, so no row is one the guard refuses.
+    const granted = viewer.data ? domainsForBusiness(viewer.data, businessId) : []
+    const empty = isEmptyBusiness({ projects, strategy: strategy.data, attention: home.attention })
+    const sections = [
+      { key: 'plan', title: 'ทิศทางธุรกิจ · แผนและเป้าหมาย', content: strategyCard },
+      strategy.data && { key: 'kpi', title: 'ตัวชี้วัดธุรกิจ', content: kpiScorecard },
+      strategy.data && { key: 'wig', title: 'ติดตามเป้าหมายประจำสัปดาห์', content: wigExecution },
+      !empty && { key: 'health', title: 'สรุปและสุขภาพธุรกิจ', content: <><BriefingCard briefing={home.briefing} /><DomainHealthCard health={home.health} /></> },
+      !empty && {
+        key: 'projects',
+        title: 'โปรเจกต์ทั้งหมด',
+        content: (projects || []).length === 0
+          ? <p className="rounded-2xl border border-[var(--border)] bg-white p-3 text-[13px] text-muted">ยังไม่มีโปรเจกต์ในธุรกิจนี้</p>
+          : <div className="space-y-2">{(projects || []).map((p) => <ProjectProgressRow key={p.id} project={p} />)}</div>,
+      },
+      !empty && { key: 'modes', title: 'รูปแบบการทำงาน', content: <ExecutionModesCard projects={projects} /> },
+    ].filter(Boolean)
+
+    return (
+      <PhoneOverview
+        key={businessId}
+        dateLabel={overviewDateTh(new Date())}
+        // A first strategy read is waited for only when there is no Project to show.
+        loading={loading || (!viewer.data && viewer.loading) || (!projects?.length && strategy.loading && !strategy.data)}
+        error={error}
+        errorStatus={errorStatus}
+        onRetry={() => { reload(); strategy.reload() }}
+        strategyState={{ loading: strategy.loading && !strategy.data, error: strategy.error, reload: strategy.reload }}
+        attention={home.attention}
+        canOpenProjects={Boolean(viewer.data) && isDomainVisible('projects', granted)}
+        figures={[
+          { label: 'โปรเจกต์ที่กำลังดำเนินการ', value: activeProjects },
+          { label: 'กลุ่มงาน', value: workstreamCount },
+          { label: 'ด่านตรวจที่ยังไม่ผ่าน', value: openGates, warn: openGates > 0 },
+          { label: 'เหตุการณ์สำคัญที่เสร็จ', value: `${milestonesDone}/${milestonesTotal}` },
+        ]}
+        empty={empty}
+        isOwner={isOwner}
+        domainRows={overviewDomainRows({ grantedKeys: granted, business: scope.shell.activeBusiness, health: home.health, attention: home.attention })}
+        checklist={firstRun}
+        sections={sections}
+      />
+    )
+  }
+
   return (
     <div>
       <PageHeader
@@ -479,31 +583,9 @@ function BusinessOverview({ scope }) {
           </div>
           <DomainHealthCard health={home.health} />
           <AttentionCard attention={home.attention} />
-          <BusinessKpiScorecard
-            businessId={businessId}
-            kpiGroups={strategy.data?.kpis || []}
-            canManage={isOwner}
-            loading={strategy.loading}
-            error={strategy.error}
-            retry={strategy.reload}
-            onSaved={refreshStrategy}
-          />
-          <BusinessWigExecution
-            businessId={businessId}
-            execution={strategy.data?.wigExecution}
-            goals={strategy.data?.goals || []}
-            canManage={isOwner}
-            onSaved={refreshStrategy}
-          />
-          <StrategyCard
-            strategy={strategy.data}
-            loading={strategy.loading}
-            error={strategy.error}
-            reload={strategy.reload}
-            businessId={businessId}
-            isOwner={isOwner}
-            projects={projects}
-          />
+          {kpiScorecard}
+          {wigExecution}
+          {strategyCard}
           <Card className="mb-4">
             <SectionTitle caption="เปิดแต่ละด้านโดยไม่เปลี่ยนธุรกิจที่เลือก">ด้านของธุรกิจ</SectionTitle>
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -532,17 +614,7 @@ function BusinessOverview({ scope }) {
                 <div className="space-y-2.5">{(projects || []).map((p) => <ProjectProgressRow key={p.id} project={p} />)}</div>
               )}
             </Card>
-            <Card>
-              <SectionTitle caption="รูปแบบการทำงานมาตรฐาน 7 แบบ">รูปแบบการทำงาน</SectionTitle>
-              <div className="space-y-1.5">
-                {Object.entries(MODE_LABELS).map(([mode, label], i) => (
-                  <Link key={mode} href={`/execution/${SLUG_BY_MODE[mode]}`} className="flex items-center justify-between rounded-xl border border-[#ECEEF1] p-2.5 hover:bg-brand-surface">
-                    <span className="text-[11px] font-bold">{i + 1}. {modeLabelTh(mode)}</span>
-                    <span className="pill pill-planned">{(projects || []).reduce((s, p) => s + (p.workstreams || []).filter((w) => w.executionMode === mode).length, 0)} กลุ่มงาน</span>
-                  </Link>
-                ))}
-              </div>
-            </Card>
+            <ExecutionModesCard projects={projects} />
           </div>
         </>
       )}

@@ -11,7 +11,7 @@ import Link from 'next/link'
 import { AlertTriangle, Lock, RefreshCw } from 'lucide-react'
 import { failureDetail } from '@/lib/phone-failure'
 
-export function LoadFailure({ status, deniedTitle, failedTitle, onRetry }) {
+export function LoadFailure({ status, deniedTitle, failedTitle, onRetry, homeHref = '/overview', homeLabel = 'กลับหน้าหลัก' }) {
   // The reads answer the FR-072 404 to a viewer without the domain.
   if (status === 403 || status === 404) {
     return (
@@ -20,10 +20,10 @@ export function LoadFailure({ status, deniedTitle, failedTitle, onRetry }) {
           <span className="grid h-[40px] w-[40px] shrink-0 place-items-center rounded-xl bg-[var(--surface-mid)] text-muted"><Lock size={20} aria-hidden /></span>
           <div className="min-w-0">
             <p className="font-bold">{deniedTitle}</p>
-            <p className="text-[12px] text-muted">ขอสิทธิ์จากเจ้าของธุรกิจ หรือกลับไปหน้าหลัก</p>
+            <p className="text-[12px] text-muted">{homeHref === '/overview' ? 'ขอสิทธิ์จากเจ้าของธุรกิจ หรือกลับไปหน้าหลัก' : 'ขอสิทธิ์จากเจ้าของธุรกิจ'}</p>
           </div>
         </div>
-        <Link href="/overview" className="btn mt-3 flex h-[48px] w-full items-center justify-center">กลับหน้าหลัก</Link>
+        <Link href={homeHref} className="btn mt-3 flex h-[48px] w-full items-center justify-center">{homeLabel}</Link>
       </div>
     )
   }
