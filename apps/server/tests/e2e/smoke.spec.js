@@ -82,7 +82,7 @@ test.describe('universal routes', () => {
   test('audit log keeps the installation-wide operator boundary', async ({ page }) => {
     await page.goto('/audit')
     await expect(page.getByRole('heading', { name: 'Audit Log' })).toBeVisible()
-    await expect(page.getByText('Audit events are an installation-wide read and require operator authority')).toBeVisible()
+    await expect(page.getByText('หน้านี้สำหรับผู้ดูแลระบบเท่านั้น')).toBeVisible()
   })
 
   test('backup page has export and import preview', async ({ page }) => {
