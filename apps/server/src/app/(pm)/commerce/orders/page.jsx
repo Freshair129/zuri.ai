@@ -8,13 +8,13 @@ import { selfVerificationRefusalMessage } from '@/lib/self-verification-ui'
 import { commerceRefusalMessage } from '@/lib/commerce-refusal-ui'
 import { useScope } from '@/context/ScopeContext'
 import { PAYMENT_KINDS, PAYMENT_METHODS, SALES_ORDER_ACTIONS, SALES_ORDER_ORIGINS } from '@/lib/validation/enums'
-import { KIND_LABEL, METHOD_LABEL, ORIGIN_LABEL, PAY_STATE_LABEL, PAY_STATUS_LABEL, STATUS_LABEL, baht, isOpenOrder as isOpen } from '@/lib/commerce-orders-view'
+import { KIND_LABEL, METHOD_LABEL, ORIGIN_LABEL, PAY_STATE_LABEL, PAY_STATUS_LABEL, STATUS_LABEL, baht, failureDetail, isOpenOrder as isOpen } from '@/lib/commerce-orders-view'
 import { useIsPhone } from '@/lib/use-is-phone'
 import { useBackLayers } from '@/lib/use-back-layers'
 import OrderList from '@/modules/commerce/components/phone/OrderList'
 import OrderDetail, { PaymentSheet } from '@/modules/commerce/components/phone/OrderDetail'
-import PhoneScreen from '@/modules/commerce/components/phone/PhoneScreen'
-import { Feedback, LoadFailure } from '@/modules/commerce/components/phone/OrderNotices'
+import PhoneScreen from '@/components/phone/PhoneScreen'
+import { Feedback, LoadFailure } from '@/components/phone/PhoneNotices'
 
 // @req FR-166 — the orders console: create a sales order (lines that may name
 //   an inventory SKU, a conversation, a customer), confirm it, complete it
@@ -228,7 +228,7 @@ export default function CommerceOrdersPage() {
 
   if (isPhone) {
     const reload = () => { setError(''); setErrorStatus(null); refresh().catch(loadFailed) }
-    const notices = <Feedback error={data ? error : ''} errorTitle={errorTitle} message={message} onReload={reload} />
+    const notices = <Feedback error={data ? error : ''} errorTitle={errorTitle} message={message} onReload={reload} detail={failureDetail} />
     const openSheet = (name) => { if (name) clearFeedback(); setSheet(name) }
     const openPayment = (order) => {
       // Typed values survive closing the sheet, but never move to another order.
@@ -258,7 +258,7 @@ export default function CommerceOrdersPage() {
         hasBusiness={Boolean(business)}
         includeClosed={filter === 'all'}
         busy={busy}
-        notices={open || composing ? null : <>{error && !data && <LoadFailure status={errorStatus} onRetry={reload} />}{notices}</>}
+        notices={open || composing ? null : <>{error && !data && <LoadFailure status={errorStatus} deniedTitle="คุณยังไม่มีสิทธิ์ดูคำสั่งซื้อของธุรกิจนี้" failedTitle="โหลดออเดอร์ไม่สำเร็จ" onRetry={reload} />}{notices}</>}
         onToggleClosed={() => setFilter((value) => (value === 'all' ? 'open' : 'all'))}
         onReload={reload}
         onOpen={openOrder}

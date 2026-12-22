@@ -42,7 +42,7 @@
     "requirementCount": 284,
     "verifiedRequirementCount": 246,
     "progressPercent": 93.5,
-    "gapCount": 87,
+    "gapCount": 88,
     "gaps": [
       {
         "domain": "agent",
@@ -340,18 +340,20 @@
           "apps/server/src/app/(pm)/commerce/orders/page.jsx",
           "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
           "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
-          "apps/server/src/modules/commerce/components/phone/OrderNotices.jsx",
-          "apps/server/src/modules/commerce/components/phone/PhoneScreen.jsx",
           "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
           "apps/server/tests/e2e/fr250-navigation.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
           "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
           "apps/server/tests/unit/back-layers.test.js",
           "apps/server/tests/unit/commerce-orders-phone.test.js",
           "apps/server/tests/unit/commerce-routes.test.js",
+          "apps/server/tests/unit/inventory-phone.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
           "apps/server/tests/unit/mobile-nav.test.js",
           "apps/server/tests/unit/mobile-shell-render.test.js",
+          "apps/server/tests/unit/scm-console-routes.test.js",
           "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
         ]
       },
@@ -669,6 +671,35 @@
           "services/conversation-runtime/test/core-ports.test.js",
           "services/conversation-runtime/test/smoke-core.test.js",
           "services/conversation-runtime/test/turn-runtime.test.js"
+        ]
+      },
+      {
+        "domain": "inventory",
+        "id": "REQ-FR-299",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-299 is partial",
+        "evidence": [
+          "apps/server/src/app/(pm)/inventory/page.jsx",
+          "apps/server/src/modules/inventory/components/phone/MovementScreen.jsx",
+          "apps/server/src/modules/inventory/components/phone/PhoneInventory.jsx",
+          "apps/server/src/modules/inventory/components/phone/ProductList.jsx",
+          "apps/server/src/modules/inventory/ui/stock-phone-view.js",
+          "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
+          "apps/server/tests/e2e/fr250-navigation.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+          "apps/server/tests/e2e/navigation-reachability.spec.js",
+          "apps/server/tests/unit/back-layers.test.js",
+          "apps/server/tests/unit/commerce-orders-phone.test.js",
+          "apps/server/tests/unit/commerce-routes.test.js",
+          "apps/server/tests/unit/inventory-phone.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/mobile-nav.test.js",
+          "apps/server/tests/unit/mobile-shell-render.test.js",
+          "apps/server/tests/unit/scm-console-routes.test.js",
+          "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
         ]
       },
       {
@@ -1703,14 +1734,18 @@
           "apps/server/src/components/layouts/MobileShell.jsx",
           "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
           "apps/server/tests/e2e/fr250-navigation.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
           "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
           "apps/server/tests/unit/back-layers.test.js",
           "apps/server/tests/unit/commerce-orders-phone.test.js",
           "apps/server/tests/unit/commerce-routes.test.js",
+          "apps/server/tests/unit/inventory-phone.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
           "apps/server/tests/unit/mobile-nav.test.js",
           "apps/server/tests/unit/mobile-shell-render.test.js",
+          "apps/server/tests/unit/scm-console-routes.test.js",
           "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
         ]
       }
@@ -2855,24 +2890,26 @@
           "title": "Mobile app shell below 768px",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 5,
-          "testCount": 11,
+          "codeCount": 3,
+          "testCount": 15,
           "evidence": [
             "apps/server/src/app/(pm)/commerce/orders/page.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
-            "apps/server/src/modules/commerce/components/phone/OrderNotices.jsx",
-            "apps/server/src/modules/commerce/components/phone/PhoneScreen.jsx",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/unit/back-layers.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
             "apps/server/tests/unit/commerce-routes.test.js",
+            "apps/server/tests/unit/inventory-phone.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/mobile-nav.test.js",
             "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/scm-console-routes.test.js",
             "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
           ]
         }
@@ -3041,18 +3078,20 @@
             "apps/server/src/app/(pm)/commerce/orders/page.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
-            "apps/server/src/modules/commerce/components/phone/OrderNotices.jsx",
-            "apps/server/src/modules/commerce/components/phone/PhoneScreen.jsx",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/unit/back-layers.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
             "apps/server/tests/unit/commerce-routes.test.js",
+            "apps/server/tests/unit/inventory-phone.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/mobile-nav.test.js",
             "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/scm-console-routes.test.js",
             "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
           ]
         }
@@ -3837,7 +3876,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 43
+          "testCount": 45
         },
         {
           "id": "FR-161",
@@ -5016,16 +5055,16 @@
           "title": "Inventory catalogue identity (คลังสินค้า)",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 14,
-          "testCount": 43
+          "codeCount": 16,
+          "testCount": 45
         },
         {
           "id": "FR-155",
           "title": "Inventory stock ledger",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 8,
-          "testCount": 27
+          "codeCount": 12,
+          "testCount": 31
         },
         {
           "id": "FR-156",
@@ -5176,16 +5215,16 @@
           "title": "A barcode, GTIN, supplier code, manufacturer part or legacy code is an attribute of exactly one SKU, and an intake resolves an identifier…",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 8,
-          "testCount": 23
+          "codeCount": 9,
+          "testCount": 25
         },
         {
           "id": "FR-204",
           "title": "A pack size is a unit conversion on the SKU, never a second SKU, and the ledger counts base units only (BR-037)",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 9,
-          "testCount": 24
+          "codeCount": 12,
+          "testCount": 26
         },
         {
           "id": "FR-205",
@@ -5193,7 +5232,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 10
+          "testCount": 11
         },
         {
           "id": "FR-206",
@@ -5278,6 +5317,36 @@
             "services/conversation-runtime/test/core-ports.test.js",
             "services/conversation-runtime/test/smoke-core.test.js",
             "services/conversation-runtime/test/turn-runtime.test.js"
+          ]
+        },
+        {
+          "id": "FR-299",
+          "title": "Mobile app shell below 768px",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 5,
+          "testCount": 15,
+          "evidence": [
+            "apps/server/src/app/(pm)/inventory/page.jsx",
+            "apps/server/src/modules/inventory/components/phone/MovementScreen.jsx",
+            "apps/server/src/modules/inventory/components/phone/PhoneInventory.jsx",
+            "apps/server/src/modules/inventory/components/phone/ProductList.jsx",
+            "apps/server/src/modules/inventory/ui/stock-phone-view.js",
+            "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/unit/back-layers.test.js",
+            "apps/server/tests/unit/commerce-orders-phone.test.js",
+            "apps/server/tests/unit/commerce-routes.test.js",
+            "apps/server/tests/unit/inventory-phone.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/scm-console-routes.test.js",
+            "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
           ]
         }
       ],
@@ -5460,6 +5529,34 @@
             "services/conversation-runtime/test/core-ports.test.js",
             "services/conversation-runtime/test/smoke-core.test.js",
             "services/conversation-runtime/test/turn-runtime.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-299",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-299 is partial",
+          "evidence": [
+            "apps/server/src/app/(pm)/inventory/page.jsx",
+            "apps/server/src/modules/inventory/components/phone/MovementScreen.jsx",
+            "apps/server/src/modules/inventory/components/phone/PhoneInventory.jsx",
+            "apps/server/src/modules/inventory/components/phone/ProductList.jsx",
+            "apps/server/src/modules/inventory/ui/stock-phone-view.js",
+            "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/unit/back-layers.test.js",
+            "apps/server/tests/unit/commerce-orders-phone.test.js",
+            "apps/server/tests/unit/commerce-routes.test.js",
+            "apps/server/tests/unit/inventory-phone.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/scm-console-routes.test.js",
+            "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
           ]
         }
       ],
@@ -7569,7 +7666,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 43
+          "testCount": 45
         },
         {
           "id": "FR-164",
@@ -8682,7 +8779,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 43
+          "testCount": 45
         },
         {
           "id": "FR-155",
@@ -8690,7 +8787,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 27
+          "testCount": 31
         },
         {
           "id": "FR-156",
@@ -8977,7 +9074,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 23
+          "testCount": 25
         },
         {
           "id": "FR-204",
@@ -8985,7 +9082,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 24
+          "testCount": 26
         },
         {
           "id": "FR-206",
@@ -9792,7 +9889,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 4,
-          "testCount": 11,
+          "testCount": 15,
           "evidence": [
             "apps/server/src/components/layouts/AppShell.jsx",
             "apps/server/src/components/layouts/BottomSheet.jsx",
@@ -9800,14 +9897,18 @@
             "apps/server/src/components/layouts/MobileShell.jsx",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/unit/back-layers.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
             "apps/server/tests/unit/commerce-routes.test.js",
+            "apps/server/tests/unit/inventory-phone.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/mobile-nav.test.js",
             "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/scm-console-routes.test.js",
             "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
           ]
         }
@@ -10647,14 +10748,18 @@
             "apps/server/src/components/layouts/MobileShell.jsx",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/unit/back-layers.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
             "apps/server/tests/unit/commerce-routes.test.js",
+            "apps/server/tests/unit/inventory-phone.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/mobile-nav.test.js",
             "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/scm-console-routes.test.js",
             "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
           ]
         }
@@ -13259,16 +13364,16 @@
           "title": "Inventory catalogue identity (คลังสินค้า)",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 29,
-          "testCount": 43
+          "codeCount": 31,
+          "testCount": 45
         },
         {
           "id": "FR-155",
           "title": "Inventory stock ledger",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 10,
-          "testCount": 27
+          "codeCount": 14,
+          "testCount": 31
         },
         {
           "id": "FR-156",
@@ -13314,9 +13419,13 @@
         "apps/server/src/modules/inventory/application/inventory-recipe-service.js",
         "apps/server/src/modules/inventory/application/inventory-stock-service.js",
         "apps/server/src/modules/inventory/application/scm-core-facade.js",
+        "apps/server/src/modules/inventory/components/phone/MovementScreen.jsx",
+        "apps/server/src/modules/inventory/components/phone/PhoneInventory.jsx",
+        "apps/server/src/modules/inventory/components/phone/ProductList.jsx",
         "apps/server/src/modules/inventory/components/recipe-ui.js",
         "apps/server/src/modules/inventory/domain/inventory.js",
         "apps/server/src/modules/inventory/index.js",
+        "apps/server/src/modules/inventory/ui/stock-phone-view.js",
         "apps/server/src/modules/procurement/application/supplier-cost-sheet-service.js",
         "apps/server/src/modules/procurement/components/cost-sheet-ui.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
@@ -13328,11 +13437,14 @@
         "apps/server/tests/e2e/fr164-supplier-cost-sheet-import.spec.js",
         "apps/server/tests/e2e/fr211-control-domain-map.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
         "apps/server/tests/integration/backup.test.js",
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
         "apps/server/tests/integration/fr075-restore-authorization.test.js",
         "apps/server/tests/integration/fr154-inventory-catalog.test.js",
         "apps/server/tests/integration/fr155-inventory-stock.test.js",
+        "apps/server/tests/integration/fr155-receipt-lot-expiry.test.js",
+        "apps/server/tests/integration/fr155-stock-movement-contract.test.js",
         "apps/server/tests/integration/fr156-inventory-recipe.test.js",
         "apps/server/tests/integration/fr165-goods-receipt.test.js",
         "apps/server/tests/integration/fr176-customization-work-order.test.js",
@@ -13359,6 +13471,7 @@
         "apps/server/tests/unit/fr045-backup-contract.test.js",
         "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
         "apps/server/tests/unit/inventory-domain.test.js",
+        "apps/server/tests/unit/inventory-phone.test.js",
         "apps/server/tests/unit/inventory-recipe-ui.test.js",
         "apps/server/tests/unit/inventory-routes.test.js",
         "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
@@ -14668,16 +14781,16 @@
           "title": "A barcode, GTIN, supplier code, manufacturer part or legacy code is an attribute of exactly one SKU, and an intake resolves an identifier…",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 10,
-          "testCount": 23
+          "codeCount": 11,
+          "testCount": 25
         },
         {
           "id": "FR-204",
           "title": "A pack size is a unit conversion on the SKU, never a second SKU, and the ledger counts base units only (BR-037)",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 11,
-          "testCount": 24
+          "codeCount": 14,
+          "testCount": 26
         },
         {
           "id": "FR-205",
@@ -14685,7 +14798,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 10
+          "testCount": 11
         },
         {
           "id": "FR-206",
@@ -14722,10 +14835,14 @@
         "apps/server/src/modules/inventory/application/inventory-hygiene-service.js",
         "apps/server/src/modules/inventory/application/inventory-identity-service.js",
         "apps/server/src/modules/inventory/application/inventory-stock-service.js",
+        "apps/server/src/modules/inventory/components/phone/MovementScreen.jsx",
+        "apps/server/src/modules/inventory/components/phone/PhoneInventory.jsx",
+        "apps/server/src/modules/inventory/components/phone/ProductList.jsx",
         "apps/server/src/modules/inventory/domain/inventory-governance.js",
         "apps/server/src/modules/inventory/domain/inventory.js",
         "apps/server/src/modules/inventory/index.js",
         "apps/server/src/modules/inventory/ui/sku-console.js",
+        "apps/server/src/modules/inventory/ui/stock-phone-view.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/backup-service.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
@@ -14733,6 +14850,7 @@
         "apps/server/tests/e2e/fr206-sku-hygiene.spec.js",
         "apps/server/tests/e2e/fr211-control-domain-map.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
         "apps/server/tests/integration/backup.test.js",
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
         "apps/server/tests/integration/fr075-restore-authorization.test.js",
@@ -14759,6 +14877,7 @@
         "apps/server/tests/unit/inventory-domain.test.js",
         "apps/server/tests/unit/inventory-governance.test.js",
         "apps/server/tests/unit/inventory-hygiene-page.test.js",
+        "apps/server/tests/unit/inventory-phone.test.js",
         "apps/server/tests/unit/inventory-product-page.test.js",
         "apps/server/tests/unit/inventory-routes.test.js",
         "apps/server/tests/unit/inventory-sku-console.test.js",
@@ -23596,6 +23715,7 @@
       "primaryDomain": "project-manager",
       "contributorDomains": [
         "commerce",
+        "inventory",
         "project-manager"
       ],
       "useCase": "ใช้งานบนโทรศัพท์ได้ด้วยหัวจอแถวเดียว แถบล่างที่มีชื่อ และเมนูรวม โดยไม่ต้องเลื่อนจอแนวนอน",
@@ -23611,34 +23731,45 @@
           "title": "Mobile app shell below 768px",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 13,
-          "testCount": 11
+          "codeCount": 20,
+          "testCount": 15
         }
       ],
       "evidence": [
         "apps/server/src/app/(pm)/commerce/orders/page.jsx",
+        "apps/server/src/app/(pm)/inventory/page.jsx",
         "apps/server/src/components/layouts/AppShell.jsx",
         "apps/server/src/components/layouts/BottomSheet.jsx",
         "apps/server/src/components/layouts/MobileSectionNav.jsx",
         "apps/server/src/components/layouts/MobileShell.jsx",
+        "apps/server/src/components/phone/PhoneNotices.jsx",
+        "apps/server/src/components/phone/PhoneScreen.jsx",
+        "apps/server/src/components/phone/PhoneTabs.jsx",
         "apps/server/src/lib/commerce-orders-view.js",
         "apps/server/src/lib/mobile-nav.js",
+        "apps/server/src/lib/phone-failure.js",
         "apps/server/src/lib/use-back-layers.js",
         "apps/server/src/lib/use-is-phone.js",
         "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
         "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
-        "apps/server/src/modules/commerce/components/phone/OrderNotices.jsx",
-        "apps/server/src/modules/commerce/components/phone/PhoneScreen.jsx",
+        "apps/server/src/modules/inventory/components/phone/MovementScreen.jsx",
+        "apps/server/src/modules/inventory/components/phone/PhoneInventory.jsx",
+        "apps/server/src/modules/inventory/components/phone/ProductList.jsx",
+        "apps/server/src/modules/inventory/ui/stock-phone-view.js",
         "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
         "apps/server/tests/e2e/fr250-navigation.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
         "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
         "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
         "apps/server/tests/e2e/navigation-reachability.spec.js",
         "apps/server/tests/unit/back-layers.test.js",
         "apps/server/tests/unit/commerce-orders-phone.test.js",
         "apps/server/tests/unit/commerce-routes.test.js",
+        "apps/server/tests/unit/inventory-phone.test.js",
+        "apps/server/tests/unit/inventory-routes.test.js",
         "apps/server/tests/unit/mobile-nav.test.js",
         "apps/server/tests/unit/mobile-shell-render.test.js",
+        "apps/server/tests/unit/scm-console-routes.test.js",
         "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
       ]
     }

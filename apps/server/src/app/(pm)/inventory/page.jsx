@@ -10,6 +10,9 @@ import { INVENTORY_TABS } from '@/lib/module-tabs'
 import { INVENTORY_MOVEMENT_KINDS, INVENTORY_STOCK_POLICIES, INVENTORY_TRACKING_MODES } from '@/lib/validation/enums'
 import { unitLabelTh } from '@/lib/presentation/labels-th'
 import { baseQuantityPreview, unitsFor } from '@/modules/inventory/ui/sku-console'
+import { useIsPhone } from '@/lib/use-is-phone'
+import PhoneInventory from '@/modules/inventory/components/phone/PhoneInventory'
+import { MOVEMENT_VERB } from '@/modules/inventory/ui/stock-phone-view'
 
 // @req FR-154 — the Inventory dashboard (คลังสินค้า): the Business's SKUs with
 //   their stock policy, and the console forms that create a category, a
@@ -31,13 +34,17 @@ import { baseQuantityPreview, unitsFor } from '@/modules/inventory/ui/sku-consol
 //   identifier to its SKU before anyone creates a second one (ADR-083 D3).
 // @req FR-204 — the movement form offers the units the chosen SKU declares and
 //   shows the base quantity the ledger will write before it posts (BR-037).
+// @req FR-299 — below 768px the same reads and writes present as product cards
+//   and a full-screen receipt form; the desktop tree is unchanged.
+// @spec ADR-125 D4, D5, D6
 // @tested tests/unit/inventory-routes.test.js, tests/unit/scm-console-routes.test.js,
-//   tests/unit/inventory-product-page.test.js, tests/e2e/fr203-sku-identifiers-console.spec.js
+//   tests/unit/inventory-product-page.test.js, tests/e2e/fr203-sku-identifiers-console.spec.js,
+//   tests/e2e/fr299-mobile-inventory.spec.js
 
 async function api(url, method = 'GET', body) {
   const response = await fetch(url, { method, ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) })
   const result = await response.json()
-  if (!response.ok) throw new Error(result.issues?.join(' · ') || result.error || 'Request failed')
+  if (!response.ok) throw Object.assign(new Error(result.issues?.join(' · ') || result.error || 'Request failed'), { status: response.status })
   return result
 }
 
@@ -79,6 +86,10 @@ export default function InventoryPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
+  // Phone presentation only: what a failure was about.
+  const isPhone = useIsPhone()
+  const [errorStatus, setErrorStatus] = useState(null)
+  const [errorTitle, setErrorTitle] = useState('')
 
   const refresh = useCallback(async () => {
     if (!businessId) { setSummary(null); setCategories([]); setMasters([]); return }
@@ -87,7 +98,10 @@ export default function InventoryPage() {
     setSummary(stock); setCategories(cats); setMasters(pms)
   }, [businessId])
 
-  useEffect(() => { refresh().catch((err) => setError(err.message)) }, [refresh])
+  const loadFailed = useCallback((err) => {
+    setError(err.message); setErrorStatus(err.status ?? null); setErrorTitle('โหลดข้อมูลล่าสุดไม่สำเร็จ')
+  }, [])
+  useEffect(() => { refresh().catch(loadFailed) }, [refresh, loadFailed])
 
   const [category, bindCategory, resetCategory] = useForm({ code: '', nameTh: '', nameEn: '' })
   const [master, bindMaster, resetMaster] = useForm({ code: '', categoryId: '', nameTh: '', nameEn: '', baseCost: '', nature: 'GOOD', variantAxes: '' })
@@ -104,15 +118,28 @@ export default function InventoryPage() {
   const masterIsService = selectedMaster?.nature === 'SERVICE'
   const axes = selectedMaster?.variantAxes ?? []
 
+  // Answers whether the write itself succeeded, so a phone overlay closes only
+  // then — a failed re-read after a good write must not invite a second receipt.
   async function submit(fn, reset) {
-    if (!businessId || busy) return
+    if (!businessId || busy) return false
+    let written = false
     // A lookup's "not found" belongs to the lookup; once another action runs it
     // is stale, and two status lines at once would leave the reader guessing.
     setBusy(true); setError(''); setMessage(''); setLookupResult('')
-    try { const result = await fn(); reset(); setMessage(result); await refresh() }
-    catch (err) { setError(err.message) }
+    try { const result = await fn(); written = true; reset(); setMessage(result); await refresh() }
+    catch (err) {
+      setError(err.message); setErrorStatus(err.status ?? null)
+      setErrorTitle(written ? 'โหลดข้อมูลล่าสุดไม่สำเร็จ' : 'บันทึกไม่สำเร็จ')
+    }
     finally { setBusy(false) }
+    return written
   }
+
+  // @req FR-299 — the phone receipt, issue and adjustment post to the same route.
+  const recordPhoneMove = (payload, product) => submit(async () => {
+    const row = await api('/api/inventory/stock-movements', 'POST', { businessId, ...payload })
+    return `${MOVEMENT_VERB[row.kind]} ${product.name || product.code} ${Math.abs(row.quantity)} ${unitLabelTh(product.unit)} · คงเหลือ ${row.onHandBefore} → ${row.onHandAfter}`
+  }, () => {})
 
   const createCategory = () => submit(async () => {
     const row = await api('/api/inventory/categories', 'POST', { businessId, code: category.code, nameTh: category.nameTh, nameEn: category.nameEn })
@@ -176,7 +203,7 @@ export default function InventoryPage() {
       const found = await api(`/api/inventory/products/resolve?businessId=${encodeURIComponent(businessId)}&identifier=${encodeURIComponent(value)}`)
       if (!found.product) { setLookupResult(`ไม่พบ SKU ที่ใช้รหัส ${value} — ยังไม่มีในแคตตาล็อก`); return }
       router.push(`/inventory/products/${found.product.id}`)
-    } catch (err) { setError(err.message) }
+    } catch (err) { setError(err.message); setErrorStatus(err.status ?? null); setErrorTitle('ค้นหาไม่สำเร็จ') }
     finally { setBusy(false) }
   }
 
@@ -189,6 +216,71 @@ export default function InventoryPage() {
     { key: 'onHand', label: 'คงเหลือ', render: (r) => r.onHand === null ? <span className="text-muted">—</span> : <span style={{ color: r.belowSafetyStock ? 'var(--danger)' : 'inherit' }}>{r.onHand} {unitLabelTh(r.unit)}</span> },
     { key: 'safetyStock', label: 'สต๊อกขั้นต่ำ', render: (r) => r.stockPolicy === 'TRACKED' ? r.safetyStock : '—' },
   ]
+
+  const createCards = <>
+    <Card>
+      <SectionTitle caption="ตั้งชื่อไทย/อังกฤษ รหัสต้องไม่ซ้ำกัน">หมวดหมู่ใหม่</SectionTitle>
+      <fieldset disabled={busy} className="grid gap-3 md:grid-cols-3">
+        <Input label="รหัส" placeholder="eco-friendly" {...bindCategory('code')} />
+        <Input label="ชื่อ (ไทย)" {...bindCategory('nameTh')} />
+        <Input label="ชื่อ (อังกฤษ)" {...bindCategory('nameEn')} />
+      </fieldset>
+      <div className="mt-3"><button type="button" className="btn" onClick={createCategory} disabled={busy || !category.code}>สร้างหมวดหมู่</button></div>
+    </Card>
+
+    <Card>
+      <SectionTitle caption="สินค้าหลักในหมวดหมู่ พร้อมต้นทุนเริ่มต้น">สินค้าหลักใหม่</SectionTitle>
+      <fieldset disabled={busy || !categories.length} className="grid gap-3 md:grid-cols-2">
+        <Input label="รหัส" placeholder="PM-001" {...bindMaster('code')} />
+        <Select label="หมวดหมู่" options={categories.map((c) => [c.id, `${c.code} · ${c.nameTh}`])} {...bindMaster('categoryId')} />
+        <Input label="ชื่อ (ไทย)" {...bindMaster('nameTh')} />
+        <Input label="ชื่อ (อังกฤษ)" {...bindMaster('nameEn')} />
+        <Input label="ต้นทุนฐาน" type="number" min="0" step="0.01" {...bindMaster('baseCost')} />
+        <Select label="ประเภทสินค้าหลัก" options={Object.entries(NATURE_LABEL)} {...bindMaster('nature')} />
+        {master.nature === 'GOOD' && <Input label="แกน variant (คั่นด้วยจุลภาค เช่น color, size)" placeholder="color, size" {...bindMaster('variantAxes')} />}
+      </fieldset>
+      {!categories.length && <p className="mt-2 text-xs text-muted">สร้างหมวดหมู่ก่อน</p>}
+      <div className="mt-3"><button type="button" className="btn" onClick={createMaster} disabled={busy || !master.code || !categories.length}>สร้างสินค้าหลัก</button></div>
+    </Card>
+
+    <Card>
+      <SectionTitle caption="รหัสสินค้า (SKU) ของสินค้าหลัก เลือกว่านับสต๊อกหรือไม่ และวิธีระบุหน่วย">SKU ใหม่</SectionTitle>
+      <fieldset disabled={busy || !masters.length} className="grid gap-3 md:grid-cols-2">
+        <Input label="รหัส SKU" placeholder="SKU-001-RED" {...bindSku('code')} />
+        <Select label="สินค้าหลัก" options={masters.map((m) => [m.id, `${m.code} · ${m.nameTh}`])} {...bindSku('productMasterId')} />
+        <Input label="ชื่อ SKU" {...bindSku('name')} />
+        {masterIsService
+          ? <p className="text-xs text-muted md:col-span-2">สินค้าหลักนี้เป็น<strong>บริการ</strong> — SKU ทุกตัวใต้มันเป็นบริการ ไม่มีสต๊อกให้นับ</p>
+          : <Select label="นโยบายสต๊อก" options={GOOD_POLICIES.map((p) => [p, POLICY_LABEL[p]])} {...bindSku('stockPolicy')} />}
+        {!masterIsService && sku.stockPolicy === 'TRACKED' && <Select label="การระบุหน่วย" options={INVENTORY_TRACKING_MODES.map((m) => [m, MODE_LABEL[m]])} {...bindSku('trackingMode')} />}
+        {!masterIsService && sku.stockPolicy === 'TRACKED' && <Input label="สต็อกสำรอง" type="number" min="0" {...bindSku('safetyStock')} />}
+        {!masterIsService && axes.map((axis) => <Input key={axis} label={`variant: ${axis}`} {...bindSku(`variant:${axis}`)} />)}
+      </fieldset>
+      {!masters.length && <p className="mt-2 text-xs text-muted">สร้างสินค้าหลักก่อน</p>}
+      <div className="mt-3"><button type="button" className="btn btn-primary" onClick={createSku} disabled={busy || !sku.code || !masters.length}>สร้าง SKU</button></div>
+    </Card>
+  </>
+
+  if (isPhone) {
+    const clearFeedback = () => { setError(''); setErrorStatus(null); setMessage(''); setLookupResult('') }
+    return <PhoneInventory
+      businessId={businessId}
+      summary={summary}
+      busy={busy}
+      error={error}
+      errorStatus={errorStatus}
+      errorTitle={errorTitle}
+      message={message}
+      createForms={createCards}
+      lookup={lookup}
+      lookupResult={lookupResult}
+      onLookupChange={(value) => { setLookup(value); setLookupResult('') }}
+      onLookup={findSku}
+      onReload={() => { clearFeedback(); refresh().catch(loadFailed) }}
+      onClearFeedback={clearFeedback}
+      onRecord={recordPhoneMove}
+    />
+  }
 
   return <div>
     <PageHeader
@@ -226,47 +318,7 @@ export default function InventoryPage() {
     </div>}
 
     {business && <div className="grid gap-4 xl:grid-cols-2">
-      <Card>
-        <SectionTitle caption="ตั้งชื่อไทย/อังกฤษ รหัสต้องไม่ซ้ำกัน">หมวดหมู่ใหม่</SectionTitle>
-        <fieldset disabled={busy} className="grid gap-3 md:grid-cols-3">
-          <Input label="รหัส" placeholder="eco-friendly" {...bindCategory('code')} />
-          <Input label="ชื่อ (ไทย)" {...bindCategory('nameTh')} />
-          <Input label="ชื่อ (อังกฤษ)" {...bindCategory('nameEn')} />
-        </fieldset>
-        <div className="mt-3"><button type="button" className="btn" onClick={createCategory} disabled={busy || !category.code}>สร้างหมวดหมู่</button></div>
-      </Card>
-
-      <Card>
-        <SectionTitle caption="สินค้าหลักในหมวดหมู่ พร้อมต้นทุนเริ่มต้น">สินค้าหลักใหม่</SectionTitle>
-        <fieldset disabled={busy || !categories.length} className="grid gap-3 md:grid-cols-2">
-          <Input label="รหัส" placeholder="PM-001" {...bindMaster('code')} />
-          <Select label="หมวดหมู่" options={categories.map((c) => [c.id, `${c.code} · ${c.nameTh}`])} {...bindMaster('categoryId')} />
-          <Input label="ชื่อ (ไทย)" {...bindMaster('nameTh')} />
-          <Input label="ชื่อ (อังกฤษ)" {...bindMaster('nameEn')} />
-          <Input label="ต้นทุนฐาน" type="number" min="0" step="0.01" {...bindMaster('baseCost')} />
-          <Select label="ประเภทสินค้าหลัก" options={Object.entries(NATURE_LABEL)} {...bindMaster('nature')} />
-          {master.nature === 'GOOD' && <Input label="แกน variant (คั่นด้วยจุลภาค เช่น color, size)" placeholder="color, size" {...bindMaster('variantAxes')} />}
-        </fieldset>
-        {!categories.length && <p className="mt-2 text-xs text-muted">สร้างหมวดหมู่ก่อน</p>}
-        <div className="mt-3"><button type="button" className="btn" onClick={createMaster} disabled={busy || !master.code || !categories.length}>สร้างสินค้าหลัก</button></div>
-      </Card>
-
-      <Card>
-        <SectionTitle caption="รหัสสินค้า (SKU) ของสินค้าหลัก เลือกว่านับสต๊อกหรือไม่ และวิธีระบุหน่วย">SKU ใหม่</SectionTitle>
-        <fieldset disabled={busy || !masters.length} className="grid gap-3 md:grid-cols-2">
-          <Input label="รหัส SKU" placeholder="SKU-001-RED" {...bindSku('code')} />
-          <Select label="สินค้าหลัก" options={masters.map((m) => [m.id, `${m.code} · ${m.nameTh}`])} {...bindSku('productMasterId')} />
-          <Input label="ชื่อ SKU" {...bindSku('name')} />
-          {masterIsService
-            ? <p className="text-xs text-muted md:col-span-2">สินค้าหลักนี้เป็น<strong>บริการ</strong> — SKU ทุกตัวใต้มันเป็นบริการ ไม่มีสต๊อกให้นับ</p>
-            : <Select label="นโยบายสต๊อก" options={GOOD_POLICIES.map((p) => [p, POLICY_LABEL[p]])} {...bindSku('stockPolicy')} />}
-          {!masterIsService && sku.stockPolicy === 'TRACKED' && <Select label="การระบุหน่วย" options={INVENTORY_TRACKING_MODES.map((m) => [m, MODE_LABEL[m]])} {...bindSku('trackingMode')} />}
-          {!masterIsService && sku.stockPolicy === 'TRACKED' && <Input label="สต็อกสำรอง" type="number" min="0" {...bindSku('safetyStock')} />}
-          {!masterIsService && axes.map((axis) => <Input key={axis} label={`variant: ${axis}`} {...bindSku(`variant:${axis}`)} />)}
-        </fieldset>
-        {!masters.length && <p className="mt-2 text-xs text-muted">สร้างสินค้าหลักก่อน</p>}
-        <div className="mt-3"><button type="button" className="btn btn-primary" onClick={createSku} disabled={busy || !sku.code || !masters.length}>สร้าง SKU</button></div>
-      </Card>
+      {createCards}
 
       <Card>
         <SectionTitle caption="บันทึกการรับเข้า / จ่ายออก / ปรับยอด; สินค้าที่ไม่นับสต๊อกบันทึกไม่ได้">ความเคลื่อนไหวสต๊อก</SectionTitle>

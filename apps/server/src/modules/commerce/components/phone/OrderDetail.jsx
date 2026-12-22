@@ -16,7 +16,7 @@ import {
   KIND_LABEL, METHOD_LABEL, PAY_STATE_LABEL, PAY_STATUS_LABEL, STATUS_LABEL,
   amountCorrection, baht, customerLine, hasPendingPayment, isOpenOrder,
 } from '@/lib/commerce-orders-view'
-import PhoneScreen from './PhoneScreen'
+import PhoneScreen from '@/components/phone/PhoneScreen'
 import { PAY_STATE_TONE, pill } from './OrderList'
 
 const METHOD_ICON = { TRANSFER: ArrowLeftRight, QR: QrCode, CASH: Banknote, CARD: CreditCard, OTHER: Wallet }
