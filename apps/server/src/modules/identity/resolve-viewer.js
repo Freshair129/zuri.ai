@@ -37,7 +37,7 @@ const isTenantWide = (membership) => membership.scopeType === 'TENANT' || !membe
 
 // @req FR-191 — an expired grant grants nothing, and expiring writes no row:
 // the decision is recomputed per request like every other one (NFR-019).
-const isExpired = (membership, now) => Boolean(membership.expiresAt) && new Date(membership.expiresAt).getTime() <= now
+export const isExpired = (membership, now) => Boolean(membership.expiresAt) && new Date(membership.expiresAt).getTime() <= now
 
 // @req FR-061 — the flat field is the UNION across visible Businesses: "may
 // this principal see this domain *anywhere*". It is retained because

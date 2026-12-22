@@ -45,6 +45,7 @@ status: generated
 
 ### Test paths — graph bindings
 
+- [apps/server/tests/e2e/fr038-member-status.spec.js](../../../apps/server/tests/e2e/fr038-member-status.spec.js) — `verifies` (`transitive`)
 - [apps/server/tests/e2e/fr299-mobile-members.spec.js](../../../apps/server/tests/e2e/fr299-mobile-members.spec.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr198-fr199-audit-access-evidence.test.js](../../../apps/server/tests/integration/fr198-fr199-audit-access-evidence.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/openapi-docs.test.js](../../../apps/server/tests/integration/openapi-docs.test.js) — `verifies` (`test-reference`)

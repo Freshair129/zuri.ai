@@ -67,7 +67,8 @@ test.describe('FR-299 mobile members', () => {
     await expect(rowFor(page, member)).toContainText('สมาชิก')
     await expect(page.locator('main input[type="checkbox"]')).toHaveCount(0)
     const roster = await (await page.request.get('/api/platform/users')).json()
-    const owners = roster.filter((row) => row.role === 'OWNER').length
+    // Only rows in force count as owners (FR-038).
+    const owners = roster.filter((row) => row.role === 'OWNER' && row.accessState === 'ACTIVE').length
     await expect(page.getByRole('button', { name: `ทั้งหมด ${roster.length}`, exact: true })).toHaveAttribute('aria-pressed', 'true')
     await page.getByRole('button', { name: `เจ้าของ ${owners}`, exact: true }).click()
     await expect(rowFor(page, member)).toHaveCount(0)

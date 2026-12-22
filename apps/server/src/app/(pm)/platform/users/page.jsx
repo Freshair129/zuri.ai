@@ -16,6 +16,10 @@
 // sheet; the form state and the writes below are shared with the desktop cards.
 // @spec ADR-125 D4, D6
 // @tested tests/e2e/fr299-mobile-members.spec.js
+// @req FR-038 — a Membership that is not ACTIVE stays listed, says so, and is
+// read-only: it is never drawn as granting a role or a domain.
+// @spec ADR-077 D2, BR-033
+// @tested tests/e2e/fr038-member-status.spec.js
 import { useState } from 'react'
 import { ShieldCheck, KeyRound, Copy, UserPlus, History } from 'lucide-react'
 import { Card, ErrorState, Field, PageHeader, SectionTitle } from '@/components/ui'
@@ -30,6 +34,7 @@ import {
   validateMemberInvite,
 } from '@/modules/identity/platform-users-view'
 import PhoneMembers, { PhoneAddMember, PhoneMember } from '@/modules/identity/ui/phone/PhoneMembers'
+import { inactiveState } from '@/modules/identity/member-list-view'
 import { LoadFailure } from '@/components/phone/PhoneNotices'
 import { useIsPhone } from '@/lib/use-is-phone'
 
@@ -44,6 +49,8 @@ function usePermissionForm(membership, onSaved) {
   // row rendered a working-looking Save, and three quarters of them could only
   // ever 404.
   const manageable = membership.manageable !== false
+  const inactive = inactiveState(membership)
+  const editable = manageable && !inactive
   const toggle = (key) => setDomainKeys((current) => current.includes(key) ? current.filter((item) => item !== key) : [...current, key])
   const save = async () => {
     setBusy(true)
@@ -63,30 +70,35 @@ function usePermissionForm(membership, onSaved) {
     }
   }
   const dirty = role !== membership.role || [...domainKeys].sort().join() !== [...membership.domainKeys].sort().join()
-  return { manageable, role, setRole, domainKeys, toggle, busy, error, saved, dirty, save }
+  return { manageable, inactive, editable, role, setRole, domainKeys, toggle, busy, error, saved, dirty, save }
 }
 
 function PermissionRow({ membership, onSaved }) {
-  const { manageable, role, setRole, domainKeys, toggle, busy, error, save } = usePermissionForm(membership, onSaved)
-  const effectiveKeys = role === 'OWNER' ? DOMAINS.map((domain) => domain.key) : domainKeys
+  const { manageable, inactive, editable, role, setRole, domainKeys, toggle, busy, error, save } = usePermissionForm(membership, onSaved)
+  // An owner's "every domain" is a grant in force; an inactive row has none, so
+  // it shows only what was stored on it.
+  const effectiveKeys = !inactive && role === 'OWNER' ? DOMAINS.map((domain) => domain.key) : domainKeys
   return (
-    <Card>
+    <Card data-testid="member-card">
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-[180px] flex-1"><p className="text-sm font-bold">{membership.person.displayName}</p><p className="text-[10px] text-muted">{membership.person.code} · {membership.business?.name || 'ทั้ง Tenant'}</p></div>
-        <select className="input w-auto" value={role} disabled={!manageable} onChange={(event) => setRole(event.target.value)} aria-label={`บทบาทของ ${membership.person.displayName}`}><option value="OWNER">เจ้าของ</option><option value="MEMBER">สมาชิก</option></select>
-        {manageable
+        <select className="input w-auto" value={role} disabled={!editable} onChange={(event) => setRole(event.target.value)} aria-label={`บทบาทของ ${membership.person.displayName}`}><option value="OWNER">เจ้าของ</option><option value="MEMBER">สมาชิก</option></select>
+        {inactive && <span className="rounded-md bg-[var(--status-danger-bg)] px-2 py-0.5 text-[11px] font-bold text-[var(--status-danger)]">{inactive.label}</span>}
+        {editable
           ? <button type="button" className="btn btn-primary" disabled={busy} onClick={save}>บันทึก</button>
           : <span className="text-[10px] text-muted">อ่านอย่างเดียว</span>}
       </div>
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 border-t border-[var(--border)] pt-3">
+      <div className={`mt-3 flex flex-wrap gap-x-4 gap-y-2 border-t border-[var(--border)] pt-3 ${inactive ? 'opacity-60' : ''}`}>
+        {inactive && <p className="w-full text-[10px] text-muted">โดเมนที่บันทึกไว้ในรายการนี้ (ไม่มีผล)</p>}
         {DOMAINS.map((domain) => (
           <label key={domain.key} className="flex items-center gap-1.5 text-[11px]">
-            <input type="checkbox" checked={effectiveKeys.includes(domain.key)} disabled={!manageable || role === 'OWNER'} onChange={() => toggle(domain.key)} /> {domain.label}
+            <input type="checkbox" checked={effectiveKeys.includes(domain.key)} disabled={!editable || role === 'OWNER'} onChange={() => toggle(domain.key)} /> {domain.label}
           </label>
         ))}
       </div>
-      {role === 'OWNER' && <p className="mt-2 text-[10px] text-muted">สิทธิ์การมองเห็นของเจ้าของผูกกับบทบาท ครอบคลุมทุกโดเมนในปัจจุบัน</p>}
-      {!manageable && <p className="mt-2 text-[10px] text-muted">การเป็นสมาชิกระดับ Tenant — แสดงไว้ที่นี่ แต่ต้องจัดการนอกหน้านี้</p>}
+      {!inactive && role === 'OWNER' && <p className="mt-2 text-[10px] text-muted">สิทธิ์การมองเห็นของเจ้าของผูกกับบทบาท ครอบคลุมทุกโดเมนในปัจจุบัน</p>}
+      {inactive && <p className="mt-2 text-[11px] font-bold text-[var(--status-danger)]">{inactive.reason}</p>}
+      {!inactive && !manageable && <p className="mt-2 text-[10px] text-muted">การเป็นสมาชิกระดับ Tenant — แสดงไว้ที่นี่ แต่ต้องจัดการนอกหน้านี้</p>}
       {error && <p className="mt-2 text-[10px] text-[var(--danger)]" role="alert">{error}</p>}
     </Card>
   )

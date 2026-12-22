@@ -341,6 +341,7 @@
           "apps/server/src/modules/commerce/components/phone/NewOrder.jsx",
           "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
           "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
+          "apps/server/tests/e2e/fr038-member-status.spec.js",
           "apps/server/tests/e2e/fr041-business-first.spec.js",
           "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
           "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
@@ -609,6 +610,7 @@
         "evidence": [
           "apps/server/src/modules/identity/member-list-view.js",
           "apps/server/src/modules/identity/ui/phone/PhoneMembers.jsx",
+          "apps/server/tests/e2e/fr038-member-status.spec.js",
           "apps/server/tests/e2e/fr041-business-first.spec.js",
           "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
           "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
@@ -760,6 +762,7 @@
           "apps/server/src/modules/inventory/components/phone/PhoneInventory.jsx",
           "apps/server/src/modules/inventory/components/phone/ProductList.jsx",
           "apps/server/src/modules/inventory/ui/stock-phone-view.js",
+          "apps/server/tests/e2e/fr038-member-status.spec.js",
           "apps/server/tests/e2e/fr041-business-first.spec.js",
           "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
           "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
@@ -1846,6 +1849,7 @@
           "apps/server/src/modules/project-manager/components/phone/PhoneWorkViews.jsx",
           "apps/server/src/modules/project-manager/views/KanbanBoard.jsx",
           "apps/server/src/modules/project-manager/views/universal/AllWorkView.jsx",
+          "apps/server/tests/e2e/fr038-member-status.spec.js",
           "apps/server/tests/e2e/fr041-business-first.spec.js",
           "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
           "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
@@ -3029,12 +3033,13 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 4,
-          "testCount": 39,
+          "testCount": 40,
           "evidence": [
             "apps/server/src/app/(pm)/commerce/orders/page.jsx",
             "apps/server/src/modules/commerce/components/phone/NewOrder.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
+            "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
@@ -3242,6 +3247,7 @@
             "apps/server/src/modules/commerce/components/phone/NewOrder.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
+            "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
@@ -3805,7 +3811,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 25
+          "testCount": 27
         },
         {
           "id": "FR-044",
@@ -3845,7 +3851,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 9
+          "testCount": 10
         },
         {
           "id": "FR-066",
@@ -3973,7 +3979,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 33
+          "testCount": 34
         },
         {
           "id": "FR-107",
@@ -4104,7 +4110,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 47
+          "testCount": 48
         },
         {
           "id": "FR-192",
@@ -4160,7 +4166,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 7
+          "testCount": 8
         },
         {
           "id": "FR-200",
@@ -4321,10 +4327,11 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 2,
-          "testCount": 39,
+          "testCount": 40,
           "evidence": [
             "apps/server/src/modules/identity/member-list-view.js",
             "apps/server/src/modules/identity/ui/phone/PhoneMembers.jsx",
+            "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
@@ -4699,6 +4706,7 @@
           "evidence": [
             "apps/server/src/modules/identity/member-list-view.js",
             "apps/server/src/modules/identity/ui/phone/PhoneMembers.jsx",
+            "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
@@ -5613,13 +5621,14 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 5,
-          "testCount": 39,
+          "testCount": 40,
           "evidence": [
             "apps/server/src/app/(pm)/inventory/page.jsx",
             "apps/server/src/modules/inventory/components/phone/MovementScreen.jsx",
             "apps/server/src/modules/inventory/components/phone/PhoneInventory.jsx",
             "apps/server/src/modules/inventory/components/phone/ProductList.jsx",
             "apps/server/src/modules/inventory/ui/stock-phone-view.js",
+            "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
@@ -5854,6 +5863,7 @@
             "apps/server/src/modules/inventory/components/phone/PhoneInventory.jsx",
             "apps/server/src/modules/inventory/components/phone/ProductList.jsx",
             "apps/server/src/modules/inventory/ui/stock-phone-view.js",
+            "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
@@ -8390,7 +8400,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 25
+          "testCount": 27
         },
         {
           "id": "FR-039",
@@ -8510,7 +8520,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 9
+          "testCount": 10
         },
         {
           "id": "FR-063",
@@ -8941,7 +8951,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 12,
-          "testCount": 33
+          "testCount": 34
         },
         {
           "id": "FR-107",
@@ -9356,7 +9366,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 47
+          "testCount": 48
         },
         {
           "id": "FR-193",
@@ -9404,7 +9414,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 7
+          "testCount": 8
         },
         {
           "id": "FR-203",
@@ -10227,7 +10237,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 17,
-          "testCount": 39,
+          "testCount": 40,
           "evidence": [
             "apps/server/src/app/(pm)/overview/page.jsx",
             "apps/server/src/app/(pm)/platform/users/page.jsx",
@@ -10246,6 +10256,7 @@
             "apps/server/src/modules/project-manager/components/phone/PhoneWorkViews.jsx",
             "apps/server/src/modules/project-manager/views/KanbanBoard.jsx",
             "apps/server/src/modules/project-manager/views/universal/AllWorkView.jsx",
+            "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
@@ -11136,6 +11147,7 @@
             "apps/server/src/modules/project-manager/components/phone/PhoneWorkViews.jsx",
             "apps/server/src/modules/project-manager/views/KanbanBoard.jsx",
             "apps/server/src/modules/project-manager/views/universal/AllWorkView.jsx",
+            "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
@@ -14758,7 +14770,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 47
+          "testCount": 48
         },
         {
           "id": "FR-192",
@@ -14798,6 +14810,7 @@
         "apps/server/tests/integration/domain-visibility-server.test.js",
         "apps/server/tests/integration/fr001-scope-crud.test.js",
         "apps/server/tests/integration/fr038-business-membership-add.test.js",
+        "apps/server/tests/integration/fr038-inactive-membership-access.test.js",
         "apps/server/tests/integration/fr072-workspace-mutation-authorization.test.js",
         "apps/server/tests/integration/fr074-portfolio-placement.test.js",
         "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
@@ -15131,7 +15144,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 5,
-          "testCount": 7
+          "testCount": 8
         }
       ],
       "evidence": [
@@ -15144,6 +15157,7 @@
         "apps/server/src/modules/identity/membership-lifecycle-service.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/audit.js",
+        "apps/server/tests/e2e/fr038-member-status.spec.js",
         "apps/server/tests/e2e/fr299-mobile-members.spec.js",
         "apps/server/tests/integration/fr193-remove-controls.test.js",
         "apps/server/tests/integration/fr195-access-invite.test.js",
@@ -18587,7 +18601,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 16,
-          "testCount": 25
+          "testCount": 27
         }
       ],
       "evidence": [
@@ -18607,9 +18621,11 @@
         "apps/server/src/modules/identity/viewer-authority.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/project-team-service.js",
+        "apps/server/tests/e2e/fr038-member-status.spec.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr299-mobile-members.spec.js",
         "apps/server/tests/integration/fr038-business-membership-add.test.js",
+        "apps/server/tests/integration/fr038-inactive-membership-access.test.js",
         "apps/server/tests/integration/fr072-file-asset-authorization.test.js",
         "apps/server/tests/integration/fr193-remove-controls.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -19851,7 +19867,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 4,
-          "testCount": 9
+          "testCount": 10
         }
       ],
       "evidence": [
@@ -19859,6 +19875,7 @@
         "apps/server/src/modules/identity/member-list-view.js",
         "apps/server/src/modules/identity/profile-permission-service.js",
         "apps/server/src/modules/identity/ui/phone/PhoneMembers.jsx",
+        "apps/server/tests/e2e/fr038-member-status.spec.js",
         "apps/server/tests/e2e/fr299-mobile-members.spec.js",
         "apps/server/tests/integration/fr038-business-membership-add.test.js",
         "apps/server/tests/integration/fr061-fr062-two-business-visibility.test.js",
@@ -21162,7 +21179,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 14,
-          "testCount": 33
+          "testCount": 34
         }
       ],
       "evidence": [
@@ -21180,6 +21197,7 @@
         "apps/server/src/modules/project-manager/application/backup-service.js",
         "apps/server/src/modules/project-manager/import/import-authorization.js",
         "apps/server/src/modules/project-manager/import/plan-import-service.js",
+        "apps/server/tests/e2e/fr038-member-status.spec.js",
         "apps/server/tests/e2e/fr299-mobile-members.spec.js",
         "apps/server/tests/integration/backup.test.js",
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
@@ -24185,7 +24203,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 40,
-          "testCount": 39
+          "testCount": 40
         }
       ],
       "evidence": [
@@ -24229,6 +24247,7 @@
         "apps/server/src/modules/project-manager/components/phone/PhoneWorkViews.jsx",
         "apps/server/src/modules/project-manager/views/KanbanBoard.jsx",
         "apps/server/src/modules/project-manager/views/universal/AllWorkView.jsx",
+        "apps/server/tests/e2e/fr038-member-status.spec.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
         "apps/server/tests/e2e/fr166-commerce-orders.spec.js",

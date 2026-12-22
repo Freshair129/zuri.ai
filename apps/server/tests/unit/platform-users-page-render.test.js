@@ -25,7 +25,7 @@ globalThis.React = React
 const h = vi.hoisted(() => ({
   MEMBERSHIPS: [
     {
-      id: 'mem-1', role: 'OWNER', domainKeys: ['projects'], manageable: true,
+      id: 'mem-1', role: 'OWNER', domainKeys: ['projects'], manageable: true, accessState: 'ACTIVE',
       person: { id: 'per-1', code: 'PER-1', displayName: 'เจ้าของ' },
       business: { id: 'biz-1', code: 'BUS-1', name: 'Alpha Co' },
     },

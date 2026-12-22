@@ -45,6 +45,7 @@ status: generated
 - [apps/server/tests/integration/domain-visibility-server.test.js](../../../apps/server/tests/integration/domain-visibility-server.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr001-scope-crud.test.js](../../../apps/server/tests/integration/fr001-scope-crud.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr038-business-membership-add.test.js](../../../apps/server/tests/integration/fr038-business-membership-add.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/integration/fr038-inactive-membership-access.test.js](../../../apps/server/tests/integration/fr038-inactive-membership-access.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr072-workspace-mutation-authorization.test.js](../../../apps/server/tests/integration/fr072-workspace-mutation-authorization.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr074-portfolio-placement.test.js](../../../apps/server/tests/integration/fr074-portfolio-placement.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr074-scope-creation-authorization.test.js](../../../apps/server/tests/integration/fr074-scope-creation-authorization.test.js) — `verifies` (`transitive`)
