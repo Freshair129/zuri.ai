@@ -46,17 +46,19 @@ test.describe('FR-299 mobile orders', () => {
     await openOrders(page)
     await createOrder(page, 'ขนมปังเนยสด', 50)
 
-    // The existing new-order form, full screen behind the single floating action.
+    // The two-step new order, full screen behind the single floating action.
     const fab = page.getByRole('button', { name: 'ออเดอร์ใหม่', exact: true })
     await expect(fab).toBeVisible()
     await expect(page.getByLabel('รายการ 1', { exact: true })).toHaveCount(0)
     await fab.click()
     const compose = page.getByRole('dialog', { name: 'ออเดอร์ใหม่' })
+    await compose.getByRole('button', { name: 'รายการระบุเอง', exact: true }).click()
     await compose.getByLabel('รายการ 1', { exact: true }).fill('คุกกี้เนย กล่องเล็ก')
     await compose.getByLabel('ราคา 1', { exact: true }).fill('305')
     await expect(compose.getByLabel('ราคา 1', { exact: true })).toHaveCSS('font-size', '16px')
     await expectNoSidewaysScroll(page)
-    await compose.getByRole('button', { name: 'สร้างออเดอร์', exact: true }).click()
+    await compose.getByRole('button', { name: 'ถัดไป', exact: true }).click()
+    await compose.getByRole('button', { name: 'สร้างเป็นร่างไว้ก่อน', exact: true }).click()
     await expect(compose).toHaveCount(0)
     const status = page.getByRole('status')
     await expect(status).toContainText('ยอดรวม 305.00 บาท')
@@ -144,6 +146,7 @@ test.describe('FR-299 mobile orders', () => {
 
     // New-order form: Back closes it, and what was typed is still there.
     await page.getByRole('button', { name: 'ออเดอร์ใหม่', exact: true }).click()
+    await compose.getByRole('button', { name: 'รายการระบุเอง', exact: true }).click()
     await compose.getByLabel('รายการ 1', { exact: true }).fill('ค้างไว้')
     await expect.poll(level).toBe(1)
     await page.goBack()

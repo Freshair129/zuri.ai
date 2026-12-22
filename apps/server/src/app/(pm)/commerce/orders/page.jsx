@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { Card, DataTable, Kpi, ModuleTabs, PageHeader, SectionTitle } from '@/components/ui'
 import { COMMERCE_TABS } from '@/lib/module-tabs'
@@ -13,7 +13,8 @@ import { useIsPhone } from '@/lib/use-is-phone'
 import { useBackLayers } from '@/lib/use-back-layers'
 import OrderList from '@/modules/commerce/components/phone/OrderList'
 import OrderDetail, { PaymentSheet } from '@/modules/commerce/components/phone/OrderDetail'
-import PhoneScreen from '@/components/phone/PhoneScreen'
+import NewOrder from '@/modules/commerce/components/phone/NewOrder'
+import { emptyLine, mayHaveSaved, orderPayload } from '@/lib/commerce-new-order'
 import { Feedback, LoadFailure } from '@/components/phone/PhoneNotices'
 
 // @req FR-166 — the orders console: create a sales order (lines that may name
@@ -24,13 +25,14 @@ import { Feedback, LoadFailure } from '@/components/phone/PhoneNotices'
 //   reject it; the order's paid / balance / payment state follow.
 // @req FR-196 — self-verification stays refused unless this payment explicitly opts in.
 // @req FR-299 — below 768px the same state and writes present as cards, a
-//   full-screen order, a payment sheet and a full-screen new-order form; the
-//   desktop tree is the one that was here before.
+//   full-screen order, a payment sheet and a two-step new order that can go
+//   straight on to receiving money (ADR-125 open item 3); the desktop tree is
+//   the one that was here before.
 //   Back closes the top overlay first.
 // @spec ADR-125 D4, D5, D6
 // @spec ADR-065; SEC-001 — every request names the selected Business as a
 //   selector the server validates against the trusted viewer.
-// @tested tests/e2e/fr166-commerce-orders.spec.js, tests/unit/commerce-routes.test.js, tests/e2e/fr299-mobile-orders.spec.js
+// @tested tests/e2e/fr166-commerce-orders.spec.js, tests/unit/commerce-routes.test.js, tests/e2e/fr299-mobile-orders.spec.js, tests/e2e/fr299-mobile-new-order.spec.js
 
 async function api(url, method = 'GET', body) {
   const response = await fetch(url, { method, ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) })
@@ -55,8 +57,6 @@ function Select({ label, options, ...props }) {
   return <label className="grid gap-1 text-xs font-semibold">{label}<select className={fieldClass} aria-label={label} {...props}>{options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></label>
 }
 
-const emptyLine = () => ({ productId: '', description: '', qty: '1', unitPrice: '', discount: '' })
-
 export default function CommerceOrdersPage() {
   const scope = useScope()
   const business = scope.shell.activeBusiness
@@ -80,6 +80,11 @@ export default function CommerceOrdersPage() {
   // Phone presentation only: which overlay is open, and what a failure was about.
   const isPhone = useIsPhone()
   const [composing, setComposing] = useState(false)
+  const [step, setStep] = useState(1)
+  const [picking, setPicking] = useState(false)
+  // A create whose answer never arrived may have been saved: ask before sending it again.
+  const [unsure, setUnsure] = useState(false)
+  const creating = useRef(false)
   const [sheet, setSheet] = useState(null) // 'pay' | 'close' | 'more'
   const [errorStatus, setErrorStatus] = useState(null)
   const [errorTitle, setErrorTitle] = useState('')
@@ -107,6 +112,7 @@ export default function CommerceOrdersPage() {
     setPaymentSelfAttestations({})
     setComposing(false)
     setSheet(null)
+    setUnsure(false)
   }, [businessId])
 
   useEffect(() => { setPaymentSelfAttestations({}) }, [openId])
@@ -140,18 +146,13 @@ export default function CommerceOrdersPage() {
     const attestation = paymentSelfAttestations[payment.id]
     return attestation?.businessId === businessId && attestation?.orderId === openId
   }
-  const create = () => run(async () => {
-    const order = await api('/api/commerce/orders', 'POST', {
-      businessId, origin: form.origin, ...(form.conversationId ? { conversationId: form.conversationId } : {}),
-      ...(form.discount ? { discount: Number(form.discount) } : {}), ...(form.notes ? { notes: form.notes } : {}),
-      lines: lines.filter((l) => l.productId || l.description).map((l) => ({
-        ...(l.productId ? { productId: l.productId } : {}), ...(l.description ? { description: l.description } : {}),
-        qty: Number(l.qty || 1), unitPrice: Number(l.unitPrice || 0), ...(l.discount ? { discount: Number(l.discount) } : {}),
-      })),
-    })
+  const postOrder = async () => {
+    const order = await api('/api/commerce/orders', 'POST', orderPayload(businessId, form, lines))
     setLines([emptyLine()]); setForm((f) => ({ ...f, discount: '', notes: '' }))
-    return `สร้างออเดอร์ ${order.code} ยอดรวม ${baht(order.total)} บาท`
-  }, 'สร้างออเดอร์ไม่สำเร็จ')
+    return order
+  }
+  const createdMessage = (order) => `สร้างออเดอร์ ${order.code} ยอดรวม ${baht(order.total)} บาท`
+  const create = () => run(async () => createdMessage(await postOrder()), 'สร้างออเดอร์ไม่สำเร็จ')
 
   const act = (order, action) => run(async () => {
     const result = await api(`/api/commerce/orders/${order.id}`, 'PATCH', { action, version: order.version, ...(action === 'COMPLETE' ? { issueStock } : {}) })
@@ -200,11 +201,13 @@ export default function CommerceOrdersPage() {
   const canCreate = lines.some((l) => (l.productId || l.description) && l.unitPrice !== '')
   // The phone overlays, bottom to top. The on-screen close controls and Back share these.
   const clearFeedback = () => { setError(''); setMessage('') }
-  const closeCompose = () => { clearFeedback(); setComposing(false) }
+  const closeCompose = () => { clearFeedback(); setPicking(false); setComposing(false) }
   const closeOrder = () => { clearFeedback(); setSheet(null); setOpenId(null) }
   const closeSheet = () => setSheet(null)
   useBackLayers(!isPhone ? [] : [
     ...(composing ? [closeCompose] : []),
+    ...(composing && step === 2 ? [() => setStep(1)] : []),
+    ...(composing && picking ? [() => setPicking(false)] : []),
     ...(open ? [closeOrder] : []),
     ...(open && sheet ? [closeSheet] : []),
   ])
@@ -230,14 +233,42 @@ export default function CommerceOrdersPage() {
     const reload = () => { setError(''); setErrorStatus(null); refresh().catch(loadFailed) }
     const notices = <Feedback error={data ? error : ''} errorTitle={errorTitle} message={message} onReload={reload} detail={failureDetail} />
     const openSheet = (name) => { if (name) clearFeedback(); setSheet(name) }
-    const openPayment = (order) => {
+    const fillPayment = (order) => {
       // Typed values survive closing the sheet, but never move to another order.
       const full = order.balanceDue > 0 ? String(order.balanceDue) : ''
       setPay((p) => (payFor === order.id && p.amount
         ? p
         : { ...p, kind: 'PAYMENT', bankReference: payFor === order.id ? p.bankReference : '', note: '', amount: full }))
       setPayFor(order.id)
-      openSheet('pay')
+    }
+    const openPayment = (order) => { fillPayment(order); openSheet('pay') }
+    // ADR-125 open item 3: creating never confirms. The order is saved first;
+    // closing or failing the payment step afterwards leaves it, as a draft.
+    const createOnPhone = async (payNow) => {
+      // A second tap can land before the buttons repaint as disabled.
+      if (creating.current) return
+      creating.current = true
+      let created = null
+      let maybeSaved = false
+      await run(async () => {
+        try { created = await postOrder() } catch (err) { maybeSaved = mayHaveSaved(err); throw err }
+        // Shown at once, so a failed reload cannot hide the order that now exists.
+        setData((current) => (current?.businessId === created.businessId
+          ? { ...current, orders: [created, ...current.orders.filter((o) => o.id !== created.id)] }
+          : current))
+        return createdMessage(created)
+      }, 'สร้างออเดอร์ไม่สำเร็จ')
+      creating.current = false
+      if (!created) {
+        if (maybeSaved) { setUnsure(true); refresh().catch(() => {}) }
+        return
+      }
+      setComposing(false)
+      if (!payNow) return
+      setSheet(null)
+      setOpenId(created.id)
+      // A zero total has nothing to receive: the order opens without the sheet.
+      if (created.balanceDue > 0) { fillPayment(created); setSheet('pay') }
     }
     const openOrder = (order) => { clearFeedback(); setSheet(null); setOpenId(order.id) }
     const actAndClose = async (order, action) => {
@@ -263,7 +294,7 @@ export default function CommerceOrdersPage() {
         onReload={reload}
         onOpen={openOrder}
         onStep={onStep}
-        onNew={() => { clearFeedback(); setComposing(true) }}
+        onNew={() => { clearFeedback(); setStep(1); setPicking(false); setComposing(true) }}
       />
       {open && <OrderDetail
         order={open}
@@ -289,18 +320,24 @@ export default function CommerceOrdersPage() {
         onRecord={async (order) => { if (await record(order)) setSheet(null) }}
         onClose={closeSheet}
       />}
-      {composing && <PhoneScreen
-        title="ออเดอร์ใหม่"
-        closeLabel="ปิด"
+      {composing && <NewOrder
+        step={step}
+        onStep={(next) => { clearFeedback(); setStep(next) }}
+        form={form}
+        setForm={setForm}
+        lines={lines}
+        setLines={setLines}
+        products={products}
+        conversations={conversations}
+        busy={busy}
+        notices={notices}
+        picking={picking}
+        setPicking={setPicking}
+        unsure={unsure}
+        onSureNotSaved={() => { clearFeedback(); setUnsure(false) }}
         onClose={closeCompose}
-        bar={<div className="w-full">
-          {!canCreate && <p className="mb-1.5 text-[12px] text-muted">ใส่รายการและราคาต่อหน่วยก่อนสร้างออเดอร์</p>}
-          <button type="button" className="btn btn-primary h-[48px] w-full" onClick={async () => { if (await create()) setComposing(false) }} disabled={busy || !canCreate}>สร้างออเดอร์</button>
-        </div>}
-      >
-        {notices}
-        <div className="[&_input]:h-[48px] [&_input]:text-[16px] [&_select]:h-[48px] [&_select]:text-[16px]">{orderFields}</div>
-      </PhoneScreen>}
+        onCreate={createOnPhone}
+      />}
     </div>
   }
 

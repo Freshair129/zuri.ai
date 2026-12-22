@@ -1,7 +1,7 @@
 ---
 id: ZAI:ADR-125
 title: Below 768px the Business shell becomes a mobile app shell
-version: "1.1.0"
+version: "1.2.0"
 status: accepted
 created_at: "2026-12-22"
 last_update: "2026-12-22"
@@ -135,9 +135,14 @@ is built. Findings are from a source reading at `ce2a8498`.
    ZAI:FR-155 does not mention an expiry on a receipt and was not amended: it
    is a source-preserved record, so a wording change needs its own reviewed
    requirement.
-3. **"สร้างออเดอร์และรับชำระ"** (frame 7). Whether this action also confirms
-   the order is not decided. A payment can currently be recorded on a DRAFT
-   order.
+3. **"สร้างออเดอร์และรับชำระ"** (frame 7). **Default chosen 2026-12-22 by the
+   lead session under the owner's standing delegation. It is not a human
+   approval and the owner may revise it.** The action creates the order as
+   before and opens the existing payment sheet for it. It does not confirm the
+   order, because a payment can already be recorded on a DRAFT order. Closing
+   or failing the payment step leaves the draft order in place. The create
+   route takes no idempotency key, so after a create whose answer never arrived
+   the screen asks the user to check the order list before sending it again.
 4. **Barcode scan on the new-order screen** (frame 6). An identifier resolve
    route exists; camera scanning on this screen has not been assessed.
 5. **Controls with no place in the design:** the ERP/PM lens toggle (ADR-008
@@ -172,3 +177,4 @@ and unchanged desktop navigation.
 |---|---|---|---|---|---|
 | 1.0.0 | 2026-12-22 | accepted | Record the owner-approved mobile shell decisions | uncommitted | Claude |
 | 1.1.0 | 2026-12-22 | accepted | Resolve open item 2: a lot receipt may carry an expiry date | uncommitted | Claude |
+| 1.2.0 | 2026-12-22 | accepted | Open item 3: delegated default, create does not confirm (lead session, not a human approval) | uncommitted | Claude |

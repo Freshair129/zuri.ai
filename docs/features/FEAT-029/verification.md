@@ -79,6 +79,7 @@ status: generated
 - [apps/server/tests/e2e/fr164-procurement.spec.js](../../../apps/server/tests/e2e/fr164-procurement.spec.js) — `verifies` (`test-reference`)
 - [apps/server/tests/e2e/fr165-receipt-workstation.spec.js](../../../apps/server/tests/e2e/fr165-receipt-workstation.spec.js) — `verifies` (`test-reference`)
 - [apps/server/tests/e2e/fr166-commerce-orders.spec.js](../../../apps/server/tests/e2e/fr166-commerce-orders.spec.js) — `verifies` (`test-reference`)
+- [apps/server/tests/e2e/fr299-mobile-new-order.spec.js](../../../apps/server/tests/e2e/fr299-mobile-new-order.spec.js) — `verifies` (`transitive`)
 - [apps/server/tests/e2e/fr299-mobile-orders.spec.js](../../../apps/server/tests/e2e/fr299-mobile-orders.spec.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr163-payment.test.js](../../../apps/server/tests/integration/fr163-payment.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr165-goods-receipt.test.js](../../../apps/server/tests/integration/fr165-goods-receipt.test.js) — `verifies` (`test-reference`)

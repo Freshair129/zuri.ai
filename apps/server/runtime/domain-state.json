@@ -338,15 +338,18 @@
         "summary": "FR-299 is partial",
         "evidence": [
           "apps/server/src/app/(pm)/commerce/orders/page.jsx",
+          "apps/server/src/modules/commerce/components/phone/NewOrder.jsx",
           "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
           "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
           "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
           "apps/server/tests/e2e/fr250-navigation.spec.js",
           "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
           "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
           "apps/server/tests/unit/back-layers.test.js",
+          "apps/server/tests/unit/commerce-new-order.test.js",
           "apps/server/tests/unit/commerce-orders-phone.test.js",
           "apps/server/tests/unit/commerce-routes.test.js",
           "apps/server/tests/unit/inventory-phone.test.js",
@@ -688,10 +691,12 @@
           "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
           "apps/server/tests/e2e/fr250-navigation.spec.js",
           "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
           "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
           "apps/server/tests/unit/back-layers.test.js",
+          "apps/server/tests/unit/commerce-new-order.test.js",
           "apps/server/tests/unit/commerce-orders-phone.test.js",
           "apps/server/tests/unit/commerce-routes.test.js",
           "apps/server/tests/unit/inventory-phone.test.js",
@@ -1735,10 +1740,12 @@
           "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
           "apps/server/tests/e2e/fr250-navigation.spec.js",
           "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
           "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
           "apps/server/tests/unit/back-layers.test.js",
+          "apps/server/tests/unit/commerce-new-order.test.js",
           "apps/server/tests/unit/commerce-orders-phone.test.js",
           "apps/server/tests/unit/commerce-routes.test.js",
           "apps/server/tests/unit/inventory-phone.test.js",
@@ -2776,15 +2783,15 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 41
+          "testCount": 42
         },
         {
           "id": "FR-166",
           "title": "Sales orders (commerce)",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 10,
-          "testCount": 41
+          "codeCount": 11,
+          "testCount": 43
         },
         {
           "id": "FR-175",
@@ -2832,7 +2839,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 16
+          "testCount": 17
         },
         {
           "id": "FR-253",
@@ -2890,19 +2897,22 @@
           "title": "Mobile app shell below 768px",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 3,
-          "testCount": 15,
+          "codeCount": 4,
+          "testCount": 17,
           "evidence": [
             "apps/server/src/app/(pm)/commerce/orders/page.jsx",
+            "apps/server/src/modules/commerce/components/phone/NewOrder.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
             "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/unit/back-layers.test.js",
+            "apps/server/tests/unit/commerce-new-order.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
             "apps/server/tests/unit/commerce-routes.test.js",
             "apps/server/tests/unit/inventory-phone.test.js",
@@ -3076,15 +3086,18 @@
           "summary": "FR-299 is partial",
           "evidence": [
             "apps/server/src/app/(pm)/commerce/orders/page.jsx",
+            "apps/server/src/modules/commerce/components/phone/NewOrder.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
             "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/unit/back-layers.test.js",
+            "apps/server/tests/unit/commerce-new-order.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
             "apps/server/tests/unit/commerce-routes.test.js",
             "apps/server/tests/unit/inventory-phone.test.js",
@@ -3258,7 +3271,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 41
+          "testCount": 43
         },
         {
           "id": "FR-229",
@@ -3892,7 +3905,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 41
+          "testCount": 42
         },
         {
           "id": "FR-164",
@@ -3908,7 +3921,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 41
+          "testCount": 43
         },
         {
           "id": "FR-191",
@@ -3948,7 +3961,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 16
+          "testCount": 17
         },
         {
           "id": "FR-197",
@@ -5080,7 +5093,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 41
+          "testCount": 42
         },
         {
           "id": "FR-164",
@@ -5104,7 +5117,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 41
+          "testCount": 43
         },
         {
           "id": "FR-168",
@@ -5325,7 +5338,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 5,
-          "testCount": 15,
+          "testCount": 17,
           "evidence": [
             "apps/server/src/app/(pm)/inventory/page.jsx",
             "apps/server/src/modules/inventory/components/phone/MovementScreen.jsx",
@@ -5335,10 +5348,12 @@
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
             "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/unit/back-layers.test.js",
+            "apps/server/tests/unit/commerce-new-order.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
             "apps/server/tests/unit/commerce-routes.test.js",
             "apps/server/tests/unit/inventory-phone.test.js",
@@ -5545,10 +5560,12 @@
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
             "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/unit/back-layers.test.js",
+            "apps/server/tests/unit/commerce-new-order.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
             "apps/server/tests/unit/commerce-routes.test.js",
             "apps/server/tests/unit/inventory-phone.test.js",
@@ -7706,7 +7723,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 16
+          "testCount": 17
         }
       ],
       "checks": {
@@ -8843,7 +8860,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 41
+          "testCount": 42
         },
         {
           "id": "FR-164",
@@ -8867,7 +8884,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 41
+          "testCount": 43
         },
         {
           "id": "FR-167",
@@ -9889,7 +9906,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 4,
-          "testCount": 15,
+          "testCount": 17,
           "evidence": [
             "apps/server/src/components/layouts/AppShell.jsx",
             "apps/server/src/components/layouts/BottomSheet.jsx",
@@ -9898,10 +9915,12 @@
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
             "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/unit/back-layers.test.js",
+            "apps/server/tests/unit/commerce-new-order.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
             "apps/server/tests/unit/commerce-routes.test.js",
             "apps/server/tests/unit/inventory-phone.test.js",
@@ -10749,10 +10768,12 @@
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
             "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/unit/back-layers.test.js",
+            "apps/server/tests/unit/commerce-new-order.test.js",
             "apps/server/tests/unit/commerce-orders-phone.test.js",
             "apps/server/tests/unit/commerce-routes.test.js",
             "apps/server/tests/unit/inventory-phone.test.js",
@@ -13826,15 +13847,15 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 17,
-          "testCount": 41
+          "testCount": 42
         },
         {
           "id": "FR-166",
           "title": "Sales orders (commerce)",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 19,
-          "testCount": 41
+          "codeCount": 21,
+          "testCount": 43
         }
       ],
       "evidence": [
@@ -13847,12 +13868,14 @@
         "apps/server/src/app/api/commerce/revenue/route.js",
         "apps/server/src/app/api/internal/scm/v1/[operation]/route.js",
         "apps/server/src/config/domains.js",
+        "apps/server/src/lib/commerce-new-order.js",
         "apps/server/src/lib/commerce-orders-view.js",
         "apps/server/src/lib/commerce-refusal-ui.js",
         "apps/server/src/modules/commerce/application/commerce-authority.js",
         "apps/server/src/modules/commerce/application/payment-service.js",
         "apps/server/src/modules/commerce/application/revenue-read-model.js",
         "apps/server/src/modules/commerce/application/sales-order-service.js",
+        "apps/server/src/modules/commerce/components/phone/NewOrder.jsx",
         "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
         "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
         "apps/server/src/modules/commerce/domain/commerce.js",
@@ -13865,6 +13888,7 @@
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
         "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
         "apps/server/tests/e2e/navigation-reachability.spec.js",
         "apps/server/tests/integration/backup.test.js",
@@ -13888,6 +13912,7 @@
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/command-palette-index.test.js",
         "apps/server/tests/unit/commerce-domain.test.js",
+        "apps/server/tests/unit/commerce-new-order.test.js",
         "apps/server/tests/unit/commerce-orders-phone.test.js",
         "apps/server/tests/unit/commerce-routes.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
@@ -14564,7 +14589,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 16
+          "testCount": 17
         },
         {
           "id": "FR-197",
@@ -14615,6 +14640,7 @@
         "apps/server/tests/e2e/fr164-procurement.spec.js",
         "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
         "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
         "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
         "apps/server/tests/integration/backup.test.js",
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
@@ -23731,8 +23757,8 @@
           "title": "Mobile app shell below 768px",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 20,
-          "testCount": 15
+          "codeCount": 22,
+          "testCount": 17
         }
       ],
       "evidence": [
@@ -23745,11 +23771,13 @@
         "apps/server/src/components/phone/PhoneNotices.jsx",
         "apps/server/src/components/phone/PhoneScreen.jsx",
         "apps/server/src/components/phone/PhoneTabs.jsx",
+        "apps/server/src/lib/commerce-new-order.js",
         "apps/server/src/lib/commerce-orders-view.js",
         "apps/server/src/lib/mobile-nav.js",
         "apps/server/src/lib/phone-failure.js",
         "apps/server/src/lib/use-back-layers.js",
         "apps/server/src/lib/use-is-phone.js",
+        "apps/server/src/modules/commerce/components/phone/NewOrder.jsx",
         "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
         "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
         "apps/server/src/modules/inventory/components/phone/MovementScreen.jsx",
@@ -23759,10 +23787,12 @@
         "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
         "apps/server/tests/e2e/fr250-navigation.spec.js",
         "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
         "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
         "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
         "apps/server/tests/e2e/navigation-reachability.spec.js",
         "apps/server/tests/unit/back-layers.test.js",
+        "apps/server/tests/unit/commerce-new-order.test.js",
         "apps/server/tests/unit/commerce-orders-phone.test.js",
         "apps/server/tests/unit/commerce-routes.test.js",
         "apps/server/tests/unit/inventory-phone.test.js",
