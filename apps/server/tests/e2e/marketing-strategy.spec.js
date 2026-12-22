@@ -5,6 +5,7 @@
 
 const { test, expect } = require('@playwright/test')
 const { loginAsOwner } = require('./e2e-auth')
+const { inviteToBusiness } = require('./e2e-invite')
 
 const PLAN_PAYLOAD = {
   objective: 'Increase qualified enquiries',
@@ -162,10 +163,8 @@ test.describe('Marketing Strategy first functional slice', () => {
     try {
       const signup = await secondaryContext.request.post('/api/auth/signup', { headers: { 'x-forwarded-for': '192.0.2.253' }, data: { displayName: 'Marketing reviewer', email: secondaryEmail, password: secondaryPassword } })
       expect(signup.status()).toBe(201)
-      const membershipResponse = await page.request.post('/api/platform/users/memberships', { data: { businessId: business.id, identifier: secondaryEmail, domainKeys: ['growth'] } })
-      expect(membershipResponse.status()).toBe(200)
-      const membership = await membershipResponse.json()
-      const promote = await page.request.patch('/api/platform/users', { data: { membershipId: membership.id, role: 'OWNER', domainKeys: ['growth'] } })
+      const membershipId = await inviteToBusiness({ ownerRequest: page.request, inviteeRequest: secondaryContext.request, origin, businessId: business.id, email: secondaryEmail, domainKeys: ['growth'] })
+      const promote = await page.request.patch('/api/platform/users', { data: { membershipId, role: 'OWNER', domainKeys: ['growth'] } })
       expect(promote.status()).toBe(200)
 
       const secondaryPage = await secondaryContext.newPage()
