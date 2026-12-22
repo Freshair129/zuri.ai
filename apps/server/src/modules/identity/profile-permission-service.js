@@ -168,6 +168,14 @@ export async function updateUserPermissions(input, { db = prisma, resolve = reso
     throw error
   }
   assertMembershipBusinessOwned(membership.businessId, viewer)
+  // A row that gives no access is not edited: a role written on a suspended or
+  // pending row would take effect when it is reinstated. Checked after
+  // ownership, so a stranger still learns nothing about the row.
+  if (membership.status !== 'ACTIVE' || isExpired(membership, Date.now())) {
+    const error = new Error('MEMBERSHIP_NOT_ACTIVE')
+    error.status = 409
+    throw error
+  }
   const updated = await db.membership.update({
     where: { id: membership.id },
     data: { role: data.role, domainKeysJson: JSON.stringify(data.domainKeys) },
