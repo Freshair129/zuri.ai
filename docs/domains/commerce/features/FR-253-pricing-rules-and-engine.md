@@ -49,7 +49,7 @@ engine, หน้า UI หรือ production integration เสร็จแ�
    ไม่ได้ประกาศ requirement/decision record แทน output ของ TASK-ZAI-052
 2. `C:/Users/pc/workspace/zuri-ai/docs/domains/commerce/CHARTER.md`
    Commerce เป็น Business-scoped domain และครอบครอง route tree `/commerce`
-3. `C:/Users/pc/workspace/zuri-ai/docs/decisions/ADR-075-SMARTGIFT-CATALOG-ENTERS-VIA-17-STAGE-SOURCE-ADAPTER.md`
+3. `C:/Users/pc/workspace/zuri-ai/docs/decisions/ADR-075-SMARTGIFT-CATALOG-ENTERS-VIA-17-STAGE-SOURCE-ADAPTER.md` (superseded โดย ADR-119)
    D2 รับ structured source ก่อน Stage 1; D3 คง source producer; D9 ระบุ pricing
    logic อยู่ SmartGift และ structured adapter ส่ง facts ไม่ใช่ engine
 4. `docs/ADR-GKS-GENESISRAG17.md` กำหนด GKS เป็น knowledge/quality authority;

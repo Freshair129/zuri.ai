@@ -77,3 +77,13 @@ decided before any Person is looked up.
 The working flow is therefore: the owner mints a Workspace invitation, the
 colleague signs up and accepts it, and the owner attaches them by email or code.
 Recorded in [the change request](../../../change-requests/identity/tenant-relationship-boundary-20261217.md).
+
+## Revision 2026-12-23 — rows that give no access
+
+The roster still lists every Membership, but states which ones give no access:
+`PENDING`, `SUSPENDED`, `REVOKED`, and `ACTIVE` past `expiresAt` (reported as
+`EXPIRED`). It offers no edit for them, and `PATCH /api/platform/users` answers
+`409 MEMBERSHIP_NOT_ACTIVE`, because a role written on a suspended or pending row
+would take effect on reinstatement. Ownership is checked first, so a stranger
+learns nothing about the row. Tests:
+`apps/server/tests/integration/fr038-inactive-membership-access.test.js`.

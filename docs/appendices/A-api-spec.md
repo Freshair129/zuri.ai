@@ -1,5 +1,7 @@
 # Appendix A — API Specification
 
+Version diff 1.133.0b to 1.134.0b (2026-12-23; author Claude): document merged behaviour of existing operations. `GET /api/platform/users` and `GET /api/projects/[id]/team` state `accessState` per Membership, and `PATCH /api/platform/users` answers `409 MEMBERSHIP_NOT_ACTIVE` for a row that gives no access. No route or `api-spec-counts` marker change.
+
 Version diff 1.132.0b to 1.133.0b (2026-12-17; author Claude): narrow three existing operations without adding or removing any route or schema. `POST /api/platform/users/memberships` and the project team add now require the Person to already be related to the Business's Tenant, and answer `404 PERSON_NOT_FOUND` otherwise; `POST /api/platform/users/password-resets` refuses a non-operator owner unless the target's whole standing lies inside that owner's scope; `POST /api/scope` `businessInGroup` places a new Tenant only in a Portfolio the caller owns (`404 Portfolio not found`, `400 PORTFOLIO_REQUIRED`, `400 WORKSPACE_REQUIRED`). Inventory stays at 380 Next route handlers.
 
 Version diff 1.131.0b to 1.132.0b (2026-12-13; author Claude): add `GET /api/tenant/export` (FR-298), the OWNER-only read-only Tenant data export. Inventory moves from 379 to 380 Next route handlers.
@@ -1202,7 +1204,7 @@ remain deferred.
 | GET/PATCH/DELETE | `/api/projects/[id]` | detail (includes direct Business owner and Space context) / update with owner/Space invariant / archive |
 | GET | `/api/projects/[id]/inventory` | implemented: trusted-viewer, read-only `PROJECT_INVENTORY` DTO v1.0 with bounded work, milestones/gates, contained dependencies, file metadata, repository links, team, progress/evidence and redacted activity sections |
 | GET | `/api/projects/[id]/domain-view` | FR-251: authorized read-only Project Execution Domains DTO v1.0; deduplicated primary/supporting Workstream bindings and work counts, technical owners separate, unknown and unavailable sources explicit; correlated typed errors and no writes |
-| GET/POST/PATCH/DELETE | `/api/projects/[id]/team` | team in business scope / add member / change role / remove business-scoped member |
+| GET/POST/PATCH/DELETE | `/api/projects/[id]/team` | team in business scope / add member / change role / remove business-scoped member. GET states `accessState` on each member row (same values as `/api/platform/users`) |
 | GET/POST | `/api/projects/[id]/files` | list/add ProjectFile metadata reference; optional WorkItem must belong to Project |
 | DELETE | `/api/projects/[id]/files/[fileId]` | delete ProjectFile reference within its owning Project |
 | GET | `/api/projects/[id]/dependencies` | project-local Dependency Map graph; includes only edges whose endpoints both belong to the opened Project |
@@ -1212,7 +1214,7 @@ remain deferred.
 | GET/POST | `/api/teams` | FR-089: list Teams in a Business scope / create. A Team is an organisational grouping and grants nothing (BR-018) |
 | GET/PATCH/DELETE | `/api/teams/[id]` | FR-089: detail / update (Business is immutable) / archive |
 | POST/DELETE | `/api/teams/[id]/members` | FR-089: add or remove a Person. Writes no `Membership` row, so team membership can never widen authority (BR-018) |
-| GET/PATCH | `/api/platform/users` | OWNER-only list/update of Membership role and domain allow-list |
+| GET/PATCH | `/api/platform/users` | OWNER-only list/update of Membership role and domain allow-list. Every status stays listed; each row carries `accessState` (`ACTIVE`, `PENDING`, `SUSPENDED`, `REVOKED`, or `EXPIRED` for an `ACTIVE` row past `expiresAt`) and `manageable`. PATCH refuses a row that is not `ACTIVE` with `409 MEMBERSHIP_NOT_ACTIVE`, after the ownership check |
 | GET/POST | `/api/workstreams` | list (filter: projectId, executionMode) / create |
 | PATCH/DELETE | `/api/workstreams/[id]` | update / archive |
 | GET/POST | `/api/work` | list work items (filter: projectId, workstreamId, executionMode, subtype, status, q) / create |

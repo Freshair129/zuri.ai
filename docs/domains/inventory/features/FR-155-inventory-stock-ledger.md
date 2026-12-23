@@ -58,6 +58,13 @@ movement's audit payload carries `onHandBefore` / `onHandAfter`, so the audit
 stream alone reconstructs the balance; serial units additionally audit
 `SERIAL_UNIT_RECEIVED` / `SERIAL_UNIT_ISSUED` per unit.
 
+**A receipt may date its lot (2026-12-22).** A `RECEIPT` that names a
+`lotCode` may carry `expiresAt` (owner decision, ADR-125 open item 2). A new lot
+is created with it, an existing undated lot takes it with an audit event, the
+same day is accepted, and a different day refuses the whole receipt
+(`PRODUCT_LOT_EXPIRY_CONFLICT`). The FR-155 statement was not reworded.
+Tests: `tests/integration/fr155-receipt-lot-expiry.test.js`.
+
 ## Delivered (local, 2026-09-06)
 
 - `ProductLot`, `SerialUnit`, `StockMovement` in both schemas; the shared
