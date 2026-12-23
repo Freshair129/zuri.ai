@@ -91,8 +91,6 @@ export const INTERNAL_ERROR_MESSAGE = 'เกิดข้อผิดพลา�
 
 export function internalErrorResponse(err) {
   const requestId = randomUUID()
-  // TEMPORARY DIAGNOSTIC (remove before merge).
-  if (process.env.ZURI_E2E_SERVER_DIAGNOSTICS === '1') console.error(`[diag] 500 ${new Date().toISOString()} ${err?.name} ${err?.code || ''} ${String(err?.stack).replace(/\s+/g, ' ').slice(0, 900)}`)
   try {
     // The fingerprint (name + message + first call site) lets an operator group
     // recurrences without the message itself ever reaching a log line.

@@ -173,8 +173,6 @@ module.exports = defineConfig({
     // webServer force-kill hanging after a real request. Local dev runs still
     // own their server and database, so they never reuse an existing process.
     reuseExistingServer: useProductionServer,
-    // Server error records go to stdout, which Playwright drops by default.
-    stdout: 'pipe',
     timeout: 120000,
     env: {
       ...process.env,
