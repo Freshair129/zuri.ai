@@ -1,7 +1,7 @@
 ---
 id: ZAI:ADR-125
 title: Below 768px the Business shell becomes a mobile app shell
-version: "1.3.0"
+version: "1.4.0"
 status: accepted
 created_at: "2026-12-22"
 last_update: "2026-12-23"
@@ -29,7 +29,11 @@ relations:
 
 # ADR-125 — Below 768px the Business shell becomes a mobile app shell
 
-**Status:** Accepted on 2026-12-22 (owner). Implementation has not started.
+**Status:** Accepted on 2026-12-22 (owner). The designed screens (frames 1-17)
+are merged to `main` in PRs #918, #919 and #921-#926; frame 18 is not built (D6).
+Not verified on a real phone, including iOS Safari and Android back behaviour.
+No deployment is claimed. Delivery state is tracked in the
+[roadmap](../roadmap/ROADMAP.md).
 Amends [ADR-008](ADR-008-BUSINESS-CENTRIC-SHELL-AND-SCOPE-LENS.md),
 [ADR-010](ADR-010-ZURI-HERITAGE-DESIGN-SYSTEM.md) and
 [ADR-011](ADR-011-CONTEXT-BAR-AND-BUSINESS-SCOPE-CEILING.md) for viewports
@@ -121,7 +125,7 @@ shell only.
 ## Open items
 
 None of these is promised. Each needs its own check before the page that uses it
-is built. Findings are from a source reading at `ce2a8498`.
+is built. Findings are from a source reading at `ce2a8498`; later notes are dated.
 
 1. **Overview attention items for pending payments and low stock** (frame 4).
    The Business Home attention queue has no such rows today. This needs new
@@ -136,7 +140,10 @@ is built. Findings are from a source reading at `ce2a8498`.
    different date refuses the whole receipt. No schema change. The wording of
    ZAI:FR-155 does not mention an expiry on a receipt and was not amended: it
    is a source-preserved record, so a wording change needs its own reviewed
-   requirement.
+   requirement. **Note 2026-12-23:** the refusal above is the movement contract's.
+   The Procurement goods receipt (FR-165) is a different path: it fills an
+   undated lot but keeps an existing expiry and silently ignores a differing one.
+   That gap is an open follow-up in the roadmap.
 3. **"สร้างออเดอร์และรับชำระ"** (frame 7). **Default chosen 2026-12-22 by the
    lead session under the owner's standing delegation. It is not a human
    approval and the owner may revise it.** The action creates the order as
@@ -146,10 +153,13 @@ is built. Findings are from a source reading at `ce2a8498`.
    route takes no idempotency key, so after a create whose answer never arrived
    the screen asks the user to check the order list before sending it again.
 4. **Barcode scan on the new-order screen** (frame 6). An identifier resolve
-   route exists; camera scanning on this screen has not been assessed.
+   route exists; camera scanning on this screen has not been assessed, and the
+   built screen has none (2026-12-23).
 5. **Controls with no place in the design:** the ERP/PM lens toggle (ADR-008
    D3), the topbar Roadmap control (FR-105) and the TH/EN marker. The proposed
-   home is the menu sheet; the owner has not decided.
+   home is the menu sheet; the owner has not decided. As built (2026-12-23) the
+   menu sheet carries the Roadmap control and the TH/EN marker; the phone shell
+   has no lens toggle. This records the code, not an owner decision.
 6. **Order detail** (frame 9) is a full-screen view. It must not add or change a
    URL.
 7. **Desktop button contrast.** D5 applies below 768px. Whether desktop primary
@@ -173,6 +183,14 @@ desktop width: no horizontal page overflow, bottom-bar composition for owner and
 restricted members, every granted domain reachable through the bar or the sheet,
 and unchanged desktop navigation.
 
+The browser specs are `apps/server/tests/e2e/fr299-mobile-*.spec.js`. Under the
+verification policy, E2E runs on schedule or manual dispatch, so a green
+pull-request run is not a result for them. The scheduled run of
+2026-12-23 on `d3f3793a` (run 51199937874) had 302 passed and 3 flaky: one test
+each in the inventory, new-order and orders specs got a failed API answer while
+creating its data and passed on retry. The run is red, because the policy fails
+on flaky. The cause is not established.
+
 ## CHANGELOG
 
 | Version | Date | Status | Summary | Commit Hash | Agent |
@@ -181,3 +199,4 @@ and unchanged desktop navigation.
 | 1.1.0 | 2026-12-22 | accepted | Resolve open item 2: a lot receipt may carry an expiry date | uncommitted | Claude |
 | 1.2.0 | 2026-12-22 | accepted | Open item 3: delegated default, create does not confirm (lead session, not a human approval) | uncommitted | Claude |
 | 1.3.0 | 2026-12-23 | accepted | Open item 1 note: overview built without the two rows, item stays open | uncommitted | Claude |
+| 1.4.0 | 2026-12-23 | accepted | Record merged implementation and verification limits; notes on open items 2, 4 and 5. No decision changed | uncommitted | Claude |

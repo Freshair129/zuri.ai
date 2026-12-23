@@ -42,6 +42,11 @@ writes `ProductLot` (review finding C8); a SERIAL-tracked SKU needs exactly one 
 SKU or a free-text line is recorded on the receipt, touches no ledger, and
 refuses lot or serial data.
 
+**Open follow-up (2026-12-23).** When the given `expiresAt` differs from the
+lot's existing date, this receipt keeps the existing date and says nothing. The
+inventory movement contract refuses the same case
+(`PRODUCT_LOT_EXPIRY_CONFLICT`, FR-155). Not decided or scheduled.
+
 **The unit cost is derived, never typed (review finding C14).** ADR-074 D3
 says landed cost is computed. A counted line's cost handed to Inventory is the
 PO line's agreed cost — converted at the locked rate of a confirmed

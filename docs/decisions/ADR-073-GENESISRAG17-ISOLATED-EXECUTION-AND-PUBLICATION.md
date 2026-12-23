@@ -121,7 +121,7 @@ Acceptance starts at raw entrypoint, never direct promotion or stage-result inje
 
 **Decided by:** Owner, 2026-09-11. The instruction, verbatim: "approve phases 3–5 of
 ADR-075 and fix issues pararell". It is recorded in
-[ADR-075](ADR-075-SMARTGIFT-CATALOG-ENTERS-VIA-17-STAGE-SOURCE-ADAPTER.md) D8. It follows
+[ADR-075](ADR-075-SMARTGIFT-CATALOG-ENTERS-VIA-17-STAGE-SOURCE-ADAPTER.md) (since superseded by ADR-119) D8. It follows
 the owner's answer to ADR-075 question 2: MSP, GKS and the GenesisBlock worker run on the
 edge device.
 
@@ -156,7 +156,7 @@ Everything else in this ADR stands. In particular:
 
 **Decided by:** Owner, 2026-09-23 (approval of the Zuri Knowledge/GKS integration plan).
 The implementation and canary shape are recorded in
-[ADR-075 D10](ADR-075-SMARTGIFT-CATALOG-ENTERS-VIA-17-STAGE-SOURCE-ADAPTER.md) and
+[ADR-075 D10](ADR-075-SMARTGIFT-CATALOG-ENTERS-VIA-17-STAGE-SOURCE-ADAPTER.md) (since superseded by ADR-119) and
 [`GENESISRAG17-EDGE-DEPLOYMENT.md`](../plans/GENESISRAG17-EDGE-DEPLOYMENT.md).
 
 This amendment authorizes code and a **separate local canary only** for the existing

@@ -32,3 +32,10 @@ membership in the Tenant's Portfolio or an ACTIVE Membership in the same Tenant
 (or already be on this Business's roster). A Person id with no such relationship
 answers exactly as an unknown id. Recorded in
 [the change request](../../../change-requests/identity/tenant-relationship-boundary-20261217.md).
+
+## Revision 2026-12-23 — members without access are labelled
+
+A Membership that gives no access stays on the Team tab, because it can still
+hold assigned work. The server states `accessState` on each row and the tab
+labels it. The Project's PIC list offers only `ACTIVE` members, except that the
+current PIC stays selectable so saving another field does not clear it.
