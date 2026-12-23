@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import os from 'node:os'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { e2eTarget, resolveE2ePort, BASE_PORT, SPREAD } from '../e2e/e2e-target'
@@ -34,6 +36,18 @@ describe('Playwright database bootstrap', () => {
     // so Playwright cannot hang while force-killing it on Windows.
     expect(config).toContain('reuseExistingServer: useProductionServer')
     expect(setup).toContain("process.env.E2E_EXTERNAL_SERVER === 'true'")
+  })
+
+  // .brain/rca/2026-12-23-e2e-sqlite-engine-thread-starvation.md: each query waiting
+  // on a SQLite lock parks one engine worker thread. With fewer threads than
+  // connections the lock holder cannot run, and every waiter times out at 5 s.
+  it('gives the e2e server more engine threads than its Prisma pools can park', () => {
+    const connections = 2 * (os.cpus().length * 2 + 1) // route and middleware clients
+    const config = createRequire(import.meta.url)('../../playwright.config.js')
+    expect(Number(config.webServer.env.TOKIO_WORKER_THREADS)).toBeGreaterThan(connections)
+
+    const workflow = read('../../.github/workflows/governance.yml')
+    expect(workflow).toContain("$env:TOKIO_WORKER_THREADS = '32'")
   })
 
   it('isolates the e2e database from the dev and unit-test ones', () => {

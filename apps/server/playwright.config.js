@@ -1,6 +1,7 @@
 const { chromium, defineConfig } = require('@playwright/test')
 const fs = require('fs')
 const path = require('path')
+const os = require('os')
 const { appendServerTimingsPreload } = require('./tests/e2e/server-timings.cjs')
 // @req FR-046 — the port and the isolated database are one decision made in one
 // place, so the web server and the seeder cannot disagree, and a second worktree
@@ -189,6 +190,12 @@ module.exports = defineConfig({
       // database are the same database by construction rather than by two
       // literals that happen to match.
       DATABASE_URL: target.databaseUrl,
+      // SQLite only: a query waiting on a lock parks a Prisma engine worker
+      // thread (default: one per CPU). On a 4-core runner the waiters take them
+      // all, the lock holder cannot finish, and each waiter fails after 5 s
+      // (P1008). Give the server more threads than its two pools can park.
+      // .brain/rca/2026-12-23-e2e-sqlite-engine-thread-starvation.md
+      TOKIO_WORKER_THREADS: String(Math.max(32, os.cpus().length * 4 + 4)),
       PUBLIC_BASE_URL: target.baseURL,
       ZURI_SESSION_SECRET: E2E_SESSION_SECRET,
       ZURI_SEED_OWNER_PASSWORD: E2E_PASSWORD,

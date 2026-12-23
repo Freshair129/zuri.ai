@@ -999,6 +999,8 @@ jobs:
           $env:NODE_ENV = 'test'
           $env:E2E_SERVER_MODE = 'production'
           $env:DATABASE_URL = "file:./e2e-$port.db"
+          # Same reason as webServer.env in apps/server/playwright.config.js.
+          $env:TOKIO_WORKER_THREADS = '32'
           $env:PUBLIC_BASE_URL = "http://localhost:$port"
           $env:ZURI_SESSION_SECRET = $env:ZURI_E2E_SESSION_SECRET
           $env:ZURI_SEED_OWNER_PASSWORD = $env:ZURI_E2E_AUTH_PASSWORD
@@ -1051,6 +1053,7 @@ jobs:
           ZURI_E2E_SESSION_SECRET: e2e-ci-session-secret-0123456789abcdef
           NODE_ENV: test
           DATABASE_URL: file:./e2e-3100.db
+          TOKIO_WORKER_THREADS: '32'
           PUBLIC_BASE_URL: http://localhost:3100
           ZURI_SESSION_SECRET: e2e-ci-session-secret-0123456789abcdef
           ZURI_SEED_OWNER_PASSWORD: e2e-ci-owner-password
