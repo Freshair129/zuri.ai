@@ -189,7 +189,9 @@ pull-request run is not a result for them. The scheduled run of
 2026-12-23 on `d3f3793a` (run 51199937874) had 302 passed and 3 flaky: one test
 each in the inventory, new-order and orders specs got a failed API answer while
 creating its data and passed on retry. The run is red, because the policy fails
-on flaky. The cause is not established.
+on flaky. The cause was SQLite lock waits taking every database engine thread on
+the 4-CPU runner (`.brain/rca/2026-12-23-e2e-sqlite-engine-thread-starvation.md`);
+run 51237458696 on the fix branch had 305 passed, none flaky.
 
 ## CHANGELOG
 
