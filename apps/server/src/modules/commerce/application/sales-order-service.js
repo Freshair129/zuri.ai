@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { z } from 'zod'
 import prisma from '@/lib/db'
 import { retryOnCodeConflict } from '@/lib/ids'
 import { recordAudit } from '@/modules/project-manager/application/audit'
@@ -46,6 +47,10 @@ import { loadBusiness, notFound } from './commerce-authority'
 //   already saved (409 SALES_ORDER_ALREADY_CREATED when the content differs).
 // @spec ADR-065; ADR-054 D3/D4; BR-001; BR-002; SEC-001; FR-072
 // @tested tests/integration/fr166-sales-order.test.js
+
+// The draft key is this service's contract, not the shared domain's: the SCM
+// service mirrors the domain and has no replay path, so it keeps refusing it.
+const zCreateRequest = zCreateOrder.extend({ idempotencyKey: z.string().trim().min(8).max(100).optional() })
 
 const failure = (status, message) => Object.assign(new Error(message), { status })
 const actor = (viewer) => viewer?.principal?.id ?? null
@@ -145,7 +150,7 @@ async function replayedOrder(tx, id, requestHash) {
 }
 
 export async function createOrder(input, { viewer, db = prisma, now = new Date() } = {}) {
-  const { idempotencyKey, ...data } = zCreateOrder.parse(input)
+  const { idempotencyKey, ...data } = zCreateRequest.parse(input)
   const id = idempotencyKey ? keyedOrderId(data.businessId, actor(viewer), idempotencyKey) : null
   const requestHash = id ? createHash('sha256').update(JSON.stringify(data)).digest('hex') : null
   const attempt = () => db.$transaction(async (tx) => {
