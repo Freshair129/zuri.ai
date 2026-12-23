@@ -121,4 +121,30 @@ export const prisma = globalForPrisma.__zuriPrisma ?? new RuntimePrismaClient(
 
 globalForPrisma.__zuriPrisma = prisma
 
+// TEMPORARY DIAGNOSTIC (remove before merge): which query waits or fails.
+if (process.env.ZURI_E2E_SERVER_DIAGNOSTICS === '1' && !globalForPrisma.__zuriDiag) {
+  globalForPrisma.__zuriDiag = true
+  let seq = 0
+  const open = new Map()
+  prisma.$use(async (params, next) => {
+    const id = ++seq
+    const name = `${params.model || 'raw'}.${params.action}${params.runInTransaction ? '[tx]' : ''}`
+    const started = Date.now()
+    open.set(id, { name, started })
+    let failure = null
+    try {
+      return await next(params)
+    } catch (error) {
+      failure = `${error?.code || error?.name}: ${String(error?.message).replace(/\s+/g, ' ').slice(-300)}`
+      throw error
+    } finally {
+      open.delete(id)
+      const ms = Date.now() - started
+      if (ms > 1500 || failure) {
+        console.error(`[diag] ${new Date(started).toISOString()} #${id} ${name} ${ms}ms ${failure || ''} open=${[...open].map(([i, o]) => `#${i}:${o.name}:${started - o.started}`).join(',')}`)
+      }
+    }
+  })
+}
+
 export default prisma
