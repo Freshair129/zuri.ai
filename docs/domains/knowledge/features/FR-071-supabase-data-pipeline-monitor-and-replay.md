@@ -127,7 +127,7 @@ keep restricted document payloads separate from redacted pipeline events and
 start in `EVIDENCE_ONLY` mode. Canonical Supabase apply, Product/Customer
 promotion, publish and rollback remain disabled until the external RLS,
 isolation and non-production replay gates pass. The approved architecture is
-specified in [ADR-039](../../../decisions/ADR-040-CODEX-MEDIATED-SMARTGIFT-PIPELINE-BRIDGE.md).
+specified in [ADR-040](../../../decisions/ADR-040-CODEX-MEDIATED-SMARTGIFT-PIPELINE-BRIDGE.md) (since superseded by ADR-119).
 
 ## Identity contract
 
@@ -534,5 +534,5 @@ write behavior before those external gates pass.
 - [FR-047 — LINE business-knowledge pilot](FR-047-line-business-knowledge-pilot.md)
 - [FR-051 — Production Supabase tenant isolation](../../agent/features/FR-051-production-supabase-tenant-isolation.md)
 - [ADR-030 — Supabase data pipeline observability and replay](../../../decisions/ADR-030-SUPABASE-DATA-PIPELINE-OBSERVABILITY-AND-REPLAY.md)
-- [ADR-040 — Codex-mediated SmartGift pipeline evidence bridge](../../../decisions/ADR-040-CODEX-MEDIATED-SMARTGIFT-PIPELINE-BRIDGE.md)
+- [ADR-040 — Codex-mediated SmartGift pipeline evidence bridge](../../../decisions/ADR-040-CODEX-MEDIATED-SMARTGIFT-PIPELINE-BRIDGE.md) (superseded by ADR-119)
 - [ZV2-CR-004 — Supabase production tenant bootstrap](../../../changes/ZV2-CR-004-SUPABASE-PRODUCTION-TENANT-BOOTSTRAP.md)

@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| **Version** | 2.1.0 |
+| **Version** | 2.1.1 |
 | **Status** | Accepted |
-| **Date** | 2026-12-22 |
+| **Date** | 2026-12-23 |
 | **Applies to** | Zuri V2 web back-office surfaces |
 | **Governing decision** | ADR-010, amended below 768px by [ADR-125](decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md) |
 
@@ -161,7 +161,7 @@ migrated.
 
 Approved by ADR-125; see the
 [approved design](architecture/mobile-app-shell/approved-mockup-20261222.html).
-Not implemented at the time of this revision.
+Implemented on `main` (2026-12-23); not verified on a real phone.
 
 - One 56px header: Business switch, search, notifications. No breadcrumb strip,
   domain bar or sidebar rail.

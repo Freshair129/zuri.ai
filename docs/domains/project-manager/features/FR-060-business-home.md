@@ -111,6 +111,13 @@ Overview" would collide with FR-041's existing "Business Overview" wording at
 precisely the moment the two are being merged, which is the worst possible time
 to reuse a name.
 
+## Revision 2026-12-23 — the first-run invite step
+
+The "invite a teammate" step counts Memberships of the selected Business, the
+viewer once. HR people records do not complete it, and neither does a row the
+roster states is not `ACTIVE`
+(`apps/server/src/modules/business/application/first-run-checklist.js`).
+
 ## Open question for the owner
 
 Decision 1 moves Development's root. If you would rather Development keep

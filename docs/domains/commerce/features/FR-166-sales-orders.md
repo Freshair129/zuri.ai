@@ -57,6 +57,11 @@ refunds cover the total. Delegated decision D-D11, recorded in
 [ADR-120](../../../decisions/ADR-120-VERIFIED-SETTLEMENT-BEFORE-ORDER-COMPLETION.md);
 POS (FR-183) and historical orders are unchanged; no migration.
 
+**Open follow-up (2026-12-23).** `POST /api/commerce/orders` takes no
+idempotency key, so a create whose answer never arrives can be sent twice. The
+phone new-order screen asks the user to check the order list before sending
+again (ADR-125 open item 3). Not decided or scheduled.
+
 ## Delivered (local, 2026-09-07)
 
 - `SalesOrder`, `SalesOrderLine` in both schemas; migration

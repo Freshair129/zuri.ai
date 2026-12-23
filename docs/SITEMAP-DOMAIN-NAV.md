@@ -2,10 +2,10 @@
 
 | Field | Value |
 |-------|-------|
-| **Version** | 0.10.0b |
+| **Version** | 0.10.1b |
 | **Status** | Accepted |
 | **Author** | Claude |
-| **Date** | 2026-12-22 |
+| **Date** | 2026-12-23 |
 | **Relates to** | ADR-011 (context-bar and Business scope ceiling — authoritative), ADR-055, ADR-060 (LINE OA Studio — local implementation slices), ADR-008, ADR-003, ADR-006, FR-020, FR-039, FR-133, PARITY-INVENTORY.md, ROUTES-SITEMAP.md |
 
 Adopts V1's information architecture — **top-level = domain, sidebar = the domain's
@@ -40,7 +40,7 @@ sub-features, with an explicit root contract per domain** — and binds it to V2
 > Implementation evidence is recorded in the
 > [FR-250 note](domains/project-manager/features/FR-250-hierarchical-project-navigation.md).
 
-> **Approved mobile amendment (FR-299 / [ADR-125](decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md), 2026-12-22; not yet implemented):**
+> **Approved mobile amendment (FR-299 / [ADR-125](decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md), 2026-12-22; implemented on `main`, not verified on a real phone):**
 > below 768px only, one 56px header, a labelled bottom navigation and a "เมนู"
 > sheet replace the context bar, domain bar, breadcrumb and sidebar rail, and a
 > Business-only switch sheet is allowed. Section 2.1 gives the rules. The domain
@@ -182,8 +182,8 @@ shell scope. The active lens changes labels, never identity or isolation.
 - **The context bar is the shell boundary.** To change Workspace, Organization, or Business, return
   to Home. Project navigation stays in Development.
 - **Desktop sidebar is always labelled.** It exposes the active domain's sub-domains without hover;
-  icon-only presentation is reserved for the mobile breakpoint. ADR-125 approves removing
-  the rail below 768px; the icon-only rail remains only until that is implemented.
+  icon-only presentation is reserved for the mobile breakpoint. Below 768px there is no
+  rail at all (ADR-125, section 2.1).
 - **Adaptive (FR-020).** A single visible context level may be shown as static identity, but the
   Base Context Bar never gains a fourth Space or Project level.
 - Single-business owners effectively land on their Business Overview; multi-business owners pass
@@ -444,3 +444,6 @@ owner's request while preserving its registry identity and future reservation.
 
 Version diff 0.9.1b → 0.10.0b (2026-12-22): record the owner-approved mobile shell
 below 768px (FR-299, ADR-125). Documentation only; desktop navigation is unchanged.
+
+Version diff 0.10.0b → 0.10.1b (2026-12-23): the mobile shell is implemented on
+`main`; drop the "not yet implemented" wording. No navigation rule changes.

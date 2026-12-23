@@ -3,7 +3,7 @@
 **Status:** Approved  
 **Date:** 2026-08-21  
 **Decided by:** Boss, Lead Architect  
-**Relates to:** [ADR-024](ADR-024-ZURI-AI-IS-A-STANDALONE-PRODUCT.md), [ADR-031](ADR-031-PHASE1-LINE-RUNTIME-CONNECTION-CUTOVER.md), [ADR-032](ADR-032-INTEGRATION-SECRET-MANAGEMENT-UI.md), [ADR-040](ADR-040-CODEX-MEDIATED-SMARTGIFT-PIPELINE-BRIDGE.md), [FR-080](../domains/integration/features/FR-080-integration-secret-management-ui.md)
+**Relates to:** [ADR-024](ADR-024-ZURI-AI-IS-A-STANDALONE-PRODUCT.md), [ADR-031](ADR-031-PHASE1-LINE-RUNTIME-CONNECTION-CUTOVER.md), [ADR-032](ADR-032-INTEGRATION-SECRET-MANAGEMENT-UI.md), [ADR-040](ADR-040-CODEX-MEDIATED-SMARTGIFT-PIPELINE-BRIDGE.md) (since superseded by ADR-119), [FR-080](../domains/integration/features/FR-080-integration-secret-management-ui.md)
 
 ## Context
 

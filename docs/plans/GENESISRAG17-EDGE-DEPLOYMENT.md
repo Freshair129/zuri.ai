@@ -33,7 +33,7 @@ relations:
 > secret-file paths. It built and started nothing and validated no real credential. No
 > canary credential has been generated. The running production runtime §9.2 records uses
 > the stdio transport; nothing in the HTTP overlay is part of it. The owner approved
-> [ADR-075](../decisions/ADR-075-SMARTGIFT-CATALOG-ENTERS-VIA-17-STAGE-SOURCE-ADAPTER.md)
+> [ADR-075](../decisions/ADR-075-SMARTGIFT-CATALOG-ENTERS-VIA-17-STAGE-SOURCE-ADAPTER.md) (since superseded by ADR-119)
 > Phase 3 on 2026-09-11. [ADR-073](../decisions/ADR-073-GENESISRAG17-ISOLATED-EXECUTION-AND-PUBLICATION.md)'s
 > 2026-09-11 Amendment lifts "no production deployment" for this profile only.
 
