@@ -205,4 +205,23 @@ describe('FR-166 SalesOrder', () => {
     expect((await listOrders({ businessId: business.id, includeClosed: true }, { viewer: boss })).orders).toHaveLength(3)
     expect((await listOrders({ businessId: business.id, status: 'CANCELLED' }, { viewer: boss })).orders.map((o) => o.id)).toEqual([c.id])
   })
+
+  it('returns the first order when the same create is sent again with its idempotency key', async () => {
+    const key = 'draft-replay-0001'
+    const first = await create({ idempotencyKey: key }, rep)
+    const again = await create({ idempotencyKey: key }, rep)
+    expect(again.id).toBe(first.id)
+    expect(again.code).toBe(first.code)
+    expect(await prisma.auditEvent.count({ where: { entityId: first.id, action: 'SALES_ORDER_CREATED' } })).toBe(1)
+    // The same key with other content is refused rather than answered with the wrong order.
+    await expect(create({ idempotencyKey: key, discount: 5 }, rep)).rejects.toMatchObject({ status: 409, message: 'SALES_ORDER_ALREADY_CREATED' })
+    // The key belongs to one actor: another person's equal key is their own order.
+    expect((await create({ idempotencyKey: key }, owner)).id).not.toBe(first.id)
+  })
+
+  it('saves one order when two identical creates arrive together', async () => {
+    const [a, b] = await Promise.all([create({ idempotencyKey: 'draft-race-0001' }), create({ idempotencyKey: 'draft-race-0001' })])
+    expect(a.id).toBe(b.id)
+    expect(await prisma.salesOrder.count({ where: { id: a.id } })).toBe(1)
+  })
 })

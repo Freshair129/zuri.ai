@@ -14,7 +14,7 @@ import { useBackLayers } from '@/lib/use-back-layers'
 import OrderList from '@/modules/commerce/components/phone/OrderList'
 import OrderDetail, { PaymentSheet } from '@/modules/commerce/components/phone/OrderDetail'
 import NewOrder from '@/modules/commerce/components/phone/NewOrder'
-import { emptyLine, mayHaveSaved, orderPayload } from '@/lib/commerce-new-order'
+import { emptyLine, mayHaveSaved, newDraftKey, orderPayload } from '@/lib/commerce-new-order'
 import { Feedback, LoadFailure } from '@/components/phone/PhoneNotices'
 
 // @req FR-166 — the orders console: create a sales order (lines that may name
@@ -85,6 +85,7 @@ export default function CommerceOrdersPage() {
   // A create whose answer never arrived may have been saved: ask before sending it again.
   const [unsure, setUnsure] = useState(false)
   const creating = useRef(false)
+  const draftKey = useRef(null)
   const [sheet, setSheet] = useState(null) // 'pay' | 'close' | 'more'
   const [errorStatus, setErrorStatus] = useState(null)
   const [errorTitle, setErrorTitle] = useState('')
@@ -147,7 +148,19 @@ export default function CommerceOrdersPage() {
     return attestation?.businessId === businessId && attestation?.orderId === openId
   }
   const postOrder = async () => {
-    const order = await api('/api/commerce/orders', 'POST', orderPayload(businessId, form, lines))
+    draftKey.current ??= newDraftKey()
+    let order
+    try {
+      order = await api('/api/commerce/orders', 'POST', { ...orderPayload(businessId, form, lines), idempotencyKey: draftKey.current })
+    } catch (err) {
+      if (err.message !== 'SALES_ORDER_ALREADY_CREATED') throw err
+      // An earlier send of this draft did save, with other content. Say so once;
+      // pressing create again is then a deliberate second order.
+      draftKey.current = null
+      refresh().catch(() => {})
+      throw Object.assign(new Error('ร่างนี้ถูกบันทึกเป็นออเดอร์ไปแล้วก่อนแก้ไข ตรวจรายการออเดอร์ก่อน ถ้าต้องการอีกใบให้กดสร้างอีกครั้ง'), { status: err.status })
+    }
+    draftKey.current = null
     setLines([emptyLine()]); setForm((f) => ({ ...f, discount: '', notes: '' }))
     return order
   }

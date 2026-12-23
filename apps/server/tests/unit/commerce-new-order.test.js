@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   addManualLine, addProductLine, draftTotal, emptyLine, lineCorrections, lineTotal, linesReady,
-  mayHaveSaved, orderDiscountCorrection, orderPayload, phoneLines, removeLine,
+  mayHaveSaved, newDraftKey, orderDiscountCorrection, orderPayload, phoneLines, removeLine,
 } from '@/lib/commerce-new-order'
 import NewOrder from '@/modules/commerce/components/phone/NewOrder'
 
@@ -70,6 +70,12 @@ describe('phone new-order lines', () => {
     const form = { origin: 'WALK_IN', conversationId: '', discount: '5', notes: 'n' }
     const lines = addManualLine([emptyLine()]).map((l) => ({ ...l, description: 'x', unitPrice: '10' }))
     expect(orderPayload('b1', form, lines)).toEqual({ businessId: 'b1', origin: 'WALK_IN', discount: 5, notes: 'n', lines: [{ description: 'x', qty: 1, unitPrice: 10 }] })
+  })
+
+  it('gives every draft its own key, long enough for the create contract', () => {
+    const keys = [newDraftKey(), newDraftKey()]
+    expect(new Set(keys).size).toBe(2)
+    for (const key of keys) expect(key.length).toBeGreaterThanOrEqual(8)
   })
 
   it('treats only a 4xx answer as certainly not saved', () => {

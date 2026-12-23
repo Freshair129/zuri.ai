@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import prisma from '@/lib/db'
 import { retryOnCodeConflict } from '@/lib/ids'
 import { recordAudit } from '@/modules/project-manager/application/audit'
@@ -40,7 +41,9 @@ import { loadBusiness, notFound } from './commerce-authority'
 //   cover the total (D-D11, delegated); POS checkout does not pass this path
 //   and keeps its FR-183 contract. Totals, paid, balance and payment state are computed on every
 //   read from the lines and the verified payments — never stored. Every write
-//   is one transaction with one audit row.
+//   is one transaction with one audit row. A create may name an
+//   `idempotencyKey`: sent again by the same actor it answers with the order
+//   already saved (409 SALES_ORDER_ALREADY_CREATED when the content differs).
 // @spec ADR-065; ADR-054 D3/D4; BR-001; BR-002; SEC-001; FR-072
 // @tested tests/integration/fr166-sales-order.test.js
 
@@ -125,10 +128,30 @@ async function nextCode(tx, business, now) {
   throw failure(409, 'SALES_ORDER_CODE_EXHAUSTED')
 }
 
+// A keyed create derives the order's id from the Business, the actor and the key,
+// so the primary key itself refuses a second order: no column and no migration.
+function keyedOrderId(businessId, actorId, key) {
+  const h = createHash('sha256').update(JSON.stringify(['sales-order', businessId, actorId, key])).digest('hex')
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-8${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`
+}
+
+/** The order an earlier send of this draft created, or null. Other content under the same key is refused. */
+async function replayedOrder(tx, id, requestHash) {
+  const row = await tx.salesOrder.findUnique({ where: { id }, select: ORDER_SELECT })
+  if (!row) return null
+  const audit = await tx.auditEvent.findFirst({ where: { entityType: SALES_ORDER_ENTITY, entityId: id, action: 'SALES_ORDER_CREATED' }, select: { payloadJson: true } })
+  if (JSON.parse(audit?.payloadJson ?? '{}').requestHash !== requestHash) throw failure(409, 'SALES_ORDER_ALREADY_CREATED')
+  return row
+}
+
 export async function createOrder(input, { viewer, db = prisma, now = new Date() } = {}) {
-  const data = zCreateOrder.parse(input)
-  const row = await retryOnCodeConflict(() => db.$transaction(async (tx) => {
+  const { idempotencyKey, ...data } = zCreateOrder.parse(input)
+  const id = idempotencyKey ? keyedOrderId(data.businessId, actor(viewer), idempotencyKey) : null
+  const requestHash = id ? createHash('sha256').update(JSON.stringify(data)).digest('hex') : null
+  const attempt = () => db.$transaction(async (tx) => {
     const business = await loadBusiness(tx, viewer, data.businessId, { capability: 'order' })
+    const replay = id ? await replayedOrder(tx, id, requestHash) : null
+    if (replay) return replay
     let customerId = data.customerId ?? null
     if (customerId) await requireCustomer(tx, viewer, business, customerId)
     const conversationId = data.conversationId ?? null
@@ -141,6 +164,7 @@ export async function createOrder(input, { viewer, db = prisma, now = new Date()
     const code = await nextCode(tx, business, now)
     const created = await tx.salesOrder.create({
       data: {
+        ...(id ? { id } : {}),
         code, tenantId: business.tenantId, businessId: business.id, customerId, conversationId,
         origin: resolveOrigin({ conversationId, origin: data.origin }), currency: data.currency ?? 'THB',
         discountSatang: toSatang(data.discount ?? 0), notes: data.notes ?? null, orderedAt: data.orderedAt ?? now,
@@ -149,9 +173,15 @@ export async function createOrder(input, { viewer, db = prisma, now = new Date()
       select: ORDER_SELECT,
     })
     const dto = orderDto(created)
-    await recordAudit(tx, { entityType: SALES_ORDER_ENTITY, entityId: created.id, action: 'SALES_ORDER_CREATED', actorId: actor(viewer), payload: { businessId: business.id, code: created.code, origin: created.origin, customerId, conversationId, lines: lines.length, total: dto.total } })
+    await recordAudit(tx, { entityType: SALES_ORDER_ENTITY, entityId: created.id, action: 'SALES_ORDER_CREATED', actorId: actor(viewer), payload: { businessId: business.id, code: created.code, origin: created.origin, customerId, conversationId, lines: lines.length, total: dto.total, ...(requestHash ? { requestHash } : {}) } })
     return created
-  }), { exhausted: () => failure(409, 'SALES_ORDER_CODE_EXHAUSTED') })
+  })
+  const save = () => retryOnCodeConflict(attempt, { exhausted: () => failure(409, 'SALES_ORDER_CODE_EXHAUSTED') })
+  // Two sends of one draft can meet at the insert; the loser reads what the winner saved.
+  const row = await save().catch((error) => {
+    if (!id || error?.code !== 'P2002') throw error
+    return save()
+  })
   return orderDto(row)
 }
 

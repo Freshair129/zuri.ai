@@ -77,6 +77,8 @@ export const zCreateOrder = z.object({
   notes: zOptionalText(2000),
   orderedAt: zDate.optional(),
   lines: zOrderLines,
+  // Names one draft, so sending it again cannot create a second order (ADR-125 open item 3).
+  idempotencyKey: z.string().trim().min(8).max(100).optional(),
 }).strict()
 
 export const zOrderFields = z.object({
