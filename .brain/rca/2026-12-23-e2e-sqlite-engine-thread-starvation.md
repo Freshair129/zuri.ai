@@ -1,3 +1,9 @@
+---
+status: active
+superseded_by: null
+version: "0.1.0"
+---
+
 # RCA — browser tests failed with 500 after 5 s on the CI runner
 
 Date: 2026-12-23. Scope: the SQLite dev/test database only.
