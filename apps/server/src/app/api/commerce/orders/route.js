@@ -6,7 +6,7 @@ import { createOrder, listOrders } from '@/modules/commerce/application/sales-or
 //   request) with totals, paid, balance and payment state computed from the
 //   lines and verified payments; filters `status`, `origin`, `customerId`,
 //   `conversationId`. POST creates one under Business OWNER or SALES_REP
-//   authority. Both need the `commerce` domain (FR-061) and answer the FR-072
+//   authority; an `idempotencyKey` makes a resent create safe. Both need the `commerce` domain (FR-061) and answer the FR-072
 //   404 without it. `businessId` is a selector the service validates against
 //   the trusted viewer, never the scope.
 // @spec ADR-065; BR-001; SEC-001; BR-012

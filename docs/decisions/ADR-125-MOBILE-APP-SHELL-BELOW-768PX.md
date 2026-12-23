@@ -1,7 +1,7 @@
 ---
 id: ZAI:ADR-125
 title: Below 768px the Business shell becomes a mobile app shell
-version: "1.4.0"
+version: "1.5.0"
 status: accepted
 created_at: "2026-12-22"
 last_update: "2026-12-23"
@@ -149,9 +149,14 @@ is built. Findings are from a source reading at `ce2a8498`; later notes are date
    approval and the owner may revise it.** The action creates the order as
    before and opens the existing payment sheet for it. It does not confirm the
    order, because a payment can already be recorded on a DRAFT order. Closing
-   or failing the payment step leaves the draft order in place. The create
-   route takes no idempotency key, so after a create whose answer never arrived
-   the screen asks the user to check the order list before sending it again.
+   or failing the payment step leaves the draft order in place. After a create
+   whose answer never arrived the screen asks the user to check the order list
+   before sending it again. **2026-12-23:** the create contract takes an optional
+   `idempotencyKey`, one per draft, so sending that draft again answers with the
+   order already saved; if the draft was edited in between it is refused once
+   with `SALES_ORDER_ALREADY_CREATED`. No schema change: the order id is derived
+   from the Business, the actor and the key. Chosen by the lead session under the
+   owner's standing delegation; not a human approval.
 4. **Barcode scan on the new-order screen** (frame 6). An identifier resolve
    route exists; camera scanning on this screen has not been assessed, and the
    built screen has none (2026-12-23).
@@ -202,3 +207,4 @@ run 51237458696 on the fix branch had 305 passed, none flaky.
 | 1.2.0 | 2026-12-22 | accepted | Open item 3: delegated default, create does not confirm (lead session, not a human approval) | uncommitted | Claude |
 | 1.3.0 | 2026-12-23 | accepted | Open item 1 note: overview built without the two rows, item stays open | uncommitted | Claude |
 | 1.4.0 | 2026-12-23 | accepted | Record merged implementation and verification limits; notes on open items 2, 4 and 5. No decision changed | uncommitted | Claude |
+| 1.5.0 | 2026-12-23 | accepted | Open item 3: order creation takes a per-draft idempotency key (delegated to the lead session) | uncommitted | Claude |

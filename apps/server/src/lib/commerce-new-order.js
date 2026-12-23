@@ -90,5 +90,9 @@ export function orderPayload(businessId, form, lines) {
   }
 }
 
+/** One key per draft, kept until it saves. randomUUID exists only on https and localhost. */
+export const newDraftKey = () =>
+  globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
+
 /** A refusal (4xx) saved nothing. No answer, an unreadable one or a 5xx might have saved the order. */
 export const mayHaveSaved = (error) => !(error?.status >= 400 && error.status < 500)
