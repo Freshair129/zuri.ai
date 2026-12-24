@@ -1164,6 +1164,11 @@ also rejects retired classification terminology in live authoritative documents.
     "id": "FR-299",
     "primaryDomain": "project-manager",
     "useCase": "ใช้งานบนโทรศัพท์ได้ด้วยหัวจอแถวเดียว แถบล่างที่มีชื่อ และเมนูรวม โดยไม่ต้องเลื่อนจอแนวนอน"
+  },
+  {
+    "id": "FR-300",
+    "primaryDomain": "commerce",
+    "useCase": "ขายหน้าร้านบนแท็บเล็ต เห็นตะกร้าและยอดรวมค้างด้านขวาตลอด รับเงินในแผงเดียวกันด้วยแป้นตัวเลขบนจอ"
   }
 ]
 ```

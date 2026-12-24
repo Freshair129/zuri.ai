@@ -170,6 +170,7 @@ src/modules/commerce/
 ├── application/pos-cashier-service.js           atomic POS order/payment/Inventory composition (FR-183)
 ├── components/BillingWorkspace.jsx              owner config and preview/issue UI
 ├── components/PosWorkspace.jsx                  manual-price POS and pending-payment UI
+├── components/phone/, components/tablet/        phone (FR-299) and tablet (FR-300) POS presentations
 └── index.js                                    stable module exports
 ```
 
@@ -192,6 +193,7 @@ from a chat.
 
 - [ADR-065](../../decisions/ADR-065-COMMERCE-LANE-ORDERS-AND-PAYMENTS-BOUNDARY.md)
 - [FR-253 pricing rules and engine](features/FR-253-pricing-rules-and-engine.md)
+- [FR-300 tablet POS](features/FR-300-tablet-pos.md)
 - [FR-166 sales orders](features/FR-166-sales-orders.md)
 - [FR-163 payments and revenue](features/FR-163-payments-and-revenue.md)
 - [Owner-approved Billing/POS contract](../../change-requests/ZAI-PROPOSAL-COMMERCE-BILLING-POS-20260910.md)
@@ -206,3 +208,4 @@ from a chat.
 | 1.1.1b | 2026-09-11 | owner-approved beta | Published PR #318 claimed FR-182 for SCM, so the already-approved billing subject is recorded as FR-186 through the id-ledger abandonment path; POS remains FR-183 and behavior is unchanged | working-tree | RWANG |
 | 1.2.0b | 2026-09-17 | owner-approved beta | FR-253 versioned rules, formula/variable console, shared pricing and ledger-backed sell-side Knowledge admission; no production activation | uncommitted | RWANG |
 | 1.3.0b | 2026-12-24 | owner-instructed | POS cash is VERIFIED at checkout (ADR-126, amends FR-183 and FR-196 for POS cash only); no migration | uncommitted | Claude |
+| 1.4.0b | 2026-12-25 | owner-approved beta | FR-300 tablet POS presentation, 768-1279px (ADR-125 D8); no API, schema or rule change | uncommitted | Claude |

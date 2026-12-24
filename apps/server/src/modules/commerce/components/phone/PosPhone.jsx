@@ -6,7 +6,8 @@
 // @req FR-183 — every unit price is typed by the cashier; the payment status
 //   shown is the server's. A sale whose answer never arrived is checked in the
 //   order list before it can be sent again (checkout takes no idempotency key).
-// @spec ADR-125 D4, D5, D7; ADR-126 — presentation only: state and the write
+// @req FR-300 — the tablet panel reuses the cart line, fields and method list.
+// @spec ADR-125 D4, D5, D7, D8; ADR-126 — presentation only: state and the write
 //   stay in PosWorkspace, shared with the desktop console.
 // @tested tests/e2e/fr299-mobile-pos.spec.js
 
@@ -25,7 +26,7 @@ import UnsureSale from '../UnsureSale'
 
 const PATH = '/commerce/pos'
 // Cash is the counter's usual method; the rest follow the registry.
-const METHODS = ['CASH', ...PAYMENT_METHODS.filter((method) => method !== 'CASH')]
+export const METHODS = ['CASH', ...PAYMENT_METHODS.filter((method) => method !== 'CASH')]
 const card = 'rounded-2xl border border-[var(--border)] bg-white p-3'
 const input = 'h-[48px] w-full min-w-0 rounded-xl border border-[var(--border)] bg-white px-3 text-[16px]'
 const noSpin = '[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none'
@@ -34,9 +35,9 @@ const primary = 'btn btn-primary flex h-[48px] w-full items-center justify-cente
 const badge = 'inline-flex shrink-0 items-center rounded-md px-2 py-0.5 text-[12px] font-bold'
 
 const validQty = (value) => Number.isInteger(Number(value)) && Number(value) >= 1
-const lineReady = (line) => validUnitPrice(line.unitPrice) && validQty(line.qty) && !discountTooBig(line)
+export const lineReady = (line) => validUnitPrice(line.unitPrice) && validQty(line.qty) && !discountTooBig(line)
 
-function Fold({ label, open, onToggle, children, name }) {
+export function Fold({ label, open, onToggle, children, name }) {
   return (
     <div>
       <button type="button" aria-expanded={open} aria-label={name} onClick={onToggle} className="flex min-h-[44px] w-full items-center gap-1 text-left text-[13px] font-bold text-muted">
@@ -47,11 +48,11 @@ function Fold({ label, open, onToggle, children, name }) {
   )
 }
 
-function Field({ label, ...props }) {
+export function Field({ label, ...props }) {
   return <label className="grid gap-1 text-[12px] font-bold">{label}<input className={input} aria-label={label} {...props} /></label>
 }
 
-function CartLine({ line, number, item, onChange, onRemove }) {
+export function CartLine({ line, number, item, onChange, onRemove }) {
   const [open, setOpen] = useState(false)
   const qty = Math.floor(Number(line.qty) || 0)
   const priced = validUnitPrice(line.unitPrice)

@@ -37,12 +37,12 @@
   "overall": {
     "status": "partial",
     "domainCount": 15,
-    "featureCount": 179,
+    "featureCount": 180,
     "readyFeatureCount": 121,
-    "requirementCount": 284,
+    "requirementCount": 285,
     "verifiedRequirementCount": 246,
     "progressPercent": 93.5,
-    "gapCount": 92,
+    "gapCount": 94,
     "gaps": [
       {
         "domain": "agent",
@@ -362,6 +362,7 @@
           "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
           "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+          "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
           "apps/server/tests/e2e/pipeline-release-holds.spec.js",
           "apps/server/tests/e2e/smoke.spec.js",
@@ -397,6 +398,33 @@
           "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
           "apps/server/tests/unit/unsure-write.test.js",
           "apps/server/tests/unit/work-board-phone.test.js"
+        ]
+      },
+      {
+        "domain": "commerce",
+        "id": "REQ-FR-300",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-300 is partial",
+        "evidence": [
+          "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
+          "apps/server/src/modules/commerce/components/phone/PosPhone.jsx",
+          "apps/server/src/modules/commerce/components/tablet/PosTablet.jsx",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+          "apps/server/tests/e2e/fr250-navigation.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+          "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+          "apps/server/tests/e2e/navigation-reachability.spec.js",
+          "apps/server/tests/integration/fr183-pos.test.js",
+          "apps/server/tests/unit/commerce-pos-checkout.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr061-per-business-domain-visibility.test.js",
+          "apps/server/tests/unit/mobile-nav.test.js",
+          "apps/server/tests/unit/mobile-shell-render.test.js",
+          "apps/server/tests/unit/profile-permission-service.test.js"
         ]
       },
       {
@@ -643,6 +671,7 @@
           "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
           "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+          "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
           "apps/server/tests/e2e/pipeline-release-holds.spec.js",
           "apps/server/tests/e2e/smoke.spec.js",
@@ -807,6 +836,7 @@
           "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
           "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+          "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
           "apps/server/tests/e2e/pipeline-release-holds.spec.js",
           "apps/server/tests/e2e/smoke.spec.js",
@@ -1245,6 +1275,7 @@
           "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
           "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+          "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
           "apps/server/tests/e2e/pipeline-release-holds.spec.js",
           "apps/server/tests/e2e/smoke.spec.js",
@@ -1991,6 +2022,7 @@
           "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
           "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+          "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
           "apps/server/tests/e2e/pipeline-release-holds.spec.js",
           "apps/server/tests/e2e/smoke.spec.js",
@@ -2026,6 +2058,35 @@
           "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
           "apps/server/tests/unit/unsure-write.test.js",
           "apps/server/tests/unit/work-board-phone.test.js"
+        ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-300",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-300 is partial",
+        "evidence": [
+          "apps/server/src/components/layouts/AppShell.jsx",
+          "apps/server/src/components/layouts/BottomSheet.jsx",
+          "apps/server/src/components/layouts/DomainBar.jsx",
+          "apps/server/src/components/layouts/MobileShell.jsx",
+          "apps/server/src/components/layouts/TabletShell.jsx",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+          "apps/server/tests/e2e/fr250-navigation.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+          "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+          "apps/server/tests/e2e/navigation-reachability.spec.js",
+          "apps/server/tests/integration/fr183-pos.test.js",
+          "apps/server/tests/unit/commerce-pos-checkout.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr061-per-business-domain-visibility.test.js",
+          "apps/server/tests/unit/mobile-nav.test.js",
+          "apps/server/tests/unit/mobile-shell-render.test.js",
+          "apps/server/tests/unit/profile-permission-service.test.js"
         ]
       }
     ]
@@ -3086,8 +3147,8 @@
           "title": "Atomic POS checkout composes existing Commerce orders, pending payments and Inventory",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 8,
-          "testCount": 11
+          "codeCount": 9,
+          "testCount": 12
         },
         {
           "id": "FR-186",
@@ -3170,7 +3231,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 8,
-          "testCount": 52,
+          "testCount": 53,
           "evidence": [
             "apps/server/src/app/(pm)/commerce/orders/page.jsx",
             "apps/server/src/modules/commerce/components/PaymentQR.jsx",
@@ -3197,6 +3258,7 @@
             "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/e2e/pipeline-release-holds.spec.js",
             "apps/server/tests/e2e/smoke.spec.js",
@@ -3232,6 +3294,34 @@
             "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
             "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
+          ]
+        },
+        {
+          "id": "FR-300",
+          "title": "Tablet point of sale from 768px to 1279px",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 3,
+          "testCount": 15,
+          "evidence": [
+            "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
+            "apps/server/src/modules/commerce/components/phone/PosPhone.jsx",
+            "apps/server/src/modules/commerce/components/tablet/PosTablet.jsx",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/integration/fr183-pos.test.js",
+            "apps/server/tests/unit/commerce-pos-checkout.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr061-per-business-domain-visibility.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/profile-permission-service.test.js"
           ]
         }
       ],
@@ -3334,6 +3424,7 @@
         "docs/domains/commerce/features/FR-166-sales-orders.md",
         "docs/domains/commerce/features/FR-183-pos-checkout.md",
         "docs/domains/commerce/features/FR-253-pricing-rules-and-engine.md",
+        "docs/domains/commerce/features/FR-300-tablet-pos.md",
         "src/modules/project-manager/api-docs/openapi.js",
         "src/modules/project-manager/import/plan-schema.js"
       ],
@@ -3422,6 +3513,7 @@
             "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/e2e/pipeline-release-holds.spec.js",
             "apps/server/tests/e2e/smoke.spec.js",
@@ -3458,6 +3550,32 @@
             "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-300",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-300 is partial",
+          "evidence": [
+            "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
+            "apps/server/src/modules/commerce/components/phone/PosPhone.jsx",
+            "apps/server/src/modules/commerce/components/tablet/PosTablet.jsx",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/integration/fr183-pos.test.js",
+            "apps/server/tests/unit/commerce-pos-checkout.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr061-per-business-domain-visibility.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/profile-permission-service.test.js"
+          ]
         }
       ],
       "details": {
@@ -3465,17 +3583,18 @@
         "apiRoutes": 17,
         "pageRoutes": 5,
         "ownedModels": 8,
-        "featureNotes": 4
+        "featureNotes": 5
       },
       "featureIds": [
         "FEAT-023",
         "FR-183",
         "FR-186",
-        "FR-253"
+        "FR-253",
+        "FR-300"
       ],
-      "featureCount": 4,
+      "featureCount": 5,
       "readyFeatureCount": 3,
-      "progressPercent": 100
+      "progressPercent": 96.7
     },
     "crm": {
       "status": "partial",
@@ -4497,7 +4616,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 2,
-          "testCount": 52,
+          "testCount": 53,
           "evidence": [
             "apps/server/src/modules/identity/member-list-view.js",
             "apps/server/src/modules/identity/ui/phone/PhoneMembers.jsx",
@@ -4518,6 +4637,7 @@
             "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/e2e/pipeline-release-holds.spec.js",
             "apps/server/tests/e2e/smoke.spec.js",
@@ -4905,6 +5025,7 @@
             "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/e2e/pipeline-release-holds.spec.js",
             "apps/server/tests/e2e/smoke.spec.js",
@@ -5674,7 +5795,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 11
+          "testCount": 12
         },
         {
           "id": "FR-184",
@@ -5815,7 +5936,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 5,
-          "testCount": 52,
+          "testCount": 53,
           "evidence": [
             "apps/server/src/app/(pm)/inventory/page.jsx",
             "apps/server/src/modules/inventory/components/phone/MovementScreen.jsx",
@@ -5839,6 +5960,7 @@
             "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/e2e/pipeline-release-holds.spec.js",
             "apps/server/tests/e2e/smoke.spec.js",
@@ -6086,6 +6208,7 @@
             "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/e2e/pipeline-release-holds.spec.js",
             "apps/server/tests/e2e/smoke.spec.js",
@@ -8278,7 +8401,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 10,
-          "testCount": 52,
+          "testCount": 53,
           "evidence": [
             "apps/server/src/app/(pm)/procurement/page.jsx",
             "apps/server/src/app/(pm)/procurement/purchase-orders/page.jsx",
@@ -8307,6 +8430,7 @@
             "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/e2e/pipeline-release-holds.spec.js",
             "apps/server/tests/e2e/smoke.spec.js",
@@ -8491,6 +8615,7 @@
             "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/e2e/pipeline-release-holds.spec.js",
             "apps/server/tests/e2e/smoke.spec.js",
@@ -9680,7 +9805,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 11
+          "testCount": 12
         },
         {
           "id": "FR-184",
@@ -10015,7 +10140,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 16
+          "testCount": 17
         },
         {
           "id": "FR-251",
@@ -10622,7 +10747,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 17,
-          "testCount": 52,
+          "testCount": 53,
           "evidence": [
             "apps/server/src/app/(pm)/overview/page.jsx",
             "apps/server/src/app/(pm)/platform/users/page.jsx",
@@ -10658,6 +10783,7 @@
             "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/e2e/pipeline-release-holds.spec.js",
             "apps/server/tests/e2e/smoke.spec.js",
@@ -10693,6 +10819,36 @@
             "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
             "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
+          ]
+        },
+        {
+          "id": "FR-300",
+          "title": "Tablet point of sale from 768px to 1279px",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 5,
+          "testCount": 15,
+          "evidence": [
+            "apps/server/src/components/layouts/AppShell.jsx",
+            "apps/server/src/components/layouts/BottomSheet.jsx",
+            "apps/server/src/components/layouts/DomainBar.jsx",
+            "apps/server/src/components/layouts/MobileShell.jsx",
+            "apps/server/src/components/layouts/TabletShell.jsx",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/integration/fr183-pos.test.js",
+            "apps/server/tests/unit/commerce-pos-checkout.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr061-per-business-domain-visibility.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/profile-permission-service.test.js"
           ]
         }
       ],
@@ -11561,6 +11717,7 @@
             "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
             "apps/server/tests/e2e/pipeline-release-holds.spec.js",
             "apps/server/tests/e2e/smoke.spec.js",
@@ -11596,6 +11753,34 @@
             "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
             "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-300",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-300 is partial",
+          "evidence": [
+            "apps/server/src/components/layouts/AppShell.jsx",
+            "apps/server/src/components/layouts/BottomSheet.jsx",
+            "apps/server/src/components/layouts/DomainBar.jsx",
+            "apps/server/src/components/layouts/MobileShell.jsx",
+            "apps/server/src/components/layouts/TabletShell.jsx",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/integration/fr183-pos.test.js",
+            "apps/server/tests/unit/commerce-pos-checkout.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr061-per-business-domain-visibility.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/profile-permission-service.test.js"
           ]
         }
       ],
@@ -22842,8 +23027,8 @@
           "title": "Atomic POS checkout composes existing Commerce orders, pending payments and Inventory",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 13,
-          "testCount": 11
+          "codeCount": 14,
+          "testCount": 12
         }
       ],
       "evidence": [
@@ -22857,11 +23042,13 @@
         "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
         "apps/server/src/modules/commerce/components/UnsureSale.jsx",
         "apps/server/src/modules/commerce/components/phone/PosPhone.jsx",
+        "apps/server/src/modules/commerce/components/tablet/PosTablet.jsx",
         "apps/server/src/modules/inventory/application/scm-core-facade.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/branch-reference-reader.js",
         "apps/server/tests/e2e/fr186-billing-pos.spec.js",
         "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+        "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
         "apps/server/tests/integration/fr183-pos.test.js",
         "apps/server/tests/integration/fr186-billing.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
@@ -23130,7 +23317,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 5,
-          "testCount": 16
+          "testCount": 17
         }
       ],
       "evidence": [
@@ -23146,6 +23333,7 @@
         "apps/server/tests/e2e/fr058-file-views.spec.js",
         "apps/server/tests/e2e/fr250-navigation.spec.js",
         "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+        "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
         "apps/server/tests/e2e/navigation-reachability.spec.js",
         "apps/server/tests/e2e/project-domain-view.spec.js",
         "apps/server/tests/e2e/project-feature-view.spec.js",
@@ -24634,7 +24822,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 57,
-          "testCount": 52
+          "testCount": 53
         }
       ],
       "evidence": [
@@ -24712,6 +24900,7 @@
         "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
         "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
         "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+        "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
         "apps/server/tests/e2e/navigation-reachability.spec.js",
         "apps/server/tests/e2e/pipeline-release-holds.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
@@ -24747,6 +24936,64 @@
         "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
         "apps/server/tests/unit/unsure-write.test.js",
         "apps/server/tests/unit/work-board-phone.test.js"
+      ]
+    },
+    {
+      "id": "FR-300",
+      "title": "Tablet point of sale from 768px to 1279px: only the `/commerce/pos` route replaces the context bar, domain bar, sidebar and breadcrumb strip with one compact header, a narrow icon rail and a menu drawer that keeps every destination and control of that chrome reachable under the existing grants. Products are tiles, three columns in landscape and two in portrait; the cart is a panel fixed on the right whose total and primary button stay visible while its lines scroll, and payment and result replace the panel content, with an on-screen numeric keypad for cash. A width change never loses the cart, the block after an unanswered checkout or the result, and never permits a second sale. Widths below 768px and from 1280px, other pages, URLs, APIs, grants and business rules are unchanged.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-300"
+      ],
+      "primaryDomain": "commerce",
+      "contributorDomains": [
+        "commerce",
+        "project-manager"
+      ],
+      "useCase": "ขายหน้าร้านบนแท็บเล็ต เห็นตะกร้าและยอดรวมค้างด้านขวาตลอด รับเงินในแผงเดียวกันด้วยแป้นตัวเลขบนจอ",
+      "progressPercent": 80,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-300 is partial"
+      ],
+      "requirements": [
+        {
+          "id": "FR-300",
+          "title": "Tablet point of sale from 768px to 1279px",
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 10,
+          "testCount": 15
+        }
+      ],
+      "evidence": [
+        "apps/server/src/components/layouts/AppShell.jsx",
+        "apps/server/src/components/layouts/BottomSheet.jsx",
+        "apps/server/src/components/layouts/DomainBar.jsx",
+        "apps/server/src/components/layouts/MobileShell.jsx",
+        "apps/server/src/components/layouts/TabletShell.jsx",
+        "apps/server/src/lib/pos-checkout.js",
+        "apps/server/src/lib/use-is-phone.js",
+        "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
+        "apps/server/src/modules/commerce/components/phone/PosPhone.jsx",
+        "apps/server/src/modules/commerce/components/tablet/PosTablet.jsx",
+        "apps/server/tests/e2e/fr041-business-first.spec.js",
+        "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+        "apps/server/tests/e2e/fr250-navigation.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+        "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+        "apps/server/tests/e2e/navigation-reachability.spec.js",
+        "apps/server/tests/integration/fr183-pos.test.js",
+        "apps/server/tests/unit/commerce-pos-checkout.test.js",
+        "apps/server/tests/unit/domain-navigation.test.js",
+        "apps/server/tests/unit/fr061-per-business-domain-visibility.test.js",
+        "apps/server/tests/unit/mobile-nav.test.js",
+        "apps/server/tests/unit/mobile-shell-render.test.js",
+        "apps/server/tests/unit/profile-permission-service.test.js"
       ]
     }
   ],

@@ -2,7 +2,8 @@
 //   by the desktop console and the phone steps so the two cannot drift. The
 //   server still decides every rule.
 // @req FR-299 — the quick cash amounts of the phone payment step.
-// @spec ADR-065; ADR-125 D7
+// @req FR-300 — the on-screen cash keypad of the tablet payment panel.
+// @spec ADR-065; ADR-125 D7, D8
 // @tested tests/unit/commerce-pos-checkout.test.js
 
 // Money is added and compared in whole satang: 1.10 + 2.20 is not 3.30 in binary.
@@ -38,6 +39,18 @@ export function checkoutPayload({ businessId, branchId, warehouseLocationId, ter
     payment: { method: paymentMethod, ...(paymentMethod === 'CASH' ? { receivedAmount: Number(receivedAmount) } : { amount, receivedAmount: amount }), ...(bankReference.trim() ? { bankReference: bankReference.trim() } : {}), ...(note.trim() ? { note: note.trim() } : {}) },
   }
 }
+
+/** The next cash amount after one keypad key: digits, '.' or 'back'. */
+export function keypadInput(value, key) {
+  const text = String(value ?? '')
+  if (key === 'back') return text.slice(0, -1)
+  if (key === '.') return text.includes('.') ? text : `${text || '0'}.`
+  const next = text === '0' ? key : `${text}${key}`
+  return isCashEntry(next) ? next : text
+}
+
+/** What the cash field accepts while it is being typed. */
+export const isCashEntry = (text) => /^\d{0,9}(\.\d{0,2})?$/.test(text)
 
 /** Round amounts above the total; "exact" is offered separately. */
 export function quickCashAmounts(total) {

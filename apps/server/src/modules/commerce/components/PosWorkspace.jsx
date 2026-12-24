@@ -8,7 +8,8 @@ import { useScope } from '@/context/ScopeContext'
 import PaymentQR from './PaymentQR'
 import PosPhone from './phone/PosPhone'
 import UnsureSale from './UnsureSale'
-import { useIsPhone } from '@/lib/use-is-phone'
+import PosTablet from './tablet/PosTablet'
+import { useIsPhone, useIsTablet } from '@/lib/use-is-phone'
 import { useBackLayers } from '@/lib/use-back-layers'
 import { mayHaveSaved } from '@/lib/commerce-new-order'
 import { changeSatang, checkoutBlocked, checkoutPayload, lineTotal, totalOf, validUnitPrice } from '@/lib/pos-checkout'
@@ -22,9 +23,11 @@ import { changeSatang, checkoutBlocked, checkoutPayload, lineTotal, totalOf, val
 // @req FR-299 — below 768px the same state and checkout present as four steps
 //   (phone/PosPhone.jsx); the desktop tree is the one that was here. Back closes
 //   one step first.
-// @spec ADR-065; BR-001; BR-002; SEC-001; ADR-125 D7
+// @req FR-300 — 768px to 1279px presents the same state and checkout as product
+//   tiles beside a fixed cart panel (tablet/PosTablet.jsx).
+// @spec ADR-065; BR-001; BR-002; SEC-001; ADR-125 D7, D8
 // @tested tests/integration/fr183-pos.test.js, tests/e2e/fr186-billing-pos.spec.js,
-//   tests/e2e/fr299-mobile-pos.spec.js
+//   tests/e2e/fr299-mobile-pos.spec.js, tests/e2e/fr300-tablet-pos.spec.js
 
 const fieldClass = 'w-full rounded-lg border border-[var(--border)] bg-white p-2 text-sm'
 const PAYMENT_LABEL = { TRANSFER: 'โอนเงิน', CASH: 'เงินสด', QR: 'QR', CARD: 'บัตร', OTHER: 'อื่น ๆ' }
@@ -70,6 +73,7 @@ export default function PosWorkspace({ businessId: businessIdProp }) {
   const sending = useRef(false)
   // Phone presentation only: which step is open, and what needs checking first.
   const isPhone = useIsPhone()
+  const isTablet = useIsTablet()
   const [step, setStep] = useState('products')
   const [contextOpen, setContextOpen] = useState(false)
   // A checkout whose answer never arrived may have been saved: it takes no
@@ -182,9 +186,15 @@ export default function PosWorkspace({ businessId: businessIdProp }) {
     setUnsure(false); setStep('products'); reload()
   }
 
+  // The keypad can leave a trailing point, which a number input shows as empty.
+  useEffect(() => {
+    if (!isTablet) setReceivedAmount((value) => value.replace(/\.$/, ''))
+  }, [isTablet])
+
   const items = catalogue?.items || []
-  if (isPhone) {
-    return <PosPhone
+  if (isPhone || isTablet) {
+    const Presentation = isPhone ? PosPhone : PosTablet
+    return <Presentation
       business={business}
       catalogue={catalogue}
       loadError={loadError}

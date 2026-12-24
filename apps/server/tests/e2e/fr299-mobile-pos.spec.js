@@ -10,6 +10,7 @@ const { test, expect } = require('@playwright/test')
 const { PrismaClient } = require('@prisma/client')
 const { e2eTarget } = require('./e2e-target')
 const { loginAsOwner } = require('./e2e-auth')
+const { createPosFixture } = require('./pos-fixture')
 
 const prisma = new PrismaClient({ datasources: { db: { url: e2eTarget().databaseUrl } } })
 const CHECKOUT_URL = /\/api\/commerce\/pos\/checkout$/
@@ -29,27 +30,7 @@ async function expectNoSidewaysScroll(page) {
   expect(overflow).toBeLessThanOrEqual(1)
 }
 
-/** A Business with one branch, one warehouse, two stocked SKUs and one empty one. */
-async function prepareFixture() {
-  const owner = await prisma.person.findUnique({ where: { code: 'PER-OWNER' } })
-  const tag = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
-  const tenant = await prisma.tenant.findUnique({ where: { code: 'TNT-001' } })
-  const business = await prisma.business.create({ data: { code: `E2E-MPOS-${tag}`, name: `E2E Mobile POS ${tag}`, tenantId: tenant.id } })
-  const scope = { tenantId: tenant.id, businessId: business.id }
-  await prisma.membership.create({ data: { personId: owner.id, ...scope, role: 'OWNER', status: 'ACTIVE', domainKeysJson: JSON.stringify(['commerce', 'inventory']) } })
-  await prisma.branch.create({ data: { code: `MP-BR-${tag}`, name: 'สาขาหลัก', ...scope } })
-  const location = await prisma.warehouseLocation.create({ data: { code: `MP-LOC-${tag}`, ...scope, name: 'คลังหลัก', type: 'TH_FINISHED_GOODS', isVirtual: false } })
-  const category = await prisma.inventoryCategory.create({ data: { code: `MP-CAT-${tag}`, ...scope, nameTh: 'หมวด POS', nameEn: 'POS' } })
-  const master = await prisma.productMaster.create({ data: { code: `MP-PM-${tag}`, ...scope, categoryId: category.id, nameTh: 'สินค้า POS', nameEn: 'POS item' } })
-  const sku = (code, name) => prisma.product.create({ data: { code: `${code}-${tag}`, ...scope, productMasterId: master.id, name, stockPolicy: 'TRACKED', trackingMode: 'NONE', safetyStock: 0 } })
-  const yogurt = await sku('MP-A', 'โยเกิร์ตถ้วย')
-  const cheese = await sku('MP-B', 'ชีสแผ่น 200 ก.')
-  const milk = await sku('MP-C', 'นมสด 1 ลิตร')
-  for (const product of [yogurt, cheese]) {
-    await prisma.stockMovement.create({ data: { ...scope, productId: product.id, kind: 'RECEIPT', quantity: 10, targetLocationId: location.id, reason: 'E2E fixture', actorId: owner.id } })
-  }
-  return { business, yogurt, cheese, milk }
-}
+const prepareFixture = () => createPosFixture(prisma)
 
 async function openPos(page, fixture, width = 375) {
   await page.setViewportSize({ width, height: 812 })
@@ -300,8 +281,9 @@ test.describe('FR-299 mobile POS', () => {
     await pay.getByRole('button', { name: /^บันทึกการขาย/ }).click()
     await expect(pay).toContainText(UNSURE)
 
-    // Rotating a tablet to landscape swaps the tree, not the doubt.
-    await page.setViewportSize({ width: 1024, height: 768 })
+    // Widening to the desktop console swaps the tree, not the doubt. (768-1279px
+    // is the tablet layout, FR-300, covered by fr300-tablet-pos.spec.js.)
+    await page.setViewportSize({ width: 1280, height: 768 })
     await expect(page.getByRole('heading', { name: 'POS checkout', exact: true })).toBeVisible()
     await expect(page.getByText(UNSURE)).toBeVisible()
     await expect(page.getByRole('link', { name: 'ดูรายการคำสั่งซื้อ' })).toHaveAttribute('target', '_blank')

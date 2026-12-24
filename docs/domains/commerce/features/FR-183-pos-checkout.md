@@ -31,6 +31,12 @@ The same rule runs in `apps/server` (`pos-cashier-service.js`) and in
 
 A mistaken cash sale is corrected by a refund. It cannot be rejected.
 
+## Presentations
+
+One workspace (`PosWorkspace`) owns the cart, the checkout write and the
+unanswered-checkout block for all three layouts: phone below 768px (FR-299),
+tablet 768-1279px ([FR-300](FR-300-tablet-pos.md)) and the desktop console.
+
 ## Not in this slice
 
 Cash-drawer opening and closing, price lists, and receipt printing.
