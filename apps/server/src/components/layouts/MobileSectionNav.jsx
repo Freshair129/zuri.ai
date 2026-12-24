@@ -19,7 +19,7 @@ import { COMMERCE_TABS, INVENTORY_TABS, PROCUREMENT_TABS } from '@/lib/module-ta
 
 const IN_CANVAS_TABS = { commerce: COMMERCE_TABS, inventory: INVENTORY_TABS, procurement: PROCUREMENT_TABS }
 const VISIBLE_TABS = 3
-const OWN_TAB_ROW = new Set(['/commerce/orders', '/inventory'])
+const OWN_TAB_ROW = new Set(['/commerce/orders', '/commerce/pos', '/inventory'])
 
 export function sectionNavItems(pathname) {
   const domain = domainForPath(pathname)
