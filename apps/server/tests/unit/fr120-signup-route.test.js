@@ -46,6 +46,18 @@ describe('FR-120 signup route', () => {
     vi.restoreAllMocks()
   })
 
+  it('refuses before writing anything when public signup is closed', async () => {
+    allowLimit()
+    vi.stubEnv('ZURI_PUBLIC_SIGNUP_ENABLED', 'false')
+
+    const response = await POST(request(VALID))
+
+    expect(response.status).toBe(403)
+    expect(await response.json()).toEqual({ success: false, error: 'SIGNUP_CLOSED' })
+    expect(mocks.createAccount).not.toHaveBeenCalled()
+    vi.unstubAllEnvs()
+  })
+
   it('creates the account, signs the caller in, and sends them to the profile step', async () => {
     allowLimit()
     mocks.createAccount.mockResolvedValue(PERSON)

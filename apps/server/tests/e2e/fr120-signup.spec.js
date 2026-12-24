@@ -91,6 +91,27 @@ test.describe('FR-120 self-serve signup', () => {
     expect(posted).toBe(0)
   })
 
+  test('asks for an invite code once the server says signup is closed, and sends it', async ({ page }) => {
+    const sent = []
+    await page.route('**/api/auth/signup', (route) => {
+      sent.push(route.request().postDataJSON())
+      return route.fulfill({ status: 403, json: { success: false, error: 'SIGNUP_CLOSED' } })
+    })
+    await page.goto('/signup')
+    await page.locator('#displayName').fill('คนนอก')
+    await page.locator('#email').fill('outsider@example.com')
+    await page.locator('#password').fill('a-long-enough-password')
+    await page.locator('#confirmation').fill('a-long-enough-password')
+    await expect(page.locator('#inviteToken')).toHaveCount(0)
+    const submit = page.getByRole('button', { name: 'สมัครสมาชิก' })
+    await submit.click()
+
+    await page.locator('#inviteToken').fill(' code-from-owner ')
+    await submit.click()
+    await expect.poll(() => sent.length).toBe(2)
+    expect(sent[1].inviteToken).toBe('code-from-owner')
+  })
+
   test('refuses a short password at the server, not only at the input', async ({ page }, testInfo) => {
     // `minLength` on the field stops a browser from ever sending this, which is
     // exactly why the assertion goes around it: a policy enforced only in the

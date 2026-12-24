@@ -4,6 +4,7 @@ import {
   authenticateUser,
 } from '@/modules/identity/auth-service'
 import { createAccount } from '@/modules/identity/signup-service'
+import { assertSignupAllowed } from '@/modules/identity/signup-gate'
 import { signupRateLimiter } from '@/modules/identity/signup-rate-limit'
 import { ONBOARDING_STEP_PATHS } from '@/modules/identity/onboarding-steps'
 
@@ -11,7 +12,7 @@ import { ONBOARDING_STEP_PATHS } from '@/modules/identity/onboarding-steps'
 //   Person and PersonCredential, and continues into FR-066 at its PROFILE step.
 // @spec BR-002, SEC-008 — signup confers no authority: no PlatformGrant, no
 //   Tenant/Business/Space/Project, no WorkspaceMembership.
-// @tested tests/unit/fr120-signup-route.test.js, tests/e2e/fr120-signup.spec.js
+// @tested tests/unit/fr120-signup-route.test.js, tests/unit/fr120-signup-gate.test.js, tests/e2e/fr120-signup.spec.js
 
 async function readBody(request) {
   const contentType = request.headers.get('content-type') || ''
@@ -29,6 +30,7 @@ async function readBody(request) {
       email: form.get('email'),
       displayName: form.get('displayName'),
       password: form.get('password'),
+      inviteToken: form.get('inviteToken'),
     }
   } catch {
     return {}
@@ -61,6 +63,9 @@ export async function POST(request) {
 
   let person
   try {
+    // Before anything is written: a closed deployment answers the same for every
+    // address, so it says nothing about which ones hold an account.
+    await assertSignupAllowed({ email: body?.email, inviteToken: body?.inviteToken })
     person = await createAccount({
       email: body?.email,
       displayName: body?.displayName,

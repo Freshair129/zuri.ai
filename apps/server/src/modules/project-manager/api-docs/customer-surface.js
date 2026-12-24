@@ -121,11 +121,11 @@ export const CUSTOMER_SURFACE_OPERATIONS = [
   {
     method: 'post', path: '/api/auth/signup', tag: 'Auth', auth: PUBLIC, req: ['FR-120'],
     summary: 'Create an account and start a session', th: 'สมัครสมาชิกและเริ่มเซสชัน',
-    description: 'Public. Creates a Person and credential and nothing else: no Tenant, Business, Workspace or membership. The response signs the new person in (HttpOnly session cookie) and points at the onboarding PROFILE step. Accepts JSON or a form post. Rate limited per source.',
+    description: 'Public. Creates a Person and credential and nothing else: no Tenant, Business, Workspace or membership. The response signs the new person in (HttpOnly session cookie) and points at the onboarding PROFILE step. Accepts JSON or a form post. Rate limited per source. A deployment may close public signup, in which case `inviteToken` must carry a live invite code.',
     body: zSignupBody, bodyExample: { email: 'owner@example.com', displayName: 'Somchai Owner', password: 'correct-horse-9' },
     success: { status: 201, schema: z.object({ success: z.literal(true), user: zUser, session: z.boolean(), redirect: z.string() }), description: 'Account created. `session: false` means the account exists but sign-in must be done via /api/auth/login.', example: { success: true, user: { id: 'cm0a1b2c3', code: 'PER-0001', displayName: 'Somchai Owner' }, session: true, redirect: '/onboarding/profile' } },
-    errors: [400, 409, 429, 500, 503], errorSchemas: { 400: zAuthFailure, 409: zAuthFailure, 429: zAuthFailure, 503: zAuthFailure },
-    errorText: { 400: 'EMAIL_INVALID, DISPLAY_NAME_REQUIRED or PASSWORD_INVALID (minimum 8 characters).', 409: 'EMAIL_TAKEN (or PERSON_CODE_EXHAUSTED).', 429: 'RATE_LIMITED.', 503: 'SIGNUP_UNAVAILABLE.' },
+    errors: [400, 403, 409, 429, 500, 503], errorSchemas: { 400: zAuthFailure, 403: zAuthFailure, 409: zAuthFailure, 429: zAuthFailure, 503: zAuthFailure },
+    errorText: { 400: 'EMAIL_INVALID, DISPLAY_NAME_REQUIRED or PASSWORD_INVALID (minimum 8 characters).', 403: 'SIGNUP_CLOSED.', 409: 'EMAIL_TAKEN (or PERSON_CODE_EXHAUSTED).', 429: 'RATE_LIMITED.', 503: 'SIGNUP_UNAVAILABLE.' },
     cookie: true,
   },
   {

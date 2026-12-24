@@ -8,7 +8,7 @@ status: implemented
 
 | Field | Value |
 |---|---|
-| **Version** | 0.1.0b |
+| **Version** | 0.2.0b |
 | **Date** | 2026-08-29 |
 | **Status** | Implemented |
 | **Author** | Claude Opus 5 |
@@ -206,3 +206,18 @@ here so the next person to hit it finds it already known.
 | `tests/e2e/fr120-signup.spec.js` | the stranger's walk: create, be signed in, hold no scope, be refused the second time, and sign back in whatever the casing · plus the two reveal toggles carrying distinct names and each flipping only its own input |
 | `tests/unit/password-reset-page.test.js` | one added case — neither two-field page omits or reuses a `revealSubject`. Source-level, so it is the cheap half of that guard, not the real one |
 | `tests/unit/entry-surfaces.test.js` | one added case — Signup mounts EntryShell and links only back into the entry journey. `ENTRY_ROUTES` gained `/signup`, which is a **deliberate widening**: that list is named rather than counted precisely so adding to it is a review moment, not a red assertion silently repaired |
+
+## Closing public signup (0.2.0b, 2026-12-24)
+
+The public demo is reachable from the internet, so the owner asked for this door to be
+closable. `signup-gate.js` reads `ZURI_PUBLIC_SIGNUP_ENABLED`; only the literal `false`
+closes it, and the bundled `docker-compose.yml` passes `false` unless `.env` says otherwise.
+
+Closing it completely would also lock out invited people, because accepting an invite
+needs a signed-in Person. So a live invite code still admits its holder.
+
+Limits: an invite that names no address admits any number of accounts until it is
+accepted, revoked or expires. Each of those accounts holds nothing (see above).
+
+Tested by `tests/unit/fr120-signup-gate.test.js`, one route case and one browser case.
+

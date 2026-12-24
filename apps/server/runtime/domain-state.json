@@ -3994,8 +3994,8 @@
           "title": "Self-serve account creation",
           "declared": "done",
           "status": "verified",
-          "codeCount": 8,
-          "testCount": 22
+          "codeCount": 9,
+          "testCount": 23
         },
         {
           "id": "FR-121",
@@ -21590,8 +21590,8 @@
           "title": "Self-serve account creation",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 9,
-          "testCount": 22
+          "codeCount": 10,
+          "testCount": 23
         }
       ],
       "evidence": [
@@ -21602,6 +21602,7 @@
         "apps/server/src/modules/identity/auth-contract.js",
         "apps/server/src/modules/identity/auth-service.js",
         "apps/server/src/modules/identity/signup-copy.js",
+        "apps/server/src/modules/identity/signup-gate.js",
         "apps/server/src/modules/identity/signup-rate-limit.js",
         "apps/server/src/modules/identity/signup-service.js",
         "apps/server/tests/e2e/compact-core.spec.js",
@@ -21619,6 +21620,7 @@
         "apps/server/tests/unit/entry-surfaces.test.js",
         "apps/server/tests/unit/fr046-api-ui-contract.test.js",
         "apps/server/tests/unit/fr046-auth-route.test.js",
+        "apps/server/tests/unit/fr120-signup-gate.test.js",
         "apps/server/tests/unit/fr120-signup-page.test.js",
         "apps/server/tests/unit/fr120-signup-rate-limit.test.js",
         "apps/server/tests/unit/fr120-signup-route.test.js",
