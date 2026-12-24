@@ -15,6 +15,9 @@ export const LOT_EXPIRY_CONFLICT_MESSAGE = 'Lot นี้มีวันหม�
 
 export const baht = (n) => new Intl.NumberFormat('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n ?? 0)
 
+/** What a receipt may name: something outstanding that can physically arrive (a service never does). */
+export const receivableLines = (order) => order?.lines.filter((line) => line.outstandingQty > 0 && line.product?.stockPolicy !== 'SERVICE') ?? []
+
 const validQty = (value) => Number.isInteger(Number(value)) && Number(value) >= 1
 const lineStarted = (line) => Boolean(line.productId || line.description.trim() || line.unitCost !== '')
 

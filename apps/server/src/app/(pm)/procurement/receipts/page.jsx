@@ -8,11 +8,11 @@ import { useScope } from '@/context/ScopeContext'
 import PhoneTabs from '@/components/phone/PhoneTabs'
 import ReceiptsPhone from '@/modules/procurement/components/phone/ReceiptsPhone'
 import { PHONE_TAB_KEYS } from '@/modules/procurement/components/phone/SuppliersPhone'
-import { UnsureReceipt } from '@/modules/procurement/components/UnsureWrite'
+import { PendingWrite, UnsureReceipt } from '@/modules/procurement/components/UnsureWrite'
 import { useIsPhone } from '@/lib/use-is-phone'
 import { useBackLayers } from '@/lib/use-back-layers'
 import { receiptWriteKey, unsureWrites, useUnsureWrite } from '@/lib/unsure-write'
-import { LOT_EXPIRY_CONFLICT_MESSAGE } from '@/lib/procurement-view'
+import { LOT_EXPIRY_CONFLICT_MESSAGE, receivableLines } from '@/lib/procurement-view'
 
 // @req FR-165 — registry, actual receiving quantities and printable persisted GRNs.
 // @req FR-196 — a self-created PO requires an explicit, receipt-scoped attestation.
@@ -76,7 +76,13 @@ function ReceiptStation({ businessId }) {
   const [receiving, setReceiving] = useState(false)
   const [, setHeldBack] = useState(0)
   const receiptKey = selectedPoId ? receiptWriteKey(businessId, selectedPoId) : ''
-  const unsure = useUnsureWrite(receiptKey)
+  const held = useUnsureWrite(receiptKey, {
+    own: () => posting.current,
+    onSettled: () => { refresh() },
+    onSavedElsewhere: () => { setLines({}); setReference(''); setNotes(''); setSelectedPoId(''); setReceiptSelfAttestation(null); setReceiving(false); refresh() },
+  })
+  const unsure = held === 'unsure'
+  const waiting = held === 'sending' && !busy
   useEffect(() => { alive.current = true; return () => { alive.current = false; generation.current++; detailGeneration.current++ } }, [])
 
   const refresh = useCallback(async () => {
@@ -95,7 +101,7 @@ function ReceiptStation({ businessId }) {
   }, [businessId, offset])
   useEffect(() => { refresh() }, [refresh])
   const order = orders.find(row => row.id === selectedPoId)
-  const receivable = order?.lines.filter(line => line.outstandingQty > 0 && line.product?.stockPolicy !== 'SERVICE') ?? []
+  const receivable = receivableLines(order)
   const receiptAttestationChecked = Boolean(order
     && receiptSelfAttestation?.businessId === businessId
     && receiptSelfAttestation?.orderId === order.id
@@ -149,7 +155,7 @@ function ReceiptStation({ businessId }) {
 
   const reload = () => { if (posting.current) return; setError(''); refresh() }
   const receiptSaved = () => {
-    unsureWrites.clear(receiptKey)
+    unsureWrites.clear(receiptKey, { saved: true })
     setLines({}); setReference(''); setNotes(''); setSelectedPoId(''); setReceiptSelfAttestation(null); setReceiving(false)
     reload()
   }
@@ -198,7 +204,7 @@ function ReceiptStation({ businessId }) {
           reference, onReference: setReference, notes, onNotes: setNotes,
           attested: receiptAttestationChecked,
           onAttest: checked => setReceiptSelfAttestation({ businessId, orderId: order.id, checked }),
-          unsure, onSaved: receiptSaved, onNotSaved: receiptNotSaved, onSubmit: post,
+          unsure, waiting, onSaved: receiptSaved, onNotSaved: receiptNotSaved, onSubmit: post,
         }}
         receipt={receipt} onShow={id => { setMessage(''); showReceipt(id) }} onHideReceipt={hideReceipt}
         voucher={receipt && <div className="grid gap-2 break-words text-[14px]">
@@ -258,8 +264,9 @@ function ReceiptStation({ businessId }) {
             </>}
             {line.product?.counted && line.product.trackingMode === 'SERIAL' && <label>Serial {line.description}<input className={field} placeholder="คั่นด้วยจุลภาค" {...bindLine(line.id, 'serialNos')} /></label>}
           </fieldset>)}
+          {waiting && <PendingWrite />}
           {unsure && <UnsureReceipt code={order?.code} onSaved={receiptSaved} onNotSaved={receiptNotSaved} />}
-          <button className="btn btn-primary" type="submit" disabled={!receivable.length || unsure}>{busy ? 'กำลังบันทึก…' : 'บันทึกรับของ'}</button>
+          <button className="btn btn-primary" type="submit" disabled={!receivable.length || unsure || waiting}>{busy ? 'กำลังบันทึก…' : 'บันทึกรับของ'}</button>
         </fieldset>
       </form>
     </Card>

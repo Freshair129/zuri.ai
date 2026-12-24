@@ -3,7 +3,7 @@
 // @spec ADR-125 D5, D7
 // @tested tests/unit/procurement-view.test.js
 import { describe, expect, it } from 'vitest'
-import { orderLineProblem, orderReady, orderTotal, procurementFailureDetail, receiveQtyProblem } from '@/lib/procurement-view'
+import { orderLineProblem, orderReady, orderTotal, procurementFailureDetail, receivableLines, receiveQtyProblem } from '@/lib/procurement-view'
 
 const line = (extra) => ({ productId: '', description: '', qty: '1', unitCost: '', ...extra })
 
@@ -30,6 +30,15 @@ describe('procurement receive form', () => {
     expect(receiveQtyProblem('6', 5)).toBe('รับได้ไม่เกิน 5')
     expect(receiveQtyProblem('1.5', 5)).toContain('จำนวนเต็ม')
     expect(receiveQtyProblem('-1', 5)).toContain('จำนวนเต็ม')
+  })
+
+  it('receives only lines with something outstanding that can physically arrive', () => {
+    const lines = [
+      { id: 'a', outstandingQty: 1 }, { id: 'b', outstandingQty: 0 },
+      { id: 'c', outstandingQty: 2, product: { stockPolicy: 'SERVICE' } },
+    ]
+    expect(receivableLines({ lines }).map((l) => l.id)).toEqual(['a'])
+    expect(receivableLines(undefined)).toEqual([])
   })
 
   it('reads refusal codes in Thai', () => {

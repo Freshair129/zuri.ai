@@ -12,7 +12,7 @@
 import PhoneScreen from '@/components/phone/PhoneScreen'
 import { Feedback } from '@/components/phone/PhoneNotices'
 import { procurementFailureDetail, receiveQtyProblem } from '@/lib/procurement-view'
-import { UnsureReceipt } from '../UnsureWrite'
+import { PendingWrite, UnsureReceipt } from '../UnsureWrite'
 import { card, input, link, primary } from './phone-ui'
 
 const FORM_ID = 'phone-receive-form'
@@ -29,7 +29,7 @@ function Field({ label, name, problem, ...props }) {
 
 export default function ReceiveForm({
   code, lines, values, onChange, reference, onReference, notes, onNotes, attested, onAttest,
-  busy, unsure, onSaved, onNotSaved, error, onReload, onSubmit, onClose,
+  busy, unsure, waiting, onSaved, onNotSaved, error, onReload, onSubmit, onClose,
 }) {
   const problems = lines.map((line) => receiveQtyProblem(values[line.id]?.qty, line.outstandingQty))
   const ready = !problems.some(Boolean) && lines.some((line) => Number(values[line.id]?.qty) > 0)
@@ -38,10 +38,11 @@ export default function ReceiveForm({
       title={`รับของ · ${code}`}
       onClose={onClose}
       bar={<div className="grid w-full gap-1.5">
+        {waiting && <PendingWrite />}
         {unsure && <UnsureReceipt code={code} onSaved={onSaved} onNotSaved={onNotSaved} />}
         {/* In the bar, next to the button: a refusal cannot be missed. */}
         <Feedback error={unsure ? '' : error} errorTitle="บันทึกรับของไม่สำเร็จ" onReload={onReload} detail={procurementFailureDetail} />
-        <button type="submit" form={FORM_ID} className={primary} disabled={busy || unsure || !ready}>{busy ? 'กำลังบันทึก…' : 'บันทึกรับของ'}</button>
+        <button type="submit" form={FORM_ID} className={primary} disabled={busy || unsure || waiting || !ready}>{busy ? 'กำลังบันทึก…' : 'บันทึกรับของ'}</button>
       </div>}
     >
       <form id={FORM_ID} onSubmit={onSubmit}>

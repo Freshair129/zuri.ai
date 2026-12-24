@@ -17,6 +17,15 @@ const GRN_URL = /\/api\/procurement\/purchase-orders\/[^/]+\/receipts$/
 const SUPPLIER_URL = /\/api\/procurement\/suppliers$/
 const UNSURE = 'ยังไม่ทราบว่าบันทึกแล้วหรือไม่'
 const NOT_SAVED = /^ตรวจแล้วไม่มี/
+const SAVED = 'บันทึกแล้ว ล้างฟอร์ม'
+const WAITING = 'กำลังบันทึกรายการก่อนหน้าอยู่'
+
+/** Follow the block's "go and check" link into its own tab, at phone size. */
+async function checkTab(page, name) {
+  const [tab] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name, exact: true }).click()])
+  await tab.setViewportSize({ width: 375, height: 812 })
+  return tab
+}
 
 const shot = (page, name) => page.screenshot({
   path: process.env.ZURI_E2E_SHOTS_DIR
@@ -441,6 +450,147 @@ test.describe('FR-299 mobile procurement', () => {
     await page.getByRole('button', { name: 'ทั้งหมด', exact: true }).click()
     await expect(orderCards(page)).toContainText('รับของครบแล้ว')
     await expect(page.getByRole('dialog')).toHaveCount(0)
+  })
+
+  test('holds the same order back in the tab opened to check it', async ({ page }) => {
+    test.setTimeout(180000)
+    const fixture = await prepareFixture({ supplier: true })
+    await open(page, fixture, '/procurement/purchase-orders')
+    let release
+    const held = new Promise((resolve) => { release = resolve })
+    await page.route(PO_URL, async (route) => {
+      if (route.request().method() !== 'POST') return route.continue()
+      await route.fetch()
+      await held
+      return route.abort()
+    })
+    await page.getByRole('button', { name: 'สร้างใบสั่งซื้อ', exact: true }).click()
+    const create = screen(page, 'ใบสั่งซื้อใหม่')
+    await fillOrder(create, fixture)
+    await create.getByRole('button', { name: /^สร้างใบสั่งซื้อ ·/ }).click()
+
+    // Another tab while the answer is still out: held, and it says why.
+    const other = await page.context().newPage()
+    await other.setViewportSize({ width: 375, height: 812 })
+    await other.goto('/procurement/purchase-orders')
+    await other.getByRole('button', { name: 'สร้างใบสั่งซื้อ', exact: true }).click()
+    const second = screen(other, 'ใบสั่งซื้อใหม่')
+    await fillOrder(second, fixture)
+    await expect(second).toContainText(WAITING)
+    await expect(second.getByRole('button', { name: /^สร้างใบสั่งซื้อ ·/ })).toBeDisabled()
+    await other.close()
+
+    release()
+    await expect(create).toContainText(UNSURE)
+    const tab = await checkTab(page, 'ดูรายการใบสั่งซื้อ')
+    await expect(tab.getByText(UNSURE)).toBeVisible()
+    await expect(orderCards(tab)).toHaveCount(1)
+    // Answering there lifts the block here, and the saved form cannot be resent.
+    await tab.getByRole('button', { name: SAVED, exact: true }).click()
+    await expect(page.getByText(UNSURE)).toHaveCount(0)
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await page.getByRole('button', { name: 'สร้างใบสั่งซื้อ', exact: true }).click()
+    await expect(create.getByLabel('ต้นทุน 1', { exact: true })).toHaveValue('')
+  })
+
+  test('posts only the lines that are still receivable', async ({ page }) => {
+    test.setTimeout(180000)
+    const fixture = await prepareFixture({ supplier: true })
+    await open(page, fixture, '/procurement')
+    const created = await page.request.post('/api/procurement/purchase-orders', { data: { businessId: fixture.business.id, supplierId: fixture.supplier.id, lines: [{ productId: fixture.milk.id, qty: 24, unitCost: 32 }, { description: 'ลังเปล่า', qty: 2, unitCost: 5 }] } })
+    const order = await created.json()
+    expect((await page.request.patch(`/api/procurement/purchase-orders/${order.id}`, { data: { action: 'SEND', version: order.version } })).ok()).toBe(true)
+    await page.goto('/procurement/purchase-orders')
+    const posts = countPosts(page, GRN_URL)
+    let refuse = true
+    await page.route(GRN_URL, async (route) => {
+      if (route.request().method() === 'POST' && refuse) { refuse = false; return route.fulfill({ status: 409, json: { error: 'PROCUREMENT_RECEIPT_EXCEEDS_ORDERED' } }) }
+      return route.continue()
+    })
+    await orderCards(page).click()
+    await screen(page, order.code).getByRole('button', { name: 'รับของ', exact: true }).click()
+    const receive = screen(page, `รับของ · ${order.code}`)
+    await receive.getByLabel('จำนวนรับ นมสด 1 ลิตร', { exact: true }).fill('4')
+    await receive.getByLabel('Lot นมสด 1 ลิตร', { exact: true }).fill('LOT-C')
+    await receive.getByLabel('จำนวนรับ ลังเปล่า', { exact: true }).fill('2')
+    await attestation(receive).check()
+    const save = receive.getByRole('button', { name: 'บันทึกรับของ', exact: true })
+    await save.click()
+    await expect(receive.getByRole('alert')).toBeVisible()
+
+    // Somebody else receives the crates meanwhile.
+    const full = await (await page.request.get(`/api/procurement/purchase-orders/${order.id}`)).json()
+    const crates = full.lines.find((l) => l.description === 'ลังเปล่า')
+    expect((await page.request.post(`/api/procurement/purchase-orders/${order.id}/receipts`, { data: { selfVerifyAttested: true, lines: [{ purchaseOrderLineId: crates.id, qty: 2 }] } })).ok()).toBe(true)
+    await receive.getByRole('button', { name: 'โหลดข้อมูลล่าสุด', exact: true }).click()
+    await expect(receive.getByLabel('จำนวนรับ ลังเปล่า', { exact: true })).toHaveCount(0)
+    await save.click()
+    await expect(receive).toHaveCount(0)
+    expect(posts.at(-1).lines).toMatchObject([{ qty: 4, lotCode: 'LOT-C' }])
+    expect(posts.at(-1).lines).toHaveLength(1)
+  })
+
+  test('says a receipt is still saving on the other page', async ({ page }) => {
+    test.setTimeout(180000)
+    const fixture = await prepareFixture({ order: true })
+    await open(page, fixture, '/procurement', 1280)
+    const order = await sentOrder(page, fixture)
+    await page.goto('/procurement/purchase-orders')
+    let release
+    const held = new Promise((resolve) => { release = resolve })
+    const posts = countPosts(page, GRN_URL)
+    await page.route(GRN_URL, async (route) => {
+      if (route.request().method() !== 'POST') return route.continue()
+      await held
+      return route.fulfill({ status: 422, json: { error: 'WAREHOUSE_LOCATION_NOT_FOUND' } })
+    })
+    await page.getByRole('button', { name: order.code, exact: true }).click()
+    await page.getByLabel('รับเข้า 1', { exact: true }).fill('4')
+    await page.getByRole('button', { name: 'บันทึกรับของ', exact: true }).click()
+
+    await page.locator('main').getByRole('link', { name: 'ใบรับสินค้า', exact: true }).click()
+    await page.getByLabel('ใบสั่งซื้อสำหรับรับสินค้า').selectOption(order.id)
+    const save = page.getByRole('button', { name: 'บันทึกรับของ', exact: true })
+    await expect(page.getByText(WAITING)).toBeVisible()
+    await expect(save).toBeDisabled()
+    release()
+    await expect(page.getByText(WAITING)).toHaveCount(0)
+    await expect(save).toBeEnabled()
+    expect(posts).toHaveLength(1)
+  })
+
+  test('words the block truthfully after a reload and once the order has left the list', async ({ page }) => {
+    test.setTimeout(180000)
+    const fixture = await prepareFixture({ order: true })
+    await open(page, fixture, '/procurement', 1280)
+    const order = await sentOrder(page, fixture)
+    await page.goto('/procurement/receipts')
+    // The server saves the whole order; only the answer is lost.
+    await page.route(GRN_URL, async (route) => {
+      if (route.request().method() !== 'POST') return route.continue()
+      await route.fetch()
+      return route.abort()
+    })
+    await page.getByLabel('ใบสั่งซื้อสำหรับรับสินค้า').selectOption(order.id)
+    await page.getByLabel('จำนวนรับ นมสด 1 ลิตร', { exact: true }).fill('24')
+    await page.getByLabel('Lot นมสด 1 ลิตร', { exact: true }).fill('LOT-D')
+    await attestation(page).check()
+    await page.getByRole('button', { name: 'บันทึกรับของ', exact: true }).click()
+    const block = page.getByRole('alert').filter({ hasText: UNSURE })
+    await expect(block).toContainText(order.code)
+
+    await page.getByRole('button', { name: 'โหลดใหม่', exact: true }).click()
+    await expect(page.getByRole('option', { name: new RegExp(order.code) })).toHaveCount(0)
+    await expect(block).toBeVisible()
+    await expect(block).not.toContainText('undefined')
+    await expect(block).not.toContainText('ข้อมูลที่กรอกยังอยู่')
+
+    // A reload loses the typing, so nothing may claim it is still there.
+    await page.goto('/procurement/purchase-orders')
+    await page.getByRole('button', { name: 'ทั้งหมด', exact: true }).click()
+    await page.getByRole('button', { name: order.code, exact: true }).click()
+    await page.reload()
+    await expect(page.getByText('ข้อมูลที่กรอกยังอยู่')).toHaveCount(0)
   })
 
   test('asks before a supplier is sent again after a lost answer', async ({ page }) => {

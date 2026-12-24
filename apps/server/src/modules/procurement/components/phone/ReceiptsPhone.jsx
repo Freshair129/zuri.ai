@@ -9,7 +9,7 @@
 import PhoneScreen from '@/components/phone/PhoneScreen'
 import { Feedback } from '@/components/phone/PhoneNotices'
 import { procurementFailureDetail } from '@/lib/procurement-view'
-import { receiptWriteKey, unsureWrites } from '@/lib/unsure-write'
+import { receiptWriteKey, useUnsureStatuses } from '@/lib/unsure-write'
 import GrnCard from './GrnCard'
 import ReceiveForm from './ReceiveForm'
 import { badge, card, primary } from './phone-ui'
@@ -19,6 +19,7 @@ export default function ReceiptsPhone({
   onPick, form, receiving, setReceiving, receipt, onShow, onHideReceipt, voucher,
 }) {
   const inReceive = Boolean(receiving && form.order)
+  const statuses = useUnsureStatuses(orders.map((order) => receiptWriteKey(businessId, order.id)))
   const loadFailure = <Feedback error={inReceive ? '' : error} errorTitle="ทำรายการไม่สำเร็จ" onReload={onReload} detail={procurementFailureDetail} />
   return (
     <div className="grid gap-2.5">
@@ -28,16 +29,16 @@ export default function ReceiptsPhone({
       <h2 className="text-[14px] font-extrabold">รอรับของ</h2>
       {!loading && orders.length === 0 && <p className={`${card} text-[14px] text-muted`}>ไม่มีใบสั่งซื้อที่รอรับของ</p>}
       <ul className="grid gap-2.5">
-        {orders.map((order) => (
+        {orders.map((order, index) => (
           <li key={order.id}>
             <button type="button" data-testid="receivable-card" disabled={busy} className={`${card} flex min-h-[64px] w-full items-center gap-2 text-left`} onClick={() => onPick(order.id)}>
               <span className="min-w-0 flex-1">
                 <span className="block break-words text-[14px] font-bold">{order.supplier.name}</span>
                 <span className="block break-all text-[12px] text-muted">{order.code}</span>
               </span>
-              {unsureWrites.isUnsure(receiptWriteKey(businessId, order.id))
+              {statuses[index] === 'unsure'
                 ? <span className={`${badge} bg-[var(--status-danger-bg)] text-[var(--status-danger)]`}>ยังไม่ทราบผล</span>
-                : <span className={`${badge} bg-[var(--warning-bg)]`}>รับของ</span>}
+                : <span className={`${badge} bg-[var(--warning-bg)]`}>{statuses[index] === 'sending' ? 'กำลังบันทึก' : 'รับของ'}</span>}
             </button>
           </li>
         ))}

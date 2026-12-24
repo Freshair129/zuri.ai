@@ -15,7 +15,7 @@ import PhoneTabs from '@/components/phone/PhoneTabs'
 import { Feedback, LoadFailure } from '@/components/phone/PhoneNotices'
 import { PROCUREMENT_TABS } from '@/lib/module-tabs'
 import { baht, procurementFailureDetail } from '@/lib/procurement-view'
-import { UnsureSupplier } from '../UnsureWrite'
+import { PendingWrite, UnsureSupplier } from '../UnsureWrite'
 import GrnCard from './GrnCard'
 import { badge, card, fab, input, link, primary } from './phone-ui'
 
@@ -34,7 +34,7 @@ export const PHONE_TAB_KEYS = ['dashboard', 'purchase-orders', 'receipts']
 const facts = (s) => [s.code, s.phone, s.paymentTerms, (s.leadTimeDays ?? null) === null ? '' : `ส่งใน ${s.leadTimeDays} วัน`].filter(Boolean).join(' · ')
 
 export default function SuppliersPhone({
-  business, orders, suppliers, receipts, loadError, onReload, form, bind, busy, error, message, unsure,
+  business, orders, suppliers, receipts, loadError, onReload, form, bind, busy, error, message, unsure, waiting,
   creating, setCreating, onCreate, onSaved, onNotSaved, selected, onSelect, actions, onAct,
 }) {
   const supplier = suppliers.find((row) => row.id === selected)
@@ -86,9 +86,10 @@ export default function SuppliersPhone({
           title="ผู้ขายใหม่"
           onClose={() => setCreating(false)}
           bar={<div className="grid w-full gap-1.5">
+            {waiting && <PendingWrite />}
             {unsureBox}
             {writeError}
-            <button type="button" className={primary} disabled={busy || unsure || !form.code || !form.name || Boolean(leadProblem)} onClick={onCreate}>{busy ? 'กำลังบันทึก…' : 'สร้างผู้ขาย'}</button>
+            <button type="button" className={primary} disabled={busy || unsure || waiting || !form.code || !form.name || Boolean(leadProblem)} onClick={onCreate}>{busy ? 'กำลังบันทึก…' : 'สร้างผู้ขาย'}</button>
           </div>}
         >
           <fieldset disabled={busy} className="grid min-w-0 gap-3">

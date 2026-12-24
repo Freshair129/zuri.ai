@@ -8,7 +8,7 @@ import { PROCUREMENT_TABS } from '@/lib/module-tabs'
 import { useScope } from '@/context/ScopeContext'
 import { SUPPLIER_ACTIONS } from '@/lib/validation/enums'
 import SuppliersPhone from '@/modules/procurement/components/phone/SuppliersPhone'
-import { UnsureSupplier } from '@/modules/procurement/components/UnsureWrite'
+import { PendingWrite, UnsureSupplier } from '@/modules/procurement/components/UnsureWrite'
 import { useIsPhone } from '@/lib/use-is-phone'
 import { useBackLayers } from '@/lib/use-back-layers'
 import { supplierWriteKey, unsureWrites, useUnsureWrite } from '@/lib/unsure-write'
@@ -69,7 +69,13 @@ export default function ProcurementDashboardPage() {
   // A second tap can land before the button repaints as disabled.
   const sending = useRef(false)
   const writeKey = businessId ? supplierWriteKey(businessId) : ''
-  const unsure = useUnsureWrite(writeKey)
+  const held = useUnsureWrite(writeKey, {
+    own: () => sending.current,
+    onSettled: () => { refresh().catch(loadFailed) },
+    onSavedElsewhere: () => { setForm(emptySupplier()); setCreating(false); refresh().catch(loadFailed) },
+  })
+  const unsure = held === 'unsure'
+  const waiting = held === 'sending' && !busy
   const bind = (name) => ({ name, value: form[name] ?? '', onChange: (e) => setForm((f) => ({ ...f, [name]: e.target.value })) })
 
   const refresh = useCallback(async () => {
@@ -121,7 +127,7 @@ export default function ProcurementDashboardPage() {
   })
 
   const reload = () => { if (sending.current) return; setError(''); setLoadError(null); refresh().catch(loadFailed) }
-  const supplierSaved = () => { unsureWrites.clear(writeKey); setForm(emptySupplier()); setCreating(false); reload() }
+  const supplierSaved = () => { unsureWrites.clear(writeKey, { saved: true }); setForm(emptySupplier()); setCreating(false); reload() }
   const supplierNotSaved = () => { setError(''); unsureWrites.clear(writeKey) }
   // Back closes one screen; it waits while a write is saving.
   const close = (fn) => () => { if (sending.current) { setHeldBack((n) => n + 1); return } setError(''); fn() }
@@ -148,7 +154,7 @@ export default function ProcurementDashboardPage() {
   if (isPhone) {
     return <SuppliersPhone
       business={business} orders={orders} suppliers={suppliers} receipts={recent} loadError={loadError} onReload={reload}
-      form={form} bind={bind} busy={busy} error={loadError ? '' : error} message={message} unsure={unsure}
+      form={form} bind={bind} busy={busy} error={loadError ? '' : error} message={message} unsure={unsure} waiting={waiting}
       creating={creating} setCreating={(next) => (next ? (setError(''), setMessage(''), setCreating(true)) : closeCreate())}
       onCreate={create} onSaved={supplierSaved} onNotSaved={supplierNotSaved}
       selected={selected} onSelect={(id) => (id ? (setError(''), setSelected(id)) : closeSheet())}
@@ -173,6 +179,7 @@ export default function ProcurementDashboardPage() {
     {!business && <Card><p className="text-sm text-muted">เลือก Business ก่อนเพื่อดูงานจัดซื้อ</p></Card>}
     {error && <p role="alert" className="mb-3 text-sm text-red-700">{error}</p>}
     {message && <p role="status" className="mb-3 text-sm" style={{ color: 'var(--success)' }}>{message}</p>}
+    {waiting && <div className="mb-3"><PendingWrite /></div>}
     {unsure && <Card className="mb-4"><UnsureSupplier onSaved={supplierSaved} onNotSaved={supplierNotSaved} /></Card>}
 
     {orders && <div className="mb-4 grid gap-3 md:grid-cols-4">
@@ -198,7 +205,7 @@ export default function ProcurementDashboardPage() {
         <Input label="เงื่อนไขชำระเงิน" placeholder="เครดิต 30 วัน" {...bind('paymentTerms')} />
         <Input label="Lead time (วัน)" type="number" min="0" {...bind('leadTimeDays')} />
       </fieldset>
-      <div className="mt-3"><button type="button" className="btn btn-primary" onClick={create} disabled={busy || unsure || !form.code || !form.name}>สร้างผู้ขาย</button></div>
+      <div className="mt-3"><button type="button" className="btn btn-primary" onClick={create} disabled={busy || unsure || waiting || !form.code || !form.name}>สร้างผู้ขาย</button></div>
     </Card>}
   </div>
 }

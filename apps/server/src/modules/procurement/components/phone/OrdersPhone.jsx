@@ -14,8 +14,8 @@ import PhoneScreen from '@/components/phone/PhoneScreen'
 import PhoneTabs from '@/components/phone/PhoneTabs'
 import { Feedback, LoadFailure } from '@/components/phone/PhoneNotices'
 import { PROCUREMENT_TABS } from '@/lib/module-tabs'
-import { PO_STATUS_LABEL, RECEIPT_STATE_LABEL, baht, orderLineProblem, orderReady, orderTotal, procurementFailureDetail } from '@/lib/procurement-view'
-import { UnsureOrder, UnsureReceipt } from '../UnsureWrite'
+import { PO_STATUS_LABEL, RECEIPT_STATE_LABEL, baht, orderLineProblem, orderReady, orderTotal, procurementFailureDetail, receivableLines } from '@/lib/procurement-view'
+import { PendingWrite, UnsureOrder, UnsureReceipt } from '../UnsureWrite'
 import ReceiveForm from './ReceiveForm'
 import { PHONE_TAB_KEYS } from './SuppliersPhone'
 import { badge, card, fab, input, link, primary } from './phone-ui'
@@ -34,7 +34,7 @@ function orderBadge(order) {
 
 const day = (value) => value ? new Date(value).toLocaleDateString('th-TH') : '—'
 
-function CreateScreen({ suppliers, products, form, bindForm, lines, setLine, addLine, removeLine, busy, unsure, refusal, onSaved, onNotSaved, onCreate, onClose }) {
+function CreateScreen({ suppliers, products, form, bindForm, lines, setLine, addLine, removeLine, busy, unsure, waiting, refusal, onSaved, onNotSaved, onCreate, onClose }) {
   const known = suppliers.some((s) => s.id === form.supplierId)
   const total = orderTotal(lines)
   const ready = known && orderReady(lines)
@@ -43,9 +43,10 @@ function CreateScreen({ suppliers, products, form, bindForm, lines, setLine, add
       title="ใบสั่งซื้อใหม่"
       onClose={onClose}
       bar={<div className="grid w-full gap-1.5">
+        {waiting && <PendingWrite />}
         {unsure && <UnsureOrder onSaved={onSaved} onNotSaved={onNotSaved} />}
         {refusal}
-        <button type="button" className={primary} disabled={busy || unsure || !ready} onClick={onCreate}>{busy ? 'กำลังบันทึก…' : `สร้างใบสั่งซื้อ · ฿${baht(total)}`}</button>
+        <button type="button" className={primary} disabled={busy || unsure || waiting || !ready} onClick={onCreate}>{busy ? 'กำลังบันทึก…' : `สร้างใบสั่งซื้อ · ฿${baht(total)}`}</button>
       </div>}
     >
       <fieldset disabled={busy} className="grid min-w-0 gap-3">
@@ -86,7 +87,7 @@ function CreateScreen({ suppliers, products, form, bindForm, lines, setLine, add
 
 function Detail({ order, actions, busy, unsure, onSaved, onNotSaved, refusal, message, onAct, onReceive, onClose }) {
   const [grns, setGrns] = useState(false)
-  const receivable = order.status === 'SENT' && order.lines.some((l) => l.outstandingQty > 0)
+  const receivable = order.status === 'SENT' && receivableLines(order).length > 0
   const offered = actions(order)
   const main = offered.find((a) => a.primary)
   const nameOf = (id) => order.lines.find((l) => l.id === id)?.description ?? id

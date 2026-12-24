@@ -19,14 +19,19 @@ export default function UnsureWrite({ hint, href, linkLabel, savedLabel, notSave
   )
 }
 
+/** An earlier send of the same thing has not answered yet (another page or tab). */
+export function PendingWrite() {
+  return <p role="status" className="w-full text-[12px] font-semibold">กำลังบันทึกรายการก่อนหน้าอยู่ รอผล แล้วตรวจรายการก่อนบันทึกใหม่</p>
+}
+
 export function UnsureSupplier(props) {
-  return <UnsureWrite {...props} hint="ดูรายชื่อผู้ขายก่อน ข้อมูลที่กรอกยังอยู่" href="/procurement" linkLabel="ดูรายชื่อผู้ขาย" savedLabel="บันทึกแล้ว ล้างฟอร์ม" notSavedLabel="ตรวจแล้วไม่มีผู้ขายนี้ ให้บันทึกอีกครั้ง" />
+  return <UnsureWrite {...props} hint="ดูรายชื่อผู้ขายก่อน" href="/procurement" linkLabel="ดูรายชื่อผู้ขาย" savedLabel="บันทึกแล้ว ล้างฟอร์ม" notSavedLabel="ตรวจแล้วไม่มีผู้ขายนี้ ให้บันทึกอีกครั้ง" />
 }
 
 export function UnsureOrder(props) {
-  return <UnsureWrite {...props} hint="ดูรายการใบสั่งซื้อก่อน ข้อมูลที่กรอกยังอยู่" href="/procurement/purchase-orders" linkLabel="ดูรายการใบสั่งซื้อ" savedLabel="บันทึกแล้ว ล้างฟอร์ม" notSavedLabel="ตรวจแล้วไม่มีใบสั่งซื้อนี้ ให้บันทึกอีกครั้ง" />
+  return <UnsureWrite {...props} hint="ดูรายการใบสั่งซื้อก่อน" href="/procurement/purchase-orders" linkLabel="ดูรายการใบสั่งซื้อ" savedLabel="บันทึกแล้ว ล้างฟอร์ม" notSavedLabel="ตรวจแล้วไม่มีใบสั่งซื้อนี้ ให้บันทึกอีกครั้ง" />
 }
 
 export function UnsureReceipt({ code, ...props }) {
-  return <UnsureWrite {...props} hint={`ดูใบรับสินค้าของ ${code} ก่อน ข้อมูลที่กรอกยังอยู่`} href="/procurement/receipts" linkLabel="ดูใบรับสินค้า" savedLabel="บันทึกแล้ว ล้างฟอร์ม" notSavedLabel="ตรวจแล้วไม่มีใบรับนี้ ให้บันทึกอีกครั้ง" />
+  return <UnsureWrite {...props} hint={`ดูใบรับสินค้าของ${code ? ` ${code}` : 'ใบสั่งซื้อนี้'} ก่อน`} href="/procurement/receipts" linkLabel="ดูใบรับสินค้า" savedLabel="บันทึกแล้ว ล้างฟอร์ม" notSavedLabel="ตรวจแล้วไม่มีใบรับนี้ ให้บันทึกอีกครั้ง" />
 }
