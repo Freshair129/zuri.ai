@@ -20,10 +20,12 @@ import { loadBusiness, notFound } from './commerce-authority'
 import { ORDER_SELECT, orderDto } from './sales-order-service'
 
 // @req FR-183 — the POS adapter creates a WALK_IN SalesOrder, records one
-// PENDING Payment and issues counted stock through Inventory's exported
-// appendMovement, all in one transaction. Cash change is integer-satang exact;
-// payment verification remains the existing FR-163 action.
-// @spec ADR-065; BR-001; BR-002; SEC-001
+// Payment and issues counted stock through Inventory's exported appendMovement,
+// all in one transaction. Cash change is integer-satang exact. CASH is VERIFIED
+// at checkout by the cashier who took it (ADR-126, the one POS exemption from
+// FR-196, audited as selfVerified); every other method stays PENDING for the
+// existing FR-163 verifier.
+// @spec ADR-065; ADR-126; BR-001; BR-002; SEC-001
 // @tested tests/integration/fr183-pos.test.js
 
 const failure = (status, message) => Object.assign(new Error(message), { status })
@@ -116,7 +118,7 @@ async function profileForQr(tx, business, method) {
   return profile
 }
 
-/** Atomic POS sale: order + pending payment + stock issues, or no rows. */
+/** Atomic POS sale: order + payment + stock issues, or no rows. */
 export async function checkoutPosSale(businessId, input, { viewer, db = prisma, now = new Date() } = {}) {
   const requestedBusinessId = input?.businessId ?? businessId
   if (requestedBusinessId !== businessId) throw failure(422, 'POS_BUSINESS_MISMATCH')
@@ -193,6 +195,7 @@ export async function checkoutPosSale(businessId, input, { viewer, db = prisma, 
     }
     exhaustedCode = 'PAYMENT_CODE_EXHAUSTED'
     const paymentCodeValue = await nextPaymentCode(tx, business, now)
+    const cash = data.payment.method === 'CASH'
     const paymentRow = await tx.payment.create({
       data: {
         code: paymentCodeValue,
@@ -202,7 +205,9 @@ export async function checkoutPosSale(businessId, input, { viewer, db = prisma, 
         kind: 'PAYMENT',
         method: data.payment.method,
         amountSatang: totals.total,
-        status: 'PENDING',
+        status: cash ? 'VERIFIED' : 'PENDING',
+        verifiedAt: cash ? now : null,
+        verifiedByPersonId: cash ? actor(viewer) : null,
         bankReference,
         slipFileAssetId: data.payment.slipFileAssetId ?? null,
         note: data.payment.note ?? null,
@@ -212,11 +217,12 @@ export async function checkoutPosSale(businessId, input, { viewer, db = prisma, 
       select: { id: true, code: true, amountSatang: true, status: true, method: true, orderId: true, bankReference: true, slipFileAssetId: true, createdByPersonId: true, version: true, paidAt: true },
     })
     await recordAudit(tx, { entityType: PAYMENT_ENTITY, entityId: paymentRow.id, action: 'PAYMENT_RECORDED', actorId: actor(viewer), payload: { businessId: business.id, code: paymentRow.code, orderCode: order.code, method: paymentRow.method, amount: fromSatang(paymentRow.amountSatang), status: paymentRow.status, pos: true } })
-    await recordAudit(tx, { entityType: SALES_ORDER_ENTITY, entityId: order.id, action: 'SALES_ORDER_COMPLETED', actorId: actor(viewer), payload: { businessId: business.id, code: order.code, branchId: branch.id, warehouseLocationId: location.id, stockDeductions: stockDeductions.length, paymentId: paymentRow.id, paymentStatus: 'PENDING', pos: true } })
+    if (cash) await recordAudit(tx, { entityType: PAYMENT_ENTITY, entityId: paymentRow.id, action: 'PAYMENT_VERIFIED', actorId: actor(viewer), payload: { businessId: business.id, code: paymentRow.code, kind: 'PAYMENT', amount: fromSatang(paymentRow.amountSatang), from: { status: 'PENDING' }, to: { status: 'VERIFIED' }, selfVerified: true, pos: true } })
+    await recordAudit(tx, { entityType: SALES_ORDER_ENTITY, entityId: order.id, action: 'SALES_ORDER_COMPLETED', actorId: actor(viewer), payload: { businessId: business.id, code: order.code, branchId: branch.id, warehouseLocationId: location.id, stockDeductions: stockDeductions.length, paymentId: paymentRow.id, paymentStatus: paymentRow.status, pos: true } })
     const fullOrder = await tx.salesOrder.findUnique({ where: { id: order.id }, select: ORDER_SELECT })
     return {
       success: true,
-      status: 'PENDING',
+      status: paymentRow.status,
       orderId: order.id,
       orderCode: order.code,
       paymentId: paymentRow.id,

@@ -918,7 +918,7 @@ also rejects retired classification terminology in live authoritative documents.
   {
     "id": "FR-183",
     "primaryDomain": "commerce",
-    "useCase": "An authorized cashier submits a manually priced walk-in sale for a selected Branch and WarehouseLocation, and one transaction records the order, pending payment, exact change and Inventory ledger issue without claiming verification"
+    "useCase": "An authorized cashier submits a manually priced walk-in sale for a selected Branch and WarehouseLocation, and one transaction records the order, payment, exact change and Inventory ledger issue; only cash is verified at checkout (ADR-126)"
   },
   {
     "id": "FEAT-026",

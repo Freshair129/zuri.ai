@@ -33,14 +33,14 @@ test('8 concurrent checkouts over 3 units across two processes never oversell', 
     const committed = results.filter((r) => r.status === 201)
     assert.equal(committed.length, 3)
     for (const r of results.filter((x) => x.status !== 201)) assert.ok(['INVENTORY_INSUFFICIENT_STOCK', 'SCM_STORE_BUSY'].includes(r.body.error.code), r.body.error.code)
-    for (const r of committed) assert.equal(r.body.paymentStatus, 'PENDING')
+    for (const r of committed) assert.equal(r.body.paymentStatus, 'VERIFIED')
     const check = openRaw(db)
     try {
       assert.equal(check.prepare('SELECT SUM(quantity) AS q FROM StockMovement').get().q, 0, 'on-hand never below zero')
       assert.equal(check.prepare('SELECT COUNT(*) AS n FROM SalesOrder').get().n, 3)
       assert.equal(check.prepare('SELECT COUNT(DISTINCT code) AS n FROM SalesOrder').get().n, 3)
-      assert.equal(check.prepare("SELECT COUNT(*) AS n FROM Payment WHERE status = 'PENDING'").get().n, 3)
-      assert.equal(check.prepare("SELECT COUNT(*) AS n FROM Payment WHERE status != 'PENDING'").get().n, 0)
+      assert.equal(check.prepare("SELECT COUNT(*) AS n FROM Payment WHERE status = 'VERIFIED'").get().n, 3)
+      assert.equal(check.prepare("SELECT COUNT(*) AS n FROM Payment WHERE status != 'VERIFIED'").get().n, 0)
     } finally { check.close() }
   } finally { await Promise.all([a.kill(), b.kill()]) }
 })

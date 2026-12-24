@@ -40,6 +40,7 @@ Feature record: [ZAI:FEAT-023 canonical record](feature.md).
 > 🟠 implemented locally 2026-09-07 — model (both schemas, migration shared with FR-166; production SQL **not applied**), the only writer `payment-service.js`, the read-only `revenue-read-model.js`, `GET/POST /api/commerce/orders/[id]/payments`, `GET/PATCH /api/commerce/payments/[id]`, `GET /api/commerce/revenue`, the `/commerce` dashboard and the payment panel of the orders console, `PAYMENT_VERIFIER` role; one integration suite (AC-163.1–.4), calculators in the unit suite. Not claimed: slip OCR, receipts and invoices, store credit, bank reconciliation
 **Existing source/design/context links** (graph navigation; the relation is not new evidence):
 - [ADR-120 — Verified settlement before order completion and stock issue](../../decisions/ADR-120-VERIFIED-SETTLEMENT-BEFORE-ORDER-COMPLETION.md) — `relates` · `metadata` · `current`
+- [ADR-126 — POS cash is verified at checkout](../../decisions/ADR-126-POS-CASH-VERIFIED-AT-CHECKOUT.md) — `relates` · `metadata` · `current`
 - [Zuri V2 — Project Manager Module: PRD & SDD](../../PRD-SDD-v1.0.md) — `specifies` · `compatibility-export` · `current`
 
 ## Limits

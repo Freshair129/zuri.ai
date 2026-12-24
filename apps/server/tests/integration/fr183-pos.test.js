@@ -53,16 +53,26 @@ describe('FR-183 atomic POS checkout', () => {
     expect(catalogue.items.find((item) => item.productId === product.id)).not.toHaveProperty('price')
   })
 
-  it('creates a completed WALK_IN order and PENDING payment atomically, with exact cash change and located stock issue', async () => {
+  it('creates a completed WALK_IN order and VERIFIED cash payment atomically, with exact cash change and located stock issue', async () => {
     const result = await checkout()
-    expect(result).toMatchObject({ success: true, status: 'PENDING', paymentStatus: 'PENDING', totalSatang: 2000, totalAmount: 20, receivedAmount: 25, changeAmount: 5, paymentMethod: 'CASH', branch: { id: branch.id }, warehouseLocation: { id: warehouse.id }, order: { status: 'COMPLETED', origin: 'WALK_IN', paymentState: 'UNPAID' } })
+    expect(result).toMatchObject({ success: true, status: 'VERIFIED', paymentStatus: 'VERIFIED', totalSatang: 2000, totalAmount: 20, receivedAmount: 25, changeAmount: 5, paymentMethod: 'CASH', branch: { id: branch.id }, warehouseLocation: { id: warehouse.id }, order: { status: 'COMPLETED', origin: 'WALK_IN', paymentState: 'PAID', paid: 20 } })
     const movement = await prisma.stockMovement.findFirst({ where: { salesOrderId: result.orderId, productId: product.id, kind: 'ISSUE' } })
     expect(movement).toMatchObject({ quantity: -2, sourceLocationId: warehouse.id, reference: `POS:${result.orderCode}` })
     const payment = await prisma.payment.findUnique({ where: { id: result.paymentId } })
-    expect(payment).toMatchObject({ amountSatang: 2000, status: 'PENDING', verifiedAt: null })
-    const verified = await applyPaymentAction(result.paymentId, { action: 'VERIFY', version: 1 }, { viewer: owner, now: NOW })
-    expect(verified.payment).toMatchObject({ status: 'VERIFIED', amount: 20 })
-    expect(verified.order).toMatchObject({ paid: 20, paymentState: 'PAID' })
+    expect(payment).toMatchObject({ amountSatang: 2000, status: 'VERIFIED', verifiedAt: NOW, verifiedByPersonId: 'per-fr183-cashier' })
+    const audit = await prisma.auditEvent.findFirst({ where: { entityId: result.paymentId, action: 'PAYMENT_VERIFIED' } })
+    expect(audit).toMatchObject({ actorId: 'per-fr183-cashier' })
+    expect(JSON.stringify(audit)).toContain('selfVerified')
+  })
+
+  it('leaves transfer and card money PENDING until a second person verifies it', async () => {
+    for (const method of ['TRANSFER', 'CARD', 'OTHER']) {
+      const result = await checkout({ line: { qty: 1 }, payment: { method, receivedAmount: 10 } })
+      expect(result).toMatchObject({ status: 'PENDING', paymentStatus: 'PENDING', order: { paymentState: 'UNPAID' } })
+      expect(await prisma.payment.findUnique({ where: { id: result.paymentId } })).toMatchObject({ status: 'PENDING', verifiedAt: null, verifiedByPersonId: null })
+      const verified = await applyPaymentAction(result.paymentId, { action: 'VERIFY', version: 1 }, { viewer: owner, now: NOW })
+      expect(verified.order).toMatchObject({ paid: 10, paymentState: 'PAID' })
+    }
   })
 
   it('rejects a persisted integer overflow before writes and keeps maximum cash change exact', async () => {

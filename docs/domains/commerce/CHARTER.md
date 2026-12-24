@@ -148,9 +148,10 @@ verifying or rejecting a payment needs Business OWNER or `PAYMENT_VERIFIER`
   key, persists an immutable snapshot and canonical request hash, and retries
   the exact request to the same document. Reusing the key with a changed
   order, type, branch, buyer or PromptPay choice fails with 409.
-- POS checkout creates a WALK_IN order, a PENDING payment and tracked stock
-  issues atomically; the existing payment verifier is the only path to
-  VERIFIED money. Cash change is computed from integer satang.
+- POS checkout creates a WALK_IN order, a payment and tracked stock issues
+  atomically. POS cash is VERIFIED by the cashier at checkout (ADR-126); for
+  every other payment the existing verifier is the only path to VERIFIED money.
+  Cash change is computed from integer satang.
 - Every write is one transaction that bumps `version` and appends one
   `AuditEvent` (`SALES_ORDER`, `PAYMENT`, `BUSINESS_BILLING_PROFILE`,
   `COMMERCE_DOCUMENT`).
@@ -204,3 +205,4 @@ from a chat.
 | 1.1.0b | 2026-09-11 | owner-approved beta | Added FR-186 durable billing documents and issuer/tax/PromptPay configuration plus FR-183 atomic manual-price POS composition; production migration/provider activation remains pending | working-tree | RWANG |
 | 1.1.1b | 2026-09-11 | owner-approved beta | Published PR #318 claimed FR-182 for SCM, so the already-approved billing subject is recorded as FR-186 through the id-ledger abandonment path; POS remains FR-183 and behavior is unchanged | working-tree | RWANG |
 | 1.2.0b | 2026-09-17 | owner-approved beta | FR-253 versioned rules, formula/variable console, shared pricing and ledger-backed sell-side Knowledge admission; no production activation | uncommitted | RWANG |
+| 1.3.0b | 2026-12-24 | owner-instructed | POS cash is VERIFIED at checkout (ADR-126, amends FR-183 and FR-196 for POS cash only); no migration | uncommitted | Claude |

@@ -1,6 +1,6 @@
 ---
 id: ZAI:PRD-SDD
-version: "1.265.0b"
+version: "1.268.0b"
 status: draft
 last_update: "2026-12-24,Claude Sonnet 5.6"
 relations:
@@ -41,6 +41,7 @@ This clarification does not change any requirement statement or ID.
 
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
+| 1.268.0b | 2026-12-24 | Claude Sonnet 5.6 | FR-183/FR-196: on the owner's chat instruction of 2026-12-24, a POS cash payment is VERIFIED by the cashier inside the checkout transaction, audited as `selfVerified`; QR, TRANSFER, CARD and OTHER stay PENDING. ADR-126; no model, no migration, no backfill. |
 | 1.267.0b | 2026-12-24 | Claude Sonnet 5.6 | FR-120: on the owner's chat instruction of 2026-12-24, a deployment may close public signup (`ZURI_PUBLIC_SIGNUP_ENABLED=false`, the default of the bundled `docker-compose.yml`); a live invite code is then required. The open default of the code is unchanged. The FR-120 row, its id and status are unchanged; see the FR-120 feature note. |
 | 1.266.0b | 2026-12-03 | Claude Sonnet 5.5 | FR-120 signup rate limit is now shared across server instances: `signup-rate-limit.js` consumes the existing `RateLimitBucket` through `consumeRateLimit` instead of a per-process Map (no model, no migration), keeps 20 per 15 minutes and the 429 `RATE_LIMITED` + `Retry-After` contract, derives the address with `ZURI_TRUSTED_PROXY_HOPS` (rightmost trusted hop, no longer the spoofable leftmost), and fails closed with 503 `SIGNUP_UNAVAILABLE` on a database or hop-configuration error, as login does. This supersedes the "in-process and per-instance" limitation recorded in the FR-120 row, whose pinned source text is left untouched pending writer cutover; current behaviour is stated in the FR-120 feature note. No requirement or id is added, moved or reworded. The passkey challenge store stays per-process: a shared store needs a new table and migration, recorded in the PR for owner decision |
 | 1.265.0b | 2026-11-15 | Claude Sonnet 5.5 | ADR-119 removes SmartGift and GoVibe from Zuri as a delegated product-owner decision (Astra, gpt-6-astra) under owner instruction 2026-11-08, on owner instruction 2026-11-15; it is not human approval. It supersedes ADR-040 and ADR-075 and withdraws FR-187 through a reviewed source-row migration. The FR-187 id and subject anchor are preserved and never reused; no code, data, migration or production state changes. |

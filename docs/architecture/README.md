@@ -195,3 +195,4 @@ Generated navigation for current source documents in the architecture grouping. 
 - [ADR-123 — Keep the deterministic primary keys of eight Knowledge models](../decisions/ADR-123-KEEP-DETERMINISTIC-IDS-OF-EIGHT-KNOWLEDGE-MODELS.md)
 - [ADR-124 — Session idle timeout, throttled last-seen writes and logout-all](../decisions/ADR-124-SESSION-IDLE-TIMEOUT-AND-LOGOUT-ALL.md)
 - [ADR-125 — Below 768px the Business shell becomes a mobile app shell](../decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md)
+- [ADR-126 — POS cash is verified at checkout](../decisions/ADR-126-POS-CASH-VERIFIED-AT-CHECKOUT.md)
