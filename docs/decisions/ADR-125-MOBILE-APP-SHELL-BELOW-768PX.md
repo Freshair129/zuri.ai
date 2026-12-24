@@ -1,10 +1,10 @@
 ---
 id: ZAI:ADR-125
 title: Below 768px the Business shell becomes a mobile app shell
-version: "1.6.0"
+version: "1.7.0"
 status: accepted
 created_at: "2026-12-22"
-last_update: "2026-12-24"
+last_update: "2026-12-25"
 author: Claude
 superseded_by: null
 approval_scope: mobile-app-shell-below-768px-presentation-only
@@ -25,6 +25,8 @@ relations:
     target: ZAI:ADR-096
   - type: relates_to
     target: ZAI:FR-299
+  - type: relates_to
+    target: ZAI:FR-300
 ---
 
 # ADR-125 — Below 768px the Business shell becomes a mobile app shell
@@ -141,6 +143,40 @@ Approval: the owner was shown the mockup in chat on 2026-12-24, was asked
 whether to approve it, and told the lead Claude session to go ahead on its best
 judgment. Layout details the mockup does not fix are the lead session's choice.
 
+### D8 — Tablet POS from 768px to 1279px (added 2026-12-25)
+
+D1 and D7 stop at 767px, so a tablet got the desktop chrome and the desktop POS
+console. For the `/commerce/pos` route only, at viewport widths 768-1279px, this
+amends D1's "at 768px and above nothing changes". The design is
+[approved-mockup-pos-tablet-20261225.html](../architecture/mobile-app-shell/approved-mockup-pos-tablet-20261225.html)
+(frames 1-5, fictional data); the requirement is ZAI:FR-300.
+
+- One compact header (menu, Business, branch and warehouse, stock reload,
+  notifications) and a narrow icon rail replace the context bar, domain bar,
+  sidebar, breadcrumb strip and footer. The rail holds the same items as the D2
+  bottom bar.
+- The menu drawer holds what that chrome offered at this width: the domain bar
+  entries and the current section menu (both under the existing grants and
+  capability gates), command search, the organization and Business context with
+  the existing Business picker, the ERP/PM lens, the Roadmap control behind its
+  operator capability, the language marker, profile and sign-out. The drawer
+  drawn in frame 5 is illustrative.
+- Product tiles are three columns in landscape and two in portrait. The cart
+  panel is fixed on the right; its lines scroll inside it and its total and
+  primary button stay visible. Payment and result replace the panel content.
+  Cash has an on-screen numeric keypad. Controls are at least 44px high and
+  text inputs use 16px type.
+- Presentation only: state and the checkout write stay in the one POS workspace
+  shared with D7 and the desktop console, so a width change cannot drop the
+  cart, the unanswered-checkout block or the result.
+
+Below 768px (D7), from 1280px and on every other page nothing changes. Back
+button handling (D6) is not extended to the tablet layout.
+
+Approval: the owner was shown five rendered frames in chat on 2026-12-25 and
+approved them. Layout details the mockup does not fix are the implementing
+agent's choice.
+
 ## Open items
 
 None of these is promised. Each needs its own check before the page that uses it
@@ -228,3 +264,4 @@ run 51237458696 on the fix branch had 305 passed, none flaky.
 | 1.4.0 | 2026-12-23 | accepted | Record merged implementation and verification limits; notes on open items 2, 4 and 5. No decision changed | uncommitted | Claude |
 | 1.5.0 | 2026-12-23 | accepted | Open item 3: order creation takes a per-draft idempotency key (delegated to the lead session) | uncommitted | Claude |
 | 1.6.0 | 2026-12-24 | accepted | D7: POS and procurement phone screens (owner go-ahead in chat) | uncommitted | Claude |
+| 1.7.0 | 2026-12-25 | accepted | D8: tablet POS layout, 768-1279px on `/commerce/pos` only, FR-300 (owner approved the mockup in chat) | uncommitted | Claude |

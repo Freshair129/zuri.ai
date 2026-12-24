@@ -1,0 +1,72 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>POS tablet mockup (proposal)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Thai','Leelawadee UI',system-ui,sans-serif;background:#cfd4dc;color:#1F2937;padding:24px;font-size:14px}
+h2{margin:8px 0;font-size:18px}
+.dev{position:relative;background:#F7F8FA;overflow:hidden;display:flex;flex-direction:column;margin-bottom:32px;border:1px solid #9aa1ad}
+.land{width:1024px;height:768px}.port{width:768px;height:1024px}
+.top{height:56px;flex:none;background:#222B3A;color:#fff;display:flex;align-items:center;gap:12px;padding:0 12px}
+.ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none}
+.shop{font-weight:800;font-size:15px}.sp{flex:1}
+.pill{min-height:44px;border:1px solid #ffffff33;border-radius:22px;padding:0 16px;display:flex;align-items:center;gap:8px}
+.body{flex:1;display:flex;min-height:0}
+.rail{width:64px;flex:none;background:#222B3A;color:#9CA6B8;display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:6px;font-size:10px}
+.rail div{width:56px;height:56px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rail b{font-size:18px}.rail .on{background:#E8820C;color:#fff}
+.left{flex:1;min-width:0;padding:12px;display:flex;flex-direction:column;gap:10px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #E5E7EB}.tabs span{min-height:44px;padding:0 14px;display:flex;align-items:center;font-weight:700;color:#6B7280}
+.tabs .on{color:#1F2937;border-bottom:3px solid #E8820C}
+.search{height:48px;border:1px solid #E5E7EB;border-radius:12px;background:#fff;display:flex;align-items:center;padding:0 14px;color:#8A93A2;font-size:16px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}.port .grid{grid-template-columns:repeat(2,1fr)}
+.tile{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:12px;height:116px;display:flex;flex-direction:column}
+.tile b{font-size:15px;line-height:1.35}.tile small{color:#6B7280}
+.tile .f{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.plus{width:44px;height:44px;border:1px solid #E5E7EB;border-radius:12px;display:grid;place-items:center;font-size:22px}
+.badge{border-radius:6px;padding:3px 9px;font-weight:800;font-size:12px}
+.ok{background:#E7F6EC;color:#1B7F46}.bad{background:#FDECEC;color:#C0362C}
+.tile.out{opacity:.55}.tile.in{border-color:#E8820C;border-width:2px}
+.cart{width:380px;flex:none;background:#fff;border-left:1px solid #E5E7EB;display:flex;flex-direction:column}
+.port .cart{width:340px}
+.ch{height:56px;flex:none;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid #E5E7EB;font-weight:800;font-size:16px;gap:8px}
+.cl{flex:1;min-height:0;overflow:hidden;padding:10px 14px;display:flex;flex-direction:column;gap:10px}
+.line{border:1px solid #E5E7EB;border-radius:14px;padding:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.in1{height:44px;border:1px solid #E5E7EB;border-radius:10px;display:flex;align-items:center;padding:0 12px;font-size:16px;font-weight:700;flex:1;min-width:0}
+.in1.err{border-color:#C0362C;color:#8A93A2;font-weight:400}
+.step{display:flex;border:1px solid #E5E7EB;border-radius:10px;flex:none}.step span{width:44px;height:42px;display:grid;place-items:center;font-size:17px;font-weight:800}
+.lab{font-size:11px;font-weight:800;color:#6B7280;margin:6px 0 3px}
+.more{font-size:12px;font-weight:800;color:#6B7280;min-height:32px;display:flex;align-items:center;justify-content:space-between}
+.cf{flex:none;border-top:1px solid #E5E7EB;padding:12px 14px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.tot b{font-size:30px}
+.btn{height:56px;border-radius:14px;background:#E8820C;color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center}
+.btn.off{opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:44px;border:1px solid #E5E7EB;border-radius:22px;padding:0 14px;display:flex;align-items:center;font-weight:800;background:#fff}
+.chip.on{background:#1F2937;color:#fff;border-color:#1F2937}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pad span{height:48px;border:1px solid #E5E7EB;border-radius:10px;display:grid;place-items:center;font-size:20px;font-weight:800}
+.port .pad span{height:56px}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.tick{width:84px;height:84px;border-radius:50%;background:#E7F6EC;color:#1B7F46;display:grid;place-items:center;font-size:44px}
+.big{font-size:56px;font-weight:900;line-height:1.1}
+.scrim{position:absolute;inset:56px 0 0 0;background:rgba(17,24,39,.55)}
+.drawer{position:absolute;top:56px;bottom:0;left:0;width:300px;background:#222B3A;color:#fff;padding:12px;display:flex;flex-direction:column;gap:2px}
+.drawer h4{font-size:11px;color:#9CA6B8;margin:10px 8px 4px}.drawer div{min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:10px;font-weight:700}
+.drawer .on{background:#E8820C}
+.tabs span{white-space:nowrap}.port .tabs span{padding:0 8px;font-size:13px}</style></head><body><div id="r"></div>
+<script>
+const items=[['นมสด 1 ลิตร','MILK-1L',10,'in',2],['กาแฟคั่ว 250 ก.','COF-250',10,'in',1],['น้ำผึ้งป่า 500 มล.','HNY-500',8],['ชาเขียว 100 ก.','TEA-100',10],['คุกกี้เนย','COOKIE',24],['แยมส้ม','JAM-OR',0,'out'],['โกโก้ผง 200 ก.','CCO-200',12],['น้ำเชื่อม 700 มล.','SYR-700',6],['ถั่วอบ 150 ก.','NUT-150',15],['ข้าวกล้อง 1 กก.','RICE-1K',20],['เกลือดอกไม้','SALT',9],['ซอสพริก','CHILI',18]]
+const hdr=`<div class="top"><div class="ib">☰</div><div class="shop">ร้านตัวอย่าง<div style="font-size:11px;font-weight:400;color:#9CA6B8">ซัพพลายเชน · POS</div></div><div class="sp"></div><div class="pill">สาขาหลัก · คลังหลัก ▾</div><div class="ib">↻</div><div class="ib">🔔</div></div>`
+const rail=`<div class="rail"><div><b>⌂</b>หน้าหลัก</div><div class="on"><b>🛒</b>ขาย</div><div><b>▦</b>สต็อก</div><div><b>💼</b>งาน</div><div><b>☰</b>เมนู</div></div>`
+const left=n=>`<div class="left"><div class="tabs"><span>ภาพรวม</span><span>คำสั่งซื้อ</span><span>การเรียกเก็บเงิน</span><span class="on">POS</span></div><div class="search">⌕&nbsp; ค้นหาสินค้า / SKU</div><div class="grid">${items.slice(0,n).map(([a,c,q,s,k])=>`<div class="tile ${s||''}"><b>${a}</b><small>${c}${s==='out'?'':' · เหลือ '+q}</small><div class="f">${s==='out'?'<span class="badge bad">หมด</span>':s==='in'?`<span class="badge ok">ในตะกร้า ${k}</span><span class="plus">+</span>`:'<span></span><span class="plus">+</span>'}</div></div>`).join('')}</div></div>`
+const line=(n,price,qty,sum)=>`<div class="line"><div class="row"><b>${n}</b><b>${sum}</b></div><div class="lab">ราคา/หน่วย</div><div class="row"><div class="in1 ${price?'':'err'}" style="${price?'':'border-color:#C0362C'}">${price||'ยังไม่ได้กรอก'}</div><div class="step"><span>−</span><span>${qty}</span><span>+</span></div></div>${price?'':'<div style="color:#C0362C;font-size:12px;font-weight:700;margin-top:4px">กรอกราคาก่อนรับเงิน</div>'}<div class="more"><span>ส่วนลด / รายละเอียด ▾</span><span style="color:#C0362C">ลบ</span></div></div>`
+const cart=ready=>`<div class="cart"><div class="ch">ตะกร้า (2 รายการ)</div><div class="cl">${line('นมสด 1 ลิตร','45',2,'฿90.00')}${line('กาแฟคั่ว 250 ก.',ready?'180':'',1,ready?'฿180.00':'—')}</div><div class="cf"><div class="tot"><span style="font-weight:800">ยอดรวม</span><b>${ready?'฿270.00':'฿90.00'}</b></div><div class="btn ${ready?'':'off'}">${ready?'รับเงิน →':'กรอกราคาให้ครบ'}</div></div></div>`
+const pay=`<div class="cart"><div class="ch">← รับเงิน<div class="sp"></div><span style="font-size:24px">฿270.00</span></div><div class="cl"><div class="chips"><span class="chip on">เงินสด</span><span class="chip">โอน</span><span class="chip">QR</span><span class="chip">บัตร</span><span class="chip">อื่น ๆ</span></div><div><div class="lab">รับเงินสด</div><div class="in1" style="font-size:24px;height:52px">500</div></div><div class="chips"><span class="chip">พอดี</span><span class="chip">฿300</span><span class="chip on">฿500</span><span class="chip">฿1,000</span></div><div class="pad">${['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(x=>`<span>${x}</span>`).join('')}</div><div class="more">อ้างอิงธนาคาร / หมายเหตุ / ป้าย terminal ▾</div></div><div class="cf"><div class="tot"><span style="font-weight:800">เงินทอน</span><b>฿230.00</b></div><div class="btn">บันทึกการขาย · ฿270.00</div></div></div>`
+const done=`<div class="cart"><div class="ch">บันทึกการขายแล้ว</div><div class="center"><div class="tick">✓</div><div style="color:#6B7280">เงินทอน</div><div class="big">฿230.00</div><span class="badge ok">ยืนยันแล้ว</span><div style="margin-top:14px;font-weight:800;font-family:monospace">ORD-20261225-001</div><div style="color:#6B7280;font-size:12px">รับมา ฿500.00 · ยอด ฿270.00</div></div><div class="cf"><div class="btn">ขายบิลต่อไป</div></div></div>`
+const drawer=`<div class="scrim"></div><div class="drawer"><h4>โดเมน</h4><div>หน้าหลักธุรกิจ</div><div class="on">ซัพพลายเชน</div><div>ลูกค้าสัมพันธ์</div><div>การตลาด</div><div>ทีมงานและบุคลากร</div><h4>ซัพพลายเชน</h4><div>สินค้าคงคลัง</div><div>ใบสั่งซื้อ</div><div>คำสั่งซื้อ</div></div>`
+const frame=(id,title,cls,n,side,extra='')=>`<h2>${title}</h2><div class="dev ${cls}" id="${id}">${hdr}<div class="body">${rail}${left(n)}${side}</div>${extra}</div>`
+document.getElementById('r').innerHTML=
+ frame('f1','1 · แนวนอน — เลือกสินค้า ตะกร้าค้างขวา','land',12,cart(false))+
+ frame('f2','2 · แนวนอน — รับเงินในแผงขวา','land',12,pay)+
+ frame('f3','3 · แนวนอน — ขายเสร็จ','land',12,done)+
+ frame('f4','4 · แนวตั้ง — โครงเดียวกัน','port',12,cart(true))+
+ frame('f5','5 · กด ☰ เปิดเมนูเต็ม','land',12,cart(true),drawer)
+</script></body></html>
