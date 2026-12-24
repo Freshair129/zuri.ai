@@ -340,6 +340,7 @@
           "apps/server/src/app/(pm)/commerce/orders/page.jsx",
           "apps/server/src/modules/commerce/components/PaymentQR.jsx",
           "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
+          "apps/server/src/modules/commerce/components/UnsureSale.jsx",
           "apps/server/src/modules/commerce/components/phone/NewOrder.jsx",
           "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
           "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
@@ -2972,7 +2973,7 @@
           "title": "Atomic POS checkout composes existing Commerce orders, pending payments and Inventory",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 7,
+          "codeCount": 8,
           "testCount": 11
         },
         {
@@ -3055,12 +3056,13 @@
           "title": "Mobile app shell below 768px",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 7,
+          "codeCount": 8,
           "testCount": 45,
           "evidence": [
             "apps/server/src/app/(pm)/commerce/orders/page.jsx",
             "apps/server/src/modules/commerce/components/PaymentQR.jsx",
             "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
+            "apps/server/src/modules/commerce/components/UnsureSale.jsx",
             "apps/server/src/modules/commerce/components/phone/NewOrder.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
@@ -3278,6 +3280,7 @@
             "apps/server/src/app/(pm)/commerce/orders/page.jsx",
             "apps/server/src/modules/commerce/components/PaymentQR.jsx",
             "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
+            "apps/server/src/modules/commerce/components/UnsureSale.jsx",
             "apps/server/src/modules/commerce/components/phone/NewOrder.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
             "apps/server/src/modules/commerce/components/phone/OrderList.jsx",
@@ -22490,7 +22493,7 @@
           "title": "Atomic POS checkout composes existing Commerce orders, pending payments and Inventory",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 12,
+          "codeCount": 13,
           "testCount": 11
         }
       ],
@@ -22503,6 +22506,7 @@
         "apps/server/src/modules/commerce/application/pos-cashier-service.js",
         "apps/server/src/modules/commerce/components/PaymentQR.jsx",
         "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
+        "apps/server/src/modules/commerce/components/UnsureSale.jsx",
         "apps/server/src/modules/commerce/components/phone/PosPhone.jsx",
         "apps/server/src/modules/inventory/application/scm-core-facade.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
@@ -24279,7 +24283,7 @@
           "title": "Mobile app shell below 768px",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 44,
+          "codeCount": 45,
           "testCount": 45
         }
       ],
@@ -24310,6 +24314,7 @@
         "apps/server/src/lib/work-board-view.js",
         "apps/server/src/modules/commerce/components/PaymentQR.jsx",
         "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
+        "apps/server/src/modules/commerce/components/UnsureSale.jsx",
         "apps/server/src/modules/commerce/components/phone/NewOrder.jsx",
         "apps/server/src/modules/commerce/components/phone/OrderDetail.jsx",
         "apps/server/src/modules/commerce/components/phone/OrderList.jsx",

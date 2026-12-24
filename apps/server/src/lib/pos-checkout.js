@@ -5,8 +5,17 @@
 // @spec ADR-065; ADR-125 D7
 // @tested tests/unit/commerce-pos-checkout.test.js
 
-export const lineTotal = (line) => Math.max(0, (Number(line.qty) || 0) * (Number(line.unitPrice) || 0) - (Number(line.discount) || 0))
-export const totalOf = (lines) => lines.reduce((sum, line) => sum + lineTotal(line), 0)
+// Money is added and compared in whole satang: 1.10 + 2.20 is not 3.30 in binary.
+const satang = (value) => Math.round((Number(value) || 0) * 100)
+const grossSatang = (line) => Math.round((Number(line.qty) || 0) * satang(line.unitPrice))
+const lineSatang = (line) => Math.max(0, grossSatang(line) - satang(line.discount))
+const totalSatang = (lines) => lines.reduce((sum, line) => sum + lineSatang(line), 0)
+
+export const lineTotal = (line) => lineSatang(line) / 100
+export const totalOf = (lines) => totalSatang(lines) / 100
+export const discountTooBig = (line) => satang(line.discount) > grossSatang(line)
+/** Cash received minus the total, in satang; negative means short. */
+export const changeSatang = (lines, receivedAmount) => satang(receivedAmount) - totalSatang(lines)
 
 export const validUnitPrice = (value) => {
   const text = String(value ?? '').trim()
@@ -15,10 +24,9 @@ export const validUnitPrice = (value) => {
 }
 
 export function checkoutBlocked({ busy, lines, branchId, warehouseLocationId, paymentMethod, receivedAmount }) {
-  const total = totalOf(lines)
-  return busy || lines.length === 0 || !branchId || !warehouseLocationId || total <= 0
+  return busy || lines.length === 0 || !branchId || !warehouseLocationId || totalSatang(lines) <= 0
     || lines.some((line) => !validUnitPrice(line.unitPrice))
-    || (paymentMethod === 'CASH' && Number(receivedAmount) < total)
+    || (paymentMethod === 'CASH' && changeSatang(lines, receivedAmount) < 0)
 }
 
 /** The body of POST /api/commerce/pos/checkout. */

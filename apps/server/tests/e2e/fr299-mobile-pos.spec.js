@@ -256,6 +256,128 @@ test.describe('FR-299 mobile POS', () => {
     await shot(page, '5-result-qr')
   })
 
+  /** One SKU in the cart at the given price, on the payment step. */
+  async function toPayment(page, fixture, price = '45') {
+    await card(page, fixture.yogurt).getByRole('button').click()
+    await cartButton(page).click()
+    const cart = screen(page, 'ตะกร้า (1 รายการ)')
+    await cart.getByLabel('ราคา/หน่วย 1', { exact: true }).fill(price)
+    await cart.getByRole('button', { name: /^รับเงิน/ }).click()
+    return screen(page, 'รับเงิน')
+  }
+  const UNSURE = 'ยังไม่ทราบว่าการขายถูกบันทึกแล้วหรือไม่'
+  const SAVED = 'การขายถูกบันทึกแล้ว ล้างตะกร้า'
+  const desktopCheckout = (page) => page.getByRole('button', { name: /Checkout · บันทึกการขาย|กำลังบันทึก/ })
+
+  test('takes exact cash for amounts that do not add up in binary', async ({ page }) => {
+    test.setTimeout(120000)
+    const fixture = await prepareFixture()
+    await openPos(page, fixture)
+    await card(page, fixture.yogurt).getByRole('button').click()
+    await card(page, fixture.cheese).getByRole('button').click()
+    await cartButton(page).click()
+    const cart = screen(page, 'ตะกร้า (2 รายการ)')
+    await cart.getByLabel('ราคา/หน่วย 1', { exact: true }).fill('1.10')
+    await cart.getByLabel('ราคา/หน่วย 2', { exact: true }).fill('2.20')
+    await cart.getByRole('button', { name: /^รับเงิน/ }).click()
+    const pay = screen(page, 'รับเงิน')
+    await pay.getByRole('button', { name: 'พอดี', exact: true }).click()
+    await expect(pay).not.toContainText('ยังขาด')
+    await expect(pay.getByTestId('pos-change')).toHaveText('฿0.00')
+    await pay.getByLabel('รับเงินสด', { exact: true }).fill('3.30')
+    await pay.getByRole('button', { name: /^บันทึกการขาย/ }).click()
+    await expect(screen(page, 'บันทึกการขายแล้ว').getByTestId('pos-change')).toHaveText('฿0.00')
+  })
+
+  test('does not let the desktop console resend a sale that got no answer', async ({ page }) => {
+    test.setTimeout(150000)
+    const fixture = await prepareFixture()
+    await openPos(page, fixture)
+    const checkouts = countCheckouts(page)
+    await page.route(CHECKOUT_URL, (route) => route.abort())
+    const pay = await toPayment(page, fixture)
+    await pay.getByRole('button', { name: 'โอน', exact: true }).click()
+    await pay.getByRole('button', { name: /^บันทึกการขาย/ }).click()
+    await expect(pay).toContainText(UNSURE)
+
+    // Rotating a tablet to landscape swaps the tree, not the doubt.
+    await page.setViewportSize({ width: 1024, height: 768 })
+    await expect(page.getByRole('heading', { name: 'POS checkout', exact: true })).toBeVisible()
+    await expect(page.getByText(UNSURE)).toBeVisible()
+    await expect(page.getByRole('link', { name: 'ดูรายการคำสั่งซื้อ' })).toHaveAttribute('target', '_blank')
+    await expect(page.getByRole('button', { name: SAVED, exact: true })).toBeVisible()
+    await expect(desktopCheckout(page)).toBeDisabled()
+    expect(checkouts).toHaveLength(1)
+    await shot(page, 'desktop-unsure')
+    await page.getByRole('button', { name: /^ตรวจแล้วไม่มีการขายนี้/ }).click()
+    await expect(desktopCheckout(page)).toBeEnabled()
+  })
+
+  test('clears the cart when the unanswered sale turns out to be saved', async ({ page }) => {
+    test.setTimeout(150000)
+    const fixture = await prepareFixture()
+    await openPos(page, fixture)
+    const checkouts = countCheckouts(page)
+    // The server saves the sale; only the answer is lost.
+    await page.route(CHECKOUT_URL, async (route) => { await route.fetch(); await route.abort() })
+    const pay = await toPayment(page, fixture)
+    await pay.getByRole('button', { name: 'พอดี', exact: true }).click()
+    await pay.getByRole('button', { name: /^บันทึกการขาย/ }).click()
+    await expect(pay).toContainText(UNSURE)
+    await shot(page, '3-pay-unsure')
+    await pay.getByRole('button', { name: SAVED, exact: true }).click()
+    await expect(pay).toHaveCount(0)
+    await expect(cartButton(page)).toHaveCount(0)
+    await expect(card(page, fixture.yogurt)).toContainText('เหลือ 9')
+    await expect.poll(() => level(page)).toBe(0)
+    expect(checkouts).toHaveLength(1)
+    // Nothing of the old sale is left in the next one.
+    await expect((await toPayment(page, fixture)).getByLabel('รับเงินสด', { exact: true })).toHaveValue('')
+    await expect(page.getByText(UNSURE)).toHaveCount(0)
+  })
+
+  test('holds the cart and the step while a sale is saving, then shows the refusal', async ({ page }) => {
+    test.setTimeout(150000)
+    const fixture = await prepareFixture()
+    await openPos(page, fixture)
+    let release
+    const held = new Promise((resolve) => { release = resolve })
+    await page.route(CHECKOUT_URL, async (route) => {
+      await held
+      await route.fulfill({ status: 422, json: { error: 'WAREHOUSE_LOCATION_NOT_FOUND' } })
+    })
+    const pay = await toPayment(page, fixture)
+    await pay.getByRole('button', { name: 'พอดี', exact: true }).click()
+    await pay.getByRole('button', { name: 'อ้างอิงธนาคาร / หมายเหตุ / ป้าย terminal' }).click()
+    await pay.getByRole('button', { name: /^บันทึกการขาย/ }).click()
+    await expect(pay.getByRole('button', { name: 'กำลังบันทึก…' })).toBeDisabled()
+
+    // Back, however often, neither leaves the step nor the page.
+    for (let press = 0; press < 3; press += 1) {
+      await page.goBack()
+      await expect.poll(() => level(page)).toBe(2)
+    }
+    await pay.getByRole('button', { name: 'ย้อนกลับ', exact: true }).click()
+    await expect(pay).toBeVisible()
+    await expect(page).toHaveURL(/\/commerce\/pos$/)
+
+    // The desktop tree cannot change the cart either.
+    await page.setViewportSize({ width: 1280, height: 812 })
+    const row = page.getByRole('row').filter({ hasText: fixture.cheese.code })
+    await expect(row.getByRole('button', { name: 'เพิ่ม', exact: true })).toBeDisabled()
+    await expect(page.getByLabel('ราคา/หน่วย 1', { exact: true })).toBeDisabled()
+    await expect(page.getByRole('button', { name: 'ลบรายการ 1', exact: true })).toBeDisabled()
+
+    await page.setViewportSize({ width: 375, height: 812 })
+    release()
+    const refusal = pay.getByRole('alert')
+    await expect(refusal).toContainText('บันทึกการขายไม่สำเร็จ')
+    await expect(refusal).not.toContainText('โหลดข้อมูลล่าสุดไม่สำเร็จ')
+    await expect(refusal.getByText('บันทึกการขายไม่สำเร็จ')).toBeInViewport({ ratio: 1 })
+    await page.goBack()
+    await expect(screen(page, 'ตะกร้า (1 รายการ)')).toBeVisible()
+  })
+
   test('leaves the desktop console as it was', async ({ page }) => {
     test.setTimeout(120000)
     const fixture = await prepareFixture()

@@ -4,7 +4,7 @@
 // @spec ADR-125 D7; ADR-126
 // @tested tests/unit/commerce-pos-checkout.test.js
 import { describe, expect, it } from 'vitest'
-import { checkoutBlocked, checkoutPayload, quickCashAmounts, totalOf, validUnitPrice } from '@/lib/pos-checkout'
+import { changeSatang, checkoutBlocked, checkoutPayload, discountTooBig, quickCashAmounts, totalOf, validUnitPrice } from '@/lib/pos-checkout'
 
 const line = { productId: 'p1', description: '', qty: '2', unitPrice: '45', discount: '' }
 const sale = { busy: false, lines: [line], branchId: 'b', warehouseLocationId: 'w', paymentMethod: 'CASH', receivedAmount: '100' }
@@ -28,6 +28,17 @@ describe('POS checkout rules', () => {
     expect(checkoutBlocked({ ...sale, paymentMethod: 'TRANSFER', receivedAmount: '' })).toBe(false)
     expect(validUnitPrice('1.234')).toBe(false)
     expect(totalOf([{ ...line, discount: '5' }])).toBe(85)
+  })
+
+  it('adds money in whole satang, so exact cash is exact', () => {
+    const lines = [{ ...line, qty: '1', unitPrice: '1.10' }, { ...line, qty: '1', unitPrice: '2.20' }]
+    expect(totalOf(lines)).toBe(3.3)
+    expect(checkoutBlocked({ ...sale, lines, receivedAmount: '3.30' })).toBe(false)
+    expect(checkoutBlocked({ ...sale, lines, receivedAmount: '3.29' })).toBe(true)
+    expect(changeSatang(lines, '3.30')).toBe(0)
+    expect(changeSatang(lines, '5')).toBe(170)
+    expect(discountTooBig({ ...line, qty: '3', unitPrice: '0.70', discount: '2.10' })).toBe(false)
+    expect(discountTooBig({ ...line, qty: '3', unitPrice: '0.70', discount: '2.11' })).toBe(true)
   })
 
   it('sends typed prices, and the order total for a non-cash method', () => {

@@ -19,8 +19,9 @@ import { Feedback, LoadFailure } from '@/components/phone/PhoneNotices'
 import { COMMERCE_TABS } from '@/lib/module-tabs'
 import { PAYMENT_METHODS } from '@/lib/validation/enums'
 import { METHOD_LABEL, baht } from '@/lib/commerce-orders-view'
-import { checkoutBlocked, lineTotal, quickCashAmounts, totalOf, validUnitPrice } from '@/lib/pos-checkout'
+import { changeSatang, checkoutBlocked, discountTooBig, lineTotal, quickCashAmounts, totalOf, validUnitPrice } from '@/lib/pos-checkout'
 import PaymentQR from '../PaymentQR'
+import UnsureSale from '../UnsureSale'
 
 const PATH = '/commerce/pos'
 // Cash is the counter's usual method; the rest follow the registry.
@@ -33,7 +34,7 @@ const primary = 'btn btn-primary flex h-[48px] w-full items-center justify-cente
 const badge = 'inline-flex shrink-0 items-center rounded-md px-2 py-0.5 text-[12px] font-bold'
 
 const validQty = (value) => Number.isInteger(Number(value)) && Number(value) >= 1
-const lineReady = (line) => validUnitPrice(line.unitPrice) && validQty(line.qty) && (Number(line.discount) || 0) <= Number(line.qty) * Number(line.unitPrice)
+const lineReady = (line) => validUnitPrice(line.unitPrice) && validQty(line.qty) && !discountTooBig(line)
 
 function Fold({ label, open, onToggle, children, name }) {
   return (
@@ -56,7 +57,7 @@ function CartLine({ line, number, item, onChange, onRemove }) {
   const priced = validUnitPrice(line.unitPrice)
   const qtySaid = validQty(line.qty) ? '' : 'จำนวนต้องเป็นเลขเต็มตั้งแต่ 1 ขึ้นไป'
   const priceSaid = priced ? '' : line.unitPrice === '' ? 'กรอกราคาก่อนรับเงิน' : 'ราคาต้องไม่ติดลบ และมีทศนิยมไม่เกิน 2 ตำแหน่ง'
-  const discountSaid = priced && !qtySaid && (Number(line.discount) || 0) > qty * Number(line.unitPrice) ? 'ส่วนลดมากกว่ายอดของรายการ' : ''
+  const discountSaid = priced && !qtySaid && discountTooBig(line) ? 'ส่วนลดมากกว่ายอดของรายการ' : ''
   const set = (name) => (event) => onChange(name, event.target.value)
   const step = 'grid h-[48px] w-[44px] shrink-0 place-items-center'
   return (
@@ -115,7 +116,7 @@ export default function PosPhone({ business, catalogue, loadError, onReload, ste
   const {
     branchId, setBranchId, warehouseLocationId, setWarehouseLocationId, terminalLabel, setTerminalLabel,
     lines, setLine, removeLine, addProduct, paymentMethod, setPaymentMethod, receivedAmount, setReceivedAmount,
-    bankReference, setBankReference, note, setNote, busy, error, unsure, onSureNotSaved, checkout,
+    bankReference, setBankReference, note, setNote, busy, error, unsure, onSaleSaved, onSureNotSaved, checkout,
   } = sale
   const [query, setQuery] = useState('')
   const [extra, setExtra] = useState(false)
@@ -129,8 +130,11 @@ export default function PosPhone({ business, catalogue, loadError, onReload, ste
   const location = catalogue?.warehouseLocations?.find((row) => row.id === warehouseLocationId)
   const cartReady = lines.length > 0 && lines.every(lineReady) && total > 0
   const cash = paymentMethod === 'CASH'
-  const short = total - (Number(receivedAmount) || 0)
-  const notices = <Feedback error={error} errorTitle="บันทึกการขายไม่สำเร็จ" onReload={onReload} />
+  const change = changeSatang(lines, receivedAmount)
+  const short = change < 0 && receivedAmount !== ''
+  // A refusal keeps its own title, apart from a failed load.
+  const refusal = unsure ? null : <Feedback error={error} errorTitle="บันทึกการขายไม่สำเร็จ" onReload={onReload} />
+  const loadFailure = <Feedback error={catalogue ? loadError?.message : ''} errorTitle="โหลดข้อมูลล่าสุดไม่สำเร็จ" onReload={onReload} />
 
   if (result) return <Result result={result} onNext={onNext} />
 
@@ -147,7 +151,7 @@ export default function PosPhone({ business, catalogue, loadError, onReload, ste
         : <p className="text-[14px] text-muted">กำลังโหลด…</p>)}
       {business && catalogue && (
         <div className="grid gap-2.5">
-          {step === 'products' && <Feedback error={error} errorTitle="โหลดข้อมูลล่าสุดไม่สำเร็จ" onReload={onReload} />}
+          {step === 'products' && <>{refusal}{loadFailure}</>}
           <button type="button" onClick={() => setContextOpen(true)} className="flex min-h-[44px] w-full items-center gap-2 rounded-full border border-[var(--border)] bg-white px-4 text-left text-[13px]">
             <span className="min-w-0 flex-1 truncate">{branch?.name || 'ยังไม่ได้เลือกสาขา'} · {location?.name || 'ยังไม่ได้เลือกคลัง'}</span>
             <span className="shrink-0 font-bold">เปลี่ยน</span><ChevronDown size={14} aria-hidden />
@@ -164,7 +168,7 @@ export default function PosPhone({ business, catalogue, loadError, onReload, ste
               const inCart = lines.find((line) => line.productId === item.productId)
               return (
                 <li key={item.productId} data-testid="pos-product">
-                  <button type="button" disabled={out} onClick={() => addProduct(item)} className={`${card} flex min-h-[64px] w-full items-center gap-2 text-left`}>
+                  <button type="button" disabled={out || busy} onClick={() => addProduct(item)} className={`${card} flex min-h-[64px] w-full items-center gap-2 text-left`}>
                     <span className="min-w-0 flex-1">
                       <span className={`block break-words text-[14px] font-bold ${out ? 'text-muted' : ''}`}>{item.name || item.code}</span>
                       <span className="block break-all text-[12px] text-muted">{item.code}{item.stockPolicy === 'TRACKED' && !out ? ` · เหลือ ${item.onHand}` : ''}</span>
@@ -181,7 +185,7 @@ export default function PosPhone({ business, catalogue, loadError, onReload, ste
       )}
       {step === 'products' && lines.length > 0 && (
         <div className="fixed inset-x-3.5 bottom-[calc(72px+env(safe-area-inset-bottom))] z-30">
-          <button type="button" className={`${primary} shadow-lg`} onClick={() => onStep('cart')}><ShoppingCart size={18} aria-hidden />ตะกร้า {pieces} ชิ้น{total > 0 ? ` · ฿${baht(total)}` : ''}<ArrowRight size={16} aria-hidden /></button>
+          <button type="button" className={`${primary} shadow-lg`} disabled={busy} onClick={() => onStep('cart')}><ShoppingCart size={18} aria-hidden />{busy ? 'กำลังบันทึก…' : <>ตะกร้า {pieces} ชิ้น{total > 0 ? ` · ฿${baht(total)}` : ''}<ArrowRight size={16} aria-hidden /></>}</button>
         </div>
       )}
       {contextOpen && (
@@ -208,15 +212,18 @@ export default function PosPhone({ business, catalogue, loadError, onReload, ste
           key="cart"
           title={`ตะกร้า (${lines.length} รายการ)`}
           onClose={() => onStep('products')}
-          bar={<button type="button" className={primary} disabled={!cartReady} onClick={() => onStep('pay')}>
+          bar={<button type="button" className={primary} disabled={busy || !cartReady} onClick={() => onStep('pay')}>
             {cartReady ? <>รับเงิน · ฿{baht(total)}<ArrowRight size={16} aria-hidden /></> : lines.every(lineReady) ? 'ยอดรวมต้องมากกว่าศูนย์' : 'กรอกราคาให้ครบ'}
           </button>}
         >
-          <ul className="grid gap-2.5">
-            {lines.map((line, index) => (
-              <CartLine key={line.productId || index} line={line} number={index + 1} item={itemOf(line)} onChange={(name, value) => setLine(index, name, value)} onRemove={() => removeLine(index)} />
-            ))}
-          </ul>
+          {refusal}
+          <fieldset disabled={busy} className="min-w-0">
+            <ul className="grid gap-2.5">
+              {lines.map((line, index) => (
+                <CartLine key={line.productId || index} line={line} number={index + 1} item={itemOf(line)} onChange={(name, value) => setLine(index, name, value)} onRemove={() => removeLine(index)} />
+              ))}
+            </ul>
+          </fieldset>
         </PhoneScreen>
       )}
       {step === 'pay' && (
@@ -225,22 +232,16 @@ export default function PosPhone({ business, catalogue, loadError, onReload, ste
           title="รับเงิน"
           onClose={() => onStep('cart')}
           bar={<div className="grid w-full gap-1.5">
-            {unsure && (
-              <div role="alert" className="text-[12px]">
-                <p className="font-semibold text-[var(--status-danger)]">ยังไม่ทราบว่าการขายถูกบันทึกแล้วหรือไม่ ดูรายการคำสั่งซื้อ (เปิด “รวมออเดอร์ที่ปิดแล้ว”) ก่อน ตะกร้ายังอยู่</p>
-                <div className="mt-1.5 grid gap-1.5">
-                  <a href="/commerce/orders" target="_blank" rel="noopener" className="btn flex h-[44px] items-center justify-center">ดูรายการคำสั่งซื้อ</a>
-                  <button type="button" className="btn h-[44px] w-full" onClick={onSureNotSaved}>ตรวจแล้วไม่มีการขายนี้ ให้บันทึกอีกครั้ง</button>
-                </div>
-              </div>
-            )}
+            {unsure && <UnsureSale onSaved={onSaleSaved} onNotSaved={onSureNotSaved} />}
+            {/* In the bar, next to the button: the cashier cannot miss a refusal. */}
+            {refusal}
             {(!branchId || !warehouseLocationId) && <p className="text-[12px] text-[var(--status-danger)]">กลับไปเลือกสาขาและคลังก่อน</p>}
             <button type="button" className={primary} disabled={unsure || checkoutBlocked({ busy, lines, branchId, warehouseLocationId, paymentMethod, receivedAmount }) || !lines.every(lineReady)} onClick={checkout}>
               {busy ? 'กำลังบันทึก…' : `บันทึกการขาย · ฿${baht(total)}`}
             </button>
           </div>}
         >
-          {!unsure && notices}
+          {loadFailure}
           <fieldset disabled={busy} className="grid min-w-0 gap-3">
             <div className="text-center">
               <p className="text-[13px] text-muted">ยอดรวม</p>
@@ -253,12 +254,12 @@ export default function PosPhone({ business, catalogue, loadError, onReload, ste
               <>
                 <Field label="รับเงินสด" type="number" inputMode="decimal" min="0" step="0.01" value={receivedAmount} onChange={(e) => setReceivedAmount(e.target.value)} />
                 <div className="flex flex-wrap gap-1.5">
-                  <button type="button" className={chip(false)} onClick={() => setReceivedAmount(String(Math.round(total * 100) / 100))}>พอดี</button>
+                  <button type="button" className={chip(false)} onClick={() => setReceivedAmount(String(total))}>พอดี</button>
                   {quickCashAmounts(total).map((amount) => <button key={amount} type="button" className={chip(false)} onClick={() => setReceivedAmount(String(amount))}>฿{amount.toLocaleString('th-TH')}</button>)}
                 </div>
                 <div className={`${card} flex items-center justify-between gap-2`}>
-                  <span className="font-bold">{short > 0 && receivedAmount !== '' ? 'ยังขาด' : 'เงินทอน'}</span>
-                  <span data-testid="pos-change" className={`text-[24px] font-extrabold tabular-nums ${short > 0 && receivedAmount !== '' ? 'text-[var(--status-danger)]' : ''}`}>{receivedAmount === '' ? '—' : `฿${baht(Math.abs(short))}`}</span>
+                  <span className="font-bold">{short ? 'ยังขาด' : 'เงินทอน'}</span>
+                  <span data-testid="pos-change" className={`text-[24px] font-extrabold tabular-nums ${short ? 'text-[var(--status-danger)]' : ''}`}>{receivedAmount === '' ? '—' : `฿${baht(Math.abs(change) / 100)}`}</span>
                 </div>
               </>
             ) : (
