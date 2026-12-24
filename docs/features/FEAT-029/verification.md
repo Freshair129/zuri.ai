@@ -72,6 +72,7 @@ status: generated
 - [apps/server/src/modules/identity/rbac-service.js](../../../apps/server/src/modules/identity/rbac-service.js) — `implements` (`annotation`)
 - [apps/server/src/modules/identity/rbac.js](../../../apps/server/src/modules/identity/rbac.js) — `implements` (`annotation`)
 - [apps/server/src/modules/procurement/application/goods-receipt-service.js](../../../apps/server/src/modules/procurement/application/goods-receipt-service.js) — `implements` (`annotation`)
+- [apps/server/src/modules/procurement/components/phone/ReceiveForm.jsx](../../../apps/server/src/modules/procurement/components/phone/ReceiveForm.jsx) — `implements` (`annotation`)
 - [apps/server/src/modules/procurement/domain/procurement.js](../../../apps/server/src/modules/procurement/domain/procurement.js) — `implements` (`annotation`)
 
 ### Test paths — graph bindings
@@ -81,6 +82,7 @@ status: generated
 - [apps/server/tests/e2e/fr166-commerce-orders.spec.js](../../../apps/server/tests/e2e/fr166-commerce-orders.spec.js) — `verifies` (`test-reference`)
 - [apps/server/tests/e2e/fr299-mobile-new-order.spec.js](../../../apps/server/tests/e2e/fr299-mobile-new-order.spec.js) — `verifies` (`transitive`)
 - [apps/server/tests/e2e/fr299-mobile-orders.spec.js](../../../apps/server/tests/e2e/fr299-mobile-orders.spec.js) — `verifies` (`test-reference`)
+- [apps/server/tests/e2e/fr299-mobile-procurement.spec.js](../../../apps/server/tests/e2e/fr299-mobile-procurement.spec.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr163-payment.test.js](../../../apps/server/tests/integration/fr163-payment.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr165-goods-receipt.test.js](../../../apps/server/tests/integration/fr165-goods-receipt.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr196-segregation-of-duties.test.js](../../../apps/server/tests/integration/fr196-segregation-of-duties.test.js) — `verifies` (`test-reference`)

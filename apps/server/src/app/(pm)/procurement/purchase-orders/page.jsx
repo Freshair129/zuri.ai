@@ -1,12 +1,18 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { Card, DataTable, Kpi, ModuleTabs, PageHeader, SectionTitle } from '@/components/ui'
 import { PROCUREMENT_TABS } from '@/lib/module-tabs'
 import { selfVerificationRefusalMessage } from '@/lib/self-verification-ui'
 import { useScope } from '@/context/ScopeContext'
 import { PURCHASE_ORDER_ACTIONS } from '@/lib/validation/enums'
+import OrdersPhone from '@/modules/procurement/components/phone/OrdersPhone'
+import { UnsureOrder, UnsureReceipt } from '@/modules/procurement/components/UnsureWrite'
+import { useIsPhone } from '@/lib/use-is-phone'
+import { useBackLayers } from '@/lib/use-back-layers'
+import { orderWriteKey, receiptWriteKey, unsureWrites, useUnsureWrite } from '@/lib/unsure-write'
+import { LOT_EXPIRY_CONFLICT_MESSAGE, PO_STATUS_LABEL as STATUS_LABEL, RECEIPT_STATE_LABEL, baht } from '@/lib/procurement-view'
 
 // @req FR-164 — the purchase-orders console: create an order against a
 //   supplier (lines that may name an inventory SKU at the agreed cost), send
@@ -16,20 +22,28 @@ import { PURCHASE_ORDER_ACTIONS } from '@/lib/validation/enums'
 //   lot code and expiry for a LOT-tracked SKU, serials for a SERIAL-tracked
 //   one), and see the order's receipt state and the Warehouse's on-hand follow.
 // @req FR-196 — self-receipt stays refused unless this receipt explicitly opts in.
-// @spec ADR-066; SEC-001 — every request names the selected Business as a
+// @req FR-299 — below 768px the same state and writes present as cards and
+//   full-screen views (components/phone/OrdersPhone.jsx). An order or receipt
+//   with no answer is held back until the user says they checked.
+// @spec ADR-066; ADR-125 D7; SEC-001 — every request names the selected Business as a
 //   selector the server validates against the trusted viewer.
-// @tested tests/e2e/fr164-procurement.spec.js, tests/unit/procurement-routes.test.js
+// @tested tests/e2e/fr164-procurement.spec.js, tests/unit/procurement-routes.test.js,
+//   tests/e2e/fr299-mobile-procurement.spec.js
 
 async function api(url, method = 'GET', body) {
   const response = await fetch(url, { method, ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) })
-  const result = await response.json()
-  if (!response.ok) throw new Error(selfVerificationRefusalMessage(result.error) || result.issues?.join(' · ') || result.error || 'Request failed')
+  // An answer that cannot be read is no answer: the write may have happened.
+  const result = await response.json().catch(() => null)
+  if (!response.ok) {
+    const said = result?.error === 'PRODUCT_LOT_EXPIRY_CONFLICT' ? LOT_EXPIRY_CONFLICT_MESSAGE
+      : selfVerificationRefusalMessage(result?.error) || result?.issues?.join(' · ') || result?.error || 'Request failed'
+    throw Object.assign(new Error(said), { status: response.status })
+  }
+  if (result === null) throw new Error('Request failed')
   return result
 }
 
 const fieldClass = 'w-full rounded-lg border border-[var(--border)] bg-white p-2 text-sm'
-const STATUS_LABEL = { DRAFT: 'ร่าง', SENT: 'ส่งผู้ขายแล้ว', RECEIVED: 'รับของครบแล้ว', SHORT_CLOSED: 'ปิดแล้ว', CANCELLED: 'ยกเลิก' }
-const RECEIPT_STATE_LABEL = { NONE: 'ยังไม่รับ', PARTIAL: 'รับบางส่วน', COMPLETE: 'รับครบ' }
 // Row buttons, derived from the action registry: which actions an order offers depends on its status and whether anything was received.
 const isOpen = (o) => o.status === 'DRAFT' || o.status === 'SENT'
 const ORDER_ACTION_UI = {
@@ -37,7 +51,6 @@ const ORDER_ACTION_UI = {
   CLOSE: { label: 'ปิดใบสั่งซื้อ', when: (o) => o.status === 'SENT' },
   CANCEL: { label: 'ยกเลิก', when: (o) => isOpen(o) && o.receiptCount === 0 },
 }
-const baht = (n) => new Intl.NumberFormat('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n ?? 0)
 const FILTERS = [['open', 'ที่เปิดอยู่', ''], ['all', 'ทั้งหมด', '&includeClosed=true']]
 const splitSerials = (text) => (text || '').split(/[\s,]+/).map((s) => s.trim()).filter(Boolean)
 
@@ -66,10 +79,24 @@ export default function PurchaseOrdersPage() {
   const [lines, setLines] = useState([emptyLine()])
   const [receipt, setReceipt] = useState({ supplierReference: '', lines: {} })
   const [receiptSelfAttestation, setReceiptSelfAttestation] = useState(null)
+  const [loadError, setLoadError] = useState(null)
+  // Phone presentation only: the open screens and the chip filter.
+  const isPhone = useIsPhone()
+  const [creating, setCreating] = useState(false)
+  const [receiving, setReceiving] = useState(false)
+  const [stage, setStage] = useState('')
+  const [, setHeldBack] = useState(0)
+  // A second tap can land before the button repaints as disabled.
+  const sending = useRef(false)
+  const orderKey = businessId ? orderWriteKey(businessId) : ''
+  const orderUnsure = useUnsureWrite(orderKey)
+  const receiptKey = businessId && openId ? receiptWriteKey(businessId, openId) : ''
+  const receiptUnsure = useUnsureWrite(receiptKey)
   const bindForm = (name) => ({ name, value: form[name] ?? '', onChange: (e) => setForm((f) => ({ ...f, [name]: e.target.value })) })
 
   const refresh = useCallback(async () => {
     if (!businessId) { setData(null); return }
+    setLoadError(null)
     const q = `businessId=${encodeURIComponent(businessId)}`
     const extra = FILTERS.find(([key]) => key === filter)?.[2] ?? ''
     const [orders, vendors, skus] = await Promise.all([
@@ -81,25 +108,40 @@ export default function PurchaseOrdersPage() {
     setForm((f) => (f.supplierId || !vendors?.length ? f : { ...f, supplierId: vendors[0].id }))
   }, [businessId, filter])
 
-  useEffect(() => { refresh().catch((err) => setError(err.message)) }, [refresh])
+  const loadFailed = useCallback((err) => { setError(err.message); setLoadError(err) }, [])
+  useEffect(() => { refresh().catch(loadFailed) }, [refresh, loadFailed])
 
   useEffect(() => {
     setOpenId(null)
     setReceipt({ supplierReference: '', lines: {} })
     setReceiptSelfAttestation(null)
+    setCreating(false); setReceiving(false); setStage('')
   }, [businessId])
 
+  // On a phone an order that left the list (the last box arrived) is closed for
+  // good: its detail must not pop open when another filter lists it again.
+  useEffect(() => {
+    if (!isPhone || !openId || !data || data.orders.some((o) => o.id === openId)) return
+    setOpenId(null); setReceiving(false)
+  }, [isPhone, openId, data])
+
   async function run(fn) {
-    if (!businessId || busy) return
-    setBusy(true); setError(''); setMessage('')
-    try { setMessage(await fn()); await refresh() }
-    catch (err) { setError(err.message) }
-    finally { setBusy(false) }
+    if (!businessId || busy || sending.current) return
+    sending.current = true
+    setBusy(true); setError(''); setMessage(''); setLoadError(null)
+    try {
+      setMessage(await fn())
+      sending.current = false
+      await refresh().catch(loadFailed)
+    } catch (err) { if (!err.unsure) setError(err.message) }
+    finally { sending.current = false; setBusy(false) }
   }
 
   const setLine = (i, name, value) => setLines((ls) => ls.map((l, idx) => (idx === i ? { ...l, [name]: value } : l)))
   const setReceiptLine = (lineId, name, value) => setReceipt((r) => ({ ...r, lines: { ...r.lines, [lineId]: { ...(r.lines[lineId] || {}), [name]: value } } }))
   const selectOrder = (orderId) => {
+    // Switching order would throw away what a saving receipt was typed from.
+    if (sending.current) return
     const nextId = openId === orderId ? null : orderId
     setOpenId(nextId)
     setReceipt({ supplierReference: '', lines: {} })
@@ -107,15 +149,15 @@ export default function PurchaseOrdersPage() {
   }
 
   const create = () => run(async () => {
-    const order = await api('/api/procurement/purchase-orders', 'POST', {
+    const order = await unsureWrites.send(orderKey, () => api('/api/procurement/purchase-orders', 'POST', {
       businessId, supplierId: form.supplierId,
       ...(form.expectedAt ? { expectedAt: form.expectedAt } : {}), ...(form.notes ? { notes: form.notes } : {}),
       lines: lines.filter((l) => l.productId || l.description).map((l) => ({
         ...(l.productId ? { productId: l.productId } : {}), ...(l.description ? { description: l.description } : {}),
         qty: Number(l.qty || 1), unitCost: Number(l.unitCost || 0),
       })),
-    })
-    setLines([emptyLine()]); setForm((f) => ({ ...f, expectedAt: '', notes: '' }))
+    }))
+    setLines([emptyLine()]); setForm((f) => ({ ...f, expectedAt: '', notes: '' })); setCreating(false)
     return `สร้างใบสั่งซื้อ ${order.code} ยอดรวม ${baht(order.total)} บาท`
   })
 
@@ -129,7 +171,7 @@ export default function PurchaseOrdersPage() {
     const selfVerifyAttested = receiptSelfAttestation?.businessId === businessId
       && receiptSelfAttestation?.orderId === order.id
       && receiptSelfAttestation?.checked === true
-    const result = await api(`/api/procurement/purchase-orders/${order.id}/receipts`, 'POST', {
+    const result = await unsureWrites.send(receiptWriteKey(businessId, order.id), () => api(`/api/procurement/purchase-orders/${order.id}/receipts`, 'POST', {
       ...(selfVerifyAttested ? { selfVerifyAttested: true } : {}),
       ...(receipt.supplierReference ? { supplierReference: receipt.supplierReference } : {}),
       lines: entries.map(([purchaseOrderLineId, v]) => ({
@@ -137,11 +179,21 @@ export default function PurchaseOrdersPage() {
         ...(v.lotCode ? { lotCode: v.lotCode } : {}), ...(v.expiresAt ? { expiresAt: v.expiresAt } : {}),
         ...(splitSerials(v.serialNos).length ? { serialNos: splitSerials(v.serialNos) } : {}),
       })),
-    })
+    }))
     setReceipt({ supplierReference: '', lines: {} })
-    setReceiptSelfAttestation(null)
+    setReceiptSelfAttestation(null); setReceiving(false)
     return `บันทึกรับของ ${result.receipt.code} · ${result.order.code} ${RECEIPT_STATE_LABEL[result.order.receiptState]}`
   })
+
+  const reload = () => { if (sending.current) return; setError(''); setLoadError(null); refresh().catch(loadFailed) }
+  const clearReceipt = () => { setReceipt({ supplierReference: '', lines: {} }); setReceiptSelfAttestation(null) }
+  const orderSaved = () => {
+    unsureWrites.clear(orderKey)
+    setLines([emptyLine()]); setForm((f) => ({ ...f, expectedAt: '', notes: '' })); setCreating(false); reload()
+  }
+  const orderNotSaved = () => { setError(''); unsureWrites.clear(orderKey) }
+  const receiptSaved = () => { unsureWrites.clear(receiptKey); clearReceipt(); setReceiving(false); reload() }
+  const receiptNotSaved = () => { setError(''); unsureWrites.clear(receiptKey) }
 
   const columns = [
     { key: 'code', label: 'รหัส', render: (o) => <button type="button" className="font-mono text-xs underline" onClick={() => selectOrder(o.id)}>{o.code}</button> },
@@ -165,6 +217,48 @@ export default function PurchaseOrdersPage() {
     && receiptSelfAttestation?.orderId === open.id
     && receiptSelfAttestation?.checked)
 
+  // Back closes one screen; it waits while a write is saving.
+  const close = (fn) => () => { if (sending.current) { setHeldBack((n) => n + 1); return } setError(''); fn() }
+  const closeCreate = close(() => setCreating(false))
+  const closeOrder = close(() => { setOpenId(null); setReceiving(false); clearReceipt() })
+  const closeReceive = close(() => setReceiving(false))
+  useBackLayers(!isPhone ? [] : creating ? [closeCreate] : !open ? [] : [
+    closeOrder,
+    ...(receiving && receivable ? [closeReceive] : []),
+  ])
+
+  if (isPhone) {
+    return <OrdersPhone
+      business={business} data={data} loadError={loadError} onReload={reload}
+      filter={filter} setFilter={setFilter} stage={stage} setStage={setStage}
+      busy={busy} error={loadError ? '' : error} message={message}
+      open={open}
+      onOpen={(id) => { setError(''); setMessage(''); if (openId !== id) selectOrder(id) }}
+      onCloseOrder={closeOrder}
+      actions={(o) => PURCHASE_ORDER_ACTIONS.filter((a) => ORDER_ACTION_UI[a]?.when(o)).map((action) => ({ action, ...ORDER_ACTION_UI[action] }))}
+      onAct={act}
+      creating={creating}
+      setCreating={(next) => (next ? (setError(''), setMessage(''), setCreating(true)) : closeCreate())}
+      create={{
+        suppliers, products, form, bindForm, lines, setLine,
+        addLine: () => setLines((ls) => [...ls, emptyLine()]),
+        removeLine: (i) => setLines((ls) => ls.filter((_, idx) => idx !== i)),
+        unsure: orderUnsure, onSaved: orderSaved, onNotSaved: orderNotSaved, onCreate: create,
+      }}
+      receiving={receiving}
+      setReceiving={(next) => (next ? (setError(''), setMessage(''), setReceiving(true)) : closeReceive())}
+      receive={{
+        lines: open ? open.lines.filter((l) => l.outstandingQty > 0 && l.product?.stockPolicy !== 'SERVICE') : [],
+        values: receipt.lines, onChange: setReceiptLine,
+        reference: receipt.supplierReference, onReference: (value) => setReceipt((r) => ({ ...r, supplierReference: value })),
+        attested: receiptAttestationChecked,
+        onAttest: (checked) => setReceiptSelfAttestation({ businessId, orderId: open.id, checked }),
+        unsure: receiptUnsure, onSaved: receiptSaved, onNotSaved: receiptNotSaved,
+        onSubmit: (event) => { event.preventDefault(); post(open) },
+      }}
+    />
+  }
+
   return <div>
     <ModuleTabs tabs={PROCUREMENT_TABS} />
     <PageHeader
@@ -177,6 +271,7 @@ export default function PurchaseOrdersPage() {
     {!business && <Card><p className="text-sm text-muted">เลือก Business ก่อนเพื่อดูใบสั่งซื้อ</p></Card>}
     {error && <p role="alert" className="mb-3 text-sm text-red-700">{error}</p>}
     {message && <p role="status" className="mb-3 text-sm" style={{ color: 'var(--success)' }}>{message}</p>}
+    {orderUnsure && <Card className="mb-4"><UnsureOrder onSaved={orderSaved} onNotSaved={orderNotSaved} /></Card>}
 
     {data && <div className="mb-4 grid gap-3 md:grid-cols-4">
       <Kpi label="ใบสั่งซื้อที่เปิดอยู่" value={data.summary.open} />
@@ -220,9 +315,10 @@ export default function PurchaseOrdersPage() {
           {l.product?.trackingMode === 'LOT' && <Input label={`หมดอายุ ${i + 1}`} type="date" value={receipt.lines[l.id]?.expiresAt ?? ''} onChange={(e) => setReceiptLine(l.id, 'expiresAt', e.target.value)} />}
           {l.product?.trackingMode === 'SERIAL' && <label className="grid gap-1 text-xs font-semibold md:col-span-2">Serial {i + 1}<textarea className={fieldClass} rows={2} aria-label={`Serial ${i + 1}`} value={receipt.lines[l.id]?.serialNos ?? ''} onChange={(e) => setReceiptLine(l.id, 'serialNos', e.target.value)} /></label>}
         </div>)}
+        {receiptUnsure && <UnsureReceipt code={open.code} onSaved={receiptSaved} onNotSaved={receiptNotSaved} />}
         <div className="grid gap-3 md:grid-cols-3">
           <Input label="เลขที่ใบส่งของ" placeholder="เลขที่ใบส่งของ / ใบกำกับของผู้ขาย" value={receipt.supplierReference} onChange={(e) => setReceipt((r) => ({ ...r, supplierReference: e.target.value }))} />
-          <div className="flex items-end"><button type="button" className="btn btn-primary" onClick={() => post(open)} disabled={busy || !anyQty}>บันทึกรับของ</button></div>
+          <div className="flex items-end"><button type="button" className="btn btn-primary" onClick={() => post(open)} disabled={busy || receiptUnsure || !anyQty}>บันทึกรับของ</button></div>
         </div>
         <label className="flex items-start gap-2 text-xs font-normal">
           <input
@@ -250,7 +346,7 @@ export default function PurchaseOrdersPage() {
         </div>)}
         <div className="md:col-span-3"><button type="button" className="btn" onClick={() => setLines((ls) => [...ls, emptyLine()])}>+ เพิ่มรายการ</button></div>
       </fieldset>
-      <div className="mt-3"><button type="button" className="btn btn-primary" onClick={create} disabled={busy || !form.supplierId || !lines.some((l) => (l.productId || l.description) && l.unitCost !== '')}>สร้างใบสั่งซื้อ</button></div>
+      <div className="mt-3"><button type="button" className="btn btn-primary" onClick={create} disabled={busy || orderUnsure || !form.supplierId || !lines.some((l) => (l.productId || l.description) && l.unitCost !== '')}>สร้างใบสั่งซื้อ</button></div>
     </Card>}
   </div>
 }

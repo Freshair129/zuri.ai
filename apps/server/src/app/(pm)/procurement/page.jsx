@@ -1,27 +1,37 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ClipboardList, FileSpreadsheet, RefreshCw } from 'lucide-react'
 import { Card, DataTable, Kpi, ModuleTabs, PageHeader, SectionTitle } from '@/components/ui'
 import { PROCUREMENT_TABS } from '@/lib/module-tabs'
 import { useScope } from '@/context/ScopeContext'
 import { SUPPLIER_ACTIONS } from '@/lib/validation/enums'
+import SuppliersPhone from '@/modules/procurement/components/phone/SuppliersPhone'
+import { UnsureSupplier } from '@/modules/procurement/components/UnsureWrite'
+import { useIsPhone } from '@/lib/use-is-phone'
+import { useBackLayers } from '@/lib/use-back-layers'
+import { supplierWriteKey, unsureWrites, useUnsureWrite } from '@/lib/unsure-write'
 
 // @req FR-164 — the Procurement dashboard: what is on order (open purchase
 //   orders, awaiting delivery, partially received, the outstanding value —
 //   every number computed by the server on this load from the lines and the
 //   receipt lines) and the Business's suppliers: list, create, archive.
+// @req FR-299 — below 768px the same state and writes present as cards
+//   (components/phone/SuppliersPhone.jsx); a create with no answer is held back.
 // @req FR-154 — links the Inventory Product catalogue into supplier cost-sheet intake.
 // @req FR-165 — the entry to the purchase-orders console where receipts are posted.
-// @spec ADR-066; SEC-001 — every request names the selected Business as a
+// @spec ADR-066; ADR-125 D7; SEC-001 — every request names the selected Business as a
 //   selector the server validates against the trusted viewer.
-// @tested tests/e2e/fr164-procurement.spec.js, tests/unit/procurement-routes.test.js
+// @tested tests/e2e/fr164-procurement.spec.js, tests/unit/procurement-routes.test.js,
+//   tests/e2e/fr299-mobile-procurement.spec.js
 
 async function api(url, method = 'GET', body) {
   const response = await fetch(url, { method, ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) })
-  const result = await response.json()
-  if (!response.ok) throw new Error(result.issues?.join(' · ') || result.error || 'Request failed')
+  // An answer that cannot be read is no answer: the write may have happened.
+  const result = await response.json().catch(() => null)
+  if (!response.ok) throw Object.assign(new Error(result?.issues?.join(' · ') || result?.error || 'Request failed'), { status: response.status })
+  if (result === null) throw new Error('Request failed')
   return result
 }
 
@@ -49,32 +59,59 @@ export default function ProcurementDashboardPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
+  const [loadError, setLoadError] = useState(null)
+  // Phone presentation only: the open screens and the newest receipts.
+  const isPhone = useIsPhone()
+  const [creating, setCreating] = useState(false)
+  const [selected, setSelected] = useState(null)
+  const [recent, setRecent] = useState([])
+  const [, setHeldBack] = useState(0)
+  // A second tap can land before the button repaints as disabled.
+  const sending = useRef(false)
+  const writeKey = businessId ? supplierWriteKey(businessId) : ''
+  const unsure = useUnsureWrite(writeKey)
   const bind = (name) => ({ name, value: form[name] ?? '', onChange: (e) => setForm((f) => ({ ...f, [name]: e.target.value })) })
 
   const refresh = useCallback(async () => {
     if (!businessId) { setOrders(null); setSuppliers([]); return }
+    setLoadError(null)
     const q = `businessId=${encodeURIComponent(businessId)}`
     const [list, rows] = await Promise.all([api(`/api/procurement/purchase-orders?${q}`), api(`/api/procurement/suppliers?${q}&includeArchived=true`)])
     setOrders(list); setSuppliers(rows)
   }, [businessId])
 
-  useEffect(() => { refresh().catch((err) => setError(err.message)) }, [refresh])
+  const loadFailed = useCallback((err) => { setError(err.message); setLoadError(err) }, [])
+  useEffect(() => { refresh().catch(loadFailed) }, [refresh, loadFailed])
+  useEffect(() => { setCreating(false); setSelected(null); setRecent([]) }, [businessId])
+  // Recent receipts are extra: without them the page still works.
+  useEffect(() => {
+    if (!isPhone || !businessId) return undefined
+    let current = true
+    api(`/api/procurement/receipts?businessId=${encodeURIComponent(businessId)}&limit=3`)
+      .then((data) => { if (current) setRecent(data.receipts || []) })
+      .catch(() => {})
+    return () => { current = false }
+  }, [isPhone, businessId, orders])
 
   async function run(fn) {
-    if (!businessId || busy) return
-    setBusy(true); setError(''); setMessage('')
-    try { setMessage(await fn()); await refresh() }
-    catch (err) { setError(err.message) }
-    finally { setBusy(false) }
+    if (!businessId || busy || sending.current) return
+    sending.current = true
+    setBusy(true); setError(''); setMessage(''); setLoadError(null)
+    try {
+      setMessage(await fn())
+      sending.current = false
+      await refresh().catch(loadFailed)
+    } catch (err) { if (!err.unsure) setError(err.message) }
+    finally { sending.current = false; setBusy(false) }
   }
 
   const create = () => run(async () => {
-    const supplier = await api('/api/procurement/suppliers', 'POST', {
+    const supplier = await unsureWrites.send(writeKey, () => api('/api/procurement/suppliers', 'POST', {
       businessId, code: form.code, name: form.name,
       ...(form.contactName ? { contactName: form.contactName } : {}), ...(form.phone ? { phone: form.phone } : {}), ...(form.email ? { email: form.email } : {}),
       ...(form.paymentTerms ? { paymentTerms: form.paymentTerms } : {}), ...(form.leadTimeDays ? { leadTimeDays: Number(form.leadTimeDays) } : {}),
-    })
-    setForm(emptySupplier())
+    }))
+    setForm(emptySupplier()); setCreating(false)
     return `สร้างผู้ขาย ${supplier.code} แล้ว`
   })
 
@@ -82,6 +119,15 @@ export default function ProcurementDashboardPage() {
     const result = await api(`/api/procurement/suppliers/${supplier.id}`, 'PATCH', { action, version: supplier.version })
     return `${result.code}: ${STATUS_LABEL[result.status]}`
   })
+
+  const reload = () => { if (sending.current) return; setError(''); setLoadError(null); refresh().catch(loadFailed) }
+  const supplierSaved = () => { unsureWrites.clear(writeKey); setForm(emptySupplier()); setCreating(false); reload() }
+  const supplierNotSaved = () => { setError(''); unsureWrites.clear(writeKey) }
+  // Back closes one screen; it waits while a write is saving.
+  const close = (fn) => () => { if (sending.current) { setHeldBack((n) => n + 1); return } setError(''); fn() }
+  const closeCreate = close(() => setCreating(false))
+  const closeSheet = close(() => setSelected(null))
+  useBackLayers(!isPhone ? [] : [...(creating ? [closeCreate] : []), ...(selected ? [closeSheet] : [])])
 
   const columns = [
     { key: 'code', label: 'รหัส', render: (s) => <span className="font-mono text-xs">{s.code}</span> },
@@ -99,6 +145,18 @@ export default function ProcurementDashboardPage() {
     </div> },
   ]
 
+  if (isPhone) {
+    return <SuppliersPhone
+      business={business} orders={orders} suppliers={suppliers} receipts={recent} loadError={loadError} onReload={reload}
+      form={form} bind={bind} busy={busy} error={loadError ? '' : error} message={message} unsure={unsure}
+      creating={creating} setCreating={(next) => (next ? (setError(''), setMessage(''), setCreating(true)) : closeCreate())}
+      onCreate={create} onSaved={supplierSaved} onNotSaved={supplierNotSaved}
+      selected={selected} onSelect={(id) => (id ? (setError(''), setSelected(id)) : closeSheet())}
+      actions={(s) => SUPPLIER_ACTIONS.filter((a) => SUPPLIER_ACTION_UI[a]?.when(s.status)).map((action) => ({ action, label: SUPPLIER_ACTION_UI[action].label }))}
+      onAct={(s, action) => act(s, action)}
+    />
+  }
+
   return <div>
     <ModuleTabs tabs={PROCUREMENT_TABS} />
     <PageHeader
@@ -115,6 +173,7 @@ export default function ProcurementDashboardPage() {
     {!business && <Card><p className="text-sm text-muted">เลือก Business ก่อนเพื่อดูงานจัดซื้อ</p></Card>}
     {error && <p role="alert" className="mb-3 text-sm text-red-700">{error}</p>}
     {message && <p role="status" className="mb-3 text-sm" style={{ color: 'var(--success)' }}>{message}</p>}
+    {unsure && <Card className="mb-4"><UnsureSupplier onSaved={supplierSaved} onNotSaved={supplierNotSaved} /></Card>}
 
     {orders && <div className="mb-4 grid gap-3 md:grid-cols-4">
       <Kpi label="ใบสั่งซื้อที่เปิดอยู่" value={orders.summary.open} meta={`ร่าง ${orders.summary.draft}`} />
@@ -139,7 +198,7 @@ export default function ProcurementDashboardPage() {
         <Input label="เงื่อนไขชำระเงิน" placeholder="เครดิต 30 วัน" {...bind('paymentTerms')} />
         <Input label="Lead time (วัน)" type="number" min="0" {...bind('leadTimeDays')} />
       </fieldset>
-      <div className="mt-3"><button type="button" className="btn btn-primary" onClick={create} disabled={busy || !form.code || !form.name}>สร้างผู้ขาย</button></div>
+      <div className="mt-3"><button type="button" className="btn btn-primary" onClick={create} disabled={busy || unsure || !form.code || !form.name}>สร้างผู้ขาย</button></div>
     </Card>}
   </div>
 }
