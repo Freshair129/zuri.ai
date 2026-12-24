@@ -31,6 +31,7 @@ export const zSignupBody = z.object({
   email: z.string().min(3).describe('Address used as the sign-in identifier; trimmed and lower-cased by the server.'),
   displayName: z.string().min(1).describe('Shown on every surface; must not be blank.'),
   password: z.string().min(PASSWORD_MIN_LENGTH).describe(`At least ${PASSWORD_MIN_LENGTH} characters.`),
+  inviteToken: z.string().optional().describe('Invite code; required only where public signup is closed.'),
 })
 
 export const zLoginBody = z.object({

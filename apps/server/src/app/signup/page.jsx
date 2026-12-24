@@ -28,6 +28,9 @@ export default function SignupPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmation, setConfirmation] = useState('')
+  const [inviteToken, setInviteToken] = useState('')
+  // Asked for only once the server has said it is needed.
+  const [inviteRequired, setInviteRequired] = useState(false)
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
@@ -52,10 +55,11 @@ export default function SignupPage() {
       const response = await fetch('/api/auth/signup', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ displayName, email, password }),
+        body: JSON.stringify({ displayName, email, password, ...(inviteToken.trim() ? { inviteToken: inviteToken.trim() } : {}) }),
       })
       const result = await response.json().catch(() => ({}))
       if (!response.ok) {
+        if (result.error === 'SIGNUP_CLOSED') setInviteRequired(true)
         setError(signupErrorMessage(result))
         return
       }
@@ -169,6 +173,24 @@ export default function SignupPage() {
             setError('')
           }}
         />
+
+        {inviteRequired ? (
+          <label className="block text-xs font-semibold" htmlFor="inviteToken">
+            รหัสคำเชิญ
+            <input
+              id="inviteToken"
+              name="inviteToken"
+              type="text"
+              autoComplete="off"
+              value={inviteToken}
+              onChange={(event) => {
+                setInviteToken(event.target.value)
+                setError('')
+              }}
+              className="mt-1.5 min-h-11 w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-normal outline-none focus:border-[var(--action-primary)]"
+            />
+          </label>
+        ) : null}
 
         {error ? <p role="alert" className="text-xs text-[var(--danger)]">{error}</p> : null}
 

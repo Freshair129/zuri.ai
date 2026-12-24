@@ -22,6 +22,8 @@ export const SIGNUP_ERROR_RATE_LIMITED = 'มีการสมัครจา�
 export const SIGNUP_ERROR_CODE_BUSY = 'ขณะนี้มีการสมัครสมาชิกหลายบัญชีพร้อมกัน กรุณาลองสมัครอีกครั้ง'
 export const SIGNUP_ERROR_UNAVAILABLE = 'ไม่สามารถสมัครสมาชิกได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง'
 
+export const SIGNUP_ERROR_CLOSED = 'ระบบเปิดรับเฉพาะผู้ได้รับคำเชิญ กรุณากรอกรหัสคำเชิญที่ยังใช้ได้ หรือติดต่อเจ้าของทีม'
+
 /**
  * Every code the route can return maps to a sentence naming what the caller can
  * change about it.
@@ -42,6 +44,8 @@ export const SIGNUP_ERROR_UNAVAILABLE = 'ไม่สามารถสมัค
  */
 export function signupErrorMessage(result) {
   switch (result?.error) {
+    case 'SIGNUP_CLOSED':
+      return SIGNUP_ERROR_CLOSED
     case 'EMAIL_TAKEN':
       return SIGNUP_ERROR_EMAIL_TAKEN
     case 'EMAIL_INVALID':

@@ -62,6 +62,9 @@ services:
       # The one public-origin variable (src/lib/public-base-url.js). Explicit
       # PUBLIC_BASE_URL wins; otherwise the static ngrok domain; otherwise localhost.
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-${NGROK_DOMAIN:+https://${NGROK_DOMAIN}}}
+      # FR-120: this stack is reachable from outside, so public signup is closed
+      # unless .env opens it. Invited people can still sign up with their code.
+      ZURI_PUBLIC_SIGNUP_ENABLED: ${ZURI_PUBLIC_SIGNUP_ENABLED:-false}
       # The Supabase CA bundle ships in the image (Dockerfile), so a Windows path in
       # .env cannot leak into the container.
       ZURI_LINE_DB_CA_FILE: /app/certs/supabase-prod-ca-2021.crt
