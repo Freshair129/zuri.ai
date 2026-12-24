@@ -13,6 +13,7 @@ import { useScope } from '@/context/ScopeContext'
 async function api(url, options = {}) {
   const response = await fetch(url, options)
   const body = await response.json()
+  if (!response.ok && body.error === 'PRODUCT_LOT_EXPIRY_CONFLICT') throw new Error('Lot นี้มีวันหมดอายุเป็นวันอื่นอยู่แล้ว ยังไม่ได้บันทึกรับเข้า ตรวจเลข Lot และวันที่บนฉลาก')
   if (!response.ok) throw new Error(selfVerificationRefusalMessage(body.error) || body.issues?.join(' · ') || body.error || 'Request failed')
   return body
 }

@@ -173,8 +173,13 @@ describe('FR-165 GoodsReceipt', () => {
     expect(lots[0].version).toBe(3) // create + received quantity + first expiry
     const expiryAudit = await prisma.auditEvent.findFirst({ where: { entityType: 'PRODUCT_LOT', entityId: first.posted[0].lotId, action: 'PRODUCT_LOT_EXPIRY_SET' } })
     expect(JSON.parse(expiryAudit.payloadJson)).toMatchObject({ businessId: b(), lotCode: 'TEA-2026-09', productId: lotted.id, previous: null, version: 3 })
-    // A second receipt into the same lot keeps the expiry it already has.
-    await postGoodsReceipt(order.id, { lines: [{ purchaseOrderLineId: teaLine.id, qty: 6, lotCode: 'TEA-2026-09', expiresAt: '2030-01-01T00:00:00Z' }], selfVerifyAttested: true }, { viewer: owner, now: NOW })
+    // Another day for a dated lot refuses the whole receipt and writes nothing.
+    const receiptsBefore = await prisma.goodsReceipt.count({ where: { purchaseOrderId: order.id } })
+    await expect(postGoodsReceipt(order.id, { lines: [{ purchaseOrderLineId: teaLine.id, qty: 6, lotCode: 'TEA-2026-09', expiresAt: '2030-01-01T00:00:00Z' }], selfVerifyAttested: true }, { viewer: owner, now: NOW })).rejects.toMatchObject({ status: 409, message: 'PRODUCT_LOT_EXPIRY_CONFLICT' })
+    expect(await prisma.goodsReceipt.count({ where: { purchaseOrderId: order.id } })).toBe(receiptsBefore)
+    expect((await listLots({ businessId: b(), productId: lotted.id, viewer: owner })).map((l) => [l.receivedQty, l.version])).toEqual([[4, 3]])
+    // The same day is accepted and the stored value kept.
+    await postGoodsReceipt(order.id, { lines: [{ purchaseOrderLineId: teaLine.id, qty: 6, lotCode: 'TEA-2026-09', expiresAt: '2027-09-01T12:00:00Z' }], selfVerifyAttested: true }, { viewer: owner, now: NOW })
     lots = await listLots({ businessId: b(), productId: lotted.id, viewer: owner })
     expect(lots.map((l) => [l.code, l.receivedQty, l.expiresAt])).toEqual([['TEA-2026-09', 10, new Date('2027-09-01T00:00:00Z')]])
     expect(lots[0].version).toBe(4) // receipt bump only; an already-set expiry is a no-op
