@@ -9,7 +9,8 @@ import PaymentQR from './PaymentQR'
 
 // @req FR-183 — the POS console selects configured Branch/WarehouseLocation
 // records, lets the cashier enter each unit price, and submits one atomic
-// checkout. Payment remains PENDING until the existing Commerce verifier acts.
+// checkout. Cash is verified at checkout (ADR-126); other methods remain PENDING
+// until the existing Commerce verifier acts.
 // No terminal registry, price catalogue, fabricated recipient, or tax claim is
 // created by this surface.
 // @spec ADR-065; BR-001; BR-002; SEC-001
@@ -122,10 +123,10 @@ export default function PosWorkspace({ businessId: businessIdProp }) {
   const items = catalogue?.items || []
   return <div>
     <ModuleTabs tabs={COMMERCE_TABS} />
-    <PageHeader eyebrow="Commerce · Point of sale" title="POS checkout" subtitle={`ราคาต่อหน่วยระบุโดยแคชเชียร์ · การขายหน้าร้านและการชำระจะถูกบันทึกเพื่อตรวจสอบ${business ? ` · ${business.name}` : ''}`} actions={<button type="button" className="btn" onClick={() => refresh().catch((err) => { if (activeBusinessRef.current === businessId) setError(err.message) })} disabled={busy}><RefreshCw size={15} /> โหลดสต๊อก</button>} />
+    <PageHeader eyebrow="Commerce · Point of sale" title="POS checkout" subtitle={`ราคาต่อหน่วยระบุโดยแคชเชียร์ · เงินสดยืนยันทันที ช่องทางอื่นรอตรวจสอบ${business ? ` · ${business.name}` : ''}`} actions={<button type="button" className="btn" onClick={() => refresh().catch((err) => { if (activeBusinessRef.current === businessId) setError(err.message) })} disabled={busy}><RefreshCw size={15} /> โหลดสต๊อก</button>} />
     {!business && <Card><p className="text-sm text-muted">เลือก Business ก่อนเพื่อเปิด POS</p></Card>}
     {error && <p role="alert" className="mb-3 text-sm text-red-700">{error}</p>}
-    {result && <Card className="mb-4" role="status"><SectionTitle caption="การรับชำระจะตรวจสอบต่อในรายการ Commerce">บันทึกการขายแล้ว</SectionTitle><div className="grid gap-1 text-sm md:grid-cols-3"><p>ออเดอร์ <strong className="font-mono">{result.orderCode}</strong></p><p>การชำระ <strong>{result.paymentCode} · รอตรวจสอบ</strong></p><p>รวม <strong>{money(result.totalAmount)} บาท</strong>{result.paymentMethod === 'CASH' ? ` · เงินทอน ${money(result.changeAmount)} บาท` : ''}</p></div>{result.promptPay?.payload && <PaymentQR payload={result.promptPay.payload} amount={(result.promptPay.amountSatang ?? 0) / 100} />}</Card>}
+    {result && <Card className="mb-4" role="status"><SectionTitle caption={result.paymentStatus === 'VERIFIED' ? 'รับเงินสดแล้ว นับเป็นยอดขายทันที' : 'การรับชำระจะตรวจสอบต่อในรายการ Commerce'}>บันทึกการขายแล้ว</SectionTitle><div className="grid gap-1 text-sm md:grid-cols-3"><p>ออเดอร์ <strong className="font-mono">{result.orderCode}</strong></p><p>การชำระ <strong>{result.paymentCode} · {result.paymentStatus === 'VERIFIED' ? 'ยืนยันแล้ว' : 'รอตรวจสอบ'}</strong></p><p>รวม <strong>{money(result.totalAmount)} บาท</strong>{result.paymentMethod === 'CASH' ? ` · เงินทอน ${money(result.changeAmount)} บาท` : ''}</p></div>{result.promptPay?.payload && <PaymentQR payload={result.promptPay.payload} amount={(result.promptPay.amountSatang ?? 0) / 100} />}</Card>}
 
     {business && <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(320px,0.8fr)]">
       <div className="grid gap-4">

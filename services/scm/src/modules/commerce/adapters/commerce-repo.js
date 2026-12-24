@@ -32,9 +32,9 @@ export const markStockIssued = (sql, orderId, now) => sql.run('UPDATE SalesOrder
 export function insertPayment(sql, p) {
   const id = randomUUID()
   sql.run(
-    `INSERT INTO Payment (id, code, tenantId, businessId, orderId, kind, method, amountSatang, status, bankReference, slipFileAssetId, note, paidAt, createdByPersonId, createdAt, updatedAt, version)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)`,
-    id, p.code, p.tenantId, p.businessId, p.orderId, p.kind, p.method, p.amountSatang, p.status, p.bankReference ?? null, p.slipFileAssetId ?? null, p.note ?? null, p.paidAt, p.createdByPersonId ?? null, p.now, p.now,
+    `INSERT INTO Payment (id, code, tenantId, businessId, orderId, kind, method, amountSatang, status, bankReference, slipFileAssetId, note, paidAt, createdByPersonId, createdAt, updatedAt, verifiedAt, verifiedByPersonId, version)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1)`,
+    id, p.code, p.tenantId, p.businessId, p.orderId, p.kind, p.method, p.amountSatang, p.status, p.bankReference ?? null, p.slipFileAssetId ?? null, p.note ?? null, p.paidAt, p.createdByPersonId ?? null, p.now, p.now, p.verifiedAt ?? null, p.verifiedByPersonId ?? null,
   )
   return sql.get(`SELECT ${PAYMENT_COLUMNS}, orderId, createdByPersonId FROM Payment WHERE id = ?`, id)
 }

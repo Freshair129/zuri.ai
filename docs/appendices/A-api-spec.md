@@ -1118,8 +1118,9 @@ the VERIFIED payments.
 Billing uses the Business's configured LegalEntity/Branch identity, tax policy and
 verified PromptPay recipient. Preview is non-persistent; issue is an immutable
 document with a Business/type/year sequence and idempotency hash. POS composes an
-existing SalesOrder, a PENDING payment and the Inventory append-only movement;
-verification remains the existing payment authority. The slice accepts THB only.
+existing SalesOrder, a payment and the Inventory append-only movement. Cash is
+VERIFIED at checkout (ADR-126); other methods stay PENDING for the existing payment
+authority. The slice accepts THB only.
 
 | Method | Route | Contract | Failure |
 |---|---|---|---|
@@ -1129,7 +1130,7 @@ verification remains the existing payment authority. The slice accepts THB only.
 | POST | `/api/commerce/billing/documents` | implemented (FR-186): same request plus required `idempotencyKey`; atomically persists the immutable snapshot, request hash, audit event and per-Business/type/year sequence; identical retries return the original | `400`; `404`; `409` idempotency/sequence conflict; `422` configuration, payment or THB validation |
 | GET | `/api/commerce/billing/documents/[id]` | implemented (FR-186): reads one immutable document only when the viewer can view its Business; response includes document number, request hash and parsed snapshot | `404` for missing or out-of-scope document |
 | GET | `/api/commerce/pos/catalogue?businessId=&branchId=&warehouseLocationId=` | implemented (FR-183): active Inventory products and available on-hand quantities for a configured Business Branch/WarehouseLocation | `404`; `422` invalid or inactive location |
-| POST | `/api/commerce/pos/checkout` | implemented (FR-183): `{ businessId, branchId, warehouseLocationId, lines, payment }` creates the existing SalesOrder, records a PENDING payment and appends counted Inventory movements; no provider call or same-request verification | `400`; `403` missing Commerce/Inventory write authority; `404`; `422` monetary, quantity, stock or location validation |
+| POST | `/api/commerce/pos/checkout` | implemented (FR-183): `{ businessId, branchId, warehouseLocationId, lines, payment }` creates the existing SalesOrder, records a payment (`CASH` is VERIFIED by the cashier, ADR-126; other methods PENDING) and appends counted Inventory movements; no provider call | `400`; `403` missing Commerce/Inventory write authority; `404`; `422` monetary, quantity, stock or location validation |
 
 ## Procurement — suppliers, purchase orders, goods receipts (FR-164, FR-165, ADR-066)
 

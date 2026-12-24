@@ -9,12 +9,13 @@ import { orderDto } from '../modules/commerce/application/orders.js'
 
 // POS checkout (FR-183) as ONE SCM unit of work — port of apps/server
 // pos-cashier-service.checkoutPosSale. The whole group commits or nothing does:
-// WALK_IN SalesOrder (COMPLETED) + lines, one PENDING Payment, an ISSUE movement
+// WALK_IN SalesOrder (COMPLETED) + lines, one Payment, an ISSUE movement
 // per counted line through Inventory's public writer (FEFO, dedication, shelf
 // life, no negative stock), audit rows, outbox, and the operation receipt.
 //
-// Invariants kept exactly: the payment is PENDING — checkout, a QR payload or
-// typed cash never makes it VERIFIED (verification stays the FR-163 action);
+// Payment state (ADR-126): CASH is VERIFIED at checkout by the cashier who took
+// it; QR, TRANSFER, CARD and OTHER stay PENDING for the FR-163 action — a QR
+// payload never makes money VERIFIED. Invariants kept exactly:
 // every sale price is MANUAL (no pricing engine call); cash change is exact
 // integer satang; amounts must fit the persisted int32; a bank reference is
 // unique per Tenant; serial lines are refused as before.
@@ -122,21 +123,24 @@ export function checkoutPosSale(sql, scope, prepared, { now, requestId, faults =
     if (!slip || slip.businessId !== business.id || slip.deletedAt) throw failure(422, 'PAYMENT_SLIP_NOT_FOUND')
   }
   faults.beforePayment?.()
+  // ADR-126: cash taken at the counter is verified by the cashier who took it.
+  const cash = data.payment.method === 'CASH'
   const paymentRow = commerceRepo.insertPayment(sql, {
     code: nextCommerceCode(sql, 'Payment', business, now), tenantId: business.tenantId, businessId: business.id, orderId,
-    kind: 'PAYMENT', method: data.payment.method, amountSatang: totals.total, status: 'PENDING', bankReference,
+    kind: 'PAYMENT', method: data.payment.method, amountSatang: totals.total, status: cash ? 'VERIFIED' : 'PENDING', verifiedAt: cash ? now : null, verifiedByPersonId: cash ? scope.actorId : null, bankReference,
     slipFileAssetId: data.payment.slipFileAssetId ?? null, note: data.payment.note ?? null, paidAt: now, createdByPersonId: scope.actorId, now,
   })
   recordAudit(sql, { entityType: PAYMENT_ENTITY, entityId: paymentRow.id, action: 'PAYMENT_RECORDED', actorId: scope.actorId, tenantId: business.tenantId, businessId: business.id, requestId, now, payload: { businessId: business.id, code: paymentRow.code, orderCode: code, method: paymentRow.method, amount: fromSatang(paymentRow.amountSatang), status: paymentRow.status, pos: true } })
-  recordAudit(sql, { entityType: SALES_ORDER_ENTITY, entityId: orderId, action: 'SALES_ORDER_COMPLETED', actorId: scope.actorId, tenantId: business.tenantId, businessId: business.id, requestId, now, payload: { businessId: business.id, code, branchId: branch.id, warehouseLocationId: location.id, stockDeductions: stockDeductions.length, paymentId: paymentRow.id, paymentStatus: 'PENDING', pos: true } })
+  if (cash) recordAudit(sql, { entityType: PAYMENT_ENTITY, entityId: paymentRow.id, action: 'PAYMENT_VERIFIED', actorId: scope.actorId, tenantId: business.tenantId, businessId: business.id, requestId, now, payload: { businessId: business.id, code: paymentRow.code, kind: 'PAYMENT', amount: fromSatang(paymentRow.amountSatang), from: { status: 'PENDING' }, to: { status: 'VERIFIED' }, selfVerified: true, pos: true } })
+  recordAudit(sql, { entityType: SALES_ORDER_ENTITY, entityId: orderId, action: 'SALES_ORDER_COMPLETED', actorId: scope.actorId, tenantId: business.tenantId, businessId: business.id, requestId, now, payload: { businessId: business.id, code, branchId: branch.id, warehouseLocationId: location.id, stockDeductions: stockDeductions.length, paymentId: paymentRow.id, paymentStatus: paymentRow.status, pos: true } })
   faults.afterAudit?.()
-  enqueueOutbox(sql, { topic: 'scm.commerce.pos.checked-out', aggregateType: SALES_ORDER_ENTITY, aggregateId: orderId, aggregateVersion: 1, now, payload: { businessId: business.id, code, paymentId: paymentRow.id, paymentStatus: 'PENDING', movementIds: stockDeductions.flatMap((d) => d.movementIds) } })
+  enqueueOutbox(sql, { topic: 'scm.commerce.pos.checked-out', aggregateType: SALES_ORDER_ENTITY, aggregateId: orderId, aggregateVersion: 1, now, payload: { businessId: business.id, code, paymentId: paymentRow.id, paymentStatus: paymentRow.status, movementIds: stockDeductions.flatMap((d) => d.movementIds) } })
 
   const fullOrder = commerceRepo.loadOrder(sql, orderId)
   const { amountSatang, ...paymentFields } = paymentRow
   return {
     response: {
-      success: true, status: 'PENDING', orderId, orderCode: code, paymentId: paymentRow.id, paymentCode: paymentRow.code, paymentStatus: paymentRow.status,
+      success: true, status: paymentRow.status, orderId, orderCode: code, paymentId: paymentRow.id, paymentCode: paymentRow.code, paymentStatus: paymentRow.status,
       payment: { ...paymentFields, amount: fromSatang(amountSatang) },
       branch: { id: branch.id, code: branch.code, name: branch.name },
       warehouseLocation: location,
@@ -147,6 +151,6 @@ export function checkoutPosSale(sql, scope, prepared, { now, requestId, faults =
       order: orderDto(fullOrder, customer), completedAt: now,
       references: { verifiedAt: facts.verifiedAt, authority: facts.authority },
     },
-    affected: { salesOrderId: orderId, salesOrderCode: code, paymentId: paymentRow.id, paymentStatus: 'PENDING', stockMovementIds: stockDeductions.flatMap((d) => d.movementIds) },
+    affected: { salesOrderId: orderId, salesOrderCode: code, paymentId: paymentRow.id, paymentStatus: paymentRow.status, stockMovementIds: stockDeductions.flatMap((d) => d.movementIds) },
   }
 }

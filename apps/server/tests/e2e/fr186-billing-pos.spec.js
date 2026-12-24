@@ -204,7 +204,7 @@ test('FR-186/FR-183 — browser billing/POS flow survives reload and Business sw
   await checkout.click()
   const pos = await posResponse
   expect(pos.ok()).toBe(true)
-  await expect(page.getByRole('status')).toContainText('รอตรวจสอบ')
+  await expect(page.getByRole('status')).toContainText('ยืนยันแล้ว')
 
   // Hold one Business A config request while changing scope. The
   // keyed page plus request guards must keep its late response out of Business

@@ -860,6 +860,7 @@
     "ADR-123",
     "ADR-124",
     "ADR-125",
+    "ADR-126",
     "ZV2-CR-001",
     "ZV2-CR-002",
     "ZV2-CR-003",
@@ -11300,6 +11301,19 @@
         {
           "anchor": "below 768px the business shell becomes a mobile app shell",
           "since": "2026-12-21",
+          "reason": "declared"
+        }
+      ]
+    },
+    "ADR-126": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-126-POS-CASH-VERIFIED-AT-CHECKOUT.md",
+      "status": "current",
+      "statement_digest": "ca56f8186e4671c5c7220485f77e05d8b18ea976bb3d4bc44f7386d402ce9f32",
+      "history": [
+        {
+          "anchor": "pos cash is verified at checkout",
+          "since": "2026-12-24",
           "reason": "declared"
         }
       ]

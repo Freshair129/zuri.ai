@@ -29,23 +29,24 @@ const counts = () => h.snapshot().then((s) => ({ orders: s.SalesOrder, payments:
 
 describe('happy path', () => {
   beforeEach(() => make())
-  test('[legacy] completed WALK_IN order + PENDING payment + located issue, exact change, atomically', async () => {
+  test('[legacy] completed WALK_IN order + VERIFIED cash + located issue, exact change, atomically', async () => {
     const r = await checkout()
     assert.equal(r.success, true)
-    assert.deepEqual([r.status, r.paymentStatus, r.totalSatang, r.totalAmount, r.receivedAmount, r.changeAmount, r.paymentMethod], ['PENDING', 'PENDING', 2000, 20, 25, 5, 'CASH'])
+    assert.deepEqual([r.status, r.paymentStatus, r.totalSatang, r.totalAmount, r.receivedAmount, r.changeAmount, r.paymentMethod], ['VERIFIED', 'VERIFIED', 2000, 20, 25, 5, 'CASH'])
     assert.deepEqual([r.branch.id, r.warehouseLocation.id], ['branch-main', LOCATIONS.shop.id])
-    assert.deepEqual([r.order.status, r.order.origin, r.order.paymentState, r.order.pending], ['COMPLETED', 'WALK_IN', 'UNPAID', 20])
+    assert.deepEqual([r.order.status, r.order.origin, r.order.paymentState, r.order.pending], ['COMPLETED', 'WALK_IN', 'PAID', 0])
     assert.match(r.orderCode, /^ORD-\d{8}-001$/)
     assert.match(r.paymentCode, /^PAY-\d{8}-001$/)
     const move = await h.store.read((sql) => sql.get("SELECT * FROM StockMovement WHERE salesOrderId = ? AND kind = 'ISSUE'", r.orderId))
     assert.deepEqual([move.quantity, move.sourceLocationId, move.reference, move.productId], [-2, LOCATIONS.shop.id, `POS:${r.orderCode}`, PRODUCTS.plain.id])
     const pay = await h.store.read((sql) => sql.get('SELECT amountSatang, status, verifiedAt, verifiedByPersonId FROM Payment WHERE id = ?', r.paymentId))
-    assert.deepEqual({ ...pay }, { amountSatang: 2000, status: 'PENDING', verifiedAt: null, verifiedByPersonId: null }, 'checkout never verifies money')
+    assert.deepEqual([pay.amountSatang, pay.status, pay.verifiedByPersonId], [2000, 'VERIFIED', 'person-cashier'], 'cash taken at the counter is verified')
+    assert.ok(pay.verifiedAt)
     const order = await h.store.read((sql) => sql.get('SELECT stockIssuedAt, closedByPersonId FROM SalesOrder WHERE id = ?', r.orderId))
     assert.ok(order.stockIssuedAt)
     assert.equal(order.closedByPersonId, 'person-cashier')
     const audit = await h.store.read((sql) => sql.all('SELECT action FROM ScmAuditEvent').map((a) => a.action))
-    for (const a of ['SALES_ORDER_CREATED', 'STOCK_ISSUE_RECORDED', 'PAYMENT_RECORDED', 'SALES_ORDER_COMPLETED']) assert.ok(audit.includes(a), a)
+    for (const a of ['SALES_ORDER_CREATED', 'STOCK_ISSUE_RECORDED', 'PAYMENT_RECORDED', 'PAYMENT_VERIFIED', 'SALES_ORDER_COMPLETED']) assert.ok(audit.includes(a), a)
     assert.equal((await h.bus.queries.stock(cashier(), BIZ)).products.find((p) => p.code === 'SYN-PLAIN').onHand, 8)
     assert.equal(r.references.authority, 'fixture')
     await h.reopen()
@@ -72,6 +73,7 @@ describe('happy path', () => {
     await rejects(checkout({ payment: { method: 'TRANSFER', receivedAmount: 25 } }), { status: 422, code: 'POS_PAYMENT_AMOUNT_MISMATCH' })
     const exact = await checkout({ payment: { method: 'TRANSFER', receivedAmount: 20 } })
     assert.equal(exact.changeAmountSatang, 0)
+    assert.deepEqual([exact.status, exact.paymentStatus, exact.order.paymentState], ['PENDING', 'PENDING', 'UNPAID'], 'transfer waits for a verifier')
   })
 })
 
@@ -198,7 +200,7 @@ describe('idempotency, lookup and rollback', () => {
     assert.deepEqual(await counts(), before)
     await rejects(h.bus.run(cashier(), POS, { idempotencyKey: key, body: body({ line: { qty: 3 } }) }), { status: 409, code: 'SCM_IDEMPOTENCY_KEY_CONFLICT' })
     const found = await h.bus.lookup(cashier(), { action: POS, businessId: BIZ, idempotencyKey: key })
-    assert.deepEqual([found.operation.affected.salesOrderId, found.operation.affected.paymentStatus], [first.orderId, 'PENDING'])
+    assert.deepEqual([found.operation.affected.salesOrderId, found.operation.affected.paymentStatus], [first.orderId, 'VERIFIED'])
     await rejects(h.bus.lookup(cashier(ROLES.salesRepOnly, { grants: { [BIZ]: { owner: false, domains: ['commerce'], permissions: ['commerce.order.write'] } } }), { action: POS, businessId: BIZ, idempotencyKey: key }), { status: 404 }, 'replay shows on-hand: needs inventory view')
   })
   for (const point of ['afterOrderInsert', 'afterStockIssue', 'beforePayment', 'afterAudit']) {

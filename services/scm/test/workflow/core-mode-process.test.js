@@ -160,7 +160,7 @@ test('core down → 503 retryable with no effect; back up → the same sale comm
     assert.equal(count('ScmOperationReceipt'), receipts)
   } finally { core.state.down = false; core.state.downOps.clear() }
   const up = await scm.request('POST', '/v1/commerce/pos/checkout', { headers: as(S.cashier), key, body: sale() })
-  assert.deepEqual([up.status, up.body.branch.code, up.body.paymentStatus], [201, 'BR-MAIN', 'PENDING'])
+  assert.deepEqual([up.status, up.body.branch.code, up.body.paymentStatus], [201, 'BR-MAIN', 'VERIFIED'])
   assert.equal(count('SalesOrder'), orders + 1)
 })
 

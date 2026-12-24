@@ -3179,6 +3179,7 @@
         "docs/domains/commerce/CHARTER.md",
         "docs/domains/commerce/features/FR-163-payments-and-revenue.md",
         "docs/domains/commerce/features/FR-166-sales-orders.md",
+        "docs/domains/commerce/features/FR-183-pos-checkout.md",
         "docs/domains/commerce/features/FR-253-pricing-rules-and-engine.md",
         "src/modules/project-manager/api-docs/openapi.js",
         "src/modules/project-manager/import/plan-schema.js"
@@ -3295,7 +3296,7 @@
         "apiRoutes": 17,
         "pageRoutes": 5,
         "ownedModels": 8,
-        "featureNotes": 3
+        "featureNotes": 4
       },
       "featureIds": [
         "FEAT-023",
@@ -22409,7 +22410,7 @@
         "inventory",
         "project-manager"
       ],
-      "useCase": "An authorized cashier submits a manually priced walk-in sale for a selected Branch and WarehouseLocation, and one transaction records the order, pending payment, exact change and Inventory ledger issue without claiming verification",
+      "useCase": "An authorized cashier submits a manually priced walk-in sale for a selected Branch and WarehouseLocation, and one transaction records the order, payment, exact change and Inventory ledger issue; only cash is verified at checkout (ADR-126)",
       "progressPercent": 100,
       "ready": true,
       "readiness": "ready",
