@@ -129,7 +129,7 @@ found that the POS result card (with the change due) appears above the viewport
 after checkout, and that procurement tables hide their row actions and append
 the create and receive forms under the list. The design for both is
 [approved-mockup-pos-procurement-20261224.html](../architecture/mobile-app-shell/approved-mockup-pos-procurement-20261224.html)
-(frames P1-P10, fictional data).
+(frames 1-10, fictional data).
 
 Below 768px POS is four steps (products, cart, payment, result) and procurement
 uses cards with full-screen create, detail and receive views. D4 and D5 apply.
