@@ -1,10 +1,10 @@
 ---
 id: ZAI:ADR-125
 title: Below 768px the Business shell becomes a mobile app shell
-version: "1.5.0"
+version: "1.6.0"
 status: accepted
 created_at: "2026-12-22"
-last_update: "2026-12-23"
+last_update: "2026-12-24"
 author: Claude
 superseded_by: null
 approval_scope: mobile-app-shell-below-768px-presentation-only
@@ -122,6 +122,25 @@ round.** Stock issue stays FEFO as FR-155 states. POS, the CRM inbox,
 procurement, LINE OA Studio and knowledge screens are not designed; they get the
 shell only.
 
+### D7 — POS and procurement screens (added 2026-12-24)
+
+D6 left POS and procurement with the shell only. A check at 375px on 2026-12-24
+found that the POS result card (with the change due) appears above the viewport
+after checkout, and that procurement tables hide their row actions and append
+the create and receive forms under the list. The design for both is
+[approved-mockup-pos-procurement-20261224.html](../architecture/mobile-app-shell/approved-mockup-pos-procurement-20261224.html)
+(frames P1-P10, fictional data).
+
+Below 768px POS is four steps (products, cart, payment, result) and procurement
+uses cards with full-screen create, detail and receive views. D4 and D5 apply.
+No URL, API, grant or business rule changes; prices are still typed by the
+cashier, and a received quantity is never filled in without the user's action.
+Supplier cost sheets, barcode scanning and a price catalogue are not designed.
+
+Approval: the owner was shown the mockup in chat on 2026-12-24, was asked
+whether to approve it, and told the lead Claude session to go ahead on its best
+judgment. Layout details the mockup does not fix are the lead session's choice.
+
 ## Open items
 
 None of these is promised. Each needs its own check before the page that uses it
@@ -208,3 +227,4 @@ run 51237458696 on the fix branch had 305 passed, none flaky.
 | 1.3.0 | 2026-12-23 | accepted | Open item 1 note: overview built without the two rows, item stays open | uncommitted | Claude |
 | 1.4.0 | 2026-12-23 | accepted | Record merged implementation and verification limits; notes on open items 2, 4 and 5. No decision changed | uncommitted | Claude |
 | 1.5.0 | 2026-12-23 | accepted | Open item 3: order creation takes a per-draft idempotency key (delegated to the lead session) | uncommitted | Claude |
+| 1.6.0 | 2026-12-24 | accepted | D7: POS and procurement phone screens (owner go-ahead in chat) | uncommitted | Claude |
