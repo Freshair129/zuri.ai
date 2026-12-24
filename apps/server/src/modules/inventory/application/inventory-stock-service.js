@@ -137,15 +137,22 @@ export async function createLot(input, { viewer, db = prisma } = {}) {
   })
 }
 
-/** Set a lot's first expiry inside the caller's transaction, with a version CAS. */
-export async function setLotExpiryIfUnset(tx, { businessId, lotId, expiresAt, expectedVersion } = {}, { viewer } = {}) {
+/**
+ * Set a lot's first expiry inside the caller's transaction, with a version CAS.
+ * A receipt passes `refuseOtherDay`: a lot dated another day refuses instead of
+ * keeping its date in silence.
+ */
+export async function setLotExpiryIfUnset(tx, { businessId, lotId, expiresAt, expectedVersion, refuseOtherDay = false } = {}, { viewer } = {}) {
   const business = await loadBusiness(tx, viewer, businessId, { write: true })
   const lot = await tx.productLot.findUnique({
     where: { id: lotId },
     select: { id: true, code: true, businessId: true, productId: true, manufacturedAt: true, expiresAt: true, version: true },
   })
   if (!lot || lot.businessId !== business.id) throw failure(422, 'PRODUCT_LOT_NOT_FOUND')
-  if (lot.expiresAt) return { applied: false, reason: 'ALREADY_SET', version: lot.version }
+  if (lot.expiresAt) {
+    if (refuseOtherDay && utcDay(lot.expiresAt) !== utcDay(expiresAt)) throw failure(409, 'PRODUCT_LOT_EXPIRY_CONFLICT')
+    return { applied: false, reason: 'ALREADY_SET', version: lot.version }
+  }
   if (lot.manufacturedAt && expiresAt <= lot.manufacturedAt) throw failure(422, 'PRODUCT_LOT_EXPIRY_BEFORE_MANUFACTURE')
   if (expectedVersion != null && expectedVersion !== lot.version) throw failure(409, 'PRODUCT_LOT_VERSION_CONFLICT')
 

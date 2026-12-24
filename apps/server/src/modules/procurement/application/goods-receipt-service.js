@@ -28,7 +28,8 @@ import { PO_SELECT, RECEIPT_SELECT, purchaseOrderDto, receiptDto } from './purch
 //   rate plus each recorded landed-cost component amortised across counted
 //   quantity (or null if there is no cost basis, never zero).
 //   `lotCode` names or creates the lot (LOT-tracked SKUs need one; a given
-//   `expiresAt` is set through Inventory's versioned one-time setter),
+//   `expiresAt` is set through Inventory's versioned one-time setter; a lot
+//   already dated another day refuses the whole receipt),
 //   `serialNos` create the units (SERIAL-tracked SKUs need exactly one per
 //   unit), and the reference
 //   `PO:<code>/GRN:<code>` ties every ledger row back here. A free-text line
@@ -211,7 +212,7 @@ export async function postGoodsReceipt(orderId, input, { viewer, db = prisma, no
         ...(line.lotCode ? { lotCode: line.lotCode } : {}), ...(line.serialNos?.length ? { serialNos: line.serialNos } : {}),
         reason: 'GOODS_RECEIPT', reference, occurredAt: receivedAt,
       }, { viewer })
-      if (movement.lotId && line.expiresAt) await setLotExpiryIfUnset(tx, { businessId: business.id, lotId: movement.lotId, expiresAt: line.expiresAt }, { viewer })
+      if (movement.lotId && line.expiresAt) await setLotExpiryIfUnset(tx, { businessId: business.id, lotId: movement.lotId, expiresAt: line.expiresAt, refuseOtherDay: true }, { viewer })
       posted.push({
         purchaseOrderLineId: orderLine.id,
         productId: orderLine.productId,

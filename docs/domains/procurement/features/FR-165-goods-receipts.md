@@ -6,7 +6,7 @@ source: legacy-prior-art
 bundle: FEAT-024
 requirements:
   - FR-165
-version: "0.3.0b"
+version: "0.4.0b"
 status: building
 ---
 
@@ -38,14 +38,14 @@ its `lotCode` (Inventory's `INVENTORY_LOT_REQUIRED` bubbles up); a given
 `expiresAt` is set on a lot that has none yet and never overwrites one that
 does — through Inventory's `setLotExpiryIfUnset`, which compare-and-swaps the
 lot `version`, bumps it and audits `PRODUCT_LOT_EXPIRY_SET`; Procurement never
-writes `ProductLot` (review finding C8); a SERIAL-tracked SKU needs exactly one serial per unit. An uncounted
+writes `ProductLot` (review finding C8). A lot already dated another day refuses
+the whole receipt (`409 PRODUCT_LOT_EXPIRY_CONFLICT`), as the inventory
+movement contract does (FR-155); the same UTC day is accepted. Chosen by the
+lead session under the owner's standing delegation on 2026-12-24; not a human
+approval. A SERIAL-tracked SKU needs exactly one serial per unit. An uncounted
 SKU or a free-text line is recorded on the receipt, touches no ledger, and
-refuses lot or serial data.
-
-**Open follow-up (2026-12-23).** When the given `expiresAt` differs from the
-lot's existing date, this receipt keeps the existing date and says nothing. The
-inventory movement contract refuses the same case
-(`PRODUCT_LOT_EXPIRY_CONFLICT`, FR-155). Not decided or scheduled.
+refuses lot or serial data. `services/scm` has its own receipt path, which this
+change does not cover.
 
 **The unit cost is derived, never typed (review finding C14).** ADR-074 D3
 says landed cost is computed. A counted line's cost handed to Inventory is the
@@ -144,5 +144,6 @@ inspection and quarantine on receipt; production application of the migration
 
 | Version | Date | Status | Summary | Commit Hash | Agent |
 |---|---|---|---|---|---|
+| 0.4.0b | 2026-12-24 | building | A receipt whose expiry differs from the lot's date is refused whole instead of keeping the old date in silence | uncommitted | Claude |
 | 0.3.0b | 2026-11-13 | building | Receipt cost derived from recorded inputs with stored provenance and no manual override; lot expiry set through Inventory's version-checked contract; additive schema columns with an unapplied migration | working-tree | Claude Sonnet 5.5 |
 | 0.2.0b | 2026-09-11 | building | Complete the retained receipt workstation with actual scoped projections, validated pagination, intake and printable detail; no schema or posting-policy change | working-tree | RWANG |
