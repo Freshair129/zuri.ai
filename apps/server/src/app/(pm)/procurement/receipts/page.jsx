@@ -5,16 +5,32 @@ import { Card, ModuleTabs, PageHeader } from '@/components/ui'
 import { PROCUREMENT_TABS } from '@/lib/module-tabs'
 import { selfVerificationRefusalMessage } from '@/lib/self-verification-ui'
 import { useScope } from '@/context/ScopeContext'
+import PhoneTabs from '@/components/phone/PhoneTabs'
+import ReceiptsPhone from '@/modules/procurement/components/phone/ReceiptsPhone'
+import { PHONE_TAB_KEYS } from '@/modules/procurement/components/phone/SuppliersPhone'
+import { PendingWrite, UnsureReceipt } from '@/modules/procurement/components/UnsureWrite'
+import { useIsPhone } from '@/lib/use-is-phone'
+import { useBackLayers } from '@/lib/use-back-layers'
+import { receiptWriteKey, unsureWrites, useUnsureWrite } from '@/lib/unsure-write'
+import { LOT_EXPIRY_CONFLICT_MESSAGE, receivableLines } from '@/lib/procurement-view'
 
 // @req FR-165 — registry, actual receiving quantities and printable persisted GRNs.
 // @req FR-196 — a self-created PO requires an explicit, receipt-scoped attestation.
-// @spec ADR-066; SEC-001; FR-072
-// @tested tests/e2e/fr165-receipt-workstation.spec.js, tests/unit/goods-receipts-self-attestation.test.js
+// @req FR-299 — below 768px the same state and write present as cards and
+//   full-screen views (components/phone/ReceiptsPhone.jsx); a receipt with no
+//   answer is held back until the user says they checked.
+// @spec ADR-066; ADR-125 D7; SEC-001; FR-072
+// @tested tests/e2e/fr165-receipt-workstation.spec.js, tests/unit/goods-receipts-self-attestation.test.js,
+//   tests/e2e/fr299-mobile-procurement.spec.js
 async function api(url, options = {}) {
   const response = await fetch(url, options)
-  const body = await response.json()
-  if (!response.ok && body.error === 'PRODUCT_LOT_EXPIRY_CONFLICT') throw new Error('Lot นี้มีวันหมดอายุเป็นวันอื่นอยู่แล้ว ยังไม่ได้บันทึกรับเข้า ตรวจเลข Lot และวันที่บนฉลาก')
-  if (!response.ok) throw new Error(selfVerificationRefusalMessage(body.error) || body.issues?.join(' · ') || body.error || 'Request failed')
+  // An answer that cannot be read is no answer: the write may have happened.
+  const parsed = await response.json().catch(() => null)
+  const body = parsed || {}
+  const refuse = message => { throw Object.assign(new Error(message), { status: response.status }) }
+  if (!response.ok && body.error === 'PRODUCT_LOT_EXPIRY_CONFLICT') refuse(LOT_EXPIRY_CONFLICT_MESSAGE)
+  if (!response.ok) refuse(selfVerificationRefusalMessage(body.error) || body.issues?.join(' · ') || body.error || 'Request failed')
+  if (parsed === null) throw new Error('Request failed')
   return body
 }
 const field = 'w-full rounded-lg border border-[var(--border)] bg-white p-2 text-sm'
@@ -22,6 +38,14 @@ const receiptDate = value => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/
 
 export default function GoodsReceiptsPage() {
   const business = useScope().shell.activeBusiness
+  const isPhone = useIsPhone()
+  if (isPhone) {
+    return <div>
+      <h1 className="text-[20px] font-extrabold">รับสินค้า</h1>
+      <PhoneTabs path="/procurement/receipts" tabs={PROCUREMENT_TABS} visible={PHONE_TAB_KEYS} />
+      {business ? <ReceiptStation key={business.id} businessId={business.id} /> : <Card>เลือก Business ก่อนเพื่อรับสินค้า</Card>}
+    </div>
+  }
   return <div>
     <ModuleTabs tabs={PROCUREMENT_TABS} />
     <PageHeader title="รับสินค้า (Goods Receipts)" subtitle="บันทึกจำนวนที่มาถึงจริงและดูใบรับสินค้า" />
@@ -47,6 +71,18 @@ function ReceiptStation({ businessId }) {
   const generation = useRef(0)
   const detailGeneration = useRef(0)
   const posting = useRef(false)
+  // Phone presentation only: which screen is open.
+  const isPhone = useIsPhone()
+  const [receiving, setReceiving] = useState(false)
+  const [, setHeldBack] = useState(0)
+  const receiptKey = selectedPoId ? receiptWriteKey(businessId, selectedPoId) : ''
+  const held = useUnsureWrite(receiptKey, {
+    own: () => posting.current,
+    onSettled: () => { refresh() },
+    onSavedElsewhere: () => { setLines({}); setReference(''); setNotes(''); setSelectedPoId(''); setReceiptSelfAttestation(null); setReceiving(false); refresh() },
+  })
+  const unsure = held === 'unsure'
+  const waiting = held === 'sending' && !busy
   useEffect(() => { alive.current = true; return () => { alive.current = false; generation.current++; detailGeneration.current++ } }, [])
 
   const refresh = useCallback(async () => {
@@ -65,7 +101,7 @@ function ReceiptStation({ businessId }) {
   }, [businessId, offset])
   useEffect(() => { refresh() }, [refresh])
   const order = orders.find(row => row.id === selectedPoId)
-  const receivable = order?.lines.filter(line => line.outstandingQty > 0 && line.product?.stockPolicy !== 'SERVICE') ?? []
+  const receivable = receivableLines(order)
   const receiptAttestationChecked = Boolean(order
     && receiptSelfAttestation?.businessId === businessId
     && receiptSelfAttestation?.orderId === order.id
@@ -93,7 +129,7 @@ function ReceiptStation({ businessId }) {
       const selfVerifyAttested = receiptSelfAttestation?.businessId === businessId
         && receiptSelfAttestation?.orderId === order.id
         && receiptSelfAttestation?.checked === true
-      const result = await api(`/api/procurement/purchase-orders/${encodeURIComponent(order.id)}/receipts`, {
+      const result = await unsureWrites.send(receiptWriteKey(businessId, order.id), () => api(`/api/procurement/purchase-orders/${encodeURIComponent(order.id)}/receipts`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...(selfVerifyAttested ? { selfVerifyAttested: true } : {}),
@@ -107,14 +143,83 @@ function ReceiptStation({ businessId }) {
             }
           }),
         }),
-      })
+      }))
       if (!alive.current) return
       setMessage(`บันทึกรับสินค้า ${result.receipt.code} แล้ว`)
-      setLines({}); setReference(''); setNotes(''); setSelectedPoId(''); setReceiptSelfAttestation(null)
+      setLines({}); setReference(''); setNotes(''); setSelectedPoId(''); setReceiptSelfAttestation(null); setReceiving(false)
       await showReceipt(result.receipt.id)
       await refresh()
-    } catch (err) { if (alive.current) setError(err.message) }
+    } catch (err) { if (alive.current && !err.unsure) setError(err.message) }
     finally { posting.current = false; if (alive.current) setBusy(false) }
+  }
+
+  const reload = () => { if (posting.current) return; setError(''); refresh() }
+  const receiptSaved = () => {
+    unsureWrites.clear(receiptKey, { saved: true })
+    setLines({}); setReference(''); setNotes(''); setSelectedPoId(''); setReceiptSelfAttestation(null); setReceiving(false)
+    reload()
+  }
+  const receiptNotSaved = () => { setError(''); unsureWrites.clear(receiptKey) }
+  // Picking the same order again keeps what was typed; another order starts empty.
+  const pickOrder = id => {
+    if (posting.current) return
+    setError(''); setMessage('')
+    if (id !== selectedPoId) { setSelectedPoId(id); setReceiptSelfAttestation(null); setLines({}); setReference(''); setNotes('') }
+    setReceiving(true)
+  }
+  const hideReceipt = () => { detailGeneration.current++; setReceipt(null) }
+  // Back closes one screen; it waits while the receipt is saving.
+  const closeReceive = () => {
+    if (posting.current) { setHeldBack(count => count + 1); return }
+    setError(''); setReceiving(false)
+  }
+  useBackLayers(!isPhone ? [] : receipt ? [hideReceipt] : receiving && order ? [closeReceive] : [])
+
+  const counted = line => line.purchaseOrderLine.product?.stockPolicy === 'TRACKED' ? 'สินค้านับสต๊อก' : 'รายการไม่นับสต๊อก'
+  const traced = line => <>{line.lotCode || '—'} {line.expiresAt?.slice(0, 10)} {line.serialNos.join(', ')}</>
+  const voucherHead = () => <>
+    <h2 className="font-semibold">ใบรับสินค้า {receipt.code}</h2>
+    <p>{receipt.purchaseOrder.code} · {receipt.purchaseOrder.supplier.name}</p>
+    <p>ใบส่งของ: {receipt.supplierReference || '—'} · วันที่รับ: {receiptDate(receipt.receivedAt)}</p>
+  </>
+  const voucherTable = () => <>
+    {voucherHead()}
+    <table className="w-full text-left text-sm"><thead><tr><th>รายการ</th><th>จำนวน</th><th>Lot / Serial</th><th>การนับสต๊อก</th></tr></thead><tbody>
+      {receipt.lines.map(line => <tr key={line.id}><td>{line.purchaseOrderLine.product?.code} {line.purchaseOrderLine.description}</td><td>{line.qty}</td>
+        <td>{traced(line)}</td>
+        <td>{counted(line)}</td></tr>)}
+    </tbody></table><p>{receipt.notes}</p>
+  </>
+  const printStyle = <style>{`@media print { body * { visibility: hidden; } .receipt-print, .receipt-print * { visibility: visible; } .receipt-print { position: absolute; left: 0; top: 0; width: 100%; } }`}</style>
+
+  if (isPhone) {
+    return <>
+      <ReceiptsPhone
+        businessId={businessId} orders={orders} registry={registry} offset={offset} setOffset={setOffset}
+        loading={loading} busy={busy} error={error} message={message} onReload={reload}
+        onPick={pickOrder} receiving={receiving} setReceiving={closeReceive}
+        form={{
+          order, lines: receivable, values: lines,
+          onChange: (id, name, value) => setLines(old => ({ ...old, [id]: { ...old[id], [name]: value } })),
+          reference, onReference: setReference, notes, onNotes: setNotes,
+          attested: receiptAttestationChecked,
+          onAttest: checked => setReceiptSelfAttestation({ businessId, orderId: order.id, checked }),
+          unsure, waiting, onSaved: receiptSaved, onNotSaved: receiptNotSaved, onSubmit: post,
+        }}
+        receipt={receipt} onShow={id => { setMessage(''); showReceipt(id) }} onHideReceipt={hideReceipt}
+        voucher={receipt && <div className="grid gap-2 break-words text-[14px]">
+          {voucherHead()}
+          {receipt.lines.map(line => <div key={line.id} className="rounded-2xl border border-[var(--border)] bg-white p-3">
+            <p className="font-bold">{line.purchaseOrderLine.product?.code} {line.purchaseOrderLine.description}</p>
+            <p>จำนวน {line.qty} · {counted(line)}</p>
+            <p className="text-[12px] text-muted">Lot / Serial: {traced(line)}</p>
+          </div>)}
+          {receipt.notes && <p>{receipt.notes}</p>}
+        </div>}
+      />
+      {/* The screen above is phone-only, so printing gets its own copy. */}
+      {receipt && <div className="receipt-print hidden print:block">{voucherTable()}{printStyle}</div>}
+    </>
   }
 
   return <div className="space-y-4">
@@ -137,7 +242,7 @@ function ReceiptStation({ businessId }) {
       <h2 className="font-semibold">บันทึกรับสินค้า</h2>
       <form onSubmit={post} className="space-y-3">
         <fieldset disabled={busy || loading} className="space-y-3">
-          <label className="block">ใบสั่งซื้อ<select aria-label="ใบสั่งซื้อสำหรับรับสินค้า" className={field} value={selectedPoId} onChange={event => { setSelectedPoId(event.target.value); setReceiptSelfAttestation(null); setLines({}); setReference(''); setNotes('') }}>
+          <label className="block">ใบสั่งซื้อ<select aria-label="ใบสั่งซื้อสำหรับรับสินค้า" className={field} value={selectedPoId} onChange={event => { setSelectedPoId(event.target.value); setReceiptSelfAttestation(null); setLines({}); setReference(''); setNotes(''); setReceiving(Boolean(event.target.value)) }}>
             <option value="">เลือกใบสั่งซื้อ</option>{orders.map(row => <option key={row.id} value={row.id}>{row.code} · {row.supplier.name}</option>)}</select></label>
           <p className="text-xs text-muted">แสดงใบสั่งซื้อที่ส่งผู้ขายแล้ว สูงสุด 200 รายการล่าสุด</p>
           {order && <label className="flex items-start gap-2 text-xs">
@@ -159,21 +264,16 @@ function ReceiptStation({ businessId }) {
             </>}
             {line.product?.counted && line.product.trackingMode === 'SERIAL' && <label>Serial {line.description}<input className={field} placeholder="คั่นด้วยจุลภาค" {...bindLine(line.id, 'serialNos')} /></label>}
           </fieldset>)}
-          <button className="btn btn-primary" type="submit" disabled={!receivable.length}>{busy ? 'กำลังบันทึก…' : 'บันทึกรับของ'}</button>
+          {waiting && <PendingWrite />}
+          {unsure && <UnsureReceipt code={order?.code} onSaved={receiptSaved} onNotSaved={receiptNotSaved} />}
+          <button className="btn btn-primary" type="submit" disabled={!receivable.length || unsure || waiting}>{busy ? 'กำลังบันทึก…' : 'บันทึกรับของ'}</button>
         </fieldset>
       </form>
     </Card>
     {receipt && <Card className="receipt-print">
-      <h2 className="font-semibold">ใบรับสินค้า {receipt.code}</h2>
-      <p>{receipt.purchaseOrder.code} · {receipt.purchaseOrder.supplier.name}</p>
-      <p>ใบส่งของ: {receipt.supplierReference || '—'} · วันที่รับ: {receiptDate(receipt.receivedAt)}</p>
-      <table className="w-full text-left text-sm"><thead><tr><th>รายการ</th><th>จำนวน</th><th>Lot / Serial</th><th>การนับสต๊อก</th></tr></thead><tbody>
-        {receipt.lines.map(line => <tr key={line.id}><td>{line.purchaseOrderLine.product?.code} {line.purchaseOrderLine.description}</td><td>{line.qty}</td>
-          <td>{line.lotCode || '—'} {line.expiresAt?.slice(0, 10)} {line.serialNos.join(', ')}</td>
-          <td>{line.purchaseOrderLine.product?.stockPolicy === 'TRACKED' ? 'สินค้านับสต๊อก' : 'รายการไม่นับสต๊อก'}</td></tr>)}
-      </tbody></table><p>{receipt.notes}</p>
+      {voucherTable()}
       <button className="btn print:hidden" onClick={() => window.print()}>พิมพ์ใบรับสินค้า</button>
-      <style>{`@media print { body * { visibility: hidden; } .receipt-print, .receipt-print * { visibility: visible; } .receipt-print { position: absolute; left: 0; top: 0; width: 100%; } }`}</style>
+      {printStyle}
     </Card>}
   </div>
 }

@@ -42,7 +42,7 @@
     "requirementCount": 284,
     "verifiedRequirementCount": 246,
     "progressPercent": 93.5,
-    "gapCount": 89,
+    "gapCount": 92,
     "gaps": [
       {
         "domain": "agent",
@@ -348,6 +348,8 @@
           "apps/server/tests/e2e/fr038-member-status.spec.js",
           "apps/server/tests/e2e/fr041-business-first.spec.js",
           "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+          "apps/server/tests/e2e/fr164-procurement.spec.js",
+          "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
           "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
           "apps/server/tests/e2e/fr186-billing-pos.spec.js",
           "apps/server/tests/e2e/fr250-navigation.spec.js",
@@ -357,6 +359,7 @@
           "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
           "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
           "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
           "apps/server/tests/e2e/fr299-mobile-work.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
@@ -374,6 +377,7 @@
           "apps/server/tests/unit/fr060-business-home-read-model.test.js",
           "apps/server/tests/unit/fr060-business-home-visibility.test.js",
           "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+          "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
           "apps/server/tests/unit/inventory-phone.test.js",
           "apps/server/tests/unit/inventory-routes.test.js",
           "apps/server/tests/unit/member-list-view.test.js",
@@ -382,6 +386,8 @@
           "apps/server/tests/unit/overview-phone.test.js",
           "apps/server/tests/unit/overview-split.test.js",
           "apps/server/tests/unit/platform-users-view.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/procurement-view.test.js",
           "apps/server/tests/unit/profile-permission-service.test.js",
           "apps/server/tests/unit/project-execution-backpath.test.js",
           "apps/server/tests/unit/project-roadmap-ui.test.js",
@@ -389,6 +395,7 @@
           "apps/server/tests/unit/route-reachability.test.js",
           "apps/server/tests/unit/scm-console-routes.test.js",
           "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+          "apps/server/tests/unit/unsure-write.test.js",
           "apps/server/tests/unit/work-board-phone.test.js"
         ]
       },
@@ -622,6 +629,8 @@
           "apps/server/tests/e2e/fr038-member-status.spec.js",
           "apps/server/tests/e2e/fr041-business-first.spec.js",
           "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+          "apps/server/tests/e2e/fr164-procurement.spec.js",
+          "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
           "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
           "apps/server/tests/e2e/fr186-billing-pos.spec.js",
           "apps/server/tests/e2e/fr250-navigation.spec.js",
@@ -631,6 +640,7 @@
           "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
           "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
           "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
           "apps/server/tests/e2e/fr299-mobile-work.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
@@ -648,6 +658,7 @@
           "apps/server/tests/unit/fr060-business-home-read-model.test.js",
           "apps/server/tests/unit/fr060-business-home-visibility.test.js",
           "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+          "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
           "apps/server/tests/unit/inventory-phone.test.js",
           "apps/server/tests/unit/inventory-routes.test.js",
           "apps/server/tests/unit/member-list-view.test.js",
@@ -656,6 +667,8 @@
           "apps/server/tests/unit/overview-phone.test.js",
           "apps/server/tests/unit/overview-split.test.js",
           "apps/server/tests/unit/platform-users-view.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/procurement-view.test.js",
           "apps/server/tests/unit/profile-permission-service.test.js",
           "apps/server/tests/unit/project-execution-backpath.test.js",
           "apps/server/tests/unit/project-roadmap-ui.test.js",
@@ -663,6 +676,7 @@
           "apps/server/tests/unit/route-reachability.test.js",
           "apps/server/tests/unit/scm-console-routes.test.js",
           "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+          "apps/server/tests/unit/unsure-write.test.js",
           "apps/server/tests/unit/work-board-phone.test.js"
         ]
       },
@@ -779,6 +793,8 @@
           "apps/server/tests/e2e/fr038-member-status.spec.js",
           "apps/server/tests/e2e/fr041-business-first.spec.js",
           "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+          "apps/server/tests/e2e/fr164-procurement.spec.js",
+          "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
           "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
           "apps/server/tests/e2e/fr186-billing-pos.spec.js",
           "apps/server/tests/e2e/fr250-navigation.spec.js",
@@ -788,6 +804,7 @@
           "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
           "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
           "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
           "apps/server/tests/e2e/fr299-mobile-work.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
@@ -805,6 +822,7 @@
           "apps/server/tests/unit/fr060-business-home-read-model.test.js",
           "apps/server/tests/unit/fr060-business-home-visibility.test.js",
           "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+          "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
           "apps/server/tests/unit/inventory-phone.test.js",
           "apps/server/tests/unit/inventory-routes.test.js",
           "apps/server/tests/unit/member-list-view.test.js",
@@ -813,6 +831,8 @@
           "apps/server/tests/unit/overview-phone.test.js",
           "apps/server/tests/unit/overview-split.test.js",
           "apps/server/tests/unit/platform-users-view.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/procurement-view.test.js",
           "apps/server/tests/unit/profile-permission-service.test.js",
           "apps/server/tests/unit/project-execution-backpath.test.js",
           "apps/server/tests/unit/project-roadmap-ui.test.js",
@@ -820,6 +840,7 @@
           "apps/server/tests/unit/route-reachability.test.js",
           "apps/server/tests/unit/scm-console-routes.test.js",
           "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+          "apps/server/tests/unit/unsure-write.test.js",
           "apps/server/tests/unit/work-board-phone.test.js"
         ]
       },
@@ -1174,6 +1195,91 @@
           "apps/server/tests/unit/knowledge-studio/knowledge-studio-data.test.js",
           "apps/server/tests/unit/platform-control-route-contract.test.js",
           "apps/server/tests/unit/sign-out.test.js"
+        ]
+      },
+      {
+        "domain": "procurement",
+        "id": "CONTRACT-001",
+        "severity": "medium",
+        "check": "runtimeContract",
+        "summary": "At least one requirement in this domain is not fully code-and-test verified"
+      },
+      {
+        "domain": "procurement",
+        "id": "TEST-001",
+        "severity": "medium",
+        "check": "tests",
+        "summary": "At least one requirement lacks complete code-and-test evidence"
+      },
+      {
+        "domain": "procurement",
+        "id": "REQ-FR-299",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-299 is partial",
+        "evidence": [
+          "apps/server/src/app/(pm)/procurement/page.jsx",
+          "apps/server/src/app/(pm)/procurement/purchase-orders/page.jsx",
+          "apps/server/src/app/(pm)/procurement/receipts/page.jsx",
+          "apps/server/src/modules/procurement/components/UnsureWrite.jsx",
+          "apps/server/src/modules/procurement/components/phone/GrnCard.jsx",
+          "apps/server/src/modules/procurement/components/phone/OrdersPhone.jsx",
+          "apps/server/src/modules/procurement/components/phone/ReceiptsPhone.jsx",
+          "apps/server/src/modules/procurement/components/phone/ReceiveForm.jsx",
+          "apps/server/src/modules/procurement/components/phone/SuppliersPhone.jsx",
+          "apps/server/src/modules/procurement/components/phone/phone-ui.js",
+          "apps/server/tests/e2e/fr038-member-status.spec.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+          "apps/server/tests/e2e/fr164-procurement.spec.js",
+          "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
+          "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
+          "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+          "apps/server/tests/e2e/fr250-navigation.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-members.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+          "apps/server/tests/e2e/navigation-reachability.spec.js",
+          "apps/server/tests/e2e/pipeline-release-holds.spec.js",
+          "apps/server/tests/e2e/smoke.spec.js",
+          "apps/server/tests/integration/fr183-pos.test.js",
+          "apps/server/tests/integration/fr186-billing.test.js",
+          "apps/server/tests/integration/work-release-gates.test.js",
+          "apps/server/tests/unit/back-layers.test.js",
+          "apps/server/tests/unit/commerce-new-order.test.js",
+          "apps/server/tests/unit/commerce-orders-phone.test.js",
+          "apps/server/tests/unit/commerce-pos-checkout.test.js",
+          "apps/server/tests/unit/commerce-routes.test.js",
+          "apps/server/tests/unit/fr059-strategy-edit-ui.test.js",
+          "apps/server/tests/unit/fr060-business-home-read-model.test.js",
+          "apps/server/tests/unit/fr060-business-home-visibility.test.js",
+          "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+          "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
+          "apps/server/tests/unit/inventory-phone.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/member-list-view.test.js",
+          "apps/server/tests/unit/mobile-nav.test.js",
+          "apps/server/tests/unit/mobile-shell-render.test.js",
+          "apps/server/tests/unit/overview-phone.test.js",
+          "apps/server/tests/unit/overview-split.test.js",
+          "apps/server/tests/unit/platform-users-view.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/procurement-view.test.js",
+          "apps/server/tests/unit/profile-permission-service.test.js",
+          "apps/server/tests/unit/project-execution-backpath.test.js",
+          "apps/server/tests/unit/project-roadmap-ui.test.js",
+          "apps/server/tests/unit/project-work-route.test.js",
+          "apps/server/tests/unit/route-reachability.test.js",
+          "apps/server/tests/unit/scm-console-routes.test.js",
+          "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+          "apps/server/tests/unit/unsure-write.test.js",
+          "apps/server/tests/unit/work-board-phone.test.js"
         ]
       },
       {
@@ -1871,6 +1977,8 @@
           "apps/server/tests/e2e/fr038-member-status.spec.js",
           "apps/server/tests/e2e/fr041-business-first.spec.js",
           "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+          "apps/server/tests/e2e/fr164-procurement.spec.js",
+          "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
           "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
           "apps/server/tests/e2e/fr186-billing-pos.spec.js",
           "apps/server/tests/e2e/fr250-navigation.spec.js",
@@ -1880,6 +1988,7 @@
           "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
           "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
           "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
           "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
           "apps/server/tests/e2e/fr299-mobile-work.spec.js",
           "apps/server/tests/e2e/navigation-reachability.spec.js",
@@ -1897,6 +2006,7 @@
           "apps/server/tests/unit/fr060-business-home-read-model.test.js",
           "apps/server/tests/unit/fr060-business-home-visibility.test.js",
           "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+          "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
           "apps/server/tests/unit/inventory-phone.test.js",
           "apps/server/tests/unit/inventory-routes.test.js",
           "apps/server/tests/unit/member-list-view.test.js",
@@ -1905,6 +2015,8 @@
           "apps/server/tests/unit/overview-phone.test.js",
           "apps/server/tests/unit/overview-split.test.js",
           "apps/server/tests/unit/platform-users-view.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/procurement-view.test.js",
           "apps/server/tests/unit/profile-permission-service.test.js",
           "apps/server/tests/unit/project-execution-backpath.test.js",
           "apps/server/tests/unit/project-roadmap-ui.test.js",
@@ -1912,6 +2024,7 @@
           "apps/server/tests/unit/route-reachability.test.js",
           "apps/server/tests/unit/scm-console-routes.test.js",
           "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+          "apps/server/tests/unit/unsure-write.test.js",
           "apps/server/tests/unit/work-board-phone.test.js"
         ]
       }
@@ -2998,7 +3111,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 17
+          "testCount": 18
         },
         {
           "id": "FR-253",
@@ -3057,7 +3170,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 8,
-          "testCount": 45,
+          "testCount": 52,
           "evidence": [
             "apps/server/src/app/(pm)/commerce/orders/page.jsx",
             "apps/server/src/modules/commerce/components/PaymentQR.jsx",
@@ -3070,6 +3183,8 @@
             "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+            "apps/server/tests/e2e/fr164-procurement.spec.js",
+            "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr186-billing-pos.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
@@ -3079,6 +3194,7 @@
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
             "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
@@ -3096,6 +3212,7 @@
             "apps/server/tests/unit/fr060-business-home-read-model.test.js",
             "apps/server/tests/unit/fr060-business-home-visibility.test.js",
             "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
             "apps/server/tests/unit/inventory-phone.test.js",
             "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/member-list-view.test.js",
@@ -3104,6 +3221,8 @@
             "apps/server/tests/unit/overview-phone.test.js",
             "apps/server/tests/unit/overview-split.test.js",
             "apps/server/tests/unit/platform-users-view.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/procurement-view.test.js",
             "apps/server/tests/unit/profile-permission-service.test.js",
             "apps/server/tests/unit/project-execution-backpath.test.js",
             "apps/server/tests/unit/project-roadmap-ui.test.js",
@@ -3111,6 +3230,7 @@
             "apps/server/tests/unit/route-reachability.test.js",
             "apps/server/tests/unit/scm-console-routes.test.js",
             "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
           ]
         }
@@ -3288,6 +3408,8 @@
             "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+            "apps/server/tests/e2e/fr164-procurement.spec.js",
+            "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr186-billing-pos.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
@@ -3297,6 +3419,7 @@
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
             "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
@@ -3314,6 +3437,7 @@
             "apps/server/tests/unit/fr060-business-home-read-model.test.js",
             "apps/server/tests/unit/fr060-business-home-visibility.test.js",
             "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
             "apps/server/tests/unit/inventory-phone.test.js",
             "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/member-list-view.test.js",
@@ -3322,6 +3446,8 @@
             "apps/server/tests/unit/overview-phone.test.js",
             "apps/server/tests/unit/overview-split.test.js",
             "apps/server/tests/unit/platform-users-view.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/procurement-view.test.js",
             "apps/server/tests/unit/profile-permission-service.test.js",
             "apps/server/tests/unit/project-execution-backpath.test.js",
             "apps/server/tests/unit/project-roadmap-ui.test.js",
@@ -3329,6 +3455,7 @@
             "apps/server/tests/unit/route-reachability.test.js",
             "apps/server/tests/unit/scm-console-routes.test.js",
             "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
           ]
         }
@@ -4137,7 +4264,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 48
+          "testCount": 51
         },
         {
           "id": "FR-166",
@@ -4185,7 +4312,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 17
+          "testCount": 18
         },
         {
           "id": "FR-197",
@@ -4370,13 +4497,15 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 2,
-          "testCount": 45,
+          "testCount": 52,
           "evidence": [
             "apps/server/src/modules/identity/member-list-view.js",
             "apps/server/src/modules/identity/ui/phone/PhoneMembers.jsx",
             "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+            "apps/server/tests/e2e/fr164-procurement.spec.js",
+            "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr186-billing-pos.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
@@ -4386,6 +4515,7 @@
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
             "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
@@ -4403,6 +4533,7 @@
             "apps/server/tests/unit/fr060-business-home-read-model.test.js",
             "apps/server/tests/unit/fr060-business-home-visibility.test.js",
             "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
             "apps/server/tests/unit/inventory-phone.test.js",
             "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/member-list-view.test.js",
@@ -4411,6 +4542,8 @@
             "apps/server/tests/unit/overview-phone.test.js",
             "apps/server/tests/unit/overview-split.test.js",
             "apps/server/tests/unit/platform-users-view.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/procurement-view.test.js",
             "apps/server/tests/unit/profile-permission-service.test.js",
             "apps/server/tests/unit/project-execution-backpath.test.js",
             "apps/server/tests/unit/project-roadmap-ui.test.js",
@@ -4418,6 +4551,7 @@
             "apps/server/tests/unit/route-reachability.test.js",
             "apps/server/tests/unit/scm-console-routes.test.js",
             "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
           ]
         }
@@ -4757,6 +4891,8 @@
             "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+            "apps/server/tests/e2e/fr164-procurement.spec.js",
+            "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr186-billing-pos.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
@@ -4766,6 +4902,7 @@
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
             "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
@@ -4783,6 +4920,7 @@
             "apps/server/tests/unit/fr060-business-home-read-model.test.js",
             "apps/server/tests/unit/fr060-business-home-visibility.test.js",
             "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
             "apps/server/tests/unit/inventory-phone.test.js",
             "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/member-list-view.test.js",
@@ -4791,6 +4929,8 @@
             "apps/server/tests/unit/overview-phone.test.js",
             "apps/server/tests/unit/overview-split.test.js",
             "apps/server/tests/unit/platform-users-view.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/procurement-view.test.js",
             "apps/server/tests/unit/profile-permission-service.test.js",
             "apps/server/tests/unit/project-execution-backpath.test.js",
             "apps/server/tests/unit/project-roadmap-ui.test.js",
@@ -4798,6 +4938,7 @@
             "apps/server/tests/unit/route-reachability.test.js",
             "apps/server/tests/unit/scm-console-routes.test.js",
             "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
           ]
         }
@@ -5437,7 +5578,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 48
+          "testCount": 51
         },
         {
           "id": "FR-165",
@@ -5445,7 +5586,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 41
+          "testCount": 44
         },
         {
           "id": "FR-166",
@@ -5674,7 +5815,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 5,
-          "testCount": 45,
+          "testCount": 52,
           "evidence": [
             "apps/server/src/app/(pm)/inventory/page.jsx",
             "apps/server/src/modules/inventory/components/phone/MovementScreen.jsx",
@@ -5684,6 +5825,8 @@
             "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+            "apps/server/tests/e2e/fr164-procurement.spec.js",
+            "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr186-billing-pos.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
@@ -5693,6 +5836,7 @@
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
             "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
@@ -5710,6 +5854,7 @@
             "apps/server/tests/unit/fr060-business-home-read-model.test.js",
             "apps/server/tests/unit/fr060-business-home-visibility.test.js",
             "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
             "apps/server/tests/unit/inventory-phone.test.js",
             "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/member-list-view.test.js",
@@ -5718,6 +5863,8 @@
             "apps/server/tests/unit/overview-phone.test.js",
             "apps/server/tests/unit/overview-split.test.js",
             "apps/server/tests/unit/platform-users-view.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/procurement-view.test.js",
             "apps/server/tests/unit/profile-permission-service.test.js",
             "apps/server/tests/unit/project-execution-backpath.test.js",
             "apps/server/tests/unit/project-roadmap-ui.test.js",
@@ -5725,6 +5872,7 @@
             "apps/server/tests/unit/route-reachability.test.js",
             "apps/server/tests/unit/scm-console-routes.test.js",
             "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
           ]
         }
@@ -5924,6 +6072,8 @@
             "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+            "apps/server/tests/e2e/fr164-procurement.spec.js",
+            "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr186-billing-pos.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
@@ -5933,6 +6083,7 @@
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
             "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
@@ -5950,6 +6101,7 @@
             "apps/server/tests/unit/fr060-business-home-read-model.test.js",
             "apps/server/tests/unit/fr060-business-home-visibility.test.js",
             "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
             "apps/server/tests/unit/inventory-phone.test.js",
             "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/member-list-view.test.js",
@@ -5958,6 +6110,8 @@
             "apps/server/tests/unit/overview-phone.test.js",
             "apps/server/tests/unit/overview-split.test.js",
             "apps/server/tests/unit/platform-users-view.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/procurement-view.test.js",
             "apps/server/tests/unit/profile-permission-service.test.js",
             "apps/server/tests/unit/project-execution-backpath.test.js",
             "apps/server/tests/unit/project-roadmap-ui.test.js",
@@ -5965,6 +6119,7 @@
             "apps/server/tests/unit/route-reachability.test.js",
             "apps/server/tests/unit/scm-console-routes.test.js",
             "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
           ]
         }
@@ -8082,16 +8237,16 @@
           "title": "Suppliers and purchase orders (procurement)",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 20,
-          "testCount": 48
+          "codeCount": 23,
+          "testCount": 51
         },
         {
           "id": "FR-165",
           "title": "Goods receipts into the stock ledger (procurement)",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 10,
-          "testCount": 41
+          "codeCount": 15,
+          "testCount": 44
         },
         {
           "id": "FR-168",
@@ -8114,8 +8269,80 @@
           "title": "Segregation of duties gets a writer, not only a role list",
           "declared": "done",
           "status": "verified",
-          "codeCount": 4,
-          "testCount": 17
+          "codeCount": 5,
+          "testCount": 18
+        },
+        {
+          "id": "FR-299",
+          "title": "Mobile app shell below 768px",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 10,
+          "testCount": 52,
+          "evidence": [
+            "apps/server/src/app/(pm)/procurement/page.jsx",
+            "apps/server/src/app/(pm)/procurement/purchase-orders/page.jsx",
+            "apps/server/src/app/(pm)/procurement/receipts/page.jsx",
+            "apps/server/src/modules/procurement/components/UnsureWrite.jsx",
+            "apps/server/src/modules/procurement/components/phone/GrnCard.jsx",
+            "apps/server/src/modules/procurement/components/phone/OrdersPhone.jsx",
+            "apps/server/src/modules/procurement/components/phone/ReceiptsPhone.jsx",
+            "apps/server/src/modules/procurement/components/phone/ReceiveForm.jsx",
+            "apps/server/src/modules/procurement/components/phone/SuppliersPhone.jsx",
+            "apps/server/src/modules/procurement/components/phone/phone-ui.js",
+            "apps/server/tests/e2e/fr038-member-status.spec.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+            "apps/server/tests/e2e/fr164-procurement.spec.js",
+            "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
+            "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
+            "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-members.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/e2e/pipeline-release-holds.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/fr183-pos.test.js",
+            "apps/server/tests/integration/fr186-billing.test.js",
+            "apps/server/tests/integration/work-release-gates.test.js",
+            "apps/server/tests/unit/back-layers.test.js",
+            "apps/server/tests/unit/commerce-new-order.test.js",
+            "apps/server/tests/unit/commerce-orders-phone.test.js",
+            "apps/server/tests/unit/commerce-pos-checkout.test.js",
+            "apps/server/tests/unit/commerce-routes.test.js",
+            "apps/server/tests/unit/fr059-strategy-edit-ui.test.js",
+            "apps/server/tests/unit/fr060-business-home-read-model.test.js",
+            "apps/server/tests/unit/fr060-business-home-visibility.test.js",
+            "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
+            "apps/server/tests/unit/inventory-phone.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/member-list-view.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/overview-phone.test.js",
+            "apps/server/tests/unit/overview-split.test.js",
+            "apps/server/tests/unit/platform-users-view.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/procurement-view.test.js",
+            "apps/server/tests/unit/profile-permission-service.test.js",
+            "apps/server/tests/unit/project-execution-backpath.test.js",
+            "apps/server/tests/unit/project-roadmap-ui.test.js",
+            "apps/server/tests/unit/project-work-route.test.js",
+            "apps/server/tests/unit/route-reachability.test.js",
+            "apps/server/tests/unit/scm-console-routes.test.js",
+            "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/unsure-write.test.js",
+            "apps/server/tests/unit/work-board-phone.test.js"
+          ]
         }
       ],
       "checks": {
@@ -8151,12 +8378,18 @@
           "gaps": []
         },
         "runtimeContract": {
-          "status": "verified",
+          "status": "partial",
           "evidence": [
             "docs/TRACE.md",
             "src/modules/project-manager/import/plan-schema.js"
           ],
-          "gaps": []
+          "gaps": [
+            {
+              "id": "CONTRACT-001",
+              "severity": "medium",
+              "summary": "At least one requirement in this domain is not fully code-and-test verified"
+            }
+          ]
         },
         "jsonSchema": {
           "status": "not_applicable",
@@ -8188,11 +8421,17 @@
           }
         },
         "tests": {
-          "status": "verified",
+          "status": "partial",
           "evidence": [
             "docs/TRACE.md"
           ],
-          "gaps": []
+          "gaps": [
+            {
+              "id": "TEST-001",
+              "severity": "medium",
+              "summary": "At least one requirement lacks complete code-and-test evidence"
+            }
+          ]
         }
       },
       "evidence": [
@@ -8206,7 +8445,90 @@
         "src/modules/project-manager/api-docs/openapi.js",
         "src/modules/project-manager/import/plan-schema.js"
       ],
-      "gaps": [],
+      "gaps": [
+        {
+          "id": "CONTRACT-001",
+          "severity": "medium",
+          "check": "runtimeContract",
+          "summary": "At least one requirement in this domain is not fully code-and-test verified"
+        },
+        {
+          "id": "TEST-001",
+          "severity": "medium",
+          "check": "tests",
+          "summary": "At least one requirement lacks complete code-and-test evidence"
+        },
+        {
+          "id": "REQ-FR-299",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-299 is partial",
+          "evidence": [
+            "apps/server/src/app/(pm)/procurement/page.jsx",
+            "apps/server/src/app/(pm)/procurement/purchase-orders/page.jsx",
+            "apps/server/src/app/(pm)/procurement/receipts/page.jsx",
+            "apps/server/src/modules/procurement/components/UnsureWrite.jsx",
+            "apps/server/src/modules/procurement/components/phone/GrnCard.jsx",
+            "apps/server/src/modules/procurement/components/phone/OrdersPhone.jsx",
+            "apps/server/src/modules/procurement/components/phone/ReceiptsPhone.jsx",
+            "apps/server/src/modules/procurement/components/phone/ReceiveForm.jsx",
+            "apps/server/src/modules/procurement/components/phone/SuppliersPhone.jsx",
+            "apps/server/src/modules/procurement/components/phone/phone-ui.js",
+            "apps/server/tests/e2e/fr038-member-status.spec.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+            "apps/server/tests/e2e/fr164-procurement.spec.js",
+            "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
+            "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
+            "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-inventory.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-members.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-work.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/e2e/pipeline-release-holds.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/fr183-pos.test.js",
+            "apps/server/tests/integration/fr186-billing.test.js",
+            "apps/server/tests/integration/work-release-gates.test.js",
+            "apps/server/tests/unit/back-layers.test.js",
+            "apps/server/tests/unit/commerce-new-order.test.js",
+            "apps/server/tests/unit/commerce-orders-phone.test.js",
+            "apps/server/tests/unit/commerce-pos-checkout.test.js",
+            "apps/server/tests/unit/commerce-routes.test.js",
+            "apps/server/tests/unit/fr059-strategy-edit-ui.test.js",
+            "apps/server/tests/unit/fr060-business-home-read-model.test.js",
+            "apps/server/tests/unit/fr060-business-home-visibility.test.js",
+            "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
+            "apps/server/tests/unit/inventory-phone.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/member-list-view.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/overview-phone.test.js",
+            "apps/server/tests/unit/overview-split.test.js",
+            "apps/server/tests/unit/platform-users-view.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/procurement-view.test.js",
+            "apps/server/tests/unit/profile-permission-service.test.js",
+            "apps/server/tests/unit/project-execution-backpath.test.js",
+            "apps/server/tests/unit/project-roadmap-ui.test.js",
+            "apps/server/tests/unit/project-work-route.test.js",
+            "apps/server/tests/unit/route-reachability.test.js",
+            "apps/server/tests/unit/scm-console-routes.test.js",
+            "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/unsure-write.test.js",
+            "apps/server/tests/unit/work-board-phone.test.js"
+          ]
+        }
+      ],
       "details": {
         "routes": 17,
         "apiRoutes": 13,
@@ -9262,7 +9584,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 48
+          "testCount": 51
         },
         {
           "id": "FR-165",
@@ -9270,7 +9592,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 41
+          "testCount": 44
         },
         {
           "id": "FR-166",
@@ -10300,7 +10622,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 17,
-          "testCount": 45,
+          "testCount": 52,
           "evidence": [
             "apps/server/src/app/(pm)/overview/page.jsx",
             "apps/server/src/app/(pm)/platform/users/page.jsx",
@@ -10322,6 +10644,8 @@
             "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+            "apps/server/tests/e2e/fr164-procurement.spec.js",
+            "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr186-billing-pos.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
@@ -10331,6 +10655,7 @@
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
             "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
@@ -10348,6 +10673,7 @@
             "apps/server/tests/unit/fr060-business-home-read-model.test.js",
             "apps/server/tests/unit/fr060-business-home-visibility.test.js",
             "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
             "apps/server/tests/unit/inventory-phone.test.js",
             "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/member-list-view.test.js",
@@ -10356,6 +10682,8 @@
             "apps/server/tests/unit/overview-phone.test.js",
             "apps/server/tests/unit/overview-split.test.js",
             "apps/server/tests/unit/platform-users-view.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/procurement-view.test.js",
             "apps/server/tests/unit/profile-permission-service.test.js",
             "apps/server/tests/unit/project-execution-backpath.test.js",
             "apps/server/tests/unit/project-roadmap-ui.test.js",
@@ -10363,6 +10691,7 @@
             "apps/server/tests/unit/route-reachability.test.js",
             "apps/server/tests/unit/scm-console-routes.test.js",
             "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
           ]
         }
@@ -11218,6 +11547,8 @@
             "apps/server/tests/e2e/fr038-member-status.spec.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+            "apps/server/tests/e2e/fr164-procurement.spec.js",
+            "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
             "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
             "apps/server/tests/e2e/fr186-billing-pos.spec.js",
             "apps/server/tests/e2e/fr250-navigation.spec.js",
@@ -11227,6 +11558,7 @@
             "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
             "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
             "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
             "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
             "apps/server/tests/e2e/navigation-reachability.spec.js",
@@ -11244,6 +11576,7 @@
             "apps/server/tests/unit/fr060-business-home-read-model.test.js",
             "apps/server/tests/unit/fr060-business-home-visibility.test.js",
             "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
             "apps/server/tests/unit/inventory-phone.test.js",
             "apps/server/tests/unit/inventory-routes.test.js",
             "apps/server/tests/unit/member-list-view.test.js",
@@ -11252,6 +11585,8 @@
             "apps/server/tests/unit/overview-phone.test.js",
             "apps/server/tests/unit/overview-split.test.js",
             "apps/server/tests/unit/platform-users-view.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/procurement-view.test.js",
             "apps/server/tests/unit/profile-permission-service.test.js",
             "apps/server/tests/unit/project-execution-backpath.test.js",
             "apps/server/tests/unit/project-roadmap-ui.test.js",
@@ -11259,6 +11594,7 @@
             "apps/server/tests/unit/route-reachability.test.js",
             "apps/server/tests/unit/scm-console-routes.test.js",
             "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+            "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
           ]
         }
@@ -14448,16 +14784,16 @@
           "title": "Suppliers and purchase orders (procurement)",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 28,
-          "testCount": 48
+          "codeCount": 33,
+          "testCount": 51
         },
         {
           "id": "FR-165",
           "title": "Goods receipts into the stock ledger (procurement)",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 16,
-          "testCount": 41
+          "codeCount": 23,
+          "testCount": 44
         }
       ],
       "evidence": [
@@ -14481,6 +14817,8 @@
         "apps/server/src/app/api/procurement/suppliers/route.js",
         "apps/server/src/config/domains.js",
         "apps/server/src/lib/module-tabs.js",
+        "apps/server/src/lib/procurement-view.js",
+        "apps/server/src/lib/unsure-write.js",
         "apps/server/src/lib/validation/enums.js",
         "apps/server/src/modules/identity/rbac.js",
         "apps/server/src/modules/inventory/application/scm-core-facade.js",
@@ -14489,7 +14827,13 @@
         "apps/server/src/modules/procurement/application/purchase-order-service.js",
         "apps/server/src/modules/procurement/application/supplier-cost-sheet-service.js",
         "apps/server/src/modules/procurement/application/supplier-service.js",
+        "apps/server/src/modules/procurement/components/UnsureWrite.jsx",
         "apps/server/src/modules/procurement/components/cost-sheet-ui.js",
+        "apps/server/src/modules/procurement/components/phone/GrnCard.jsx",
+        "apps/server/src/modules/procurement/components/phone/OrdersPhone.jsx",
+        "apps/server/src/modules/procurement/components/phone/ReceiptsPhone.jsx",
+        "apps/server/src/modules/procurement/components/phone/ReceiveForm.jsx",
+        "apps/server/src/modules/procurement/components/phone/SuppliersPhone.jsx",
         "apps/server/src/modules/procurement/domain/procurement.js",
         "apps/server/src/modules/procurement/index.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
@@ -14499,6 +14843,7 @@
         "apps/server/tests/e2e/fr164-supplier-cost-sheet-import.spec.js",
         "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
         "apps/server/tests/integration/backup.test.js",
         "apps/server/tests/integration/code-allocation-retry.test.js",
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
@@ -14539,11 +14884,13 @@
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/procurement-domain.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/procurement-view.test.js",
         "apps/server/tests/unit/scm-core-facade.test.js",
         "apps/server/tests/unit/scm-cost-sheet-parity.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/supplier-cost-sheet-routes.test.js",
-        "apps/server/tests/unit/supplier-cost-sheet-ui.test.js"
+        "apps/server/tests/unit/supplier-cost-sheet-ui.test.js",
+        "apps/server/tests/unit/unsure-write.test.js"
       ]
     },
     {
@@ -15073,8 +15420,8 @@
           "title": "Segregation of duties gets a writer, not only a role list",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 10,
-          "testCount": 17
+          "codeCount": 11,
+          "testCount": 18
         },
         {
           "id": "FR-197",
@@ -15119,6 +15466,7 @@
         "apps/server/src/modules/identity/superadmin-grant.js",
         "apps/server/src/modules/identity/workspace-membership-service.js",
         "apps/server/src/modules/procurement/application/goods-receipt-service.js",
+        "apps/server/src/modules/procurement/components/phone/ReceiveForm.jsx",
         "apps/server/src/modules/procurement/domain/procurement.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/backup-service.js",
@@ -15127,6 +15475,7 @@
         "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
         "apps/server/tests/e2e/fr299-mobile-new-order.spec.js",
         "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
         "apps/server/tests/integration/backup.test.js",
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
         "apps/server/tests/integration/fr074-portfolio-placement.test.js",
@@ -24268,6 +24617,7 @@
         "commerce",
         "identity",
         "inventory",
+        "procurement",
         "project-manager"
       ],
       "useCase": "ใช้งานบนโทรศัพท์ได้ด้วยหัวจอแถวเดียว แถบล่างที่มีชื่อ และเมนูรวม โดยไม่ต้องเลื่อนจอแนวนอน",
@@ -24283,8 +24633,8 @@
           "title": "Mobile app shell below 768px",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 45,
-          "testCount": 45
+          "codeCount": 57,
+          "testCount": 52
         }
       ],
       "evidence": [
@@ -24292,6 +24642,9 @@
         "apps/server/src/app/(pm)/inventory/page.jsx",
         "apps/server/src/app/(pm)/overview/page.jsx",
         "apps/server/src/app/(pm)/platform/users/page.jsx",
+        "apps/server/src/app/(pm)/procurement/page.jsx",
+        "apps/server/src/app/(pm)/procurement/purchase-orders/page.jsx",
+        "apps/server/src/app/(pm)/procurement/receipts/page.jsx",
         "apps/server/src/app/(pm)/projects/[projectId]/all-work/page.jsx",
         "apps/server/src/app/(pm)/projects/[projectId]/board/page.jsx",
         "apps/server/src/app/(pm)/projects/[projectId]/layout.jsx",
@@ -24309,6 +24662,8 @@
         "apps/server/src/lib/overview-phone-view.js",
         "apps/server/src/lib/phone-failure.js",
         "apps/server/src/lib/pos-checkout.js",
+        "apps/server/src/lib/procurement-view.js",
+        "apps/server/src/lib/unsure-write.js",
         "apps/server/src/lib/use-back-layers.js",
         "apps/server/src/lib/use-is-phone.js",
         "apps/server/src/lib/work-board-view.js",
@@ -24325,6 +24680,13 @@
         "apps/server/src/modules/inventory/components/phone/PhoneInventory.jsx",
         "apps/server/src/modules/inventory/components/phone/ProductList.jsx",
         "apps/server/src/modules/inventory/ui/stock-phone-view.js",
+        "apps/server/src/modules/procurement/components/UnsureWrite.jsx",
+        "apps/server/src/modules/procurement/components/phone/GrnCard.jsx",
+        "apps/server/src/modules/procurement/components/phone/OrdersPhone.jsx",
+        "apps/server/src/modules/procurement/components/phone/ReceiptsPhone.jsx",
+        "apps/server/src/modules/procurement/components/phone/ReceiveForm.jsx",
+        "apps/server/src/modules/procurement/components/phone/SuppliersPhone.jsx",
+        "apps/server/src/modules/procurement/components/phone/phone-ui.js",
         "apps/server/src/modules/project-manager/components/WorkViewTabs.jsx",
         "apps/server/src/modules/project-manager/components/phone/MoveStatusSheet.jsx",
         "apps/server/src/modules/project-manager/components/phone/PhoneBoard.jsx",
@@ -24336,6 +24698,8 @@
         "apps/server/tests/e2e/fr038-member-status.spec.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr059-strategy-edit.spec.js",
+        "apps/server/tests/e2e/fr164-procurement.spec.js",
+        "apps/server/tests/e2e/fr165-receipt-workstation.spec.js",
         "apps/server/tests/e2e/fr166-commerce-orders.spec.js",
         "apps/server/tests/e2e/fr186-billing-pos.spec.js",
         "apps/server/tests/e2e/fr250-navigation.spec.js",
@@ -24345,6 +24709,7 @@
         "apps/server/tests/e2e/fr299-mobile-orders.spec.js",
         "apps/server/tests/e2e/fr299-mobile-overview.spec.js",
         "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-procurement.spec.js",
         "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
         "apps/server/tests/e2e/fr299-mobile-work.spec.js",
         "apps/server/tests/e2e/navigation-reachability.spec.js",
@@ -24362,6 +24727,7 @@
         "apps/server/tests/unit/fr060-business-home-read-model.test.js",
         "apps/server/tests/unit/fr060-business-home-visibility.test.js",
         "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+        "apps/server/tests/unit/goods-receipts-self-attestation.test.js",
         "apps/server/tests/unit/inventory-phone.test.js",
         "apps/server/tests/unit/inventory-routes.test.js",
         "apps/server/tests/unit/member-list-view.test.js",
@@ -24370,6 +24736,8 @@
         "apps/server/tests/unit/overview-phone.test.js",
         "apps/server/tests/unit/overview-split.test.js",
         "apps/server/tests/unit/platform-users-view.test.js",
+        "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/procurement-view.test.js",
         "apps/server/tests/unit/profile-permission-service.test.js",
         "apps/server/tests/unit/project-execution-backpath.test.js",
         "apps/server/tests/unit/project-roadmap-ui.test.js",
@@ -24377,6 +24745,7 @@
         "apps/server/tests/unit/route-reachability.test.js",
         "apps/server/tests/unit/scm-console-routes.test.js",
         "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
+        "apps/server/tests/unit/unsure-write.test.js",
         "apps/server/tests/unit/work-board-phone.test.js"
       ]
     }
