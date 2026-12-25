@@ -37,12 +37,12 @@
   "overall": {
     "status": "partial",
     "domainCount": 15,
-    "featureCount": 181,
+    "featureCount": 185,
     "readyFeatureCount": 121,
-    "requirementCount": 286,
+    "requirementCount": 290,
     "verifiedRequirementCount": 246,
-    "progressPercent": 93.4,
-    "gapCount": 99,
+    "progressPercent": 93.2,
+    "gapCount": 103,
     "gaps": [
       {
         "domain": "agent",
@@ -2390,6 +2390,77 @@
           "apps/server/tests/unit/viewer-failure.test.js",
           "apps/server/tests/unit/viewer-gate.test.js"
         ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-302",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-302 is partial",
+        "evidence": [
+          "apps/server/src/app/(pm)/projects/[projectId]/reviews/page.jsx",
+          "apps/server/src/app/api/projects/[id]/approvals/route.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
+          "apps/server/src/modules/project-manager/application/delivery-governance-read.js",
+          "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+          "apps/server/tests/integration/delivery-governance-read.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/unit/delivery-governance-ui.test.js"
+        ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-303",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-303 is partial",
+        "evidence": [
+          "apps/server/src/app/(pm)/projects/[projectId]/release-evidence/page.jsx",
+          "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+          "apps/server/tests/unit/delivery-governance-ui.test.js"
+        ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-304",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-304 is partial",
+        "evidence": [
+          "apps/server/src/app/(pm)/projects/[projectId]/activity/page.jsx",
+          "apps/server/src/app/api/projects/[id]/activity/route.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
+          "apps/server/src/modules/project-manager/application/delivery-governance-read.js",
+          "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+          "apps/server/tests/integration/delivery-governance-read.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/unit/delivery-governance-ui.test.js"
+        ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-305",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-305 is partial",
+        "evidence": [
+          "apps/server/src/app/(pm)/governance/page.jsx",
+          "apps/server/src/app/api/projects/governance-overview/route.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
+          "apps/server/src/modules/project-manager/application/delivery-governance-read.js",
+          "apps/server/src/modules/project-manager/components/ProjectTabs.jsx",
+          "apps/server/src/modules/project-manager/navigation.js",
+          "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+          "apps/server/tests/e2e/fr250-navigation.spec.js",
+          "apps/server/tests/e2e/navigation-reachability.spec.js",
+          "apps/server/tests/e2e/project-domain-view.spec.js",
+          "apps/server/tests/e2e/project-feature-view.spec.js",
+          "apps/server/tests/integration/delivery-governance-read.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/unit/delivery-governance-ui.test.js",
+          "apps/server/tests/unit/fr250-navigation.test.js",
+          "apps/server/tests/unit/project-work-route.test.js"
+        ]
       }
     ]
   },
@@ -2831,7 +2902,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 387,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -3738,7 +3809,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 387,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -5322,7 +5393,7 @@
           "details": {
             "routes": 39,
             "inventoried": 37,
-            "openApiPaths": 387,
+            "openApiPaths": 390,
             "missingFromOpenApi": 1
           }
         },
@@ -6199,7 +6270,7 @@
           "details": {
             "routes": 19,
             "inventoried": 19,
-            "openApiPaths": 387,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -6741,7 +6812,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 387,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -7998,7 +8069,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 387,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -8240,7 +8311,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 387,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -8494,7 +8565,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 387,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -8904,7 +8975,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 387,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -9202,7 +9273,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 387,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -11006,8 +11077,8 @@
           "title": "Effectful Project Manager Agent/Fleet steps enter a durable approval gateway before admission",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 4,
-          "testCount": 4
+          "codeCount": 6,
+          "testCount": 6
         },
         {
           "id": "FR-273",
@@ -11657,6 +11728,81 @@
             "apps/server/tests/unit/viewer-failure.test.js",
             "apps/server/tests/unit/viewer-gate.test.js"
           ]
+        },
+        {
+          "id": "FR-302",
+          "title": "Project review queue",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 5,
+          "testCount": 3,
+          "evidence": [
+            "apps/server/src/app/(pm)/projects/[projectId]/reviews/page.jsx",
+            "apps/server/src/app/api/projects/[id]/approvals/route.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/src/modules/project-manager/application/delivery-governance-read.js",
+            "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+            "apps/server/tests/integration/delivery-governance-read.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/unit/delivery-governance-ui.test.js"
+          ]
+        },
+        {
+          "id": "FR-303",
+          "title": "Project release evidence view",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 2,
+          "testCount": 1,
+          "evidence": [
+            "apps/server/src/app/(pm)/projects/[projectId]/release-evidence/page.jsx",
+            "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+            "apps/server/tests/unit/delivery-governance-ui.test.js"
+          ]
+        },
+        {
+          "id": "FR-304",
+          "title": "Project activity feed",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 5,
+          "testCount": 3,
+          "evidence": [
+            "apps/server/src/app/(pm)/projects/[projectId]/activity/page.jsx",
+            "apps/server/src/app/api/projects/[id]/activity/route.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/src/modules/project-manager/application/delivery-governance-read.js",
+            "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+            "apps/server/tests/integration/delivery-governance-read.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/unit/delivery-governance-ui.test.js"
+          ]
+        },
+        {
+          "id": "FR-305",
+          "title": "Delivery Governance navigation",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 7,
+          "testCount": 9,
+          "evidence": [
+            "apps/server/src/app/(pm)/governance/page.jsx",
+            "apps/server/src/app/api/projects/governance-overview/route.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/src/modules/project-manager/application/delivery-governance-read.js",
+            "apps/server/src/modules/project-manager/components/ProjectTabs.jsx",
+            "apps/server/src/modules/project-manager/navigation.js",
+            "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/e2e/project-domain-view.spec.js",
+            "apps/server/tests/e2e/project-feature-view.spec.js",
+            "apps/server/tests/integration/delivery-governance-read.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/unit/delivery-governance-ui.test.js",
+            "apps/server/tests/unit/fr250-navigation.test.js",
+            "apps/server/tests/unit/project-work-route.test.js"
+          ]
         }
       ],
       "checks": {
@@ -11677,8 +11823,8 @@
             }
           ],
           "details": {
-            "routes": 47,
-            "inventoried": 47,
+            "routes": 51,
+            "inventoried": 51,
             "missing": 0
           }
         },
@@ -11690,9 +11836,9 @@
           ],
           "gaps": [],
           "details": {
-            "routes": 201,
-            "inventoried": 201,
-            "openApiPaths": 387,
+            "routes": 204,
+            "inventoried": 204,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -11759,7 +11905,7 @@
           "details": {
             "mutations": 150,
             "guardedMutations": 149,
-            "reads": 94,
+            "reads": 97,
             "unguardedReads": 14
           }
         },
@@ -12684,12 +12830,79 @@
             "apps/server/tests/unit/viewer-failure.test.js",
             "apps/server/tests/unit/viewer-gate.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-302",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-302 is partial",
+          "evidence": [
+            "apps/server/src/app/(pm)/projects/[projectId]/reviews/page.jsx",
+            "apps/server/src/app/api/projects/[id]/approvals/route.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/src/modules/project-manager/application/delivery-governance-read.js",
+            "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+            "apps/server/tests/integration/delivery-governance-read.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/unit/delivery-governance-ui.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-303",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-303 is partial",
+          "evidence": [
+            "apps/server/src/app/(pm)/projects/[projectId]/release-evidence/page.jsx",
+            "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+            "apps/server/tests/unit/delivery-governance-ui.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-304",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-304 is partial",
+          "evidence": [
+            "apps/server/src/app/(pm)/projects/[projectId]/activity/page.jsx",
+            "apps/server/src/app/api/projects/[id]/activity/route.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/src/modules/project-manager/application/delivery-governance-read.js",
+            "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+            "apps/server/tests/integration/delivery-governance-read.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/unit/delivery-governance-ui.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-305",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-305 is partial",
+          "evidence": [
+            "apps/server/src/app/(pm)/governance/page.jsx",
+            "apps/server/src/app/api/projects/governance-overview/route.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/src/modules/project-manager/application/delivery-governance-read.js",
+            "apps/server/src/modules/project-manager/components/ProjectTabs.jsx",
+            "apps/server/src/modules/project-manager/navigation.js",
+            "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/e2e/project-domain-view.spec.js",
+            "apps/server/tests/e2e/project-feature-view.spec.js",
+            "apps/server/tests/integration/delivery-governance-read.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/unit/delivery-governance-ui.test.js",
+            "apps/server/tests/unit/fr250-navigation.test.js",
+            "apps/server/tests/unit/project-work-route.test.js"
+          ]
         }
       ],
       "details": {
-        "routes": 248,
-        "apiRoutes": 201,
-        "pageRoutes": 47,
+        "routes": 255,
+        "apiRoutes": 204,
+        "pageRoutes": 51,
         "ownedModels": 53,
         "featureNotes": 45
       },
@@ -12751,11 +12964,15 @@
         "FR-293",
         "FR-294",
         "FR-295",
-        "FR-299"
+        "FR-299",
+        "FR-302",
+        "FR-303",
+        "FR-304",
+        "FR-305"
       ],
-      "featureCount": 58,
+      "featureCount": 62,
       "readyFeatureCount": 48,
-      "progressPercent": 96.8
+      "progressPercent": 96
     }
   },
   "features": [
@@ -24542,18 +24759,22 @@
           "title": "Effectful Project Manager Agent/Fleet steps enter a durable approval gateway before admission",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 4,
-          "testCount": 4
+          "codeCount": 6,
+          "testCount": 6
         }
       ],
       "evidence": [
+        "apps/server/src/app/(pm)/projects/[projectId]/reviews/page.jsx",
         "apps/server/src/app/api/projects/[id]/execution-runs/[executionRunId]/approvals/[approvalRequestId]/decision/route.js",
         "apps/server/src/app/api/projects/[id]/execution-runs/[executionRunId]/approvals/route.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/approval-gateway.js",
+        "apps/server/src/modules/project-manager/application/delivery-governance-read.js",
+        "apps/server/tests/integration/delivery-governance-read.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/project-approval-gateway.test.js",
         "apps/server/tests/postgres/project-approval-gateway-races.test.js",
+        "apps/server/tests/unit/delivery-governance-ui.test.js",
         "apps/server/tests/unit/production-migration-reconciliation.test.js"
       ]
     },
@@ -26057,6 +26278,169 @@
         "apps/server/tests/unit/topbar-no-dropdown.test.js",
         "apps/server/tests/unit/viewer-failure.test.js",
         "apps/server/tests/unit/viewer-gate.test.js"
+      ]
+    },
+    {
+      "id": "FR-302",
+      "title": "Project review queue: an authorized reader of one Project sees every FR-272 approval request of that Project across execution runs, with state, action class, expected effect, requester and expiry, a pending request past its expiry shown as expired; a current eligible reviewer other than the requester approves, or rejects with a reason, through the existing FR-272 decision route. Reading creates and changes nothing, and no request producer, grant or eligibility rule is added.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-302"
+      ],
+      "primaryDomain": "project-manager",
+      "contributorDomains": [
+        "project-manager"
+      ],
+      "useCase": "ดูคำขออนุมัติของโปรเจกต์ในที่เดียว และให้ผู้มีสิทธิ์ที่ไม่ใช่ผู้ขออนุมัติหรือปฏิเสธพร้อมเหตุผล",
+      "progressPercent": 80,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-302 is partial"
+      ],
+      "requirements": [
+        {
+          "id": "FR-302",
+          "title": "Project review queue",
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 5,
+          "testCount": 3
+        }
+      ],
+      "evidence": [
+        "apps/server/src/app/(pm)/projects/[projectId]/reviews/page.jsx",
+        "apps/server/src/app/api/projects/[id]/approvals/route.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
+        "apps/server/src/modules/project-manager/application/delivery-governance-read.js",
+        "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+        "apps/server/tests/integration/delivery-governance-read.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/unit/delivery-governance-ui.test.js"
+      ]
+    },
+    {
+      "id": "FR-303",
+      "title": "Project release evidence view: an authorized reader of one Project sees its gates with status, required flag, target date and recorded evidence, and how many required gates are satisfied (passed or waived). It is read-only, reads the existing gate list, and never presents data-pipeline runs as test or release evidence.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-303"
+      ],
+      "primaryDomain": "project-manager",
+      "contributorDomains": [
+        "project-manager"
+      ],
+      "useCase": "ดูด่านตรวจและหลักฐานทดสอบ/ปล่อยงานของโปรเจกต์ พร้อมจำนวนด่านบังคับที่ผ่านแล้ว แบบอ่านอย่างเดียว",
+      "progressPercent": 80,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-303 is partial"
+      ],
+      "requirements": [
+        {
+          "id": "FR-303",
+          "title": "Project release evidence view",
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 2,
+          "testCount": 1
+        }
+      ],
+      "evidence": [
+        "apps/server/src/app/(pm)/projects/[projectId]/release-evidence/page.jsx",
+        "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+        "apps/server/tests/unit/delivery-governance-ui.test.js"
+      ]
+    },
+    {
+      "id": "FR-304",
+      "title": "Project activity feed: an authorized reader of one Project sees the audit events of that Project and of its workstreams, containers, work items, milestones, gates, files, dependencies, execution runs and approval requests, newest first, paged and filterable by record type, with time, action, record title and actor name; raw payloads, before and after snapshots and events of other Projects are never returned, and the operator-only installation audit read is unchanged.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-304"
+      ],
+      "primaryDomain": "project-manager",
+      "contributorDomains": [
+        "project-manager"
+      ],
+      "useCase": "ดูกิจกรรมของโปรเจกต์เรียงใหม่ล่าสุด กรองตามประเภทได้ โดยไม่เปิดเผยข้อมูลดิบ",
+      "progressPercent": 80,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-304 is partial"
+      ],
+      "requirements": [
+        {
+          "id": "FR-304",
+          "title": "Project activity feed",
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 5,
+          "testCount": 3
+        }
+      ],
+      "evidence": [
+        "apps/server/src/app/(pm)/projects/[projectId]/activity/page.jsx",
+        "apps/server/src/app/api/projects/[id]/activity/route.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
+        "apps/server/src/modules/project-manager/application/delivery-governance-read.js",
+        "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+        "apps/server/tests/integration/delivery-governance-read.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/unit/delivery-governance-ui.test.js"
+      ]
+    },
+    {
+      "id": "FR-305",
+      "title": "Delivery Governance navigation: the Delivery Governance module opens a Business-level Project picker showing pending reviews and unsatisfied required gates per readable Project, and each Project has review, release evidence and activity tabs; Risks stays planned. It adds no grant, schema change or write path.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-305"
+      ],
+      "primaryDomain": "project-manager",
+      "contributorDomains": [
+        "project-manager"
+      ],
+      "useCase": "เปิดธรรมาภิบาลการส่งมอบจากเมนู เลือกโปรเจกต์ แล้วเข้าดูการตรวจทาน หลักฐาน และกิจกรรม",
+      "progressPercent": 80,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-305 is partial"
+      ],
+      "requirements": [
+        {
+          "id": "FR-305",
+          "title": "Delivery Governance navigation",
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 7,
+          "testCount": 9
+        }
+      ],
+      "evidence": [
+        "apps/server/src/app/(pm)/governance/page.jsx",
+        "apps/server/src/app/api/projects/governance-overview/route.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
+        "apps/server/src/modules/project-manager/application/delivery-governance-read.js",
+        "apps/server/src/modules/project-manager/components/ProjectTabs.jsx",
+        "apps/server/src/modules/project-manager/navigation.js",
+        "apps/server/src/modules/project-manager/views/governance/GovernanceViews.jsx",
+        "apps/server/tests/e2e/fr250-navigation.spec.js",
+        "apps/server/tests/e2e/navigation-reachability.spec.js",
+        "apps/server/tests/e2e/project-domain-view.spec.js",
+        "apps/server/tests/e2e/project-feature-view.spec.js",
+        "apps/server/tests/integration/delivery-governance-read.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/unit/delivery-governance-ui.test.js",
+        "apps/server/tests/unit/fr250-navigation.test.js",
+        "apps/server/tests/unit/project-work-route.test.js"
       ]
     }
   ],

@@ -428,6 +428,10 @@
     "FR-299",
     "FR-300",
     "FR-301",
+    "FR-302",
+    "FR-303",
+    "FR-304",
+    "FR-305",
     "NFR-001",
     "NFR-002",
     "NFR-003",
@@ -5549,6 +5553,58 @@
       "history": [
         {
           "anchor": "pos screen lock with a pin per staff member",
+          "since": "2026-12-25",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-302": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "53ee49005a0604a94bb698ba94714deabd0f0e5bbb68be95fe12243fa814f0bf",
+      "history": [
+        {
+          "anchor": "project review queue",
+          "since": "2026-12-25",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-303": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "02fe40176b8c97b2c2ef532dd4eedc5758795dc66bb3538c1fd66752b35f1345",
+      "history": [
+        {
+          "anchor": "project release evidence view",
+          "since": "2026-12-25",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-304": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "f39b212c9037c3617447602948c959816ad1be33fc5a0e33245cde5f1c31da91",
+      "history": [
+        {
+          "anchor": "project activity feed",
+          "since": "2026-12-25",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-305": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "73019133b634f5aee425269abc297c32a5872d9d4fb43c19455dc4aaa20507c5",
+      "history": [
+        {
+          "anchor": "delivery governance navigation",
           "since": "2026-12-25",
           "reason": "declared"
         }
