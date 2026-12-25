@@ -8,12 +8,15 @@
 // @req FR-065 — one PM-owned Import plan action is reachable from every
 // authorized live Project module shell and returns to the Project overview.
 // @req FR-077 — Inventory remains a read-only Project Management surface.
+// @req FR-305 — Delivery Governance tabs.
 // @spec ADR-096, SDD-019
 // @tested tests/unit/project-work-route.test.js, tests/e2e/project-domain-view.spec.js
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
+  Activity,
   CircleDot,
+  ClipboardCheck,
   ClipboardList,
   FileText,
   Folder,
@@ -35,6 +38,9 @@ const TAB_ICONS = {
   'rc.team': Users,
   'rc.files': Folder,
   'rc.repositories': GitBranch,
+  'dg.reviews': ClipboardCheck,
+  'dg.test-release': ClipboardList,
+  'dg.activity': Activity,
 }
 
 export default function ProjectTabs({ projectId, activeModule, authorizedProject }) {

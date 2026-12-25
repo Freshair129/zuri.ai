@@ -1,6 +1,6 @@
 ---
 id: ZAI:FEATURES
-version: "1.77.0b"
+version: "1.78.0b"
 status: active
 last_update: "2026-10-31,Codex Root"
 relations:
@@ -17,6 +17,8 @@ relations:
 ---
 
 # Features (FEAT registry)
+
+Version diff 1.77.0b to 1.78.0b (2026-12-25): adds FR-302..FR-305 readiness navigation for the Delivery Governance views under Project Manager. No FEAT membership, grant or schema change.
 
 Version diff 1.76.0b to 1.77.0b (2026-10-31): adds FR-295 handoff-client readiness navigation. The requirement remains planned; no deployment, Business import or permission is implied.
 
@@ -1169,6 +1171,26 @@ also rejects retired classification terminology in live authoritative documents.
     "id": "FR-300",
     "primaryDomain": "commerce",
     "useCase": "ขายหน้าร้านบนแท็บเล็ต เห็นตะกร้าและยอดรวมค้างด้านขวาตลอด รับเงินในแผงเดียวกันด้วยแป้นตัวเลขบนจอ"
+  },
+  {
+    "id": "FR-302",
+    "primaryDomain": "project-manager",
+    "useCase": "ดูคำขออนุมัติของโปรเจกต์ในที่เดียว และให้ผู้มีสิทธิ์ที่ไม่ใช่ผู้ขออนุมัติหรือปฏิเสธพร้อมเหตุผล"
+  },
+  {
+    "id": "FR-303",
+    "primaryDomain": "project-manager",
+    "useCase": "ดูด่านตรวจและหลักฐานทดสอบ/ปล่อยงานของโปรเจกต์ พร้อมจำนวนด่านบังคับที่ผ่านแล้ว แบบอ่านอย่างเดียว"
+  },
+  {
+    "id": "FR-304",
+    "primaryDomain": "project-manager",
+    "useCase": "ดูกิจกรรมของโปรเจกต์เรียงใหม่ล่าสุด กรองตามประเภทได้ โดยไม่เปิดเผยข้อมูลดิบ"
+  },
+  {
+    "id": "FR-305",
+    "primaryDomain": "project-manager",
+    "useCase": "เปิดธรรมาภิบาลการส่งมอบจากเมนู เลือกโปรเจกต์ แล้วเข้าดูการตรวจทาน หลักฐาน และกิจกรรม"
   }
 ]
 ```
