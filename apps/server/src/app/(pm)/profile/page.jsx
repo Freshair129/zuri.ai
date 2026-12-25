@@ -9,6 +9,7 @@ import { Card, ErrorState, PageHeader, SectionTitle } from '@/components/ui'
 import { LoadingCard, useFetch } from '@/modules/project-manager/components/useApi'
 import MfaSecurityCard from '@/modules/identity/ui/MfaSecurityCard'
 import LogoutAllCard from '@/modules/identity/ui/LogoutAllCard'
+import OwnPinCard from '@/modules/identity/ui/OwnPinCard'
 
 const LANGUAGE_KEY = 'zuri-v2-language'
 
@@ -54,6 +55,8 @@ export default function ProfilePage() {
         </Card>
         <LogoutAllCard active={data.session.active} />
         <MfaSecurityCard />
+        {/* @req FR-301 */}
+        <OwnPinCard personId={data.principal.id} name={data.principal.displayName} />
       </div>
     </div>
   )
