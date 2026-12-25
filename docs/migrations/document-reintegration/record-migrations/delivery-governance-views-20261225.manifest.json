@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "migrationId": "delivery-governance-views-20261225",
+  "base": {
+    "commit": "2637eafa5227678aac3a57429642881c1ec290b4",
+    "indexSha256": "1a1ee1de1b268bde77766487461ea15d548c39afdd14f1cb5e628c40b6fd2b89",
+    "ledgerSha256": "beda8527f456b9c9593d42036fedec674ee697ae25065addc633beb1a9b85e3d"
+  },
+  "approval": {
+    "path": "docs/change-requests/project-manager/delivery-governance-views-20261225.md",
+    "revision": "2637eafa5227678aac3a57429642881c1ec290b4",
+    "version": "0.1.0",
+    "sha256": "834c87c545bebca7e5aafd1194cb77cbdf7ec555c677e737d6905c0630ceb9a1"
+  },
+  "records": [
+    {
+      "id": "FR-302",
+      "family": "FR",
+      "statement": "Project review queue: an authorized reader of one Project sees every FR-272 approval request of that Project across execution runs, with state, action class, expected effect, requester and expiry, a pending request past its expiry shown as expired; a current eligible reviewer other than the requester approves, or rejects with a reason, through the existing FR-272 decision route. Reading creates and changes nothing, and no request producer, grant or eligibility rule is added.",
+      "statementSha256": "53ee49005a0604a94bb698ba94714deabd0f0e5bbb68be95fe12243fa814f0bf",
+      "subjectAnchor": "project review queue"
+    },
+    {
+      "id": "FR-303",
+      "family": "FR",
+      "statement": "Project release evidence view: an authorized reader of one Project sees its gates with status, required flag, target date and recorded evidence, and how many required gates are satisfied (passed or waived). It is read-only, reads the existing gate list, and never presents data-pipeline runs as test or release evidence.",
+      "statementSha256": "02fe40176b8c97b2c2ef532dd4eedc5758795dc66bb3538c1fd66752b35f1345",
+      "subjectAnchor": "project release evidence view"
+    },
+    {
+      "id": "FR-304",
+      "family": "FR",
+      "statement": "Project activity feed: an authorized reader of one Project sees the audit events of that Project and of its workstreams, containers, work items, milestones, gates, files, dependencies, execution runs and approval requests, newest first, paged and filterable by record type, with time, action, record title and actor name; raw payloads, before and after snapshots and events of other Projects are never returned, and the operator-only installation audit read is unchanged.",
+      "statementSha256": "f39b212c9037c3617447602948c959816ad1be33fc5a0e33245cde5f1c31da91",
+      "subjectAnchor": "project activity feed"
+    },
+    {
+      "id": "FR-305",
+      "family": "FR",
+      "statement": "Delivery Governance navigation: the Delivery Governance module opens a Business-level Project picker showing pending reviews and unsatisfied required gates per readable Project, and each Project has review, release evidence and activity tabs; Risks stays planned. It adds no grant, schema change or write path.",
+      "statementSha256": "73019133b634f5aee425269abc297c32a5872d9d4fb43c19455dc4aaa20507c5",
+      "subjectAnchor": "delivery governance navigation"
+    }
+  ]
+}
