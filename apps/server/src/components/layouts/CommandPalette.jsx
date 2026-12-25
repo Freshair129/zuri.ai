@@ -119,9 +119,21 @@ export default function CommandPalette({ open, onClose }) {
     if (open) {
       setQuery('')
       setCursor(0)
-      setTimeout(() => inputRef.current?.focus(), 30)
+      // At once: a delayed focus leaves typing and Escape on whatever opened it.
+      inputRef.current?.focus()
     }
   }, [open])
+
+  // Escape closes the palette wherever focus is — a result, the backdrop or the
+  // control that opened it — not only from the search field.
+  useEffect(() => {
+    if (!open) return undefined
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open, onClose])
 
   useEffect(() => setCursor(0), [query])
 
@@ -156,7 +168,6 @@ export default function CommandPalette({ open, onClose }) {
               if (e.key === 'ArrowDown') setCursor((c) => Math.min(c + 1, results.length - 1))
               else if (e.key === 'ArrowUp') setCursor((c) => Math.max(c - 1, 0))
               else if (e.key === 'Enter') go(results[cursor])
-              else if (e.key === 'Escape') onClose()
             }}
             aria-label="Command palette search"
           />

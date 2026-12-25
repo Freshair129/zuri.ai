@@ -356,8 +356,13 @@ test.describe('FR-300 tablet POS', () => {
     await opener.click()
     await drawer.getByRole('button', { name: 'ค้นหาเมนูหรือหน้า' }).click()
     await expect(drawer).toHaveCount(0)
-    await expect(page.getByRole('dialog').getByRole('textbox').or(page.getByRole('dialog').getByRole('combobox'))).toBeVisible()
+    const palette = page.getByRole('dialog', { name: 'Command palette' })
+    const paletteSearch = palette.getByRole('textbox', { name: 'Command palette search' })
+    await expect(paletteSearch).toBeFocused()
+    // Escape closes it wherever focus is, not only from the search field.
+    await paletteSearch.blur()
     await page.keyboard.press('Escape')
+    await expect(palette).toHaveCount(0)
 
     // The shortcut opens the palette over the sale, never behind the drawer.
     await opener.click()
@@ -367,6 +372,7 @@ test.describe('FR-300 tablet POS', () => {
     const search = page.getByRole('dialog').getByRole('textbox').or(page.getByRole('dialog').getByRole('combobox'))
     await expect(search).toBeFocused()
     await page.keyboard.press('Escape')
+    await expect(palette).toHaveCount(0)
 
     // Branch and warehouse are picked from the header.
     await page.getByRole('button', { name: /สาขาหลัก · คลังหลัก/ }).click()
