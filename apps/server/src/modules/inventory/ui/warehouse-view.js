@@ -80,6 +80,7 @@ export function moveCheck({ item, sourceId, targetId, quantity, lotCode = '', se
 
 const REFUSALS = {
   INVENTORY_INSUFFICIENT_STOCK: 'ยอดคงเหลือไม่พอ โหลดใหม่แล้วตรวจยอดอีกครั้ง',
+  INVENTORY_LOCATION_INSUFFICIENT_STOCK: 'จุดต้นทางมีของไม่พอ โหลดใหม่แล้วตรวจยอดในจุดนั้นอีกครั้ง',
   INVENTORY_LOT_INSUFFICIENT_STOCK: 'Lot นี้เหลือไม่พอ',
   INVENTORY_LOT_STORAGE_EXPIRED: 'Lot เก็บเกินอายุที่กำหนด ต้องบำรุงรักษาก่อนย้าย',
   INVENTORY_TRANSFER_LOT_UNKNOWN: 'ของบางส่วนในจุดนี้ไม่มี Lot จึงย้ายไม่ได้',

@@ -86,6 +86,7 @@ describe('transferErrorText', () => {
   it('says in Thai why a move was refused', () => {
     expect(transferErrorText('Business not found', 404)).toContain('สิทธิ์')
     expect(transferErrorText('INVENTORY_INSUFFICIENT_STOCK', 409)).toContain('ไม่พอ')
+    expect(transferErrorText('INVENTORY_LOCATION_INSUFFICIENT_STOCK', 409)).toContain('จุดต้นทางมีของไม่พอ')
     expect(transferErrorText('SOMETHING_ELSE', 409)).toContain('SOMETHING_ELSE')
   })
 })
