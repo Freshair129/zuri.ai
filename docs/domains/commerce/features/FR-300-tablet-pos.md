@@ -24,6 +24,7 @@ Decision: [ADR-125](../../../decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md) 
 | Header, rail, drawer, on `/commerce/pos` only | `apps/server/src/components/layouts/TabletShell.jsx`, `AppShell.jsx` |
 | Tiles, cart, payment, result | `apps/server/src/modules/commerce/components/tablet/PosTablet.jsx` |
 | State and the one checkout write | `PosWorkspace.jsx`, shared with phone and desktop |
+| No sale from a double tap on "รับเงิน" (phone too) | `apps/server/src/lib/use-settled.js` |
 | Keypad entry rule | `apps/server/src/lib/pos-checkout.js` (`keypadInput`) |
 
 The drawer renders the desktop domain bar and section menu themselves, so grants

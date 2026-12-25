@@ -18,6 +18,7 @@ import PhoneScreen from '@/components/phone/PhoneScreen'
 import PhoneTabs from '@/components/phone/PhoneTabs'
 import { Feedback, LoadFailure } from '@/components/phone/PhoneNotices'
 import { COMMERCE_TABS } from '@/lib/module-tabs'
+import { useSettled } from '@/lib/use-settled'
 import { PAYMENT_METHODS } from '@/lib/validation/enums'
 import { METHOD_LABEL, baht } from '@/lib/commerce-orders-view'
 import { changeSatang, checkoutBlocked, discountTooBig, lineTotal, quickCashAmounts, totalOf, validUnitPrice } from '@/lib/pos-checkout'
@@ -121,6 +122,7 @@ export default function PosPhone({ business, catalogue, loadError, onReload, ste
   } = sale
   const [query, setQuery] = useState('')
   const [extra, setExtra] = useState(false)
+  const settled = useSettled(step === 'pay' && !result)
   const items = catalogue?.items || []
   const itemOf = (line) => items.find((item) => item.productId === line.productId)
   const total = totalOf(lines)
@@ -237,7 +239,7 @@ export default function PosPhone({ business, catalogue, loadError, onReload, ste
             {/* In the bar, next to the button: the cashier cannot miss a refusal. */}
             {refusal}
             {(!branchId || !warehouseLocationId) && <p className="text-[12px] text-[var(--status-danger)]">กลับไปเลือกสาขาและคลังก่อน</p>}
-            <button type="button" className={primary} disabled={unsure || checkoutBlocked({ busy, lines, branchId, warehouseLocationId, paymentMethod, receivedAmount }) || !lines.every(lineReady)} onClick={checkout}>
+            <button type="button" className={primary} disabled={!settled || unsure || checkoutBlocked({ busy, lines, branchId, warehouseLocationId, paymentMethod, receivedAmount }) || !lines.every(lineReady)} onClick={checkout}>
               {busy ? 'กำลังบันทึก…' : `บันทึกการขาย · ฿${baht(total)}`}
             </button>
           </div>}

@@ -17,6 +17,7 @@ import { TabletHeaderSlot } from '@/components/layouts/TabletShell'
 import { Feedback, LoadFailure } from '@/components/phone/PhoneNotices'
 import { ModuleTabs } from '@/components/ui'
 import { COMMERCE_TABS } from '@/lib/module-tabs'
+import { useSettled } from '@/lib/use-settled'
 import { METHOD_LABEL, baht } from '@/lib/commerce-orders-view'
 import { changeSatang, checkoutBlocked, isCashEntry, keypadInput, quickCashAmounts, totalOf } from '@/lib/pos-checkout'
 import PaymentQR from '../PaymentQR'
@@ -90,6 +91,7 @@ export default function PosTablet({ business, catalogue, loadError, onReload, st
   const cash = paymentMethod === 'CASH'
   const change = changeSatang(lines, receivedAmount)
   const short = change < 0 && receivedAmount !== ''
+  const settled = useSettled(paying && !result)
 
   // A new line has no price yet, and only the cart view can take one.
   const add = (item) => {
@@ -139,7 +141,7 @@ export default function PosTablet({ business, catalogue, loadError, onReload, st
         {(!branchId || !warehouseLocationId) && <p className="text-[12px] text-[var(--status-danger)]">เลือกสาขาและคลังที่หัวจอก่อน</p>}
         {!priced && <p className="text-[12px] text-[var(--status-danger)]">กลับไปกรอกราคาให้ครบ</p>}
         {cash && <Amount label={short ? 'ยังขาด' : 'เงินทอน'} testId="pos-change" danger={short} value={receivedAmount === '' ? '—' : `฿${baht(Math.abs(change) / 100)}`} />}
-        <button type="button" className={primary} disabled={unsure || !priced || checkoutBlocked({ busy, lines, branchId, warehouseLocationId, paymentMethod, receivedAmount })} onClick={checkout}>
+        <button type="button" className={primary} disabled={!settled || unsure || !priced || checkoutBlocked({ busy, lines, branchId, warehouseLocationId, paymentMethod, receivedAmount })} onClick={checkout}>
           {busy ? 'กำลังบันทึก…' : `บันทึกการขาย · ฿${baht(total)}`}
         </button>
       </>}

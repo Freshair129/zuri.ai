@@ -1,7 +1,7 @@
 ---
 id: ZAI:ADR-125
 title: Below 768px the Business shell becomes a mobile app shell
-version: "1.7.0"
+version: "1.8.0"
 status: accepted
 created_at: "2026-12-22"
 last_update: "2026-12-25"
@@ -170,6 +170,11 @@ amends D1's "at 768px and above nothing changes". The design is
   shared with D7 and the desktop console, so a width change cannot drop the
   cart, the unanswered-checkout block or the result.
 
+On the phone (D7) and the tablet, the save button takes no tap for half a
+second after the payment step appears (added 2026-12-25 from a review finding):
+it sits where "รับเงิน" was, the chosen method outlives a sale, and a non-cash
+sale needs nothing else, so a double tap could record one unseen.
+
 Below 768px (D7), from 1280px and on every other page nothing changes. Back
 button handling (D6) is not extended to the tablet layout.
 
@@ -265,3 +270,4 @@ run 51237458696 on the fix branch had 305 passed, none flaky.
 | 1.5.0 | 2026-12-23 | accepted | Open item 3: order creation takes a per-draft idempotency key (delegated to the lead session) | uncommitted | Claude |
 | 1.6.0 | 2026-12-24 | accepted | D7: POS and procurement phone screens (owner go-ahead in chat) | uncommitted | Claude |
 | 1.7.0 | 2026-12-25 | accepted | D8: tablet POS layout, 768-1279px on `/commerce/pos` only, FR-300 (owner approved the mockup in chat) | uncommitted | Claude |
+| 1.8.0 | 2026-12-25 | accepted | D7/D8: the phone and tablet save button ignores taps for a moment after the payment step appears (review finding, implementing agent) | uncommitted | Claude |

@@ -24821,7 +24821,7 @@
           "title": "Mobile app shell below 768px",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 57,
+          "codeCount": 58,
           "testCount": 53
         }
       ],
@@ -24854,6 +24854,7 @@
         "apps/server/src/lib/unsure-write.js",
         "apps/server/src/lib/use-back-layers.js",
         "apps/server/src/lib/use-is-phone.js",
+        "apps/server/src/lib/use-settled.js",
         "apps/server/src/lib/work-board-view.js",
         "apps/server/src/modules/commerce/components/PaymentQR.jsx",
         "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
@@ -24964,7 +24965,7 @@
           "title": "Tablet point of sale from 768px to 1279px",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 10,
+          "codeCount": 11,
           "testCount": 15
         }
       ],
@@ -24976,6 +24977,7 @@
         "apps/server/src/components/layouts/TabletShell.jsx",
         "apps/server/src/lib/pos-checkout.js",
         "apps/server/src/lib/use-is-phone.js",
+        "apps/server/src/lib/use-settled.js",
         "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
         "apps/server/src/modules/commerce/components/phone/PosPhone.jsx",
         "apps/server/src/modules/commerce/components/tablet/PosTablet.jsx",

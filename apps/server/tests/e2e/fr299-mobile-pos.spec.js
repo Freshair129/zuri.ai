@@ -138,6 +138,7 @@ test.describe('FR-299 mobile POS', () => {
     await expect(pay.getByLabel('รับเงินสด', { exact: true })).toHaveValue('200')
 
     // Step 4: two taps before the button repaints make one sale.
+    await expect(confirm).toBeEnabled()
     await confirm.evaluate((b) => { b.click(); b.click() })
     const done = screen(page, 'บันทึกการขายแล้ว')
     await expect(done.getByTestId('pos-change')).toHaveText('฿65.00')
@@ -215,6 +216,32 @@ test.describe('FR-299 mobile POS', () => {
     await page.goBack()
     await expect(done).toHaveCount(0)
     await expect(cartButton(page)).toHaveCount(0)
+  })
+
+  // The payment button sits where "รับเงิน" was, and the method outlives a sale.
+  test('does not record a sale from a double tap on รับเงิน', async ({ page }) => {
+    test.setTimeout(150000)
+    const fixture = await prepareFixture()
+    await openPos(page, fixture)
+    const checkouts = countCheckouts(page)
+    await card(page, fixture.yogurt).getByRole('button').click()
+    await cartButton(page).click()
+    const cart = screen(page, 'ตะกร้า (1 รายการ)')
+    await cart.getByLabel('ราคา/หน่วย 1', { exact: true }).fill('45')
+    const receive = cart.getByRole('button', { name: /^รับเงิน/ })
+    await receive.click()
+    const pay = screen(page, 'รับเงิน')
+    await pay.getByRole('button', { name: 'โอน', exact: true }).click()
+    await pay.getByRole('button', { name: 'ย้อนกลับ', exact: true }).click()
+    const box = await receive.boundingBox()
+    await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2)
+    const confirm = pay.getByRole('button', { name: /^บันทึกการขาย/ })
+    await expect(confirm).toBeEnabled()
+    await page.waitForTimeout(500)
+    expect(checkouts).toHaveLength(0)
+    await confirm.click()
+    await expect(screen(page, 'บันทึกการขายแล้ว').getByRole('status')).toHaveText('รอตรวจสอบ')
+    expect(checkouts).toHaveLength(1)
   })
 
   test('shows the PromptPay QR across the screen while the sale stays pending', async ({ page }) => {

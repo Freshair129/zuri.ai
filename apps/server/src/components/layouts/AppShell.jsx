@@ -38,6 +38,8 @@ export default function AppShell({ children }) {
     const onKey = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
+        // The palette opens over the page, not behind the tablet drawer (FR-300).
+        setDrawerOpen(false)
         setPaletteOpen((v) => !v)
       }
     }

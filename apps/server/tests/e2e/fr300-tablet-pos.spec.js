@@ -149,6 +149,7 @@ test.describe('FR-300 tablet POS', () => {
     await shot(page, '2-payment-landscape')
 
     // Two taps before the button repaints make one sale.
+    await expect(confirm(page)).toBeEnabled()
     await confirm(page).evaluate((b) => { b.click(); b.click() })
     await expect(panel(page).getByRole('status')).toHaveText('ยืนยันแล้ว')
     await expect(panel(page).getByTestId('pos-change')).toHaveText('฿65.00')
@@ -223,6 +224,26 @@ test.describe('FR-300 tablet POS', () => {
     await tile(page, fixture.cheese).getByRole('button').click()
     await expect(panel(page).getByLabel('ราคา/หน่วย 2', { exact: true })).toBeVisible()
     await expect(panel(page).getByRole('button', { name: 'กรอกราคาให้ครบ', exact: true })).toBeDisabled()
+  })
+
+  // The payment button sits where "รับเงิน" was, and the method outlives a sale:
+  // the second tap of a double tap must not record a transfer nobody saw.
+  test('does not record a sale from a double tap on รับเงิน', async ({ page }) => {
+    test.setTimeout(150000)
+    const fixture = await createPosFixture(prisma)
+    await openPos(page, fixture)
+    const checkouts = countCheckouts(page)
+    await oneInPayment(page, fixture)
+    await panel(page).getByRole('button', { name: 'โอน', exact: true }).click()
+    await panel(page).getByRole('button', { name: 'กลับไปตะกร้า', exact: true }).click()
+    const box = await toPay(page).boundingBox()
+    await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2)
+    await expect(confirm(page)).toBeEnabled()
+    await page.waitForTimeout(500)
+    expect(checkouts).toHaveLength(0)
+    await confirm(page).click()
+    await expect(panel(page).getByRole('status')).toHaveText('รอตรวจสอบ')
+    expect(checkouts).toHaveLength(1)
   })
 
   test('keeps one sale through every width while it is saving and unanswered', async ({ page }) => {
@@ -336,6 +357,15 @@ test.describe('FR-300 tablet POS', () => {
     await drawer.getByRole('button', { name: 'ค้นหาเมนูหรือหน้า' }).click()
     await expect(drawer).toHaveCount(0)
     await expect(page.getByRole('dialog').getByRole('textbox').or(page.getByRole('dialog').getByRole('combobox'))).toBeVisible()
+    await page.keyboard.press('Escape')
+
+    // The shortcut opens the palette over the sale, never behind the drawer.
+    await opener.click()
+    await expect(drawer).toBeVisible()
+    await page.keyboard.press('Control+k')
+    await expect(drawer).toHaveCount(0)
+    const search = page.getByRole('dialog').getByRole('textbox').or(page.getByRole('dialog').getByRole('combobox'))
+    await expect(search).toBeFocused()
     await page.keyboard.press('Escape')
 
     // Branch and warehouse are picked from the header.
