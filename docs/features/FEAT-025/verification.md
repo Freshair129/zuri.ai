@@ -38,6 +38,8 @@ status: generated
 - [apps/server/tests/integration/fr075-restore-authorization.test.js](../../../apps/server/tests/integration/fr075-restore-authorization.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr155-inventory-stock.test.js](../../../apps/server/tests/integration/fr155-inventory-stock.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr174-warehouse-locations.test.js](../../../apps/server/tests/integration/fr174-warehouse-locations.test.js) — `verifies` (`test-reference`)
+- [apps/server/tests/integration/fr176-customization-work-order.test.js](../../../apps/server/tests/integration/fr176-customization-work-order.test.js) — `verifies` (`test-reference`)
+- [apps/server/tests/integration/fr177-kitting-work-order.test.js](../../../apps/server/tests/integration/fr177-kitting-work-order.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr182-scm-console-actions.test.js](../../../apps/server/tests/integration/fr182-scm-console-actions.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr184-inventory-stocktake.test.js](../../../apps/server/tests/integration/fr184-inventory-stocktake.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/line-non-text-admission.test.js](../../../apps/server/tests/integration/line-non-text-admission.test.js) — `verifies` (`transitive`)

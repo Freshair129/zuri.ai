@@ -5731,7 +5731,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 11,
-          "testCount": 20
+          "testCount": 22
         },
         {
           "id": "FR-175",
@@ -9765,7 +9765,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 20
+          "testCount": 22
         },
         {
           "id": "FR-176",
@@ -15116,7 +15116,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 12,
-          "testCount": 20
+          "testCount": 22
         },
         {
           "id": "FR-175",

@@ -13,6 +13,7 @@ import { ROLE_INVENTORY_MANAGER } from '@/modules/identity/rbac'
 import { createCategory, createProduct, createProductMaster } from '@/modules/inventory/application/inventory-catalog-service'
 import { recordMovement } from '@/modules/inventory/application/inventory-stock-service'
 import { createLocation } from '@/modules/inventory/application/warehouse-location-service'
+import { onHandAtLocation } from '@/modules/inventory/domain/warehouse-location'
 import {
   cancelCustomizationWorkOrder,
   completeCustomizationWorkOrder,
@@ -174,5 +175,34 @@ describe('FR-176 Customization work orders', () => {
     const [done] = await listCustomizationWorkOrders({ businessId: b(), status: 'COMPLETED', viewer: manager })
     await expect(cancelCustomizationWorkOrder(done.id, { businessId: b(), version: done.version }, { viewer: owner }))
       .rejects.toMatchObject({ status: 409, message: 'CUSTOMIZATION_WORK_ORDER_COMPLETED' })
+  })
+
+  it('AC-176.8 — a buffer a short run already returned is not returned again, by a cancel or a second completion (FR-174)', async () => {
+    const bench = await createLocation({ businessId: b(), code: 'CWO-BENCH', name: 'โต๊ะพิมพ์', type: 'TH_WIP_CUSTOMIZATION' }, { viewer: owner })
+    const atBench = async () => {
+      const rows = await prisma.stockMovement.findMany({ where: { productId: tumbler.id, OR: [{ sourceLocationId: bench.id }, { targetLocationId: bench.id }] } })
+      return onHandAtLocation(rows, bench.id)
+    }
+    const run = async (customerId) => {
+      const order = await openCustomizationWorkOrder({
+        businessId: b(), rawProductId: tumbler.id, technique: 'SILK_SCREEN', netQuantity: 100,
+        customerId, salesOrderId: `so-${customerId}`, sourceLocationId: raw.id, wipLocationId: bench.id,
+      }, { viewer: owner })
+      return releaseCustomizationWorkOrder(order.id, { businessId: b(), version: order.version }, { viewer: owner })
+    }
+    const short = async (released) => (await completeCustomizationWorkOrder(released.id, { businessId: b(), version: released.version, completedQty: 80, scrapQty: 5 }, { viewer: owner })).order
+
+    const toCancel = await short(await run('cust-a'))
+    const toRedo = await short(await run('cust-b'))
+    await run('cust-c') // another run's blanks now wait on the same bench
+    const waiting = await atBench()
+
+    const cancelled = await cancelCustomizationWorkOrder(toCancel.id, { businessId: b(), version: toCancel.version }, { viewer: owner })
+    expect(cancelled.order.status).toBe('CANCELLED')
+    expect(cancelled.returned).toBeNull()
+    expect(await atBench()).toBe(waiting)
+
+    const redone = await completeCustomizationWorkOrder(toRedo.id, { businessId: b(), version: toRedo.version, completedQty: 1 }, { viewer: owner })
+    expect(redone.returned).toBeNull()
   })
 })

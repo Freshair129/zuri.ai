@@ -17,7 +17,7 @@ import {
 } from '../domain/inventory-wip'
 import { loadBusiness, notFound } from './inventory-authority'
 import { appendMovement } from './inventory-stock-service'
-import { transferInTransaction } from './location-transfer-service'
+import { heldForWorkOrder, transferInTransaction } from './location-transfer-service'
 import { readInventoryValuation } from './inventory-valuation-service'
 
 // @req FR-176 — the only writer of `CustomizationWorkOrder`: the durable record
@@ -346,11 +346,14 @@ export async function completeCustomizationWorkOrder(id, input, { viewer, db = p
     // 3. The unused buffer is still blank hardware. It goes back to the raw
     //    store rather than sitting on a bench nobody counts.
     let returned = null
-    if (rule.run.unusedBufferQty > 0 && order.wipLocationId && order.sourceLocationId) {
+    const toReturn = rule.run.unusedBufferQty > 0 && order.wipLocationId && order.sourceLocationId
+      ? Math.min(rule.run.unusedBufferQty, await heldForWorkOrder(tx, { workOrderId: order.id, productId: raw.id, locationId: order.wipLocationId }))
+      : 0
+    if (toReturn > 0) {
       returned = await transferInTransaction(tx, {
         businessId: business.id, productId: raw.id,
         sourceLocationId: order.wipLocationId, targetLocationId: order.sourceLocationId,
-        quantity: rule.run.unusedBufferQty, reason: 'CUSTOMIZATION_BUFFER_RETURNED', reference, occurredAt,
+        quantity: toReturn, reason: 'CUSTOMIZATION_BUFFER_RETURNED', reference, occurredAt,
       }, { viewer, business, workOrderId: order.id })
     }
 
@@ -408,17 +411,20 @@ export async function cancelCustomizationWorkOrder(id, input, { viewer, db = pri
     // it is a write-off a person decides (BR-028).
     let returned = null
     const unworked = Math.max(0, order.issuedQty - order.completedQty - order.scrapQty)
-    if (unworked > 0 && order.wipLocationId && order.sourceLocationId) {
+    const toReturn = unworked > 0 && order.wipLocationId && order.sourceLocationId
+      ? Math.min(unworked, await heldForWorkOrder(tx, { workOrderId: order.id, productId: order.rawProductId, locationId: order.wipLocationId }))
+      : 0
+    if (toReturn > 0) {
       returned = await transferInTransaction(tx, {
         businessId: business.id, productId: order.rawProductId,
         sourceLocationId: order.wipLocationId, targetLocationId: order.sourceLocationId,
-        quantity: unworked, reason: 'CUSTOMIZATION_CANCELLED', reference: `CWO:${order.code}`, occurredAt,
+        quantity: toReturn, reason: 'CUSTOMIZATION_CANCELLED', reference: `CWO:${order.code}`, occurredAt,
       }, { viewer, business, workOrderId: order.id })
     }
     const updated = await casUpdate(tx, order, { status: 'CANCELLED', cancelledAt: occurredAt })
     await recordAudit(tx, {
       entityType: CUSTOMIZATION_WORK_ORDER_ENTITY, entityId: order.id, action: 'CUSTOMIZATION_WORK_ORDER_CANCELLED', actorId: actor(viewer),
-      payload: { businessId: business.id, code: order.code, returnedQty: unworked, reason: data.reason ?? null, version: order.version + 1 },
+      payload: { businessId: business.id, code: order.code, returnedQty: toReturn, reason: data.reason ?? null, version: order.version + 1 },
     })
     return { order: customizationDto(updated), returned }
   })
