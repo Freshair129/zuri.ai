@@ -47,6 +47,7 @@ Generated navigation for current source documents in the product grouping. A pat
 - [FR-166 — Sales orders (order_id)](../domains/commerce/features/FR-166-sales-orders.md)
 - [FR-183 — POS checkout](../domains/commerce/features/FR-183-pos-checkout.md)
 - [Price engine + หน้าจัดการสูตร/ตัวแปร + GenesisRAG17](../domains/commerce/features/FR-253-pricing-rules-and-engine.md)
+- [FR-300 — Tablet POS](../domains/commerce/features/FR-300-tablet-pos.md)
 - [FR-078 — Customer data backfill contract](../domains/crm/features/FR-078-customer-data-backfill-contract.md)
 - [FR-091 — CRM Conversation Inbox](../domains/crm/features/FR-091-conversation-inbox.md)
 - [FR-093 — LINE reply delivery receipt](../domains/crm/features/FR-093-reply-delivery-receipt.md)

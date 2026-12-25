@@ -24,7 +24,11 @@ import { useFetch } from '@/modules/project-manager/components/useApi'
 // root path (Business Overview for Development, otherwise the first sub-domain).
 // Visible slots marked `soon` are disabled; reserved hidden slots stay in the registry.
 // @tested tests/unit/domain-navigation.test.js, tests/e2e/fr041-business-first.spec.js
-export default function DomainBar() {
+// @req FR-300 — `vertical` lists the same slots inside the tablet POS drawer, so
+// the drawer cannot offer more or less than the bar.
+// @spec ADR-125 D8
+export default function DomainBar({ vertical = false }) {
+  const item = vertical ? 'min-h-[44px] text-sm' : 'text-xs'
   const pathname = usePathname()
   const activeKey = domainForPath(pathname).key
   const viewer = useFetch('/api/viewer')
@@ -50,7 +54,9 @@ export default function DomainBar() {
   return (
     <nav
       aria-label="Domains"
-      className="flex h-14 shrink-0 items-center gap-1 overflow-x-auto border-b border-black/25 px-3 text-white max-md:hidden"
+      className={vertical
+        ? 'flex shrink-0 flex-col gap-1 rounded-xl p-2 text-white'
+        : 'flex h-14 shrink-0 items-center gap-1 overflow-x-auto border-b border-black/25 px-3 text-white max-md:hidden'}
       style={{ background: '#2b3646' }}
     >
       {/* @req FR-167 — a group stands in the bar for its children (ADR-069 D1).
@@ -68,7 +74,7 @@ export default function DomainBar() {
           if (!target) return null
           const isActive = children.some((child) => child.key === activeKey)
           const Icon = group.icon
-          const cls = `flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+          const cls = `flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-1.5 ${item} font-semibold transition ${
             isActive
               ? 'bg-[rgba(232,130,12,0.18)] text-[var(--brand)]'
               : 'text-white/55 hover:bg-white/10 hover:text-white'
@@ -89,7 +95,7 @@ export default function DomainBar() {
         if (!isDomainVisible(d.key, granted)) return null
         const Icon = d.icon
         const isActive = d.key === activeKey
-        const cls = `flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+        const cls = `flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-1.5 ${item} font-semibold transition ${
           isActive
             ? 'bg-[rgba(232,130,12,0.18)] text-[var(--brand)]'
             : 'text-white/55 hover:bg-white/10 hover:text-white'

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "migrationId": "tablet-pos-layout-20261225",
+  "status": "APPLIED",
+  "manifestSha256": "94e70b1c423e94b96bdefe8c974afb94a23a212f3611f590a25cc21eaa66adee",
+  "base": {
+    "commit": "1b8c5e999fb0077671be357c058524165f19b009",
+    "indexSha256": "0589c4c0bd6490deab53c304809219c1b8a5d94227df5944002e0f9e401c22d7",
+    "ledgerSha256": "ef17eb57260ec85c3129ce3d7ca746f98eaf6fea4466b776661e14f419f6a3a9"
+  },
+  "ids": [
+    "FR-300"
+  ],
+  "before": {
+    "docs/migrations/document-reintegration/record-migrations/tablet-pos-layout-20261225.approval.md": null,
+    "docs/requirements/FR-300.md": null,
+    "registry/document-registry/index.json": "0589c4c0bd6490deab53c304809219c1b8a5d94227df5944002e0f9e401c22d7",
+    "docs/PRD-SDD-v1.0.md": "247408f1f011253e2cab9455234dd878bdbff9815d79ab8d5fbb3bc83023135b",
+    "docs/FEATURES.md": "e611b52fddd93a5dbcfe34128a67537d739a1152f827039fe789a9cde1cbf6fc",
+    "docs/.id-ledger.json": "ef17eb57260ec85c3129ce3d7ca746f98eaf6fea4466b776661e14f419f6a3a9"
+  },
+  "outputs": {
+    "docs/migrations/document-reintegration/record-migrations/tablet-pos-layout-20261225.approval.md": "9267c7822d2c3352a09c1e7fb67416650766f59930f422d8ef27ef27a32cc4db",
+    "docs/requirements/FR-300.md": "f8c1512c27b0bdf88b25026929c9aa169f4741fcd9426c0486664abf68a05849",
+    "registry/document-registry/index.json": "1a1ee1de1b268bde77766487461ea15d548c39afdd14f1cb5e628c40b6fd2b89",
+    "docs/PRD-SDD-v1.0.md": "5ba8b6ca25b4474bae81c32188093d00618d3e4e28f6c2eac066191717f070c1",
+    "docs/FEATURES.md": "e611b52fddd93a5dbcfe34128a67537d739a1152f827039fe789a9cde1cbf6fc",
+    "docs/.id-ledger.json": "beda8527f456b9c9593d42036fedec674ee697ae25065addc633beb1a9b85e3d"
+  }
+}

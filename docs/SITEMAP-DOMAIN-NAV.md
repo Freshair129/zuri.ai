@@ -2,10 +2,10 @@
 
 | Field | Value |
 |-------|-------|
-| **Version** | 0.10.1b |
+| **Version** | 0.11.0b |
 | **Status** | Accepted |
 | **Author** | Claude |
-| **Date** | 2026-12-23 |
+| **Date** | 2026-12-25 |
 | **Relates to** | ADR-011 (context-bar and Business scope ceiling — authoritative), ADR-055, ADR-060 (LINE OA Studio — local implementation slices), ADR-008, ADR-003, ADR-006, FR-020, FR-039, FR-133, PARITY-INVENTORY.md, ROUTES-SITEMAP.md |
 
 Adopts V1's information architecture — **top-level = domain, sidebar = the domain's
@@ -152,6 +152,14 @@ The middle slots follow the fixed priority `commerce`, `inventory`, `projects`,
 user pinning. The switch sheet lists Businesses in the current Organization and
 links to the Business picker; it keeps the current page only when the target
 Business offers it to the viewer.
+
+## 2.2 Tablet POS, 768px to 1279px (FR-300, ADR-125 D8)
+
+On `/commerce/pos` only: one compact header, an icon rail holding the same items
+as the phone bottom bar, and a menu drawer with the domain bar entries, the
+current section menu, command search, Business context and picker, lens,
+Roadmap (operator only), language, profile and sign-out. Every other page and
+width keeps the layouts above.
 
 ## 2b. Navigation journey & selection-by-page
 
@@ -447,3 +455,6 @@ below 768px (FR-299, ADR-125). Documentation only; desktop navigation is unchang
 
 Version diff 0.10.0b → 0.10.1b (2026-12-23): the mobile shell is implemented on
 `main`; drop the "not yet implemented" wording. No navigation rule changes.
+
+Version diff 0.10.1b → 0.11.0b (2026-12-25): tablet POS chrome on `/commerce/pos`
+between 768px and 1279px (FR-300, ADR-125 D8). Domain map, URLs and grants are unchanged.

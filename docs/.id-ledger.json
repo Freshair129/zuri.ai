@@ -426,6 +426,7 @@
     "FR-297",
     "FR-298",
     "FR-299",
+    "FR-300",
     "NFR-001",
     "NFR-002",
     "NFR-003",
@@ -5520,6 +5521,19 @@
         {
           "anchor": "mobile app shell below 768px",
           "since": "2026-12-21",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-300": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "33e0706b7d082dc32b4d987e273320e8e1ebeb8a15cf087389206a65439bc0d4",
+      "history": [
+        {
+          "anchor": "tablet point of sale from 768px to 1279px",
+          "since": "2026-12-24",
           "reason": "declared"
         }
       ]

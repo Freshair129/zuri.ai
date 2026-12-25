@@ -8902,6 +8902,31 @@
       "requirementCells": [],
       "exportDocument": "docs/PRD-SDD-v1.0.md",
       "exportOrder": 514
+    },
+    {
+      "id": "FR-300",
+      "namespace": "ZAI",
+      "family": "FR",
+      "recordVersion": 2,
+      "status": "active",
+      "path": "docs/requirements/FR-300.md",
+      "provenance": "authored",
+      "authoredBaseRevision": "1b8c5e999fb0077671be357c058524165f19b009",
+      "approvalRevision": "1b8c5e999fb0077671be357c058524165f19b009",
+      "approvalPath": "docs/change-requests/project-manager/tablet-pos-layout-20261225.md",
+      "approvalVersion": "0.1.0",
+      "approvalSha256": "9267c7822d2c3352a09c1e7fb67416650766f59930f422d8ef27ef27a32cc4db",
+      "migrationId": "tablet-pos-layout-20261225",
+      "manifestPath": "docs/migrations/document-reintegration/record-migrations/tablet-pos-layout-20261225.manifest.json",
+      "manifestSha256": "94e70b1c423e94b96bdefe8c974afb94a23a212f3611f590a25cc21eaa66adee",
+      "rowSha256": "8868d46806008cf34e30b4653e2722549d47987260931c568fa497ec362f8aee",
+      "statementSha256": "d0779ea4fc4cc057e9746e6492d368187b096716524ba2674975f15fa7dc51c3",
+      "subjectAnchor": "tablet point of sale from 768px to 1279px",
+      "recordSha256": "f8c1512c27b0bdf88b25026929c9aa169f4741fcd9426c0486664abf68a05849",
+      "statementCell": 2,
+      "requirementCells": [],
+      "exportDocument": "docs/PRD-SDD-v1.0.md",
+      "exportOrder": 515
     }
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "migrationId": "tablet-pos-layout-20261225",
+  "base": {
+    "commit": "1b8c5e999fb0077671be357c058524165f19b009",
+    "indexSha256": "0589c4c0bd6490deab53c304809219c1b8a5d94227df5944002e0f9e401c22d7",
+    "ledgerSha256": "ef17eb57260ec85c3129ce3d7ca746f98eaf6fea4466b776661e14f419f6a3a9"
+  },
+  "approval": {
+    "path": "docs/change-requests/project-manager/tablet-pos-layout-20261225.md",
+    "revision": "1b8c5e999fb0077671be357c058524165f19b009",
+    "version": "0.1.0",
+    "sha256": "9267c7822d2c3352a09c1e7fb67416650766f59930f422d8ef27ef27a32cc4db"
+  },
+  "records": [
+    {
+      "id": "FR-300",
+      "family": "FR",
+      "statement": "Tablet point of sale from 768px to 1279px: only the `/commerce/pos` route replaces the context bar, domain bar, sidebar and breadcrumb strip with one compact header, a narrow icon rail and a menu drawer that keeps every destination and control of that chrome reachable under the existing grants. Products are tiles, three columns in landscape and two in portrait; the cart is a panel fixed on the right whose total and primary button stay visible while its lines scroll, and payment and result replace the panel content, with an on-screen numeric keypad for cash. A width change never loses the cart, the block after an unanswered checkout or the result, and never permits a second sale. Widths below 768px and from 1280px, other pages, URLs, APIs, grants and business rules are unchanged.",
+      "statementSha256": "d0779ea4fc4cc057e9746e6492d368187b096716524ba2674975f15fa7dc51c3",
+      "subjectAnchor": "tablet point of sale from 768px to 1279px"
+    }
+  ]
+}

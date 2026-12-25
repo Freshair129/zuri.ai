@@ -210,25 +210,6 @@ export function MobileBottomNav({ onOpenPalette }) {
 }
 
 export function MenuSheet({ sections, viewer, onClose, onOpenPalette }) {
-  const scope = useScope()
-  const router = useRouter()
-  const [signingOut, setSigningOut] = useState(false)
-  const isOwner = viewer?.ownedBusinessIds?.includes(scope.selection?.businessId)
-  const name = viewer?.principal?.displayName || 'โปรไฟล์ของฉัน'
-
-  // @req FR-046, FR-095 — the redirect always happens; a failed revoke is
-  // surfaced, not swallowed (same contract as the Topbar control).
-  const handleSignOut = async () => {
-    setSigningOut(true)
-    try {
-      const { path, warning } = await performSignOut()
-      if (warning) window.alert(warning)
-      router.replace(path)
-    } finally {
-      setSigningOut(false)
-    }
-  }
-
   return (
     <BottomSheet title="เมนู" onClose={onClose}>
       <button
@@ -267,6 +248,35 @@ export function MenuSheet({ sections, viewer, onClose, onOpenPalette }) {
         ))}
       </nav>
 
+      <ShellAccount viewer={viewer} onClose={onClose} />
+    </BottomSheet>
+  )
+}
+
+// @req FR-300 — the same lens, Roadmap, language, profile and sign-out controls
+// close the tablet POS drawer.
+export function ShellAccount({ viewer, onClose }) {
+  const scope = useScope()
+  const router = useRouter()
+  const [signingOut, setSigningOut] = useState(false)
+  const isOwner = viewer?.ownedBusinessIds?.includes(scope.selection?.businessId)
+  const name = viewer?.principal?.displayName || 'โปรไฟล์ของฉัน'
+
+  // @req FR-046, FR-095 — the redirect always happens; a failed revoke is
+  // surfaced, not swallowed (same contract as the Topbar control).
+  const handleSignOut = async () => {
+    setSigningOut(true)
+    try {
+      const { path, warning } = await performSignOut()
+      if (warning) window.alert(warning)
+      router.replace(path)
+    } finally {
+      setSigningOut(false)
+    }
+  }
+
+  return (
+    <>
       <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
         <div className="flex items-center rounded-xl border border-[var(--border)] p-0.5" role="group" aria-label="Scope view">
           {Object.values(SCOPE_VIEWS).map((view) => {
@@ -311,6 +321,6 @@ export function MenuSheet({ sections, viewer, onClose, onOpenPalette }) {
           <LogOut size={14} aria-hidden /> ออกจากระบบ
         </button>
       </div>
-    </BottomSheet>
+    </>
   )
 }

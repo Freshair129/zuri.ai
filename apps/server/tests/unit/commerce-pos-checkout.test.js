@@ -4,7 +4,7 @@
 // @spec ADR-125 D7; ADR-126
 // @tested tests/unit/commerce-pos-checkout.test.js
 import { describe, expect, it } from 'vitest'
-import { changeSatang, checkoutBlocked, checkoutPayload, discountTooBig, quickCashAmounts, totalOf, validUnitPrice } from '@/lib/pos-checkout'
+import { changeSatang, checkoutBlocked, checkoutPayload, discountTooBig, keypadInput, quickCashAmounts, totalOf, validUnitPrice } from '@/lib/pos-checkout'
 
 const line = { productId: 'p1', description: '', qty: '2', unitPrice: '45', discount: '' }
 const sale = { busy: false, lines: [line], branchId: 'b', warehouseLocationId: 'w', paymentMethod: 'CASH', receivedAmount: '100' }
@@ -49,5 +49,32 @@ describe('POS checkout rules', () => {
       payment: { method: 'CASH', receivedAmount: 100, bankReference: 'REF' },
     })
     expect(checkoutPayload({ ...fields, paymentMethod: 'QR' }).payment).toEqual({ method: 'QR', amount: 85, receivedAmount: 85, bankReference: 'REF' })
+  })
+})
+
+// @req FR-300 — the on-screen keypad of the tablet payment panel.
+describe('POS cash keypad', () => {
+  const press = (keys, start = '') => keys.reduce(keypadInput, start)
+
+  it('builds an amount with at most one point and two decimals', () => {
+    expect(press(['5', '0', '0'])).toBe('500')
+    expect(press(['1', '2', '.', '5', '0', '9'])).toBe('12.50')
+    expect(press(['1', '.', '.', '5'])).toBe('1.5')
+  })
+
+  it('starts a decimal at 0 and keeps no leading zero', () => {
+    expect(press(['.', '5'])).toBe('0.5')
+    expect(press(['0', '0', '7'])).toBe('7')
+    expect(press(['0', '.', '0', '5'])).toBe('0.05')
+  })
+
+  it('deletes one character at a time and stops at empty', () => {
+    expect(press(['back'], '12.5')).toBe('12.')
+    expect(press(['back', 'back'], '5')).toBe('')
+  })
+
+  it('takes no more digits than a counter sale needs', () => {
+    expect(press(['9'], '999999999')).toBe('999999999')
+    expect(press(['.', '5'], '999999999')).toBe('999999999.5')
   })
 })
