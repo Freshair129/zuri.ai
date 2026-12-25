@@ -19,6 +19,7 @@ import {
 import { loadBusiness, notFound } from './inventory-authority'
 import { availableToPromiseFor } from './inventory-atp-service'
 import { appendMovement } from './inventory-stock-service'
+import { onHandAtLocation } from '../domain/warehouse-location'
 import { readInventoryValuation } from './inventory-valuation-service'
 import { heldForWorkOrder, transferInTransaction } from './location-transfer-service'
 
@@ -230,9 +231,15 @@ export async function releaseKittingWorkOrder(id, input, { viewer, db = prisma, 
           quantity: line.grossQty, reason: 'KITTING_ISSUE', reference: `KWO:${order.code}`, occurredAt,
         }, { viewer, business, workOrderId: order.id })
       } else {
-        const movements = await tx.stockMovement.findMany({ where: { productId: line.componentProductId }, select: { quantity: true } })
+        const movements = await tx.stockMovement.findMany({ where: { productId: line.componentProductId }, select: { quantity: true, sourceLocationId: true, targetLocationId: true } })
         const onHand = stockOnHand(movements)
         if (onHand < line.grossQty) throw Object.assign(failure(409, 'INVENTORY_INSUFFICIENT_STOCK'), { details: { componentProductId: line.componentProductId, required: line.grossQty, onHand } })
+        // An order naming one location is completed from it, so it must hold the components now.
+        const workLocationId = order.wipLocationId ?? order.sourceLocationId
+        if (workLocationId) {
+          const held = onHandAtLocation(movements, workLocationId)
+          if (held < line.grossQty) throw Object.assign(failure(409, 'INVENTORY_LOCATION_INSUFFICIENT_STOCK'), { details: { componentProductId: line.componentProductId, locationId: workLocationId, onHand: held, requested: line.grossQty } })
+        }
       }
       staged.push({ componentProductId: line.componentProductId, quantity: line.grossQty })
     }

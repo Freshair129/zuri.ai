@@ -226,17 +226,25 @@ describe('FR-177 Kitting work orders', () => {
 
   it('AC-177.9 — completion consumes only what the assembly line still holds (FR-174)', async () => {
     const bench = await createLocation({ businessId: b(), code: 'KWO-EMPTIED', name: 'โต๊ะที่ถูกเก็บ', type: 'TH_WIP_ASSEMBLY' }, { viewer: owner })
-    // Plenty of each component, but only the first few lines' worth is on the line: nothing stages it,
-    // because the order names no source, so no buffer return can refuse the run either.
-    for (const component of [tumbler, powerbank, box, foam]) await recordMovement({ businessId: b(), productId: component.id, kind: 'RECEIPT', quantity: 500 }, { viewer: owner })
-    for (const component of [tumbler, powerbank]) await recordMovement({ businessId: b(), productId: component.id, kind: 'RECEIPT', quantity: 100, targetLocationId: bench.id }, { viewer: owner })
+    // The order names no source, so nothing is staged and no buffer return can refuse the run either.
+    for (const component of [tumbler, powerbank, box, foam]) await recordMovement({ businessId: b(), productId: component.id, kind: 'RECEIPT', quantity: 100, targetLocationId: bench.id }, { viewer: owner })
     const order = await openKittingWorkOrder({ businessId: b(), recipeId: recipe.id, plannedQty: 20, wipLocationId: bench.id, targetLocationId: fgLoc.id }, { viewer: owner })
     const released = await releaseKittingWorkOrder(order.id, { businessId: b(), version: order.version }, { viewer: owner })
+    await recordMovement({ businessId: b(), productId: box.id, kind: 'ISSUE', quantity: 85, sourceLocationId: bench.id }, { viewer: owner })
     const rows = await prisma.stockMovement.count()
 
     await expect(completeKittingWorkOrder(released.id, { businessId: b(), version: released.version, assembledQty: 20 }, { viewer: owner }))
       .rejects.toMatchObject({ status: 409, message: 'INVENTORY_LOCATION_INSUFFICIENT_STOCK' })
     // All or nothing: the components consumed before the short one are rolled back.
     expect(await prisma.stockMovement.count()).toBe(rows)
+  })
+
+  it('AC-177.10 — a run that names one location is released only if that location holds the components (FR-174)', async () => {
+    const shelf = await createLocation({ businessId: b(), code: 'KWO-ONE', name: 'ชั้นเดียว', type: 'TH_CENTRAL_RAW' }, { viewer: owner })
+    for (const component of [tumbler, powerbank, box, foam]) await recordMovement({ businessId: b(), productId: component.id, kind: 'RECEIPT', quantity: 100 }, { viewer: owner })
+    const order = await openKittingWorkOrder({ businessId: b(), recipeId: recipe.id, plannedQty: 10, sourceLocationId: shelf.id, targetLocationId: fgLoc.id }, { viewer: owner })
+
+    await expect(releaseKittingWorkOrder(order.id, { businessId: b(), version: order.version }, { viewer: owner }))
+      .rejects.toMatchObject({ status: 409, message: 'INVENTORY_LOCATION_INSUFFICIENT_STOCK' })
   })
 })

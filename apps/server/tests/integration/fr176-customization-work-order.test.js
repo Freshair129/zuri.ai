@@ -227,6 +227,27 @@ describe('FR-176 Customization work orders', () => {
     expect(await prisma.stockMovement.count()).toBe(rows)
   })
 
+  it('AC-176.11 — a run that names one location is released only if that location holds the stock (FR-174)', async () => {
+    const shelf = await createLocation({ businessId: b(), code: 'CWO-ONE', name: 'ชั้นเดียว', type: 'TH_CENTRAL_RAW' }, { viewer: owner })
+    await recordMovement({ businessId: b(), productId: tumbler.id, kind: 'RECEIPT', quantity: 50 }, { viewer: owner })
+    let n = 0
+    const open = (locations) => openCustomizationWorkOrder({
+      businessId: b(), rawProductId: tumbler.id, technique: 'SILK_SCREEN', netQuantity: 10,
+      customerId: `cust-one-${++n}`, salesOrderId: `so-one-${n}`, ...locations,
+    }, { viewer: owner })
+    const release = (order) => releaseCustomizationWorkOrder(order.id, { businessId: b(), version: order.version }, { viewer: owner })
+    const refused = { status: 409, message: 'INVENTORY_LOCATION_INSUFFICIENT_STOCK' }
+
+    // Unlocated stock would satisfy a Business-wide check, and completion could then never consume it.
+    await expect(release(await open({ sourceLocationId: shelf.id }))).rejects.toMatchObject(refused)
+    await expect(release(await open({ wipLocationId: shelf.id }))).rejects.toMatchObject(refused)
+
+    await recordMovement({ businessId: b(), productId: tumbler.id, kind: 'RECEIPT', quantity: 11, targetLocationId: shelf.id }, { viewer: owner })
+    const released = await release(await open({ sourceLocationId: shelf.id }))
+    const done = await completeCustomizationWorkOrder(released.id, { businessId: b(), version: released.version, completedQty: 10 }, { viewer: owner })
+    expect(done.order.status).toBe('COMPLETED')
+  })
+
   it('AC-176.10 — a run that names no location still consumes unlocated stock (FR-174)', async () => {
     await recordMovement({ businessId: b(), productId: tumbler.id, kind: 'RECEIPT', quantity: 20 }, { viewer: owner })
     const order = await openCustomizationWorkOrder({

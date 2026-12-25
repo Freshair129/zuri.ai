@@ -212,7 +212,8 @@ another, an intake that does not know the SKU exists. Since ADR-083:
   transfer cannot move a location below zero. The same bound applies to a manual
   issue, de-kitting and work-order consumption that name a source; an issue that
   names none is bounded Business-wide. A POS sale is not bounded by its location
-  yet. A work order returns only what its own ledger rows still show at the work
+  yet. A work order naming one location is released only if that location holds the
+  stock it will consume. A work order returns only what its own ledger rows still show at the work
   location, and a `BLOCKED_SHORTAGE` run takes no second completion.
 - `CustomizationWorkOrder`, `KittingWorkOrder` — work in progress (FR-176,
   FR-177): what a run intends and how far it has got. They hold **no quantity
