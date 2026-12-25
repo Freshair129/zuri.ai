@@ -12,6 +12,8 @@ attributes:
 
 # Zuri V2 — Interface Inventory
 
+Version diff 1.46.1b to 1.47.0b (2026-12-25): add `/warehouse`, the FR-307 place-first Warehouse console (ADR-129); 120 page routes.
+
 Version diff 1.46.0b to 1.46.1b (2026-11-17): reconcile the recipe UI with current `main` after the ADR-119 pricing-page removal. The composed source has 119 page routes and 59 operational subdomain entries; `/inventory/recipes` remains present and the removed pricing page stays retired.
 
 Version diff 1.45.0b to 1.46.0b (2026-11-10): add `/inventory/recipes` for FR-156 recipe and BOM management, and a Recipes entry in the Inventory sidebar; 120 page routes, 60 operational subdomain entries.
@@ -37,14 +39,14 @@ Version diff 1.37.0b -> 1.38.0b: retire Edge and harness pairing routes, describ
 
 | Field | Value |
 |---|---|
-| **Version** | 1.46.1b |
+| **Version** | 1.47.0b |
 | **Status** | Candidate — normalized registry; runtime status is per interface |
 | **Last Updated** | 2026-11-17 |
 | **Primary responsibility** | Canonical registry of current user-visible interfaces and implementation status |
 | **Runtime evidence** | `src/app/**/page.jsx`, `src/config/domains.js`, route/layout files |
 | **Change authority** | [ZV2-CR-007](changes/ZV2-CR-007-INTERFACE-INVENTORY-NORMALIZATION.md) |
 
-<!-- interface-inventory-counts: page_routes=119; operational_domain_keys=16; operational_subdomain_entries=59; business_home_shell_slots=1 -->
+<!-- interface-inventory-counts: page_routes=120; operational_domain_keys=16; operational_subdomain_entries=59; business_home_shell_slots=1 -->
 
 ## 1. Responsibility and authority boundary
 
@@ -230,6 +232,7 @@ uncounted product shows "—", never a zero.
 |---|---|---|---|---|---|
 | `/inventory` | Warehouse Dashboard (domain `inventory`; labelled Warehouse because a Project's own Inventory tab, FR-077, shares the screen) | BusinessShell → Warehouse / Dashboard | KPIs (SKUs, counted, uncounted, below safety stock), the per-SKU table with stock policy, tracking mode and recomputed on-hand; console forms that create a category, a product master and a SKU (counted / uncounted, NONE / LOT / SERIAL) and append one ledger movement (receipt, issue, adjustment with lot code or serial numbers) | Business and `inventory` domain visibility to read; writes need Business OWNER or `INVENTORY_MANAGER`; no Business, loading, error, ready, busy | implemented; `src/app/(pm)/inventory/page.jsx`, FR-154, FR-155 / `docs/domains/inventory/CHARTER.md` |
 | `/inventory/stocktakes` | Physical stocktake | BusinessShell → Inventory / Stocktake | Select NONE/LOT products and explicit locations/unlocated buckets, preview completeness, commit atomically, retry the same operation after a lost response and reopen saved per-line balances | Business visibility and Inventory write authority; blank count, incomplete, stale, pending, saved, denied and history/scope reset | implemented locally; `src/app/(pm)/inventory/stocktakes/page.jsx`, FR-184; production migration pending |
+| `/warehouse` | Warehouse console (domain `warehouse`; data under the `inventory` grant, FR-307 / ADR-129) | BusinessShell → SCM / Warehouse | list locations with on-hand and the unlocated remainder, see what one holds, move stock out of it and open the stocktake desk with it preselected | Business visibility plus `warehouse` and `inventory`; a move needs Inventory manage authority | FR-307 |
 | `/inventory/locations` | Locations & transfers (Inventory tab 2) | BusinessShell → Inventory / Locations | the Business's warehouse locations with type and `isVirtual`; on-hand per location for one SKU reported beside the Business-wide total and its unlocated remainder (BR-026); forms that create a location and move stock between two of them in one atomic pair | Business and `inventory` domain visibility to read; writes need OWNER or `INVENTORY_MANAGER`; no Business, loading, error, ready, busy, fewer-than-two-locations | implemented; `src/app/(pm)/inventory/locations/page.jsx`, FR-182, FR-174 / ADR-074 |
 | `/inventory/work-orders` | Work orders (Inventory tab 3) | BusinessShell → Inventory / Work Orders | both work-order lists with planned, gross issue, completed and scrapped quantities and the blended unit cost; open forms for a customization run and a kitting run; RELEASE / COMPLETE / CANCEL per row through one versioned action | Business and `inventory` domain visibility to read; writes need OWNER or `INVENTORY_MANAGER`; no Business, loading, error, ready, busy, no-SKU, no-recipe | implemented; `src/app/(pm)/inventory/work-orders/page.jsx`, FR-182, FR-176, FR-177 / ADR-074 |
 | `/inventory/recipes` | Recipes / BOM management (Inventory tab 4) | BusinessShell → Inventory / Recipes | List recipes by output Product, batch size, status and component count; create from non-archived Business Products with per-batch component quantities, fixed lines and recipe-level scrap allowance; inspect quantity-specific explosion, stock ledger on-hand, shortages and maximum buildable quantity; UPDATE, ARCHIVE and atomic Build | Business and `inventory` domain visibility to read; writes need Business OWNER or `INVENTORY_MANAGER`; no Business, loading, error, empty, ready, busy, shortage, version conflict, archived | implemented locally; `src/app/(pm)/inventory/recipes/page.jsx`, `src/modules/inventory/application/inventory-recipe-service.js`, FR-156, FR-177 / `docs/domains/inventory/CHARTER.md` |

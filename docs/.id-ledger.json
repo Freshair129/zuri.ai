@@ -427,6 +427,7 @@
     "FR-298",
     "FR-299",
     "FR-300",
+    "FR-307",
     "NFR-001",
     "NFR-002",
     "NFR-003",
@@ -5535,6 +5536,19 @@
         {
           "anchor": "tablet point of sale from 768px to 1279px",
           "since": "2026-12-24",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-307": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "4b3c8a2219d2725357cb289b8eea5f9968d313a3ea570c98605fc86edfc0a9b7",
+      "history": [
+        {
+          "anchor": "warehouse console at warehouse",
+          "since": "2026-12-25",
           "reason": "declared"
         }
       ]

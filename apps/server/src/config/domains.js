@@ -236,25 +236,17 @@ export const DOMAINS = [
     ],
   },
   {
-    // @req FR-167 — Warehouse proper: locations, bins, transfers between them
-    // and stocktake campaigns. Reserved, not built: `inventory` above holds one
-    // Business-wide stock position per SKU, which is the whole of what exists
-    // today (`docs/ERP-MODULE-MAP.md` says so in the SCM row). It is declared
-    // rather than left out because the owner's SCM row names four modules and a
-    // reader looking for Warehouse should find out where it stands here, not by
-    // inferring it from an absence. Same shape as the `operations` slot: a
-    // reserved key grants nothing while `soon`, and needs no module and no
-    // charter until someone builds it.
+    // @req FR-167 — Warehouse proper, the SCM row's fourth module.
+    // @req FR-307 — open: a place-first view over the Inventory ledger. The key
+    // is its own grant; the data behind it still asks for `inventory`, which
+    // owns every location and movement. Bins are not built.
     // @req FR-169 — additionally gated by the `physicalStock` Business
     // capability (`capability` below), hidden from every menu, not merely
-    // disabled, when the Business has turned it off: a service-only Business
-    // never runs a warehouse, and a visible-but-reserved slot for a module it
-    // will never use is noise, not information — unlike `operations` above,
-    // whose slot is reserved because Zuri has not built it yet, not because a
-    // Business opted out.
-    // @spec ADR-069 D3
-    // @tested tests/unit/scm-group-navigation.test.js, tests/unit/business-capability-navigation.test.js
-    key: 'warehouse', label: 'คลังสินค้า', icon: LayoutGrid, soon: true, capability: 'physicalStock',
+    // disabled, when the Business has turned it off.
+    // @spec ADR-069 D3, ADR-129
+    // @tested tests/unit/scm-group-navigation.test.js, tests/unit/business-capability-navigation.test.js,
+    //   tests/unit/warehouse-console.test.js
+    key: 'warehouse', label: 'คลังสินค้า', icon: LayoutGrid, capability: 'physicalStock',
     sub: [{ label: 'ภาพรวม', path: '/warehouse', icon: LayoutDashboard }],
   },
   {

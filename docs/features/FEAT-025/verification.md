@@ -26,6 +26,7 @@ status: generated
 - [apps/server/src/modules/inventory/application/inventory-stock-service.js](../../../apps/server/src/modules/inventory/application/inventory-stock-service.js) — `implements` (`annotation`)
 - [apps/server/src/modules/inventory/application/location-transfer-service.js](../../../apps/server/src/modules/inventory/application/location-transfer-service.js) — `implements` (`annotation`)
 - [apps/server/src/modules/inventory/application/warehouse-location-service.js](../../../apps/server/src/modules/inventory/application/warehouse-location-service.js) — `implements` (`annotation`)
+- [apps/server/src/modules/inventory/components/warehouse/WarehouseConsole.jsx](../../../apps/server/src/modules/inventory/components/warehouse/WarehouseConsole.jsx) — `implements` (`annotation`)
 - [apps/server/src/modules/inventory/domain/inventory.js](../../../apps/server/src/modules/inventory/domain/inventory.js) — `implements` (`annotation`)
 - [apps/server/src/modules/inventory/domain/warehouse-location.js](../../../apps/server/src/modules/inventory/domain/warehouse-location.js) — `implements` (`annotation`)
 - [apps/server/src/modules/inventory/index.js](../../../apps/server/src/modules/inventory/index.js) — `implements` (`annotation`)
@@ -33,6 +34,7 @@ status: generated
 
 ### Test paths — graph bindings
 
+- [apps/server/tests/e2e/fr307-warehouse-console.spec.js](../../../apps/server/tests/e2e/fr307-warehouse-console.spec.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/backup.test.js](../../../apps/server/tests/integration/backup.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/crm-conversation-analysis.test.js](../../../apps/server/tests/integration/crm-conversation-analysis.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr075-restore-authorization.test.js](../../../apps/server/tests/integration/fr075-restore-authorization.test.js) — `verifies` (`transitive`)
@@ -52,6 +54,7 @@ status: generated
 - [apps/server/tests/unit/inventory-domain.test.js](../../../apps/server/tests/unit/inventory-domain.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/pricing-backup.test.js](../../../apps/server/tests/unit/pricing-backup.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/scm-console-routes.test.js](../../../apps/server/tests/unit/scm-console-routes.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/warehouse-console.test.js](../../../apps/server/tests/unit/warehouse-console.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/warehouse-location.test.js](../../../apps/server/tests/unit/warehouse-location.test.js) — `verifies` (`test-reference`)
 
 ## [ZAI:FR-175](requirements/FR-175.md)
