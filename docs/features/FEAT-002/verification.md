@@ -93,6 +93,7 @@ status: generated
 - [apps/server/tests/unit/fr061-per-business-domain-visibility.test.js](../../../apps/server/tests/unit/fr061-per-business-domain-visibility.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/fr124-product-readiness-read-model.test.js](../../../apps/server/tests/unit/fr124-product-readiness-read-model.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/fr124-product-readiness-ui.test.js](../../../apps/server/tests/unit/fr124-product-readiness-ui.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/identity/pos-lock-client.test.js](../../../apps/server/tests/unit/identity/pos-lock-client.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/inventory-routes.test.js](../../../apps/server/tests/unit/inventory-routes.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js](../../../apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/marketing-navigation.test.js](../../../apps/server/tests/unit/marketing-navigation.test.js) — `verifies` (`transitive`)

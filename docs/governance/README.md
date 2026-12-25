@@ -78,6 +78,7 @@ Generated navigation for current source documents in the governance grouping. A 
 - [Visual Office design handoff receiver](../change-requests/project-manager/office-design-receiver-20261031.md)
 - [Visual Office handoff client](../change-requests/project-manager/office-handoff-client-20261031.md)
 - [Portable managed file content](../change-requests/project-manager/portable-managed-files-20261014.md)
+- [POS screen lock with a PIN per staff member](../change-requests/project-manager/pos-screen-lock-20261225.md)
 - [Tablet POS layout from 768px to 1279px](../change-requests/project-manager/tablet-pos-layout-20261225.md)
 - [`docs/change-requests/` — intake, not governance](../change-requests/README.md)
 - [Approved contract — Commerce Billing, PromptPay and POS](../change-requests/ZAI-PROPOSAL-COMMERCE-BILLING-POS-20260910.md)

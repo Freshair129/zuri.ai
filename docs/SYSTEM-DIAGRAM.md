@@ -169,7 +169,7 @@ flowchart TB
     PMM["Portfolio · Tenant · LegalEntity · Business · Branch ·<br/>Workspace · Project · Workstream · WorkContainer · WorkItem ·<br/>Milestone · Gate · Dependency · Repository · FileAsset · FileLink ·<br/>Membership · Team · AuditEvent · PlanImportReceipt · BusinessRoadmap/Goal"]
   end
   subgraph ID["identity"]
-    IDM["ExternalIdentity · ChannelIdentity · IdentityLinkToken · ExternalRef ·<br/>RoleBinding · Session · PersonCredential · PasswordResetToken ·<br/>WorkspaceMembership/Invite · ApiAccessKey · SotDataPlaneKey ·<br/>PlatformGrant · Plugin* · EdgeDeviceCredential"]
+    IDM["ExternalIdentity · ChannelIdentity · IdentityLinkToken · ExternalRef ·<br/>RoleBinding · Session · PersonCredential · PasswordResetToken ·<br/>WorkspaceMembership/Invite · ApiAccessKey · SotDataPlaneKey ·<br/>PlatformGrant · Plugin* · EdgeDeviceCredential ·<br/>StaffPosPin · CounterLockSetting (FR-301)"]
   end
   subgraph CRM["crm"]
     CRMM["Person · Customer · Conversation · Message ·<br/>ConversationAnalysis · CustomerImport*"]

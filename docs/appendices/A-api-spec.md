@@ -1,5 +1,7 @@
 # Appendix A — API Specification
 
+Version diff 1.134.0b to 1.135.0b (2026-12-25; author Claude): add the six FR-301 POS screen-lock route handlers, `423 SESSION_LOCKED` and `403 PIN_SESSION_RESTRICTED` on authenticated routes, and `409 POS_ACTOR_MISMATCH` on POS checkout. Inventory: 386 Next route handlers.
+
 Version diff 1.133.0b to 1.134.0b (2026-12-23; author Claude): document merged behaviour of existing operations. `GET /api/platform/users` and `GET /api/projects/[id]/team` state `accessState` per Membership, and `PATCH /api/platform/users` answers `409 MEMBERSHIP_NOT_ACTIVE` for a row that gives no access. No route or `api-spec-counts` marker change.
 
 Version diff 1.132.0b to 1.133.0b (2026-12-17; author Claude): narrow three existing operations without adding or removing any route or schema. `POST /api/platform/users/memberships` and the project team add now require the Person to already be related to the Business's Tenant, and answer `404 PERSON_NOT_FOUND` otherwise; `POST /api/platform/users/password-resets` refuses a non-operator owner unless the target's whole standing lies inside that owner's scope; `POST /api/scope` `businessInGroup` places a new Tenant only in a Portfolio the caller owns (`404 Portfolio not found`, `400 PORTFOLIO_REQUIRED`, `400 WORKSPACE_REQUIRED`). Inventory stays at 380 Next route handlers.
@@ -255,7 +257,21 @@ The active route inventory removes `/api/agent/heartbeat`, `/api/agent/line-asse
 |---|---|---|---|
 | GET, POST, PUT, PATCH, DELETE, OPTIONS | `/api/unknown-route` | none — internal fallback target | `404 { error: 'Not found', code: 'NOT_FOUND' }`, `Cache-Control: no-store`. `next.config.js` rewrites any `/api/*` request that no handler claims to this route; not a client-facing endpoint |
 
-<!-- api-spec-counts: route_handlers=380 -->
+<!-- api-spec-counts: route_handlers=386 -->
+### POS screen lock (FR-301 / ADR-127)
+
+A locked Session answers `423 SESSION_LOCKED`; a PIN Session outside its allowed
+routes answers `403 PIN_SESSION_RESTRICTED`.
+
+| Method | Path | Contract | Refusals |
+|---|---|---|---|
+| GET | `/api/auth/pos-lock/status` | armed, locked, idle time, current user; staff names only while locked | `401` |
+| POST | `/api/auth/pos-lock/heartbeat` | real input at the counter; cannot revive a locked Session | `401`; `423` |
+| POST | `/api/auth/pos-lock/lock` | lock this counter | `401`; `409 POS_LOCK_NOT_ARMED` |
+| POST | `/api/auth/pos-lock/unlock` | `{ personId, pin }`; new PIN Session and cookie | `401 PIN_INVALID`; `409 POS_NOT_LOCKED`; `429 PIN_BLOCKED`; `503 PIN_UNAVAILABLE` |
+| GET, PUT | `/api/auth/pos-lock/settings` | OWNER: per-Business `{ enabled, idleSeconds, lockAfterSale }` | `404` |
+| GET, PUT | `/api/auth/pos-lock/pins` | own PINs, or OWNER staff table; PUT `{ businessId, personId, pin, currentPassword? }` | `400 PIN_TOO_SIMPLE`; `403`; `429` |
+
 ### CRM legal-hold compatibility (FR-245 / ADR-093 D6)
 
 POST `/api/crm/customers/[customerId]/legal-hold` preserves the approved CRM

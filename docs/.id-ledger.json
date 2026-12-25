@@ -864,6 +864,7 @@
     "ADR-124",
     "ADR-125",
     "ADR-126",
+    "ADR-127",
     "ZV2-CR-001",
     "ZV2-CR-002",
     "ZV2-CR-003",
@@ -11356,6 +11357,19 @@
         {
           "anchor": "pos cash is verified at checkout",
           "since": "2026-12-24",
+          "reason": "declared"
+        }
+      ]
+    },
+    "ADR-127": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-127-POS-SCREEN-LOCK-AND-STAFF-PIN.md",
+      "status": "current",
+      "statement_digest": "2c011c162504395e3fc91bf9734dd092287ef15db849b0c40078fb49007c492e",
+      "history": [
+        {
+          "anchor": "pos screen lock and staff pin",
+          "since": "2026-12-25",
           "reason": "declared"
         }
       ]

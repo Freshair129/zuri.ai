@@ -1123,6 +1123,11 @@ also rejects retired classification terminology in live authoritative documents.
     "id": "FR-300",
     "primaryDomain": "commerce",
     "useCase": "ขายหน้าร้านบนแท็บเล็ต เห็นตะกร้าและยอดรวมค้างด้านขวาตลอด รับเงินในแผงเดียวกันด้วยแป้นตัวเลขบนจอ"
+  },
+  {
+    "id": "FR-301",
+    "primaryDomain": "identity",
+    "useCase": "ล็อกจอเครื่องขายที่ใช้ร่วมกัน พนักงานปลดล็อกด้วย PIN ของตัวเอง บิลที่ค้างยังอยู่ และขายในชื่อคนที่กดบันทึก"
   }
 ]
 ```
