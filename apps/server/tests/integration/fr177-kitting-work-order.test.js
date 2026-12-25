@@ -208,7 +208,7 @@ describe('FR-177 Kitting work orders', () => {
     expect(await atLine()).toBe(stagedBefore - 11)
   })
 
-  it('AC-177.8 — completing a short run again does not return its buffer a second time (FR-174)', async () => {
+  it('AC-177.8 — a short run is closed to a second completion (FR-174)', async () => {
     const bench = await createLocation({ businessId: b(), code: 'KWO-BENCH', name: 'โต๊ะประกอบ', type: 'TH_WIP_ASSEMBLY' }, { viewer: owner })
     // Earlier runs and the open quote have used most of the seeded stock.
     for (const component of [tumbler, powerbank, box, foam]) await recordMovement({ businessId: b(), productId: component.id, kind: 'RECEIPT', quantity: 500, targetLocationId: rawLoc.id }, { viewer: owner })
@@ -217,7 +217,26 @@ describe('FR-177 Kitting work orders', () => {
     const short = await completeKittingWorkOrder(released.id, { businessId: b(), version: released.version, assembledQty: 10 }, { viewer: owner })
     expect(short.returned.find((r) => r.componentProductId === box.id)).toMatchObject({ quantity: 11 })
 
-    const redone = await completeKittingWorkOrder(released.id, { businessId: b(), version: short.order.version, assembledQty: 5 }, { viewer: owner })
-    expect(redone.returned).toEqual([])
+    const rows = await prisma.stockMovement.count()
+    await expect(completeKittingWorkOrder(released.id, { businessId: b(), version: short.order.version, assembledQty: 5 }, { viewer: owner }))
+      .rejects.toMatchObject({ status: 409, message: 'KITTING_WORK_ORDER_BLOCKED' })
+    expect(await prisma.stockMovement.count()).toBe(rows)
+    expect(await prisma.kittingWorkOrder.findUnique({ where: { id: released.id } })).toMatchObject({ assembledQty: 10 })
+  })
+
+  it('AC-177.9 — completion consumes only what the assembly line still holds (FR-174)', async () => {
+    const bench = await createLocation({ businessId: b(), code: 'KWO-EMPTIED', name: 'โต๊ะที่ถูกเก็บ', type: 'TH_WIP_ASSEMBLY' }, { viewer: owner })
+    // Plenty of each component, but only the first few lines' worth is on the line: nothing stages it,
+    // because the order names no source, so no buffer return can refuse the run either.
+    for (const component of [tumbler, powerbank, box, foam]) await recordMovement({ businessId: b(), productId: component.id, kind: 'RECEIPT', quantity: 500 }, { viewer: owner })
+    for (const component of [tumbler, powerbank]) await recordMovement({ businessId: b(), productId: component.id, kind: 'RECEIPT', quantity: 100, targetLocationId: bench.id }, { viewer: owner })
+    const order = await openKittingWorkOrder({ businessId: b(), recipeId: recipe.id, plannedQty: 20, wipLocationId: bench.id, targetLocationId: fgLoc.id }, { viewer: owner })
+    const released = await releaseKittingWorkOrder(order.id, { businessId: b(), version: order.version }, { viewer: owner })
+    const rows = await prisma.stockMovement.count()
+
+    await expect(completeKittingWorkOrder(released.id, { businessId: b(), version: released.version, assembledQty: 20 }, { viewer: owner }))
+      .rejects.toMatchObject({ status: 409, message: 'INVENTORY_LOCATION_INSUFFICIENT_STOCK' })
+    // All or nothing: the components consumed before the short one are rolled back.
+    expect(await prisma.stockMovement.count()).toBe(rows)
   })
 })

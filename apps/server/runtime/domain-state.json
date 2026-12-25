@@ -5801,8 +5801,8 @@
           "title": "Every stock movement may name where it came from and where it went, and a transfer is the only way stock changes place",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 11,
-          "testCount": 22
+          "codeCount": 12,
+          "testCount": 23
         },
         {
           "id": "FR-175",
@@ -9836,7 +9836,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-176",
@@ -15332,8 +15332,8 @@
           "title": "Every stock movement may name where it came from and where it went, and a transfer is the only way stock changes place",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 12,
-          "testCount": 22
+          "codeCount": 13,
+          "testCount": 23
         },
         {
           "id": "FR-175",

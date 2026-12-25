@@ -309,7 +309,7 @@ export async function completeCustomizationWorkOrder(id, input, { viewer, db = p
         reason: 'CUSTOMIZATION_CONSUMED', reference, occurredAt,
         sourceLocationId: order.wipLocationId ?? order.sourceLocationId ?? null,
         customerId: order.customerId ?? null, salesOrderId: order.salesOrderId ?? null, workOrderId: order.id,
-      }, { viewer })
+      }, { viewer, requireSourceStock: true })
     }
     // A misprinted tumbler is a loss, not inventory: it is issued out of stock
     // and never received into the quarantine location as though it could still
@@ -322,7 +322,7 @@ export async function completeCustomizationWorkOrder(id, input, { viewer, db = p
         reason: 'CUSTOMIZATION_SCRAP', reference, occurredAt,
         sourceLocationId: order.wipLocationId ?? order.sourceLocationId ?? null,
         customerId: order.customerId ?? null, salesOrderId: order.salesOrderId ?? null, workOrderId: order.id,
-      }, { viewer })
+      }, { viewer, requireSourceStock: true })
     }
 
     // 2. The branded output arrives, carrying the raw landed cost plus this

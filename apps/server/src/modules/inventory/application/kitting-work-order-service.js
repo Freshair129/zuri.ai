@@ -263,6 +263,9 @@ export async function completeKittingWorkOrder(id, input, { viewer, db = prisma,
     if (order.status === 'COMPLETED') throw failure(409, 'KITTING_WORK_ORDER_COMPLETED')
     if (order.status === 'CANCELLED') throw failure(409, 'KITTING_WORK_ORDER_CANCELLED')
     if (order.status === 'DRAFT') throw failure(409, 'KITTING_WORK_ORDER_NOT_RELEASED')
+    // A short run has posted its consumption and returned its buffer; a second
+    // completion would consume again and overwrite what the first recorded.
+    if (order.status === 'BLOCKED_SHORTAGE') throw failure(409, 'KITTING_WORK_ORDER_BLOCKED')
 
     const scrapQty = data.scrapQty ?? 0
     const attempts = data.assembledQty + scrapQty
@@ -306,7 +309,7 @@ export async function completeKittingWorkOrder(id, input, { viewer, db = prisma,
         reason: 'KITTING_CONSUMED', reference, occurredAt,
         sourceLocationId: order.wipLocationId ?? order.sourceLocationId ?? null,
         customerId: order.customerId ?? null, salesOrderId: order.salesOrderId ?? null, workOrderId: order.id,
-      }, { viewer })
+      }, { viewer, requireSourceStock: true })
       consumed.push({ componentProductId: line.componentProductId, quantity: useQty, onHandAfter: result.onHandAfter })
     }
 

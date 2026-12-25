@@ -57,11 +57,14 @@ import { INT32_MAX } from '../domain/inventory-stocktake'
 // @req FR-201, FR-205 — the summary counts services apart from uncounted goods
 //   and reports the phased-out SKUs; a phased-out SKU refuses a receipt
 //   through `movementRule`.
-// @req FR-174 — a transfer's issue (`requireSourceStock`) takes only what its
-//   source location holds: the quantity, each named serial and each lot picked
-//   are bounded by that location's signed ledger sum, read under the same fence.
+// @req FR-174 — an issue that asks for `requireSourceStock` and names a source
+//   (a transfer, a manual issue, de-kitting, work-order consumption) takes only
+//   what that location holds: the quantity, each named serial and each lot
+//   picked are bounded by its signed ledger sum, read under the same fence.
 //   Unlocated and elsewhere-held units do not count; a lot also stays bounded by
-//   its Business-wide on-hand, which an unlocated issue may have drawn down.
+//   its Business-wide on-hand, which an unlocated issue may have drawn down. An
+//   issue that names no location is bounded Business-wide only. A POS sale and
+//   the other internal callers do not ask for it yet.
 // @spec BR-002 (lot numbers and serials are attributes, never keys); SEC-001; FR-072;
 //   ADR-074 D1, D2, D3, D4, D7; BR-026, BR-027, BR-028, BR-030
 // @tested tests/integration/fr155-inventory-stock.test.js,
@@ -266,7 +269,8 @@ export async function appendMovement(tx, input, { viewer, requireSourceStock = f
   const before = await onHandOf(tx, product.id)
   if (before + delta < 0) throw failure(409, 'INVENTORY_INSUFFICIENT_STOCK')
 
-  const sourceRows = requireSourceStock ? await movementsAt(tx, product.id, data.sourceLocationId) : null
+  const boundedBySource = requireSourceStock && data.kind === 'ISSUE' && Boolean(data.sourceLocationId)
+  const sourceRows = boundedBySource ? await movementsAt(tx, product.id, data.sourceLocationId) : null
   const heldAtSource = sourceRows ? onHandAtLocation(sourceRows, data.sourceLocationId) : null
   const sourceShortage = () => locationShortage(data.sourceLocationId, heldAtSource, Math.abs(delta))
   if (sourceRows && heldAtSource < Math.abs(delta)) throw sourceShortage()
@@ -327,8 +331,8 @@ export async function appendMovement(tx, input, { viewer, requireSourceStock = f
     }
   } else if (product.trackingMode === 'LOT' && data.kind === 'ISSUE') {
     const byLot = await onHandByLot(tx, product.id)
-    // What this issue may take from a lot: its on-hand, and for a transfer no
-    // more than the source location holds of it.
+    // What this issue may take from a lot: its on-hand, and when bounded by its
+    // source no more than that location holds of it.
     const available = (lotId) => {
       const total = byLot.get(lotId) ?? 0
       return sourceRows ? Math.min(total, onHandAtLocation(sourceRows.filter((r) => r.lotId === lotId), data.sourceLocationId)) : total
@@ -397,7 +401,7 @@ export async function appendMovement(tx, input, { viewer, requireSourceStock = f
 export async function recordMovement(input, { viewer, db = prisma } = {}) {
   const data = zRecordMovement.parse(input)
   if (data.reason === 'GOODS_RECEIPT') throw failure(422, 'INVENTORY_RECEIPT_REASON_RESERVED')
-  return db.$transaction((tx) => appendMovement(tx, data, { viewer }))
+  return db.$transaction((tx) => appendMovement(tx, data, { viewer, requireSourceStock: true }))
 }
 
 export async function listMovements({ businessId, productId, limit = 200, viewer, db = prisma } = {}) {
