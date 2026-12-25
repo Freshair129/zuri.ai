@@ -166,4 +166,37 @@ test.describe('FR-301 POS screen lock', () => {
     await expect(lockScreen(page)).toBeVisible()
     await expect(lockScreen(page)).not.toContainText('มีบิลค้าง')
   })
+
+  test('a second tab never keeps the previous person, and only the counter stays mounted under the lock', async ({ page }) => {
+    test.setTimeout(180000)
+    const fixture = await createPosFixture(prisma)
+    const namfon = await addStaff(fixture.business, 'น้ำฝน')
+    await enterBusiness(page, fixture, { width: 1280, height: 800 })
+
+    // A server without the pepper says why the lock cannot be turned on.
+    await page.route('**/api/auth/pos-lock/settings', (route) => (route.request().method() === 'PUT'
+      ? route.fulfill({ status: 503, json: { error: 'PIN_UNAVAILABLE' } })
+      : route.fallback()))
+    await page.goto('/commerce/pos/lock')
+    await page.getByLabel('เปิดใช้ล็อกจอ', { exact: true }).selectOption('on')
+    await expect(page.getByRole('alert').filter({ hasText: 'ZURI_PIN_PEPPER' })).toBeVisible()
+    await page.unroute('**/api/auth/pos-lock/settings')
+
+    await configure(page, fixture.business, [[namfon, '739105']])
+    await page.goto('/commerce/pos')
+    await expect(lockButton(page)).toBeVisible()
+    const other = await page.context().newPage()
+    await other.goto('/commerce/pos/lock')
+    await expect(other.getByRole('heading', { name: 'ล็อกจอเครื่องขาย' })).toBeVisible()
+    await other.evaluate(() => { window.__stale = true })
+
+    await lockButton(page).click()
+    await expect(lockScreen(other)).toBeVisible()
+    await expect(other.getByRole('heading', { name: 'ล็อกจอเครื่องขาย' })).toHaveCount(0)
+
+    await enterPin(page, 'น้ำฝน', '739105')
+    await expect(page.getByTestId('pos-lock-user')).toContainText('น้ำฝน')
+    await expect.poll(() => other.evaluate(() => window.__stale ?? null).catch(() => 'loading'), { timeout: 30000 }).toBeNull()
+    await other.close()
+  })
 })

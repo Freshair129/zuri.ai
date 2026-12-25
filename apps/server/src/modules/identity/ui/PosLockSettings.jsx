@@ -35,8 +35,10 @@ export default function PosLockSettings({ businessId, businessName }) {
       const { enabled, idleSeconds, lockAfterSale } = next
       await api('/api/auth/pos-lock/settings', { method: 'PUT', body: { businessId, enabled, idleSeconds, lockAfterSale } })
       setSaved('บันทึกแล้ว')
-    } catch {
-      setError('บันทึกไม่สำเร็จ')
+    } catch (failure) {
+      setError(failure.message === 'PIN_UNAVAILABLE'
+        ? 'ยังเปิดใช้ล็อกจอไม่ได้: เซิร์ฟเวอร์ยังไม่ได้ตั้งค่า ZURI_PIN_PEPPER กรุณาให้ผู้ดูแลระบบตั้งค่าก่อน'
+        : 'บันทึกไม่สำเร็จ')
       setting.reload()
     }
   }

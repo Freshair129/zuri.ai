@@ -1,8 +1,9 @@
 'use client'
 
 // @req FR-301 — the shell's screen lock: idle timer with a 10 second warning,
-// heartbeat on real input, the manual lock button and the lock overlay. The
-// page underneath stays mounted, so a pending cart survives.
+// heartbeat on real input, the manual lock button and the lock overlay. Only the
+// counter page stays mounted under it, so a pending cart survives; every other
+// page is unmounted, and a tab that sees another person reloads.
 // @spec SDD-115, ADR-127
 // @tested tests/e2e/fr301-pos-screen-lock.spec.js
 
@@ -18,12 +19,15 @@ const HOLD_RESULT_MS = 30000
 // Shared between tabs of one browser: an idle second tab must not lock a busy one.
 const INPUT_KEY = 'zuri-pos-last-input'
 const COUNTER_PAGE = '/commerce/pos'
+// Writing it tells the other tabs of this browser to read the lock state now.
+const CHANGED_KEY = 'zuri-pos-lock-changed'
 
 const PosLockContext = createContext(null)
 export const usePosLock = () => useContext(PosLockContext)
 
 const lastInput = () => { try { return Number(localStorage.getItem(INPUT_KEY)) || 0 } catch { return 0 } }
 const markInput = () => { try { localStorage.setItem(INPUT_KEY, String(Date.now())) } catch {} }
+const tellOtherTabs = () => { try { localStorage.setItem(CHANGED_KEY, String(Date.now())) } catch {} }
 
 export function PosLockProvider({ children }) {
   const pathname = usePathname()
@@ -54,14 +58,15 @@ export function PosLockProvider({ children }) {
       if (!response.ok) return
       const next = await response.json()
       if (asked !== lockCount.current) return
+      // Remembered from the first read, armed or not. Somebody else signed in
+      // elsewhere: nothing on this page may stay on screen.
       const id = next.user?.personId ?? null
-      // Another tab unlocked as somebody else: stop showing the previous person.
-      if (id && person.current && id !== person.current) announce()
+      if (id && person.current && id !== person.current) return window.location.reload()
       person.current = id ?? person.current
       if (next.armed && !current.current.status?.armed) markInput()
       setStatus(next)
     } catch {}
-  }, [announce])
+  }, [])
 
   useEffect(() => { refresh() }, [pathname, refresh])
 
@@ -74,10 +79,13 @@ export function PosLockProvider({ children }) {
     }
     window.fetch = watched
     const onVisible = () => { if (document.visibilityState === 'visible') refresh() }
+    const onStorage = (event) => { if (event.key === CHANGED_KEY) refresh() }
+    window.addEventListener('storage', onStorage)
     window.addEventListener(POS_ARMED_EVENT, refresh)
     document.addEventListener('visibilitychange', onVisible)
     return () => {
       if (window.fetch === watched) window.fetch = original
+      window.removeEventListener('storage', onStorage)
       window.removeEventListener(POS_ARMED_EVENT, refresh)
       document.removeEventListener('visibilitychange', onVisible)
       clearTimeout(holdTimer.current)
@@ -94,6 +102,7 @@ export function PosLockProvider({ children }) {
     try { await fetch('/api/auth/pos-lock/lock', { method: 'POST' }) } catch {}
     lockCount.current += 1
     setLocking(false)
+    tellOtherTabs()
     refresh()
   }, [refresh])
 
@@ -142,6 +151,9 @@ export function PosLockProvider({ children }) {
 
   const onUnlocked = useCallback(() => {
     markInput()
+    tellOtherTabs()
+    // A status read still in flight describes the previous person.
+    lockCount.current += 1
     lastBeat.current = 0
     setStatus((value) => (value ? { ...value, locked: false } : value))
     // Any other page still shows what the previous person could see.
@@ -155,7 +167,7 @@ export function PosLockProvider({ children }) {
 
   return (
     <PosLockContext.Provider value={value}>
-      <div ref={content} className="contents">{children}</div>
+      <div ref={content} className="contents">{locked && pathname !== COUNTER_PAGE ? null : children}</div>
       {secondsLeft != null && !covered && (
         <div role="alert" className="fixed bottom-20 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-4 whitespace-nowrap rounded-2xl bg-[#1F2937] px-4 py-3 text-sm font-bold text-white shadow-lg">
           จะล็อกจอใน {secondsLeft} วินาที
