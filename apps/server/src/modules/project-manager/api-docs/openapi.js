@@ -353,6 +353,8 @@ export const CURRENT_API_ROUTE_INVENTORY = [
   // @req FR-069, FR-070 — PM-owned execution trace resource and explicit replay command.
   ['/api/projects/{id}/execution-runs/{executionRunId}', ['GET']], ['/api/projects/{id}/execution-runs/{executionRunId}/replay', ['POST']],
   // @req FR-272 — scoped PM approval inbox and two-party decision surface.
+  // @req FR-302, FR-304, FR-305 — Delivery Governance read projections.
+  ['/api/projects/{id}/approvals', ['GET']], ['/api/projects/{id}/activity', ['GET']], ['/api/projects/governance-overview', ['GET']],
   ['/api/projects/{id}/execution-runs/{executionRunId}/approvals', ['GET']],
   ['/api/projects/{id}/execution-runs/{executionRunId}/approvals/{approvalRequestId}/decision', ['POST']],
   ['/api/projects/{id}/team', ['GET', 'POST', 'PATCH', 'DELETE']], ['/api/projects/{id}/teams', ['GET', 'POST', 'DELETE']], ['/api/projects/{id}/tree', ['GET']], ['/api/projects/overview', ['GET']],

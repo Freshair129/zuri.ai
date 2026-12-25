@@ -427,7 +427,10 @@
     "FR-298",
     "FR-299",
     "FR-300",
-    "FR-307",
+    "FR-302",
+    "FR-303",
+    "FR-304",
+    "FR-305",
     "NFR-001",
     "NFR-002",
     "NFR-003",
@@ -863,7 +866,6 @@
     "ADR-124",
     "ADR-125",
     "ADR-126",
-    "ADR-129",
     "ZV2-CR-001",
     "ZV2-CR-002",
     "ZV2-CR-003",
@@ -873,7 +875,9 @@
     "ZV2-CR-007",
     "ZV2-CR-008",
     "ZV2-CR-009",
-    "ZV2-CR-010"
+    "ZV2-CR-010",
+    "FR-307",
+    "ADR-129"
   ],
   "ids": {
     "BR-001": {
@@ -5536,6 +5540,58 @@
         {
           "anchor": "tablet point of sale from 768px to 1279px",
           "since": "2026-12-24",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-302": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "53ee49005a0604a94bb698ba94714deabd0f0e5bbb68be95fe12243fa814f0bf",
+      "history": [
+        {
+          "anchor": "project review queue",
+          "since": "2026-12-25",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-303": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "02fe40176b8c97b2c2ef532dd4eedc5758795dc66bb3538c1fd66752b35f1345",
+      "history": [
+        {
+          "anchor": "project release evidence view",
+          "since": "2026-12-25",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-304": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "f39b212c9037c3617447602948c959816ad1be33fc5a0e33245cde5f1c31da91",
+      "history": [
+        {
+          "anchor": "project activity feed",
+          "since": "2026-12-25",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-305": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "73019133b634f5aee425269abc297c32a5872d9d4fb43c19455dc4aaa20507c5",
+      "history": [
+        {
+          "anchor": "delivery governance navigation",
+          "since": "2026-12-25",
           "reason": "declared"
         }
       ]
@@ -11347,19 +11403,6 @@
         }
       ]
     },
-    "ADR-129": {
-      "family": "ADR",
-      "source": "docs/decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md",
-      "status": "current",
-      "statement_digest": "8309c34d7dfa8d60b70884dbf1aeb6ec2023b713dabc0e92c155987e8b30019d",
-      "history": [
-        {
-          "anchor": "the warehouse slot opens as a place first view",
-          "since": "2026-12-25",
-          "reason": "declared"
-        }
-      ]
-    },
     "ZV2-CR-001": {
       "family": "ZV2-CR",
       "source": "docs/changes/ZV2-CR-001-MANAGED-LOCAL-FILES-AND-CACHE.md",
@@ -11486,6 +11529,19 @@
         {
           "anchor": "asset evidence intake execution",
           "since": "2026-09-02",
+          "reason": "declared"
+        }
+      ]
+    },
+    "ADR-129": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md",
+      "status": "current",
+      "statement_digest": "8309c34d7dfa8d60b70884dbf1aeb6ec2023b713dabc0e92c155987e8b30019d",
+      "history": [
+        {
+          "anchor": "the warehouse slot opens as a place first view",
+          "since": "2026-12-25",
           "reason": "declared"
         }
       ]

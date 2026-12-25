@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans Thai','Leelawadee UI',sans-serif;color:#1F2937;background:#F7F8FA;font-size:13px}
+.nav{background:rgba(31,41,55,.98);color:#fff}
+.muted{color:#6B7280}
+.card{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:12px;margin-bottom:10px}
+.pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:11px;font-weight:700;white-space:nowrap}
+.ok{background:#EAF7EF;color:#238553}.warn{background:#FFF6DE;color:#8a5a12}.bad{background:#FDECEC;color:#C84B4B}.info{background:#D6ECFA;color:#2d607c}.off{background:#EFF1F3;color:#6B7280}
+.row{display:flex;align-items:center;gap:8px}.sp{flex:1;min-width:0}
+h1{font-size:18px}h2{font-size:14px}
+.tabs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.tab{border:1px solid #E5E7EB;background:#fff;border-radius:11px;padding:9px 11px;font-weight:700;font-size:12px;color:#6B7280}
+.tab.on{background:#E8820C;border-color:#E8820C;color:#1A1710}
+.tab.plan{border-style:dashed;font-weight:500;color:#9aa1ab}
+.btn{border-radius:10px;border:1px solid #E5E7EB;background:#fff;padding:10px 0;text-align:center;font-weight:700;flex:1}
+.btn.pri{background:#E8820C;border-color:#E8820C;color:#1A1710}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:3px 0}
+.kv b{font-weight:600;text-align:right}
+.note{font-size:11.5px;color:#6B7280;line-height:1.6;margin:4px 2px 10px}
+.sample{font-size:10.5px;color:#B86A08;background:#FFF8F0;border:1px dashed #E8820C;border-radius:8px;padding:2px 8px;display:inline-block}
+/* phone */
+.phone{width:375px;height:812px;display:flex;flex-direction:column;overflow:hidden;background:#F7F8FA}
+.top{height:56px;display:flex;align-items:center;gap:8px;padding:0 10px;flex:none}
+.biz{flex:1;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:12px;padding:6px;font-weight:700}
+.av{width:30px;height:30px;border-radius:8px;background:#E8820C;color:#1A1710;display:grid;place-items:center;font-weight:800}
+.mod{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;font-weight:700;border-top:1px solid rgba(255,255,255,.1)}
+.body{flex:1;overflow:hidden;padding:12px}
+.bottom{height:64px;background:#fff;border-top:1px solid #E5E7EB;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:11.5px;color:#6B7280;padding-top:14px;flex:none}
+.bottom .on{color:#1F2937;font-weight:800}
+/* desktop */
+.desk{width:1280px;height:760px;display:flex;overflow:hidden}
+.side{width:256px;padding:14px 12px;flex:none}
+.side .it{padding:11px 12px;border-radius:12px;font-weight:700;color:rgba(255,255,255,.65);margin-bottom:3px}
+.side .it.on{background:#E8820C;color:#1A1710}
+.main{flex:1;padding:18px 22px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:6px;margin-bottom:14px}
+.bar span{padding:8px 12px;border-radius:8px;font-weight:600;font-size:12px;color:#6B7280}
+.bar .on{background:#eaf0ff;color:#2f4fe0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden}
+th{text-align:left;font-size:11px;color:#6B7280;padding:9px 12px;border-bottom:1px solid #E5E7EB}
+td{padding:11px 12px;border-bottom:1px solid #EFF1F3;font-size:12.5px;vertical-align:top}
+</style></head><body><div id="app"></div>
+<script>
+const P='โปรเจกต์ตัวอย่าง: เปิดสาขาใหม่'
+const tabs=on=>`<div class="tabs">${['การตรวจทาน','หลักฐานปล่อยงาน','กิจกรรม'].map((t,i)=>`<span class="tab ${i===on?'on':''}">${t}</span>`).join('')}<span class="tab plan">ความเสี่ยง · วางแผนไว้</span></div>`
+const phone=(body,crumb=true)=>`<div class="phone">
+<div class="nav"><div class="top"><div class="biz"><span class="av">ส</span>ธุรกิจตัวอย่าง ▾</div><span>🔍</span><span style="padding:0 6px">🔔</span></div>
+<div class="mod"><span>ธรรมาภิบาลการส่งมอบ</span><span>▾</span></div></div>
+<div class="body">${crumb?`<div class="row"><span class="muted sp">‹ ${P}</span></div>`:''}${body}</div>
+<div class="bottom"><span class="on">โปรเจกต์</span><span>ลูกค้า</span><span>การขาย</span><span>เมนู</span></div></div>`
+
+const pick=phone(`<h1>ธรรมาภิบาลการส่งมอบ</h1><div class="note">เลือกโปรเจกต์เพื่อดูการตรวจทาน หลักฐานปล่อยงาน และกิจกรรม</div>
+${[['เปิดสาขาใหม่','รอตรวจ 2','warn','ด่านบังคับค้าง 1'],['ย้ายข้อมูลลูกค้า','ไม่มีรายการรอ','off','ด่านบังคับครบ'],['แคมเปญปีใหม่','ไม่มีรายการรอ','off','ด่านบังคับค้าง 3']].map(r=>`<div class="card"><div class="row"><h2 class="sp">${r[0]}</h2><span class="muted">›</span></div><div class="row" style="margin-top:8px"><span class="pill ${r[2]}">${r[1]}</span><span class="muted">${r[3]}</span></div></div>`).join('')}
+<span class="sample">ข้อมูลตัวอย่างในแบบร่าง</span>`,false)
+
+const review=phone(`${tabs(0)}
+<div class="card"><div class="row"><span class="pill warn">รอตรวจ</span><span class="pill off">MERGE</span><span class="sp"></span><span class="muted">หมดอายุใน 12 นาที</span></div>
+<h2 style="margin:8px 0 6px">รวมโค้ดหน้าชำระเงิน</h2>
+<div class="kv"><span class="muted">ผู้ขอ</span><b>ผู้ร่วมงาน ก.</b></div><div class="kv"><span class="muted">commit</span><b>a1b2c3d</b></div><div class="kv"><span class="muted">ผลที่คาด</span><b>แก้ 4 ไฟล์ใน main</b></div>
+<div class="row" style="margin-top:10px"><span class="btn">ไม่อนุมัติ</span><span class="btn pri">อนุมัติ</span></div></div>
+<div class="card"><div class="row"><span class="pill warn">รอตรวจ</span><span class="pill off">EXTERNAL_MESSAGE</span></div><h2 style="margin:8px 0 4px">ส่งข้อความแจ้งลูกค้า</h2><div class="muted">คุณเป็นผู้ขอเอง ต้องให้คนอื่นอนุมัติ</div></div>
+<div class="card"><div class="row"><span class="pill ok">อนุมัติแล้ว</span><span class="sp">ปรับสิทธิ์โฟลเดอร์งาน</span></div><div class="muted" style="margin-top:6px">โดย เจ้าของ · 24 ธ.ค. 16:05</div></div>
+<span class="sample">ข้อมูลตัวอย่าง · ของจริงตอนนี้จะว่าง</span>`)
+
+const gate=(s,c,t,req,ev)=>`<div class="card"><div class="row"><span class="pill ${c}">${s}</span>${req?'<span class="pill off">บังคับ</span>':''}<span class="sp"></span><span class="muted">${ev?'':'ยังไม่มีหลักฐาน'}</span></div><h2 style="margin:8px 0 4px">${t}</h2>${ev.split&&ev?ev.split(';').map(x=>{const[a,b]=x.split('=');return`<div class="kv"><span class="muted">${a}</span><b>${b}</b></div>`}).join(''):''}</div>`
+const evidence=phone(`${tabs(1)}
+<div class="card"><div class="row"><div class="sp"><h2>ด่านบังคับผ่าน 1 จาก 2</h2><div class="muted">ยังไม่พร้อมปล่อยงาน</div></div><span class="pill bad">ค้าง 1</span></div></div>
+${gate('ผ่าน','ok','ทดสอบก่อนเปิดใช้งาน',1,'test=ผ่าน 214 / 214;ลิงก์=รายงานผลทดสอบ;บันทึกเมื่อ=23 ธ.ค. 10:12')}
+${gate('เปิดอยู่','warn','ตรวจรับจากหน้าร้าน',1,'')}
+${gate('เปิดอยู่','warn','คู่มือพนักงาน',0,'')}
+<div class="note">ที่มา: ด่าน (Gate) ของโปรเจกต์ · แก้ไขที่หน้า “หมุดหมาย”</div><span class="sample">ข้อมูลตัวอย่างในแบบร่าง</span>`)
+
+const acts=[['วันนี้',[['10:42','อัปเดต','งาน','จัดเรียงชั้นวางสินค้า','ผู้ใช้'],['09:15','สร้าง','หมุดหมาย','เปิดร้านวันแรก','ผู้ใช้'],['09:01','ขั้นตอนสำเร็จ','นำเข้าแผน','รอบที่ 3','เอเจนต์']]],['เมื่อวาน',[['17:30','อัปเดต','ด่าน','ทดสอบก่อนเปิดใช้งาน','ผู้ใช้'],['14:02','สร้าง','ความเชื่อมโยง','งานตกแต่ง → งานไฟ','ผู้ใช้'],['11:20','เพิ่ม','ไฟล์','แบบร้าน.pdf','ผู้ใช้']]]]
+const activity=phone(`${tabs(2)}<div class="row" style="margin-bottom:10px"><span class="tab">ทุกประเภท ▾</span></div>
+${acts.map(([d,l])=>`<div class="muted" style="font-weight:700;margin:6px 2px">${d}</div><div class="card" style="padding:2px 12px">${l.map(a=>`<div style="padding:10px 0;border-bottom:1px solid #EFF1F3"><div class="row"><span class="sp"><b>${a[1]}</b> · ${a[2]}</span><span class="muted">${a[0]}</span></div><div class="muted">${a[3]} · ${a[4]}</div></div>`).join('')}</div>`).join('')}
+<span class="sample">ข้อมูลตัวอย่างในแบบร่าง</span>`)
+
+const desk=(on,content)=>`<div class="desk"><div class="nav side"><div style="font-weight:800;font-size:15px;padding:4px 8px 14px">โปรเจกต์ &amp; งาน</div>
+${['การจัดการโปรเจกต์','การจัดการงาน','การออกแบบการส่งมอบ','การประสานทรัพยากร','ธรรมาภิบาลการส่งมอบ','การส่งมอบด้วยเอเจนต์'].map((m,i)=>`<div class="it ${i===4?'on':''}">${m}</div>`).join('')}</div>
+<div class="main"><div class="bar">${['การตรวจทาน','หลักฐานปล่อยงาน','กิจกรรม'].map((t,i)=>`<span class="${i===on?'on':''}">${t}</span>`).join('')}<span style="margin-left:10px;font-size:11px;color:#9aa1ab">วางแผนไว้: ความเสี่ยง — ยังไม่เปิดใช้งาน</span></div>
+<div class="row" style="margin-bottom:12px"><div class="sp"><h1>${['การตรวจทาน','หลักฐานทดสอบและปล่อยงาน','กิจกรรม'][on]}</h1><div class="muted">${P}</div></div><span class="sample">ข้อมูลตัวอย่างในแบบร่าง</span></div>${content}</div></div>`
+const tbl=(h,rows)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`
+const dReview=desk(0,tbl(['สถานะ','คำขอ','ประเภท','ผู้ขอ','เวลา',''],[
+['<span class="pill warn">รอตรวจ</span>','<b>รวมโค้ดหน้าชำระเงิน</b><div class="muted">commit a1b2c3d · แก้ 4 ไฟล์ใน main</div>','MERGE','ผู้ร่วมงาน ก.','หมดอายุใน 12 นาที','<div class="row" style="width:190px"><span class="btn">ไม่อนุมัติ</span><span class="btn pri">อนุมัติ</span></div>'],
+['<span class="pill warn">รอตรวจ</span>','<b>ส่งข้อความแจ้งลูกค้า</b>','EXTERNAL_MESSAGE','คุณ','หมดอายุใน 9 นาที','<span class="muted">ต้องให้คนอื่นอนุมัติ</span>'],
+['<span class="pill ok">อนุมัติแล้ว</span>','<b>ปรับสิทธิ์โฟลเดอร์งาน</b>','PROJECT_WRITE','ผู้ร่วมงาน ข.','24 ธ.ค. 16:05',''],
+['<span class="pill off">หมดอายุ</span>','<b>ลบไฟล์ร่างเก่า</b>','DESTRUCTIVE','ผู้ร่วมงาน ก.','23 ธ.ค. 11:00','']])+'<div class="note" style="margin-top:10px">ของจริงตอนนี้จะว่าง: ยังไม่มีขั้นตอนใดในระบบส่งคำขออนุมัติเข้ามา</div>')
+const dEvidence=desk(1,'<div class="card"><div class="row"><div class="sp"><h2>ด่านบังคับผ่าน 1 จาก 2</h2><div class="muted">ยังไม่พร้อมปล่อยงาน</div></div><span class="pill bad">ค้าง 1</span></div></div>'+tbl(['สถานะ','ด่าน','บังคับ','หลักฐาน','กำหนด'],[
+['<span class="pill ok">ผ่าน</span>','<b>ทดสอบก่อนเปิดใช้งาน</b>','ใช่','test: ผ่าน 214 / 214<br>ลิงก์: รายงานผลทดสอบ','24 ธ.ค.'],
+['<span class="pill warn">เปิดอยู่</span>','<b>ตรวจรับจากหน้าร้าน</b>','ใช่','<span class="muted">ยังไม่มีหลักฐาน</span>','28 ธ.ค.'],
+['<span class="pill warn">เปิดอยู่</span>','<b>คู่มือพนักงาน</b>','ไม่','<span class="muted">ยังไม่มีหลักฐาน</span>','—']]))
+const all={'1-phone-pick':pick,'2-phone-review':review,'3-phone-evidence':evidence,'4-phone-activity':activity,'5-desktop-review':dReview,'6-desktop-evidence':dEvidence}
+const k=location.hash.slice(1);document.getElementById('app').innerHTML=all[k]||''
+</script></body></html>

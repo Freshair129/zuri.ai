@@ -1,3 +1,4 @@
+// @req FR-305 — Delivery Governance is no longer a planned module.
 // @req FR-250, FR-251, FR-252 — Projects & Work keeps one domain identity while
 // presenting six logical modules, scoped Project surfaces, one shared Import
 // action, and the read-only การออกแบบการส่งมอบ Domains and Features tabs.
@@ -30,7 +31,7 @@ const MODULE_LABELS = [
 const PROJECT_ID = 'project-01'
 
 describe('FR-250 Projects & Work navigation registry', () => {
-  it('declares exactly six logical modules with three live and three planned Business entries', () => {
+  it('declares exactly six logical modules with four live and two planned Business entries', () => {
     expect(PM_MODULES).toHaveLength(6)
     expect(PM_MODULES.map((module) => module.label)).toEqual(MODULE_LABELS)
     expect(PM_MODULES.map((module) => module.id)).toEqual([
@@ -42,8 +43,8 @@ describe('FR-250 Projects & Work navigation registry', () => {
       'module.agent-delivery',
     ])
 
-    expect(PM_MODULES.filter((module) => module.status === 'PLANNED_MODULE')).toHaveLength(3)
-    expect(PM_MODULES.filter((module) => module.status !== 'PLANNED_MODULE')).toHaveLength(3)
+    expect(PM_MODULES.filter((module) => module.status === 'PLANNED_MODULE')).toHaveLength(2)
+    expect(PM_MODULES.filter((module) => module.status !== 'PLANNED_MODULE')).toHaveLength(4)
     expect(PM_MODULES.filter((module) => module.status === 'PLANNED_MODULE').every((module) => {
       return module.businessPath === null
     })).toBe(true)

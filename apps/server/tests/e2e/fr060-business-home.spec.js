@@ -79,7 +79,7 @@ test.describe('FR-060 Business Home', () => {
     await expect(modules.getByRole('link', { name: 'การจัดการงาน', exact: true })).toHaveAttribute('href', '/work')
     await expect(modules.getByRole('link', { name: 'การประสานทรัพยากร', exact: true })).toHaveAttribute('href', '/files')
     await expect(modules.getByRole('button', { name: /การออกแบบการส่งมอบ/ })).toBeVisible()
-    await expect(modules.getByRole('button', { name: /ธรรมาภิบาลการส่งมอบ/ })).toBeVisible()
+    await expect(modules.getByRole('link', { name: 'ธรรมาภิบาลการส่งมอบ', exact: true })).toHaveAttribute('href', '/governance')
     await expect(modules.getByRole('button', { name: /การส่งมอบด้วยเอเจนต์/ })).toBeVisible()
     // Projects & Work must not offer the Business Home page as one of its
     // module-local destinations.

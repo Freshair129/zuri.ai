@@ -1,5 +1,7 @@
 # Appendix A — API Specification
 
+Version diff 1.134.0b to 1.135.0b (2026-12-25; author Claude): add the Delivery Governance reads `GET /api/projects/[id]/approvals` (FR-302), `GET /api/projects/[id]/activity` (FR-304) and `GET /api/projects/governance-overview` (FR-305). Read-only; no schema change. Inventory moves from 380 to 383 Next route handlers.
+
 Version diff 1.133.0b to 1.134.0b (2026-12-23; author Claude): document merged behaviour of existing operations. `GET /api/platform/users` and `GET /api/projects/[id]/team` state `accessState` per Membership, and `PATCH /api/platform/users` answers `409 MEMBERSHIP_NOT_ACTIVE` for a row that gives no access. No route or `api-spec-counts` marker change.
 
 Version diff 1.132.0b to 1.133.0b (2026-12-17; author Claude): narrow three existing operations without adding or removing any route or schema. `POST /api/platform/users/memberships` and the project team add now require the Person to already be related to the Business's Tenant, and answer `404 PERSON_NOT_FOUND` otherwise; `POST /api/platform/users/password-resets` refuses a non-operator owner unless the target's whole standing lies inside that owner's scope; `POST /api/scope` `businessInGroup` places a new Tenant only in a Portfolio the caller owns (`404 Portfolio not found`, `400 PORTFOLIO_REQUIRED`, `400 WORKSPACE_REQUIRED`). Inventory stays at 380 Next route handlers.
@@ -255,7 +257,7 @@ The active route inventory removes `/api/agent/heartbeat`, `/api/agent/line-asse
 |---|---|---|---|
 | GET, POST, PUT, PATCH, DELETE, OPTIONS | `/api/unknown-route` | none — internal fallback target | `404 { error: 'Not found', code: 'NOT_FOUND' }`, `Cache-Control: no-store`. `next.config.js` rewrites any `/api/*` request that no handler claims to this route; not a client-facing endpoint |
 
-<!-- api-spec-counts: route_handlers=380 -->
+<!-- api-spec-counts: route_handlers=383 -->
 ### CRM legal-hold compatibility (FR-245 / ADR-093 D6)
 
 POST `/api/crm/customers/[customerId]/legal-hold` preserves the approved CRM
@@ -604,6 +606,9 @@ credentials, executable imported code or the short-lived executor receipt.
 
 | Method | Path | Contract |
 |---|---|---|
+| GET | `/api/projects/[id]/approvals` | FR-302: authorized Project reader. Returns `{ approvals[], pendingCount, truncated, limit }` for every approval request of the Project (newest 200), with requester and decider names, `ownRequest` and `canDecide`; a PENDING row past expiry reads as `EXPIRED`. Writes nothing; decisions use the route below. `404` for an unreadable Project |
+| GET | `/api/projects/[id]/activity` | FR-304: authorized Project reader. Query `page`, `limit` (1-100, default 50), `entityType`. Returns `{ events[], entityTypes[], page, limit, total, hasMore }`; each event carries time, action, record type, id and title, and actor name, never payloads or before/after snapshots. `404` for an unreadable Project |
+| GET | `/api/projects/governance-overview` | FR-305: query `businessId`. Returns `{ projects[] }` with `pendingReviews`, `requiredGates`, `openRequiredGates`. `404` for a Business the viewer cannot see |
 | GET | `/api/projects/[id]/execution-runs/[executionRunId]/approvals` | Returns `{ executionRunId, approvals[] }` for the authorized Project/run. Each row carries the immutable action/scope/effect/hash/expiry digest and bounded redacted summaries. |
 | POST | `/api/projects/[id]/execution-runs/[executionRunId]/approvals/[approvalRequestId]/decision` | Body `{ decision: "APPROVE"\|"REJECT", reason? }`; re-resolves the reviewer capability in the Business scope, refuses requester self-approval, expiry and stale PM input, then records the CAS decision and AuditEvent. |
 

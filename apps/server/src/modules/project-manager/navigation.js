@@ -20,6 +20,8 @@ import {
 // Execution Domains Project tab while its Business surfaces stay planned.
 // @req FR-252 — the approved read-only Feature authority is reachable only
 // from the authorized Project Delivery Design context.
+// @req FR-305 — Delivery Governance is live at Business level (Project picker)
+// and in a Project (reviews, release evidence, activity); Risks stays planned.
 // @spec ADR-096, docs/architecture/project-manager-system/22-NAVIGATION-IMPLEMENTATION-BASELINE.md
 // @tested tests/unit/fr250-navigation.test.js, tests/e2e/fr250-navigation.spec.js, tests/e2e/project-domain-view.spec.js, tests/e2e/project-feature-view.spec.js
 
@@ -123,17 +125,22 @@ export const PM_MODULES = [
   {
     id: 'module.delivery-governance',
     label: 'ธรรมาภิบาลการส่งมอบ',
-    status: 'PLANNED_MODULE',
+    status: 'CORE_LIVE_WITH_PLANNED_RISKS',
     icon: Network,
-    businessPath: null,
-    projectSuffix: null,
-    businessTabs: [
+    businessPath: '/governance',
+    projectSuffix: '/reviews',
+    businessTabs: [],
+    plannedBusinessTabs: [
       { id: 'dg.risks', label: 'ความเสี่ยง' },
-      { id: 'dg.reviews', label: 'การตรวจทาน' },
-      { id: 'dg.test-release', label: 'หลักฐานทดสอบและปล่อยงาน' },
-      { id: 'dg.activity', label: 'กิจกรรม' },
     ],
-    projectTabs: [],
+    projectTabs: [
+      { id: 'dg.reviews', label: 'การตรวจทาน', suffix: '/reviews' },
+      { id: 'dg.test-release', label: 'หลักฐานทดสอบและปล่อยงาน', suffix: '/release-evidence', readOnly: true },
+      { id: 'dg.activity', label: 'กิจกรรม', suffix: '/activity', readOnly: true },
+    ],
+    plannedProjectTabs: [
+      { id: 'dg.risks', label: 'ความเสี่ยง' },
+    ],
   },
   {
     id: 'module.agent-delivery',
@@ -212,6 +219,7 @@ export function moduleForProjectPath(pathname, projectId) {
   if (PM_WORK_VIEWS.some((view) => relative === view.suffix)) return PM_MODULES[1]
   if (PM_MODULES[2].projectTabs.some((tab) => relative === tab.suffix)) return PM_MODULES[2]
   if (PM_MODULES[3].projectTabs.some((tab) => relative === tab.suffix)) return PM_MODULES[3]
+  if (PM_MODULES[4].projectTabs.some((tab) => relative === tab.suffix)) return PM_MODULES[4]
   return null
 }
 
