@@ -65,6 +65,10 @@ without signing out and losing the cart.
    closed. Attempts are reserved atomically. Five failures block the person until
    a password or passkey sign-in or an owner reset; ten consecutive failures on
    one device revoke the Session. A PIN works only against a live locked counter.
+   Every wrong PIN is audited as `PIN_ATTEMPT_FAILED` with the target person and
+   the Session, never the PIN. There is **no daily cap**: a password sign-in
+   resets the budget, so guesses over many days are limited only by the audit
+   trail. Turning the lock on requires the pepper.
 5. **Authority to set a PIN** needs a password or passkey Session: one's own with
    the current password, or an OWNER for staff of that Business, never another
    OWNER. Setting or resetting revokes the person's PIN Sessions and writes
@@ -72,9 +76,22 @@ without signing out and losing the cart.
 6. **Revocation follows the anchor.** Logout-all, password reset, erasure and
    access disable also revoke Sessions anchored to that person. A change of
    person at the counter does not cascade.
-7. **Client.** A locked request answers 423 `SESSION_LOCKED`; a PIN Session on
-   another route answers 403. The lock overlay sits over the shell without
-   unmounting the POS. The cart is mirrored to `sessionStorage` per Business, a
+   A counter also needs its anchor (the person who signed in) to remain a cashier
+   of that Business: unlock, and the status of a locked or PIN Session, check it
+   and revoke the Session when it fails, even if the person keeps a membership
+   elsewhere. Revoking, suspending, offboarding or narrowing a membership revokes
+   the Sessions of that Business's counter which the person holds or anchors.
+7. **A PIN does not outlive its authority.** A password reset deletes the
+   person's PINs. A PIN set by someone else is deleted when its holder becomes an
+   OWNER, and the PINs a person set for others are deleted when that person stops
+   being an OWNER of the Business. The same conditions are checked again when a
+   PIN is used or listed, so a role writer that removes nothing keeps nothing
+   alive.
+8. **Client.** A locked request answers 423 `SESSION_LOCKED`; a PIN Session on
+   another route answers 403. The lock overlay covers the shell; only the POS
+   page stays mounted under it, and every other page is unmounted. A tab
+   remembers who it first saw and reloads in full when that person changes; tabs
+   tell each other about a lock or unlock. The cart is mirrored to `sessionStorage` per Business, a
    sale is never resent by itself, and checkout sends `actingPersonId`, which the
    server refuses when it differs from the Session.
 
@@ -92,7 +109,11 @@ without signing out and losing the cart.
   evidence than one under a password.
 - A 4 to 6 digit PIN is only protected by the attempt limits and the need for a
   locked counter cookie.
-- The lock protects the server. Text already rendered in the browser stays in
-  the page under the overlay.
+- The lock protects the server. The POS page stays mounted under the overlay so
+  the cart survives, so what it had rendered can still be read with the browser's
+  developer tools.
+- With lock-after-sale the Session is locked at once, but the screen keeps showing
+  that sale and its change until the next-sale button or 30 seconds, so the change
+  can be handed over.
 - Resetting the PIN of the person whose PIN Session is the locked counter leaves
   that device on password sign-in.

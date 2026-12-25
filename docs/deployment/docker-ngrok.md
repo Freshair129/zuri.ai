@@ -78,6 +78,9 @@ cd apps/server
 1. Copy `.env.example` → `.env`.
 2. Fill the required values:
    - `ZURI_SESSION_SECRET` — random, ≥ 32 characters.
+   - `ZURI_PIN_PEPPER` — random, ≥ 32 characters, needed only for the POS screen
+     lock (FR-301). Without it the lock cannot be enabled and no PIN can be set
+     or used. Changing it later invalidates every stored PIN.
    - `DATABASE_URL` — a Postgres URL (see the two options below).
    - `PUBLIC_BASE_URL` — local origin for local-only deployment, or
      `https://<your assigned ngrok domain>` for public deployment (left empty,
