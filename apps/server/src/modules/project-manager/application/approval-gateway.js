@@ -191,7 +191,7 @@ function parseStoredApproval(row) {
   }
 }
 
-function approvalDto(row) {
+export function approvalDto(row) {
   const parsed = parseStoredApproval(row)
   return {
     approvalRequestId: parsed.approvalRequestId,

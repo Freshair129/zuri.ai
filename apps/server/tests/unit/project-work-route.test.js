@@ -130,11 +130,13 @@ describe('Project Manager hierarchical navigation boundary', () => {
       .flatMap((module) => module.businessTabs)
     const resourceCoordination = PM_MODULES.find((module) => module.id === 'module.resource-coordination')
     const plannedResourceTabs = resourceCoordination.plannedBusinessTabs || []
-    const planned = [...plannedDomainTabs, ...plannedResourceTabs]
+    // @req FR-305 — Delivery Governance is live; only Risks stays planned there.
+    const governance = PM_MODULES.find((module) => module.id === 'module.delivery-governance')
+    const planned = [...plannedDomainTabs, ...plannedResourceTabs, ...governance.plannedBusinessTabs]
     for (const label of ['ข้อกำหนด', 'ความเสี่ยง', 'ทรัพยากร']) {
       expect(planned.some((tab) => tab.label === label)).toBe(true)
     }
-    expect(plannedDomainTabs.map((tab) => tab.label)).toEqual(expect.arrayContaining(['ข้อกำหนด', 'ความเสี่ยง']))
+    expect(plannedDomainTabs.map((tab) => tab.label)).toEqual(expect.arrayContaining(['ข้อกำหนด']))
     expect(plannedResourceTabs.map((tab) => tab.label)).toContain('ทรัพยากร')
     expect(planned.every((tab) => !tab.path)).toBe(true)
     expect(businessNav).toContain('aria-disabled="true"')

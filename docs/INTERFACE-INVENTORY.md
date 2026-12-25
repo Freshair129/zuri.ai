@@ -1,5 +1,5 @@
 ---
-version: "1.46.1b"
+version: "1.47.0b"
 created_at: "2026-08-18T00:00:00+07:00,ATHER"
 last_update: "2026-11-17T00:00:00+07:00,Codex"
 status: "candidate"
@@ -11,6 +11,8 @@ attributes:
 ---
 
 # Zuri V2 — Interface Inventory
+
+Version diff 1.46.1b to 1.47.0b (2026-12-25): add the Delivery Governance routes `/governance`, `/projects/[projectId]/reviews`, `/release-evidence` and `/activity` (FR-302 to FR-305); 123 page routes.
 
 Version diff 1.46.0b to 1.46.1b (2026-11-17): reconcile the recipe UI with current `main` after the ADR-119 pricing-page removal. The composed source has 119 page routes and 59 operational subdomain entries; `/inventory/recipes` remains present and the removed pricing page stays retired.
 
@@ -44,7 +46,7 @@ Version diff 1.37.0b -> 1.38.0b: retire Edge and harness pairing routes, describ
 | **Runtime evidence** | `src/app/**/page.jsx`, `src/config/domains.js`, route/layout files |
 | **Change authority** | [ZV2-CR-007](changes/ZV2-CR-007-INTERFACE-INVENTORY-NORMALIZATION.md) |
 
-<!-- interface-inventory-counts: page_routes=119; operational_domain_keys=16; operational_subdomain_entries=59; business_home_shell_slots=1 -->
+<!-- interface-inventory-counts: page_routes=123; operational_domain_keys=16; operational_subdomain_entries=59; business_home_shell_slots=1 -->
 
 ## 1. Responsibility and authority boundary
 
@@ -271,7 +273,11 @@ not new global domains or new persistence aggregates.
 
 | Route | Interface | Shell/context | Primary content and actions | Required states/access | Status and evidence |
 |---|---|---|---|---|---|
+| `/governance` | Delivery Governance | BusinessShell → Delivery Governance | Project picker with pending reviews and open required gates | empty, loading, error | implemented; `src/app/(pm)/governance/page.jsx` |
 | `/projects/[projectId]` | Project Overview | ProjectResourceShell → Project Management | Project identity, health, summary and tab entry | not found, loading, error, forbidden | implemented; `src/app/(pm)/projects/[projectId]/page.jsx`, FR-043 |
+| `/projects/[projectId]/activity` | Project Activity | ProjectResourceShell → Delivery Governance | Read-only activity of the Project and its records, filterable by record type | empty, loading, error | implemented; `src/app/(pm)/projects/[projectId]/activity/page.jsx` |
+| `/projects/[projectId]/release-evidence` | Release Evidence | ProjectResourceShell → Delivery Governance | Read-only gates with status, required flag, target date and recorded evidence | empty, loading, error | implemented; `src/app/(pm)/projects/[projectId]/release-evidence/page.jsx` |
+| `/projects/[projectId]/reviews` | Review Queue | ProjectResourceShell → Delivery Governance | Approval requests of the Project; eligible non-requester approves or rejects with a reason | empty, loading, error | implemented; `src/app/(pm)/projects/[projectId]/reviews/page.jsx` |
 | `/projects/[projectId]/all-work` | Project All Work | ProjectResourceShell → Work Management | Project-filtered WorkItems and status actions | empty, loading, error, forbidden | implemented; `src/app/(pm)/projects/[projectId]/all-work/page.jsx`, FR-005 |
 | `/projects/[projectId]/board` | Project Board | ProjectResourceShell → Work Management | board view over Project work | empty, loading, error, forbidden | implemented; `src/app/(pm)/projects/[projectId]/board/page.jsx`, FR-063 |
 | `/projects/[projectId]/dependencies` | Project Dependency Map | ProjectResourceShell → Work Management | contained dependency graph; both endpoints must belong to Project | empty, loading, error, forbidden, graph error | implemented; `src/app/(pm)/projects/[projectId]/dependencies/page.jsx`, FR-040 |

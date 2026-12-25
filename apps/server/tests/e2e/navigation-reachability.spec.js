@@ -101,7 +101,8 @@ test.describe('navigation reachability', () => {
     await chooseBusiness(page)
     await page.goto('/projects')
     const modules = projectModules(page)
-    for (const label of ['การออกแบบการส่งมอบ', 'ธรรมาภิบาลการส่งมอบ', 'การส่งมอบด้วยเอเจนต์']) {
+    // @req FR-305 — Delivery Governance is a live link now, not a planned disclosure.
+    for (const label of ['การออกแบบการส่งมอบ', 'การส่งมอบด้วยเอเจนต์']) {
       const trigger = modules.getByRole('button', { name: new RegExp(label) })
       await trigger.click()
       const panel = page.getByRole('group', { name: `${label} planned capabilities` })
@@ -126,8 +127,8 @@ test.describe('navigation reachability', () => {
 
     await toggle.click()
     await expect(modules).toBeVisible()
-    await expect(modules.getByRole('link')).toHaveCount(3)
-    await expect(modules.getByRole('button')).toHaveCount(3)
+    await expect(modules.getByRole('link')).toHaveCount(4)
+    await expect(modules.getByRole('button')).toHaveCount(2)
 
     const plannedTrigger = modules.getByRole('button', { name: /การออกแบบการส่งมอบ/ })
     await plannedTrigger.click()
