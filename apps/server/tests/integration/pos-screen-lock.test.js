@@ -9,12 +9,16 @@ import prisma from '@/lib/db'
 import { createBranch, createBusiness, createPortfolio, createTenant } from '../factories/scope'
 import { ROLE_INVENTORY_MANAGER, ROLE_SALES_REP } from '@/modules/identity/rbac'
 import {
-  AUTH_SESSION_COOKIE, authenticateUser, generateSessionToken, hashPassword, persistSession, revokeAllSessions,
+  AUTH_SESSION_COOKIE, authenticateUser, generateSessionToken, hashPassword, mintPasswordReset, persistSession, resetPassword, revokeAllSessions,
 } from '@/modules/identity/auth-service'
 import { createSessionPort } from '@/modules/identity/session-port'
 import { resolveRequestViewer } from '@/modules/identity/request-viewer'
 import { elevateSession } from '@/modules/identity/session-assurance'
 import { erasePrincipal } from '@/modules/identity/erase-principal'
+import { revokeMembership, suspendMembership } from '@/modules/identity/membership-lifecycle-service'
+import { grantBusinessMembership } from '@/modules/identity/membership-grant-service'
+import { updateUserPermissions } from '@/modules/identity/profile-permission-service'
+import { resolveViewer } from '@/modules/identity/resolve-viewer'
 import * as statusRoute from '@/app/api/auth/pos-lock/status/route'
 import * as heartbeatRoute from '@/app/api/auth/pos-lock/heartbeat/route'
 import * as lockRoute from '@/app/api/auth/pos-lock/lock/route'
@@ -441,6 +445,134 @@ describe('checkout actor and lock after sale', () => {
     const orders = await prisma.salesOrder.count()
     expect((await checkout(counter.cookie, sale(people.somchai.id))).status).toBe(423)
     expect(await prisma.salesOrder.count()).toBe(orders)
+  })
+})
+
+describe('authority removed after the counter was armed or the PIN was set', () => {
+  const viewerOf = async () => resolveViewer({ principalId: people.owner.id })
+  const asOwner = { resolve: viewerOf }
+  const membershipOf = (who, businessId = business.id) => prisma.membership.findFirst({ where: { personId: who.id, businessId } })
+  const remove = async (who) => revokeMembership({ membershipId: (await membershipOf(who)).id, reason: 'left the shop' }, asOwner)
+  const permissions = async (who, role, domainKeys = ['commerce', 'inventory', 'projects']) =>
+    updateUserPermissions({ membershipId: (await membershipOf(who)).id, role, domainKeys }, asOwner)
+  /** A cashier of this Business who keeps another membership after leaving it. */
+  async function twoShops(name = 'Dao') {
+    const who = await person(name)
+    await prisma.membership.create({ data: { personId: who.id, tenantId: tenant.id, businessId: otherBusiness.id, role: 'MEMBER', status: 'ACTIVE', domainKeysJson: '["commerce"]' } })
+    const owner = await login(people.owner)
+    expect((await setPin(owner.cookie, who, '2580')).status).toBe(200)
+    return who
+  }
+  const pinsOf = (who) => prisma.staffPosPin.count({ where: { businessId: business.id, personId: who.id } })
+  const dropDirectly = async (who) => prisma.membership.update({ where: { id: (await membershipOf(who)).id }, data: { status: 'REVOKED' } })
+
+  it.each(['revoke', 'suspend', 'domain removal'])('%s in one Business ends that counter, although another membership remains', async (how) => {
+    const dao = await twoShops()
+    const counter = await lockedCounter(dao)
+    const pin = await pinSession(dao, '2580')
+    const elsewhere = await login(dao)
+    if (how === 'revoke') await remove(dao)
+    if (how === 'suspend') await suspendMembership({ membershipId: (await membershipOf(dao)).id, reason: 'investigating' }, asOwner)
+    if (how === 'domain removal') await permissions(dao, 'MEMBER', ['projects'])
+    expect((await sessionRow(counter.sessionId)).status).toBe('REVOKED')
+    expect((await sessionRow(pin.sessionId)).status).toBe('REVOKED')
+    // A session that never stood at this counter is not this rule's business.
+    expect((await sessionRow(elsewhere.sessionId)).status).toBe('ACTIVE')
+  })
+
+  it('unlock and status refuse a counter whose anchor is no longer a cashier, whatever removed them', async () => {
+    const dao = await twoShops()
+    const read = await lockedCounter(dao)
+    const guess = await lockedCounter(dao)
+    const pin = await pinSession(people.somchai, PINS.somchai, dao)
+    await dropDirectly(dao)
+    expect((await status(read.cookie)).status).toBe(401)
+    expect((await unlock(guess.cookie, people.somchai, PINS.somchai)).status).toBe(401)
+    expect((await status(pin.cookie)).status).toBe(401)
+    for (const session of [read, guess, pin]) expect((await sessionRow(session.sessionId)).status).toBe('REVOKED')
+  })
+
+  it('a password reset removes every PIN of that person', async () => {
+    const dao = await twoShops()
+    const { resetToken } = await mintPasswordReset({ targetPersonId: dao.id, viewer: await viewerOf() })
+    expect((await resetPassword({ token: resetToken, newPassword: 'another-long-passphrase' })).success).toBe(true)
+    expect(await pinsOf(dao)).toBe(0)
+  })
+
+  it('promotion to OWNER removes a PIN someone else set, and keeps one the person set', async () => {
+    const dao = await twoShops()
+    await permissions(dao, 'OWNER')
+    expect(await pinsOf(dao)).toBe(0)
+    const own = await twoShops('Own')
+    const session = await login(own)
+    expect((await setPin(session.cookie, own, '3691', { currentPassword: PASSWORD })).status).toBe(200)
+    await permissions(own, 'OWNER')
+    expect(await pinsOf(own)).toBe(1)
+  })
+
+  it('a new OWNER grant is a promotion too', async () => {
+    const dao = await twoShops()
+    await grantBusinessMembership({ personId: dao.id, tenantId: tenant.id, businessId: null, scopeType: 'TENANT', role: 'OWNER', domainKeys: ['commerce'], actorId: people.owner.id, grantSource: 'ADMIN', action: 'MEMBERSHIP_GRANTED' })
+    expect(await pinsOf(dao)).toBe(0)
+  })
+
+  it('a setter who stops being OWNER takes the PINs they set for others with them', async () => {
+    const second = await person('Second', { role: 'OWNER' })
+    const dao = await twoShops()
+    const session = await login(second)
+    expect((await setPin(session.cookie, second, '3691', { currentPassword: PASSWORD })).status).toBe(200)
+    expect((await setPin(session.cookie, dao, '2580')).status).toBe(200)
+    const pin = await pinSession(dao, '2580')
+    await permissions(second, 'MEMBER')
+    expect(await pinsOf(dao)).toBe(0)
+    expect(await pinsOf(second)).toBe(1)
+    expect((await sessionRow(pin.sessionId)).status).toBe('REVOKED')
+  })
+
+  it('refuses a PIN that outlived its authority through a writer that did not remove it', async () => {
+    const second = await person('Second', { role: 'OWNER' })
+    const bySecond = await twoShops('Bee')
+    const session = await login(second)
+    expect((await setPin(session.cookie, bySecond, '2580')).status).toBe(200)
+    const promoted = await twoShops('Up')
+    await prisma.membership.update({ where: { id: (await membershipOf(second)).id }, data: { role: 'MEMBER' } })
+    await prisma.membership.update({ where: { id: (await membershipOf(promoted)).id }, data: { role: 'OWNER' } })
+    const counter = await lockedCounter()
+    const listed = (await status(counter.cookie)).data.staff.map((entry) => entry.personId)
+    expect(listed).not.toContain(bySecond.id)
+    expect(listed).not.toContain(promoted.id)
+    expect((await unlock(counter.cookie, bySecond, '2580')).status).toBe(401)
+    expect((await unlock(counter.cookie, promoted, '2580')).status).toBe(401)
+    expect(await pinsOf(bySecond)).toBe(0)
+    expect(await pinsOf(promoted)).toBe(0)
+  })
+
+  it('audits every wrong PIN with its target and session, never the PIN', async () => {
+    const counter = await lockedCounter()
+    const nobody = await person('No pin yet')
+    for (const [who, pin] of [[people.somchai, '1470'], [people.somchai, '2581'], [nobody, '9630']]) await unlock(counter.cookie, who, pin)
+    const events = await prisma.auditEvent.findMany({ where: { action: 'PIN_ATTEMPT_FAILED', entityId: { in: [people.somchai.id, nobody.id] }, payloadJson: { contains: counter.sessionId } } })
+    expect(events.map((event) => event.entityId).sort()).toEqual([people.somchai.id, people.somchai.id, nobody.id].sort())
+    expect(JSON.stringify(events)).not.toMatch(/1470|2581|9630/)
+  })
+
+  it('cannot be turned on without the pepper, and can still be turned off', async () => {
+    const owner = await login(people.owner)
+    await prisma.counterLockSetting.deleteMany({})
+    const pepper = process.env.ZURI_PIN_PEPPER
+    delete process.env.ZURI_PIN_PEPPER
+    try {
+      expect(await saveSetting(owner.cookie)).toMatchObject({ status: 503, data: { error: 'PIN_UNAVAILABLE' } })
+      expect(await prisma.counterLockSetting.count()).toBe(0)
+      expect((await saveSetting(owner.cookie, { enabled: false })).status).toBe(200)
+    } finally {
+      process.env.ZURI_PIN_PEPPER = pepper
+    }
+  })
+
+  it('names the signed-in person even before the counter is armed', async () => {
+    const session = await login(people.somchai)
+    expect((await status(session.cookie)).data).toEqual({ armed: false, locked: false, user: { personId: people.somchai.id } })
   })
 })
 

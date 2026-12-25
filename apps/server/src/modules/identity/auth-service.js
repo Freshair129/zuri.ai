@@ -440,6 +440,8 @@ export async function resetPassword({ token, newPassword, db = prisma, now = Dat
         update: { passwordHash },
         create: { personId: record.personId, passwordHash },
       })
+      // @req FR-301 — a POS PIN must not outlive the password it was set under.
+      await tx.staffPosPin.deleteMany({ where: { personId: record.personId } })
       await recordAudit(tx, {
         entityType: 'PERSON',
         entityId: record.personId,

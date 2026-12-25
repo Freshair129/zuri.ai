@@ -16,6 +16,7 @@ const ALLOWED = {
   'modules/identity/pos-lock-service.js': 'the lock itself',
   'app/api/auth/pos-lock/unlock/route.js': 'sets the new PIN cookie',
   'modules/identity/erase-principal.js': 'revokes only',
+  'modules/identity/counter-authority.js': 'revokes only',
   'modules/identity/membership-lifecycle-service.js': 'revokes only',
   'app/api/auth/login/route.js': 'sets the cookie',
   'app/api/auth/signup/route.js': 'sets the cookie',

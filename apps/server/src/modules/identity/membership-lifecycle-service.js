@@ -16,6 +16,7 @@
 import prisma from '@/lib/db'
 import { z } from 'zod'
 import { MEMBERSHIP_STATUSES } from '@/lib/validation/enums'
+import { businessIdsOfGrant, endCounterAccess } from './counter-authority'
 import { resolveViewer } from './resolve-viewer'
 import { ownsBusiness, ownsTenant, canRevokeMembership } from './viewer-authority'
 import { recordAudit } from '@/modules/project-manager/application/audit'
@@ -205,6 +206,8 @@ export async function suspendMembership(input, { db = prisma, resolve = resolveV
       afterJson: { status: 'SUSPENDED' },
     })
     await revokeSessionsIfStranded(tx, membership.personId, viewer.principal.id, data.reason)
+    // @req FR-301 — their counter here ends even when another membership keeps them signed in.
+    await endCounterAccess(tx, { personId: membership.personId, businessIds: await businessIdsOfGrant(tx, membership) })
     return { ...updated, cascadedBindings: bindings }
   })
 }
@@ -305,6 +308,8 @@ export async function revokeMembership(input, { db = prisma, resolve = resolveVi
       afterJson: { status: 'REVOKED' },
     })
     await revokeSessionsIfStranded(tx, membership.personId, viewer.principal.id, data.reason)
+    // @req FR-301 — their counter here ends even when another membership keeps them signed in.
+    await endCounterAccess(tx, { personId: membership.personId, businessIds: await businessIdsOfGrant(tx, membership) })
     return { ...updated, cascadedBindings: bindings }
   })
 }
@@ -375,6 +380,7 @@ export async function offboardPerson(input, { db = prisma, resolve = resolveView
     }
 
     const sessions = await revokeSessionsIfStranded(tx, data.personId, viewer.principal.id, data.reason)
+    await endCounterAccess(tx, { personId: data.personId, businessIds: await businessIdsOfGrant(tx, { tenantId: data.tenantId }) })
 
     await recordAudit(tx, {
       entityType: 'PERSON', entityId: data.personId, action: 'OFFBOARDED',

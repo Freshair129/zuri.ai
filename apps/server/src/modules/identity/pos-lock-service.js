@@ -8,9 +8,8 @@ import prisma from '@/lib/db'
 import { recordAudit } from '@/modules/project-manager/application/audit'
 import { generateSessionToken, persistSession, requireSessionSecret, verifyPassword } from './auth-service'
 import { counterIdleCutoff, COUNTER_IDLE_SECONDS, isSessionLocked, PIN_ASSURANCE } from './counter-lock'
-import { attenuateViewerForPin } from './pin-viewer'
+import { cashier, isPinCurrent } from './counter-authority'
 import { consumeRateLimit } from './rate-limit'
-import { resolveViewer } from './resolve-viewer'
 import { resolveRequestViewer } from './request-viewer'
 import { createSessionPort } from './session-port'
 import { ownsBusiness, seesBusiness } from './viewer-authority'
@@ -85,16 +84,6 @@ export async function settleCounterAfterSale({ session, setting }, { db = prisma
   return setting.lockAfterSale
 }
 
-/** The attenuated viewer this person would get at this counter, or null. */
-async function cashier(db, personId, businessId) {
-  const person = await db.person.findUnique({ where: { id: personId }, select: { id: true, displayName: true, accessDisabledAt: true } })
-  if (!person || person.accessDisabledAt) return null
-  const full = await resolveViewer({ principalId: personId, db })
-  const narrow = attenuateViewerForPin(full, businessId)
-  const eligible = narrow.visibleDomains.length === 2 && narrow.permissionsByBusinessId[businessId]?.length === 2
-  return eligible ? { person, isOwner: ownsBusiness(full, businessId) } : null
-}
-
 /** Everyone who may work this Business's counter. */
 async function counterStaff(db, businessId, personIds = null) {
   const business = await db.business.findUnique({ where: { id: businessId }, select: { tenantId: true } })
@@ -109,6 +98,13 @@ async function counterStaff(db, businessId, personIds = null) {
     .sort((a, b) => a.displayName.localeCompare(b.displayName, 'th'))
 }
 
+async function currentPinHolders(db, staff, pinByPerson) {
+  // The lock screen polls this: one lookup per setter, not one per PIN.
+  const setters = new Map()
+  const current = await Promise.all(staff.map((entry) => isPinCurrent(db, pinByPerson.get(entry.personId), entry.isOwner, setters)))
+  return staff.filter((_, index) => current[index])
+}
+
 async function armedRow(db, sessionId) {
   const row = await db.session.findUnique({ where: { id: sessionId } })
   if (!row?.counterBusinessId) return { row, setting: null }
@@ -116,11 +112,27 @@ async function armedRow(db, sessionId) {
   return { row, setting: setting?.enabled ? setting : null }
 }
 
-export async function getLockStatus(session, { db = prisma } = {}) {
+/**
+ * A counter stands on the person who signed in with a password. Once they are no
+ * longer a cashier of the Business, the Session on it is ended.
+ */
+async function requireAnchorCashier(db, row, now) {
+  if (await cashier(db, row.counterAnchorPersonId ?? row.personId, row.counterBusinessId)) return
+  const ended = await db.session.updateMany({ where: { id: row.id, status: 'ACTIVE' }, data: revocation('COUNTER_ANCHOR_REMOVED', now) })
+  if (ended.count) {
+    await recordAudit(db, { entityType: 'SESSION', entityId: row.id, action: 'POS_SCREEN_SIGNED_OUT', actorType: 'SYSTEM', actorId: null, payload: { businessId: row.counterBusinessId, reason: 'COUNTER_ANCHOR_REMOVED' } })
+  }
+  throw failure(401, 'AUTH_REQUIRED')
+}
+
+/** `user.personId` is sent even before arming, so a tab can notice a change of person. */
+export async function getLockStatus(session, { db = prisma, now = new Date() } = {}) {
   const { row, setting } = await armedRow(db, session.sessionId)
   const locked = session.state === 'LOCKED'
-  if (!row?.counterBusinessId || (!setting && !locked)) return { armed: false, locked: false }
+  if (!row?.counterBusinessId || (!setting && !locked)) return { armed: false, locked: false, user: { personId: session.principalId } }
   const businessId = row.counterBusinessId
+  // An open password Session holds only its own authority; a locked or PIN one leans on the anchor.
+  if (locked || row.assurance === PIN_ASSURANCE) await requireAnchorCashier(db, row, now)
   const [business, person] = await Promise.all([
     db.business.findUnique({ where: { id: businessId }, select: { name: true } }),
     db.person.findUnique({ where: { id: session.principalId }, select: { displayName: true } }),
@@ -135,10 +147,10 @@ export async function getLockStatus(session, { db = prisma } = {}) {
     user: { personId: session.principalId, displayName: person?.displayName ?? null, pin: row.assurance === PIN_ASSURANCE },
   }
   if (!locked) return status
-  const pins = await db.staffPosPin.findMany({ where: { businessId }, select: { personId: true, failedAttempts: true } })
-  const blocked = new Map(pins.map((pin) => [pin.personId, pin.failedAttempts >= PIN_MAX_ATTEMPTS]))
-  const staff = await counterStaff(db, businessId, pins.map((pin) => pin.personId))
-  return { ...status, staff: staff.map((entry) => ({ ...entry, blocked: blocked.get(entry.personId) })) }
+  const pins = await db.staffPosPin.findMany({ where: { businessId }, select: { businessId: true, personId: true, setByPersonId: true, failedAttempts: true } })
+  const byPerson = new Map(pins.map((pin) => [pin.personId, pin]))
+  const staff = await currentPinHolders(db, await counterStaff(db, businessId, [...byPerson.keys()]), byPerson)
+  return { ...status, staff: staff.map((entry) => ({ ...entry, blocked: byPerson.get(entry.personId).failedAttempts >= PIN_MAX_ATTEMPTS })) }
 }
 
 /** Real input at the counter. It cannot revive a locked or idle-expired Session. */
@@ -175,6 +187,7 @@ export async function unlockCounter(session, input, { db = prisma, env = process
   const { row, setting } = await armedRow(db, session.sessionId)
   if (!row || !setting) throw failure(409, 'POS_LOCK_NOT_ARMED')
   const businessId = row.counterBusinessId
+  await requireAnchorCashier(db, row, now)
   requirePinPepper(env)
 
   const locked = { id: row.id, status: 'ACTIVE', lockedAt: { not: null } }
@@ -194,9 +207,17 @@ export async function unlockCounter(session, input, { db = prisma, env = process
     }
   }
 
+  // The target and the Session, never the PIN. No daily cap (ADR-127).
+  const recordWrongPin = () => recordAudit(db, { entityType: 'PERSON', entityId: personId, action: 'PIN_ATTEMPT_FAILED', actorType: 'SYSTEM', actorId: null, payload: { businessId, sessionId: row.id } })
+
   const pinRow = await db.staffPosPin.findUnique({ where: { businessId_personId: { businessId, personId } } })
-  const target = pinRow ? await cashier(db, personId, businessId) : null
+  let target = pinRow ? await cashier(db, personId, businessId) : null
+  if (target && !(await isPinCurrent(db, pinRow, target.isOwner))) {
+    await db.staffPosPin.deleteMany({ where: { id: pinRow.id } })
+    target = null
+  }
   if (!target) {
+    await recordWrongPin()
     await endIfExhausted()
     throw failure(401, 'PIN_INVALID')
   }
@@ -211,6 +232,7 @@ export async function unlockCounter(session, input, { db = prisma, env = process
   }
 
   if (!verifyStaffPin(pin, pinRow.pinHash, { businessId, personId }, { env })) {
+    await recordWrongPin()
     const fresh = await db.staffPosPin.findUnique({ where: { id: pinRow.id }, select: { failedAttempts: true } })
     const attemptsLeft = Math.max(0, PIN_MAX_ATTEMPTS - (fresh?.failedAttempts ?? PIN_MAX_ATTEMPTS))
     if (!attemptsLeft) {
@@ -266,9 +288,11 @@ export async function getLockSetting(businessId, { viewer, db = prisma } = {}) {
  * Turning the lock off never unlocks anything: locked and PIN sessions of the
  * Business are revoked, and only open password sessions are disarmed.
  */
-export async function saveLockSetting(input, { viewer, db = prisma, now = new Date() } = {}) {
+export async function saveLockSetting(input, { viewer, db = prisma, env = process.env, now = new Date() } = {}) {
   const { businessId, ...values } = zSetting.parse(input)
   if (!ownsBusiness(viewer, businessId)) throw notFound()
+  // Never turn on a lock that no PIN could open.
+  if (values.enabled) requirePinPepper(env)
   const data = { ...values, updatedByPersonId: viewer.principal.id }
   return db.$transaction(async (tx) => {
     const armed = await tx.session.findMany({ where: { counterBusinessId: businessId, status: 'ACTIVE' } })
@@ -303,17 +327,19 @@ export async function listStaffPins(businessId, { viewer, db = prisma } = {}) {
   if (!ownsBusiness(viewer, businessId)) throw notFound()
   const [staff, pins] = await Promise.all([
     counterStaff(db, businessId),
-    db.staffPosPin.findMany({ where: { businessId }, select: { personId: true, updatedAt: true, failedAttempts: true } }),
+    db.staffPosPin.findMany({ where: { businessId }, select: { businessId: true, personId: true, setByPersonId: true, updatedAt: true, failedAttempts: true } }),
   ])
   const byPerson = new Map(pins.map((pin) => [pin.personId, pin]))
+  const holders = await currentPinHolders(db, staff.filter((entry) => byPerson.has(entry.personId)), byPerson)
+  const current = new Set(holders.map((entry) => entry.personId))
   return {
     businessId,
     staff: staff.map((entry) => ({
       ...entry,
       self: entry.personId === viewer.principal.id,
-      hasPin: byPerson.has(entry.personId),
-      blocked: (byPerson.get(entry.personId)?.failedAttempts ?? 0) >= PIN_MAX_ATTEMPTS,
-      updatedAt: byPerson.get(entry.personId)?.updatedAt ?? null,
+      hasPin: current.has(entry.personId),
+      blocked: current.has(entry.personId) && byPerson.get(entry.personId).failedAttempts >= PIN_MAX_ATTEMPTS,
+      updatedAt: current.has(entry.personId) ? byPerson.get(entry.personId).updatedAt : null,
     })),
   }
 }
