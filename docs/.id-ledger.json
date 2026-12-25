@@ -427,6 +427,7 @@
     "FR-298",
     "FR-299",
     "FR-300",
+    "FR-301",
     "NFR-001",
     "NFR-002",
     "NFR-003",
@@ -565,6 +566,7 @@
     "SDD-112",
     "SDD-113",
     "SDD-114",
+    "SDD-115",
     "SEC-001",
     "SEC-002",
     "SEC-003",
@@ -5538,6 +5540,19 @@
         }
       ]
     },
+    "FR-301": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "04bd32acfd26639d0a5cb26dd0087d34498a42629df1b7f5f96818b9c24c5ece",
+      "history": [
+        {
+          "anchor": "pos screen lock with a pin per staff member",
+          "since": "2026-12-25",
+          "reason": "declared"
+        }
+      ]
+    },
     "NFR-001": {
       "family": "NFR",
       "source": "docs/PRD-SDD-v1.0.md",
@@ -7360,6 +7375,19 @@
         {
           "anchor": "versioned binary source projection",
           "since": "2026-10-18",
+          "reason": "declared"
+        }
+      ]
+    },
+    "SDD-115": {
+      "family": "SDD",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "c4f5915be46d9ec4d1da69aee14b978e43a7577e7738680848610bb7427f07df",
+      "history": [
+        {
+          "anchor": "screen lock enforced on the persisted session",
+          "since": "2026-12-25",
           "reason": "declared"
         }
       ]
