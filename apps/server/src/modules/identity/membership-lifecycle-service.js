@@ -159,8 +159,9 @@ async function cascadeBindings(tx, membership, status, { actorId, reason }) {
 async function revokeSessionsIfStranded(tx, personId, actorId, reason) {
   const stillLive = await tx.membership.count({ where: { personId, status: { in: LIVE } } })
   if (stillLive > 0) return 0
+  // @req FR-301 — including PIN sessions unlocked from this person's counter.
   const { count } = await tx.session.updateMany({
-    where: { personId, status: 'ACTIVE' },
+    where: { status: 'ACTIVE', OR: [{ personId }, { counterAnchorPersonId: personId }] },
     data: { status: 'REVOKED', revokedAt: new Date() },
   })
   if (count > 0) {

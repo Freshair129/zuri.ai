@@ -7,5 +7,6 @@ import { resolveRequestViewer } from '@/modules/identity/request-viewer'
 export const dynamic = 'force-dynamic'
 
 export async function GET(request) {
-  return handle(() => resolveRequestViewer(request))
+  // @req FR-301 — the shell must learn that it is a PIN Session.
+  return handle(() => resolveRequestViewer(request, { allowPinSession: true }))
 }

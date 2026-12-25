@@ -223,7 +223,7 @@ describe('resetPassword consumption', () => {
     })
     // A stolen session must not survive the reset that exists to evict it.
     expect(db.session.updateMany).toHaveBeenCalledWith(expect.objectContaining({
-      where: { personId: TARGET.id, status: 'ACTIVE' },
+      where: { OR: [{ personId: TARGET.id }, { counterAnchorPersonId: TARGET.id }], status: 'ACTIVE' },
       data: expect.objectContaining({ revokeReason: 'PASSWORD_RESET' }),
     }))
   })

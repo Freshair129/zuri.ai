@@ -858,3 +858,16 @@ the matching Supabase migration is written, not applied (ADR-057).
 - Current 219-table binding: schema `3b56c5e09874a6126387edffe16ef90ce3fcd1af3b82bf52676a2f688077b490`, target `42c68b6006e2ba931d56031dc7e6d77093fc05d1b6aacb13c49b355a024eb677`.
 - Both values were recomputed with the loader's own portable-schema rule (LF bytes minus the FR-293 target-local models) and `computeTargetSchemaSha256`; the same method reproduces the previous binding from the previous schema. This is a mechanical hash check only.
 - The previous binding remains historical and is refused by the current loader and adapters.
+
+## POS screen lock census rebind (2026-12-25)
+
+FR-301 (ADR-127) adds `StaffPosPin` and `CounterLockSetting`, both excluded from
+portable snapshots, and six columns on `Session`. The census grows from 219 to
+221 application tables. This static binding does not authorize a live migration
+or recovery/erasure operation; the matching Supabase migration is written, not
+applied (ADR-057).
+
+- Previous 219-table binding: schema `3b56c5e09874a6126387edffe16ef90ce3fcd1af3b82bf52676a2f688077b490`, target `42c68b6006e2ba931d56031dc7e6d77093fc05d1b6aacb13c49b355a024eb677`.
+- Current 221-table binding: schema `75ff6ed4457dca9f9df541262a98b64b2ef27e80af8fa45d333bd6ee3b8507a8`, target `4bd89a497452fb596e41ad69f0b09d7a8242ace354f3965f315d90479233c1d7`.
+- Both values were recomputed with the loader's own portable-schema rule; the same method reproduces the previous binding from the previous schema. This is a mechanical hash check only.
+- The previous binding remains historical and is refused by the current loader and adapters.

@@ -94,14 +94,16 @@ function sign(value, secret) {
   return createHmac('sha256', secret).update(value).digest('base64url')
 }
 
-export function generateSessionToken(principalId, { secret, now = Date.now(), sessionId = null, remember = false } = {}) {
+// `expiresAtSeconds` can only shorten the seven-day ceiling: a PIN unlock keeps
+// the expiry of the sign-in it replaces (FR-301).
+export function generateSessionToken(principalId, { secret, now = Date.now(), sessionId = null, remember = false, expiresAtSeconds = null } = {}) {
   if (typeof principalId !== 'string' || !principalId.trim()) throw new Error('SESSION_PRINCIPAL_REQUIRED')
   const sessionSecret = secret ?? requireSessionSecret()
   const issuedAt = Math.floor(now / 1000)
   const payload = encodePayload({
     sub: principalId,
     iat: issuedAt,
-    exp: issuedAt + SESSION_MAX_AGE_SECONDS,
+    exp: Math.min(issuedAt + SESSION_MAX_AGE_SECONDS, expiresAtSeconds ?? Number.MAX_SAFE_INTEGER),
     ...(remember === true ? { rem: 1 } : {}),
     ...(typeof sessionId === 'string' && sessionId.trim() ? { sid: sessionId.trim() } : {}),
   })
@@ -138,7 +140,7 @@ export function verifySessionToken(token, { secret, now = Date.now() } = {}) {
   }
 }
 
-export async function persistSession({ token, sessionId, personId, db = prisma, env = process.env, secret, now = Date.now(), assurance = 'PASSWORD', assuranceLevel } = {}) {
+export async function persistSession({ token, sessionId, personId, db = prisma, env = process.env, secret, now = Date.now(), assurance = 'PASSWORD', assuranceLevel, counter = null } = {}) {
   if (typeof db.session?.create !== 'function') {
     if (env.NODE_ENV === 'production') throw new Error('SESSION_STORE_UNAVAILABLE')
     return null
@@ -150,6 +152,9 @@ export async function persistSession({ token, sessionId, personId, db = prisma, 
   }
 
   const computedAssuranceLevel = assuranceLevel ?? (assurance === 'WEBAUTHN' ? 'AAL2' : 'AAL1')
+
+  // @req FR-301 — a password or passkey sign-in clears that person's PIN block.
+  if (assurance !== 'PIN') await db.staffPosPin?.updateMany({ where: { personId }, data: { failedAttempts: 0 } })
 
   return db.session.create({
     data: {
@@ -165,6 +170,7 @@ export async function persistSession({ token, sessionId, personId, db = prisma, 
       createdAt: new Date(now),
       lastSeenAt: new Date(now),
       expiresAt: new Date(verified.expiresAt * 1000),
+      ...(counter ?? {}),
     },
   })
 }
@@ -208,7 +214,8 @@ export async function revokeAllSessions(personId, { db = prisma, env = process.e
 
   const revoke = async (tx) => {
     const result = await tx.session.updateMany({
-      where: { personId, status: 'ACTIVE' },
+      // @req FR-301 — PIN sessions unlocked from this person's counter go too.
+      where: { status: 'ACTIVE', OR: [{ personId }, { counterAnchorPersonId: personId }] },
       data: {
         status: 'REVOKED',
         revokedAt: new Date(now),

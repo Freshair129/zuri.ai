@@ -14,9 +14,10 @@ import { createOrder, listOrders } from '@/modules/commerce/application/sales-or
 
 export const dynamic = 'force-dynamic'
 
+// @req FR-301 — a PIN cashier may read orders; every write stays refused.
 export async function GET(request) {
   return handle(async () => {
-    const viewer = await resolveRequestViewer(request)
+    const viewer = await resolveRequestViewer(request, { allowPinSession: true })
     const q = queryParams(request)
     return listOrders({
       businessId: q?.businessId,
