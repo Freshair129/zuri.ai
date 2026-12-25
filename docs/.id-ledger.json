@@ -862,6 +862,7 @@
     "ADR-124",
     "ADR-125",
     "ADR-126",
+    "ADR-129",
     "ZV2-CR-001",
     "ZV2-CR-002",
     "ZV2-CR-003",
@@ -11328,6 +11329,19 @@
         {
           "anchor": "pos cash is verified at checkout",
           "since": "2026-12-24",
+          "reason": "declared"
+        }
+      ]
+    },
+    "ADR-129": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md",
+      "status": "current",
+      "statement_digest": "8309c34d7dfa8d60b70884dbf1aeb6ec2023b713dabc0e92c155987e8b30019d",
+      "history": [
+        {
+          "anchor": "the warehouse slot opens as a place first view",
+          "since": "2026-12-25",
           "reason": "declared"
         }
       ]
