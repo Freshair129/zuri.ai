@@ -261,7 +261,7 @@ The active route inventory removes `/api/agent/heartbeat`, `/api/agent/line-asse
 |---|---|---|---|
 | GET, POST, PUT, PATCH, DELETE, OPTIONS | `/api/unknown-route` | none — internal fallback target | `404 { error: 'Not found', code: 'NOT_FOUND' }`, `Cache-Control: no-store`. `next.config.js` rewrites any `/api/*` request that no handler claims to this route; not a client-facing endpoint |
 
-<!-- api-spec-counts: route_handlers=401 -->
+<!-- api-spec-counts: route_handlers=420 -->
 ### POS screen lock (FR-301 / ADR-127)
 
 A locked Session answers `423 SESSION_LOCKED`; a PIN Session outside its allowed
@@ -275,6 +275,38 @@ routes answers `403 PIN_SESSION_RESTRICTED`.
 | POST | `/api/auth/pos-lock/unlock` | `{ personId, pin }`; new PIN Session and cookie | `401 PIN_INVALID`; `409 POS_NOT_LOCKED`; `429 PIN_BLOCKED`; `503 PIN_UNAVAILABLE` |
 | GET, PUT | `/api/auth/pos-lock/settings` | OWNER: per-Business `{ enabled, idleSeconds, lockAfterSale }` | `404` |
 | GET, PUT | `/api/auth/pos-lock/pins` | own PINs, or OWNER staff table; PUT `{ businessId, personId, pin, currentPassword? }` | `400 PIN_TOO_SIMPLE`; `403`; `429` |
+
+### Booking, walk-in queue and queue displays (FR-308, FR-309, FR-310 / ADR-130)
+
+Staff routes need the module switched on (`409 MODULE_DISABLED`) and a booking
+permission (`404` otherwise; today only a Business OWNER holds one).
+
+| Method | Path | Contract | Refusals |
+|---|---|---|---|
+| POST | `/api/businesses/[id]/preset` | `{version, preset: 'restaurant'}`; OWNER turns the restaurant modules on in one change | `409 MODULE_NOT_BUILT` while any of them is unbuilt |
+| GET | `/api/booking/branches` | `?businessId`; active Branches | `404` |
+| GET, POST | `/api/booking/resources` | list by `businessId`, `branchId`; create a zone, room, table or pool | `409 RESOURCE_CODE_TAKEN`; `422` |
+| PATCH | `/api/booking/resources/[id]` | versioned change or archive | `409 RESOURCE_CHANGED`, `RESOURCE_HAS_ALLOCATIONS`, `RESOURCE_HAS_CHILDREN` |
+| POST | `/api/booking/resources/[id]/blocks` | `{quantity?, reason, startAt, endAt?}` | `422` |
+| GET | `/api/booking/blocks` | blocks in force or yet to start | `404` |
+| POST | `/api/booking/blocks/[id]/end` | `{version}` | `409 BLOCK_CHANGED` |
+| GET, PUT | `/api/booking/service-hours` | read, or replace the Branch's opening windows | `400`; `422` |
+| GET | `/api/booking/availability` | free units and seats over `[startAt, endAt)` | `422 INTERVAL_INVALID` |
+| GET, POST | `/api/booking/reservations` | list by interval; create with `items[]` | `409 RESOURCE_UNAVAILABLE`; `422 OUTSIDE_SERVICE_HOURS` |
+| GET, PATCH | `/api/booking/reservations/[id]` | read or change before seating | `409 RESERVATION_CHANGED` |
+| POST | `/api/booking/reservations/[id]/status` | `{version, status}` | `409 RESERVATION_TRANSITION_REFUSED` |
+| GET, POST | `/api/booking/queue-tickets` | list today's and still-open tickets; issue one (`publicToken` returned once) | `422 BRANCH_NOT_FOUND` |
+| PATCH | `/api/booking/queue-tickets/[id]` | `{version, status}`: call, skip, seat, cancel | `409 TICKET_CHANGED`, `TICKET_TRANSITION_REFUSED` |
+| GET, POST | `/api/booking/displays` | list displays; create one and get its eight-digit pairing code | `404` |
+| POST | `/api/booking/displays/[id]/revoke` | `{version}` | `409 DISPLAY_CHANGED` |
+
+The three routes below take no browser session. Each answers `no-store`.
+
+| Method | Path | Contract | Refusals |
+|---|---|---|---|
+| POST | `/api/display/pair` | `{code}` once within ten minutes; returns the display token; rate limited per address and overall | `401 PAIRING_CODE_INVALID`; `429` |
+| GET | `/api/display/queue` | `Authorization: Bearer <display token>`; `{current, recent, updatedAt}`, numbers only | `401`; `409 MODULE_DISABLED`; `429` |
+| GET | `/api/display/ticket` | `Authorization: Bearer <ticket token>`; the holder's `{number, status, ahead, current, updatedAt}` | `404` |
 
 ### CRM legal-hold compatibility (FR-245 / ADR-093 D6)
 
@@ -1772,3 +1804,5 @@ Version diff 1.80.0b → 1.81.0b (2026-09-21): FR-267 under ADR-100 D7 — provi
 
 The [approved contract](../change-requests/integration/line-agent-stock-price-facts-20261023.md)
 owns stock-versus-price authority, exact published-price proof and final release.
+
+Version diff 1.136.0b to 1.137.0b (2026-12-26; author Claude): add the restaurant booking, walk-in queue and queue display routes (FR-308, FR-309, FR-310). No schema change. The route handler count moves to 408.

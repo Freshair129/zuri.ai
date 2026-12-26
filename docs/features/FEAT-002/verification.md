@@ -80,6 +80,7 @@ status: generated
 - [apps/server/tests/integration/project-business-binding.test.js](../../../apps/server/tests/integration/project-business-binding.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/project-core.test.js](../../../apps/server/tests/integration/project-core.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/asset-management-navigation.test.js](../../../apps/server/tests/unit/asset-management-navigation.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/booking/booking-navigation.test.js](../../../apps/server/tests/unit/booking/booking-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/business-capability-navigation.test.js](../../../apps/server/tests/unit/business-capability-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/business-shell-guard.test.js](../../../apps/server/tests/unit/business-shell-guard.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/crm-group-navigation.test.js](../../../apps/server/tests/unit/crm-group-navigation.test.js) — `verifies` (`transitive`)

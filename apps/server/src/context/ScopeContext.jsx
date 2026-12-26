@@ -19,7 +19,9 @@ const ScopeContext = createContext(null)
 
 const STORAGE_KEY = 'zuri-v2-scope'
 const VIEW_KEY = 'zuri-v2-view'
-const ENTRY_PATHS = new Set(['/', '/login', '/businesses'])
+// @req FR-310 — the queue display and the customer's ticket page are not signed-in
+//   surfaces and ask for no scope.
+const ENTRY_PATHS = new Set(['/', '/login', '/businesses', '/queue-display', '/queue-ticket'])
 
 export function ScopeProvider({ children }) {
   const pathname = usePathname()

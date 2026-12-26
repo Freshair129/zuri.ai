@@ -41,8 +41,8 @@
     "readyFeatureCount": 121,
     "requirementCount": 300,
     "verifiedRequirementCount": 246,
-    "progressPercent": 91.5,
-    "gapCount": 121,
+    "progressPercent": 91.7,
+    "gapCount": 124,
     "gaps": [
       {
         "domain": "agent",
@@ -300,9 +300,15 @@
         "summary": "FR-308 is partial",
         "evidence": [
           "apps/server/src/modules/booking/application/open-module-work.js",
+          "apps/server/src/modules/booking/components/RestaurantModulesCard.jsx",
           "apps/server/tests/integration/fr169-business-capability.test.js",
           "apps/server/tests/integration/fr308-restaurant-modules.test.js",
-          "apps/server/tests/unit/business-capabilities.test.js"
+          "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+          "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/unit/business-capabilities.test.js",
+          "apps/server/tests/unit/business-provisioning-template.test.js",
+          "apps/server/tests/unit/mobile-nav.test.js"
         ]
       },
       {
@@ -313,13 +319,20 @@
         "summary": "FR-309 is partial",
         "evidence": [
           "apps/server/src/modules/booking/application/allocation-service.js",
+          "apps/server/src/modules/booking/application/branch-options.js",
           "apps/server/src/modules/booking/application/reservation-service.js",
           "apps/server/src/modules/booking/application/resource-service.js",
+          "apps/server/src/modules/booking/components/BookingScreen.jsx",
+          "apps/server/src/modules/booking/components/booking-client.js",
           "apps/server/src/modules/booking/domain/availability.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
           "apps/server/tests/integration/backup.test.js",
           "apps/server/tests/integration/crm-conversation-analysis.test.js",
           "apps/server/tests/integration/fr075-restore-authorization.test.js",
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+          "apps/server/tests/integration/fr310-walk-in-queue.test.js",
           "apps/server/tests/integration/fr315-shift-schedule.test.js",
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
@@ -327,18 +340,71 @@
           "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/phase-b-recovery.test.js",
           "apps/server/tests/integration/phase-b-web-recovery.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
           "apps/server/tests/integration/xlsx-intake.test.js",
           "apps/server/tests/unit/agent-mission-recovery.test.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/booking/booking-client.test.js",
           "apps/server/tests/unit/booking/booking-foundation.test.js",
+          "apps/server/tests/unit/booking/booking-navigation.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
           "apps/server/tests/unit/context-composer.test.js",
           "apps/server/tests/unit/conversation-analysis-contract.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
           "apps/server/tests/unit/fr045-backup-contract.test.js",
           "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
           "apps/server/tests/unit/plan-schema.test.js",
-          "apps/server/tests/unit/pricing-backup.test.js"
+          "apps/server/tests/unit/pricing-backup.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js"
+        ]
+      },
+      {
+        "domain": "booking",
+        "id": "REQ-FR-310",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-310 is partial",
+        "evidence": [
+          "apps/server/src/modules/booking/application/queue-service.js",
+          "apps/server/src/modules/booking/components/BookingScreen.jsx",
+          "apps/server/src/modules/booking/components/booking-client.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr046-entry-contract.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+          "apps/server/tests/e2e/smoke.spec.js",
+          "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+          "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+          "apps/server/tests/integration/xlsx-intake.test.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/booking/booking-client.test.js",
+          "apps/server/tests/unit/booking/booking-navigation.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/context-composer.test.js",
+          "apps/server/tests/unit/conversation-analysis-contract.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+          "apps/server/tests/unit/fr046-api-ui-contract.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
+          "apps/server/tests/unit/plan-schema.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js",
+          "apps/server/tests/unit/scope-view-context.test.js"
         ]
       },
       {
@@ -992,10 +1058,14 @@
         "summary": "FR-309 is partial",
         "evidence": [
           "apps/server/src/modules/identity/rbac.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
           "apps/server/tests/integration/backup.test.js",
           "apps/server/tests/integration/crm-conversation-analysis.test.js",
           "apps/server/tests/integration/fr075-restore-authorization.test.js",
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+          "apps/server/tests/integration/fr310-walk-in-queue.test.js",
           "apps/server/tests/integration/fr315-shift-schedule.test.js",
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
@@ -1003,18 +1073,69 @@
           "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/phase-b-recovery.test.js",
           "apps/server/tests/integration/phase-b-web-recovery.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
           "apps/server/tests/integration/xlsx-intake.test.js",
           "apps/server/tests/unit/agent-mission-recovery.test.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/booking/booking-client.test.js",
           "apps/server/tests/unit/booking/booking-foundation.test.js",
+          "apps/server/tests/unit/booking/booking-navigation.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
           "apps/server/tests/unit/context-composer.test.js",
           "apps/server/tests/unit/conversation-analysis-contract.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
           "apps/server/tests/unit/fr045-backup-contract.test.js",
           "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
           "apps/server/tests/unit/plan-schema.test.js",
-          "apps/server/tests/unit/pricing-backup.test.js"
+          "apps/server/tests/unit/pricing-backup.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js"
+        ]
+      },
+      {
+        "domain": "identity",
+        "id": "REQ-FR-310",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-310 is partial",
+        "evidence": [
+          "apps/server/src/modules/identity/display-device-service.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr046-entry-contract.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+          "apps/server/tests/e2e/smoke.spec.js",
+          "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+          "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+          "apps/server/tests/integration/xlsx-intake.test.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/booking/booking-client.test.js",
+          "apps/server/tests/unit/booking/booking-navigation.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/context-composer.test.js",
+          "apps/server/tests/unit/conversation-analysis-contract.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+          "apps/server/tests/unit/fr046-api-ui-contract.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
+          "apps/server/tests/unit/plan-schema.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js",
+          "apps/server/tests/unit/scope-view-context.test.js"
         ]
       },
       {
@@ -1049,6 +1170,7 @@
           "apps/server/tests/integration/xlsx-intake.test.js",
           "apps/server/tests/unit/agent-mission-recovery.test.js",
           "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/booking/booking-navigation.test.js",
           "apps/server/tests/unit/business-capabilities.test.js",
           "apps/server/tests/unit/business-capability-navigation.test.js",
           "apps/server/tests/unit/command-palette-index.test.js",
@@ -1293,6 +1415,7 @@
           "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
           "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
           "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/booking/booking-navigation.test.js",
           "apps/server/tests/unit/business-capability-navigation.test.js",
           "apps/server/tests/unit/crm-group-navigation.test.js",
           "apps/server/tests/unit/domain-navigation.test.js",
@@ -2728,6 +2851,7 @@
           "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
           "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
           "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/booking/booking-navigation.test.js",
           "apps/server/tests/unit/business-capability-navigation.test.js",
           "apps/server/tests/unit/crm-group-navigation.test.js",
           "apps/server/tests/unit/domain-navigation.test.js",
@@ -2747,11 +2871,18 @@
         "check": "requirements",
         "summary": "FR-308 is partial",
         "evidence": [
+          "apps/server/src/app/api/businesses/[id]/preset/route.js",
           "apps/server/src/modules/business/application/business-capability-service.js",
           "apps/server/src/modules/business/application/business-module-access.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
           "apps/server/tests/integration/fr169-business-capability.test.js",
           "apps/server/tests/integration/fr308-restaurant-modules.test.js",
-          "apps/server/tests/unit/business-capabilities.test.js"
+          "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+          "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/unit/business-capabilities.test.js",
+          "apps/server/tests/unit/business-provisioning-template.test.js",
+          "apps/server/tests/unit/mobile-nav.test.js"
         ]
       },
       {
@@ -2761,11 +2892,31 @@
         "check": "requirements",
         "summary": "FR-309 is partial",
         "evidence": [
+          "apps/server/src/app/(pm)/booking/page.jsx",
+          "apps/server/src/app/(pm)/booking/reservations/page.jsx",
+          "apps/server/src/app/(pm)/booking/setup/page.jsx",
+          "apps/server/src/app/api/booking/availability/route.js",
+          "apps/server/src/app/api/booking/blocks/[id]/end/route.js",
+          "apps/server/src/app/api/booking/blocks/route.js",
+          "apps/server/src/app/api/booking/branches/route.js",
+          "apps/server/src/app/api/booking/reservations/[id]/route.js",
+          "apps/server/src/app/api/booking/reservations/[id]/status/route.js",
+          "apps/server/src/app/api/booking/reservations/route.js",
+          "apps/server/src/app/api/booking/resources/[id]/blocks/route.js",
+          "apps/server/src/app/api/booking/resources/[id]/route.js",
+          "apps/server/src/app/api/booking/resources/route.js",
+          "apps/server/src/app/api/booking/service-hours/route.js",
+          "apps/server/src/config/domains.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
           "apps/server/src/modules/project-manager/application/backup-service.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
           "apps/server/tests/integration/backup.test.js",
           "apps/server/tests/integration/crm-conversation-analysis.test.js",
           "apps/server/tests/integration/fr075-restore-authorization.test.js",
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+          "apps/server/tests/integration/fr310-walk-in-queue.test.js",
           "apps/server/tests/integration/fr315-shift-schedule.test.js",
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
@@ -2773,18 +2924,81 @@
           "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/phase-b-recovery.test.js",
           "apps/server/tests/integration/phase-b-web-recovery.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
           "apps/server/tests/integration/xlsx-intake.test.js",
           "apps/server/tests/unit/agent-mission-recovery.test.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/booking/booking-client.test.js",
           "apps/server/tests/unit/booking/booking-foundation.test.js",
+          "apps/server/tests/unit/booking/booking-navigation.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
           "apps/server/tests/unit/context-composer.test.js",
           "apps/server/tests/unit/conversation-analysis-contract.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
           "apps/server/tests/unit/fr045-backup-contract.test.js",
           "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
           "apps/server/tests/unit/plan-schema.test.js",
-          "apps/server/tests/unit/pricing-backup.test.js"
+          "apps/server/tests/unit/pricing-backup.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js"
+        ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-310",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-310 is partial",
+        "evidence": [
+          "apps/server/src/app/(pm)/booking/displays/page.jsx",
+          "apps/server/src/app/(pm)/booking/page.jsx",
+          "apps/server/src/app/(pm)/booking/queue/page.jsx",
+          "apps/server/src/app/api/booking/displays/[id]/revoke/route.js",
+          "apps/server/src/app/api/booking/displays/route.js",
+          "apps/server/src/app/api/booking/queue-tickets/[id]/route.js",
+          "apps/server/src/app/api/booking/queue-tickets/route.js",
+          "apps/server/src/app/api/display/pair/route.js",
+          "apps/server/src/app/api/display/queue/route.js",
+          "apps/server/src/app/api/display/ticket/route.js",
+          "apps/server/src/config/domains.js",
+          "apps/server/src/context/ScopeContext.jsx",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr046-entry-contract.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+          "apps/server/tests/e2e/smoke.spec.js",
+          "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+          "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+          "apps/server/tests/integration/xlsx-intake.test.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/booking/booking-client.test.js",
+          "apps/server/tests/unit/booking/booking-navigation.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/context-composer.test.js",
+          "apps/server/tests/unit/conversation-analysis-contract.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+          "apps/server/tests/unit/fr046-api-ui-contract.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
+          "apps/server/tests/unit/plan-schema.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js",
+          "apps/server/tests/unit/scope-view-context.test.js"
         ]
       },
       {
@@ -2837,6 +3051,7 @@
           "apps/server/tests/integration/xlsx-intake.test.js",
           "apps/server/tests/unit/agent-mission-recovery.test.js",
           "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/booking/booking-navigation.test.js",
           "apps/server/tests/unit/business-capabilities.test.js",
           "apps/server/tests/unit/business-capability-navigation.test.js",
           "apps/server/tests/unit/command-palette-index.test.js",
@@ -2959,6 +3174,7 @@
           "apps/server/tests/integration/xlsx-intake.test.js",
           "apps/server/tests/unit/agent-mission-recovery.test.js",
           "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/booking/booking-navigation.test.js",
           "apps/server/tests/unit/business-capabilities.test.js",
           "apps/server/tests/unit/business-capability-navigation.test.js",
           "apps/server/tests/unit/command-palette-index.test.js",
@@ -3467,7 +3683,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 402,
+            "openApiPaths": 421,
             "missingFromOpenApi": 0
           }
         },
@@ -3806,7 +4022,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 12,
-          "testCount": 53
+          "testCount": 54
         },
         {
           "id": "FR-134",
@@ -4059,13 +4275,19 @@
           "title": "Restaurant module switches and business-type preset",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 1,
-          "testCount": 3,
+          "codeCount": 2,
+          "testCount": 8,
           "evidence": [
             "apps/server/src/modules/booking/application/open-module-work.js",
+            "apps/server/src/modules/booking/components/RestaurantModulesCard.jsx",
             "apps/server/tests/integration/fr169-business-capability.test.js",
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
-            "apps/server/tests/unit/business-capabilities.test.js"
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-provisioning-template.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js"
           ]
         },
         {
@@ -4073,17 +4295,24 @@
           "title": "Bookable resources with a hierarchy and staff reservations",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 4,
-          "testCount": 23,
+          "codeCount": 7,
+          "testCount": 40,
           "evidence": [
             "apps/server/src/modules/booking/application/allocation-service.js",
+            "apps/server/src/modules/booking/application/branch-options.js",
             "apps/server/src/modules/booking/application/reservation-service.js",
             "apps/server/src/modules/booking/application/resource-service.js",
+            "apps/server/src/modules/booking/components/BookingScreen.jsx",
+            "apps/server/src/modules/booking/components/booking-client.js",
             "apps/server/src/modules/booking/domain/availability.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
             "apps/server/tests/integration/backup.test.js",
             "apps/server/tests/integration/crm-conversation-analysis.test.js",
             "apps/server/tests/integration/fr075-restore-authorization.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
             "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
@@ -4091,18 +4320,72 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-client.test.js",
             "apps/server/tests/unit/booking/booking-foundation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/context-composer.test.js",
             "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
             "apps/server/tests/unit/fr045-backup-contract.test.js",
             "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
             "apps/server/tests/unit/plan-schema.test.js",
-            "apps/server/tests/unit/pricing-backup.test.js"
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "FR-310",
+          "title": "Walk-in queue and queue display",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 3,
+          "testCount": 28,
+          "evidence": [
+            "apps/server/src/modules/booking/application/queue-service.js",
+            "apps/server/src/modules/booking/components/BookingScreen.jsx",
+            "apps/server/src/modules/booking/components/booking-client.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr046-entry-contract.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-client.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/fr046-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/scope-view-context.test.js"
           ]
         }
       ],
@@ -4197,9 +4480,15 @@
           "summary": "FR-308 is partial",
           "evidence": [
             "apps/server/src/modules/booking/application/open-module-work.js",
+            "apps/server/src/modules/booking/components/RestaurantModulesCard.jsx",
             "apps/server/tests/integration/fr169-business-capability.test.js",
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
-            "apps/server/tests/unit/business-capabilities.test.js"
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-provisioning-template.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js"
           ]
         },
         {
@@ -4209,13 +4498,20 @@
           "summary": "FR-309 is partial",
           "evidence": [
             "apps/server/src/modules/booking/application/allocation-service.js",
+            "apps/server/src/modules/booking/application/branch-options.js",
             "apps/server/src/modules/booking/application/reservation-service.js",
             "apps/server/src/modules/booking/application/resource-service.js",
+            "apps/server/src/modules/booking/components/BookingScreen.jsx",
+            "apps/server/src/modules/booking/components/booking-client.js",
             "apps/server/src/modules/booking/domain/availability.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
             "apps/server/tests/integration/backup.test.js",
             "apps/server/tests/integration/crm-conversation-analysis.test.js",
             "apps/server/tests/integration/fr075-restore-authorization.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
             "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
@@ -4223,18 +4519,70 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-client.test.js",
             "apps/server/tests/unit/booking/booking-foundation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/context-composer.test.js",
             "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
             "apps/server/tests/unit/fr045-backup-contract.test.js",
             "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
             "apps/server/tests/unit/plan-schema.test.js",
-            "apps/server/tests/unit/pricing-backup.test.js"
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-310",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-310 is partial",
+          "evidence": [
+            "apps/server/src/modules/booking/application/queue-service.js",
+            "apps/server/src/modules/booking/components/BookingScreen.jsx",
+            "apps/server/src/modules/booking/components/booking-client.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr046-entry-contract.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-client.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/fr046-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/scope-view-context.test.js"
           ]
         }
       ],
@@ -4252,7 +4600,7 @@
       ],
       "featureCount": 3,
       "readyFeatureCount": 0,
-      "progressPercent": 53.3
+      "progressPercent": 80
     },
     "commerce": {
       "status": "partial",
@@ -4263,7 +4611,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-166",
@@ -4271,7 +4619,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 11,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-175",
@@ -4327,7 +4675,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 18,
-          "testCount": 48
+          "testCount": 49
         },
         {
           "id": "FR-291",
@@ -4584,7 +4932,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 402,
+            "openApiPaths": 421,
             "missingFromOpenApi": 0
           }
         },
@@ -4967,7 +5315,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 55
+          "testCount": 56
         },
         {
           "id": "FR-078",
@@ -4991,7 +5339,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 13,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-093",
@@ -5079,7 +5427,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 33
+          "testCount": 34
         },
         {
           "id": "FR-166",
@@ -5087,7 +5435,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-229",
@@ -5143,7 +5491,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-243",
@@ -5478,7 +5826,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 55
+          "testCount": 56
         },
         {
           "id": "FR-062",
@@ -5705,7 +6053,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-161",
@@ -5713,7 +6061,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 33
+          "testCount": 34
         },
         {
           "id": "FR-163",
@@ -5721,7 +6069,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-164",
@@ -5729,7 +6077,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 53
+          "testCount": 54
         },
         {
           "id": "FR-166",
@@ -5737,7 +6085,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-191",
@@ -6134,13 +6482,17 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 23,
+          "testCount": 40,
           "evidence": [
             "apps/server/src/modules/identity/rbac.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
             "apps/server/tests/integration/backup.test.js",
             "apps/server/tests/integration/crm-conversation-analysis.test.js",
             "apps/server/tests/integration/fr075-restore-authorization.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
             "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
@@ -6148,18 +6500,70 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-client.test.js",
             "apps/server/tests/unit/booking/booking-foundation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/context-composer.test.js",
             "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
             "apps/server/tests/unit/fr045-backup-contract.test.js",
             "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
             "apps/server/tests/unit/plan-schema.test.js",
-            "apps/server/tests/unit/pricing-backup.test.js"
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "FR-310",
+          "title": "Walk-in queue and queue display",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 1,
+          "testCount": 28,
+          "evidence": [
+            "apps/server/src/modules/identity/display-device-service.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr046-entry-contract.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-client.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/fr046-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/scope-view-context.test.js"
           ]
         },
         {
@@ -6168,7 +6572,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 47,
+          "testCount": 48,
           "evidence": [
             "apps/server/src/modules/identity/rbac.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
@@ -6195,6 +6599,7 @@
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/command-palette-index.test.js",
@@ -6300,7 +6705,7 @@
           "details": {
             "routes": 39,
             "inventoried": 37,
-            "openApiPaths": 402,
+            "openApiPaths": 421,
             "missingFromOpenApi": 1
           }
         },
@@ -6758,10 +7163,14 @@
           "summary": "FR-309 is partial",
           "evidence": [
             "apps/server/src/modules/identity/rbac.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
             "apps/server/tests/integration/backup.test.js",
             "apps/server/tests/integration/crm-conversation-analysis.test.js",
             "apps/server/tests/integration/fr075-restore-authorization.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
             "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
@@ -6769,18 +7178,68 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-client.test.js",
             "apps/server/tests/unit/booking/booking-foundation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/context-composer.test.js",
             "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
             "apps/server/tests/unit/fr045-backup-contract.test.js",
             "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
             "apps/server/tests/unit/plan-schema.test.js",
-            "apps/server/tests/unit/pricing-backup.test.js"
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-310",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-310 is partial",
+          "evidence": [
+            "apps/server/src/modules/identity/display-device-service.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr046-entry-contract.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-client.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/fr046-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/scope-view-context.test.js"
           ]
         },
         {
@@ -6814,6 +7273,7 @@
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/command-palette-index.test.js",
@@ -7220,7 +7680,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-242",
@@ -7236,7 +7696,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-255",
@@ -7302,7 +7762,7 @@
           "details": {
             "routes": 19,
             "inventoried": 19,
-            "openApiPaths": 402,
+            "openApiPaths": 421,
             "missingFromOpenApi": 0
           }
         },
@@ -7464,7 +7924,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 55
+          "testCount": 56
         },
         {
           "id": "FR-072",
@@ -7480,7 +7940,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 16,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-155",
@@ -7496,7 +7956,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 35
+          "testCount": 36
         },
         {
           "id": "FR-163",
@@ -7504,7 +7964,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-164",
@@ -7512,7 +7972,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 53
+          "testCount": 54
         },
         {
           "id": "FR-165",
@@ -7520,7 +7980,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 46
+          "testCount": 47
         },
         {
           "id": "FR-166",
@@ -7528,7 +7988,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-168",
@@ -7544,7 +8004,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-174",
@@ -7608,7 +8068,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 18,
-          "testCount": 18
+          "testCount": 19
         },
         {
           "id": "FR-183",
@@ -7672,7 +8132,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-207",
@@ -7696,7 +8156,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-210",
@@ -7825,7 +8285,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 5,
-          "testCount": 15,
+          "testCount": 16,
           "evidence": [
             "apps/server/src/app/(pm)/inventory/stocktakes/page.jsx",
             "apps/server/src/app/(pm)/warehouse/page.jsx",
@@ -7837,6 +8297,7 @@
             "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
             "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/crm-group-navigation.test.js",
             "apps/server/tests/unit/domain-navigation.test.js",
@@ -7882,7 +8343,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 402,
+            "openApiPaths": 421,
             "missingFromOpenApi": 0
           }
         },
@@ -8114,6 +8575,7 @@
             "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
             "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/crm-group-navigation.test.js",
             "apps/server/tests/unit/domain-navigation.test.js",
@@ -8395,7 +8857,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 13
+          "testCount": 14
         },
         {
           "id": "FR-215",
@@ -8451,7 +8913,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-237",
@@ -8475,7 +8937,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 48
+          "testCount": 49
         },
         {
           "id": "FR-254",
@@ -8483,7 +8945,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-288",
@@ -8839,7 +9301,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 55
+          "testCount": 56
         },
         {
           "id": "FR-067",
@@ -8871,7 +9333,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-093",
@@ -9169,7 +9631,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 402,
+            "openApiPaths": 421,
             "missingFromOpenApi": 0
           }
         },
@@ -9377,7 +9839,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 55
+          "testCount": 56
         },
         {
           "id": "FR-092",
@@ -9411,7 +9873,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 402,
+            "openApiPaths": 421,
             "missingFromOpenApi": 0
           }
         },
@@ -9499,7 +9961,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 18,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-158",
@@ -9515,7 +9977,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 19,
-          "testCount": 40
+          "testCount": 41
         },
         {
           "id": "FR-160",
@@ -9523,7 +9985,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 20,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-162",
@@ -9665,7 +10127,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 402,
+            "openApiPaths": 421,
             "missingFromOpenApi": 0
           }
         },
@@ -10075,7 +10537,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 402,
+            "openApiPaths": 421,
             "missingFromOpenApi": 0
           }
         },
@@ -10234,7 +10696,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-164",
@@ -10242,7 +10704,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 23,
-          "testCount": 53
+          "testCount": 54
         },
         {
           "id": "FR-165",
@@ -10250,7 +10712,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 15,
-          "testCount": 46
+          "testCount": 47
         },
         {
           "id": "FR-168",
@@ -10373,7 +10835,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 402,
+            "openApiPaths": 421,
             "missingFromOpenApi": 0
           }
         },
@@ -10799,7 +11261,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-040",
@@ -10823,7 +11285,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-043",
@@ -10847,7 +11309,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 29,
-          "testCount": 56
+          "testCount": 57
         },
         {
           "id": "FR-046",
@@ -10895,7 +11357,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-061",
@@ -10903,7 +11365,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 55
+          "testCount": 56
         },
         {
           "id": "FR-062",
@@ -11226,7 +11688,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-087",
@@ -11266,7 +11728,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-092",
@@ -11394,7 +11856,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-127",
@@ -11410,7 +11872,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 16,
-          "testCount": 53
+          "testCount": 54
         },
         {
           "id": "FR-134",
@@ -11522,7 +11984,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-155",
@@ -11538,7 +12000,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 35
+          "testCount": 36
         },
         {
           "id": "FR-157",
@@ -11546,7 +12008,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-158",
@@ -11562,7 +12024,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 40
+          "testCount": 41
         },
         {
           "id": "FR-160",
@@ -11570,7 +12032,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-161",
@@ -11578,7 +12040,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 33
+          "testCount": 34
         },
         {
           "id": "FR-163",
@@ -11586,7 +12048,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-164",
@@ -11594,7 +12056,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 53
+          "testCount": 54
         },
         {
           "id": "FR-165",
@@ -11602,7 +12064,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 46
+          "testCount": 47
         },
         {
           "id": "FR-166",
@@ -11610,7 +12072,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-167",
@@ -11618,7 +12080,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 15
+          "testCount": 16
         },
         {
           "id": "FR-169",
@@ -11626,7 +12088,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-172",
@@ -11634,7 +12096,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 12
+          "testCount": 13
         },
         {
           "id": "FR-173",
@@ -11682,7 +12144,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 18
+          "testCount": 19
         },
         {
           "id": "FR-183",
@@ -11833,7 +12295,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-207",
@@ -11857,7 +12319,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-214",
@@ -11865,7 +12327,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 13
+          "testCount": 14
         },
         {
           "id": "FR-215",
@@ -11953,7 +12415,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-237",
@@ -12049,7 +12511,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 48
+          "testCount": 49
         },
         {
           "id": "FR-254",
@@ -12057,7 +12519,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-266",
@@ -12917,7 +13379,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 15,
+          "testCount": 16,
           "evidence": [
             "apps/server/src/config/domains.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
@@ -12925,6 +13387,7 @@
             "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
             "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/crm-group-navigation.test.js",
             "apps/server/tests/unit/domain-navigation.test.js",
@@ -12942,14 +13405,21 @@
           "title": "Restaurant module switches and business-type preset",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 2,
-          "testCount": 3,
+          "codeCount": 4,
+          "testCount": 8,
           "evidence": [
+            "apps/server/src/app/api/businesses/[id]/preset/route.js",
             "apps/server/src/modules/business/application/business-capability-service.js",
             "apps/server/src/modules/business/application/business-module-access.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/tests/integration/fr169-business-capability.test.js",
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
-            "apps/server/tests/unit/business-capabilities.test.js"
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-provisioning-template.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js"
           ]
         },
         {
@@ -12957,14 +13427,34 @@
           "title": "Bookable resources with a hierarchy and staff reservations",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 1,
-          "testCount": 23,
+          "codeCount": 17,
+          "testCount": 40,
           "evidence": [
+            "apps/server/src/app/(pm)/booking/page.jsx",
+            "apps/server/src/app/(pm)/booking/reservations/page.jsx",
+            "apps/server/src/app/(pm)/booking/setup/page.jsx",
+            "apps/server/src/app/api/booking/availability/route.js",
+            "apps/server/src/app/api/booking/blocks/[id]/end/route.js",
+            "apps/server/src/app/api/booking/blocks/route.js",
+            "apps/server/src/app/api/booking/branches/route.js",
+            "apps/server/src/app/api/booking/reservations/[id]/route.js",
+            "apps/server/src/app/api/booking/reservations/[id]/status/route.js",
+            "apps/server/src/app/api/booking/reservations/route.js",
+            "apps/server/src/app/api/booking/resources/[id]/blocks/route.js",
+            "apps/server/src/app/api/booking/resources/[id]/route.js",
+            "apps/server/src/app/api/booking/resources/route.js",
+            "apps/server/src/app/api/booking/service-hours/route.js",
+            "apps/server/src/config/domains.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/src/modules/project-manager/application/backup-service.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
             "apps/server/tests/integration/backup.test.js",
             "apps/server/tests/integration/crm-conversation-analysis.test.js",
             "apps/server/tests/integration/fr075-restore-authorization.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
             "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
@@ -12972,18 +13462,82 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-client.test.js",
             "apps/server/tests/unit/booking/booking-foundation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/context-composer.test.js",
             "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
             "apps/server/tests/unit/fr045-backup-contract.test.js",
             "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
             "apps/server/tests/unit/plan-schema.test.js",
-            "apps/server/tests/unit/pricing-backup.test.js"
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "FR-310",
+          "title": "Walk-in queue and queue display",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 13,
+          "testCount": 28,
+          "evidence": [
+            "apps/server/src/app/(pm)/booking/displays/page.jsx",
+            "apps/server/src/app/(pm)/booking/page.jsx",
+            "apps/server/src/app/(pm)/booking/queue/page.jsx",
+            "apps/server/src/app/api/booking/displays/[id]/revoke/route.js",
+            "apps/server/src/app/api/booking/displays/route.js",
+            "apps/server/src/app/api/booking/queue-tickets/[id]/route.js",
+            "apps/server/src/app/api/booking/queue-tickets/route.js",
+            "apps/server/src/app/api/display/pair/route.js",
+            "apps/server/src/app/api/display/queue/route.js",
+            "apps/server/src/app/api/display/ticket/route.js",
+            "apps/server/src/config/domains.js",
+            "apps/server/src/context/ScopeContext.jsx",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr046-entry-contract.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-client.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/fr046-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/scope-view-context.test.js"
           ]
         },
         {
@@ -12992,7 +13546,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 19,
-          "testCount": 47,
+          "testCount": 48,
           "evidence": [
             "apps/server/src/app/(pm)/people/shifts/page.jsx",
             "apps/server/src/app/(pm)/people/shifts/schedule/page.jsx",
@@ -13037,6 +13591,7 @@
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/command-palette-index.test.js",
@@ -13122,8 +13677,8 @@
             }
           ],
           "details": {
-            "routes": 54,
-            "inventoried": 54,
+            "routes": 59,
+            "inventoried": 59,
             "missing": 0
           }
         },
@@ -13155,9 +13710,9 @@
             }
           ],
           "details": {
-            "routes": 216,
-            "inventoried": 204,
-            "openApiPaths": 402,
+            "routes": 235,
+            "inventoried": 223,
+            "openApiPaths": 421,
             "missingFromOpenApi": 0
           }
         },
@@ -13222,10 +13777,10 @@
             }
           ],
           "details": {
-            "mutations": 161,
-            "guardedMutations": 160,
-            "reads": 100,
-            "unguardedReads": 14
+            "mutations": 175,
+            "guardedMutations": 173,
+            "reads": 111,
+            "unguardedReads": 16
           }
         },
         "tests": {
@@ -14256,6 +14811,7 @@
             "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
             "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/crm-group-navigation.test.js",
             "apps/server/tests/unit/domain-navigation.test.js",
@@ -14274,11 +14830,18 @@
           "check": "requirements",
           "summary": "FR-308 is partial",
           "evidence": [
+            "apps/server/src/app/api/businesses/[id]/preset/route.js",
             "apps/server/src/modules/business/application/business-capability-service.js",
             "apps/server/src/modules/business/application/business-module-access.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/tests/integration/fr169-business-capability.test.js",
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
-            "apps/server/tests/unit/business-capabilities.test.js"
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-provisioning-template.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js"
           ]
         },
         {
@@ -14287,11 +14850,31 @@
           "check": "requirements",
           "summary": "FR-309 is partial",
           "evidence": [
+            "apps/server/src/app/(pm)/booking/page.jsx",
+            "apps/server/src/app/(pm)/booking/reservations/page.jsx",
+            "apps/server/src/app/(pm)/booking/setup/page.jsx",
+            "apps/server/src/app/api/booking/availability/route.js",
+            "apps/server/src/app/api/booking/blocks/[id]/end/route.js",
+            "apps/server/src/app/api/booking/blocks/route.js",
+            "apps/server/src/app/api/booking/branches/route.js",
+            "apps/server/src/app/api/booking/reservations/[id]/route.js",
+            "apps/server/src/app/api/booking/reservations/[id]/status/route.js",
+            "apps/server/src/app/api/booking/reservations/route.js",
+            "apps/server/src/app/api/booking/resources/[id]/blocks/route.js",
+            "apps/server/src/app/api/booking/resources/[id]/route.js",
+            "apps/server/src/app/api/booking/resources/route.js",
+            "apps/server/src/app/api/booking/service-hours/route.js",
+            "apps/server/src/config/domains.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/src/modules/project-manager/application/backup-service.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
             "apps/server/tests/integration/backup.test.js",
             "apps/server/tests/integration/crm-conversation-analysis.test.js",
             "apps/server/tests/integration/fr075-restore-authorization.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
             "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
@@ -14299,18 +14882,80 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-client.test.js",
             "apps/server/tests/unit/booking/booking-foundation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/context-composer.test.js",
             "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
             "apps/server/tests/unit/fr045-backup-contract.test.js",
             "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
             "apps/server/tests/unit/plan-schema.test.js",
-            "apps/server/tests/unit/pricing-backup.test.js"
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-310",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-310 is partial",
+          "evidence": [
+            "apps/server/src/app/(pm)/booking/displays/page.jsx",
+            "apps/server/src/app/(pm)/booking/page.jsx",
+            "apps/server/src/app/(pm)/booking/queue/page.jsx",
+            "apps/server/src/app/api/booking/displays/[id]/revoke/route.js",
+            "apps/server/src/app/api/booking/displays/route.js",
+            "apps/server/src/app/api/booking/queue-tickets/[id]/route.js",
+            "apps/server/src/app/api/booking/queue-tickets/route.js",
+            "apps/server/src/app/api/display/pair/route.js",
+            "apps/server/src/app/api/display/queue/route.js",
+            "apps/server/src/app/api/display/ticket/route.js",
+            "apps/server/src/config/domains.js",
+            "apps/server/src/context/ScopeContext.jsx",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr046-entry-contract.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+            "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-client.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/fr046-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/scope-view-context.test.js"
           ]
         },
         {
@@ -14362,6 +15007,7 @@
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/command-palette-index.test.js",
@@ -14428,9 +15074,9 @@
         }
       ],
       "details": {
-        "routes": 270,
-        "apiRoutes": 216,
-        "pageRoutes": 54,
+        "routes": 294,
+        "apiRoutes": 235,
+        "pageRoutes": 59,
         "ownedModels": 53,
         "featureNotes": 45
       },
@@ -14584,7 +15230,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 12,
-          "testCount": 47,
+          "testCount": 48,
           "evidence": [
             "apps/server/src/modules/shifts/application/board-service.js",
             "apps/server/src/modules/shifts/application/setup-service.js",
@@ -14622,6 +15268,7 @@
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/command-palette-index.test.js",
@@ -14816,6 +15463,7 @@
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/agent-mission-recovery.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
             "apps/server/tests/unit/command-palette-index.test.js",
@@ -14933,7 +15581,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 31,
-          "testCount": 56
+          "testCount": 57
         },
         {
           "id": "FR-058",
@@ -15010,6 +15658,7 @@
         "apps/server/tests/unit/asset-management-navigation.test.js",
         "apps/server/tests/unit/authorization-seam-list-routes.test.js",
         "apps/server/tests/unit/authorization-seam-routes.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/config-validation.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
@@ -15080,7 +15729,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-268",
@@ -15195,6 +15844,7 @@
         "apps/server/tests/integration/xlsx-intake.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/business-shell-guard.test.js",
         "apps/server/tests/unit/business-strategy-route.test.js",
@@ -15809,7 +16459,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-087",
@@ -15886,6 +16536,7 @@
         "apps/server/tests/integration/xlsx-intake.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/context-composer.test.js",
         "apps/server/tests/unit/conversation-analysis-contract.test.js",
@@ -15945,7 +16596,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 21,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-093",
@@ -15991,6 +16642,7 @@
         "apps/server/tests/integration/crm-staff-reply.test.js",
         "apps/server/tests/integration/line-account-isolation.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/command-palette-index.test.js",
         "apps/server/tests/unit/conversation-analysis-inbox-route.test.js",
@@ -16429,7 +17081,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 19,
-          "testCount": 23
+          "testCount": 24
         }
       ],
       "evidence": [
@@ -16554,6 +17206,7 @@
         "apps/server/tests/unit/agent-requestable-sensitivity.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
         "apps/server/tests/unit/asset-management-pipeline-contract.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/context-composer.test.js",
         "apps/server/tests/unit/conversation-analysis-contract.test.js",
@@ -16742,7 +17395,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 29,
-          "testCount": 53
+          "testCount": 54
         },
         {
           "id": "FR-134",
@@ -16851,6 +17504,7 @@
         "apps/server/tests/unit/asset-register-service.test.js",
         "apps/server/tests/unit/asset-request-scope-capability.test.js",
         "apps/server/tests/unit/asset-scanner-ui.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/context-composer.test.js",
         "apps/server/tests/unit/conversation-analysis-contract.test.js",
@@ -17450,7 +18104,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 31,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-155",
@@ -17466,7 +18120,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 12,
-          "testCount": 35
+          "testCount": 36
         }
       ],
       "evidence": [
@@ -17549,6 +18203,7 @@
         "apps/server/tests/integration/task-zai-053-supplier-cost-sheet.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
@@ -17605,7 +18260,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 21,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-158",
@@ -17621,7 +18276,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 23,
-          "testCount": 40
+          "testCount": 41
         },
         {
           "id": "FR-160",
@@ -17629,7 +18284,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 22,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-162",
@@ -17767,6 +18422,7 @@
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/command-palette-index.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
@@ -17833,7 +18489,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 33
+          "testCount": 34
         }
       ],
       "evidence": [
@@ -17864,6 +18520,7 @@
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
@@ -17912,7 +18569,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 17,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-166",
@@ -17920,7 +18577,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 21,
-          "testCount": 43
+          "testCount": 44
         }
       ],
       "evidence": [
@@ -17974,6 +18631,7 @@
         "apps/server/tests/integration/scm-legacy-races.postgres.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/command-palette-index.test.js",
         "apps/server/tests/unit/commerce-domain.test.js",
@@ -18030,7 +18688,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 33,
-          "testCount": 53
+          "testCount": 54
         },
         {
           "id": "FR-165",
@@ -18038,7 +18696,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 23,
-          "testCount": 46
+          "testCount": 47
         }
       ],
       "evidence": [
@@ -18112,6 +18770,7 @@
         "apps/server/tests/integration/xlsx-intake.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/command-palette-index.test.js",
         "apps/server/tests/unit/context-composer.test.js",
@@ -18242,7 +18901,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 21,
-          "testCount": 18
+          "testCount": 19
         },
         {
           "id": "FR-184",
@@ -18337,6 +18996,7 @@
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
@@ -18924,7 +19584,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-207",
@@ -18987,6 +19647,7 @@
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
@@ -19047,7 +19708,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-210",
@@ -19107,6 +19768,7 @@
         "apps/server/tests/unit/agent-line-catalog-command.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
@@ -19178,7 +19840,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 4,
-          "testCount": 13
+          "testCount": 14
         },
         {
           "id": "FR-215",
@@ -19207,6 +19869,7 @@
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
         "apps/server/tests/unit/data-pipeline-map.test.js",
@@ -19769,7 +20432,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 16,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-237",
@@ -19898,6 +20561,7 @@
         "apps/server/tests/unit/activation-readiness-integration.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/business-knowledge-candidates.test.js",
         "apps/server/tests/unit/context-composer.test.js",
@@ -22369,7 +23033,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 23
+          "testCount": 24
         }
       ],
       "evidence": [
@@ -22387,6 +23051,7 @@
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/breadcrumb-switcher.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
@@ -22492,7 +23157,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 7,
-          "testCount": 26
+          "testCount": 27
         }
       ],
       "evidence": [
@@ -22511,6 +23176,7 @@
         "apps/server/tests/integration/domain-visibility-server.test.js",
         "apps/server/tests/integration/fr193-remove-controls.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
@@ -23465,7 +24131,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 55
+          "testCount": 56
         }
       ],
       "evidence": [
@@ -23502,6 +24168,7 @@
         "apps/server/tests/integration/scm-core-facade-http.test.js",
         "apps/server/tests/integration/workspace-onboarding-flow.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/business-shell-guard.test.js",
         "apps/server/tests/unit/command-palette-index.test.js",
@@ -25502,7 +26169,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 6,
-          "testCount": 23
+          "testCount": 24
         }
       ],
       "evidence": [
@@ -25517,6 +26184,7 @@
         "apps/server/tests/e2e/fr213-data-pipeline-map.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/capability-registry.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
@@ -25805,7 +26473,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 3,
-          "testCount": 15
+          "testCount": 16
         }
       ],
       "evidence": [
@@ -25815,6 +26483,7 @@
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
@@ -25895,7 +26564,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 25
+          "testCount": 26
         }
       ],
       "evidence": [
@@ -25917,6 +26586,7 @@
         "apps/server/tests/integration/fr169-business-capability.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capabilities.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/business-provisioning-template.test.js",
@@ -26083,7 +26753,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 1,
-          "testCount": 12
+          "testCount": 13
         }
       ],
       "evidence": [
@@ -26091,6 +26761,7 @@
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
@@ -26638,7 +27309,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 23,
-          "testCount": 48
+          "testCount": 49
         }
       ],
       "evidence": [
@@ -26691,6 +27362,7 @@
         "apps/server/tests/storage/compact-business-objects.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/commerce-domain.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
@@ -28452,7 +29124,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 6,
-          "testCount": 15
+          "testCount": 16
         }
       ],
       "evidence": [
@@ -28467,6 +29139,7 @@
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
         "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
@@ -28505,18 +29178,26 @@
           "title": "Restaurant module switches and business-type preset",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 4,
-          "testCount": 3
+          "codeCount": 7,
+          "testCount": 8
         }
       ],
       "evidence": [
+        "apps/server/src/app/api/businesses/[id]/preset/route.js",
         "apps/server/src/lib/business-capabilities.js",
         "apps/server/src/modules/booking/application/open-module-work.js",
+        "apps/server/src/modules/booking/components/RestaurantModulesCard.jsx",
         "apps/server/src/modules/business/application/business-capability-service.js",
         "apps/server/src/modules/business/application/business-module-access.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/tests/integration/fr169-business-capability.test.js",
         "apps/server/tests/integration/fr308-restaurant-modules.test.js",
-        "apps/server/tests/unit/business-capabilities.test.js"
+        "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+        "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/unit/business-capabilities.test.js",
+        "apps/server/tests/unit/business-provisioning-template.test.js",
+        "apps/server/tests/unit/mobile-nav.test.js"
       ]
     },
     {
@@ -28546,22 +29227,45 @@
           "title": "Bookable resources with a hierarchy and staff reservations",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 7,
-          "testCount": 23
+          "codeCount": 26,
+          "testCount": 40
         }
       ],
       "evidence": [
+        "apps/server/src/app/(pm)/booking/page.jsx",
+        "apps/server/src/app/(pm)/booking/reservations/page.jsx",
+        "apps/server/src/app/(pm)/booking/setup/page.jsx",
+        "apps/server/src/app/api/booking/availability/route.js",
+        "apps/server/src/app/api/booking/blocks/[id]/end/route.js",
+        "apps/server/src/app/api/booking/blocks/route.js",
+        "apps/server/src/app/api/booking/branches/route.js",
+        "apps/server/src/app/api/booking/reservations/[id]/route.js",
+        "apps/server/src/app/api/booking/reservations/[id]/status/route.js",
+        "apps/server/src/app/api/booking/reservations/route.js",
+        "apps/server/src/app/api/booking/resources/[id]/blocks/route.js",
+        "apps/server/src/app/api/booking/resources/[id]/route.js",
+        "apps/server/src/app/api/booking/resources/route.js",
+        "apps/server/src/app/api/booking/service-hours/route.js",
+        "apps/server/src/config/domains.js",
         "apps/server/src/lib/validation/enums.js",
         "apps/server/src/modules/booking/application/allocation-service.js",
+        "apps/server/src/modules/booking/application/branch-options.js",
         "apps/server/src/modules/booking/application/reservation-service.js",
         "apps/server/src/modules/booking/application/resource-service.js",
+        "apps/server/src/modules/booking/components/BookingScreen.jsx",
+        "apps/server/src/modules/booking/components/booking-client.js",
         "apps/server/src/modules/booking/domain/availability.js",
         "apps/server/src/modules/identity/rbac.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/backup-service.js",
+        "apps/server/tests/e2e/fr041-business-first.spec.js",
+        "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
         "apps/server/tests/integration/backup.test.js",
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
         "apps/server/tests/integration/fr075-restore-authorization.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+        "apps/server/tests/integration/fr310-walk-in-queue.test.js",
         "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
@@ -28569,18 +29273,31 @@
         "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/phase-b-recovery.test.js",
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
         "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
         "apps/server/tests/integration/xlsx-intake.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
+        "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-client.test.js",
         "apps/server/tests/unit/booking/booking-foundation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
+        "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/context-composer.test.js",
         "apps/server/tests/unit/conversation-analysis-contract.test.js",
+        "apps/server/tests/unit/crm-group-navigation.test.js",
+        "apps/server/tests/unit/domain-navigation.test.js",
+        "apps/server/tests/unit/fr045-api-ui-contract.test.js",
         "apps/server/tests/unit/fr045-backup-contract.test.js",
         "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+        "apps/server/tests/unit/inventory-routes.test.js",
+        "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+        "apps/server/tests/unit/marketing-navigation.test.js",
         "apps/server/tests/unit/plan-schema.test.js",
-        "apps/server/tests/unit/pricing-backup.test.js"
+        "apps/server/tests/unit/pricing-backup.test.js",
+        "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/scm-group-navigation.test.js"
       ]
     },
     {
@@ -28592,25 +29309,79 @@
         "FR-310"
       ],
       "primaryDomain": "booking",
-      "contributorDomains": [],
+      "contributorDomains": [
+        "booking",
+        "identity",
+        "project-manager"
+      ],
       "useCase": "ออกคิวหน้าร้าน เรียกคิว และแสดงเลขคิวบนจอโดยไม่เผยชื่อหรือเบอร์ (วางแผนไว้)",
-      "progressPercent": 0,
+      "progressPercent": 80,
       "ready": false,
       "readiness": "not_ready",
       "blockers": [
-        "FR-310 is planned"
+        "FR-310 is partial"
       ],
       "requirements": [
         {
           "id": "FR-310",
           "title": "Walk-in queue and queue display",
-          "status": "planned",
-          "progressPercent": 0,
-          "codeCount": 0,
-          "testCount": 0
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 21,
+          "testCount": 28
         }
       ],
-      "evidence": []
+      "evidence": [
+        "apps/server/src/app/(pm)/booking/displays/page.jsx",
+        "apps/server/src/app/(pm)/booking/page.jsx",
+        "apps/server/src/app/(pm)/booking/queue/page.jsx",
+        "apps/server/src/app/api/booking/displays/[id]/revoke/route.js",
+        "apps/server/src/app/api/booking/displays/route.js",
+        "apps/server/src/app/api/booking/queue-tickets/[id]/route.js",
+        "apps/server/src/app/api/booking/queue-tickets/route.js",
+        "apps/server/src/app/api/display/bearer.js",
+        "apps/server/src/app/api/display/pair/route.js",
+        "apps/server/src/app/api/display/queue/route.js",
+        "apps/server/src/app/api/display/ticket/route.js",
+        "apps/server/src/app/queue-display/page.jsx",
+        "apps/server/src/app/queue-ticket/page.jsx",
+        "apps/server/src/config/domains.js",
+        "apps/server/src/context/ScopeContext.jsx",
+        "apps/server/src/lib/validation/enums.js",
+        "apps/server/src/modules/booking/application/queue-service.js",
+        "apps/server/src/modules/booking/components/BookingScreen.jsx",
+        "apps/server/src/modules/booking/components/booking-client.js",
+        "apps/server/src/modules/identity/display-device-service.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
+        "apps/server/tests/e2e/fr041-business-first.spec.js",
+        "apps/server/tests/e2e/fr046-entry-contract.spec.js",
+        "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+        "apps/server/tests/e2e/smoke.spec.js",
+        "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
+        "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+        "apps/server/tests/integration/xlsx-intake.test.js",
+        "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-client.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
+        "apps/server/tests/unit/business-capability-navigation.test.js",
+        "apps/server/tests/unit/context-composer.test.js",
+        "apps/server/tests/unit/conversation-analysis-contract.test.js",
+        "apps/server/tests/unit/crm-group-navigation.test.js",
+        "apps/server/tests/unit/domain-navigation.test.js",
+        "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+        "apps/server/tests/unit/fr046-api-ui-contract.test.js",
+        "apps/server/tests/unit/inventory-routes.test.js",
+        "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+        "apps/server/tests/unit/marketing-navigation.test.js",
+        "apps/server/tests/unit/plan-schema.test.js",
+        "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/scm-group-navigation.test.js",
+        "apps/server/tests/unit/scope-view-context.test.js"
+      ]
     },
     {
       "id": "FR-311",
@@ -28756,7 +29527,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 34,
-          "testCount": 47
+          "testCount": 48
         }
       ],
       "evidence": [
@@ -28818,6 +29589,7 @@
         "apps/server/tests/integration/xlsx-intake.test.js",
         "apps/server/tests/unit/agent-mission-recovery.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
         "apps/server/tests/unit/business-capabilities.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
         "apps/server/tests/unit/command-palette-index.test.js",

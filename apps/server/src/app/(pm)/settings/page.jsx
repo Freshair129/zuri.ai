@@ -8,6 +8,7 @@ import { useScope } from '@/context/ScopeContext'
 import { businessHasCapability } from '@/lib/business-capabilities'
 import { api, useFetch } from '@/modules/project-manager/components/useApi'
 import { isInstallationOperator } from '@/modules/identity/viewer-authority'
+import RestaurantModulesCard from '@/modules/booking/components/RestaurantModulesCard'
 
 /**
  * Developer database commands — rendered only in a development build.
@@ -263,6 +264,7 @@ export default function SettingsPage() {
         <AddBusinessCard scope={scope} />
         <PhysicalStockCard scope={scope} />
         <ShiftsModuleCard scope={scope} />
+        <RestaurantModulesCard scope={scope} />
         <PlatformControlCard />
         <Card>
           <SectionTitle caption="Your account and current Business memberships">Identity</SectionTitle>

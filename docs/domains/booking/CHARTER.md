@@ -12,16 +12,17 @@ owns_models:
   - QueueTicket
 technical_owner: TD-BOOKING
 status: declared
-version: "0.3.0"
+version: "0.4.0"
 created_at: "2026-12-26"
 updated_at: "2026-12-26"
 ---
 
 # Booking domain charter
 
-**Foundation only.** The models, their migration (written, **not applied to any
-real database**) and the FR-309 application services exist. No route, screen,
-queue service or display exists yet. The lane is declared by
+The models, their migration (written, **not applied to any real database**), the
+FR-309 services and routes, the FR-310 walk-in queue and its screens exist in
+code. Table seating, the floor plan and the restaurant preset as a whole are not
+part of this lane. The lane is declared by
 [ADR-130](../../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md).
 
 ## Mission
@@ -33,7 +34,7 @@ a walk-in queue; it contains no kitchen or food behaviour.
 ## Records
 
 `BookableResource` (hierarchy and pools), `ResourceAllocation`, `ResourceBlock`,
-`ServiceHours`, `Reservation`, `QueueTicket` (model only). Later: `ResourceAssetLink`,
+`ServiceHours`, `Reservation`, `QueueTicket`. Later: `ResourceAssetLink`,
 `ServiceResourceRequirement`.
 
 Every row carries `tenantId`, `businessId` and `branchId` where it applies, a UUID
@@ -98,7 +99,31 @@ resource or of anything below it: reload before editing and expect 409
 - `getAvailability({ businessId, branchId, startAt, endAt }, options)` →
   `resources[]` with `available`, `offeredSeats`, `reason`
 
-Not idempotent yet: a double submit makes two reservations when both fit.
+Not idempotent yet: a double submit makes two reservations when both fit; the
+staff screen holds a submit lock.
+
+`listResourceBlocks({ businessId, branchId }, options)` returns the blocks still
+in force. `listBranches({ businessId }, options)` (`application/branch-options.js`)
+returns the active Branches a booking screen can use.
+
+**Walk-in queue** (`application/queue-service.js`, module `walkInQueue`)
+- `issueQueueTicket({ businessId, branchId, partySize, callingName, phone? }, options)`
+  → ticket with `ahead` and `publicToken` (returned once; only its hash is stored)
+- `listQueueTickets({ businessId, branchId }, options)` — today's tickets plus
+  tickets still open from earlier days
+- `setQueueTicketStatus(id, { version, status }, options)` — 409 `TICKET_CHANGED`
+  or `TICKET_TRANSITION_REFUSED`; a caller may pass its own transaction as `db`,
+  which is how table seating can mark a ticket `SEATED`
+- `getQueueBoard(scope)` → `{ current, recent, updatedAt }`, numbers only; the
+  caller authorizes the scope
+- `getTicketPlace(token)` → the customer's own number, status and count ahead
+
+Numbers restart each Bangkok calendar day, per Branch.
+
+**Queue displays** belong to identity
+(`modules/identity/display-device-service.js`): an eight-digit code valid ten
+minutes and once, then a random token; only hashes are stored; pairing attempts
+and bad tokens are rate limited; revoking stops the screen on its next request.
 
 **Holder moves**, for restaurant seating and the queue
 (`application/allocation-service.js`). They do **not** check the viewer: call
@@ -111,12 +136,19 @@ Not idempotent yet: a double submit makes two reservations when both fit.
   clash; returns `affectedReservationIds` and flags them
 - `releaseHolder(tx, { scope, holderType, holderId })`
 
-**API routes to come** (none exist; thin handlers over the functions above):
-`/api/booking/resources[/{id}]`, `/api/booking/resources/{id}/blocks`,
+**API routes** (thin handlers over the functions above):
+`/api/booking/branches`, `/api/booking/resources[/{id}]`,
+`/api/booking/resources/{id}/blocks`, `/api/booking/blocks`,
 `/api/booking/blocks/{id}/end`, `/api/booking/service-hours`,
 `/api/booking/availability`, `/api/booking/reservations[/{id}]`,
 `/api/booking/reservations/{id}/status`, `/api/booking/queue-tickets[/{id}]`,
-`/api/businesses/{id}/preset`.
+`/api/booking/displays`, `/api/booking/displays/{id}/revoke`,
+`/api/businesses/{id}/preset`. Without a session, by token only:
+`/api/display/pair`, `/api/display/queue`, `/api/display/ticket`.
+
+**Screens:** `/booking`, `/booking/reservations`, `/booking/queue`,
+`/booking/setup`, `/booking/displays`; public `/queue-display` and
+`/queue-ticket`.
 
 ## Invariants
 
@@ -140,3 +172,4 @@ Not idempotent yet: a double submit makes two reservations when both fit.
 |---|---|---|---|---|---|
 | 0.1.0 | 2026-12-26 | declared | Lane declared by ADR-130; nothing implemented | uncommitted | Claude Sonnet 5.6 |
 | 0.3.0 | 2026-12-26 | declared | Foundation: models, unapplied migration, FR-309 services and published contracts | uncommitted | Claude Sonnet 5.6 |
+| 0.4.0 | 2026-12-26 | declared | FR-309 routes and screens; FR-310 queue, displays and customer ticket page | uncommitted | Claude Sonnet 5.6 |
