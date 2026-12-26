@@ -438,6 +438,10 @@
     "FR-310",
     "FR-311",
     "FR-312",
+    "FR-313",
+    "FR-314",
+    "FR-315",
+    "FR-316",
     "NFR-001",
     "NFR-002",
     "NFR-003",
@@ -877,6 +881,8 @@
     "ADR-127",
     "ADR-129",
     "ADR-130",
+    "ADR-131",
+    "ADR-132",
     "ZV2-CR-001",
     "ZV2-CR-002",
     "ZV2-CR-003",
@@ -5691,6 +5697,58 @@
       "history": [
         {
           "anchor": "staff on duty per zone",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-313": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "2480c44342af3235e5470e9781f785efe6cfe7d5088c9caa4cb5fceb28f53aca",
+      "history": [
+        {
+          "anchor": "floor plan editor with floors layers and typed elements",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-314": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "8febd958f62429d8898251883518763a95de6fe5104c12558a5a390e9d040428",
+      "history": [
+        {
+          "anchor": "floor plan draft check and publish versions",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-315": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "dc68b9d63a469c8fba121a3a7e967729c35e8ff1d6131abcf2196ad994c03797",
+      "history": [
+        {
+          "anchor": "shift schedule and live shift board",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-316": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "0a9fcbf6a60bcabe9396f4c1577774c811032d83a80ee1ae2836540b597c3139",
+      "history": [
+        {
+          "anchor": "time clock with a clock only staff pin",
           "since": "2026-12-26",
           "reason": "declared"
         }
@@ -11537,6 +11595,32 @@
       "history": [
         {
           "anchor": "restaurant bundle",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "ADR-131": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-131-FLOOR-PLAN-EDITOR-ONE-PLAN-TWO-VIEWS.md",
+      "status": "current",
+      "statement_digest": "ff8a646ecdf4e0190c676935b0b350dea5baa15b44d9dfa031db5176b7e68580",
+      "history": [
+        {
+          "anchor": "floor plan editor",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "ADR-132": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md",
+      "status": "current",
+      "statement_digest": "fa1cfa476eba8afea3cf3ed14c6de92a708dc0c093c9efcb351de9e25978a26a",
+      "history": [
+        {
+          "anchor": "shifts domain and clock only staff pin",
           "since": "2026-12-26",
           "reason": "declared"
         }

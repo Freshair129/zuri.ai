@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "migrationId": "floor-editor-and-shifts-20261226",
+  "base": {
+    "commit": "53cb67ce0155bca4e9f07fd477eb06b032ed0127",
+    "indexSha256": "c30f83982d6d0894fe4ca1f398f9f38d40e89af2e4476b1694bab40dc7cb81e7",
+    "ledgerSha256": "458a0b177a6a988cfaea559b01a3c3ac89b9ea2e709b7a18151f7bea08afa123"
+  },
+  "approval": {
+    "path": "docs/change-requests/booking/restaurant-floor-editor-and-shifts-20261226.md",
+    "revision": "53cb67ce0155bca4e9f07fd477eb06b032ed0127",
+    "version": "0.1.0",
+    "sha256": "76250dbc08ebf433983535f315b4d152f0c91e6828a1bc0be9fa510f47f1c9f7"
+  },
+  "records": [
+    {
+      "id": "FR-313",
+      "family": "FR",
+      "statement": "Floor plan editor with floors, layers and typed elements: in a separate edit mode, a permitted user of a Branch builds one floor plan of several floors and system layers from walls, pillars, doors, windows, stairs, aisles, tables, bar, kitchen, toilet, plant, zone and room elements, placed by centimetre position, size, rotation and height, with every action also possible without dragging. An element for a bookable table, room or zone refers to a booking resource, keeps a stable identity across versions, and moving it changes no reservation; a parent suggested from the drawing takes effect only after a person confirms it. The top-down POS view is the first view of this one plan; a model view, when built, reads the same plan and is view-only.",
+      "statementSha256": "2480c44342af3235e5470e9781f785efe6cfe7d5088c9caa4cb5fceb28f53aca",
+      "subjectAnchor": "floor plan editor with floors layers and typed elements"
+    },
+    {
+      "id": "FR-314",
+      "family": "FR",
+      "statement": "Floor plan draft, check and publish versions: edits change only a draft version, concurrent edits of one draft are detected, and publishing replaces the whole plan in one audited transaction. Publishing is refused when it would remove a table, room or zone that has a seated party or a current or future allocation, or when table names are duplicated; overlapping tables and a blocked walkway are warnings. Staff and status views read only the published version, an earlier version can be copied into a new draft, and table states and staff names are computed overlays that are never stored in a plan version and never sent to a public display.",
+      "statementSha256": "8febd958f62429d8898251883518763a95de6fe5104c12558a5a390e9d040428",
+      "subjectAnchor": "floor plan draft check and publish versions"
+    },
+    {
+      "id": "FR-315",
+      "family": "FR",
+      "statement": "Shift schedule and live shift board: per Branch, a shift manager drafts shifts from templates or a copied week, one row per person or open shift, and publishes them, and staff see only published shifts and their own time. Overlapping shifts for one person in a Business cannot be published, even under concurrent edits, and a shift across midnight belongs to its start day. The board computes from the schedule, punches and server time who is working, late, not yet in or on break and who is next, with 5 minutes of venue-adjustable grace; lateness is visible to managers and the person only. Extra and covering shifts are labelled, and someone without a shift needs a manager to create an extra shift first. Public displays read no shift data, no pay or deduction is calculated, and shift records are separate from the cash-drawer round.",
+      "statementSha256": "dc68b9d63a469c8fba121a3a7e967729c35e8ff1d6131abcf2196ad994c03797",
+      "subjectAnchor": "shift schedule and live shift board"
+    },
+    {
+      "id": "FR-316",
+      "family": "FR",
+      "statement": "Time clock with a clock-only staff PIN: on a venue device, a person with an active Employment in the Business chooses their name and enters their PIN to record clock-in, break or clock-out, and a manager can record a punch on their behalf with a reason. A clock PIN entry needs no cashier permission, creates, unlocks or changes no Session, opens no sales function and grants nothing; wrong attempts share the POS PIN limits and are audited. Recorded times are never overwritten, a correction is a new entry with a reason and editor, a missing clock-out is never guessed, unusual punches are listed for managers, and time records are kept at least 2 years after that pay period is paid.",
+      "statementSha256": "0a9fcbf6a60bcabe9396f4c1577774c811032d83a80ee1ae2836540b597c3139",
+      "subjectAnchor": "time clock with a clock only staff pin"
+    }
+  ]
+}

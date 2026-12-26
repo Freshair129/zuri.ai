@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ผังร้าน โมเดลแยกชั้น</title>
+<style>
+:root{--desk:#d8dfe2;--desk2:#c6d0d5;--ink:#12314a;--ink2:#4a6478;--blue:#174f7c;--deep:#0f3a5e;--paper:#fbfaf6;--line:#c3ced5;--red:#c8401f;--amber:#f0b429;--f:'IBM Plex Sans Thai','Leelawadee UI','Noto Sans Thai',Thonburi,Tahoma,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:15px/1.45 var(--f);color:var(--ink);background:var(--desk);display:grid;grid-template:60px minmax(0,1fr) auto/228px minmax(0,1fr) 316px;grid-template-areas:"top top top" "pal stage side" "pal time side";overflow:hidden;overscroll-behavior:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.btn{min-height:44px;min-width:44px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.btn:hover{border-color:var(--blue)}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn.main{background:var(--deep);border-color:var(--deep);color:#fff}
+.btn.red{color:#a52f13}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{grid-area:top;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 14px;z-index:3}
+header h1{font-size:19px;font-weight:700;white-space:nowrap}
+header .sp{flex:1}
+.seg{display:flex;background:#e6ecef;border-radius:10px;padding:3px}
+.seg button{border:0;background:none;min-height:44px;padding:0 14px;border-radius:8px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+#pal{grid-area:pal;background:var(--paper);border-right:1px solid var(--line);overflow:auto;padding:12px 12px 20px}
+#pal h2,.sec h2{font-size:14px;font-weight:700;margin:14px 0 7px}
+#pal h2:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pi{border:1px solid var(--line);border-radius:8px;background:#fff;padding:7px 4px 6px;display:grid;justify-items:center;gap:3px;font-size:13.5px;min-height:88px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.pi:hover{border-color:var(--blue)}
+.pi[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.pic{width:54px;height:50px;pointer-events:none}
+.pi[aria-pressed=true] .pic{background:#fff;border-radius:6px}
+.hint{font-size:13px;color:var(--ink2);margin-top:12px}
+#stage{grid-area:stage;position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#e8edef,var(--desk) 55%,var(--desk2))}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;outline-offset:-4px;user-select:none;-webkit-user-select:none}
+#cv:focus-visible{outline:3px solid var(--red)}
+.float{position:absolute;display:flex;gap:6px}
+#zoom{right:12px;bottom:12px;flex-direction:column}
+#floors{left:12px;top:12px;flex-direction:column;align-items:flex-start;gap:4px;max-height:calc(100% - 24px);overflow:auto;padding:3px}
+.fl{border:0;background:none;padding:0 10px 0 4px;min-height:48px;display:flex;align-items:center;gap:8px;border-radius:8px;font-weight:600}
+.fl svg{width:62px;height:34px}
+.fl path{fill:#8fa9bb;stroke:#fff;stroke-width:1.5}
+.fl[aria-pressed=true] path{fill:var(--deep)}
+.fl[aria-pressed=true]{background:#fffffff0}
+#ex{left:50%;transform:translateX(-50%);bottom:12px;background:#fffffff2;border-radius:10px;padding:4px 14px;align-items:center;gap:10px;font-size:14px;white-space:nowrap}
+#ex[hidden]{display:none}
+input[type=range]{accent-color:var(--deep);height:44px;margin:0}
+#time{grid-area:time;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:auto auto minmax(120px,1fr) auto;align-items:center;gap:12px;padding:6px 14px}
+#time output{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;min-width:74px}
+#time input{width:100%}
+#legend{display:flex;gap:11px;font-size:13px}
+#legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+#legend i{width:18px;height:18px;border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:12px}
+aside#side{grid-area:side;background:var(--paper);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;min-height:48px;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{border-color:var(--red);font-weight:700}
+#body{overflow:auto;padding:12px 14px 24px;flex:1;min-height:0}
+.lay{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;align-items:center;border-bottom:1px solid #dfe6ea;min-height:52px}
+.lay .btn,.ico{border:0;background:none;padding:0}
+.lay.off .nm{opacity:.45}
+.nm{border:0;background:none;text-align:left;padding:4px 6px;min-height:44px;width:100%;overflow:hidden;text-overflow:ellipsis}
+.nm small{display:block;color:var(--ink2);font-size:12.5px}
+.row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.fld{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:8px;margin-top:8px}
+.fld input,.fld select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 10px}
+.step{display:grid;grid-template-columns:44px 1fr 44px}
+.step input{border-radius:0;text-align:center;border-inline:0;font-variant-numeric:tabular-nums}
+.step .btn{padding:0;font-size:20px}.step .btn:first-child{border-radius:8px 0 0 8px}.step .btn:last-child{border-radius:0 8px 8px 0}
+.chain{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0;font-size:14px}
+.chain b{background:#e3ebf0;border-radius:6px;padding:3px 8px;font-weight:600}
+.note{background:#e8eff3;border-radius:8px;padding:9px 11px;margin-top:10px;font-size:14px}
+.note.bad{background:#fbe6df}
+.it{display:flex;width:100%;min-height:44px;border:0;border-bottom:1px solid #dfe6ea;background:none;align-items:center;gap:8px;text-align:left;padding:0 6px}
+.it[aria-current=true]{background:#dce8f0;font-weight:700}
+.it span:last-child{margin-left:auto;font-size:13px;color:var(--ink2)}
+#menu{position:fixed;background:#fff;border-radius:10px;box-shadow:0 10px 30px #0f3a5e44;padding:5px;z-index:20;min-width:200px}
+#menu button{display:flex;width:100%;min-height:46px;border:0;background:none;align-items:center;gap:9px;padding:0 12px;border-radius:7px;text-align:left}
+#menu button:hover,#menu button:focus-visible{background:#e3ebf0}
+#toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--deep);color:#fff;border-radius:9px;padding:10px 16px;max-width:80%;pointer-events:none;opacity:0;transition:opacity .2s;z-index:4}
+#toast.on{opacity:1}
+dialog{border:0;border-radius:14px;padding:20px 22px;max-width:620px;width:calc(100% - 32px);color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:#0f3a5e88}
+dialog table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:14px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+kbd{font:600 13px var(--f);background:#e3ebf0;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#tg{display:none}
+/* สัญลักษณ์ในถาด */
+.s-wall{fill:#174f7c}.s-inv{stroke:#fff;stroke-width:3}.s-glass{fill:#d5e8f3;stroke:#174f7c;stroke-width:4}.s-line{stroke:#174f7c;stroke-width:3}.s-gap{fill:#dfe8ed}.s-jamb{fill:#174f7c}.s-swing{fill:none;stroke:#174f7c;stroke-width:2.5;stroke-dasharray:7 5}.s-leaf{stroke:#c8401f;stroke-width:6}.s-stair{fill:#eef3f6;stroke:#174f7c;stroke-width:4}.s-arrow{fill:none;stroke:#c8401f;stroke-width:5}.s-aisle{fill:#dfe8ed}.s-chev{fill:none;stroke:#174f7c;stroke-width:6}.s-chair{fill:#fff;stroke:#174f7c;stroke-width:3}.s-top{fill:#e2c598;stroke:#174f7c;stroke-width:3.5}.s-bar{fill:#e2c598;stroke:#174f7c;stroke-width:3.5}.s-in{fill:#fff;stroke:#174f7c;stroke-width:3}.s-leafy{fill:#8fc0a0;stroke:#2d6b4a;stroke-width:1.5}.s-zone{fill:#174f7c1c;stroke:#174f7c;stroke-width:7;stroke-dasharray:24 14}.s-room{fill:#174f7c2c;stroke:#174f7c;stroke-width:7}
+@media(max-width:1180px){body{grid-template-columns:116px minmax(0,1fr) 284px}.grid{grid-template-columns:1fr}#legend{display:none}#time{grid-template-columns:auto auto 1fr}header h1{display:none}#pal{padding:10px 8px}}
+@media(max-width:900px){body{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);grid-template-areas:"top" "stage" "time" "pal"}header{flex-wrap:wrap;padding:6px 8px;gap:6px}header .sp{display:none}.seg button{padding:0 10px}#pal{display:flex;gap:7px;padding:8px;border:0;border-top:1px solid var(--line);overflow-x:auto}#pal h2,.hint{display:none}.grid{display:flex}.pi{min-width:80px;min-height:78px;touch-action:pan-x}aside#side{position:fixed;right:0;top:0;bottom:0;width:min(320px,92vw);transform:translateX(105%);visibility:hidden;transition:transform .2s;z-index:10}aside#side.open{transform:none;visibility:visible;box-shadow:0 0 40px #0f3a5e66}#tg{display:inline-flex}}
+@media(max-width:560px){.seg button{padding:0 7px;font-size:14px}.seg button svg{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ผังร้าน ครัวบ้านสวน</h1>
+  <div class="seg" role="group" aria-label="มุมมอง">
+    <button data-view="plan"><svg class="i"><path d="M3 4h14v12H3zM10 4v6M10 13v3M3 10h4"/></svg>แปลน</button>
+    <button data-view="model"><svg class="i"><path d="M10 2l7 4v8l-7 4-7-4V6zM3 6l7 4 7-4M10 10v8"/></svg>โมเดล</button>
+    <button data-view="floors"><svg class="i"><path d="M10 2l7 3-7 3-7-3zM3 10l7 3 7-3M3 15l7 3 7-3"/></svg>แยกชั้น</button>
+    <button data-view="layers"><svg class="i"><path d="M10 1l6 2.6-6 2.6-6-2.6zM4 8l6 2.6L16 8M4 12l6 2.6 6-2.6M4 16l6 2.6 6-2.6"/></svg>แยกเลเยอร์</button>
+  </div>
+  <span class="sp"></span>
+  <button class="btn" id="undo" aria-label="ย้อนกลับ"><svg class="i"><path d="M7 4L3 8l4 4M3 8h9a5 5 0 010 10H8"/></svg></button>
+  <button class="btn" id="redo" aria-label="ทำซ้ำ"><svg class="i"><path d="M13 4l4 4-4 4M17 8H8a5 5 0 000 10h4"/></svg></button>
+  <button class="btn" id="help">วิธีใช้</button>
+  <button class="btn" id="tg" aria-expanded="false">แผงข้อมูล</button>
+</header>
+<nav id="pal" aria-label="ถาดชิ้นส่วน"></nav>
+<main id="stage">
+  <canvas id="cv" tabindex="0" role="application" aria-label="ผังร้าน กดจุลภาคหรือมหัพภาคเพื่อเลือกชิ้น ใช้ลูกศรขยับ" aria-describedby="say"></canvas>
+  <div id="floors" class="float" role="group" aria-label="เลือกชั้น"></div>
+  <div id="ex" class="float" hidden><label for="exr" id="exl">ระยะแยก</label><input id="exr" type="range" min="0" max="100" value="70"></div>
+  <div id="zoom" class="float"><button class="btn" id="orb" aria-label="หมุนมุมมอง 45 องศา" title="หมุนมุมมอง"><svg class="i"><path d="M17 10a7 7 0 11-2-5M15 1v4h-4"/></svg></button><button class="btn" id="zi" aria-label="ซูมเข้า">+</button><button class="btn" id="zo" aria-label="ซูมออก">−</button><button class="btn" id="zf" aria-label="พอดีจอ" title="พอดีจอ"><svg class="i"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button></div>
+  <div id="toast"></div>
+</main>
+<section id="time" aria-label="เวลาของผัง">
+  <button class="btn" id="play" aria-pressed="false">เล่นเวลา</button><output id="clock" for="tr"></output>
+  <input id="tr" type="range" min="1020" max="1380" step="5" value="1150" aria-label="เลื่อนเวลา">
+  <div id="legend"></div>
+</section>
+<aside id="side" aria-label="แผงข้อมูล"><div class="tabs" role="tablist"></div><div id="body" role="tabpanel" tabindex="-1"></div></aside>
+<div id="say" class="vh" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh">วิธีใช้</h2>
+<table><tr><th>ทำอะไร</th><th>สัมผัส / เมาส์</th><th>คีย์บอร์ดบนผัง</th></tr>
+<tr><td>วางชิ้นส่วน</td><td>ลากจากถาด หรือแตะชิ้นแล้วแตะพื้น</td><td><kbd>Enter</kbd> ที่ชิ้นในถาด</td></tr>
+<tr><td>เลือก / ย้าย</td><td>แตะ แล้วลาก กำแพงและพื้นที่ต้องแตะเลือกก่อนลาก</td><td><kbd>,</kbd> <kbd>.</kbd> เลือก <kbd>ลูกศร</kbd> 10 ซม. <kbd>Shift</kbd> 50 <kbd>Alt</kbd> 1</td></tr>
+<tr><td>หมุน / ย่อขยาย</td><td>ลากจุดรอบชิ้นงาน</td><td><kbd>R</kbd> หรือช่องตัวเลขในแผง</td></tr>
+<tr><td>เลื่อน / ซูม / หมุนกล้อง</td><td>ลากพื้นว่าง / หยิกสองนิ้วหรือล้อเมาส์ / บิดสองนิ้วหรือลากปุ่มขวา</td><td><kbd>ลูกศร</kbd> <kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd> <kbd>Q</kbd> <kbd>E</kbd></td></tr>
+<tr><td>เมนูของชิ้น</td><td>กดค้าง หรือคลิกขวา</td><td><kbd>Shift</kbd>+<kbd>F10</kbd></td></tr>
+<tr><td>มุมมอง / ชั้น</td><td>ปุ่มด้านบน / แผ่นชั้นด้านซ้าย</td><td><kbd>1</kbd>–<kbd>4</kbd> / <kbd>PgUp</kbd> <kbd>PgDn</kbd></td></tr>
+<tr><td>ลบ / ทำสำเนา / ย้อน</td><td>ในแผงหรือเมนู</td><td><kbd>Delete</kbd> <kbd>Ctrl D</kbd> <kbd>Ctrl Z</kbd> <kbd>Ctrl Y</kbd></td></tr></table>
+<form method="dialog"><button class="btn main">เข้าใจแล้ว</button></form></dialog>
+<script>
+'use strict';
+/* ---------- แกนร่วม: โมเดลผัง เรขาคณิต ลำดับชั้น การจอง ย้อนกลับ ตรวจผัง (หน่วยเซนติเมตร) ---------- */
+const TYPE = {
+  wall:   { th: 'กำแพง',       layer: 'structure', tall: 130, big: true, min: [30, 8] },
+  pillar: { th: 'เสา',         layer: 'structure', tall: 150, min: [15, 15] },
+  stairs: { th: 'บันได',       layer: 'structure', tall: 130, min: [70, 100] },
+  door:   { th: 'ประตู',       layer: 'doors', tall: 130, onWall: true, min: [60, 8] },
+  window: { th: 'หน้าต่าง',     layer: 'doors', tall: 130, onWall: true, min: [40, 8] },
+  aisle:  { th: 'ทางเดิน',     layer: 'aisles', flat: true, big: true, min: [40, 40] },
+  table:  { th: 'โต๊ะ',        layer: 'furniture', tall: 75, min: [50, 50] },
+  bar:    { th: 'เคาน์เตอร์',   layer: 'furniture', tall: 105, min: [60, 35] },
+  kitchen:{ th: 'เตาครัว',     layer: 'furniture', tall: 90, min: [60, 40] },
+  toilet: { th: 'ห้องน้ำ',      layer: 'furniture', tall: 110, min: [80, 80] },
+  plant:  { th: 'ต้นไม้',       layer: 'furniture', tall: 95, min: [30, 30] },
+  zone:   { th: 'โซน',         layer: 'zones', flat: true, big: true, area: true, min: [150, 150] },
+  room:   { th: 'ห้องส่วนตัว',   layer: 'zones', flat: true, big: true, area: true, min: [150, 150] },
+};
+const PALETTE = [
+  { g: 'โต๊ะ', items: [
+    { th: 'โต๊ะ 2 ที่', type: 'table', w: 70, h: 70, seats: 2 },
+    { th: 'โต๊ะ 4 ที่', type: 'table', w: 120, h: 80, seats: 4 },
+    { th: 'โต๊ะยาว 6', type: 'table', w: 180, h: 85, seats: 6 },
+    { th: 'โต๊ะกลม 4', type: 'table', w: 95, h: 95, seats: 4, round: true },
+    { th: 'โต๊ะกลม 8', type: 'table', w: 150, h: 150, seats: 8, round: true } ] },
+  { g: 'โครงสร้าง', items: [
+    { th: 'กำแพง', type: 'wall', w: 300, h: 15 },
+    { th: 'ประตู', type: 'door', w: 90, h: 15 },
+    { th: 'ประตูคู่', type: 'door', w: 160, h: 15 },
+    { th: 'หน้าต่าง', type: 'window', w: 180, h: 15 },
+    { th: 'เสา', type: 'pillar', w: 35, h: 35 },
+    { th: 'บันได', type: 'stairs', w: 120, h: 260 } ] },
+  { g: 'พื้นที่', items: [
+    { th: 'ทางเดิน', type: 'aisle', w: 400, h: 120 },
+    { th: 'โซน', type: 'zone', w: 500, h: 360 },
+    { th: 'ห้องส่วนตัว', type: 'room', w: 300, h: 300 } ] },
+  { g: 'อุปกรณ์', items: [
+    { th: 'เคาน์เตอร์', type: 'bar', w: 220, h: 60 },
+    { th: 'เตาครัว', type: 'kitchen', w: 200, h: 70 },
+    { th: 'ห้องน้ำ', type: 'toilet', w: 130, h: 150 },
+    { th: 'ต้นไม้', type: 'plant', w: 50, h: 50 } ] },
+];
+const STATUS = {
+  free:     { th: 'ว่าง',       c: '#5fae86', ink: '#0d3b26', i: '○' },
+  busy:     { th: 'มีลูกค้า',    c: '#c8401f', ink: '#ffffff', i: '●' },
+  soon:     { th: 'จองไว้',     c: '#f0b429', ink: '#3b2a00', i: '◷' },
+  dirty:    { th: 'รอเก็บโต๊ะ',  c: '#6d5bb0', ink: '#ffffff', i: '✦' },
+  blocked:  { th: 'ถูกจองทั้งห้อง', c: '#93a4b3', ink: '#14212c', i: '⊘' },
+};
+const hm = (m) => { m = Math.round(m); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(((m % 60) + 60) % 60).padStart(2, '0'); };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let uidN = 0;
+const uid = (p) => p + Date.now().toString(36) + (uidN++).toString(36);
+
+function sampleDoc() {
+  const W = 1600, H = 1000, els = [];
+  let f = 'f1';
+  const add = (type, id, x, y, w, h, o = {}) => els.push({ id: id || f + type + els.length, floor: f, type, layer: TYPE[type].layer, x, y, w, h, rot: 0, name: '', ...o });
+  const T = (n, x, y, seats = 4, o = {}) => add('table', 't' + n, x, y, o.round ? (seats > 4 ? 150 : 95) : seats === 2 ? 70 : seats > 4 ? 180 : 120, o.round ? (seats > 4 ? 150 : 95) : seats === 2 ? 70 : seats > 4 ? 85 : 80, { name: n, seats, ...o });
+  const shell = (tall) => {
+    const o = tall ? { tall } : {};
+    add('wall', '', 800, 8, 1600, 15, o); add('wall', '', 800, 992, 1600, 15, o);
+    add('wall', '', 8, 500, 1000, 15, { rot: 90, ...o }); add('wall', '', 1592, 500, 1000, 15, { rot: 90, ...o });
+  };
+  // ชั้น 1
+  add('zone', 'zA', 470, 690, 880, 580, { name: 'โซน A หน้าร้าน' });
+  add('zone', 'zC', 700, 165, 980, 270, { name: 'โซนบาร์' });
+  add('zone', 'zV', 1285, 712, 606, 548, { name: 'โซน VIP' });
+  add('room', 'rV1', 1132, 712, 290, 530, { name: 'VIP 1' }); add('room', 'rV2', 1438, 712, 290, 530, { name: 'VIP 2' });
+  add('aisle', 'aM', 420, 706, 130, 560, { name: 'ทางเดินหลัก' }); add('aisle', 'aH', 875, 370, 1410, 112, { name: 'ทางเดินครัว' });
+  shell();
+  add('wall', '', 1250, 150, 300, 15, { rot: 90 }); add('wall', '', 1425, 300, 350, 15);
+  add('wall', '', 980, 716, 552, 15, { rot: 90 }); add('wall', '', 1285, 440, 610, 15); add('wall', '', 1285, 716, 552, 15, { rot: 90 });
+  add('stairs', '', 92, 160, 120, 260);
+  add('door', 'dMain', 420, 992, 170, 15, { name: 'ทางเข้าหลัก' }); add('door', '', 1250, 225, 90, 15, { rot: 90, name: 'ประตูครัว' });
+  add('door', '', 1070, 440, 90, 15); add('door', '', 1500, 440, 90, 15);
+  add('window', '', 760, 992, 240, 15); add('window', '', 1132, 992, 180, 15); add('window', '', 1438, 992, 180, 15); add('window', '', 8, 640, 280, 15, { rot: 90 });
+  add('bar', '', 960, 95, 380, 60, { name: 'บาร์' }); add('bar', '', 585, 905, 170, 55, { name: 'แคชเชียร์' });
+  add('kitchen', '', 1425, 55, 280, 70); add('kitchen', '', 1548, 195, 170, 65, { rot: 90 }); add('kitchen', '', 1395, 195, 140, 65);
+  T('A1', 190, 520); T('A2', 190, 705); T('A3', 190, 890); T('A4', 600, 520); T('A5', 600, 720); T('A6', 800, 520); T('A7', 800, 705); T('A8', 800, 890);
+  T('C1', 300, 165, 2, { rot: 0 }); T('C2', 450, 165, 2); T('C3', 600, 165, 2);
+  T('V1', 1132, 740, 8, { round: true }); T('V2', 1438, 740, 8, { round: true });
+  add('plant', '', 325, 955, 45, 45); add('plant', '', 515, 965, 40, 40); add('plant', '', 1205, 50, 50, 50);
+  // ชั้น 2
+  f = 'f2';
+  add('zone', 'zB', 500, 700, 950, 560, { name: 'โซน B ชั้นบน' }); add('zone', 'zL', 640, 165, 860, 270, { name: 'เลานจ์' });
+  add('room', 'rP', 1290, 640, 575, 660, { name: 'ห้องจัดเลี้ยง' });
+  add('aisle', '', 580, 362, 820, 105, { name: '' }); add('aisle', '', 490, 672, 900, 92);
+  shell();
+  add('wall', '', 1000, 648, 690, 15, { rot: 90 }); add('wall', '', 1295, 305, 595, 15); add('wall', '', 1240, 156, 298, 15, { rot: 90 });
+  add('stairs', '', 92, 160, 120, 260);
+  add('door', '', 1000, 385, 110, 15, { rot: 90 }); add('door', '', 1240, 250, 80, 15, { rot: 90 });
+  add('window', '', 400, 992, 300, 15); add('window', '', 1290, 992, 360, 15); add('window', '', 1592, 640, 300, 15, { rot: 90 }); add('window', '', 640, 8, 420, 15);
+  add('toilet', '', 1340, 95, 130, 150); add('toilet', '', 1500, 95, 130, 150);
+  ['B1', 'B2', 'B3', 'B4'].forEach((n, i) => T(n, 150 + i * 225, 535)); ['B5', 'B6', 'B7', 'B8'].forEach((n, i) => T(n, 150 + i * 225, 820));
+  T('L1', 350, 165, 4, { round: true }); T('L2', 610, 165, 4, { round: true }); T('L3', 870, 165, 4, { round: true });
+  T('P1', 1160, 500, 6); T('P2', 1430, 500, 6); T('P3', 1160, 790, 6); T('P4', 1430, 790, 6);
+  add('plant', '', 60, 950, 50, 50); add('plant', '', 950, 950, 50, 50); add('plant', '', 1550, 950, 50, 50);
+  // ดาดฟ้า
+  f = 'f3';
+  add('zone', 'zR', 800, 640, 1480, 620, { name: 'โซนดาดฟ้า' });
+  add('aisle', '', 800, 640, 1440, 110);
+  shell(55);
+  add('stairs', '', 92, 160, 120, 260);
+  add('bar', '', 900, 110, 520, 65, { name: 'รูฟท็อปบาร์' });
+  T('R1', 230, 455, 4, { round: true }); T('R2', 560, 455, 4, { round: true }); T('R3', 890, 455, 4, { round: true }); T('R4', 1230, 455, 4, { round: true });
+  T('R5', 250, 830, 6); T('R6', 620, 830, 6); T('R7', 990, 830, 6); T('R8', 1360, 830, 6);
+  [[1500, 70], [1430, 70], [60, 940], [1540, 940], [435, 940], [805, 940], [1175, 940]].forEach(([x, y]) => add('plant', '', x, y, 60, 60));
+  return {
+    v: 1,
+    floors: [{ id: 'f1', name: 'ชั้น 1', w: W, h: H }, { id: 'f2', name: 'ชั้น 2', w: W, h: H }, { id: 'f3', name: 'ดาดฟ้า', w: W, h: H }],
+    layers: [
+      { id: 'zones', name: 'โซนและห้อง', on: true }, { id: 'aisles', name: 'ทางเดิน', on: true },
+      { id: 'structure', name: 'โครงสร้าง', on: true }, { id: 'doors', name: 'ประตู หน้าต่าง', on: true },
+      { id: 'furniture', name: 'โต๊ะและอุปกรณ์', on: true },
+      { id: 'staff', name: 'พนักงานประจำกะ', on: true, info: true }, { id: 'live', name: 'สถานะสด', on: true, info: true } ].map((l) => ({ lock: false, ...l })),
+    els,
+  };
+}
+const SHIFTS = { day: 'กะกลางวัน', eve: 'กะเย็น' };
+const sampleDuty = () => ([
+  ['eve', 'นิด', 'zA'], ['eve', 'บอย', 'zC'], ['eve', 'ฝน', 'rV1'], ['eve', 'เจ', 'rV2'], ['eve', 'แป้ง', 'zB'], ['eve', 'โอ๊ต', 'rP'], ['eve', 'มิ้นท์', 'zR'], ['eve', 'เจ', 'tA8'],
+  ['day', 'ก้อย', 'zA'], ['day', 'ต้น', 'zC'], ['day', 'พลอย', 'zB'], ['day', 'ก้อย', 'zV'],
+]).map(([shift, who, target]) => ({ shift, who, target }));
+const sampleAllocs = () => ([
+  ['tA1', 1090, 1190, 4], ['tA2', 1140, 1230, 3], ['tA4', 1050, 1140, 2], ['tA5', 1125, 1220, 4], ['tA6', 1185, 1290, 4], ['tC1', 1130, 1200, 2], ['tC3', 1080, 1143, 2],
+  ['rV1', 1110, 1260, 8], ['tV2', 1200, 1320, 7], ['tB2', 1100, 1210, 4], ['tB3', 1130, 1215, 2], ['tB7', 1180, 1280, 4], ['tL1', 1080, 1170, 3],
+  ['rP', 1140, 1320, 24], ['tR2', 1090, 1185, 4], ['zR', 1200, 1380, 40], ['tA7', 1230, 1330, 4], ['tB5', 1050, 1135, 4],
+]).map(([target, s, e, party], i) => ({ id: 'al' + i, target, s, e, party, clean: false }));
+
+/* เรขาคณิต */
+const RAD = Math.PI / 180;
+function corners(e, pad = 0) {
+  const c = Math.cos(e.rot * RAD), s = Math.sin(e.rot * RAD), a = e.w / 2 + pad, b = e.h / 2 + pad;
+  return [[-a, -b], [a, -b], [a, b], [-a, b]].map(([x, y]) => [e.x + x * c - y * s, e.y + x * s + y * c]);
+}
+function toLocal(e, x, y) { const c = Math.cos(e.rot * RAD), s = Math.sin(e.rot * RAD), dx = x - e.x, dy = y - e.y; return [dx * c + dy * s, -dx * s + dy * c]; }
+function toWorld(e, x, y) { const c = Math.cos(e.rot * RAD), s = Math.sin(e.rot * RAD); return [e.x + x * c - y * s, e.y + x * s + y * c]; }
+const inside = (e, x, y, pad = 0) => { const [a, b] = toLocal(e, x, y); return Math.abs(a) <= e.w / 2 + pad && Math.abs(b) <= e.h / 2 + pad; };
+function overlap(a, b, slack = 2) {
+  const A = corners(a, -slack), B = corners(b, -slack);
+  for (const r of [a.rot, a.rot + 90, b.rot, b.rot + 90]) {
+    const ax = Math.cos(r * RAD), ay = Math.sin(r * RAD), p = (P) => P.map(([x, y]) => x * ax + y * ay), pa = p(A), pb = p(B);
+    if (Math.max(...pa) <= Math.min(...pb) || Math.max(...pb) <= Math.min(...pa)) return false;
+  }
+  return true;
+}
+/* ตำแหน่งเก้าอี้รอบโต๊ะ ในพิกัดของโต๊ะ */
+function chairs(e) {
+  const n = e.seats || 0, out = [];
+  if (e.round) { for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 - Math.PI / 2; out.push([Math.cos(a) * (e.w / 2 + 16), Math.sin(a) * (e.h / 2 + 16), a / RAD + 90]); } return out; }
+  let ends = n >= 6 && n <= Math.floor(e.w / 52) * 2 + 2 && n % 2 === 0 && e.w / e.h > 1.6 ? 1 : 0;
+  const rest = n - ends * 2, top = Math.ceil(rest / 2), bot = rest - top;
+  const row = (k, y, r) => { for (let i = 0; i < k; i++) out.push([(-e.w / 2) + (e.w / k) * (i + 0.5), y, r]); };
+  row(top, -e.h / 2 - 16, 0); row(bot, e.h / 2 + 16, 180);
+  if (ends) { out.push([-e.w / 2 - 16, 0, 270]); out.push([e.w / 2 + 16, 0, 90]); }
+  return out;
+}
+
+/* ลำดับชั้น โซน > ห้อง > โต๊ะ จากตำแหน่งจริงบนผัง */
+const area = (e) => e.w * e.h;
+function parentOf(doc, e) {
+  if (!e || e.type === 'zone' || (e.type !== 'table' && e.type !== 'room')) return null;
+  return doc.els.filter((p) => p.floor === e.floor && p.id !== e.id && TYPE[p.type].area && (e.type !== 'room' || p.type === 'zone') && inside(p, e.x, e.y)).sort((a, b) => area(a) - area(b))[0] || null;
+}
+function ancestors(doc, e) { const r = []; let p = parentOf(doc, e); while (p && r.length < 4) { r.push(p); p = parentOf(doc, p); } return r; }
+function descendants(doc, e) { return TYPE[e.type].area ? doc.els.filter((x) => x.id !== e.id && x.floor === e.floor && ancestors(doc, x).some((a) => a.id === e.id)) : []; }
+function conflicts(doc, allocs, e, s, en) {
+  const ids = new Map([[e.id, 'ตัวเอง']]);
+  ancestors(doc, e).forEach((a) => ids.set(a.id, 'แม่')); descendants(doc, e).forEach((d) => ids.set(d.id, 'ลูก'));
+  return allocs.filter((a) => ids.has(a.target) && a.s < en && a.e > s);
+}
+function statusOf(doc, allocs, e, t) {
+  const own = allocs.filter((a) => a.target === e.id), up = ancestors(doc, e);
+  let a = own.find((q) => q.s <= t && q.e > t); if (a) return { k: 'busy', a };
+  for (const p of up) { a = allocs.find((q) => q.target === p.id && q.s <= t && q.e > t); if (a) return { k: 'blocked', a, by: p }; }
+  a = own.find((q) => q.e <= t && t - q.e < 20 && !q.clean); if (a) return { k: 'dirty', a };
+  a = own.filter((q) => q.s > t && q.s - t <= 75).sort((x, y) => x.s - y.s)[0]; if (a) return { k: 'soon', a };
+  for (const p of up) { a = allocs.find((q) => q.target === p.id && q.s > t && q.s - t <= 75); if (a) return { k: 'soon', a, by: p }; }
+  return { k: 'free' };
+}
+
+/* สแนป: กริด 10 ซม. แนวกึ่งกลางกับชิ้นอื่น และประตูเกาะกำแพง */
+function snapMove(doc, e, x, y, free) {
+  const f = doc.floors.find((q) => q.id === e.floor), g = [];
+  x = clamp(x, 0, f.w); y = clamp(y, 0, f.h);
+  if (TYPE[e.type].onWall) {
+    let best = null;
+    for (const w of doc.els) if (w.type === 'wall' && w.floor === e.floor) {
+      const [a, b] = toLocal(w, x, y);
+      if (Math.abs(b) < 60 && Math.abs(a) <= w.w / 2 && (!best || Math.abs(b) < best.d)) best = { d: Math.abs(b), w, a: clamp(free ? a : Math.round(a / 10) * 10, -w.w / 2 + e.w / 2, w.w / 2 - e.w / 2) };
+    }
+    if (best) { const [wx, wy] = toWorld(best.w, best.a, 0); return { x: wx, y: wy, rot: ((best.w.rot % 180) + 180) % 180, g }; }
+  }
+  if (free) return { x: Math.round(x), y: Math.round(y), g };
+  let sx = Math.round(x / 10) * 10, sy = Math.round(y / 10) * 10, dx = 9, dy = 9;
+  for (const o of doc.els) if (o.floor === e.floor && o.id !== e.id && o.type === e.type) {
+    if (Math.abs(o.x - x) < dx) { dx = Math.abs(o.x - x); sx = o.x; g[0] = { x: o.x, o }; }
+    if (Math.abs(o.y - y) < dy) { dy = Math.abs(o.y - y); sy = o.y; g[1] = { y: o.y, o }; }
+  }
+  return { x: sx, y: sy, g: g.filter(Boolean) };
+}
+function nextName(doc, type) {
+  if (type === 'table') { const used = new Set(doc.els.map((e) => e.name)); for (let i = 1; ; i++) if (!used.has('T' + i)) return 'T' + i; }
+  if (type === 'zone' || type === 'room') { const n = doc.els.filter((e) => e.type === type).length + 1; return (type === 'zone' ? 'โซนใหม่ ' : 'ห้องใหม่ ') + n; }
+  return '';
+}
+function makeEl(doc, preset, floor, x, y) {
+  const { th, ...p } = preset;
+  const e = { id: uid(p.type[0]), floor, layer: TYPE[p.type].layer, rot: 0, name: nextName(doc, p.type), ...p, x, y };
+  const s = snapMove(doc, e, x, y); e.x = s.x; e.y = s.y; if (s.rot != null) e.rot = s.rot;
+  return e;
+}
+function resizeTo(e0, side, wx, wy, free) {
+  const [lx, ly] = toLocal(e0, wx, wy), m = TYPE[e0.type].min, q = (v, mn) => Math.max(mn, free ? Math.round(v) : Math.round(v / 10) * 10);
+  const r = { ...e0 };
+  if (side === 'e' || side === 'w') { const sg = side === 'e' ? 1 : -1; r.w = q(sg * lx + e0.w / 2, m[0]); if (e0.round) r.h = r.w; const [x, y] = toWorld(e0, sg * (r.w - e0.w) / 2, 0); r.x = x; r.y = y; }
+  else { const sg = side === 's' ? 1 : -1; r.h = q(sg * ly + e0.h / 2, m[1]); if (e0.round) r.w = r.h; const [x, y] = toWorld(e0, 0, sg * (r.h - e0.h) / 2); r.x = x; r.y = y; }
+  return r;
+}
+/* ตรวจผังก่อนเผยแพร่: err = ห้ามเผยแพร่, warn = เตือน */
+function validate(doc, live, allocs, now) {
+  const out = [], tb = doc.els.filter((e) => e.type === 'table'), names = {};
+  const push = (lv, msg, id) => out.push({ lv, msg, id });
+  tb.forEach((t) => { const k = t.name.trim(); if (!k) push('err', 'มีโต๊ะที่ยังไม่มีชื่อ', t.id); else if (names[k]) push('err', `ชื่อโต๊ะ ${k} ซ้ำกัน`, t.id); names[k] = 1; });
+  for (let i = 0; i < tb.length; i++) {
+    for (let j = i + 1; j < tb.length; j++) if (tb[i].floor === tb[j].floor && overlap(tb[i], tb[j])) push('warn', `โต๊ะ ${tb[i].name} ทับ ${tb[j].name}`, tb[i].id);
+    const a = doc.els.find((x) => x.type === 'aisle' && x.floor === tb[i].floor && overlap(x, tb[i], 6)); if (a) push('warn', `โต๊ะ ${tb[i].name} ขวางทางเดิน`, tb[i].id);
+  }
+  doc.els.filter((e) => e.type === 'aisle' && Math.min(e.w, e.h) < 90).forEach((e) => push('warn', `ทางเดินกว้าง ${Math.min(e.w, e.h)} ซม. แคบกว่าค่าเตือน 90 ซม.`, e.id));
+  if (live) live.els.filter((e) => TYPE[e.type].area || e.type === 'table').forEach((o) => {
+    if (doc.els.some((e) => e.id === o.id)) return;
+    if (allocs.some((a) => a.target === o.id && a.e > now)) push('err', `${o.name} ถูกลบ แต่ยังมีลูกค้าหรือการจอง`, null);
+  });
+  return out;
+}
+class Store {
+  constructor(doc) { this.doc = doc; this.u = []; this.r = []; this.on = () => {}; }
+  begin(label) { this.tmp = { label, s: JSON.stringify(this.doc) }; }
+  end() { const t = this.tmp; this.tmp = null; if (!t || t.s === JSON.stringify(this.doc)) { this.on(); return false; } this.u.push(t); if (this.u.length > 80) this.u.shift(); this.r = []; this.last = 0; this.on(); return true; }
+  cancel() { if (this.tmp) { this.doc = JSON.parse(this.tmp.s); this.tmp = null; this.on(); } }
+  run(label, fn, merge) {
+    const now = Date.now(), top = this.u[this.u.length - 1];
+    if (merge && top && top.label === label && now - (this.last || 0) < 700) { fn(this.doc); this.last = now; this.r = []; this.on(); return; }
+    this.begin(label); fn(this.doc); if (this.end()) this.last = now;
+  }
+  undo() { const t = this.u.pop(); if (!t) return null; this.r.push({ label: t.label, s: JSON.stringify(this.doc) }); this.doc = JSON.parse(t.s); this.last = 0; this.on(); return t.label; }
+  redo() { const t = this.r.pop(); if (!t) return null; this.u.push({ label: t.label, s: JSON.stringify(this.doc) }); this.doc = JSON.parse(t.s); this.last = 0; this.on(); return t.label; }
+}
+function goodDoc(d) { return d && Array.isArray(d.els) && Array.isArray(d.floors) && d.floors.length && Array.isArray(d.layers) && d.els.every((e) => TYPE[e.type]); }
+
+/* สัญลักษณ์แปลนแบบ SVG วาดเอง ใช้ทั้งบนผังและในถาดเครื่องมือ */
+function planShape(e) {
+  const w = e.w, h = e.h, x = -w / 2, y = -h / 2, R = (c, a = x, b = y, ww = w, hh = h, r = 0) => `<rect class="${c}" x="${a}" y="${b}" width="${ww}" height="${hh}" rx="${r}"/>`;
+  const L = (c, a, b, d, f) => `<line class="${c}" x1="${a}" y1="${b}" x2="${d}" y2="${f}"/>`;
+  switch (e.type) {
+    case 'wall': return R('s-wall');
+    case 'pillar': return R('s-wall') + L('s-inv', x, y, -x, -y) + L('s-inv', x, -y, -x, y);
+    case 'window': return R('s-glass') + L('s-line', x, 0, -x, 0);
+    case 'door': {
+      const leaf = (hx, dir, len) => `<path class="s-swing" d="M${hx} 0 V${-len} A${len} ${len} 0 0 ${dir > 0 ? 1 : 0} ${hx + dir * len} 0"/>` + L('s-leaf', hx, 0, hx, -len);
+      return R('s-gap') + (w >= 140 ? leaf(x, 1, w / 2) + leaf(-x, -1, w / 2) : leaf(x, 1, w)) + R('s-jamb', x, y, 6, h) + R('s-jamb', -x - 6, y, 6, h);
+    }
+    case 'stairs': { let s = R('s-stair'); const n = Math.max(4, Math.round(h / 28)); for (let i = 1; i < n; i++) s += L('s-line', x, y + (h / n) * i, -x, y + (h / n) * i); return s + `<path class="s-arrow" d="M0 ${-y - 14} V${y + 18} m-12 14 l12 -14 l12 14"/>`; }
+    case 'aisle': { let s = R('s-aisle'); const hz = w >= h, n = Math.floor((hz ? w : h) / 120); for (let i = 0; i < n; i++) { const p = ((i + 0.5) / n - 0.5) * (hz ? w : h); s += hz ? `<path class="s-chev" d="M${p - 7} -12 l12 12 l-12 12"/>` : `<path class="s-chev" d="M-12 ${p + 7} l12 -12 l12 12"/>`; } return s; }
+    case 'table': return chairs(e).map(([a, b, r]) => `<g transform="translate(${a} ${b}) rotate(${r})"><rect class="s-chair" x="-18" y="-15" width="36" height="28" rx="8"/></g>`).join('') + (e.round ? `<circle class="s-top" r="${w / 2}"/>` : R('s-top', x, y, w, h, 9));
+    case 'bar': return R('s-bar', x, y, w, h, 6) + R('s-in', x + 8, y + 8, w - 16, h - 16, 4);
+    case 'kitchen': { let s = R('s-bar', x, y, w, h, 4); const n = Math.max(1, Math.floor(w / 50)); for (let i = 0; i < n; i++) s += `<circle class="s-in" cx="${x + (w / n) * (i + 0.5)}" r="${Math.min(15, h / 3.4)}"/>`; return s; }
+    case 'toilet': return R('s-bar', x, y, w, h, 4) + `<ellipse class="s-in" cy="8" rx="22" ry="29"/>` + R('s-in', -26, y + 12, 52, 20, 4);
+    case 'plant': { let s = ''; for (let i = 0; i < 7; i++) s += `<ellipse class="s-leafy" rx="${w * 0.15}" ry="${w * 0.3}" cy="${-w * 0.24}" transform="rotate(${i * 51.4})"/>`; return s + `<circle class="s-leafy" r="${w * 0.12}"/>`; }
+    case 'zone': return R('s-zone', x, y, w, h, 10);
+    case 'room': return R('s-room', x, y, w, h, 4);
+  }
+  return '';
+}
+function paletteIcon(p) {
+  const e = { ...p, rot: 0 }, m = (p.type === 'table' ? 64 : p.type === 'door' ? p.w * 1.1 : 14), s = Math.max(e.w, e.h) + m, dy = p.type === 'door' ? -p.w / (p.w >= 140 ? 4 : 2) : 0;
+  return `<svg class="pic" viewBox="${-s / 2} ${-s / 2 + dy} ${s} ${s}" aria-hidden="true">${planShape({ ...e, h: p.type === 'wall' || p.type === 'window' ? 34 : e.h })}</svg>`;
+}
+
+/* ---------- หน้าจอโมเดลแยกชั้น ---------- */
+const $ = (q) => document.querySelector(q), cv = $('#cv'), cx = cv.getContext('2d');
+const st = new Store(sampleDoc()), allocs = sampleAllocs(), duty = sampleDuty();
+const ui = { floor: 'f1', sel: null, view: 'model', t: 1150, tab: 'layers', arm: null, ghost: null, guides: [], ex: { floors: .7, layers: .7 }, play: false };
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cam = { yaw: -32, pitch: 40, k: .5, px: 0, py: 0, fx: 0, lx: 0, solo: 1 }, goal = { ...cam };
+let W = 0, H = 0, dpr = 1, raf = 0, hits = [], handles = [];
+const icon = (d) => `<svg class="i" aria-hidden="true"><path d="${d}"/></svg>`;
+const EYE = 'M1 10s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6zM10 7.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z', EYEX = EYE + 'M2 2l16 16', LOCK = 'M4 9h12v9H4zM7 9V6a3 3 0 016 0v3', UNLOCK = 'M4 9h12v9H4zM7 9V5a3 3 0 015.6-1.5';
+const el = (id) => st.doc.els.find((e) => e.id === id), sel = () => ui.sel && el(ui.sel), floorOf = (id) => st.doc.floors.find((f) => f.id === id), lay = (id) => st.doc.layers.find((l) => l.id === id) || { on: true };
+const say = (m) => { $('#say').textContent = m; };
+let tt; const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); say(m); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3200); };
+
+/* กล้องฉายภาพแบบขนาน หมุนและเอียงได้ต่อเนื่อง เอียง 90 องศาคือแปลน */
+let P = {};
+function setP(c) { const y = c.yaw * RAD, p = c.pitch * RAD; P = { c: Math.cos(y), s: Math.sin(y), sp: Math.sin(p), cp: Math.cos(p), k: c.k, px: c.px, py: c.py }; }
+const C0 = [800, 500];
+function proj(x, y, z) { const dx = x - C0[0], dy = y - C0[1]; return [P.px + (dx * P.c - dy * P.s) * P.k, P.py + ((dx * P.s + dy * P.c) * P.sp - z * P.cp) * P.k]; }
+function unproj(sx, sy, z) { const rx = (sx - P.px) / P.k, ry = ((sy - P.py) / P.k + z * P.cp) / P.sp; return [rx * P.c + ry * P.s + C0[0], -rx * P.s + ry * P.c + C0[1]]; }
+const depth = (x, y) => (x - C0[0]) * P.s + (y - C0[1]) * P.c;
+const baseZ = (fid) => { const i = st.doc.floors.findIndex((f) => f.id === fid); return i * (190 + cam.fx * 760); };
+const layZ = (lid) => Math.max(0, st.doc.layers.findIndex((l) => l.id === lid)) * cam.lx * 230;
+const shown = () => { const a = st.doc.floors.findIndex((f) => f.id === ui.floor); return st.doc.floors.filter((f, i) => ui.view === 'floors' || i === a || (cam.fx > .03 && ui.view !== 'floors')); };
+function path(pts) { cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); }
+const SUN = [-.55, -.83];
+const mix = (hex, f) => { const n = parseInt(hex.slice(1), 16), g = (v) => clamp(Math.round(v * f), 0, 255); return `rgb(${g(n >> 16)},${g(n >> 8 & 255)},${g(n & 255)})`; };
+/* ปริซึม: วาดเฉพาะด้านที่หันเข้าหากล้อง แล้วปิดด้วยผิวบน */
+function prism(pts, z0, z1, col, o = {}) {
+  const n = pts.length, up = pts.map(([x, y]) => proj(x, y, z1)); cx.lineWidth = o.lw || .8; cx.strokeStyle = o.edge || '#1b4a6d99';
+  if (P.cp > .02) for (let i = 0; i < n; i++) {
+    if (o.skip && o.skip[i]) continue;
+    const a = pts[i], b = pts[(i + 1) % n], nx = b[1] - a[1], ny = -(b[0] - a[0]), l = Math.hypot(nx, ny) || 1;
+    if (nx * P.s + ny * P.c <= 0) continue;
+    path([up[i], up[(i + 1) % n], proj(b[0], b[1], z0), proj(a[0], a[1], z0)]);
+    cx.fillStyle = mix(o.side || col, .8 + .16 * ((nx * SUN[0] + ny * SUN[1]) / l)); cx.fill(); if (n < 9) { if (o.edge === 'self') cx.strokeStyle = cx.fillStyle; cx.stroke(); }
+  }
+  path(up); cx.fillStyle = col; if (o.edge === 'self') cx.strokeStyle = col; cx.fill(); cx.stroke();
+  return up;
+}
+function hull(p) { p = p.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const h = (q) => { const r = []; for (const v of q) { while (r.length > 1) { const a = r[r.length - 2], b = r[r.length - 1]; if ((b[0] - a[0]) * (v[1] - a[1]) - (b[1] - a[1]) * (v[0] - a[0]) <= 0) r.pop(); else break; } r.push(v); } r.pop(); return r; }; return h(p).concat(h(p.reverse())); }
+function shade(pts, z, h) { const s = pts.map(([x, y]) => [x + h * .42, y + h * .3]); path(hull(pts.concat(s)).map(([x, y]) => proj(x, y, z))); cx.fillStyle = '#06213866'; cx.fill(); }
+const ring = (e, r, n = 20) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return [e.x + Math.cos(a) * r, e.y + Math.sin(a) * r]; });
+const flat = (x, y, z, rot = 0) => { let a = rot * RAD; let ux = Math.cos(a), uy = Math.sin(a); if (ux * P.c - uy * P.s < -.01) { ux = -ux; uy = -uy; } const o = proj(x, y, z), i = proj(x + ux, y + uy, z), j = proj(x - uy, y + ux, z); cx.setTransform(dpr * (i[0] - o[0]), dpr * (i[1] - o[1]), dpr * (j[0] - o[0]), dpr * (j[1] - o[1]), dpr * o[0], dpr * o[1]); };
+const unflat = () => cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+const font = (px, w = 600) => { cx.font = `${w} ${px}px 'IBM Plex Sans Thai','Leelawadee UI','Noto Sans Thai',Thonburi,Tahoma,sans-serif`; };
+
+function sheet(f, z, active) {
+  const m = 46, pts = [[-m, -m], [f.w + m, -m], [f.w + m, f.h + m], [-m, f.h + m]];
+  if (P.cp > .05) { cx.save(); cx.shadowColor = '#0b2a4470'; cx.shadowBlur = 34; cx.shadowOffsetY = 22; path(pts.map(([x, y]) => proj(x, y, z - 14))); cx.fillStyle = '#0f3a5e'; cx.fill(); cx.restore(); }
+  prism(pts, z - 14, z, active ? '#174f7c' : '#2a628d', { side: '#f3f1ea', edge: '#f3f1ea' });
+  cx.lineWidth = 1;
+  for (const [step, a] of [[100, '#ffffff1c'], [500, '#ffffff38']]) {
+    cx.strokeStyle = a; cx.beginPath();
+    for (let x = 0; x <= f.w; x += step) { const p = proj(x, 0, z), q = proj(x, f.h, z); cx.moveTo(...p); cx.lineTo(...q); }
+    for (let y = 0; y <= f.h; y += step) { const p = proj(0, y, z), q = proj(f.w, y, z); cx.moveTo(...p); cx.lineTo(...q); }
+    cx.stroke();
+  }
+  const q = 30; path([[-q, -q], [f.w + q, -q], [f.w + q, f.h + q], [-q, f.h + q]].map(([x, y]) => proj(x, y, z))); cx.strokeStyle = '#ffffffb0'; cx.stroke();
+  flat(f.w, f.h + 39, z); cx.fillStyle = '#fff'; font(20, 600); cx.textAlign = 'right'; cx.textBaseline = 'middle'; cx.fillText(`${f.name}   ${f.w / 100} × ${f.h / 100} ม.   ช่องละ 1 ม.`, 0, 0); unflat();
+}
+function film(l, f, z) {
+  const pts = [[0, 0], [f.w, 0], [f.w, f.h], [0, f.h]].map(([x, y]) => proj(x, y, z)); path(pts); cx.fillStyle = l.info ? '#fff6dd30' : '#2f76a838'; cx.fill(); cx.strokeStyle = '#174f7c90'; cx.lineWidth = 1; cx.stroke();
+}
+function filmTag(l, f, z) {
+  const c = [[0, 0], [f.w, 0], [f.w, f.h], [0, f.h]].map(([x, y]) => proj(x, y, z)).sort((a, b) => b[0] - a[0])[0];
+  font(13.5, 700); const w = cx.measureText(l.name).width + 16, x = Math.min(c[0] + 8, W - w - 66); cx.fillStyle = '#0f3a5e'; cx.beginPath(); cx.roundRect(x, c[1] - 13, w, 26, 6); cx.fill(); cx.fillStyle = '#fff'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.fillText(l.name, x + 8, c[1]);
+}
+const elZ = (e) => baseZ(e.floor) + layZ(e.layer);
+function drawFlat(e, z) {
+  const c = corners(e), p = c.map(([x, y]) => proj(x, y, z)), on = e.id === ui.sel;
+  path(p);
+  if (e.type === 'aisle') {
+    cx.fillStyle = '#ffffff2b'; cx.fill(); cx.strokeStyle = '#ffffff70'; cx.lineWidth = 1; cx.setLineDash([5, 5]); cx.stroke(); cx.setLineDash([]);
+    const hz = e.w >= e.h, L = hz ? e.w : e.h, n = Math.floor(L / 130); cx.strokeStyle = '#ffffffa8'; cx.lineWidth = Math.max(1, 5 * P.k); cx.beginPath();
+    for (let i = 0; i < n; i++) { const m = ((i + .5) / n - .5) * L; (hz ? [[m - 7, -13], [m + 7, 0], [m - 7, 13]] : [[-13, m + 7], [0, m - 7], [13, m + 7]]).forEach(([a, b], j) => { const q = proj(...toWorld(e, a, b), z); j ? cx.lineTo(...q) : cx.moveTo(...q); }); } cx.stroke();
+  } else {
+    const s = lay('live').on ? statusOf(st.doc, allocs, e, ui.t) : { k: 'free' }, own = s.k === 'busy' || s.k === 'soon';
+    cx.fillStyle = own ? STATUS[s.k].c + '55' : e.type === 'room' ? '#ffffff26' : '#ffffff12'; cx.fill(); cx.strokeStyle = own ? STATUS[s.k].c : '#ffffffd0'; cx.lineWidth = e.type === 'room' ? 1.6 : 1.3; if (e.type === 'zone') cx.setLineDash([12, 7]); cx.stroke(); cx.setLineDash([]);
+    if (e.name) { const [x, y] = toWorld(e, -e.w / 2 + 14, -e.h / 2 + (e.type === 'room' ? 76 : 34)); flat(x, y, z, e.rot); font(26, 700); cx.fillStyle = '#ffffffee'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; if (P.c >= 0) cx.fillText(e.name + (own ? `  ${STATUS[s.k].i} ${s.a.party} คน` : ''), 0, 0); else { cx.textAlign = 'right'; cx.fillText(e.name, 0, 0); } unflat(); }
+  }
+  if (on) { path(p); cx.strokeStyle = '#fff'; cx.lineWidth = 3; cx.stroke(); }
+  hits.push({ id: e.id, p, flat: true });
+}
+const CARD = '#f7f5ee', WOOD = '#dfc094';
+/* แตกชิ้นงานเป็นชิ้นย่อยเพื่อเรียงหน้า-หลังได้ถูกเมื่อหมุนกล้อง */
+function solids(e, z, list) {
+  const T = TYPE[e.type], h = e.tall || T.tall, sub = (lx, ly, w, hh, rot = 0) => { const [x, y] = toWorld(e, lx, ly); return { x, y, w, h: hh, rot: e.rot + rot }; };
+  const put = (b, fn, bias = 0) => list.push({ d: depth(b.x, b.y) + bias, fn, e });
+  const box = (b, z0, z1, col, o, bias) => put(b, () => prism(corners(b), z + z0, z + z1, col, o), bias);
+  if (e.type === 'wall') {
+    const cuts = st.doc.els.filter((d) => T && TYPE[d.type].onWall && d.floor === e.floor).map((d) => { const [a, b] = toLocal(e, d.x, d.y); const dr = Math.abs(((d.rot - e.rot) % 180 + 180) % 180); return Math.abs(b) < 25 && (dr < 10 || dr > 170) ? [a - d.w / 2, a + d.w / 2] : null; }).filter(Boolean).sort((a, b) => a[0] - b[0]);
+    let x = -e.w / 2; const runs = []; cuts.forEach(([a, b]) => { if (a > x) runs.push([x, Math.min(a, e.w / 2)]); x = Math.max(x, b); }); if (x < e.w / 2) runs.push([x, e.w / 2]);
+    runs.forEach(([a, b]) => { const n = Math.max(1, Math.ceil((b - a) / 90)); for (let i = 0; i < n; i++) { const w = (b - a) / n; const s = sub(a + w * (i + .5), 0, w, e.h); s.sh = h; box(s, 0, h, CARD, { skip: [0, i < n - 1, 0, i > 0], edge: 'self' }); } });
+  } else if (e.type === 'pillar') box(e, 0, h, CARD);
+  else if (e.type === 'stairs') { const n = 9; for (let i = 0; i < n; i++) box(sub(0, e.h / 2 - (e.h / n) * (i + .5), e.w, e.h / n), 0, h * (i + 1) / n, CARD); }
+  else if (e.type === 'door') {
+    const dbl = e.w >= 140, w = dbl ? e.w / 2 : e.w;
+    list.push({ d: -1e6, e, fn: () => { cx.strokeStyle = '#ffffffc0'; cx.lineWidth = 1.2; for (const sg of dbl ? [1, -1] : [1]) { cx.beginPath(); for (let i = 0; i <= 12; i++) { const a = i / 12 * Math.PI / 2, q = proj(...toWorld(e, sg * (-e.w / 2 + Math.sin(a) * w), -Math.cos(a) * w), z + 1); i ? cx.lineTo(...q) : cx.moveTo(...q); } cx.stroke(); } } });
+    for (const sg of dbl ? [1, -1] : [1]) { const b = sub(sg * (-e.w / 2 + w * .22), -w * .44, w, 6, sg * -64); box(b, 0, h * .9, '#dd6a4a', { edge: '#7a2a14' }); }
+    box(sub(-e.w / 2 + 3, 0, 7, e.h + 4), 0, h, '#ffffff'); box(sub(e.w / 2 - 3, 0, 7, e.h + 4), 0, h, '#ffffff');
+  } else if (e.type === 'window') { box(e, 0, h * .4, CARD); put(e, () => { cx.globalAlpha = .55; prism(corners({ ...e, h: 5 }), z + h * .4, z + h, '#a9d8ee', { edge: '#ffffff' }); cx.globalAlpha = 1; }, .1); }
+  else if (e.type === 'table') {
+    const s = lay('live').on && cam.lx < .05 ? STATUS[statusOf(st.doc, allocs, e, ui.t).k].c : WOOD;
+    chairs(e).forEach(([a, b, r]) => { const c = sub(a, b, 36, 32, r), bk = sub(a + Math.sin(r * RAD) * 15, b - Math.cos(r * RAD) * 15, 36, 5, r); put(c, () => prism(corners(c), z + 32, z + 42, CARD, { edge: '#1b4a6d70' })); put(bk, () => prism(corners(bk), z + 32, z + 78, CARD, { edge: '#1b4a6d70' }), depth(bk.x, bk.y) > depth(c.x, c.y) ? .5 : -.5); });
+    put(e, () => { prism(corners({ ...e, w: 16, h: 16 }), z, z + 66, '#c9a877'); prism(e.round ? ring(e, e.w / 2) : corners(e), z + 66, z + 75, s, { side: WOOD, edge: '#5d3f1a80' }); }, 2);
+  } else if (e.type === 'plant') put(e, () => { prism(ring(e, e.w * .3, 8), z, z + 34, '#e9e2d2'); const a = proj(e.x, e.y, z + 62); for (let i = 0; i < 9; i++) { const g = i * 2.4, r = e.w * .3 * P.k; cx.beginPath(); cx.ellipse(a[0] + Math.cos(g) * r, a[1] + Math.sin(g) * r * .8, r * .95, r * .55, g, 0, 7); cx.fillStyle = i % 2 ? '#7bb491' : '#5b9a76'; cx.fill(); } });
+  else if (e.type === 'toilet') { box(e, 0, 6, '#eef4f7'); box(sub(0, -e.h / 2 + 24, 44, 20), 6, 80, CARD, {}, 1); box(sub(0, 4, 36, 46), 6, 44, CARD, {}, 2); }
+  else { const n = Math.max(1, Math.round(e.w / 95)); for (let i = 0; i < n; i++) { const s = sub(-e.w / 2 + e.w / n * (i + .5), 0, e.w / n, e.h); box(s, 0, h - 8, e.type === 'bar' ? CARD : '#dfe7ea', { skip: [0, i < n - 1, 0, i > 0], edge: 'self' }); put(s, () => { prism(corners({ ...s, h: s.h + 6 }), z + h - 8, z + h, e.type === 'bar' ? WOOD : '#eef3f5', { skip: [0, i < n - 1, 0, i > 0], edge: 'self' }); if (e.type === 'kitchen') { cx.fillStyle = '#2b4456'; path(ring(s, Math.min(17, s.h / 3.4), 14).map(([x, y]) => proj(x, y, z + h))); cx.fill(); cx.strokeStyle = '#e4572e'; cx.lineWidth = 1.5; cx.stroke(); } }, .2); } }
+}
+function pill(x, y, a, b, col, ink) {
+  font(13, 700); const w1 = cx.measureText(a).width; font(12, 500); const w2 = b ? cx.measureText(b).width : 0, w = Math.max(w1, w2) + 14, h = b ? 35 : 22;
+  cx.fillStyle = col; cx.strokeStyle = '#ffffffd0'; cx.lineWidth = 1; cx.beginPath(); cx.roundRect(x - w / 2, y - h / 2, w, h, 6); cx.fill(); cx.stroke(); cx.fillStyle = ink; cx.textAlign = 'center'; cx.textBaseline = 'middle'; font(13, 700); cx.fillText(a, x, y - (b ? 7.5 : -.5)); if (b) { font(12, 500); cx.fillText(b, x, y + 8); }
+}
+function draw() {
+  raf = 0; let moving = false;
+  for (const k in goal) { const d = goal[k] - cam[k]; if (Math.abs(d) > (k === 'k' || k === 'fx' || k === 'lx' ? .0008 : .12) && !reduce) { cam[k] += d * .17; moving = true; } else cam[k] = goal[k]; }
+  setP(cam); unflat(); cx.clearRect(0, 0, W, H); cx.lineJoin = 'round'; hits = []; handles = [];
+  const labels = [];
+  for (const f of shown()) {
+    const act = f.id === ui.floor, z = baseZ(f.id); sheet(f, z, act || ui.view !== 'floors');
+    const mine = st.doc.els.filter((e) => e.floor === f.id), split = cam.lx > .04, groups = split ? st.doc.layers.map((l) => [l]) : [st.doc.layers];
+    for (const g of groups) {
+      const ids = g.filter((l) => l.on).map((l) => l.id); if (split) { if (!ids.length) continue; film(g[0], f, z + layZ(g[0].id)); }
+      const list = [], order = ['zone', 'room', 'aisle'];
+      mine.filter((e) => TYPE[e.type].flat && ids.includes(e.layer)).sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type)).forEach((e) => drawFlat(e, elZ(e)));
+      const sol = mine.filter((e) => !TYPE[e.type].flat && ids.includes(e.layer));
+      if (P.cp > .08) sol.forEach((e) => { if (e.type !== 'door' && e.type !== 'window') shade(e.round ? ring(e, e.w / 2, 12) : corners(e), elZ(e), (e.tall || TYPE[e.type].tall) * .7); });
+      sol.forEach((e) => { solids(e, elZ(e), list); const hh = e.tall || TYPE[e.type].tall, c = corners(e, e.type === 'table' ? 18 : 0); hits.push({ id: e.id, p: hull(c.map(([x, y]) => proj(x, y, elZ(e))).concat(c.map(([x, y]) => proj(x, y, elZ(e) + hh)))), d: depth(e.x, e.y) }); });
+      list.sort((a, b) => a.d - b.d).forEach((q) => q.fn());
+      if (ids.includes('live')) mine.filter((e) => e.type === 'table' && lay(e.layer).on).forEach((e) => labels.push([e, z]));
+      if (split && ids.includes('live')) mine.filter((e) => e.type === 'table').forEach((e) => { const s = STATUS[statusOf(st.doc, allocs, e, ui.t).k]; path((e.round ? ring(e, e.w / 2) : corners(e)).map(([x, y]) => proj(x, y, z + layZ('live')))); cx.fillStyle = s.c; cx.fill(); });
+      if (split) filmTag(g[0], f, z + layZ(g[0].id));
+    }
+    const small = cam.k < .3;
+    labels.splice(0).forEach(([e]) => { const s = statusOf(st.doc, allocs, e, ui.t), S = STATUS[s.k], p = proj(e.x, e.y, z + (split ? layZ('live') : 78)); if (cam.k < .2) return; pill(p[0], p[1], (s.k === 'free' ? '' : S.i + ' ') + e.name, small || s.k === 'free' || s.k === 'blocked' || cam.k < .42 ? '' : s.k === 'busy' ? `ถึง ${hm(s.a.e)}` : s.k === 'soon' ? `${hm(s.a.s)} น.` : 'รอเก็บ', S.c, S.ink); });
+    if (!lay('live').on && lay('furniture').on) mine.filter((e) => e.type === 'table').forEach((e) => { const p = proj(e.x, e.y, elZ(e) + 78); if (cam.k > .2) pill(p[0], p[1], e.name, '', '#fff', '#12314a'); });
+    if (lay('staff').on) staff(f, z + (split ? layZ('staff') : 0));
+  }
+  if (ui.guides.length) { const s = sel(); if (s) { cx.strokeStyle = '#ffd166'; cx.lineWidth = 1.5; const z = elZ(s); ui.guides.forEach((g) => { cx.beginPath(); cx.moveTo(...proj(g.x ?? Math.min(s.x, g.o.x) - 80, g.y ?? Math.min(s.y, g.o.y) - 80, z)); cx.lineTo(...proj(g.x ?? Math.max(s.x, g.o.x) + 80, g.y ?? Math.max(s.y, g.o.y) + 80, z)); cx.stroke(); }); } }
+  const s = sel(); if (s && lay(s.layer).on && shown().some((f) => f.id === s.floor)) selection(s);
+  if (ui.ghost) { const g = ui.ghost, z = elZ(g); cx.globalAlpha = .75; if (TYPE[g.type].flat) { path(corners(g).map(([x, y]) => proj(x, y, z))); cx.fillStyle = '#ffd166'; cx.fill(); } else { const l = []; solids(g, z, l); l.sort((a, b) => a.d - b.d).forEach((q) => q.fn()); } cx.globalAlpha = 1; hits = hits.filter((h) => h.id !== g.id); }
+  if (moving) paint();
+}
+function staff(f, z) {
+  const seen = {};
+  duty.filter((d) => d.shift === 'eve').forEach((d) => {
+    const e = el(d.target); if (!e || e.floor !== f.id) return; const n = seen[e.id] = (seen[e.id] || 0) + 1;
+    const [x, y] = TYPE[e.type].area ? toWorld(e, e.w / 2 - 20 - 45 * (n - 1), -e.h / 2 + 30) : toWorld(e, e.w / 2 + 45, -e.h / 2 - 5), a = proj(x, y, z), b = proj(x, y, z + 105), r = clamp(26 * P.k, 9, 17);
+    path(ring({ x, y }, 22, 14).map(([p, q]) => proj(p, q, z + 1))); cx.fillStyle = '#ffd16688'; cx.fill();
+    cx.strokeStyle = '#fff'; cx.lineWidth = Math.max(2, 9 * P.k); cx.beginPath(); cx.moveTo(...a); cx.lineTo(...b); cx.stroke();
+    cx.beginPath(); cx.arc(b[0], b[1], r, 0, 7); cx.fillStyle = '#12314a'; cx.fill(); cx.strokeStyle = '#ffd166'; cx.lineWidth = 2.5; cx.stroke();
+    if (cam.k > .24) { font(13, 700); const w = cx.measureText(d.who).width + 12; cx.fillStyle = '#12314a'; cx.beginPath(); cx.roundRect(b[0] + r - 2, b[1] - 11, w, 22, 6); cx.fill(); cx.fillStyle = '#fff'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.fillText(d.who, b[0] + r + 3, b[1] + 1); }
+    cx.fillStyle = '#ffd166'; cx.beginPath(); cx.arc(b[0], b[1] - r * .22, r * .3, 0, 7); cx.fill(); cx.beginPath(); cx.arc(b[0], b[1] + r * .62, r * .5, Math.PI, 0); cx.fill();
+  });
+}
+function selection(s) {
+  const z = elZ(s) + (TYPE[s.type].flat ? 0 : (s.tall || TYPE[s.type].tall)), pad = s.type === 'table' ? 34 : 8, c = corners(s, pad).map(([x, y]) => proj(x, y, z));
+  path(c); cx.strokeStyle = '#0f3a5e'; cx.lineWidth = 5; cx.stroke(); cx.strokeStyle = '#ffd166'; cx.lineWidth = 2.5; cx.stroke();
+  if (lay(s.layer).lock) return;
+  const o = proj(s.x, s.y, z), out = (lx, ly, m) => { const p = proj(...toWorld(s, lx, ly), z), d = Math.hypot(p[0] - o[0], p[1] - o[1]) || 1, L = Math.max(d + m, 38 + m); return [o[0] + (p[0] - o[0]) / d * L, o[1] + (p[1] - o[1]) / d * L]; };
+  const add = (k, lx, ly, m) => handles.push({ k, p: out(lx, ly, m) }), a = s.w / 2 + pad, b = s.h / 2 + pad;
+  add('e', a, 0, 8); add('w', -a, 0, 8); if (!TYPE[s.type].onWall && s.type !== 'wall') { add('s', 0, b, 8); add('n', 0, -b, 8); } if (!TYPE[s.type].onWall) add('rot', a, -b, 30);
+  handles.forEach(({ k, p }) => { cx.beginPath(); cx.arc(p[0], p[1], k === 'rot' ? 14 : 9, 0, 7); cx.fillStyle = k === 'rot' ? '#c8401f' : '#fff'; cx.fill(); cx.strokeStyle = k === 'rot' ? '#fff' : '#0f3a5e'; cx.lineWidth = 2.5; cx.stroke(); if (k === 'rot') { cx.beginPath(); cx.arc(p[0], p[1], 6, .6, 5.4); cx.stroke(); } });
+}
+const paint = () => { if (!raf) raf = requestAnimationFrame(draw); };
+
+/* จัดให้พอดีจอจากกรอบของแผ่นที่เห็น */
+function fit(jump) {
+  const n = st.doc.floors.length, i = st.doc.floors.findIndex((f) => f.id === ui.floor), sv = P, g = goal; setP({ ...g, k: 1, px: 0, py: 0 });
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  st.doc.floors.forEach((f, j) => { if (ui.view !== 'floors' && j !== i) return; const z = j * (190 + g.fx * 760); for (const zz of [z, z + (ui.view === 'layers' ? (st.doc.layers.length - 1) * g.lx * 230 : ui.view === 'plan' ? 0 : 130)]) [[-50, -50], [f.w + 50, -50], [f.w + 50, f.h + 50], [-50, f.h + 50]].forEach(([x, y]) => { const p = proj(x, y, zz); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }); });
+  const L = W > 700 ? (ui.view === 'plan' ? 120 : 60) : 12, R = ui.view === 'layers' ? 130 : 62, B = ui.view === 'plan' || ui.view === 'model' ? 16 : 66, T = 16;
+  g.k = Math.min((W - L - R) / (x1 - x0), (H - T - B) / (y1 - y0)); g.px = L + (W - L - R) / 2 - (x0 + x1) / 2 * g.k; g.py = T + (H - T - B) / 2 - (y0 + y1) / 2 * g.k; P = sv; if (jump || reduce) Object.assign(cam, g); paint();
+}
+function setView(v) {
+  ui.view = v; Object.assign(goal, { plan: { yaw: 0, pitch: 90, fx: 0, lx: 0 }, model: { yaw: -32, pitch: 46, fx: 0, lx: 0 }, floors: { yaw: -38, pitch: 30, fx: ui.ex.floors, lx: 0 }, layers: { yaw: -38, pitch: 32, fx: 0, lx: ui.ex.layers } }[v]);
+  document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === v)); $('#ex').hidden = v !== 'floors' && v !== 'layers'; if (ui.ex[v] != null) { $('#exr').value = ui.ex[v] * 100; $('#exl').textContent = v === 'floors' ? 'ระยะระหว่างชั้น' : 'ระยะระหว่างเลเยอร์'; }
+  fit(); say('มุมมอง ' + { plan: 'แปลน', model: 'โมเดล', floors: 'แยกชั้น', layers: 'แยกเลเยอร์' }[v]);
+}
+function setFloor(id, keep) { ui.floor = id; if (!keep && sel() && sel().floor !== id) ui.sel = null; fit(); render(); say(floorOf(id).name); }
+function zoomAt(f, x = W / 2, y = H / 2, now) { const k = clamp(goal.k * f, .08, 3), r = k / goal.k; goal.px = x - (x - goal.px) * r; goal.py = y - (y - goal.py) * r; goal.k = k; if (now) { cam.k = goal.k; cam.px = goal.px; cam.py = goal.py; } paint(); }
+function orbit(d) { goal.yaw += d; if (ui.view === 'plan' || !d) return paint(); fit(); }
+
+/* ---------- แผงและคำสั่ง ---------- */
+function select(id, quiet) { ui.sel = id; const e = sel(); if (e) { if (e.floor !== ui.floor) { ui.floor = e.floor; if (ui.view !== 'floors') fit(); } if (ui.tab === 'layers') ui.tab = 'info'; if (!quiet) say(describe(e)); } render(); }
+function describe(e) { const s = e.type === 'table' ? ' ' + STATUS[statusOf(st.doc, allocs, e, ui.t).k].th : ''; return `${TYPE[e.type].th} ${e.name || ''}${e.seats ? ` ${e.seats} ที่` : ''}${s} ${floorOf(e.floor).name}`; }
+function change(label, fn, merge) { const id = ui.sel; if (id && lay(sel().layer).lock) return toast('เลเยอร์นี้ล็อกอยู่ ปลดล็อกในแท็บเลเยอร์'); st.run(label, (d) => { const e = d.els.find((q) => q.id === id); if (e) fn(e, d); }, merge); }
+function nudge(dx, dy) { change('ขยับ', (e) => { const f = floorOf(e.floor); e.x = clamp(e.x + dx, 0, f.w); e.y = clamp(e.y + dy, 0, f.h); }, true); const e = sel(); if (e) say(`x ${e.x} y ${e.y}`); }
+function removeSel() { const e = sel(); if (!e) return; if (lay(e.layer).lock) return toast('เลเยอร์นี้ล็อกอยู่'); if (allocs.some((a) => a.target === e.id && a.e > ui.t)) return toast(`${e.name} มีลูกค้าหรือการจอง ย้ายการจองก่อนลบ`); ui.sel = null; st.run('ลบ', (d) => { d.els = d.els.filter((q) => q.id !== e.id); }); toast(`ลบ${TYPE[e.type].th} ${e.name}แล้ว ย้อนกลับได้`); }
+function dup() { const e = sel(); if (!e) return; const n = { ...e, id: uid('c'), x: clamp(e.x + 60, 0, 1600), y: clamp(e.y + 60, 0, 1000), name: e.type === 'table' ? nextName(st.doc, 'table') : e.name }; ui.sel = n.id; st.run('ทำสำเนา', (d) => d.els.push(n)); }
+function rotate(d = 90) { const e = sel(); if (!e) return; if (TYPE[e.type].onWall) return toast('ประตูและหน้าต่างหมุนตามกำแพง'); change('หมุน', (q) => { q.rot = ((q.rot + d) % 360 + 360) % 360; }); }
+function book() {
+  const e = sel(); if (!e) return; const own = allocs.findIndex((a) => a.target === e.id && a.s <= ui.t && a.e > ui.t);
+  if (own >= 0) { allocs[own].e = ui.t; allocs[own].clean = true; toast(`คืน ${e.name} แล้ว`); return render(); }
+  const c = conflicts(st.doc, allocs, e, ui.t, ui.t + 120);
+  if (c.length) return toast(`จองไม่ได้ ติด ${c.map((a) => (el(a.target) || {}).name + ' ' + hm(a.s) + '–' + hm(a.e)).slice(0, 3).join(', ')}`);
+  const n = e.type === 'table' ? e.seats : descendants(st.doc, e).reduce((s, d) => s + (d.seats || 0), 0); allocs.push({ id: uid('a'), target: e.id, s: ui.t, e: ui.t + 120, party: n, clean: false }); toast(`จอง ${e.name} ถึง ${hm(ui.t + 120)}${TYPE[e.type].area ? ' ทุกโต๊ะข้างในถูกกันไว้' : ''}`); render();
+}
+function placeNew(p, x, y) { const L = lay(TYPE[p.type].layer), n = makeEl(st.doc, p, ui.floor, x, y); if (L.lock || !L.on) toast(`เปิดเลเยอร์ ${L.name} ให้แล้ว`); ui.sel = n.id; ui.tab = 'info'; ui.arm = null; st.run('เพิ่ม' + p.th, (d) => { d.els.push(n); const l = d.layers.find((q) => q.id === n.layer); l.on = true; l.lock = false; }); say(`เพิ่ม${p.th}แล้ว`); }
+const presets = PALETTE.flatMap((g) => g.items);
+$('#pal').innerHTML = PALETTE.map((g) => `<h2>${g.g}</h2><div class="grid">${g.items.map((p) => `<button class="pi" data-p="${presets.indexOf(p)}" aria-pressed="false">${paletteIcon(p)}${p.th}</button>`).join('')}</div>`).join('') + '<p class="hint">ลากไปวาง หรือแตะแล้วแตะตำแหน่งบนพื้น</p>';
+$('#legend').innerHTML = Object.values(STATUS).map((s) => `<span><i style="background:${s.c};color:${s.ink}">${s.i}</i>${s.th}</span>`).join('');
+
+function num(k, th, v, stp) { return `<div class="fld"><label for="n-${k}">${th}</label><div class="step"><button class="btn" data-st="${k}" data-d="${-stp}" aria-label="ลด${th}">−</button><input id="n-${k}" data-n="${k}" inputmode="numeric" value="${Math.round(v)}"><button class="btn" data-st="${k}" data-d="${stp}" aria-label="เพิ่ม${th}">+</button></div></div>`; }
+function panel() {
+  const T = [['layers', 'เลเยอร์'], ['info', 'รายละเอียด'], ['list', 'รายการ']], d = st.doc;
+  $('.tabs').innerHTML = T.map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${ui.tab === k}">${n}</button>`).join('');
+  let h = '';
+  if (ui.tab === 'layers') {
+    h = [...d.layers].reverse().map((l) => { const n = l.info ? 'ข้อมูลซ้อนบนผัง' : d.els.filter((e) => e.layer === l.id && e.floor === ui.floor).length + ' ชิ้นในชั้นนี้'; return `<div class="lay ${l.on ? '' : 'off'}"><button class="btn" data-eye="${l.id}" aria-pressed="${l.on}" aria-label="แสดง ${esc(l.name)}">${icon(l.on ? EYE : EYEX)}</button><button class="nm" data-solo="${l.id}" title="แตะเพื่อดูเลเยอร์นี้อย่างเดียว">${esc(l.name)}<small>${n}</small></button>${l.info ? '<span></span>' : `<button class="btn" data-lock="${l.id}" aria-pressed="${l.lock}" aria-label="ล็อก ${esc(l.name)}">${icon(l.lock ? LOCK : UNLOCK)}</button>`}${l.custom ? `<button class="btn red" data-dell="${l.id}" aria-label="ลบ ${esc(l.name)}">×</button>` : l.info ? '<span></span>' : `<button class="btn" data-up="${l.id}" aria-label="เลื่อน ${esc(l.name)} ขึ้น">↑</button>`}</div>`; }).join('')
+      + `<div class="row"><button class="btn" id="allon">แสดงทุกเลเยอร์</button></div><div class="sec"><h2>สร้างเลเยอร์</h2><form id="newl" class="row" style="margin:0"><input id="ln" class="btn" style="flex:1;min-width:0;justify-content:flex-start" placeholder="เช่น จัดงานแต่ง" aria-label="ชื่อเลเยอร์" maxlength="40"><button class="btn main">เพิ่ม</button></form><p class="hint">เลือกชิ้นงาน แล้วเปลี่ยนเลเยอร์ได้ในแท็บรายละเอียด</p></div>
+      <div class="sec"><h2>ชั้นที่เลือก</h2><div class="fld"><label for="fn">ชื่อชั้น</label><input id="fn" value="${esc(floorOf(ui.floor).name)}" maxlength="30"></div><div class="row"><button class="btn" id="fcopy">ทำสำเนาชั้น</button><button class="btn red" id="fdel" ${d.floors.length < 2 ? 'disabled' : ''}>ลบชั้น</button></div></div>`;
+  } else if (ui.tab === 'info') {
+    const e = sel();
+    if (!e) h = '<p>แตะโต๊ะ ห้อง กำแพง หรือทางเดินบนผังเพื่อดูและแก้ไข</p>';
+    else {
+      const s = statusOf(d, allocs, e, ui.t), S = STATUS[s.k], bk = e.type === 'table' || TYPE[e.type].area, chain = ancestors(d, e).reverse(), kids = descendants(d, e).filter((q) => q.type === 'table');
+      h = `<h2 style="font-size:20px">${TYPE[e.type].th} ${esc(e.name)}</h2>`;
+      if (bk) h += `<div class="chain">${chain.map((c) => `<b>${esc(c.name)}</b> › `).join('')}<b>${esc(e.name)}</b></div><div class="note" style="border-left:8px solid ${S.c}"><strong>${s.k === 'blocked' ? `กันไว้ เพราะจอง ${esc(s.by.name)}` : S.th}</strong>${s.a ? `<br>${s.a.party} คน ${hm(s.a.s)}–${hm(s.a.e)}` : ''}${TYPE[e.type].area ? `<br>${kids.length} โต๊ะ รวม ${kids.reduce((n, k) => n + k.seats, 0)} ที่` : ''}</div><div class="row"><button class="btn main" id="book">${s.k === 'busy' ? 'คืนตอนนี้' : `จอง 2 ชม. จาก ${hm(ui.t)}`}</button></div>`;
+      h += `<div class="fld" style="margin-top:14px"><label for="nm">ชื่อ</label><input id="nm" value="${esc(e.name)}" maxlength="40"></div>` + (e.type === 'table' ? num('seats', 'ที่นั่ง', e.seats, 1) : '') + num('w', e.type === 'wall' ? 'ยาว (ซม.)' : 'กว้าง (ซม.)', e.w, 10) + (TYPE[e.type].onWall ? '' : num('h', e.type === 'wall' ? 'หนา (ซม.)' : 'ลึก (ซม.)', e.h, e.type === 'wall' ? 5 : 10)) + num('x', 'ซ้าย–ขวา', e.x, 10) + num('y', 'บน–ล่าง', e.y, 10) + (TYPE[e.type].onWall ? '' : num('rot', 'หมุน (°)', e.rot, 15))
+        + `<div class="fld"><label for="ly">เลเยอร์</label><select id="ly">${d.layers.filter((l) => !l.info).map((l) => `<option value="${l.id}" ${l.id === e.layer ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select></div><div class="row"><button class="btn" id="dup">ทำสำเนา</button><button class="btn red" id="del">ลบ</button></div>`;
+    }
+  } else h = d.els.filter((e) => e.floor === ui.floor).sort((a, b) => (b.type === 'table') - (a.type === 'table') || a.type.localeCompare(b.type) || a.name.localeCompare(b.name, 'th')).map((e) => `<button class="it" data-it="${e.id}" aria-current="${e.id === ui.sel}"><span>${TYPE[e.type].th} ${esc(e.name)}</span><span>${e.type === 'table' ? STATUS[statusOf(d, allocs, e, ui.t).k].th : esc(lay(e.layer).name || '')}</span></button>`).join('') || '<p>ชั้นนี้ยังว่าง ลากชิ้นส่วนมาวางได้เลย</p>';
+  const a = document.activeElement, key = a && $('#body').contains(a) ? (a.id ? '#' + CSS.escape(a.id) : [...a.attributes].filter((q) => q.name.startsWith('data-')).map((q) => `[${q.name}="${CSS.escape(q.value)}"]`).join('')) : a && a.dataset && a.dataset.tab ? `[data-tab="${a.dataset.tab}"]` : '', top = $('#body').scrollTop;
+  $('#body').innerHTML = h; $('#body').scrollTop = top; if (key) { const n = $(key); if (n) n.focus({ preventScroll: true }); }
+}
+function render() {
+  const d = st.doc; if (!d.floors.some((f) => f.id === ui.floor)) ui.floor = d.floors[0].id; if (ui.sel && !sel()) ui.sel = null;
+  $('#floors').innerHTML = [...d.floors].reverse().map((f) => `<button class="fl" data-f="${f.id}" aria-pressed="${f.id === ui.floor}"><svg viewBox="0 0 62 34" aria-hidden="true"><path d="M31 3L59 17 31 31 3 17z"/></svg>${esc(f.name)}</button>`).join('') + '<button class="btn" id="addf" style="margin:4px 0 0 4px">+ เพิ่มชั้น</button>';
+  $('#undo').disabled = !st.u.length; $('#redo').disabled = !st.r.length; $('#clock').textContent = hm(ui.t); $('#tr').setAttribute('aria-valuetext', hm(ui.t)); document.querySelectorAll('.pi').forEach((b) => b.setAttribute('aria-pressed', ui.arm === presets[b.dataset.p])); panel(); paint();
+}
+st.on = render;
+$('#body').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b) return; const D = b.dataset, L = (id) => st.doc.layers.find((l) => l.id === id);
+  if (D.eye) st.run('แสดงเลเยอร์', () => { L(D.eye).on = !L(D.eye).on; });
+  else if (D.lock) st.run('ล็อกเลเยอร์', () => { L(D.lock).lock = !L(D.lock).lock; });
+  else if (D.solo) { const only = st.doc.layers.every((l) => l.on === (l.id === D.solo)); st.run('ดูเลเยอร์เดียว', (d) => d.layers.forEach((l) => { l.on = only || l.id === D.solo; })); say(only ? 'แสดงทุกเลเยอร์' : 'แสดงเฉพาะ ' + L(D.solo).name); }
+  else if (D.up) st.run('เรียงเลเยอร์', (d) => { const i = d.layers.findIndex((l) => l.id === D.up); if (d.layers[i + 1] && !d.layers[i + 1].info) [d.layers[i], d.layers[i + 1]] = [d.layers[i + 1], d.layers[i]]; });
+  else if (D.dell) st.run('ลบเลเยอร์', (d) => { d.els.forEach((e) => { if (e.layer === D.dell) e.layer = TYPE[e.type].layer; }); d.layers = d.layers.filter((l) => l.id !== D.dell); });
+  else if (D.it) select(D.it);
+  else if (D.st) setNum(D.st, (sel()[D.st] || 0) + +D.d);
+  else if (b.id === 'allon') st.run('แสดงทุกเลเยอร์', (d) => d.layers.forEach((l) => { l.on = true; }));
+  else if (b.id === 'book') book(); else if (b.id === 'dup') dup(); else if (b.id === 'del') removeSel();
+  else if (b.id === 'fcopy') { const f = floorOf(ui.floor), id = uid('f'); st.run('ทำสำเนาชั้น', (d) => { d.floors.push({ ...f, id, name: f.name + ' (สำเนา)' }); d.els.filter((e) => e.floor === f.id).forEach((e) => { const n = { ...e, id: uid('c'), floor: id }; if (n.type === 'table') n.name = nextName(d, 'table'); d.els.push(n); }); }); setFloor(id); toast('ทำสำเนาชั้นแล้ว โต๊ะได้ชื่อใหม่ให้ไม่ซ้ำ'); }
+  else if (b.id === 'fdel') { const f = floorOf(ui.floor); if (st.doc.els.some((e) => e.floor === f.id && allocs.some((a) => a.target === e.id && a.e > ui.t))) return toast('ลบไม่ได้ ชั้นนี้มีลูกค้าหรือการจอง'); st.run('ลบชั้น', (d) => { d.floors = d.floors.filter((q) => q.id !== f.id); d.els = d.els.filter((e) => e.floor !== f.id); }); fit(); toast(`ลบ ${f.name} แล้ว ย้อนกลับได้`); }
+});
+function setNum(k, v) { if (!Number.isFinite(v)) return render(); const e = sel(), m = TYPE[e.type].min; change('แก้ ' + k, (q) => { if (k === 'seats') q.seats = clamp(Math.round(v), 1, 20); else if (k === 'w' || k === 'h') { q[k] = clamp(v, m[k === 'w' ? 0 : 1], 3000); if (q.round) q.w = q.h = q[k]; } else if (k === 'rot') q.rot = ((v % 360) + 360) % 360; else q[k] = clamp(v, 0, floorOf(q.floor)[k === 'x' ? 'w' : 'h']); }, true); }
+$('#body').addEventListener('change', (ev) => { const t = ev.target; if (t.dataset.n) setNum(t.dataset.n, parseFloat(t.value)); else if (t.id === 'nm') change('ตั้งชื่อ', (e) => { e.name = t.value.trim(); }); else if (t.id === 'ly') change('ย้ายเลเยอร์', (e) => { e.layer = t.value; }); else if (t.id === 'fn' && t.value.trim()) st.run('ชื่อชั้น', (d) => { d.floors.find((f) => f.id === ui.floor).name = t.value.trim(); }); });
+$('#body').addEventListener('submit', (ev) => { ev.preventDefault(); const n = $('#ln').value.trim(); if (!n) return toast('ใส่ชื่อเลเยอร์ก่อน'); st.run('สร้างเลเยอร์', (d) => { const i = d.layers.findIndex((l) => l.info); d.layers.splice(i < 0 ? d.layers.length : i, 0, { id: uid('l'), name: n, on: true, lock: false, custom: true }); }); toast(`สร้างเลเยอร์ ${n} แล้ว`); });
+$('.tabs').addEventListener('click', (ev) => { const b = ev.target.closest('[data-tab]'); if (b) { ui.tab = b.dataset.tab; panel(); } });
+$('.tabs').addEventListener('keydown', (ev) => { const o = ['layers', 'info', 'list'], d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (d) { ui.tab = o[(o.indexOf(ui.tab) + d + 3) % 3]; panel(); $(`[data-tab=${ui.tab}]`).focus(); } });
+$('#floors').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; if (b.id === 'addf') { const id = uid('f'), n = st.doc.floors.length + 1; st.run('เพิ่มชั้น', (d) => { d.floors.push({ id, name: 'ชั้นใหม่ ' + n, w: 1600, h: 1000 }); [[800, 8, 1600, 0], [800, 992, 1600, 0], [8, 500, 1000, 90], [1592, 500, 1000, 90]].forEach(([x, y, w, rot]) => d.els.push({ id: uid('w'), floor: id, type: 'wall', layer: 'structure', x, y, w, h: 15, rot, name: '' })); }); setFloor(id); toast('เพิ่มชั้นพร้อมกำแพงรอบนอกแล้ว'); } else { const re = document.activeElement === b; if (ui.view === 'floors' && b.dataset.f === ui.floor) setView('model'); setFloor(b.dataset.f); if (re) $(`[data-f="${ui.floor}"]`).focus(); } });
+document.querySelectorAll('[data-view]').forEach((b) => b.onclick = () => setView(b.dataset.view));
+$('#exr').oninput = (e) => { const v = e.target.value / 100; ui.ex[ui.view] = v; goal[ui.view === 'floors' ? 'fx' : 'lx'] = v; fit(); };
+$('#undo').onclick = () => { const l = st.undo(); if (l) toast('ย้อนกลับ: ' + l); }; $('#redo').onclick = () => { const l = st.redo(); if (l) toast('ทำซ้ำ: ' + l); };
+$('#zi').onclick = () => zoomAt(1.3); $('#zo').onclick = () => zoomAt(1 / 1.3); $('#zf').onclick = () => fit(); $('#orb').onclick = () => orbit(45); $('#help').onclick = () => $('#dlg').showModal();
+$('#tg').onclick = () => { const o = $('#side').classList.toggle('open'); $('#tg').setAttribute('aria-expanded', o); };
+$('#tr').oninput = (e) => { ui.t = +e.target.value; render(); };
+let pt; $('#play').onclick = () => { ui.play = !ui.play; $('#play').setAttribute('aria-pressed', ui.play); $('#play').textContent = ui.play ? 'หยุด' : 'เล่นเวลา'; clearInterval(pt); if (ui.play) pt = setInterval(() => { ui.t = ui.t >= 1380 ? 1020 : ui.t + 5; $('#tr').value = ui.t; $('#clock').textContent = hm(ui.t); if (ui.tab !== 'layers' && !$('#body').contains(document.activeElement)) panel(); paint(); }, 350); };
+
+/* ---------- เมนูกดค้าง / คลิกขวา ---------- */
+let menuEl; function closeMenu(f) { if (menuEl) { menuEl.remove(); menuEl = null; if (f) cv.focus(); } }
+function openMenu(x, y) {
+  const e = sel(); if (!e) return; closeMenu(); menuEl = document.createElement('div'); menuEl.id = 'menu'; menuEl.setAttribute('role', 'menu');
+  const items = [['หมุน 90°', () => rotate()], ['ทำสำเนา', dup], ...(e.type === 'table' || TYPE[e.type].area ? [[statusOf(st.doc, allocs, e, ui.t).k === 'busy' ? 'คืนตอนนี้' : 'จอง 2 ชั่วโมง', book]] : []), ['ลบ', removeSel]];
+  items.forEach(([t, f]) => { const b = document.createElement('button'); b.textContent = t; b.setAttribute('role', 'menuitem'); b.onclick = () => { closeMenu(true); f(); }; menuEl.append(b); }); document.body.append(menuEl);
+  menuEl.style.left = clamp(x, 8, innerWidth - 215) + 'px'; menuEl.style.top = clamp(y, 8, innerHeight - items.length * 46 - 20) + 'px'; menuEl.firstChild.focus();
+  menuEl.onkeydown = (k) => { const b = [...menuEl.children], i = b.indexOf(document.activeElement); if (k.key === 'Escape' || k.key === 'Tab') { k.preventDefault(); closeMenu(true); } else if (k.key === 'ArrowDown') b[(i + 1) % b.length].focus(); else if (k.key === 'ArrowUp') b[(i - 1 + b.length) % b.length].focus(); };
+}
+addEventListener('pointerdown', (e) => { if (menuEl && !menuEl.contains(e.target)) closeMenu(); }, true);
+
+/* ---------- ตัวชี้: เมาส์ ปากกา นิ้ว ---------- */
+const inPoly = (p, x, y) => { let r = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) r = !r; return r; };
+function hit(x, y) { const usable = hits.filter((h) => inPoly(h.p, x, y) && el(h.id)); const so = usable.filter((h) => !h.flat), bigLast = (h) => (TYPE[el(h.id).type].big ? 1 : 0); if (so.length) { const order = so.map((h, i) => [h, i]).sort((a, b) => bigLast(a[0]) - bigLast(b[0]) || st.doc.floors.findIndex((f) => f.id === el(b[0].id).floor) - st.doc.floors.findIndex((f) => f.id === el(a[0].id).floor) || b[0].d - a[0].d); return order[0][0].id; } const fl = usable.sort((a, b) => area(el(a.id)) - area(el(b.id))); return fl.length ? fl[0].id : null; }
+const at = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const pts = new Map(); let g = null, two = null, hold = 0;
+cv.addEventListener('contextmenu', (e) => e.preventDefault());
+cv.addEventListener('pointerdown', (ev) => {
+  const [x, y] = at(ev); try { cv.setPointerCapture(ev.pointerId); } catch (_) {} pts.set(ev.pointerId, [x, y]); cv.focus({ preventScroll: true }); clearTimeout(hold);
+  if (pts.size === 2) { if (g && g.live) st.cancel(); g = null; ui.guides = []; const [a, b] = [...pts.values()]; two = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), a: Math.atan2(b[1] - a[1], b[0] - a[0]), m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], yaw: goal.yaw, tw: false }; return; }
+  if (pts.size > 2) return;
+  Object.assign(goal, cam); setP(cam);
+  if (ui.arm) { const [wx, wy] = unproj(x, y, baseZ(ui.floor) + layZ(TYPE[ui.arm.type].layer)); placeNew(ui.arm, wx, wy); g = null; return; }
+  const h = ev.button === 0 && handles.filter((q) => Math.hypot(q.p[0] - x, q.p[1] - y) < 24).sort((a, b) => Math.hypot(a.p[0] - x, a.p[1] - y) - Math.hypot(b.p[0] - x, b.p[1] - y))[0], id = h ? ui.sel : hit(x, y), was = ui.sel === id && !!id;
+  g = { x, y, id, h: h && h.k, btn: ev.button, was, moved: false, px: goal.px, py: goal.py, yaw: goal.yaw, pitch: goal.pitch };
+  if (h) { const e = sel(); g.e0 = { ...e }; g.z = elZ(e) + (TYPE[e.type].flat ? 0 : (e.tall || TYPE[e.type].tall)); g.p0 = unproj(x, y, g.z); g.live = true; st.begin(h.k === 'rot' ? 'หมุน' : 'ปรับขนาด'); }
+  else if (id && ev.button === 0) hold = setTimeout(() => { if (g && !g.moved) { select(id); g = null; const r = cv.getBoundingClientRect(); openMenu(r.left + x, r.top + y); } }, 520);
+});
+cv.addEventListener('pointermove', (ev) => {
+  const [x, y] = at(ev); if (!pts.has(ev.pointerId)) { cv.style.cursor = ui.arm ? 'copy' : handles.some((q) => Math.hypot(q.p[0] - x, q.p[1] - y) < 18) ? 'pointer' : hit(x, y) ? 'grab' : 'default'; if (ui.arm) { const w = unproj(x, y, baseZ(ui.floor) + layZ(TYPE[ui.arm.type].layer)); ui.ghost = makeEl(st.doc, ui.arm, ui.floor, ...w); paint(); } return; }
+  pts.set(ev.pointerId, [x, y]);
+  if (two && pts.size >= 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], an = (((Math.atan2(b[1] - a[1], b[0] - a[0]) - two.a) / RAD + 540) % 360) - 180; goal.px += m[0] - two.m[0]; goal.py += m[1] - two.m[1]; two.m = m; zoomAt(d / (two.d || 1), m[0], m[1], true); two.d = d; if (Math.abs(an) > 12) two.tw = true; if (two.tw && ui.view !== 'plan') { cam.yaw = goal.yaw = two.yaw + an; } return paint(); }
+  if (!g) return; const dx = x - g.x, dy = y - g.y; if (!g.moved && Math.hypot(dx, dy) < (ev.pointerType === 'mouse' ? 4 : 9)) return; if (!g.moved) { g.moved = true; clearTimeout(hold); }
+  if (g.h) { const e = sel(), w = unproj(x, y, g.z), free = ev.altKey; if (g.h === 'rot') { const a0 = Math.atan2(g.p0[1] - g.e0.y, g.p0[0] - g.e0.x), a1 = Math.atan2(w[1] - g.e0.y, w[0] - g.e0.x); let r = g.e0.rot + (a1 - a0) / RAD; r = free ? Math.round(r) : Math.round(r / 15) * 15; e.rot = ((r % 360) + 360) % 360; } else { const s = { e: [g.e0.w / 2, 0], w: [-g.e0.w / 2, 0], n: [0, -g.e0.h / 2], s: [0, g.e0.h / 2] }[g.h], q = toWorld(g.e0, ...s); Object.assign(e, resizeTo(g.e0, g.h, q[0] + w[0] - g.p0[0], q[1] + w[1] - g.p0[1], free)); } return paint(); }
+  if (g.btn === 2 || g.btn === 1 && ev.shiftKey) { cam.yaw = goal.yaw = g.yaw + dx * .35; cam.pitch = goal.pitch = clamp(g.pitch + dy * .25, 18, 90); return paint(); }
+  const t = g.id && el(g.id);
+  if (t && g.btn === 0 && !lay(t.layer).lock && (!TYPE[t.type].big || g.was)) {
+    if (!g.live) { g.live = true; g.e0 = { ...t }; g.z = elZ(t); g.p0 = unproj(g.x, g.y, g.z); if (ui.sel !== t.id) { ui.sel = t.id; if (ui.tab === 'layers') ui.tab = 'info'; } st.begin('ย้าย'); }
+    const e = el(g.id), w = unproj(x, y, g.z), s = snapMove(st.doc, e, g.e0.x + w[0] - g.p0[0], g.e0.y + w[1] - g.p0[1], ev.altKey); e.x = s.x; e.y = s.y; if (s.rot != null) e.rot = s.rot; ui.guides = s.g; return paint();
+  }
+  if (t && lay(t.layer).lock && !g.told && !TYPE[t.type].big) { g.told = true; toast('เลเยอร์นี้ล็อกอยู่'); }
+  goal.px = cam.px = g.px + dx; goal.py = cam.py = g.py + dy; paint();
+});
+function up(ev) {
+  clearTimeout(hold); if (!pts.delete(ev.pointerId)) return; if (two) { if (pts.size < 2) two = null; g = null; return; } if (!g) return; const q = g; g = null; ui.guides = [];
+  if (q.live) { if (ev.type === 'pointercancel') st.cancel(); else { st.end(); const e = sel(); if (e) say(describe(e)); } return; }
+  if (!q.moved && ev.type === 'pointerup') { if (q.btn === 2) { if (q.id) { select(q.id); openMenu(ev.clientX, ev.clientY); } } else select(q.id); }
+}
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('pointerleave', () => { if (ui.arm && ui.ghost) { ui.ghost = null; paint(); } });
+cv.addEventListener('dblclick', (e) => { if (ui.view === 'floors') { const id = hit(...at(e)); if (id) { setFloor(el(id).floor); setView('model'); } } });
+cv.addEventListener('wheel', (e) => { e.preventDefault(); const [x, y] = at(e); if (e.shiftKey) { goal.yaw += (e.deltaY || e.deltaX) * .12; paint(); } else zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0014)), x, y, true); }, { passive: false });
+
+/* ลากจากถาด: แตะเฉย ๆ = เตรียมวาง, ลาก = วางตรงจุดที่ปล่อย */
+let pd = null;
+$('#pal').addEventListener('pointerdown', (ev) => { const b = ev.target.closest('.pi'); if (b && ev.button === 0) pd = { p: presets[b.dataset.p], x: ev.clientX, y: ev.clientY, id: ev.pointerId, on: false }; });
+addEventListener('pointermove', (ev) => { if (!pd || ev.pointerId !== pd.id) return; if (!pd.on && Math.hypot(ev.clientX - pd.x, ev.clientY - pd.y) < 9) return; pd.on = true; const r = cv.getBoundingClientRect(), [x, y] = at(ev); pd.in = x > 0 && y > 0 && x < r.width && y < r.height; ui.ghost = pd.in ? makeEl(st.doc, pd.p, ui.floor, ...unproj(x, y, baseZ(ui.floor) + layZ(TYPE[pd.p.type].layer))) : null; paint(); });
+addEventListener('pointerup', (ev) => { if (!pd || ev.pointerId !== pd.id) return; const q = pd; pd = null; ui.ghost = null; if (q.on) { q.p && (skip = true); setTimeout(() => { skip = false; }, 0); if (q.in) { const [x, y] = at(ev); placeNew(q.p, ...unproj(x, y, baseZ(ui.floor) + layZ(TYPE[q.p.type].layer))); } else paint(); } });
+addEventListener('pointercancel', () => { pd = null; ui.ghost = null; paint(); });
+let skip = false;
+$('#pal').addEventListener('click', (ev) => { const b = ev.target.closest('.pi'); if (!b || skip) return; const p = presets[b.dataset.p]; if (ev.detail === 0) { const w = unproj(W / 2, H / 2, baseZ(ui.floor)); placeNew(p, ...w); cv.focus(); return; } ui.arm = ui.arm === p ? null : p; ui.ghost = null; render(); if (ui.arm) toast(`แตะตำแหน่งที่จะวาง${p.th}`); });
+
+/* ---------- คีย์บอร์ด ---------- */
+cv.addEventListener('keydown', (ev) => {
+  const e = sel(), k = ev.key, stp = ev.shiftKey ? 50 : ev.altKey ? 1 : 10, dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k]; let ok = true;
+  if (ev.ctrlKey || ev.metaKey) { if (k.toLowerCase() === 'd') { ev.preventDefault(); dup(); } return; }
+  if (dir) { if (e) { const q = Math.round(cam.yaw / 90) * 90 * RAD, c = Math.round(Math.cos(q)), s = Math.round(Math.sin(q)); nudge((dir[0] * c + dir[1] * s) * stp, (-dir[0] * s + dir[1] * c) * stp); } else { goal.px -= dir[0] * 70; goal.py -= dir[1] * 70; paint(); } }
+  else if (k === '.' || k === ',' || k === '>' || k === '<') { const l = st.doc.els.filter((q) => q.floor === ui.floor && lay(q.layer).on), i = l.findIndex((q) => q.id === ui.sel), d = k === '.' || k === '>' ? 1 : -1; if (l.length) select(l[i < 0 ? 0 : (i + d + l.length) % l.length].id); }
+  else if (k === 'Delete' || k === 'Backspace') removeSel(); else if (k === 'r' || k === 'R' || k === 'พ') rotate(ev.shiftKey ? 15 : 90);
+  else if (k === '+' || k === '=') zoomAt(1.25); else if (k === '-') zoomAt(.8); else if (k === '0') fit(); else if (k === 'q' || k === 'Q') orbit(-15); else if (k === 'e' || k === 'E') orbit(15);
+  else if ('1234'.includes(k)) setView(['plan', 'model', 'floors', 'layers'][k - 1]);
+  else if (k === 'PageUp' || k === 'PageDown') { const l = st.doc.floors, i = l.findIndex((f) => f.id === ui.floor) + (k === 'PageUp' ? 1 : -1); if (l[i]) setFloor(l[i].id); }
+  else if (k === 'ContextMenu' || k === 'F10' && ev.shiftKey) { if (e) { const p = proj(e.x, e.y, elZ(e)), r = cv.getBoundingClientRect(); openMenu(r.left + p[0], r.top + p[1]); } } else ok = false;
+  if (ok) ev.preventDefault();
+});
+addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && !menuEl && !$('#dlg').open) { if (g && g.live) { st.cancel(); g = null; ui.guides = []; } else if (ui.arm) { ui.arm = null; ui.ghost = null; render(); } else if ($('#side').classList.contains('open')) $('#tg').click(); else if (ui.sel) select(null); return; }
+  if (!(ev.ctrlKey || ev.metaKey) || /INPUT|SELECT/.test(ev.target.tagName) && ev.target.type !== 'range') return; const c = ev.code;
+  if (c === 'KeyZ') { ev.preventDefault(); (ev.shiftKey ? $('#redo') : $('#undo')).click(); } else if (c === 'KeyY') { ev.preventDefault(); $('#redo').click(); }
+});
+let first = true;
+new ResizeObserver(() => { const r = $('#stage').getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr; if (first) { first = false; setView('model'); Object.assign(cam, goal); render(); } else fit(true); }).observe($('#stage'));
+</script>
+</body>
+</html>

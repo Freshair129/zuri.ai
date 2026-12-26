@@ -1,10 +1,10 @@
 ---
 id: ZAI:ADR-127
 title: POS screen lock and staff PIN on the persisted Session
-version: "1.0.0"
+version: "1.1.0"
 status: accepted
 created_at: "2026-12-25"
-last_update: "2026-12-25"
+last_update: "2026-12-26"
 author: Claude Sonnet 5.6
 superseded_by: null
 approval_scope: owner-approved-mockup-and-product-answers-only-design-detail-from-design-review-no-production-migration-no-secret-provisioning
@@ -124,3 +124,18 @@ without signing out and losing the cart.
   can be handed over.
 - Resetting the PIN of the person whose PIN Session is the locked counter leaves
   that device on password sign-in.
+
+## Amendment 2026-12-26: clock-only PIN (planned, not implemented)
+
+[ADR-132](ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md) adds a second use of
+the staff PIN: recording one time punch for any actively employed person, without
+a cashier permission or a locked counter. It never creates, unlocks or changes a
+Session and grants nothing. Every decision above still governs POS unlock, and the
+code is unchanged until that work is built.
+
+## CHANGELOG
+
+| Version | Date | Status | Summary | Commit Hash | Agent |
+|---|---|---|---|---|---|
+| 1.0.0 | 2026-12-25 | accepted | Screen lock and staff PIN | unrecorded | Claude Sonnet 5.6 |
+| 1.1.0 | 2026-12-26 | accepted | Clock-only PIN amendment by ADR-132, planned | uncommitted | Claude Sonnet 5.6 |

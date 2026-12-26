@@ -107,8 +107,9 @@ describe('domain state projection', () => {
     // `commerce` on 2026-09-07 (FR-166/FR-163, DOM-COMMERCE);
     // `procurement` on 2026-09-07 (FR-164/FR-165, DOM-PROCUREMENT).
     // `booking` and `restaurant` were declared on 2026-12-26 (ADR-130; planned, no module yet).
+    // `shifts` was declared on 2026-12-26 (ADR-132; planned, no module yet).
     expect(Object.keys(state.domains).sort()).toEqual([
-      'agent', 'asset-management', 'booking', 'commerce', 'crm', 'file-management', 'identity', 'integration', 'inventory', 'knowledge', 'line-oa-studio', 'market-intelligence', 'marketing', 'platform-control', 'procurement', 'project-manager', 'restaurant',
+      'agent', 'asset-management', 'booking', 'commerce', 'crm', 'file-management', 'identity', 'integration', 'inventory', 'knowledge', 'line-oa-studio', 'market-intelligence', 'marketing', 'platform-control', 'procurement', 'project-manager', 'restaurant', 'shifts',
     ])
   })
 

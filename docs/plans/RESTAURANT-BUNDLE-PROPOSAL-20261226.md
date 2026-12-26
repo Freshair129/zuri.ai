@@ -3,7 +3,7 @@ id: ZAI:RESTAURANT-BUNDLE-PROPOSAL-20261226
 doc_type: design
 status: beta
 source_of_truth: false
-version: "0.4.0"
+version: "0.5.0"
 prior_art: none-found (npm run docs:find -- "restaurant table reservation queue")
 checked_at: "2026-12-26"
 checked_base_revision: "24a79d1a"
@@ -14,6 +14,8 @@ checked_base_revision: "24a79d1a"
 **สถานะ: วางแผนไว้ ยังไม่ได้ทำ** ไม่มีโค้ด schema หรือ migration
 
 เอกสารนี้ไม่ใช่แหล่งอ้างอิงหลัก แหล่งหลักคือ [ADR-130](../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md), charter [booking](../domains/booking/CHARTER.md) และ [restaurant](../domains/restaurant/CHARTER.md) และ requirement FR-308 ถึง FR-312
+
+**0.5.0:** owner อนุมัติแบบหน้าจอเฟส 1, ผังร้านแบบทำมุมมอง POS ก่อน และกะพนักงานตาม D1–D9 ในแชตวันที่ 2026-12-26 ดู [บันทึกการอนุมัติ](../change-requests/booking/restaurant-floor-editor-and-shifts-20261226.md), [ADR-131](../decisions/ADR-131-FLOOR-PLAN-EDITOR-ONE-PLAN-TWO-VIEWS.md) และ [ADR-132](../decisions/ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md)
 
 **0.4.0:** owner ขอให้แสดงพนักงานประจำโซน เพิ่มในเฟส 1 (ดู "พนักงานประจำโซน" ในข้อ 6)
 
