@@ -131,6 +131,7 @@ status: generated
 - [apps/server/tests/integration/fr176-customization-work-order.test.js](../../../apps/server/tests/integration/fr176-customization-work-order.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr177-kitting-work-order.test.js](../../../apps/server/tests/integration/fr177-kitting-work-order.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr178-de-kitting.test.js](../../../apps/server/tests/integration/fr178-de-kitting.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/integration/fr183-pos.test.js](../../../apps/server/tests/integration/fr183-pos.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr184-inventory-stocktake.test.js](../../../apps/server/tests/integration/fr184-inventory-stocktake.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/line-non-text-admission.test.js](../../../apps/server/tests/integration/line-non-text-admission.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/line-server-backup.test.js](../../../apps/server/tests/integration/line-server-backup.test.js) — `verifies` (`transitive`)
