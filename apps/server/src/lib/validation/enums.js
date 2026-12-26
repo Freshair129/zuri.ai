@@ -845,6 +845,15 @@ export const RESERVATION_TRANSITIONS = {
 }
 export const RESERVATION_SOURCES = ['STAFF', 'PHONE', 'LINE', 'WEB']
 export const QUEUE_TICKET_STATUSES = ['WAITING', 'CALLED', 'SEATED', 'SKIPPED', 'CANCELLED']
+// @req FR-310 — CALLED to CALLED is calling the same number again.
+export const OPEN_QUEUE_TICKET_STATUSES = ['WAITING', 'CALLED']
+export const QUEUE_TICKET_TRANSITIONS = {
+  WAITING: ['CALLED', 'SEATED', 'SKIPPED', 'CANCELLED'],
+  CALLED: ['CALLED', 'SEATED', 'SKIPPED', 'CANCELLED'],
+  SKIPPED: ['CALLED', 'CANCELLED'],
+  SEATED: [],
+  CANCELLED: [],
+}
 // CLEARING: the party left and the tables wait to be cleared (FR-311).
 export const TABLE_SESSION_STATUSES = ['OPEN', 'CLEARING', 'CLOSED']
 export const FLOOR_PLAN_VERSION_STATUSES = ['DRAFT', 'PUBLISHED', 'ARCHIVED']

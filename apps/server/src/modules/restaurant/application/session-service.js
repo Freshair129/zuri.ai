@@ -14,8 +14,9 @@ import {
 } from '@/modules/booking/application/allocation-service'
 import {
   completeSeatedReservation, listBranchResources, listHolderAllocations, listLiveClaims,
-  markQueueTicketSeated, markReservationSeated,
+  markReservationSeated,
 } from '@/modules/booking/application/floor-contract'
+import { setQueueTicketStatus } from '@/modules/booking/application/queue-service'
 import { ancestorIds, descendantIds, isPool, localDayMinute } from '@/modules/booking/domain/availability'
 import { actorOf, failure, floorScope } from './shared'
 
@@ -137,7 +138,10 @@ export async function openSession(input, { db = prisma, viewer, now = new Date()
       }
     } else {
       if (data.queueTicketId) {
-        const ticket = await markQueueTicketSeated(tx, { scope, queueTicketId: data.queueTicketId, now, actorId })
+        const found = await tx.queueTicket.findFirst({ where: { id: data.queueTicketId, businessId: scope.businessId, branchId: scope.branchId } })
+        if (!found) throw failure(404, 'Queue ticket not found')
+        // Booking owns the ticket; its service joins this transaction.
+        const ticket = await setQueueTicketStatus(found.id, { version: found.version, status: 'SEATED' }, { db: tx, viewer, now })
         party = { partySize: data.partySize ?? ticket.partySize, partyName: data.partyName ?? ticket.callingName }
       }
       await assertUnoccupied(tx, scope, wanted, id, now)

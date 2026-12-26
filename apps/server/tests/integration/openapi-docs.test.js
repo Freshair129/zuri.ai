@@ -480,13 +480,20 @@ describe('OpenAPI document', () => {
       // FR-019 adds GET /api/docs/reference (the readable HTML page): 377 + 1 = 378.
       // FR-142 adds GET /api/health/deep (bearer-gated deep health): 378 + 1 = 379.
       // FR-298 adds GET /api/tenant/export (OWNER-only Tenant data export): 380 + 1 = 381.
-      pathCount: 398,
+      // FR-308/FR-309/FR-310 add nineteen paths and twenty-five operations (preset,
+      // booking and the three queue-display routes): 390 + 19 = 409.
+      // FR-311..FR-314 add the eight restaurant floor paths: 417.
+      pathCount: 417,
       // FR-085 adds release GET on existing /api/work/{id}; no new path.
       // FR-133/FR-135 add GET to the existing /api/assets/intakes path (the
       // Register page's ready-intake list): one operation, no new path.
       // 494 + 6 (the /api/unknown-route fallback: GET POST PUT PATCH DELETE OPTIONS) = 500; +1 (GET /api/health/deep) = 501; +1 (GET /api/tenant/export) = 502.
-      operationCount: 524,
+      // +25 (FR-308/FR-309/FR-310) = 538.
+      // +11 (the restaurant floor) = 549.
+      operationCount: 549,
     })
+    expect(doc.paths['/api/display/pair'].post.security).toEqual([])
+    expect(doc.paths['/api/booking/reservations'].post.security).not.toEqual([])
     const archiveExpiry = doc.paths['/api/crm/archive-expiry'].post
     expect(archiveExpiry.security).toEqual([{ RetentionSweepOperator: [] }])
     expect(archiveExpiry['x-zuri-contract']).toBe('chat-evidence-archive-expiry/v1')

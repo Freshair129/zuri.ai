@@ -176,6 +176,7 @@ status: generated
 - [apps/server/tests/integration/structured-catalog-admission.test.js](../../../apps/server/tests/integration/structured-catalog-admission.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/agent-mission-recovery.test.js](../../../apps/server/tests/unit/agent-mission-recovery.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/asset-management-navigation.test.js](../../../apps/server/tests/unit/asset-management-navigation.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/booking/booking-navigation.test.js](../../../apps/server/tests/unit/booking/booking-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/business-capability-navigation.test.js](../../../apps/server/tests/unit/business-capability-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/business-knowledge-candidates.test.js](../../../apps/server/tests/unit/business-knowledge-candidates.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/conversation-consent-reader.test.js](../../../apps/server/tests/unit/conversation-consent-reader.test.js) — `verifies` (`test-reference`)

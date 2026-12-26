@@ -7,7 +7,7 @@ import {
   Workflow, Gauge, TrendingUp,
   PackageCheck, MessageCircle, LayoutGrid, QrCode,
   Warehouse, Truck, ClipboardList,
-  Layers, Bot, KeyRound, Bookmark, Contact, Waypoints, FileText, Calculator,
+  Layers, Bot, KeyRound, Bookmark, Contact, Waypoints, FileText, Calculator, CalendarClock,
 } from 'lucide-react'
 import { businessHasCapability } from '@/lib/business-capabilities'
 
@@ -97,6 +97,23 @@ export const DOMAINS = [
       // @req FR-161 — Operations composes Marketing intake, approvals and
       // owner projections without opening a second work system.
       { label: 'งานปฏิบัติการ', path: '/growth/operations', icon: ClipboardCheck },
+    ],
+  },
+  {
+    // @req FR-309, FR-310 — reservations, walk-in queue and queue displays
+    // (`DOM-BOOKING`, ADR-130). `booking` is the Membership/RBAC route key. The
+    // slot exists only for a Business that has at least one of the two modules on
+    // (`capability` list: any of them), so no other business sees it.
+    // @spec ADR-130
+    // @tested tests/unit/booking/booking-navigation.test.js
+    key: 'booking', label: 'จองและคิว', icon: CalendarClock, basePath: '/booking',
+    capability: ['reservations', 'walkInQueue'],
+    sub: [
+      { label: 'ภาพรวม', path: '/booking', icon: LayoutDashboard, exact: true },
+      { label: 'การจอง', path: '/booking/reservations', icon: ClipboardList },
+      { label: 'คิวหน้าร้าน', path: '/booking/queue', icon: ListChecks },
+      { label: 'โต๊ะและเวลาเปิด', path: '/booking/setup', icon: Settings },
+      { label: 'จอเรียกคิว', path: '/booking/displays', icon: QrCode },
     ],
   },
   {
@@ -377,7 +394,7 @@ export function groupForDomainKey(domainKey) {
  * default says (FR-169).
  */
 export function isDomainAllowedForBusiness(domain, business) {
-  return !domain.capability || businessHasCapability(business, domain.capability)
+  return !domain.capability || [domain.capability].flat().some((key) => businessHasCapability(business, key))
 }
 
 /**
@@ -406,9 +423,7 @@ export function domainBarSlots(business) {
     if (domain.hiddenFromDomainBar) continue
     const group = groupForDomainKey(domain.key)
     if (!group) {
-      // A standalone domain can also belong to one Business capability (FR-311).
-      if (!isDomainAllowedForBusiness(domain, business)) continue
-      slots.push({ kind: 'domain', domain })
+      if (isDomainAllowedForBusiness(domain, business)) slots.push({ kind: 'domain', domain })
       continue
     }
     if (placed.has(group.key)) continue

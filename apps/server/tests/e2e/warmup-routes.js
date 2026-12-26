@@ -103,6 +103,7 @@ const ROUTES = [
   // @req FR-161 — the CRM sales tasks page.
   '/customer/sales-tasks',
   // @req FR-164 — the Procurement dashboard and the purchase-orders console.
+  '/booking', '/booking/reservations', '/booking/queue', '/booking/setup', '/booking/displays',
   '/procurement', '/procurement/purchase-orders',
   // @req FR-173, FR-254 — the Documents admission and Knowledge Console surfaces
   // must be warmed with the rest of the Knowledge slot before an e2e test pays

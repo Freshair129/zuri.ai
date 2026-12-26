@@ -30,13 +30,18 @@ async function seedBusiness() {
 }
 
 describe('FR-308 modules that are not built', () => {
-  beforeAll(seedBusiness)
+  const shipped = MODULES.map((key) => BUSINESS_CAPABILITIES[key].built)
+  beforeAll(async () => {
+    // All three modules ship built; the refusal is proven by switching the flags off.
+    for (const key of MODULES) BUSINESS_CAPABILITIES[key].built = false
+    await seedBusiness()
+  })
+  afterAll(() => MODULES.forEach((key, i) => { BUSINESS_CAPABILITIES[key].built = shipped[i] }))
 
   it('are off by default, and neither the switch nor the preset can turn them on', async () => {
     expect(await enabled()).toEqual([])
-    // tableService ships with the floor plan (FR-311); the other two are not built yet.
-    expect(BUSINESS_CAPABILITIES.tableService).toMatchObject({ default: false, built: true })
-    for (const capability of MODULES.filter((key) => key !== 'tableService')) {
+    expect(shipped).toEqual([true, true, true])
+    for (const capability of MODULES) {
       expect(BUSINESS_CAPABILITIES[capability]).toMatchObject({ default: false, built: false })
       await expect(updateBusinessCapability(business.id, { version: business.version, capability, enabled: true }, { viewer: owner() }))
         .rejects.toMatchObject({ status: 409, message: 'MODULE_NOT_BUILT' })
@@ -48,13 +53,12 @@ describe('FR-308 modules that are not built', () => {
 })
 
 describe('FR-308 built modules', () => {
+  const shipped = MODULES.map((key) => BUSINESS_CAPABILITIES[key].built)
   beforeAll(async () => {
     for (const key of MODULES) BUSINESS_CAPABILITIES[key].built = true
     await seedBusiness()
   })
-  afterAll(() => {
-    for (const key of MODULES) BUSINESS_CAPABILITIES[key].built = key === 'tableService'
-  })
+  afterAll(() => MODULES.forEach((key, i) => { BUSINESS_CAPABILITIES[key].built = shipped[i] }))
 
   it('the restaurant preset turns the three modules on in one version bump with one audit event', async () => {
     const result = await applyBusinessPreset(business.id, { version: business.version, preset: 'restaurant' }, { viewer: owner() })

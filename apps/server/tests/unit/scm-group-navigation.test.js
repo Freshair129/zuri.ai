@@ -54,7 +54,8 @@ describe('SCM groups the supply-chain domains without becoming one', () => {
 
     // Operations remains reserved off the bar; all other ungrouped domains
     // keep their slots and Business Home stays first.
-    const ungrouped = DOMAINS.filter((domain) => !groupForDomainKey(domain.key) && domain.key !== 'operations').map((d) => d.key)
+    // 'booking' is opt-in per Business (ADR-130), so no Business means no slot.
+    const ungrouped = DOMAINS.filter((domain) => !groupForDomainKey(domain.key) && !['operations', 'booking'].includes(domain.key)).map((d) => d.key)
     expect(barKeys).toEqual(ungrouped)
     expect(slots[0].kind).toBe('domain')
     expect(slots[0].domain.key).toBe('business-home')

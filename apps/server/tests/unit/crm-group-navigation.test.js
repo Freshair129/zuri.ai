@@ -56,7 +56,8 @@ describe('CRM groups the customer-facing domains without becoming one', () => {
 
     // The reserved Operations key stays ungrouped but off the bar; the other
     // ungrouped domains (across BOTH groups) retain their own slots.
-    const ungrouped = DOMAINS.filter((domain) => !groupForDomainKey(domain.key) && domain.key !== 'operations').map((d) => d.key)
+    // 'booking' is opt-in per Business (ADR-130), so no Business means no slot.
+    const ungrouped = DOMAINS.filter((domain) => !groupForDomainKey(domain.key) && !['operations', 'booking'].includes(domain.key)).map((d) => d.key)
     expect(barKeys).toEqual(ungrouped)
   })
 

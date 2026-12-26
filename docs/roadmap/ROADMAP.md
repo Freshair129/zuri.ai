@@ -10,7 +10,7 @@ relations:
 title: "ROADMAP: zuri-ai — Live Delivery State"
 doc_id: "ROADMAP-ZURI-V2-LAB"
 status: "approved"
-version: "2.183.0b"
+version: "2.185.0b"
 updated: "2026-12-26"
 owner: "Owen"
 source_of_truth: true
@@ -19,7 +19,9 @@ live_document: true
 
 # ROADMAP: zuri-ai — Live Delivery State
 
-> Revision 2.184.0b (2026-12-26): adds TASK-FR-311..314, the restaurant floor plan, seating and staff per zone, in `review` on a branch: not merged, not deployed.
+> Revision 2.185.0b (2026-12-26): adds TASK-FR-311..314, the restaurant floor plan, seating and staff per zone, in `review` on a branch: not merged, not deployed.
+
+> Revision 2.184.0b (2026-12-26): adds TASK-FR-310 and records the FR-309 routes and screens. Implemented on a branch, in `review`: not merged, not deployed, and the booking migration is not applied.
 >
 > Revision 2.183.0b (2026-12-26): adds TASK-FR-308 and TASK-FR-309, the restaurant bundle foundation (ADR-130). Implemented on a branch, in `review`: no route or screen, not merged, not deployed, and the migration is not applied.
 >
@@ -724,7 +726,8 @@ live document ที่ GoVibe Mission Control อ่านตรง (roadmap pa
 | TASK-FR-300 | PHASE-V2-REPLACE | task | Tablet point of sale from 768px to 1279px on `/commerce/pos`: compact header, icon rail and menu drawer; product tiles beside a fixed cart panel; payment with a cash keypad and result in the panel | P1 | Claude (agent-implemented) | review (branch `feat/tablet-pos`, not merged; real tablet not verified; not deployed) | FR-300 | ../requirements/FR-300.md; ../decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md |
 | TASK-FR-301 | PHASE-V2-REPLACE | task | POS screen lock on a shared counter: idle and manual lock enforced by the server, unlock with each staff member's own PIN, pending cart kept | P1 | Claude (agent-implemented) | review (branch `feat/pos-screen-lock`, not merged; migration written, not applied; real devices not verified; not deployed) | FR-301 | ../requirements/FR-301.md; ../decisions/ADR-127-POS-SCREEN-LOCK-AND-STAFF-PIN.md |
 | TASK-FR-308 | PHASE-V2-REPLACE | task | Restaurant module switches and business-type preset: capability keys, preset in one audited transaction, open-work guard and server-side module gate. Modules stay unbuilt until their screens ship; no preset route or UI | P1 | Claude foundation lane (agent-implemented) | review (branch `feat/restaurant-foundation`, not merged, not deployed) | FR-308 | ../requirements/FR-308.md; ../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md |
-| TASK-FR-309 | PHASE-V2-REPLACE | task | Bookable resources, hierarchical and pool allocation, blocks, service hours and staff reservations: models, migration and services. No route or screen yet | P1 | Claude foundation lane (agent-implemented) | review (branch `feat/restaurant-foundation`, not merged; migration written, not applied; not deployed) | FR-309 | ../requirements/FR-309.md; ../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md |
+| TASK-FR-309 | PHASE-V2-REPLACE | task | Bookable resources, hierarchical and pool allocation, blocks, service hours and staff reservations: models, migration, services, routes and staff screens | P1 | Claude foundation lane (agent-implemented) | review (branches `feat/restaurant-foundation`, `feat/restaurant-queue`; not merged; migration written, not applied; not deployed) | FR-309 | ../requirements/FR-309.md; ../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md |
+| TASK-FR-310 | PHASE-V2-REPLACE | task | Walk-in queue (issue, call, skip, seat), paired queue displays that show numbers only, and the customer's own queue page; turns on the reservations and walk-in queue switches | P1 | Claude queue lane (agent-implemented) | review (branch `feat/restaurant-queue`, not merged, not deployed; migration not applied) | FR-310 | ../requirements/FR-310.md; ../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md |
 | TASK-FR-311 | PHASE-V2-REPLACE | task | Floor plan and seating: POS / tablet floor screen, table sessions over the booking holder contracts | P1 | Claude floor lane (agent-implemented) | review (branch `feat/restaurant-floor`, not merged, not deployed; booking migration not applied) | FR-311 | ../requirements/FR-311.md; ../decisions/ADR-131-FLOOR-PLAN-EDITOR-ONE-PLAN-TWO-VIEWS.md |
 | TASK-FR-312 | PHASE-V2-REPLACE | task | Staff on duty per zone, room or table, per shift | P1 | Claude floor lane (agent-implemented) | review (branch `feat/restaurant-floor`, not merged, not deployed; booking migration not applied) | FR-312 | ../requirements/FR-312.md; ../decisions/ADR-131-FLOOR-PLAN-EDITOR-ONE-PLAN-TWO-VIEWS.md |
 | TASK-FR-313 | PHASE-V2-REPLACE | task | Floor plan editor, POS view only: walls, doors, furniture, tables, undo and keyboard. No multi-select; the showcase view is not built | P1 | Claude floor lane (agent-implemented) | review (branch `feat/restaurant-floor`, not merged, not deployed; booking migration not applied) | FR-313 | ../requirements/FR-313.md; ../decisions/ADR-131-FLOOR-PLAN-EDITOR-ONE-PLAN-TWO-VIEWS.md |

@@ -21,8 +21,8 @@ export const BUSINESS_CAPABILITIES = {
   // @req FR-308 — the restaurant bundle modules (ADR-130): off by default, and
   // `built: false` until the lane that ships a module's screens and routes flips
   // its own line. A module that is not built cannot be turned on.
-  reservations: { default: false, built: false },
-  walkInQueue: { default: false, built: false },
+  reservations: { default: false, built: true },
+  walkInQueue: { default: false, built: true },
   // @req FR-311 — the floor plan, seating and staff per zone ship this module.
   tableService: { default: false, built: true },
 }

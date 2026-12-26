@@ -245,6 +245,17 @@ export const CURRENT_API_ROUTE_INVENTORY = [
   ['/api/business/roadmaps', ['POST']], ['/api/business/roadmaps/{id}', ['PATCH']], ['/api/business/strategy', ['GET']],
   // @req FR-169 — the only writer of Business.capabilitiesJson; PATCH only.
   ['/api/businesses/{id}/capabilities', ['PATCH']],
+  // @req FR-308, FR-309, FR-310 — restaurant preset, booking, walk-in queue and
+  // queue displays (ADR-130). The three /api/display routes take no session.
+  ['/api/businesses/{id}/preset', ['POST']],
+  ['/api/booking/availability', ['GET']], ['/api/booking/blocks', ['GET']], ['/api/booking/blocks/{id}/end', ['POST']],
+  ['/api/booking/branches', ['GET']], ['/api/booking/displays', ['GET', 'POST']], ['/api/booking/displays/{id}/revoke', ['POST']],
+  ['/api/booking/queue-tickets', ['GET', 'POST']], ['/api/booking/queue-tickets/{id}', ['PATCH']],
+  ['/api/booking/reservations', ['GET', 'POST']], ['/api/booking/reservations/{id}', ['GET', 'PATCH']],
+  ['/api/booking/reservations/{id}/status', ['POST']],
+  ['/api/booking/resources', ['GET', 'POST']], ['/api/booking/resources/{id}', ['PATCH']], ['/api/booking/resources/{id}/blocks', ['POST']],
+  ['/api/booking/service-hours', ['GET', 'PUT']],
+  ['/api/display/pair', ['POST']], ['/api/display/queue', ['GET']], ['/api/display/ticket', ['GET']],
   // @req FR-285 — scoped initial template administration; the three other
   // mutation verbs are documented refusal handlers, never config upgrades.
   ['/api/businesses/{id}/agent-template', ['GET', 'POST', 'PATCH', 'PUT', 'DELETE']],
@@ -505,6 +516,9 @@ const zConversationRuntimeHealth = contractVersion => z.object({
 }).strict()
 
 const zBinaryResponse = z.string().openapi({ format: 'binary' })
+
+// @req FR-310 — the routes a queue display or a ticket link calls without a session.
+const DISPLAY_PATHS = new Set(['/api/display/pair', '/api/display/queue', '/api/display/ticket'])
 
 function pathParameters(path) {
   return [...path.matchAll(/\{([^}]+)\}/g)].map((match) => ({ name: match[1], in: 'path', required: true, schema: z.string() }))
@@ -895,7 +909,10 @@ function registerInventoryOperations(registry) {
           }
           : accessInviteMutation ? accessInviteResponses(path)
           : conversationRuntime ? conversationRuntimeResponses(methodName, runtimeContractVersion) : genericResponses(path, methodName),
-        ...(archiveExpiry
+        ...(DISPLAY_PATHS.has(path)
+          // FR-310: a one-time pairing code, or an opaque display or ticket bearer; never a session.
+          ? { security: [] }
+          : archiveExpiry
           ? { security: [{ RetentionSweepOperator: [] }], 'x-zuri-contract': 'chat-evidence-archive-expiry/v1' }
           : retentionSweep
           ? { security: [{ RetentionSweepOperator: [] }], 'x-zuri-contract': 'retention-sweep/v1' }

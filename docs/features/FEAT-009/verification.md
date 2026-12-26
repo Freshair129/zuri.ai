@@ -50,6 +50,7 @@ status: generated
 - [apps/server/tests/integration/crm-customer-consent.test.js](../../../apps/server/tests/integration/crm-customer-consent.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/crm-staff-reply.test.js](../../../apps/server/tests/integration/crm-staff-reply.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/asset-management-navigation.test.js](../../../apps/server/tests/unit/asset-management-navigation.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/booking/booking-navigation.test.js](../../../apps/server/tests/unit/booking/booking-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/business-capability-navigation.test.js](../../../apps/server/tests/unit/business-capability-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/command-palette-index.test.js](../../../apps/server/tests/unit/command-palette-index.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/conversation-analysis-inbox-route.test.js](../../../apps/server/tests/unit/conversation-analysis-inbox-route.test.js) — `verifies` (`transitive`)

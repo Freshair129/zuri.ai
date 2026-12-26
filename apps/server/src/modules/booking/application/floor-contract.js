@@ -1,18 +1,16 @@
 // @req FR-311, FR-314 — the booking side of the floor plan and of seating: which
 //   resources are in use, registering the resources a published plan names, and
-//   marking a reservation or queue ticket seated. Booking stays the only writer
+//   marking a reservation seated. Booking stays the only writer
 //   of its records; restaurant composes these with its own writes.
 // @spec ADR-130, ADR-131 (publish needs a "current or future allocations" read)
 // @tested tests/integration/fr311-floor-and-seating.test.js
 //
 // No viewer check here: callers pass a scope they have already authorized with
 // assertModuleAccess, and writers take the caller's transaction.
-import { NEW_RESERVATION_STATUSES, QUEUE_TICKET_STATUSES } from '@/lib/validation/enums'
+import { NEW_RESERVATION_STATUSES, OPEN_QUEUE_TICKET_STATUSES } from '@/lib/validation/enums'
 import { recordAudit } from '@/modules/project-manager/application/audit'
 import { activeAllocations, bookingError, liveBlocks, scopeData } from './allocation-service'
 
-// The first two statuses of a ticket are the ones still waiting for a table.
-const UNSEATED = QUEUE_TICKET_STATUSES.slice(0, 2)
 const branchWhere = (scope) => ({ businessId: scope.businessId, branchId: scope.branchId })
 
 export const listBranchResources = (db, scope) =>
@@ -38,7 +36,7 @@ export async function listSeatable(db, scope, { from, to, serviceDay }) {
     select: { id: true, code: true, contactName: true, partySize: true, startAt: true, endAt: true, status: true },
   })
   const queue = await db.queueTicket.findMany({
-    where: { ...branchWhere(scope), serviceDay, status: { in: UNSEATED } },
+    where: { ...branchWhere(scope), serviceDay, status: { in: OPEN_QUEUE_TICKET_STATUSES } },
     orderBy: { number: 'asc' },
     select: { id: true, number: true, callingName: true, partySize: true, status: true },
   })
@@ -90,17 +88,4 @@ export async function completeSeatedReservation(tx, { scope, reservationId, acto
     data: { status: 'COMPLETED', version: { increment: 1 } },
   })
   if (written.count) await auditStatus(tx, scope, 'RESERVATION', reservationId, 'SEATED', 'COMPLETED', actorId)
-}
-
-/** WAITING or CALLED → SEATED. */
-export async function markQueueTicketSeated(tx, { scope, queueTicketId, now, actorId }) {
-  const current = await tx.queueTicket.findFirst({ where: { id: queueTicketId, ...branchWhere(scope) } })
-  if (!current) throw bookingError(404, 'Queue ticket not found')
-  const written = await tx.queueTicket.updateMany({
-    where: { id: current.id, status: { in: UNSEATED } },
-    data: { status: 'SEATED', seatedAt: now, version: { increment: 1 } },
-  })
-  if (written.count !== 1) throw bookingError(409, 'QUEUE_TICKET_NOT_WAITING')
-  await auditStatus(tx, scope, 'QUEUE_TICKET', current.id, current.status, 'SEATED', actorId)
-  return current
 }

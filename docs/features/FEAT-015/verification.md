@@ -88,6 +88,7 @@ status: generated
 - [apps/server/tests/unit/asset-register-service.test.js](../../../apps/server/tests/unit/asset-register-service.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/asset-request-scope-capability.test.js](../../../apps/server/tests/unit/asset-request-scope-capability.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/asset-scanner-ui.test.js](../../../apps/server/tests/unit/asset-scanner-ui.test.js) — `verifies` (`test-reference`)
+- [apps/server/tests/unit/booking/booking-navigation.test.js](../../../apps/server/tests/unit/booking/booking-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/business-capability-navigation.test.js](../../../apps/server/tests/unit/business-capability-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/context-composer.test.js](../../../apps/server/tests/unit/context-composer.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/conversation-analysis-contract.test.js](../../../apps/server/tests/unit/conversation-analysis-contract.test.js) — `verifies` (`transitive`)

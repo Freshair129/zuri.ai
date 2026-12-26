@@ -1,9 +1,8 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 import { randomUUID } from 'node:crypto'
 import prisma from '@/lib/db'
 import { createBranch, createBusiness, createPortfolio, createTenant } from '../factories/scope'
 import { makeViewer, ownsElsewhere } from '../factories/viewer'
-import { BUSINESS_CAPABILITIES } from '@/lib/business-capabilities'
 import { updateBusinessCapability } from '@/modules/business/application/business-capability-service'
 import { createReservation } from '@/modules/booking/application/reservation-service'
 import {
@@ -20,11 +19,10 @@ import { getFloorView } from '@/modules/restaurant/application/floor-view-servic
 
 const NOW = new Date('2026-12-28T11:00:00Z') // 18:00 Asia/Bangkok
 const later = (minutes) => new Date(+NOW + minutes * 60000)
-const MODULES = ['tableService', 'reservations']
+const MODULES = ['tableService', 'reservations', 'walkInQueue']
 let tenant, business, owner, portfolio
 
 beforeAll(async () => {
-  for (const key of MODULES) BUSINESS_CAPABILITIES[key].built = true
   const suffix = randomUUID().slice(0, 8).toUpperCase()
   portfolio = await createPortfolio({ name: `FR311 ${suffix}`, code: `PF-F311-${suffix}` })
   tenant = await createTenant({ portfolioId: portfolio.id, name: `FR311 T ${suffix}`, code: `TNT-F311-${suffix}` })
@@ -35,7 +33,6 @@ beforeAll(async () => {
     await updateBusinessCapability(business.id, { version: current.version, capability, enabled: true }, { viewer: owner })
   }
 })
-afterAll(() => { BUSINESS_CAPABILITIES.reservations.built = false })
 
 const el = (key, type, x, y, w, h, extra = {}) => ({
   key, floorKey: 'f1', layerKey: type === 'ZONE' || type === 'ROOM' ? 'zones' : 'furniture',

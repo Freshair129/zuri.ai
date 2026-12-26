@@ -217,3 +217,13 @@ export async function listServiceHours({ businessId, branchId }, { db = prisma, 
   const scope = await loadBranch(db, business, branchId)
   return db.serviceHours.findMany({ where: scope })
 }
+
+/** Blocks still in force or yet to start, for the setup screen. */
+export async function listResourceBlocks({ businessId, branchId }, { db = prisma, viewer, now = new Date() } = {}) {
+  const business = await access(db, viewer, businessId, BOOKING_READ_PERMISSION)
+  const scope = await loadBranch(db, business, branchId)
+  return db.resourceBlock.findMany({
+    where: { ...scope, OR: [{ endAt: null }, { endAt: { gt: now } }] },
+    orderBy: { startAt: 'asc' },
+  })
+}

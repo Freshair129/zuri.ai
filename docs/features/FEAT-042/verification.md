@@ -30,7 +30,6 @@ status: generated
 
 ### Test paths — graph bindings
 
-- [apps/server/tests/e2e/fr311-restaurant-floor.spec.js](../../../apps/server/tests/e2e/fr311-restaurant-floor.spec.js) — `verifies` (`transitive`)
 - [apps/server/tests/e2e/smoke.spec.js](../../../apps/server/tests/e2e/smoke.spec.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/adaptive-shell.test.js](../../../apps/server/tests/integration/adaptive-shell.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/backup.test.js](../../../apps/server/tests/integration/backup.test.js) — `verifies` (`transitive`)
@@ -70,7 +69,6 @@ status: generated
 
 ### Test paths — graph bindings
 
-- [apps/server/tests/e2e/fr311-restaurant-floor.spec.js](../../../apps/server/tests/e2e/fr311-restaurant-floor.spec.js) — `verifies` (`transitive`)
 - [apps/server/tests/e2e/smoke.spec.js](../../../apps/server/tests/e2e/smoke.spec.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/adaptive-shell.test.js](../../../apps/server/tests/integration/adaptive-shell.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/backup.test.js](../../../apps/server/tests/integration/backup.test.js) — `verifies` (`transitive`)
@@ -113,7 +111,6 @@ status: generated
 
 ### Test paths — graph bindings
 
-- [apps/server/tests/e2e/fr311-restaurant-floor.spec.js](../../../apps/server/tests/e2e/fr311-restaurant-floor.spec.js) — `verifies` (`transitive`)
 - [apps/server/tests/e2e/smoke.spec.js](../../../apps/server/tests/e2e/smoke.spec.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/adaptive-shell.test.js](../../../apps/server/tests/integration/adaptive-shell.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/backup.test.js](../../../apps/server/tests/integration/backup.test.js) — `verifies` (`transitive`)
