@@ -64,6 +64,7 @@ Generated navigation for current source documents in the operations grouping. A 
 - [MSP retention scheduler implementation plan](../plans/MSP-RETENTION-SCHEDULER-20261024.md)
 - [Office design receiver implementation plan](../plans/OFFICE-DESIGN-RECEIVER-20261031.md)
 - [PM Approval Gateway Verification Implementation Plan](../plans/PM-APPROVAL-VERIFICATION-20261023.md)
+- [Project Manager domain — review and implementation plan (2026-12-25)](../plans/PM-DOMAIN-REVIEW-AND-PLAN-20261225.md)
 - [Existing PM Delivery Qualification Implementation Plan](../plans/PM-EXISTING-DELIVERY-QUALIFICATION-20261023.md)
 - [Project Manager Pipeline Builder Implementation Plan](../plans/PM-PIPELINE-BUILDER-20261023.md)
 - [Project Manager Pipeline Builder production migration plan](../plans/PM-PIPELINE-PRODUCTION-MIGRATION-20261025.md)

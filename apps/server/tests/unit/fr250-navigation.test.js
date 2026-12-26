@@ -124,8 +124,10 @@ describe('FR-250 Projects & Work navigation registry', () => {
     expect(resources.plannedProjectTabs.every((tab) => !Object.prototype.hasOwnProperty.call(tab, 'suffix'))).toBe(true)
     expect(deliveryDesign.projectTabs).toEqual([
       { id: 'dd.domains', label: 'โดเมนการดำเนินงาน', suffix: '/domain-view', readOnly: true },
-      { id: 'dd.features', label: 'ฟีเจอร์', suffix: '/feature-view', readOnly: true },
+      { id: 'dd.features', label: 'ฟีเจอร์', suffix: '/feature-view' },
     ])
+    expect(deliveryDesign.projectTabs.find((tab) => tab.id === 'dd.features')).not.toHaveProperty('readOnly')
+    expect(deliveryDesign.projectTabs.find((tab) => tab.id === 'dd.domains').readOnly).toBe(true)
     expect(deliveryDesign.plannedProjectTabs.map((tab) => tab.label)).toEqual([
       'ข้อกำหนด',
       'สถาปัตยกรรม',
@@ -179,6 +181,18 @@ describe('FR-250 Projects & Work navigation registry', () => {
     expect(moduleForProjectPath(`/projects/${PROJECT_ID}/unknown`, PROJECT_ID)).toBeNull()
     expect(moduleForProjectPath(`/projects/${PROJECT_ID}/execution`, PROJECT_ID)).toBeNull()
     expect(moduleForProjectPath(`/projects/${PROJECT_ID}x/structure`, PROJECT_ID)).toBeNull()
+  })
+
+  it('keeps Project module matching stable when the module registry is reordered', () => {
+    const original = [...PM_MODULES]
+    try {
+      PM_MODULES.reverse()
+      expect(moduleForProjectPath(`/projects/${PROJECT_ID}/domain-view`, PROJECT_ID)?.id).toBe('module.delivery-design')
+      expect(moduleForProjectPath(`/projects/${PROJECT_ID}/files`, PROJECT_ID)?.id).toBe('module.resource-coordination')
+      expect(moduleForProjectPath(`/projects/${PROJECT_ID}/reviews`, PROJECT_ID)?.id).toBe('module.delivery-governance')
+    } finally {
+      PM_MODULES.splice(0, PM_MODULES.length, ...original)
+    }
   })
 
   it('uses complete path segments and keeps authorized Project lookup on scope.projects', () => {

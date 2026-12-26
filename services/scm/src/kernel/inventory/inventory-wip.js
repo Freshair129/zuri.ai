@@ -146,12 +146,15 @@ export function reconcileCustomizationRun({ issuedQty = 0, completedQty = 0, scr
  * Whether a completion may be posted, and whether it leaves the order short of
  * what it promised. `BLOCKED_SHORTAGE` is a state rather than a warning: the
  * order has stock issued, is not finished, and the shop floor needs to see it.
+ * It takes no second completion: the first one already posted its consumption
+ * and returned the buffer. The shortfall is a new order.
  */
 export function customizationCompletionRule(order, { completedQty, scrapQty = 0 }) {
   if (!order) return { ok: false, code: 'CUSTOMIZATION_WORK_ORDER_NOT_FOUND' }
   if (order.status === 'COMPLETED') return { ok: false, code: 'CUSTOMIZATION_WORK_ORDER_COMPLETED' }
   if (order.status === 'CANCELLED') return { ok: false, code: 'CUSTOMIZATION_WORK_ORDER_CANCELLED' }
   if (order.status === 'DRAFT') return { ok: false, code: 'CUSTOMIZATION_WORK_ORDER_NOT_RELEASED' }
+  if (order.status === 'BLOCKED_SHORTAGE') return { ok: false, code: 'CUSTOMIZATION_WORK_ORDER_BLOCKED' }
   const run = reconcileCustomizationRun({ issuedQty: order.issuedQty, completedQty, scrapQty })
   if (run.overIssued) return { ok: false, code: 'CUSTOMIZATION_WORK_ORDER_OVER_ISSUED' }
   const shortfall = Math.max(0, (order.plannedQty ?? 0) - run.completedQty)
