@@ -61,6 +61,7 @@ Feature record: [ZAI:FEAT-025 canonical record](feature.md).
 
 > 🟠 implemented locally 2026-09-10 (ADR-074 D5) — `scrapAllowanceFactor` on `ProductRecipe`, `application/kitting-work-order-service.js`; `tests/integration/fr177-kitting-work-order.test.js`
 **Existing source/design/context links** (graph navigation; the relation is not new evidence):
+- [ADR-130 — Restaurant bundle: one core, per-Business modules, hierarchical bookable resources](../../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md) — `relates` · `metadata` · `current`
 - [Zuri V2 — Project Manager Module: PRD & SDD](../../PRD-SDD-v1.0.md) — `specifies` · `compatibility-export` · `current`
 
 ### [ZAI:FR-178 canonical record](requirements/FR-178.md)

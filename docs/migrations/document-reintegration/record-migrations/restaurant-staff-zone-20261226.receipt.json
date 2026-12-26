@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "migrationId": "restaurant-staff-zone-20261226",
+  "status": "APPLIED",
+  "manifestSha256": "bc2acba8aff1af629161b5df07f918299b3cdf640e37eea4eccd8da96aaf4516",
+  "base": {
+    "commit": "ad845a359087be4f0f310715fc2ed02da18ed6ab",
+    "indexSha256": "b8571fdcd70ab3b7b8abc255f498225d3f0617f4814992711c9cfdd7d99564cc",
+    "ledgerSha256": "bf0fc62893e2fa03f9aa4c530fdb4ca15f7356aaf7fa47e6da65ef80284f94ca"
+  },
+  "ids": [
+    "FR-312"
+  ],
+  "before": {
+    "docs/migrations/document-reintegration/record-migrations/restaurant-staff-zone-20261226.approval.md": null,
+    "docs/requirements/FR-312.md": null,
+    "registry/document-registry/index.json": "b8571fdcd70ab3b7b8abc255f498225d3f0617f4814992711c9cfdd7d99564cc",
+    "docs/PRD-SDD-v1.0.md": "0e9a4a7b92685629f2b7a5b3e7eb68e7775963e81a1e84a63248ae1986375f8f",
+    "docs/FEATURES.md": "c3afb33ff782c2b314f1a1f60350d3684940a85abd1a98b986a0461be67090da",
+    "docs/.id-ledger.json": "bf0fc62893e2fa03f9aa4c530fdb4ca15f7356aaf7fa47e6da65ef80284f94ca"
+  },
+  "outputs": {
+    "docs/migrations/document-reintegration/record-migrations/restaurant-staff-zone-20261226.approval.md": "9334f09387f4b8733e3541c0c05236f7a59b6cd4216994c5e4190909beac27c2",
+    "docs/requirements/FR-312.md": "743de8763263401c2cae6bc63712241c319fbe4d0224418cc594101ad446d337",
+    "registry/document-registry/index.json": "c30f83982d6d0894fe4ca1f398f9f38d40e89af2e4476b1694bab40dc7cb81e7",
+    "docs/PRD-SDD-v1.0.md": "43255ff2834c3c6ddcc0e81c251e90e2e5fb6e09493f37ef28e4b1a09009e64a",
+    "docs/FEATURES.md": "c3afb33ff782c2b314f1a1f60350d3684940a85abd1a98b986a0461be67090da",
+    "docs/.id-ledger.json": "4e6333d39a1331ed970b45cabc91cd27f40a564f567d294cde8063a5afde6219"
+  }
+}

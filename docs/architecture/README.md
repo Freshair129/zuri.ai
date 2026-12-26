@@ -198,3 +198,4 @@ Generated navigation for current source documents in the architecture grouping. 
 - [ADR-126 — POS cash is verified at checkout](../decisions/ADR-126-POS-CASH-VERIFIED-AT-CHECKOUT.md)
 - [ADR-127 — POS screen lock and staff PIN](../decisions/ADR-127-POS-SCREEN-LOCK-AND-STAFF-PIN.md)
 - [ADR-129 — The Warehouse slot opens as a place-first view](../decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md)
+- [ADR-130 — Restaurant bundle: one core, per-Business modules, hierarchical bookable resources](../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md)
