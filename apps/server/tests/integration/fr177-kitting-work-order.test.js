@@ -207,4 +207,17 @@ describe('FR-177 Kitting work orders', () => {
     expect(cancelled.returned.find((r) => r.componentProductId === box.id)).toMatchObject({ quantity: 11 })
     expect(await atLine()).toBe(stagedBefore - 11)
   })
+
+  it('AC-177.8 — completing a short run again does not return its buffer a second time (FR-174)', async () => {
+    const bench = await createLocation({ businessId: b(), code: 'KWO-BENCH', name: 'โต๊ะประกอบ', type: 'TH_WIP_ASSEMBLY' }, { viewer: owner })
+    // Earlier runs and the open quote have used most of the seeded stock.
+    for (const component of [tumbler, powerbank, box, foam]) await recordMovement({ businessId: b(), productId: component.id, kind: 'RECEIPT', quantity: 500, targetLocationId: rawLoc.id }, { viewer: owner })
+    const order = await openKittingWorkOrder({ businessId: b(), recipeId: recipe.id, plannedQty: 20, sourceLocationId: rawLoc.id, wipLocationId: bench.id, targetLocationId: fgLoc.id }, { viewer: owner })
+    const released = await releaseKittingWorkOrder(order.id, { businessId: b(), version: order.version }, { viewer: owner })
+    const short = await completeKittingWorkOrder(released.id, { businessId: b(), version: released.version, assembledQty: 10 }, { viewer: owner })
+    expect(short.returned.find((r) => r.componentProductId === box.id)).toMatchObject({ quantity: 11 })
+
+    const redone = await completeKittingWorkOrder(released.id, { businessId: b(), version: short.order.version, assembledQty: 5 }, { viewer: owner })
+    expect(redone.returned).toEqual([])
+  })
 })

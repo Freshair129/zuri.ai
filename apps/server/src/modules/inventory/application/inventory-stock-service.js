@@ -14,6 +14,7 @@ import {
 } from '../domain/inventory'
 import { dedicationRule, shelfLifeIssueRule } from '../domain/inventory-wip'
 import { toBaseQuantity } from '../domain/inventory-governance'
+import { onHandAtLocation } from '../domain/warehouse-location'
 import { loadBusiness } from './inventory-authority'
 import { INT32_MAX } from '../domain/inventory-stocktake'
 
@@ -56,6 +57,11 @@ import { INT32_MAX } from '../domain/inventory-stocktake'
 // @req FR-201, FR-205 — the summary counts services apart from uncounted goods
 //   and reports the phased-out SKUs; a phased-out SKU refuses a receipt
 //   through `movementRule`.
+// @req FR-174 — a transfer's issue (`requireSourceStock`) takes only what its
+//   source location holds: the quantity, each named serial and each lot picked
+//   are bounded by that location's signed ledger sum, read under the same fence.
+//   Unlocated and elsewhere-held units do not count; a lot also stays bounded by
+//   its Business-wide on-hand, which an unlocated issue may have drawn down.
 // @spec BR-002 (lot numbers and serials are attributes, never keys); SEC-001; FR-072;
 //   ADR-074 D1, D2, D3, D4, D7; BR-026, BR-027, BR-028, BR-030
 // @tested tests/integration/fr155-inventory-stock.test.js,
@@ -114,6 +120,17 @@ async function onHandByLot(tx, productId) {
   for (const g of groups) map.set(g.lotId ?? null, g._sum.quantity ?? 0)
   return map
 }
+
+/** The ledger rows of one product that touch one location; `onHandAtLocation` reads them. */
+async function movementsAt(tx, productId, locationId) {
+  return tx.stockMovement.findMany({
+    where: { productId, OR: [{ sourceLocationId: locationId }, { targetLocationId: locationId }] },
+    select: { quantity: true, lotId: true, serialUnitId: true, sourceLocationId: true, targetLocationId: true },
+  })
+}
+
+const locationShortage = (locationId, onHand, requested) =>
+  Object.assign(failure(409, 'INVENTORY_LOCATION_INSUFFICIENT_STOCK'), { details: { locationId, onHand, requested } })
 
 // ── Lot ─────────────────────────────────────────────────────────────────────
 
@@ -219,7 +236,7 @@ async function resolveLot(tx, business, product, data, { viewer } = {}) {
  * serial product or a FEFO issue) inside the caller's transaction. `data` is
  * an already-parsed `zRecordMovement` value.
  */
-export async function appendMovement(tx, input, { viewer } = {}) {
+export async function appendMovement(tx, input, { viewer, requireSourceStock = false } = {}) {
   // Authorization is a read and must precede the fence. After it succeeds,
   // acquiring the fence is the first write-side statement in this writer;
   // reading Product or on-hand before it would let a stocktake observe a
@@ -248,6 +265,11 @@ export async function appendMovement(tx, input, { viewer } = {}) {
   const delta = movementDelta(data.kind, data.quantity)
   const before = await onHandOf(tx, product.id)
   if (before + delta < 0) throw failure(409, 'INVENTORY_INSUFFICIENT_STOCK')
+
+  const sourceRows = requireSourceStock ? await movementsAt(tx, product.id, data.sourceLocationId) : null
+  const heldAtSource = sourceRows ? onHandAtLocation(sourceRows, data.sourceLocationId) : null
+  const sourceShortage = () => locationShortage(data.sourceLocationId, heldAtSource, Math.abs(delta))
+  if (sourceRows && heldAtSource < Math.abs(delta)) throw sourceShortage()
 
   const lot = await resolveLot(tx, business, product, data, { viewer })
   const occurredAt = data.occurredAt ?? new Date()
@@ -296,6 +318,7 @@ export async function appendMovement(tx, input, { viewer } = {}) {
           : await tx.serialUnit.create({ data: { serialNo, tenantId: business.tenantId, businessId: business.id, productId: product.id, lotId: lot?.id ?? null, status: nextStatus }, select: SERIAL_SELECT })
       } else {
         if (!unit || unit.status !== 'IN_STOCK') throw failure(409, 'INVENTORY_SERIAL_NOT_IN_STOCK')
+        if (sourceRows && onHandAtLocation(sourceRows.filter((r) => r.serialUnitId === unit.id), data.sourceLocationId) < 1) throw sourceShortage()
         unit = await tx.serialUnit.update({ where: { id: unit.id }, data: { status: nextStatus, version: { increment: 1 } }, select: SERIAL_SELECT })
       }
       const row = await tx.stockMovement.create({ data: { ...base, lotId: unit.lotId ?? base.lotId, serialUnitId: unit.id, quantity: movementDelta(data.kind, 1) }, select: MOVEMENT_SELECT })
@@ -304,9 +327,16 @@ export async function appendMovement(tx, input, { viewer } = {}) {
     }
   } else if (product.trackingMode === 'LOT' && data.kind === 'ISSUE') {
     const byLot = await onHandByLot(tx, product.id)
+    // What this issue may take from a lot: its on-hand, and for a transfer no
+    // more than the source location holds of it.
+    const available = (lotId) => {
+      const total = byLot.get(lotId) ?? 0
+      return sourceRows ? Math.min(total, onHandAtLocation(sourceRows.filter((r) => r.lotId === lotId), data.sourceLocationId)) : total
+    }
     if (lot) {
       // An issue that names its lot may not take more than that lot holds.
       if ((byLot.get(lot.id) ?? 0) < Math.abs(delta)) throw failure(409, 'INVENTORY_LOT_INSUFFICIENT_STOCK')
+      if (available(lot.id) < Math.abs(delta)) throw sourceShortage()
       const row = await tx.stockMovement.create({ data: { ...base, quantity: delta }, select: MOVEMENT_SELECT })
       rows.push(row)
       allocations.push({ lotId: lot.id, qty: Math.abs(delta) })
@@ -317,18 +347,18 @@ export async function appendMovement(tx, input, { viewer } = {}) {
       //   still orders by expiry among the rest; this only removes the ones no
       //   pick may take (BR-030).
       const issuable = lots.filter((l) => shelfLifeIssueRule(product, l, occurredAt).ok)
-      const { allocations: picked, remainder } = allocateFefo(issuable.map((l) => ({ ...l, onHand: byLot.get(l.id) ?? 0 })), Math.abs(delta))
-      if (remainder > (byLot.get(null) ?? 0)) {
+      const { allocations: picked, remainder } = allocateFefo(issuable.map((l) => ({ ...l, onHand: available(l.id) })), Math.abs(delta))
+      if (remainder > Math.max(0, available(null))) {
         // Distinguish "there is not enough" from "there is enough, but the only
         // lots holding it may not leave the shelf" — the second is a
         // maintenance job, not a purchase order.
-        const blocked = lots.filter((l) => !shelfLifeIssueRule(product, l, occurredAt).ok && (byLot.get(l.id) ?? 0) > 0)
+        const blocked = lots.filter((l) => !shelfLifeIssueRule(product, l, occurredAt).ok && available(l.id) > 0)
         if (blocked.length) {
           throw Object.assign(failure(409, 'INVENTORY_LOT_STORAGE_EXPIRED'), {
-            details: { blockedLots: blocked.map((l) => ({ lotId: l.id, lotCode: l.code, onHand: byLot.get(l.id) ?? 0 })), maxStorageDays: product.maxStorageDays },
+            details: { blockedLots: blocked.map((l) => ({ lotId: l.id, lotCode: l.code, onHand: available(l.id) })), maxStorageDays: product.maxStorageDays },
           })
         }
-        throw failure(409, 'INVENTORY_INSUFFICIENT_STOCK')
+        throw sourceRows ? sourceShortage() : failure(409, 'INVENTORY_INSUFFICIENT_STOCK')
       }
       for (const pick of picked) {
         rows.push(await tx.stockMovement.create({ data: { ...base, lotId: pick.lotId, quantity: -pick.qty }, select: MOVEMENT_SELECT }))

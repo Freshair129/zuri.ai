@@ -1,7 +1,7 @@
 import prisma from '@/lib/db'
 import { recordAudit } from '@/modules/project-manager/application/audit'
 import { STOCK_MOVEMENT_ENTITY } from '../domain/inventory'
-import { transferRule, zTransferStock } from '../domain/warehouse-location'
+import { onHandAtLocation, transferRule, zTransferStock } from '../domain/warehouse-location'
 import { loadBusiness } from './inventory-authority'
 import { LOCATION_SELECT } from './warehouse-location-service'
 import { appendMovement } from './inventory-stock-service'
@@ -11,7 +11,9 @@ import { appendMovement } from './inventory-stock-service'
 //   ledger writer, so a transfer obeys every rule an ordinary movement obeys —
 //   FEFO on a lot-tracked issue, the refusal to go below zero, the shelf-life
 //   guard (FR-179), one audit row per half — and Business-wide on-hand is
-//   unchanged by construction (BR-026). `transferInTransaction` is the
+//   unchanged by construction (BR-026). A transfer takes only what its source
+//   location holds (`INVENTORY_LOCATION_INSUFFICIENT_STOCK`), so a location
+//   can never be moved below zero. `transferInTransaction` is the
 //   transaction-scoped core so a work order (FR-176, FR-177) can move stock to
 //   a workshop as part of its own atomic release.
 // @spec ADR-074 D2; BR-026; BR-028 (a branded SKU may never be transferred
@@ -36,6 +38,16 @@ async function requireLocation(tx, id, businessId) {
   const location = await tx.warehouseLocation.findUnique({ where: { id }, select: LOCATION_SELECT })
   if (!location || location.businessId !== businessId) throw failure(422, 'WAREHOUSE_LOCATION_NOT_FOUND')
   return location
+}
+
+/**
+ * What one work order still has of a product at a location, from its own ledger
+ * rows. A return is capped by this: a run that already gave its buffer back
+ * holds none, and another run's units on the same bench are not its to return.
+ */
+export async function heldForWorkOrder(tx, { workOrderId, productId, locationId }) {
+  const rows = await tx.stockMovement.findMany({ where: { workOrderId, productId }, select: { quantity: true, sourceLocationId: true, targetLocationId: true } })
+  return Math.max(0, onHandAtLocation(rows, locationId))
 }
 
 /**
@@ -82,7 +94,7 @@ export async function transferInTransaction(tx, data, { viewer, business, workOr
     sourceLocationId: source.id,
     ...(data.lotId ? { lotId: data.lotId } : {}),
     ...(data.lotCode ? { lotCode: data.lotCode } : {}),
-  }, { viewer })
+  }, { viewer, requireSourceStock: true })
 
   const lotTracked = product.trackingMode === 'LOT'
   const mirror = lotTracked && issued.allocations.length

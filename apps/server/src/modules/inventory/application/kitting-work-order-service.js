@@ -20,7 +20,7 @@ import { loadBusiness, notFound } from './inventory-authority'
 import { availableToPromiseFor } from './inventory-atp-service'
 import { appendMovement } from './inventory-stock-service'
 import { readInventoryValuation } from './inventory-valuation-service'
-import { transferInTransaction } from './location-transfer-service'
+import { heldForWorkOrder, transferInTransaction } from './location-transfer-service'
 
 // @req FR-177 — the only writer of `KittingWorkOrder`: the assembly of one
 //   finished gift set from one bill of materials.
@@ -329,7 +329,9 @@ export async function completeKittingWorkOrder(id, input, { viewer, db = prisma,
     const returned = []
     if (order.sourceLocationId && order.wipLocationId) {
       for (const line of lines) {
-        const unused = line.grossQty - perAttempt(line, attempts)
+        const spare = line.grossQty - perAttempt(line, attempts)
+        if (spare <= 0) continue
+        const unused = Math.min(spare, await heldForWorkOrder(tx, { workOrderId: order.id, productId: line.componentProductId, locationId: order.wipLocationId }))
         if (unused <= 0) continue
         await transferInTransaction(tx, {
           businessId: business.id, productId: line.componentProductId,
