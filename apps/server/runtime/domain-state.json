@@ -37,12 +37,12 @@
   "overall": {
     "status": "partial",
     "domainCount": 15,
-    "featureCount": 184,
+    "featureCount": 186,
     "readyFeatureCount": 121,
-    "requirementCount": 289,
+    "requirementCount": 291,
     "verifiedRequirementCount": 246,
-    "progressPercent": 93.3,
-    "gapCount": 98,
+    "progressPercent": 93.2,
+    "gapCount": 105,
     "gaps": [
       {
         "domain": "agent",
@@ -283,6 +283,20 @@
       },
       {
         "domain": "commerce",
+        "id": "AUTH-001",
+        "severity": "high",
+        "check": "authorization",
+        "summary": "At least one mutating route lacks a recognizable viewer or provider authentication seam"
+      },
+      {
+        "domain": "commerce",
+        "id": "AUTH-002",
+        "severity": "medium",
+        "check": "authorization",
+        "summary": "At least one read route lacks a recognizable request viewer seam"
+      },
+      {
+        "domain": "commerce",
         "id": "TEST-001",
         "severity": "medium",
         "check": "tests",
@@ -425,6 +439,94 @@
           "apps/server/tests/unit/mobile-nav.test.js",
           "apps/server/tests/unit/mobile-shell-render.test.js",
           "apps/server/tests/unit/profile-permission-service.test.js"
+        ]
+      },
+      {
+        "domain": "commerce",
+        "id": "REQ-FR-301",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-301 is partial",
+        "evidence": [
+          "apps/server/src/app/(pm)/commerce/pos/lock/page.jsx",
+          "apps/server/src/app/api/commerce/orders/[id]/route.js",
+          "apps/server/src/app/api/commerce/orders/route.js",
+          "apps/server/src/app/api/commerce/pos/catalogue/route.js",
+          "apps/server/src/app/api/commerce/pos/checkout/route.js",
+          "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
+          "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+          "apps/server/tests/e2e/fr250-navigation.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+          "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+          "apps/server/tests/e2e/fr301-pos-screen-lock.spec.js",
+          "apps/server/tests/e2e/navigation-reachability.spec.js",
+          "apps/server/tests/integration/backup.test.js",
+          "apps/server/tests/integration/crm-archive-legal-hold.test.js",
+          "apps/server/tests/integration/crm-conversation-analysis.test.js",
+          "apps/server/tests/integration/crm-customer-erasure.test.js",
+          "apps/server/tests/integration/fr001-scope-crud.test.js",
+          "apps/server/tests/integration/fr038-business-membership-add.test.js",
+          "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
+          "apps/server/tests/integration/fr075-restore-authorization.test.js",
+          "apps/server/tests/integration/fr166-sales-order.test.js",
+          "apps/server/tests/integration/fr183-pos.test.js",
+          "apps/server/tests/integration/fr193-remove-controls.test.js",
+          "apps/server/tests/integration/fr236-knowledge-candidate.test.js",
+          "apps/server/tests/integration/identity-erase-group-speakers.test.js",
+          "apps/server/tests/integration/identity-erase-speaker-events.test.js",
+          "apps/server/tests/integration/identity-erase.test.js",
+          "apps/server/tests/integration/line-non-text-admission.test.js",
+          "apps/server/tests/integration/line-server-backup.test.js",
+          "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
+          "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
+          "apps/server/tests/integration/managed-blob-recovery.test.js",
+          "apps/server/tests/integration/managed-blob-transfer.test.js",
+          "apps/server/tests/integration/marketing-backup.test.js",
+          "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/mfa-totp-lifecycle.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/password-reset-flow.test.js",
+          "apps/server/tests/integration/phase-b-identity-erasure.test.js",
+          "apps/server/tests/integration/phase-b-recovery.test.js",
+          "apps/server/tests/integration/phase-b-web-recovery.test.js",
+          "apps/server/tests/integration/pos-screen-lock-route-matrix.test.js",
+          "apps/server/tests/integration/pos-screen-lock.test.js",
+          "apps/server/tests/integration/project-feature-graph.test.js",
+          "apps/server/tests/integration/project-feature-mutations.test.js",
+          "apps/server/tests/integration/server-line-jobs.test.js",
+          "apps/server/tests/postgres/smartgift-drop-migration.test.js",
+          "apps/server/tests/unit/agent-mission-recovery.test.js",
+          "apps/server/tests/unit/auth-service.test.js",
+          "apps/server/tests/unit/authorization-seam-routes.test.js",
+          "apps/server/tests/unit/business-shell-guard.test.js",
+          "apps/server/tests/unit/commerce-routes.test.js",
+          "apps/server/tests/unit/entry-routing-boundary.test.js",
+          "apps/server/tests/unit/fr045-backup-contract.test.js",
+          "apps/server/tests/unit/fr046-auth-route.test.js",
+          "apps/server/tests/unit/fr046-session-port.test.js",
+          "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+          "apps/server/tests/unit/iam-session.test.js",
+          "apps/server/tests/unit/identity/pos-lock-client.test.js",
+          "apps/server/tests/unit/identity/pos-screen-lock-migration.test.js",
+          "apps/server/tests/unit/identity/pos-screen-lock-rules.test.js",
+          "apps/server/tests/unit/identity/pos-screen-lock-session-readers.test.js",
+          "apps/server/tests/unit/identity/session-assurance.test.js",
+          "apps/server/tests/unit/membership-grant-service.test.js",
+          "apps/server/tests/unit/membership-lifecycle-service.test.js",
+          "apps/server/tests/unit/mobile-nav.test.js",
+          "apps/server/tests/unit/mobile-shell-render.test.js",
+          "apps/server/tests/unit/operator-bootstrap.test.js",
+          "apps/server/tests/unit/password-reset-service.test.js",
+          "apps/server/tests/unit/platform-control-entry-link.test.js",
+          "apps/server/tests/unit/pricing-backup.test.js",
+          "apps/server/tests/unit/profile-permission-service.test.js",
+          "apps/server/tests/unit/project-feature-service.test.js",
+          "apps/server/tests/unit/scope-view-context.test.js",
+          "apps/server/tests/unit/sign-out.test.js",
+          "apps/server/tests/unit/topbar-no-dropdown.test.js",
+          "apps/server/tests/unit/viewer-failure.test.js",
+          "apps/server/tests/unit/viewer-gate.test.js"
         ]
       },
       {
@@ -710,6 +812,112 @@
         ]
       },
       {
+        "domain": "identity",
+        "id": "REQ-FR-301",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-301 is partial",
+        "evidence": [
+          "apps/server/src/app/api/auth/pos-lock/heartbeat/route.js",
+          "apps/server/src/app/api/auth/pos-lock/lock/route.js",
+          "apps/server/src/app/api/auth/pos-lock/pins/route.js",
+          "apps/server/src/app/api/auth/pos-lock/settings/route.js",
+          "apps/server/src/app/api/auth/pos-lock/status/route.js",
+          "apps/server/src/app/api/auth/pos-lock/unlock/route.js",
+          "apps/server/src/modules/identity/auth-service.js",
+          "apps/server/src/modules/identity/counter-authority.js",
+          "apps/server/src/modules/identity/counter-lock.js",
+          "apps/server/src/modules/identity/erase-principal.js",
+          "apps/server/src/modules/identity/membership-grant-service.js",
+          "apps/server/src/modules/identity/membership-lifecycle-service.js",
+          "apps/server/src/modules/identity/pin-viewer.js",
+          "apps/server/src/modules/identity/pos-lock-service.js",
+          "apps/server/src/modules/identity/profile-permission-service.js",
+          "apps/server/src/modules/identity/request-viewer.js",
+          "apps/server/src/modules/identity/session-assurance.js",
+          "apps/server/src/modules/identity/session-port.js",
+          "apps/server/src/modules/identity/staff-pin.js",
+          "apps/server/src/modules/identity/ui/OwnPinCard.jsx",
+          "apps/server/src/modules/identity/ui/PinForm.jsx",
+          "apps/server/src/modules/identity/ui/PosLock.jsx",
+          "apps/server/src/modules/identity/ui/PosLockScreen.jsx",
+          "apps/server/src/modules/identity/ui/PosLockSettings.jsx",
+          "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+          "apps/server/tests/e2e/fr250-navigation.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+          "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+          "apps/server/tests/e2e/fr301-pos-screen-lock.spec.js",
+          "apps/server/tests/e2e/navigation-reachability.spec.js",
+          "apps/server/tests/integration/backup.test.js",
+          "apps/server/tests/integration/crm-archive-legal-hold.test.js",
+          "apps/server/tests/integration/crm-conversation-analysis.test.js",
+          "apps/server/tests/integration/crm-customer-erasure.test.js",
+          "apps/server/tests/integration/fr001-scope-crud.test.js",
+          "apps/server/tests/integration/fr038-business-membership-add.test.js",
+          "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
+          "apps/server/tests/integration/fr075-restore-authorization.test.js",
+          "apps/server/tests/integration/fr166-sales-order.test.js",
+          "apps/server/tests/integration/fr183-pos.test.js",
+          "apps/server/tests/integration/fr193-remove-controls.test.js",
+          "apps/server/tests/integration/fr236-knowledge-candidate.test.js",
+          "apps/server/tests/integration/identity-erase-group-speakers.test.js",
+          "apps/server/tests/integration/identity-erase-speaker-events.test.js",
+          "apps/server/tests/integration/identity-erase.test.js",
+          "apps/server/tests/integration/line-non-text-admission.test.js",
+          "apps/server/tests/integration/line-server-backup.test.js",
+          "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
+          "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
+          "apps/server/tests/integration/managed-blob-recovery.test.js",
+          "apps/server/tests/integration/managed-blob-transfer.test.js",
+          "apps/server/tests/integration/marketing-backup.test.js",
+          "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/mfa-totp-lifecycle.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/password-reset-flow.test.js",
+          "apps/server/tests/integration/phase-b-identity-erasure.test.js",
+          "apps/server/tests/integration/phase-b-recovery.test.js",
+          "apps/server/tests/integration/phase-b-web-recovery.test.js",
+          "apps/server/tests/integration/pos-screen-lock-route-matrix.test.js",
+          "apps/server/tests/integration/pos-screen-lock.test.js",
+          "apps/server/tests/integration/project-feature-graph.test.js",
+          "apps/server/tests/integration/project-feature-mutations.test.js",
+          "apps/server/tests/integration/server-line-jobs.test.js",
+          "apps/server/tests/postgres/smartgift-drop-migration.test.js",
+          "apps/server/tests/unit/agent-mission-recovery.test.js",
+          "apps/server/tests/unit/auth-service.test.js",
+          "apps/server/tests/unit/authorization-seam-routes.test.js",
+          "apps/server/tests/unit/business-shell-guard.test.js",
+          "apps/server/tests/unit/commerce-routes.test.js",
+          "apps/server/tests/unit/entry-routing-boundary.test.js",
+          "apps/server/tests/unit/fr045-backup-contract.test.js",
+          "apps/server/tests/unit/fr046-auth-route.test.js",
+          "apps/server/tests/unit/fr046-session-port.test.js",
+          "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+          "apps/server/tests/unit/iam-session.test.js",
+          "apps/server/tests/unit/identity/pos-lock-client.test.js",
+          "apps/server/tests/unit/identity/pos-screen-lock-migration.test.js",
+          "apps/server/tests/unit/identity/pos-screen-lock-rules.test.js",
+          "apps/server/tests/unit/identity/pos-screen-lock-session-readers.test.js",
+          "apps/server/tests/unit/identity/session-assurance.test.js",
+          "apps/server/tests/unit/membership-grant-service.test.js",
+          "apps/server/tests/unit/membership-lifecycle-service.test.js",
+          "apps/server/tests/unit/mobile-nav.test.js",
+          "apps/server/tests/unit/mobile-shell-render.test.js",
+          "apps/server/tests/unit/operator-bootstrap.test.js",
+          "apps/server/tests/unit/password-reset-service.test.js",
+          "apps/server/tests/unit/platform-control-entry-link.test.js",
+          "apps/server/tests/unit/pricing-backup.test.js",
+          "apps/server/tests/unit/profile-permission-service.test.js",
+          "apps/server/tests/unit/project-feature-service.test.js",
+          "apps/server/tests/unit/scope-view-context.test.js",
+          "apps/server/tests/unit/sign-out.test.js",
+          "apps/server/tests/unit/topbar-no-dropdown.test.js",
+          "apps/server/tests/unit/viewer-failure.test.js",
+          "apps/server/tests/unit/viewer-gate.test.js"
+        ]
+      },
+      {
         "domain": "integration",
         "id": "CONTRACT-001",
         "severity": "medium",
@@ -872,6 +1080,35 @@
           "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
           "apps/server/tests/unit/unsure-write.test.js",
           "apps/server/tests/unit/work-board-phone.test.js"
+        ]
+      },
+      {
+        "domain": "inventory",
+        "id": "REQ-FR-307",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-307 is partial",
+        "evidence": [
+          "apps/server/src/app/(pm)/inventory/stocktakes/page.jsx",
+          "apps/server/src/app/(pm)/warehouse/page.jsx",
+          "apps/server/src/modules/inventory/components/warehouse/MoveSheet.jsx",
+          "apps/server/src/modules/inventory/components/warehouse/WarehouseConsole.jsx",
+          "apps/server/src/modules/inventory/ui/warehouse-view.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr184-stocktake.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+          "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js",
+          "apps/server/tests/unit/warehouse-console.test.js"
         ]
       },
       {
@@ -2091,6 +2328,103 @@
       },
       {
         "domain": "project-manager",
+        "id": "REQ-FR-301",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-301 is partial",
+        "evidence": [
+          "apps/server/src/app/(pm)/profile/page.jsx",
+          "apps/server/src/app/api/scope/route.js",
+          "apps/server/src/app/api/viewer/route.js",
+          "apps/server/src/components/layouts/AppShell.jsx",
+          "apps/server/src/components/layouts/BusinessShellGuard.jsx",
+          "apps/server/src/components/layouts/MobileShell.jsx",
+          "apps/server/src/components/layouts/TabletShell.jsx",
+          "apps/server/src/components/layouts/Topbar.jsx",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
+          "apps/server/src/modules/project-manager/application/backup-service.js",
+          "apps/server/src/modules/project-manager/application/managed-blob-recovery-custody.js",
+          "apps/server/src/modules/project-manager/application/managed-blob-recovery-repository.js",
+          "apps/server/src/modules/project-manager/application/managed-blob-recovery-service.js",
+          "apps/server/src/modules/project-manager/application/managed-blob-transfer-service.js",
+          "apps/server/src/modules/project-manager/application/project-feature-service.js",
+          "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+          "apps/server/tests/e2e/fr250-navigation.spec.js",
+          "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+          "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+          "apps/server/tests/e2e/fr301-pos-screen-lock.spec.js",
+          "apps/server/tests/e2e/navigation-reachability.spec.js",
+          "apps/server/tests/integration/backup.test.js",
+          "apps/server/tests/integration/crm-archive-legal-hold.test.js",
+          "apps/server/tests/integration/crm-conversation-analysis.test.js",
+          "apps/server/tests/integration/crm-customer-erasure.test.js",
+          "apps/server/tests/integration/fr001-scope-crud.test.js",
+          "apps/server/tests/integration/fr038-business-membership-add.test.js",
+          "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
+          "apps/server/tests/integration/fr075-restore-authorization.test.js",
+          "apps/server/tests/integration/fr166-sales-order.test.js",
+          "apps/server/tests/integration/fr183-pos.test.js",
+          "apps/server/tests/integration/fr193-remove-controls.test.js",
+          "apps/server/tests/integration/fr236-knowledge-candidate.test.js",
+          "apps/server/tests/integration/identity-erase-group-speakers.test.js",
+          "apps/server/tests/integration/identity-erase-speaker-events.test.js",
+          "apps/server/tests/integration/identity-erase.test.js",
+          "apps/server/tests/integration/line-non-text-admission.test.js",
+          "apps/server/tests/integration/line-server-backup.test.js",
+          "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
+          "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
+          "apps/server/tests/integration/managed-blob-recovery.test.js",
+          "apps/server/tests/integration/managed-blob-transfer.test.js",
+          "apps/server/tests/integration/marketing-backup.test.js",
+          "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/mfa-totp-lifecycle.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/password-reset-flow.test.js",
+          "apps/server/tests/integration/phase-b-identity-erasure.test.js",
+          "apps/server/tests/integration/phase-b-recovery.test.js",
+          "apps/server/tests/integration/phase-b-web-recovery.test.js",
+          "apps/server/tests/integration/pos-screen-lock-route-matrix.test.js",
+          "apps/server/tests/integration/pos-screen-lock.test.js",
+          "apps/server/tests/integration/project-feature-graph.test.js",
+          "apps/server/tests/integration/project-feature-mutations.test.js",
+          "apps/server/tests/integration/server-line-jobs.test.js",
+          "apps/server/tests/postgres/smartgift-drop-migration.test.js",
+          "apps/server/tests/unit/agent-mission-recovery.test.js",
+          "apps/server/tests/unit/auth-service.test.js",
+          "apps/server/tests/unit/authorization-seam-routes.test.js",
+          "apps/server/tests/unit/business-shell-guard.test.js",
+          "apps/server/tests/unit/commerce-routes.test.js",
+          "apps/server/tests/unit/entry-routing-boundary.test.js",
+          "apps/server/tests/unit/fr045-backup-contract.test.js",
+          "apps/server/tests/unit/fr046-auth-route.test.js",
+          "apps/server/tests/unit/fr046-session-port.test.js",
+          "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+          "apps/server/tests/unit/iam-session.test.js",
+          "apps/server/tests/unit/identity/pos-lock-client.test.js",
+          "apps/server/tests/unit/identity/pos-screen-lock-migration.test.js",
+          "apps/server/tests/unit/identity/pos-screen-lock-rules.test.js",
+          "apps/server/tests/unit/identity/pos-screen-lock-session-readers.test.js",
+          "apps/server/tests/unit/identity/session-assurance.test.js",
+          "apps/server/tests/unit/membership-grant-service.test.js",
+          "apps/server/tests/unit/membership-lifecycle-service.test.js",
+          "apps/server/tests/unit/mobile-nav.test.js",
+          "apps/server/tests/unit/mobile-shell-render.test.js",
+          "apps/server/tests/unit/operator-bootstrap.test.js",
+          "apps/server/tests/unit/password-reset-service.test.js",
+          "apps/server/tests/unit/platform-control-entry-link.test.js",
+          "apps/server/tests/unit/pricing-backup.test.js",
+          "apps/server/tests/unit/profile-permission-service.test.js",
+          "apps/server/tests/unit/project-feature-service.test.js",
+          "apps/server/tests/unit/scope-view-context.test.js",
+          "apps/server/tests/unit/sign-out.test.js",
+          "apps/server/tests/unit/topbar-no-dropdown.test.js",
+          "apps/server/tests/unit/viewer-failure.test.js",
+          "apps/server/tests/unit/viewer-gate.test.js"
+        ]
+      },
+      {
+        "domain": "project-manager",
         "id": "REQ-FR-302",
         "severity": "medium",
         "check": "requirements",
@@ -2158,6 +2492,31 @@
           "apps/server/tests/unit/delivery-governance-ui.test.js",
           "apps/server/tests/unit/fr250-navigation.test.js",
           "apps/server/tests/unit/project-work-route.test.js"
+        ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-307",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-307 is partial",
+        "evidence": [
+          "apps/server/src/config/domains.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr184-stocktake.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+          "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js",
+          "apps/server/tests/unit/warehouse-console.test.js"
         ]
       }
     ]
@@ -2600,7 +2959,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 384,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -3219,7 +3578,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 12
+          "testCount": 14
         },
         {
           "id": "FR-186",
@@ -3394,6 +3753,95 @@
             "apps/server/tests/unit/mobile-shell-render.test.js",
             "apps/server/tests/unit/profile-permission-service.test.js"
           ]
+        },
+        {
+          "id": "FR-301",
+          "title": "POS screen lock with a PIN per staff member",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 6,
+          "testCount": 73,
+          "evidence": [
+            "apps/server/src/app/(pm)/commerce/pos/lock/page.jsx",
+            "apps/server/src/app/api/commerce/orders/[id]/route.js",
+            "apps/server/src/app/api/commerce/orders/route.js",
+            "apps/server/src/app/api/commerce/pos/catalogue/route.js",
+            "apps/server/src/app/api/commerce/pos/checkout/route.js",
+            "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
+            "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+            "apps/server/tests/e2e/fr301-pos-screen-lock.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-archive-legal-hold.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/crm-customer-erasure.test.js",
+            "apps/server/tests/integration/fr001-scope-crud.test.js",
+            "apps/server/tests/integration/fr038-business-membership-add.test.js",
+            "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr166-sales-order.test.js",
+            "apps/server/tests/integration/fr183-pos.test.js",
+            "apps/server/tests/integration/fr193-remove-controls.test.js",
+            "apps/server/tests/integration/fr236-knowledge-candidate.test.js",
+            "apps/server/tests/integration/identity-erase-group-speakers.test.js",
+            "apps/server/tests/integration/identity-erase-speaker-events.test.js",
+            "apps/server/tests/integration/identity-erase.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
+            "apps/server/tests/integration/managed-blob-recovery.test.js",
+            "apps/server/tests/integration/managed-blob-transfer.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/mfa-totp-lifecycle.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/password-reset-flow.test.js",
+            "apps/server/tests/integration/phase-b-identity-erasure.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pos-screen-lock-route-matrix.test.js",
+            "apps/server/tests/integration/pos-screen-lock.test.js",
+            "apps/server/tests/integration/project-feature-graph.test.js",
+            "apps/server/tests/integration/project-feature-mutations.test.js",
+            "apps/server/tests/integration/server-line-jobs.test.js",
+            "apps/server/tests/postgres/smartgift-drop-migration.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/auth-service.test.js",
+            "apps/server/tests/unit/authorization-seam-routes.test.js",
+            "apps/server/tests/unit/business-shell-guard.test.js",
+            "apps/server/tests/unit/commerce-routes.test.js",
+            "apps/server/tests/unit/entry-routing-boundary.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr046-auth-route.test.js",
+            "apps/server/tests/unit/fr046-session-port.test.js",
+            "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/iam-session.test.js",
+            "apps/server/tests/unit/identity/pos-lock-client.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-migration.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-rules.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-session-readers.test.js",
+            "apps/server/tests/unit/identity/session-assurance.test.js",
+            "apps/server/tests/unit/membership-grant-service.test.js",
+            "apps/server/tests/unit/membership-lifecycle-service.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/operator-bootstrap.test.js",
+            "apps/server/tests/unit/password-reset-service.test.js",
+            "apps/server/tests/unit/platform-control-entry-link.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/profile-permission-service.test.js",
+            "apps/server/tests/unit/project-feature-service.test.js",
+            "apps/server/tests/unit/scope-view-context.test.js",
+            "apps/server/tests/unit/sign-out.test.js",
+            "apps/server/tests/unit/topbar-no-dropdown.test.js",
+            "apps/server/tests/unit/viewer-failure.test.js",
+            "apps/server/tests/unit/viewer-gate.test.js"
+          ]
         }
       ],
       "checks": {
@@ -3404,8 +3852,8 @@
           ],
           "gaps": [],
           "details": {
-            "routes": 5,
-            "inventoried": 5,
+            "routes": 6,
+            "inventoried": 6,
             "missing": 0
           }
         },
@@ -3419,7 +3867,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 384,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -3459,16 +3907,27 @@
           }
         },
         "authorization": {
-          "status": "verified",
+          "status": "partial",
           "evidence": [
             "docs/appendices/A-api-spec.md"
           ],
-          "gaps": [],
+          "gaps": [
+            {
+              "id": "AUTH-001",
+              "severity": "high",
+              "summary": "At least one mutating route lacks a recognizable viewer or provider authentication seam"
+            },
+            {
+              "id": "AUTH-002",
+              "severity": "medium",
+              "summary": "At least one read route lacks a recognizable request viewer seam"
+            }
+          ],
           "details": {
             "mutations": 14,
-            "guardedMutations": 14,
+            "guardedMutations": 13,
             "reads": 9,
-            "unguardedReads": 0
+            "unguardedReads": 1
           }
         },
         "tests": {
@@ -3505,6 +3964,18 @@
           "severity": "medium",
           "check": "runtimeContract",
           "summary": "At least one requirement in this domain is not fully code-and-test verified"
+        },
+        {
+          "id": "AUTH-001",
+          "severity": "high",
+          "check": "authorization",
+          "summary": "At least one mutating route lacks a recognizable viewer or provider authentication seam"
+        },
+        {
+          "id": "AUTH-002",
+          "severity": "medium",
+          "check": "authorization",
+          "summary": "At least one read route lacks a recognizable request viewer seam"
         },
         {
           "id": "TEST-001",
@@ -3647,12 +4118,99 @@
             "apps/server/tests/unit/mobile-shell-render.test.js",
             "apps/server/tests/unit/profile-permission-service.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-301",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-301 is partial",
+          "evidence": [
+            "apps/server/src/app/(pm)/commerce/pos/lock/page.jsx",
+            "apps/server/src/app/api/commerce/orders/[id]/route.js",
+            "apps/server/src/app/api/commerce/orders/route.js",
+            "apps/server/src/app/api/commerce/pos/catalogue/route.js",
+            "apps/server/src/app/api/commerce/pos/checkout/route.js",
+            "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
+            "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+            "apps/server/tests/e2e/fr301-pos-screen-lock.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-archive-legal-hold.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/crm-customer-erasure.test.js",
+            "apps/server/tests/integration/fr001-scope-crud.test.js",
+            "apps/server/tests/integration/fr038-business-membership-add.test.js",
+            "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr166-sales-order.test.js",
+            "apps/server/tests/integration/fr183-pos.test.js",
+            "apps/server/tests/integration/fr193-remove-controls.test.js",
+            "apps/server/tests/integration/fr236-knowledge-candidate.test.js",
+            "apps/server/tests/integration/identity-erase-group-speakers.test.js",
+            "apps/server/tests/integration/identity-erase-speaker-events.test.js",
+            "apps/server/tests/integration/identity-erase.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
+            "apps/server/tests/integration/managed-blob-recovery.test.js",
+            "apps/server/tests/integration/managed-blob-transfer.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/mfa-totp-lifecycle.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/password-reset-flow.test.js",
+            "apps/server/tests/integration/phase-b-identity-erasure.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pos-screen-lock-route-matrix.test.js",
+            "apps/server/tests/integration/pos-screen-lock.test.js",
+            "apps/server/tests/integration/project-feature-graph.test.js",
+            "apps/server/tests/integration/project-feature-mutations.test.js",
+            "apps/server/tests/integration/server-line-jobs.test.js",
+            "apps/server/tests/postgres/smartgift-drop-migration.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/auth-service.test.js",
+            "apps/server/tests/unit/authorization-seam-routes.test.js",
+            "apps/server/tests/unit/business-shell-guard.test.js",
+            "apps/server/tests/unit/commerce-routes.test.js",
+            "apps/server/tests/unit/entry-routing-boundary.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr046-auth-route.test.js",
+            "apps/server/tests/unit/fr046-session-port.test.js",
+            "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/iam-session.test.js",
+            "apps/server/tests/unit/identity/pos-lock-client.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-migration.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-rules.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-session-readers.test.js",
+            "apps/server/tests/unit/identity/session-assurance.test.js",
+            "apps/server/tests/unit/membership-grant-service.test.js",
+            "apps/server/tests/unit/membership-lifecycle-service.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/operator-bootstrap.test.js",
+            "apps/server/tests/unit/password-reset-service.test.js",
+            "apps/server/tests/unit/platform-control-entry-link.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/profile-permission-service.test.js",
+            "apps/server/tests/unit/project-feature-service.test.js",
+            "apps/server/tests/unit/scope-view-context.test.js",
+            "apps/server/tests/unit/sign-out.test.js",
+            "apps/server/tests/unit/topbar-no-dropdown.test.js",
+            "apps/server/tests/unit/viewer-failure.test.js",
+            "apps/server/tests/unit/viewer-gate.test.js"
+          ]
         }
       ],
       "details": {
-        "routes": 22,
+        "routes": 23,
         "apiRoutes": 17,
-        "pageRoutes": 5,
+        "pageRoutes": 6,
         "ownedModels": 8,
         "featureNotes": 5
       },
@@ -3692,7 +4250,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-078",
@@ -4163,7 +4721,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 7
+          "testCount": 8
         },
         {
           "id": "FR-038",
@@ -4171,7 +4729,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 27
+          "testCount": 28
         },
         {
           "id": "FR-044",
@@ -4179,7 +4737,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-046",
@@ -4187,7 +4745,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 17,
-          "testCount": 103
+          "testCount": 105
         },
         {
           "id": "FR-059",
@@ -4203,7 +4761,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-062",
@@ -4745,6 +5303,113 @@
             "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
           ]
+        },
+        {
+          "id": "FR-301",
+          "title": "POS screen lock with a PIN per staff member",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 24,
+          "testCount": 73,
+          "evidence": [
+            "apps/server/src/app/api/auth/pos-lock/heartbeat/route.js",
+            "apps/server/src/app/api/auth/pos-lock/lock/route.js",
+            "apps/server/src/app/api/auth/pos-lock/pins/route.js",
+            "apps/server/src/app/api/auth/pos-lock/settings/route.js",
+            "apps/server/src/app/api/auth/pos-lock/status/route.js",
+            "apps/server/src/app/api/auth/pos-lock/unlock/route.js",
+            "apps/server/src/modules/identity/auth-service.js",
+            "apps/server/src/modules/identity/counter-authority.js",
+            "apps/server/src/modules/identity/counter-lock.js",
+            "apps/server/src/modules/identity/erase-principal.js",
+            "apps/server/src/modules/identity/membership-grant-service.js",
+            "apps/server/src/modules/identity/membership-lifecycle-service.js",
+            "apps/server/src/modules/identity/pin-viewer.js",
+            "apps/server/src/modules/identity/pos-lock-service.js",
+            "apps/server/src/modules/identity/profile-permission-service.js",
+            "apps/server/src/modules/identity/request-viewer.js",
+            "apps/server/src/modules/identity/session-assurance.js",
+            "apps/server/src/modules/identity/session-port.js",
+            "apps/server/src/modules/identity/staff-pin.js",
+            "apps/server/src/modules/identity/ui/OwnPinCard.jsx",
+            "apps/server/src/modules/identity/ui/PinForm.jsx",
+            "apps/server/src/modules/identity/ui/PosLock.jsx",
+            "apps/server/src/modules/identity/ui/PosLockScreen.jsx",
+            "apps/server/src/modules/identity/ui/PosLockSettings.jsx",
+            "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+            "apps/server/tests/e2e/fr301-pos-screen-lock.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-archive-legal-hold.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/crm-customer-erasure.test.js",
+            "apps/server/tests/integration/fr001-scope-crud.test.js",
+            "apps/server/tests/integration/fr038-business-membership-add.test.js",
+            "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr166-sales-order.test.js",
+            "apps/server/tests/integration/fr183-pos.test.js",
+            "apps/server/tests/integration/fr193-remove-controls.test.js",
+            "apps/server/tests/integration/fr236-knowledge-candidate.test.js",
+            "apps/server/tests/integration/identity-erase-group-speakers.test.js",
+            "apps/server/tests/integration/identity-erase-speaker-events.test.js",
+            "apps/server/tests/integration/identity-erase.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
+            "apps/server/tests/integration/managed-blob-recovery.test.js",
+            "apps/server/tests/integration/managed-blob-transfer.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/mfa-totp-lifecycle.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/password-reset-flow.test.js",
+            "apps/server/tests/integration/phase-b-identity-erasure.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pos-screen-lock-route-matrix.test.js",
+            "apps/server/tests/integration/pos-screen-lock.test.js",
+            "apps/server/tests/integration/project-feature-graph.test.js",
+            "apps/server/tests/integration/project-feature-mutations.test.js",
+            "apps/server/tests/integration/server-line-jobs.test.js",
+            "apps/server/tests/postgres/smartgift-drop-migration.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/auth-service.test.js",
+            "apps/server/tests/unit/authorization-seam-routes.test.js",
+            "apps/server/tests/unit/business-shell-guard.test.js",
+            "apps/server/tests/unit/commerce-routes.test.js",
+            "apps/server/tests/unit/entry-routing-boundary.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr046-auth-route.test.js",
+            "apps/server/tests/unit/fr046-session-port.test.js",
+            "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/iam-session.test.js",
+            "apps/server/tests/unit/identity/pos-lock-client.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-migration.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-rules.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-session-readers.test.js",
+            "apps/server/tests/unit/identity/session-assurance.test.js",
+            "apps/server/tests/unit/membership-grant-service.test.js",
+            "apps/server/tests/unit/membership-lifecycle-service.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/operator-bootstrap.test.js",
+            "apps/server/tests/unit/password-reset-service.test.js",
+            "apps/server/tests/unit/platform-control-entry-link.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/profile-permission-service.test.js",
+            "apps/server/tests/unit/project-feature-service.test.js",
+            "apps/server/tests/unit/scope-view-context.test.js",
+            "apps/server/tests/unit/sign-out.test.js",
+            "apps/server/tests/unit/topbar-no-dropdown.test.js",
+            "apps/server/tests/unit/viewer-failure.test.js",
+            "apps/server/tests/unit/viewer-gate.test.js"
+          ]
         }
       ],
       "checks": {
@@ -4786,9 +5451,9 @@
             }
           ],
           "details": {
-            "routes": 33,
-            "inventoried": 31,
-            "openApiPaths": 384,
+            "routes": 39,
+            "inventoried": 37,
+            "openApiPaths": 390,
             "missingFromOpenApi": 1
           }
         },
@@ -4823,8 +5488,8 @@
           ],
           "gaps": [],
           "details": {
-            "models": 23,
-            "present": 23
+            "models": 25,
+            "present": 25
           }
         },
         "authorization": {
@@ -4845,10 +5510,10 @@
             }
           ],
           "details": {
-            "mutations": 28,
-            "guardedMutations": 24,
-            "reads": 7,
-            "unguardedReads": 1
+            "mutations": 33,
+            "guardedMutations": 26,
+            "reads": 10,
+            "unguardedReads": 2
           }
         },
         "tests": {
@@ -5133,13 +5798,118 @@
             "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-301",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-301 is partial",
+          "evidence": [
+            "apps/server/src/app/api/auth/pos-lock/heartbeat/route.js",
+            "apps/server/src/app/api/auth/pos-lock/lock/route.js",
+            "apps/server/src/app/api/auth/pos-lock/pins/route.js",
+            "apps/server/src/app/api/auth/pos-lock/settings/route.js",
+            "apps/server/src/app/api/auth/pos-lock/status/route.js",
+            "apps/server/src/app/api/auth/pos-lock/unlock/route.js",
+            "apps/server/src/modules/identity/auth-service.js",
+            "apps/server/src/modules/identity/counter-authority.js",
+            "apps/server/src/modules/identity/counter-lock.js",
+            "apps/server/src/modules/identity/erase-principal.js",
+            "apps/server/src/modules/identity/membership-grant-service.js",
+            "apps/server/src/modules/identity/membership-lifecycle-service.js",
+            "apps/server/src/modules/identity/pin-viewer.js",
+            "apps/server/src/modules/identity/pos-lock-service.js",
+            "apps/server/src/modules/identity/profile-permission-service.js",
+            "apps/server/src/modules/identity/request-viewer.js",
+            "apps/server/src/modules/identity/session-assurance.js",
+            "apps/server/src/modules/identity/session-port.js",
+            "apps/server/src/modules/identity/staff-pin.js",
+            "apps/server/src/modules/identity/ui/OwnPinCard.jsx",
+            "apps/server/src/modules/identity/ui/PinForm.jsx",
+            "apps/server/src/modules/identity/ui/PosLock.jsx",
+            "apps/server/src/modules/identity/ui/PosLockScreen.jsx",
+            "apps/server/src/modules/identity/ui/PosLockSettings.jsx",
+            "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+            "apps/server/tests/e2e/fr301-pos-screen-lock.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-archive-legal-hold.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/crm-customer-erasure.test.js",
+            "apps/server/tests/integration/fr001-scope-crud.test.js",
+            "apps/server/tests/integration/fr038-business-membership-add.test.js",
+            "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr166-sales-order.test.js",
+            "apps/server/tests/integration/fr183-pos.test.js",
+            "apps/server/tests/integration/fr193-remove-controls.test.js",
+            "apps/server/tests/integration/fr236-knowledge-candidate.test.js",
+            "apps/server/tests/integration/identity-erase-group-speakers.test.js",
+            "apps/server/tests/integration/identity-erase-speaker-events.test.js",
+            "apps/server/tests/integration/identity-erase.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
+            "apps/server/tests/integration/managed-blob-recovery.test.js",
+            "apps/server/tests/integration/managed-blob-transfer.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/mfa-totp-lifecycle.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/password-reset-flow.test.js",
+            "apps/server/tests/integration/phase-b-identity-erasure.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pos-screen-lock-route-matrix.test.js",
+            "apps/server/tests/integration/pos-screen-lock.test.js",
+            "apps/server/tests/integration/project-feature-graph.test.js",
+            "apps/server/tests/integration/project-feature-mutations.test.js",
+            "apps/server/tests/integration/server-line-jobs.test.js",
+            "apps/server/tests/postgres/smartgift-drop-migration.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/auth-service.test.js",
+            "apps/server/tests/unit/authorization-seam-routes.test.js",
+            "apps/server/tests/unit/business-shell-guard.test.js",
+            "apps/server/tests/unit/commerce-routes.test.js",
+            "apps/server/tests/unit/entry-routing-boundary.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr046-auth-route.test.js",
+            "apps/server/tests/unit/fr046-session-port.test.js",
+            "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/iam-session.test.js",
+            "apps/server/tests/unit/identity/pos-lock-client.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-migration.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-rules.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-session-readers.test.js",
+            "apps/server/tests/unit/identity/session-assurance.test.js",
+            "apps/server/tests/unit/membership-grant-service.test.js",
+            "apps/server/tests/unit/membership-lifecycle-service.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/operator-bootstrap.test.js",
+            "apps/server/tests/unit/password-reset-service.test.js",
+            "apps/server/tests/unit/platform-control-entry-link.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/profile-permission-service.test.js",
+            "apps/server/tests/unit/project-feature-service.test.js",
+            "apps/server/tests/unit/scope-view-context.test.js",
+            "apps/server/tests/unit/sign-out.test.js",
+            "apps/server/tests/unit/topbar-no-dropdown.test.js",
+            "apps/server/tests/unit/viewer-failure.test.js",
+            "apps/server/tests/unit/viewer-gate.test.js"
+          ]
         }
       ],
       "details": {
-        "routes": 41,
-        "apiRoutes": 33,
+        "routes": 47,
+        "apiRoutes": 39,
         "pageRoutes": 8,
-        "ownedModels": 23,
+        "ownedModels": 25,
         "featureNotes": 27
       },
       "featureIds": [
@@ -5169,11 +5939,12 @@
         "FR-281",
         "FR-296",
         "FR-297",
-        "FR-298"
+        "FR-298",
+        "FR-301"
       ],
-      "featureCount": 27,
+      "featureCount": 28,
       "readyFeatureCount": 18,
-      "progressPercent": 95
+      "progressPercent": 94.6
     },
     "integration": {
       "status": "partial",
@@ -5560,7 +6331,7 @@
           "details": {
             "routes": 19,
             "inventoried": 19,
-            "openApiPaths": 384,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -5722,7 +6493,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-072",
@@ -5797,12 +6568,20 @@
           "testCount": 6
         },
         {
+          "id": "FR-169",
+          "title": "A Business declares feature capabilities (Business.capabilitiesJson), distinct from a Membership grant",
+          "declared": "n/a",
+          "status": "verified",
+          "codeCount": 1,
+          "testCount": 24
+        },
+        {
           "id": "FR-174",
           "title": "Every stock movement may name where it came from and where it went, and a transfer is the only way stock changes place",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 12,
-          "testCount": 23
+          "codeCount": 13,
+          "testCount": 25
         },
         {
           "id": "FR-175",
@@ -5865,8 +6644,8 @@
           "title": "Atomic POS checkout composes existing Commerce orders, pending payments and Inventory",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 2,
-          "testCount": 12
+          "codeCount": 3,
+          "testCount": 14
         },
         {
           "id": "FR-184",
@@ -6068,6 +6847,36 @@
             "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
           ]
+        },
+        {
+          "id": "FR-307",
+          "title": "Warehouse console at /warehouse",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 5,
+          "testCount": 15,
+          "evidence": [
+            "apps/server/src/app/(pm)/inventory/stocktakes/page.jsx",
+            "apps/server/src/app/(pm)/warehouse/page.jsx",
+            "apps/server/src/modules/inventory/components/warehouse/MoveSheet.jsx",
+            "apps/server/src/modules/inventory/components/warehouse/WarehouseConsole.jsx",
+            "apps/server/src/modules/inventory/ui/warehouse-view.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr184-stocktake.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/warehouse-console.test.js"
+          ]
         }
       ],
       "checks": {
@@ -6087,8 +6896,8 @@
             }
           ],
           "details": {
-            "routes": 9,
-            "inventoried": 9,
+            "routes": 10,
+            "inventoried": 10,
             "missing": 0
           }
         },
@@ -6102,7 +6911,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 384,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -6183,6 +6992,7 @@
         "docs/domains/inventory/features/FR-202-variant-identity.md",
         "docs/domains/inventory/features/FR-205-sku-lifecycle-and-merge.md",
         "docs/domains/inventory/features/FR-210-line-sku-command.md",
+        "docs/domains/inventory/features/FR-307-warehouse-console.md",
         "src/modules/project-manager/api-docs/openapi.js",
         "src/modules/project-manager/import/plan-schema.js"
       ],
@@ -6316,14 +7126,42 @@
             "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-307",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-307 is partial",
+          "evidence": [
+            "apps/server/src/app/(pm)/inventory/stocktakes/page.jsx",
+            "apps/server/src/app/(pm)/warehouse/page.jsx",
+            "apps/server/src/modules/inventory/components/warehouse/MoveSheet.jsx",
+            "apps/server/src/modules/inventory/components/warehouse/WarehouseConsole.jsx",
+            "apps/server/src/modules/inventory/ui/warehouse-view.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr184-stocktake.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/warehouse-console.test.js"
+          ]
         }
       ],
       "details": {
-        "routes": 52,
+        "routes": 53,
         "apiRoutes": 43,
-        "pageRoutes": 9,
+        "pageRoutes": 10,
         "ownedModels": 22,
-        "featureNotes": 9
+        "featureNotes": 10
       },
       "featureIds": [
         "FEAT-020",
@@ -6332,11 +7170,12 @@
         "FEAT-032",
         "FR-167",
         "FR-168",
-        "FR-169"
+        "FR-169",
+        "FR-307"
       ],
-      "featureCount": 7,
+      "featureCount": 8,
       "readyFeatureCount": 3,
-      "progressPercent": 100
+      "progressPercent": 99.3
     },
     "knowledge": {
       "status": "partial",
@@ -7029,7 +7868,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-067",
@@ -7359,7 +8198,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 384,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -7567,7 +8406,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-092",
@@ -7601,7 +8440,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 384,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -7855,7 +8694,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 384,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -8070,7 +8909,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 103
+          "testCount": 105
         },
         {
           "id": "FR-075",
@@ -8265,7 +9104,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 384,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -8563,7 +9402,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 384,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -8965,7 +9804,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 7
+          "testCount": 8
         },
         {
           "id": "FR-037",
@@ -8981,7 +9820,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 27
+          "testCount": 28
         },
         {
           "id": "FR-039",
@@ -9029,7 +9868,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-045",
@@ -9045,7 +9884,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 73,
-          "testCount": 103
+          "testCount": 105
         },
         {
           "id": "FR-056",
@@ -9085,7 +9924,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 38
+          "testCount": 39
         },
         {
           "id": "FR-061",
@@ -9093,7 +9932,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-062",
@@ -9435,8 +10274,8 @@
           "title": "Team as an organisational grouping",
           "declared": "done",
           "status": "verified",
-          "codeCount": 7,
-          "testCount": 19
+          "codeCount": 9,
+          "testCount": 21
         },
         {
           "id": "FR-090",
@@ -9812,7 +10651,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-172",
@@ -9836,7 +10675,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 23
+          "testCount": 25
         },
         {
           "id": "FR-176",
@@ -9876,7 +10715,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 12
+          "testCount": 14
         },
         {
           "id": "FR-184",
@@ -10923,6 +11762,104 @@
           ]
         },
         {
+          "id": "FR-301",
+          "title": "POS screen lock with a PIN per staff member",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 15,
+          "testCount": 73,
+          "evidence": [
+            "apps/server/src/app/(pm)/profile/page.jsx",
+            "apps/server/src/app/api/scope/route.js",
+            "apps/server/src/app/api/viewer/route.js",
+            "apps/server/src/components/layouts/AppShell.jsx",
+            "apps/server/src/components/layouts/BusinessShellGuard.jsx",
+            "apps/server/src/components/layouts/MobileShell.jsx",
+            "apps/server/src/components/layouts/TabletShell.jsx",
+            "apps/server/src/components/layouts/Topbar.jsx",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/src/modules/project-manager/application/backup-service.js",
+            "apps/server/src/modules/project-manager/application/managed-blob-recovery-custody.js",
+            "apps/server/src/modules/project-manager/application/managed-blob-recovery-repository.js",
+            "apps/server/src/modules/project-manager/application/managed-blob-recovery-service.js",
+            "apps/server/src/modules/project-manager/application/managed-blob-transfer-service.js",
+            "apps/server/src/modules/project-manager/application/project-feature-service.js",
+            "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+            "apps/server/tests/e2e/fr301-pos-screen-lock.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-archive-legal-hold.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/crm-customer-erasure.test.js",
+            "apps/server/tests/integration/fr001-scope-crud.test.js",
+            "apps/server/tests/integration/fr038-business-membership-add.test.js",
+            "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr166-sales-order.test.js",
+            "apps/server/tests/integration/fr183-pos.test.js",
+            "apps/server/tests/integration/fr193-remove-controls.test.js",
+            "apps/server/tests/integration/fr236-knowledge-candidate.test.js",
+            "apps/server/tests/integration/identity-erase-group-speakers.test.js",
+            "apps/server/tests/integration/identity-erase-speaker-events.test.js",
+            "apps/server/tests/integration/identity-erase.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
+            "apps/server/tests/integration/managed-blob-recovery.test.js",
+            "apps/server/tests/integration/managed-blob-transfer.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/mfa-totp-lifecycle.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/password-reset-flow.test.js",
+            "apps/server/tests/integration/phase-b-identity-erasure.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pos-screen-lock-route-matrix.test.js",
+            "apps/server/tests/integration/pos-screen-lock.test.js",
+            "apps/server/tests/integration/project-feature-graph.test.js",
+            "apps/server/tests/integration/project-feature-mutations.test.js",
+            "apps/server/tests/integration/server-line-jobs.test.js",
+            "apps/server/tests/postgres/smartgift-drop-migration.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/auth-service.test.js",
+            "apps/server/tests/unit/authorization-seam-routes.test.js",
+            "apps/server/tests/unit/business-shell-guard.test.js",
+            "apps/server/tests/unit/commerce-routes.test.js",
+            "apps/server/tests/unit/entry-routing-boundary.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr046-auth-route.test.js",
+            "apps/server/tests/unit/fr046-session-port.test.js",
+            "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/iam-session.test.js",
+            "apps/server/tests/unit/identity/pos-lock-client.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-migration.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-rules.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-session-readers.test.js",
+            "apps/server/tests/unit/identity/session-assurance.test.js",
+            "apps/server/tests/unit/membership-grant-service.test.js",
+            "apps/server/tests/unit/membership-lifecycle-service.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/operator-bootstrap.test.js",
+            "apps/server/tests/unit/password-reset-service.test.js",
+            "apps/server/tests/unit/platform-control-entry-link.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/profile-permission-service.test.js",
+            "apps/server/tests/unit/project-feature-service.test.js",
+            "apps/server/tests/unit/scope-view-context.test.js",
+            "apps/server/tests/unit/sign-out.test.js",
+            "apps/server/tests/unit/topbar-no-dropdown.test.js",
+            "apps/server/tests/unit/viewer-failure.test.js",
+            "apps/server/tests/unit/viewer-gate.test.js"
+          ]
+        },
+        {
           "id": "FR-302",
           "title": "Project review queue",
           "declared": "planned",
@@ -10996,6 +11933,32 @@
             "apps/server/tests/unit/fr250-navigation.test.js",
             "apps/server/tests/unit/project-work-route.test.js"
           ]
+        },
+        {
+          "id": "FR-307",
+          "title": "Warehouse console at /warehouse",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 1,
+          "testCount": 15,
+          "evidence": [
+            "apps/server/src/config/domains.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr184-stocktake.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/warehouse-console.test.js"
+          ]
         }
       ],
       "checks": {
@@ -11031,7 +11994,7 @@
           "details": {
             "routes": 204,
             "inventoried": 204,
-            "openApiPaths": 384,
+            "openApiPaths": 390,
             "missingFromOpenApi": 0
           }
         },
@@ -11930,6 +12893,102 @@
           ]
         },
         {
+          "id": "REQ-FR-301",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-301 is partial",
+          "evidence": [
+            "apps/server/src/app/(pm)/profile/page.jsx",
+            "apps/server/src/app/api/scope/route.js",
+            "apps/server/src/app/api/viewer/route.js",
+            "apps/server/src/components/layouts/AppShell.jsx",
+            "apps/server/src/components/layouts/BusinessShellGuard.jsx",
+            "apps/server/src/components/layouts/MobileShell.jsx",
+            "apps/server/src/components/layouts/TabletShell.jsx",
+            "apps/server/src/components/layouts/Topbar.jsx",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/src/modules/project-manager/application/backup-service.js",
+            "apps/server/src/modules/project-manager/application/managed-blob-recovery-custody.js",
+            "apps/server/src/modules/project-manager/application/managed-blob-recovery-repository.js",
+            "apps/server/src/modules/project-manager/application/managed-blob-recovery-service.js",
+            "apps/server/src/modules/project-manager/application/managed-blob-transfer-service.js",
+            "apps/server/src/modules/project-manager/application/project-feature-service.js",
+            "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+            "apps/server/tests/e2e/fr250-navigation.spec.js",
+            "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+            "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+            "apps/server/tests/e2e/fr301-pos-screen-lock.spec.js",
+            "apps/server/tests/e2e/navigation-reachability.spec.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-archive-legal-hold.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/crm-customer-erasure.test.js",
+            "apps/server/tests/integration/fr001-scope-crud.test.js",
+            "apps/server/tests/integration/fr038-business-membership-add.test.js",
+            "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr166-sales-order.test.js",
+            "apps/server/tests/integration/fr183-pos.test.js",
+            "apps/server/tests/integration/fr193-remove-controls.test.js",
+            "apps/server/tests/integration/fr236-knowledge-candidate.test.js",
+            "apps/server/tests/integration/identity-erase-group-speakers.test.js",
+            "apps/server/tests/integration/identity-erase-speaker-events.test.js",
+            "apps/server/tests/integration/identity-erase.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
+            "apps/server/tests/integration/managed-blob-recovery.test.js",
+            "apps/server/tests/integration/managed-blob-transfer.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/mfa-totp-lifecycle.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/password-reset-flow.test.js",
+            "apps/server/tests/integration/phase-b-identity-erasure.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pos-screen-lock-route-matrix.test.js",
+            "apps/server/tests/integration/pos-screen-lock.test.js",
+            "apps/server/tests/integration/project-feature-graph.test.js",
+            "apps/server/tests/integration/project-feature-mutations.test.js",
+            "apps/server/tests/integration/server-line-jobs.test.js",
+            "apps/server/tests/postgres/smartgift-drop-migration.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/auth-service.test.js",
+            "apps/server/tests/unit/authorization-seam-routes.test.js",
+            "apps/server/tests/unit/business-shell-guard.test.js",
+            "apps/server/tests/unit/commerce-routes.test.js",
+            "apps/server/tests/unit/entry-routing-boundary.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr046-auth-route.test.js",
+            "apps/server/tests/unit/fr046-session-port.test.js",
+            "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+            "apps/server/tests/unit/iam-session.test.js",
+            "apps/server/tests/unit/identity/pos-lock-client.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-migration.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-rules.test.js",
+            "apps/server/tests/unit/identity/pos-screen-lock-session-readers.test.js",
+            "apps/server/tests/unit/identity/session-assurance.test.js",
+            "apps/server/tests/unit/membership-grant-service.test.js",
+            "apps/server/tests/unit/membership-lifecycle-service.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/mobile-shell-render.test.js",
+            "apps/server/tests/unit/operator-bootstrap.test.js",
+            "apps/server/tests/unit/password-reset-service.test.js",
+            "apps/server/tests/unit/platform-control-entry-link.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/profile-permission-service.test.js",
+            "apps/server/tests/unit/project-feature-service.test.js",
+            "apps/server/tests/unit/scope-view-context.test.js",
+            "apps/server/tests/unit/sign-out.test.js",
+            "apps/server/tests/unit/topbar-no-dropdown.test.js",
+            "apps/server/tests/unit/viewer-failure.test.js",
+            "apps/server/tests/unit/viewer-gate.test.js"
+          ]
+        },
+        {
           "id": "REQ-FR-302",
           "severity": "medium",
           "check": "requirements",
@@ -11994,6 +13053,30 @@
             "apps/server/tests/unit/delivery-governance-ui.test.js",
             "apps/server/tests/unit/fr250-navigation.test.js",
             "apps/server/tests/unit/project-work-route.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-307",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-307 is partial",
+          "evidence": [
+            "apps/server/src/config/domains.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr184-stocktake.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/warehouse-console.test.js"
           ]
         }
       ],
@@ -12255,7 +13338,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 38
+          "testCount": 39
         },
         {
           "id": "FR-268",
@@ -12393,6 +13476,7 @@
         "apps/server/tests/unit/fr269-business-kpi-status.test.js",
         "apps/server/tests/unit/fr270-business-wig-execution-ui.test.js",
         "apps/server/tests/unit/fr271-smart-checks.test.js",
+        "apps/server/tests/unit/identity/pos-lock-client.test.js",
         "apps/server/tests/unit/inventory-routes.test.js",
         "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
         "apps/server/tests/unit/marketing-navigation.test.js",
@@ -13002,12 +14086,13 @@
           "title": "Team as an organisational grouping",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 8,
-          "testCount": 19
+          "codeCount": 10,
+          "testCount": 21
         }
       ],
       "evidence": [
         "apps/server/prisma/seed.js",
+        "apps/server/src/app/(pm)/projects/[projectId]/team/page.jsx",
         "apps/server/src/app/(pm)/projects/page.jsx",
         "apps/server/src/app/api/projects/[id]/teams/route.js",
         "apps/server/src/app/api/projects/overview/route.js",
@@ -13026,6 +14111,7 @@
         "apps/server/src/modules/project-manager/application/projects-dashboard-read-model.js",
         "apps/server/src/modules/project-manager/application/team-service.js",
         "apps/server/src/modules/project-manager/components/ProjectModal.jsx",
+        "apps/server/src/modules/project-manager/components/ProjectTeamGrouping.jsx",
         "apps/server/src/modules/project-manager/components/project-status-options.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
@@ -13071,6 +14157,8 @@
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/project-list-contract.test.js",
         "apps/server/tests/unit/project-status-options.test.js",
+        "apps/server/tests/unit/project-team-grouping.test.js",
+        "apps/server/tests/unit/project-team-service.test.js",
         "apps/server/tests/unit/projects-dashboard-read-model.test.js",
         "apps/server/tests/unit/projects-dashboard-schema-migration.test.js",
         "apps/server/tests/unit/projects-dashboard-ui.test.js",
@@ -15332,8 +16420,8 @@
           "title": "Every stock movement may name where it came from and where it went, and a transfer is the only way stock changes place",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 13,
-          "testCount": 23
+          "codeCount": 14,
+          "testCount": 25
         },
         {
           "id": "FR-175",
@@ -15449,6 +16537,7 @@
         "apps/server/src/modules/inventory/application/location-transfer-service.js",
         "apps/server/src/modules/inventory/application/warehouse-location-service.js",
         "apps/server/src/modules/inventory/components/recipe-ui.js",
+        "apps/server/src/modules/inventory/components/warehouse/WarehouseConsole.jsx",
         "apps/server/src/modules/inventory/domain/inventory-costing.js",
         "apps/server/src/modules/inventory/domain/inventory-stocktake.js",
         "apps/server/src/modules/inventory/domain/inventory-wip.js",
@@ -15463,6 +16552,7 @@
         "apps/server/tests/e2e/fr156-inventory-recipes.spec.js",
         "apps/server/tests/e2e/fr184-stocktake.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+        "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
         "apps/server/tests/integration/backup.test.js",
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
         "apps/server/tests/integration/fr075-restore-authorization.test.js",
@@ -15512,6 +16602,7 @@
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/scm-console-routes.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
+        "apps/server/tests/unit/warehouse-console.test.js",
         "apps/server/tests/unit/warehouse-location.test.js"
       ]
     },
@@ -19382,7 +20473,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 5,
-          "testCount": 7
+          "testCount": 8
         }
       ],
       "evidence": [
@@ -19395,6 +20486,7 @@
         "apps/server/tests/integration/tenant-relationship-boundary.test.js",
         "apps/server/tests/unit/fr036-team-authorization.test.js",
         "apps/server/tests/unit/fr089-br018-team-grants-nothing.test.js",
+        "apps/server/tests/unit/project-team-grouping.test.js",
         "apps/server/tests/unit/project-team-service.test.js",
         "apps/server/tests/unit/team-invite-ui-polish.test.js",
         "apps/server/tests/unit/viewer-authority.test.js"
@@ -19425,7 +20517,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 17,
-          "testCount": 27
+          "testCount": 28
         }
       ],
       "evidence": [
@@ -19469,6 +20561,7 @@
         "apps/server/tests/unit/platform-users-page-render.test.js",
         "apps/server/tests/unit/platform-users-view.test.js",
         "apps/server/tests/unit/profile-permission-service.test.js",
+        "apps/server/tests/unit/project-team-grouping.test.js",
         "apps/server/tests/unit/project-team-service.test.js",
         "apps/server/tests/unit/team-invite-ui-polish.test.js",
         "apps/server/tests/unit/viewer-authority.test.js",
@@ -19752,7 +20845,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 30,
-          "testCount": 30
+          "testCount": 31
         }
       ],
       "evidence": [
@@ -19808,6 +20901,7 @@
         "apps/server/tests/unit/fr046-auth-route.test.js",
         "apps/server/tests/unit/fr056-landing.test.js",
         "apps/server/tests/unit/fr120-signup-page.test.js",
+        "apps/server/tests/unit/identity/pos-lock-client.test.js",
         "apps/server/tests/unit/password-reset-page.test.js",
         "apps/server/tests/unit/platform-control-entry-link.test.js",
         "apps/server/tests/unit/route-reachability.test.js",
@@ -19844,7 +20938,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 95,
-          "testCount": 103
+          "testCount": 105
         }
       ],
       "evidence": [
@@ -19978,6 +21072,7 @@
         "apps/server/tests/integration/fr269-business-kpi-mutation.test.js",
         "apps/server/tests/integration/password-reset-flow.test.js",
         "apps/server/tests/integration/plan-delta-moves.test.js",
+        "apps/server/tests/integration/pos-screen-lock.test.js",
         "apps/server/tests/integration/project-core.test.js",
         "apps/server/tests/integration/session-idle-multi-instance.test.js",
         "apps/server/tests/integration/work-listing-scope.test.js",
@@ -20016,6 +21111,7 @@
         "apps/server/tests/unit/fr120-signup-service.test.js",
         "apps/server/tests/unit/fr124-product-readiness-read-model.test.js",
         "apps/server/tests/unit/iam-session.test.js",
+        "apps/server/tests/unit/identity/pos-lock-client.test.js",
         "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
         "apps/server/tests/unit/logout-all-card.test.js",
         "apps/server/tests/unit/mobile-nav.test.js",
@@ -20592,7 +21688,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 54
+          "testCount": 55
         }
       ],
       "evidence": [
@@ -20644,6 +21740,7 @@
         "apps/server/tests/unit/fr061-per-business-domain-visibility.test.js",
         "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
         "apps/server/tests/unit/fr190-line-transport-health.test.js",
+        "apps/server/tests/unit/identity/pos-lock-client.test.js",
         "apps/server/tests/unit/inventory-routes.test.js",
         "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
         "apps/server/tests/unit/line-oa-account-routes.test.js",
@@ -23001,6 +24098,7 @@
       ],
       "primaryDomain": "inventory",
       "contributorDomains": [
+        "inventory",
         "project-manager"
       ],
       "useCase": "เจ้าของธุรกิจที่ขายเฉพาะบริการเข้าไปที่ตั้งค่า แล้วปิดสวิตช์ Physical Stock ทันทีที่ปิด โมดูล Warehouse หายไปจากแถบเมนูบนและเมนูซ้ายของ SCM ทั้งหมด ไม่ใช่แค่กดไม่ได้ ธุรกิจอื่นที่มีสต๊อกจริงยังเห็น Warehouse เหมือนเดิมเพราะค่าเริ่มต้นเปิดไว้",
@@ -23014,12 +24112,13 @@
           "title": "A Business declares feature capabilities (Business.capabilitiesJson), distinct from a Membership grant",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 8,
-          "testCount": 23
+          "codeCount": 9,
+          "testCount": 24
         }
       ],
       "evidence": [
         "apps/server/src/app/(pm)/settings/page.jsx",
+        "apps/server/src/app/(pm)/warehouse/page.jsx",
         "apps/server/src/app/api/businesses/[id]/capabilities/route.js",
         "apps/server/src/components/layouts/DomainBar.jsx",
         "apps/server/src/components/layouts/Sidebar.jsx",
@@ -23029,6 +24128,7 @@
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+        "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
         "apps/server/tests/integration/adaptive-shell.test.js",
         "apps/server/tests/integration/business-provisioning-template.test.js",
@@ -23244,8 +24344,8 @@
           "title": "Atomic POS checkout composes existing Commerce orders, pending payments and Inventory",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 14,
-          "testCount": 12
+          "codeCount": 15,
+          "testCount": 14
         }
       ],
       "evidence": [
@@ -23260,13 +24360,16 @@
         "apps/server/src/modules/commerce/components/UnsureSale.jsx",
         "apps/server/src/modules/commerce/components/phone/PosPhone.jsx",
         "apps/server/src/modules/commerce/components/tablet/PosTablet.jsx",
+        "apps/server/src/modules/inventory/application/inventory-stock-service.js",
         "apps/server/src/modules/inventory/application/scm-core-facade.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/branch-reference-reader.js",
         "apps/server/tests/e2e/fr186-billing-pos.spec.js",
         "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
         "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+        "apps/server/tests/integration/fr155-inventory-stock.test.js",
         "apps/server/tests/integration/fr183-pos.test.js",
+        "apps/server/tests/integration/fr184-inventory-stocktake.test.js",
         "apps/server/tests/integration/fr186-billing.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/scm-core-facade-http.test.js",
@@ -25220,6 +26323,161 @@
       ]
     },
     {
+      "id": "FR-301",
+      "title": "POS screen lock with a PIN per staff member: an OWNER turns it on per Business (off by default) and sets the idle time (default 1 minute, 10 second warning) and optional lock after each sale (default off). A shared counter device locks when idle, on a lock button or after a sale; the lock screen lists staff by name and each unlocks with their own 4 to 6 digit PIN, with password sign-in after 5 wrong attempts. A PIN unlock gives cashier access only, also for an OWNER. A pending cart survives the lock, another person may continue it and the sale is recorded under whoever saves it. Staff set their own PIN and an OWNER may set a staff PIN. The server enforces the lock.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-301"
+      ],
+      "primaryDomain": "identity",
+      "contributorDomains": [
+        "commerce",
+        "identity",
+        "project-manager"
+      ],
+      "useCase": "ล็อกจอเครื่องขายที่ใช้ร่วมกัน พนักงานปลดล็อกด้วย PIN ของตัวเอง บิลที่ค้างยังอยู่ และขายในชื่อคนที่กดบันทึก",
+      "progressPercent": 80,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-301 is partial"
+      ],
+      "requirements": [
+        {
+          "id": "FR-301",
+          "title": "POS screen lock with a PIN per staff member",
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 48,
+          "testCount": 73
+        }
+      ],
+      "evidence": [
+        "apps/server/src/app/(pm)/commerce/pos/lock/page.jsx",
+        "apps/server/src/app/(pm)/profile/page.jsx",
+        "apps/server/src/app/api/auth/pos-lock/_respond.js",
+        "apps/server/src/app/api/auth/pos-lock/heartbeat/route.js",
+        "apps/server/src/app/api/auth/pos-lock/lock/route.js",
+        "apps/server/src/app/api/auth/pos-lock/pins/route.js",
+        "apps/server/src/app/api/auth/pos-lock/settings/route.js",
+        "apps/server/src/app/api/auth/pos-lock/status/route.js",
+        "apps/server/src/app/api/auth/pos-lock/unlock/route.js",
+        "apps/server/src/app/api/commerce/orders/[id]/route.js",
+        "apps/server/src/app/api/commerce/orders/route.js",
+        "apps/server/src/app/api/commerce/pos/catalogue/route.js",
+        "apps/server/src/app/api/commerce/pos/checkout/route.js",
+        "apps/server/src/app/api/scope/route.js",
+        "apps/server/src/app/api/viewer/route.js",
+        "apps/server/src/components/layouts/AppShell.jsx",
+        "apps/server/src/components/layouts/BusinessShellGuard.jsx",
+        "apps/server/src/components/layouts/MobileShell.jsx",
+        "apps/server/src/components/layouts/TabletShell.jsx",
+        "apps/server/src/components/layouts/Topbar.jsx",
+        "apps/server/src/lib/business-shell-guard.js",
+        "apps/server/src/lib/pos-lock-client.js",
+        "apps/server/src/modules/commerce/components/PosWorkspace.jsx",
+        "apps/server/src/modules/identity/auth-service.js",
+        "apps/server/src/modules/identity/counter-authority.js",
+        "apps/server/src/modules/identity/counter-lock.js",
+        "apps/server/src/modules/identity/erase-principal.js",
+        "apps/server/src/modules/identity/membership-grant-service.js",
+        "apps/server/src/modules/identity/membership-lifecycle-service.js",
+        "apps/server/src/modules/identity/pin-viewer.js",
+        "apps/server/src/modules/identity/pos-lock-service.js",
+        "apps/server/src/modules/identity/profile-permission-service.js",
+        "apps/server/src/modules/identity/request-viewer.js",
+        "apps/server/src/modules/identity/session-assurance.js",
+        "apps/server/src/modules/identity/session-port.js",
+        "apps/server/src/modules/identity/staff-pin.js",
+        "apps/server/src/modules/identity/ui/OwnPinCard.jsx",
+        "apps/server/src/modules/identity/ui/PinForm.jsx",
+        "apps/server/src/modules/identity/ui/PosLock.jsx",
+        "apps/server/src/modules/identity/ui/PosLockScreen.jsx",
+        "apps/server/src/modules/identity/ui/PosLockSettings.jsx",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
+        "apps/server/src/modules/project-manager/application/backup-service.js",
+        "apps/server/src/modules/project-manager/application/managed-blob-recovery-custody.js",
+        "apps/server/src/modules/project-manager/application/managed-blob-recovery-repository.js",
+        "apps/server/src/modules/project-manager/application/managed-blob-recovery-service.js",
+        "apps/server/src/modules/project-manager/application/managed-blob-transfer-service.js",
+        "apps/server/src/modules/project-manager/application/project-feature-service.js",
+        "apps/server/tests/e2e/fr186-billing-pos.spec.js",
+        "apps/server/tests/e2e/fr250-navigation.spec.js",
+        "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+        "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+        "apps/server/tests/e2e/fr301-pos-screen-lock.spec.js",
+        "apps/server/tests/e2e/navigation-reachability.spec.js",
+        "apps/server/tests/integration/backup.test.js",
+        "apps/server/tests/integration/crm-archive-legal-hold.test.js",
+        "apps/server/tests/integration/crm-conversation-analysis.test.js",
+        "apps/server/tests/integration/crm-customer-erasure.test.js",
+        "apps/server/tests/integration/fr001-scope-crud.test.js",
+        "apps/server/tests/integration/fr038-business-membership-add.test.js",
+        "apps/server/tests/integration/fr074-scope-creation-authorization.test.js",
+        "apps/server/tests/integration/fr075-restore-authorization.test.js",
+        "apps/server/tests/integration/fr166-sales-order.test.js",
+        "apps/server/tests/integration/fr183-pos.test.js",
+        "apps/server/tests/integration/fr193-remove-controls.test.js",
+        "apps/server/tests/integration/fr236-knowledge-candidate.test.js",
+        "apps/server/tests/integration/identity-erase-group-speakers.test.js",
+        "apps/server/tests/integration/identity-erase-speaker-events.test.js",
+        "apps/server/tests/integration/identity-erase.test.js",
+        "apps/server/tests/integration/line-non-text-admission.test.js",
+        "apps/server/tests/integration/line-server-backup.test.js",
+        "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
+        "apps/server/tests/integration/managed-blob-recovery-custody.test.js",
+        "apps/server/tests/integration/managed-blob-recovery.test.js",
+        "apps/server/tests/integration/managed-blob-transfer.test.js",
+        "apps/server/tests/integration/marketing-backup.test.js",
+        "apps/server/tests/integration/marketing-content-backup.test.js",
+        "apps/server/tests/integration/mfa-totp-lifecycle.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/integration/password-reset-flow.test.js",
+        "apps/server/tests/integration/phase-b-identity-erasure.test.js",
+        "apps/server/tests/integration/phase-b-recovery.test.js",
+        "apps/server/tests/integration/phase-b-web-recovery.test.js",
+        "apps/server/tests/integration/pos-screen-lock-route-matrix.test.js",
+        "apps/server/tests/integration/pos-screen-lock.test.js",
+        "apps/server/tests/integration/project-feature-graph.test.js",
+        "apps/server/tests/integration/project-feature-mutations.test.js",
+        "apps/server/tests/integration/server-line-jobs.test.js",
+        "apps/server/tests/postgres/smartgift-drop-migration.test.js",
+        "apps/server/tests/unit/agent-mission-recovery.test.js",
+        "apps/server/tests/unit/auth-service.test.js",
+        "apps/server/tests/unit/authorization-seam-routes.test.js",
+        "apps/server/tests/unit/business-shell-guard.test.js",
+        "apps/server/tests/unit/commerce-routes.test.js",
+        "apps/server/tests/unit/entry-routing-boundary.test.js",
+        "apps/server/tests/unit/fr045-backup-contract.test.js",
+        "apps/server/tests/unit/fr046-auth-route.test.js",
+        "apps/server/tests/unit/fr046-session-port.test.js",
+        "apps/server/tests/unit/fr062-permissions-read-scope.test.js",
+        "apps/server/tests/unit/iam-session.test.js",
+        "apps/server/tests/unit/identity/pos-lock-client.test.js",
+        "apps/server/tests/unit/identity/pos-screen-lock-migration.test.js",
+        "apps/server/tests/unit/identity/pos-screen-lock-rules.test.js",
+        "apps/server/tests/unit/identity/pos-screen-lock-session-readers.test.js",
+        "apps/server/tests/unit/identity/session-assurance.test.js",
+        "apps/server/tests/unit/membership-grant-service.test.js",
+        "apps/server/tests/unit/membership-lifecycle-service.test.js",
+        "apps/server/tests/unit/mobile-nav.test.js",
+        "apps/server/tests/unit/mobile-shell-render.test.js",
+        "apps/server/tests/unit/operator-bootstrap.test.js",
+        "apps/server/tests/unit/password-reset-service.test.js",
+        "apps/server/tests/unit/platform-control-entry-link.test.js",
+        "apps/server/tests/unit/pricing-backup.test.js",
+        "apps/server/tests/unit/profile-permission-service.test.js",
+        "apps/server/tests/unit/project-feature-service.test.js",
+        "apps/server/tests/unit/scope-view-context.test.js",
+        "apps/server/tests/unit/sign-out.test.js",
+        "apps/server/tests/unit/topbar-no-dropdown.test.js",
+        "apps/server/tests/unit/viewer-failure.test.js",
+        "apps/server/tests/unit/viewer-gate.test.js"
+      ]
+    },
+    {
       "id": "FR-302",
       "title": "Project review queue: an authorized reader of one Project sees every FR-272 approval request of that Project across execution runs, with state, action class, expected effect, requester and expiry, a pending request past its expiry shown as expired; a current eligible reviewer other than the requester approves, or rejects with a reason, through the existing FR-272 decision route. Reading creates and changes nothing, and no request producer, grant or eligibility rule is added.",
       "kind": "requirement",
@@ -25380,6 +26638,60 @@
         "apps/server/tests/unit/delivery-governance-ui.test.js",
         "apps/server/tests/unit/fr250-navigation.test.js",
         "apps/server/tests/unit/project-work-route.test.js"
+      ]
+    },
+    {
+      "id": "FR-307",
+      "title": "Warehouse console at `/warehouse`: the `warehouse` slot of SCM opens as a place-first view over the Inventory ledger. It lists every storage location that is active or holds stock with its on-hand units and SKU count, reports the stock that names no location as its own unlocated entry, and shows the SKUs held at the selected location. From a location a user moves stock to another location through the existing atomic transfer, and opens the Inventory stocktake desk with that location preselected. It adds no model, migration, API or write path: reading and writing keep the Inventory grant and authority, the slot keeps its `warehouse` grant and the `physicalStock` capability gate, and creating or editing locations stays in Inventory.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-307"
+      ],
+      "primaryDomain": "inventory",
+      "contributorDomains": [
+        "inventory",
+        "project-manager"
+      ],
+      "useCase": "ดูว่าแต่ละจุดจัดเก็บมีอะไรอยู่ ย้ายของออกจากจุดนั้น และเปิดตรวจนับจุดนั้นได้จากหน้าคลังสินค้า",
+      "progressPercent": 80,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-307 is partial"
+      ],
+      "requirements": [
+        {
+          "id": "FR-307",
+          "title": "Warehouse console at /warehouse",
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 6,
+          "testCount": 15
+        }
+      ],
+      "evidence": [
+        "apps/server/src/app/(pm)/inventory/stocktakes/page.jsx",
+        "apps/server/src/app/(pm)/warehouse/page.jsx",
+        "apps/server/src/config/domains.js",
+        "apps/server/src/modules/inventory/components/warehouse/MoveSheet.jsx",
+        "apps/server/src/modules/inventory/components/warehouse/WarehouseConsole.jsx",
+        "apps/server/src/modules/inventory/ui/warehouse-view.js",
+        "apps/server/tests/e2e/fr041-business-first.spec.js",
+        "apps/server/tests/e2e/fr184-stocktake.spec.js",
+        "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+        "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
+        "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/business-capability-navigation.test.js",
+        "apps/server/tests/unit/crm-group-navigation.test.js",
+        "apps/server/tests/unit/domain-navigation.test.js",
+        "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+        "apps/server/tests/unit/inventory-routes.test.js",
+        "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+        "apps/server/tests/unit/marketing-navigation.test.js",
+        "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/scm-group-navigation.test.js",
+        "apps/server/tests/unit/warehouse-console.test.js"
       ]
     }
   ],

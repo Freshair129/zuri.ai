@@ -8,7 +8,8 @@ import { INVENTORY_TABS } from '@/lib/module-tabs'
 
 // @req FR-184 — the existing Inventory console gains a physical count desk:
 // explicit NONE/LOT observations, durable preview, stale refusal and one retry key.
-// @spec ADR-074; BR-008; SEC-001
+// @req FR-307 — `?locationId=` preselects the location the Warehouse console counts.
+// @spec ADR-074; BR-008; SEC-001; ADR-129 D4
 // @tested tests/e2e/fr184-stocktake.spec.js
 
 const inputClass = 'w-full rounded-lg border border-[var(--border)] bg-white p-2 text-sm'
@@ -72,6 +73,10 @@ function StocktakeDesk({ businessId }) {
       if (!alive.current) return
       setProducts(stock.products ?? [])
       setLocations(rows)
+      // Read once the reads land: a client-side link updates the address only
+      // after this desk first renders. A location this Business lacks is ignored.
+      const requested = new URL(window.location.href).searchParams.get('locationId')
+      if (rows.some(row => row.id === requested && row.status !== 'ARCHIVED')) setLocationId(current => current || requested)
     }).catch(error => { if (alive.current && error.name !== 'AbortError') setError(errorText(error)) })
       .finally(() => { if (alive.current) setLoading(false) })
 

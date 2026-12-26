@@ -1,3 +1,4 @@
+import { isUnrestrictedSession } from '@/modules/identity/counter-lock' // FR-301
 import { createHash, randomUUID } from 'node:crypto'
 import { z, ZodError } from 'zod'
 import prisma from '@/lib/db'
@@ -415,10 +416,11 @@ async function reproveMutationAuthority(tx, scope, { projectId, viewer, session,
 
   const liveSession = await tx.session.findUnique({
     where: { id: session.sessionId },
-    select: { id: true, personId: true, status: true, expiresAt: true },
+    select: { id: true, personId: true, status: true, expiresAt: true, assurance: true, lockedAt: true, counterBusinessId: true, counterIdleSeconds: true, counterActivityAt: true },
   })
   const expiresAt = liveSession?.expiresAt ? new Date(liveSession.expiresAt).getTime() : NaN
-  if (!liveSession
+  // @req FR-301 — a locked or PIN Session is no authority here.
+  if (!isUnrestrictedSession(liveSession, authorityNow.getTime())
     || liveSession.personId !== session.principalId
     || liveSession.status !== 'ACTIVE'
     || !Number.isFinite(expiresAt)

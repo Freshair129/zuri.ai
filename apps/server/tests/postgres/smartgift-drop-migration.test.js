@@ -151,6 +151,19 @@ describe('SmartGift Business drop migration', () => {
       expect(await count('Message', 'WHERE id = $1', ['msg-sg'])).toBe(1)
     })
 
+    it('still runs where the screen-lock tables have not been created yet (FR-301 applied later)', async () => {
+      await client.query('ALTER TABLE "StaffPosPin" RENAME TO "StaffPosPin_absent"')
+      await client.query('ALTER TABLE "CounterLockSetting" RENAME TO "CounterLockSetting_absent"')
+      await client.query(`SET zuri.smartgift_drop_dry_run = 'on'`)
+      try {
+        await expect(client.query(MIGRATION)).rejects.toThrow(/SMARTGIFT_DROP_DRY_RUN/)
+      } finally {
+        await client.query('RESET zuri.smartgift_drop_dry_run')
+        await client.query('ALTER TABLE "StaffPosPin_absent" RENAME TO "StaffPosPin"')
+        await client.query('ALTER TABLE "CounterLockSetting_absent" RENAME TO "CounterLockSetting"')
+      }
+    })
+
     it('deletes exactly the target Business and its dependants, keeps everything else', async () => {
       notices.length = 0
       await client.query(MIGRATION)

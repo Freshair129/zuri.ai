@@ -123,7 +123,8 @@ async function viewerForSubject(subject, resolveRequestViewer) {
   try {
     return await resolveRequestViewer(request)
   } catch (error) {
-    if (Number(error?.status) === 401) return null
+    // FR-301 — a locked (423) or PIN (403) Session is not a live subject either.
+    if ([401, 403, 423].includes(Number(error?.status))) return null
     throw error
   }
 }

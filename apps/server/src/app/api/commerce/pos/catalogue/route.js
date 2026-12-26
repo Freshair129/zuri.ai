@@ -1,5 +1,5 @@
 import { handle, queryParams } from '@/app/api/_helpers'
-import { resolveRequestViewer } from '@/modules/identity/request-viewer'
+import { armCounterSession, resolvePosRequest } from '@/modules/identity/pos-lock-service'
 import { getPosTerminalCatalogue } from '@/modules/commerce/application/pos-cashier-service'
 
 // @req FR-183 — returns active product identity, recomputed on-hand and active
@@ -12,8 +12,11 @@ export const dynamic = 'force-dynamic'
 
 export async function GET(request) {
   return handle(async () => {
-    const viewer = await resolveRequestViewer(request)
+    // @req FR-301 — using the counter of a Business with the lock on arms this Session.
+    const { viewer, session } = await resolvePosRequest(request)
     const query = queryParams(request)
-    return getPosTerminalCatalogue(query?.businessId, { viewer })
+    const catalogue = await getPosTerminalCatalogue(query?.businessId, { viewer })
+    await armCounterSession({ session, viewer, businessId: catalogue.businessId })
+    return catalogue
   })
 }

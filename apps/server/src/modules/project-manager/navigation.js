@@ -18,8 +18,8 @@ import {
 // metadata only: grants, route guards, and API ownership remain unchanged.
 // @req FR-251 — the existing Delivery Design module gains one read-only
 // Execution Domains Project tab while its Business surfaces stay planned.
-// @req FR-252 — the approved read-only Feature authority is reachable only
-// from the authorized Project Delivery Design context.
+// @req FR-252 — the approved Feature authority is reachable only
+// from the authorized Project Delivery Design context, where owners can edit.
 // @req FR-305 — Delivery Governance is live at Business level (Project picker)
 // and in a Project (reviews, release evidence, activity); Risks stays planned.
 // @spec ADR-096, docs/architecture/project-manager-system/22-NAVIGATION-IMPLEMENTATION-BASELINE.md
@@ -88,7 +88,7 @@ export const PM_MODULES = [
     ],
     projectTabs: [
       { id: 'dd.domains', label: 'โดเมนการดำเนินงาน', suffix: '/domain-view', readOnly: true },
-      { id: 'dd.features', label: 'ฟีเจอร์', suffix: '/feature-view', readOnly: true },
+      { id: 'dd.features', label: 'ฟีเจอร์', suffix: '/feature-view' },
     ],
     plannedProjectTabs: [
       { id: 'dd.requirements', label: 'ข้อกำหนด' },

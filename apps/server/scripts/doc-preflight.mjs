@@ -988,7 +988,8 @@ if (existsSync(BACKUP_SERVICE) && existsSync(PRISMA_SCHEMA)) {
 const ROUTE_VIEWER_BASELINE = path.join(SPEC_PACK, '.route-viewer-baseline.json')
 {
   const MUTATING = /export\s+async\s+function\s+(POST|PATCH|PUT|DELETE)\b/
-  const RESOLVES = /resolveRequestViewer|resolveViewer/
+  // resolvePosRequest (FR-301) resolves through resolveRequestViewer.
+  const RESOLVES = /resolveRequestViewer|resolveViewer|resolvePosRequest/
   // Structurally exempt, not baselined debt: authentication lifecycle endpoints
   // establish or clear the session and therefore cannot require a viewer first.
   // They are exemptions rather than baseline entries because resolving a viewer
@@ -1004,7 +1005,12 @@ const ROUTE_VIEWER_BASELINE = path.join(SPEC_PACK, '.route-viewer-baseline.json'
   const IS_AUTH_LIFECYCLE_ENDPOINT = (p) =>
     p.includes('/api/auth/login/') || p.includes('/api/auth/logout/') ||
     p.includes('/api/auth/signup/') ||
-    p.includes('/api/auth/reset-password/') || p.split('/').includes('session')
+    p.includes('/api/auth/reset-password/') || p.split('/').includes('session') ||
+    // FR-301 / ADR-127 — the screen lock's own session transitions. They act on
+    // the cookie's Session, including a locked one that has no viewer. Named
+    // path by path so a later pos-lock write (settings, pins) is still checked.
+    p.includes('/api/auth/pos-lock/heartbeat/') || p.includes('/api/auth/pos-lock/lock/') ||
+    p.includes('/api/auth/pos-lock/unlock/')
   // FR-123 / ADR-052 — the plugin credential lifecycle is the same class one
   // boundary out. `POST /api/plugin/auth/token` authenticates with a one-time
   // PKCE-bound authorization code and `POST /api/plugin/auth/revoke` with the

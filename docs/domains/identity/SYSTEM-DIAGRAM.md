@@ -374,6 +374,23 @@ checks its own bearer, signature or token instead. Nothing global stands in fron
 of a route that checks none of these: that control is each route's own code and
 tests.
 
+### 6.1 POS screen lock (FR-301, ADR-127)
+
+```mermaid
+stateDiagram-v2
+    [*] --> Unarmed: password or passkey sign-in
+    Unarmed --> Armed: POS catalogue or checkout, lock enabled
+    Armed --> Locked: idle limit + 15 s, or lock button, or after a sale
+    Locked --> PinSession: correct PIN (old row revoked, new row and cookie)
+    PinSession --> Locked: same rules
+    Locked --> [*]: password sign-in, logout, or 10 failed PINs
+```
+
+A locked Session answers 423 `SESSION_LOCKED`. A PIN Session is unauthenticated
+except on the routes that opt in, and answers 403 elsewhere. Routes:
+`GET /api/auth/pos-lock/status`, `POST .../heartbeat`, `.../lock`, `.../unlock`,
+`GET|PUT .../settings` (OWNER), `GET|PUT .../pins`.
+
 ## 7. Protection of cookie-authenticated writes
 
 Three controls exist. The first two cover every API write route; the third adds a

@@ -1,5 +1,6 @@
 import { PRODUCT_ENTITY } from '../../../kernel/inventory/inventory.js'
 import { customizationUnitCostSatang, movingAverageValuation } from '../../../kernel/inventory/inventory-costing.js'
+import { onHandAtLocation } from '../../../kernel/inventory/warehouse-location.js'
 import {
   CUSTOMIZATION_WORK_ORDER_ENTITY, customizationCompletionRule, customizationWorkOrderCode, grossIssueQuantity,
   reconcileCustomizationRun, workOrderDayKey, zCancelWorkOrder, zCompleteCustomizationWorkOrder, zOpenCustomizationWorkOrder, zWorkOrderAction,
@@ -7,14 +8,14 @@ import {
 import { denied, inventoryAuthority } from '../../../infrastructure/delegation.js'
 import { enqueueOutbox, recordAudit } from '../../../infrastructure/evidence.js'
 import { appendMovement } from './stock-ledger.js'
-import { transferInTransaction } from './transfers.js'
+import { heldForWorkOrder, transferInTransaction } from './transfers.js'
 import * as catalogRepo from '../adapters/catalog-repo.js'
 import * as repo from '../adapters/inventory-repo.js'
 import * as wipRepo from '../adapters/wip-repo.js'
 
 // @req FR-175 — raw cost after issue comes from the retained moving average.
 // @spec ADR-074 D2, D3, D4; BR-027
-// @tested test/component/inventory-work-orders.test.js
+// @tested test/component/inventory-work-orders.test.js, test/component/inventory-source-stock.test.js
 // Customization work orders (FR-176) inside SCM — port of apps/server
 // customization-work-order-service with the same codes, order of refusals and
 // audit actions. OPEN computes the gross issue (net + BR-029 buffer) and, unless
@@ -144,6 +145,12 @@ function release(sql, scope, id, data, ctx) {
   } else {
     const onHand = repo.onHandOf(sql, order.rawProductId)
     if (onHand < grossQty) throw failure(409, 'INVENTORY_INSUFFICIENT_STOCK', { required: grossQty, onHand })
+    // An order naming one location is completed from it, so it must hold the stock now.
+    const workLocationId = order.wipLocationId ?? order.sourceLocationId
+    if (workLocationId) {
+      const held = onHandAtLocation(wipRepo.movementsOf(sql, order.rawProductId), workLocationId)
+      if (held < grossQty) throw failure(409, 'INVENTORY_LOCATION_INSUFFICIENT_STOCK', { locationId: workLocationId, onHand: held, requested: grossQty })
+    }
   }
   if (wipRepo.casWorkOrder(sql, KIND, { id: order.id, version: order.version, change: { status: 'IN_PROGRESS', issuedQty: grossQty, startedAt: occurredAt }, now: ctx.now }) !== 1) throw failure(409, 'CUSTOMIZATION_WORK_ORDER_VERSION_CONFLICT')
   evidence(sql, scope, { entityId: order.id, action: 'CUSTOMIZATION_WORK_ORDER_RELEASED', business, version: order.version + 1, ctx, payload: { businessId: business.id, code: order.code, issuedQty: grossQty, plannedQty: order.plannedQty, scrapBufferQty: grossQty - order.plannedQty, transferred: Boolean(transfer), version: order.version + 1 } })
@@ -166,8 +173,8 @@ function complete(sql, scope, id, data, ctx) {
   const at = order.wipLocationId ?? order.sourceLocationId ?? null
   const shared = { businessId: business.id, reference, occurredAt, customerId: order.customerId ?? null, salesOrderId: order.salesOrderId ?? null, workOrderId: order.id, requestId: ctx.requestId }
   // 1. The worked units and the ruined ones leave raw stock as SEPARATE issues.
-  const consumed = rule.run.completedQty > 0 ? appendMovement(sql, scope, { ...shared, productId: raw.id, kind: 'ISSUE', quantity: rule.run.completedQty, reason: 'CUSTOMIZATION_CONSUMED', sourceLocationId: at }, { now: ctx.now }) : null
-  const scrapped = rule.run.scrapQty > 0 ? appendMovement(sql, scope, { ...shared, productId: raw.id, kind: 'ISSUE', quantity: rule.run.scrapQty, reason: 'CUSTOMIZATION_SCRAP', sourceLocationId: at }, { now: ctx.now }) : null
+  const consumed = rule.run.completedQty > 0 ? appendMovement(sql, scope, { ...shared, productId: raw.id, kind: 'ISSUE', quantity: rule.run.completedQty, reason: 'CUSTOMIZATION_CONSUMED', sourceLocationId: at }, { now: ctx.now, requireSourceStock: true }) : null
+  const scrapped = rule.run.scrapQty > 0 ? appendMovement(sql, scope, { ...shared, productId: raw.id, kind: 'ISSUE', quantity: rule.run.scrapQty, reason: 'CUSTOMIZATION_SCRAP', sourceLocationId: at }, { now: ctx.now, requireSourceStock: true }) : null
   // 2. The branded output arrives at raw landed cost + this run's added cost (null when the raw cost is unknown).
   const rawCost = movingAverageValuation(wipRepo.movementsOf(sql, raw.id)).unitCostSatang
   const addedCost = customizationUnitCostSatang({ setupCostSatang: order.setupCostSatang, runCostSatang: order.runCostSatang, plannedQty: order.plannedQty })
@@ -176,8 +183,11 @@ function complete(sql, scope, id, data, ctx) {
     ? appendMovement(sql, scope, { ...shared, productId: output.id, kind: 'RECEIPT', quantity: rule.run.completedQty, reason: 'CUSTOMIZATION_PRODUCED', targetLocationId: order.wipLocationId ?? null, costSatang: unitCostSatang, ...(output.trackingMode === 'LOT' ? { lotCode: data.outputLotCode } : {}) }, { now: ctx.now })
     : null
   // 3. The unused buffer is still blank hardware: back to the raw store.
-  const returned = rule.run.unusedBufferQty > 0 && order.wipLocationId && order.sourceLocationId
-    ? transferInTransaction(sql, scope, { productId: raw.id, sourceLocationId: order.wipLocationId, targetLocationId: order.sourceLocationId, quantity: rule.run.unusedBufferQty, reason: 'CUSTOMIZATION_BUFFER_RETURNED', reference, occurredAt }, { business, workOrderId: order.id, now: ctx.now, requestId: ctx.requestId })
+  const toReturn = rule.run.unusedBufferQty > 0 && order.wipLocationId && order.sourceLocationId
+    ? Math.min(rule.run.unusedBufferQty, heldForWorkOrder(sql, { workOrderId: order.id, productId: raw.id, locationId: order.wipLocationId }))
+    : 0
+  const returned = toReturn > 0
+    ? transferInTransaction(sql, scope, { productId: raw.id, sourceLocationId: order.wipLocationId, targetLocationId: order.sourceLocationId, quantity: toReturn, reason: 'CUSTOMIZATION_BUFFER_RETURNED', reference, occurredAt }, { business, workOrderId: order.id, now: ctx.now, requestId: ctx.requestId })
     : null
 
   const status = rule.blocked ? 'BLOCKED_SHORTAGE' : 'COMPLETED'
@@ -202,11 +212,14 @@ function cancel(sql, scope, id, data, ctx) {
   const occurredAt = iso(data.occurredAt) ?? ctx.now
   // What was issued and never worked is blank stock and goes back; what was already branded is a write-off a person decides (BR-028).
   const unworked = Math.max(0, order.issuedQty - order.completedQty - order.scrapQty)
-  const returned = unworked > 0 && order.wipLocationId && order.sourceLocationId
-    ? transferInTransaction(sql, scope, { productId: order.rawProductId, sourceLocationId: order.wipLocationId, targetLocationId: order.sourceLocationId, quantity: unworked, reason: 'CUSTOMIZATION_CANCELLED', reference: `CWO:${order.code}`, occurredAt }, { business, workOrderId: order.id, now: ctx.now, requestId: ctx.requestId })
+  const toReturn = unworked > 0 && order.wipLocationId && order.sourceLocationId
+    ? Math.min(unworked, heldForWorkOrder(sql, { workOrderId: order.id, productId: order.rawProductId, locationId: order.wipLocationId }))
+    : 0
+  const returned = toReturn > 0
+    ? transferInTransaction(sql, scope, { productId: order.rawProductId, sourceLocationId: order.wipLocationId, targetLocationId: order.sourceLocationId, quantity: toReturn, reason: 'CUSTOMIZATION_CANCELLED', reference: `CWO:${order.code}`, occurredAt }, { business, workOrderId: order.id, now: ctx.now, requestId: ctx.requestId })
     : null
   if (wipRepo.casWorkOrder(sql, KIND, { id: order.id, version: order.version, change: { status: 'CANCELLED', cancelledAt: occurredAt }, now: ctx.now }) !== 1) throw failure(409, 'CUSTOMIZATION_WORK_ORDER_VERSION_CONFLICT')
-  evidence(sql, scope, { entityId: order.id, action: 'CUSTOMIZATION_WORK_ORDER_CANCELLED', business, version: order.version + 1, ctx, payload: { businessId: business.id, code: order.code, returnedQty: unworked, reason: data.reason ?? null, version: order.version + 1 } })
+  evidence(sql, scope, { entityId: order.id, action: 'CUSTOMIZATION_WORK_ORDER_CANCELLED', business, version: order.version + 1, ctx, payload: { businessId: business.id, code: order.code, returnedQty: toReturn, reason: data.reason ?? null, version: order.version + 1 } })
   const fresh = wipRepo.workOrderById(sql, KIND, order.id)
   return { response: { order: customizationDto(fresh), returned }, affected: { workOrderId: order.id, version: fresh.version, status: fresh.status } }
 }

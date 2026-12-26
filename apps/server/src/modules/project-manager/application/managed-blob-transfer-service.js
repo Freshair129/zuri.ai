@@ -1,6 +1,7 @@
 // @req FR-293 — PM-owned, bounded export/preview/confirm with target-local custody.
 // @spec ADR-115, SEC-008
 // @tested tests/integration/managed-blob-transfer.test.js
+import { isUnrestrictedSession } from '@/modules/identity/counter-lock' // FR-301
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto'
 import path from 'node:path'
 import prisma from '@/lib/db'
@@ -132,7 +133,8 @@ export function createManagedBlobBackupTransferService({ db = prisma, env = proc
         OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] }, orderBy: { createdAt: 'asc' } }),
       db.person.findUnique({ where: { id: actorId }, select: { accessDisabledAt: true } }),
     ])
-    if (!persisted || persisted.personId !== actorId || persisted.tokenHash !== tokenHash || persisted.status !== 'ACTIVE'
+    // @req FR-301 — a locked or PIN Session is no authority here.
+    if (!isUnrestrictedSession(persisted, now.getTime()) || persisted.personId !== actorId || persisted.tokenHash !== tokenHash || persisted.status !== 'ACTIVE'
       || persisted.revokedAt || persisted.expiresAt <= now || !grant || !person || person.accessDisabledAt) {
       throw unavailable(401, 'AUTH_REQUIRED')
     }

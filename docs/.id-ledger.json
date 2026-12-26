@@ -427,6 +427,7 @@
     "FR-298",
     "FR-299",
     "FR-300",
+    "FR-301",
     "FR-302",
     "FR-303",
     "FR-304",
@@ -569,6 +570,7 @@
     "SDD-112",
     "SDD-113",
     "SDD-114",
+    "SDD-115",
     "SEC-001",
     "SEC-002",
     "SEC-003",
@@ -866,6 +868,7 @@
     "ADR-124",
     "ADR-125",
     "ADR-126",
+    "ADR-127",
     "ZV2-CR-001",
     "ZV2-CR-002",
     "ZV2-CR-003",
@@ -875,7 +878,9 @@
     "ZV2-CR-007",
     "ZV2-CR-008",
     "ZV2-CR-009",
-    "ZV2-CR-010"
+    "ZV2-CR-010",
+    "FR-307",
+    "ADR-129"
   ],
   "ids": {
     "BR-001": {
@@ -5542,6 +5547,19 @@
         }
       ]
     },
+    "FR-301": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "04bd32acfd26639d0a5cb26dd0087d34498a42629df1b7f5f96818b9c24c5ece",
+      "history": [
+        {
+          "anchor": "pos screen lock with a pin per staff member",
+          "since": "2026-12-25",
+          "reason": "declared"
+        }
+      ]
+    },
     "FR-302": {
       "family": "FR",
       "source": "docs/PRD-SDD-v1.0.md",
@@ -5589,6 +5607,19 @@
       "history": [
         {
           "anchor": "delivery governance navigation",
+          "since": "2026-12-25",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-307": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "4b3c8a2219d2725357cb289b8eea5f9968d313a3ea570c98605fc86edfc0a9b7",
+      "history": [
+        {
+          "anchor": "warehouse console at warehouse",
           "since": "2026-12-25",
           "reason": "declared"
         }
@@ -7416,6 +7447,19 @@
         {
           "anchor": "versioned binary source projection",
           "since": "2026-10-18",
+          "reason": "declared"
+        }
+      ]
+    },
+    "SDD-115": {
+      "family": "SDD",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "c4f5915be46d9ec4d1da69aee14b978e43a7577e7738680848610bb7427f07df",
+      "history": [
+        {
+          "anchor": "screen lock enforced on the persisted session",
+          "since": "2026-12-25",
           "reason": "declared"
         }
       ]
@@ -11388,6 +11432,19 @@
         }
       ]
     },
+    "ADR-127": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-127-POS-SCREEN-LOCK-AND-STAFF-PIN.md",
+      "status": "current",
+      "statement_digest": "2c011c162504395e3fc91bf9734dd092287ef15db849b0c40078fb49007c492e",
+      "history": [
+        {
+          "anchor": "pos screen lock and staff pin",
+          "since": "2026-12-25",
+          "reason": "declared"
+        }
+      ]
+    },
     "ZV2-CR-001": {
       "family": "ZV2-CR",
       "source": "docs/changes/ZV2-CR-001-MANAGED-LOCAL-FILES-AND-CACHE.md",
@@ -11514,6 +11571,19 @@
         {
           "anchor": "asset evidence intake execution",
           "since": "2026-09-02",
+          "reason": "declared"
+        }
+      ]
+    },
+    "ADR-129": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md",
+      "status": "current",
+      "statement_digest": "8309c34d7dfa8d60b70884dbf1aeb6ec2023b713dabc0e92c155987e8b30019d",
+      "history": [
+        {
+          "anchor": "the warehouse slot opens as a place first view",
+          "since": "2026-12-25",
           "reason": "declared"
         }
       ]

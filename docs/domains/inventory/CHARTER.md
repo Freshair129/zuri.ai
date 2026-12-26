@@ -28,15 +28,16 @@ owns_models:
   - InventoryCatalogIntake
 owns_routes:
   - src/app/(pm)/inventory/**
+  - src/app/(pm)/warehouse/**
   - src/app/api/inventory/**
   - src/app/api/internal/scm/**
 owns_code:
   - src/modules/inventory/**
 technical_owner: TD-INVENTORY
 status: active-foundation
-version: "1.8.0"
+version: "1.9.0"
 created_at: "2026-09-06T21:00:00+07:00"
-updated_at: "2026-11-13T10:00:00+07:00"
+updated_at: "2026-12-25T12:00:00+07:00"
 ---
 
 <!-- owns_routes are longest-prefix globs (ADR-025). The two claims reserve the
@@ -211,8 +212,9 @@ another, an intake that does not know the SKU exists. Since ADR-083:
   the source location's own ledger sum holds (units, serials and lots), so a
   transfer cannot move a location below zero. The same bound applies to a manual
   issue, de-kitting and work-order consumption that name a source; an issue that
-  names none is bounded Business-wide. A POS sale is not bounded by its location
-  yet. A work order naming one location is released only if that location holds the
+  names none is bounded Business-wide. A POS sale takes
+  from its location first and then from unlocated stock (goods receipts name no
+  location yet), one row for each, and is refused when both together are short. A work order naming one location is released only if that location holds the
   stock it will consume. A work order returns only what its own ledger rows still show at the work
   location, and a `BLOCKED_SHORTAGE` run takes no second completion.
 - `CustomizationWorkOrder`, `KittingWorkOrder` — work in progress (FR-176,
@@ -242,7 +244,7 @@ another, an intake that does not know the SKU exists. Since ADR-083:
 | Purchase orders, goods receipts, suppliers | Procurement (`docs/domains/procurement/CHARTER.md`, FR-164 / FR-165) | a goods receipt posts RECEIPT rows through this lane's exported `appendMovement` with `PO:<code>/GRN:<code>` as the reference; the PO and supplier stay Procurement's, and Procurement's role never widens this lane's write authority |
 | Physical company assets (equipment the Business owns and depreciates) | Asset Management | a different question — "what do we own" versus "what do we hold to sell or use up" |
 | COGS, journal posting, the books | future Finance | **inventory valuation** is owned here since ADR-074 D3: `StockMovement.costSatang` is the landed unit cost of a movement, integer satang, computed by `domain/inventory-costing.js`. It is a valuation of what we hold, not a book entry; `ProductMaster.baseCost` remains a catalogue attribute and is neither. The valuation rule and its scope are stated once, in [Valuation](#valuation--one-rule-one-scope-fr-175-adr-074-d3) |
-| Warehouse bins, stocktake campaigns and the Warehouse console | the reserved `warehouse` bar slot (ADR-069 D3), still `soon` | **locations themselves are owned here** since ADR-074 D1: the location columns are attributes of `StockMovement`, which only this lane may write, and splitting the table from the columns would put a foreign key across a charter boundary. What stays reserved is the bins-and-stocktake UI, not the model |
+| Warehouse bins and stocktake campaigns | not built; each needs its own requirement | **locations, and the Warehouse console at `/warehouse`, are owned here** (ADR-074 D1, ADR-129): the console is a place-first view over this lane's ledger under the `warehouse` grant, not a second module |
 | FlowAccount catalogue and stock synchronisation | future Integration lane | this lane records FlowAccount's item code for a tradeable set on `Product.flowAccountSku`, unique per Tenant and never a key (BR-002/BR-032), and refuses a kitting run whose output has none; pushing anything to FlowAccount is not this lane's |
 | The graph projection (Neo4j-style nodes and edges) | Knowledge / GKS | the relational rows are the source; a projection reads them |
 
@@ -453,6 +455,7 @@ from an import.
 
 | Version | Date | Status | Summary | Commit Hash | Agent |
 |---|---|---|---|---|---|
+| 1.9.0 | 2026-12-25 | active-foundation | Claims the Warehouse console route `/warehouse` (FR-307, ADR-129): a place-first view over the existing location, stock and transfer APIs. No model or API change | working-tree | Claude Sonnet 5.6 |
 | 1.8.0 | 2026-11-13 | active-foundation | Review findings C8/C14: exports the version-checked `setLotExpiryIfUnset` contract so Procurement no longer writes `ProductLot`, and reserves the movement reason `GOODS_RECEIPT` to the receipt writer whose cost is derived from recorded inputs. Valuation semantics unchanged | working-tree | Claude Sonnet 5.5 |
 | 1.7.0 | 2026-11-12 | active-foundation | States the valuation rule and its scope in one place: the moving weighted average of the stock on hand, per product and Business-wide, replayed from the ledger (FR-175, ADR-074 D3). Every cost projection now follows it; the all-time receipt average is kept only as a separately named purchasing statistic. No model, migration or ownership change | working-tree | Claude Fable 5.2 (lead), Codex gpt-6-luna (implementation) |
 | 1.6.0 | 2026-10-23 | active-foundation | Registers FR-291 scoped customer stock disclosure policy and projection, default-OFF owner authorization and non-portable recovery boundary; Commerce and Knowledge retain price and publication authority | working-tree | Codex |

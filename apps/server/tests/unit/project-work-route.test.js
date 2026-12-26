@@ -1,6 +1,6 @@
 // @req FR-006, FR-012, FR-040, FR-068, FR-250, FR-251, FR-252 — Project Work owns one
 // seven-view local row; Project Management and การประสานทรัพยากร own their
-// own local tabs; การออกแบบการส่งมอบ owns read-only Domains and Features tabs; and
+// own local tabs; การออกแบบการส่งมอบ owns read-only Domains and owner-editable Features tabs; and
 // Import is one shared Project action.
 // @spec SDD-019, SDD-039, ADR-012, ADR-028, ADR-096
 // @tested tests/unit/project-work-route.test.js
@@ -93,7 +93,7 @@ describe('Project Manager hierarchical navigation boundary', () => {
     expect(resources.projectTabs.map((tab) => tab.label)).toEqual(['ทีม', 'ไฟล์', 'คลังซอร์สโค้ด'])
     expect(deliveryDesign.projectTabs).toEqual([
       { id: 'dd.domains', label: 'โดเมนการดำเนินงาน', suffix: '/domain-view', readOnly: true },
-      { id: 'dd.features', label: 'ฟีเจอร์', suffix: '/feature-view', readOnly: true },
+      { id: 'dd.features', label: 'ฟีเจอร์', suffix: '/feature-view' },
     ])
     expect(renderedHrefs(deliveryDesign)).toEqual(expect.arrayContaining([
       '/projects/project-1/domain-view',

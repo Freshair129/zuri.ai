@@ -2,6 +2,7 @@
 // @req FR-293 — recovery remains private until supported backup transfer is qualified.
 // @spec ADR-115, SEC-008
 // @tested tests/integration/managed-blob-recovery-custody.test.js
+import { isUnrestrictedSession } from '@/modules/identity/counter-lock' // FR-301
 import { randomUUID, randomBytes, timingSafeEqual } from 'node:crypto'
 import path from 'node:path'
 import prisma from '@/lib/db'
@@ -56,7 +57,8 @@ export function createManagedBlobRecoveryService({ db = prisma, env = process.en
     // below under the adopted native row locks and current database time.
     const earlySession = await tx.session.findUnique({ where: { id: identity.sessionId } })
     const earlyPerson = await tx.person.findUnique({ where: { id: identity.principalId } })
-    if (!earlySession || earlySession.personId !== identity.principalId || earlySession.tokenHash !== identity.tokenHash
+    // @req FR-301 — a locked or PIN Session is no authority here.
+    if (!isUnrestrictedSession(earlySession) || earlySession.personId !== identity.principalId || earlySession.tokenHash !== identity.tokenHash
       || earlySession.status !== 'ACTIVE' || earlySession.revokedAt != null || earlySession.expiresAt <= new Date()
       || !earlyPerson || earlyPerson.accessDisabledAt != null) throw recoveryError(401, 'AUTH_REQUIRED')
     if (!uuid.test(fileId || '') || operationId !== undefined && !uuid.test(operationId || '')) throw denied()
@@ -78,7 +80,7 @@ export function createManagedBlobRecoveryService({ db = prisma, env = process.en
     const now = await recoveryNow(tx, ctx.postgres)
     const session = await tx.session.findUnique({ where: { id: identity.sessionId } })
     const person = await tx.person.findUnique({ where: { id: identity.principalId } })
-    if (!session || session.personId !== identity.principalId || session.tokenHash !== identity.tokenHash
+    if (!isUnrestrictedSession(session, now.getTime()) || session.personId !== identity.principalId || session.tokenHash !== identity.tokenHash
       || session.status !== 'ACTIVE' || session.revokedAt != null || session.expiresAt <= now
       || identity.expiresAt * 1000 <= now.getTime() || !person || person.accessDisabledAt != null) throw recoveryError(401, 'AUTH_REQUIRED')
     const tenant = await tx.tenant.findUnique({ where: { id: scope.tenantId } })
