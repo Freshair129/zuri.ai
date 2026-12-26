@@ -17,8 +17,19 @@
  * existing.
  */
 export const BUSINESS_CAPABILITIES = {
-  physicalStock: { default: true },
+  physicalStock: { default: true, built: true },
+  // @req FR-308 — the restaurant bundle modules (ADR-130): off by default, and
+  // `built: false` until the lane that ships a module's screens and routes flips
+  // its own line. A module that is not built cannot be turned on.
+  reservations: { default: false, built: false },
+  walkInQueue: { default: false, built: false },
+  tableService: { default: false, built: false },
 }
+
+/** @req FR-308 — a business-type preset is the set of modules it turns on. */
+export const BUSINESS_PRESETS = Object.freeze({
+  restaurant: Object.freeze(['reservations', 'walkInQueue', 'tableService']),
+})
 
 export const BUSINESS_CAPABILITY_KEYS = Object.keys(BUSINESS_CAPABILITIES)
 

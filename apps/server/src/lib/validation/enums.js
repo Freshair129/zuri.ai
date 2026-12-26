@@ -821,3 +821,34 @@ export const zContextDenialReason = z.enum(CONTEXT_DENIAL_REASONS)
 
 // FR-230 — retention data class, for TenantRetentionOverride input validation.
 export const zRetentionDataClass = z.enum(RETENTION_DATA_CLASSES)
+
+// @req FR-309 — booking and floor enums.
+// @spec ADR-130
+// @tested tests/integration/fr309-bookable-resources.test.js
+export const UNIQUE_RESOURCE_KINDS = ['ZONE', 'ROOM', 'TABLE']
+export const POOL_RESOURCE_KINDS = ['EXTRA_SEAT', 'EXTRA_TABLE']
+export const BOOKABLE_RESOURCE_KINDS = [...UNIQUE_RESOURCE_KINDS, ...POOL_RESOURCE_KINDS]
+export const BOOKABLE_RESOURCE_STATUSES = ['ACTIVE', 'ARCHIVED']
+export const ALLOCATION_HOLDER_TYPES = ['RESERVATION', 'TABLE_SESSION']
+export const RESERVATION_STATUSES = ['PENDING', 'CONFIRMED', 'SEATED', 'COMPLETED', 'CANCELLED', 'NO_SHOW']
+// A reservation may be entered and edited as either; these release its allocations.
+export const NEW_RESERVATION_STATUSES = ['PENDING', 'CONFIRMED']
+export const RELEASING_RESERVATION_STATUSES = ['COMPLETED', 'CANCELLED', 'NO_SHOW']
+export const OPEN_RESERVATION_STATUSES = RESERVATION_STATUSES.filter((s) => !RELEASING_RESERVATION_STATUSES.includes(s))
+export const RESERVATION_TRANSITIONS = {
+  PENDING: ['CONFIRMED', 'CANCELLED', 'NO_SHOW'],
+  CONFIRMED: ['SEATED', 'CANCELLED', 'NO_SHOW'],
+  SEATED: ['COMPLETED'],
+  COMPLETED: [],
+  CANCELLED: [],
+  NO_SHOW: [],
+}
+export const RESERVATION_SOURCES = ['STAFF', 'PHONE', 'LINE', 'WEB']
+export const QUEUE_TICKET_STATUSES = ['WAITING', 'CALLED', 'SEATED', 'SKIPPED', 'CANCELLED']
+export const TABLE_SESSION_STATUSES = ['OPEN', 'CLOSED']
+export const FLOOR_PLAN_VERSION_STATUSES = ['DRAFT', 'PUBLISHED', 'ARCHIVED']
+export const FLOOR_LAYER_KINDS = ['SYSTEM', 'CUSTOM']
+export const FLOOR_ELEMENT_TYPES = [
+  'WALL', 'PILLAR', 'DOOR', 'WINDOW', 'STAIRS', 'AISLE', 'TABLE', 'BAR', 'KITCHEN', 'TOILET', 'PLANT', 'ZONE', 'ROOM',
+]
+export const DISPLAY_DEVICE_PURPOSES = ['QUEUE_DISPLAY']

@@ -227,6 +227,14 @@ model TaxRegistrationBranch {
 }
 
 model Business {
+  // @spec ADR-130 — booking, restaurant and display records.
+  bookableResources BookableResource[]
+  serviceHours      ServiceHours[]
+  reservations      Reservation[]
+  queueTickets      QueueTicket[]
+  floorPlans        FloorPlan[]
+  tableSessions     TableSession[]
+  displayDevices    DisplayDevice[]
   staffPosPins       StaffPosPin[]
   counterLockSetting CounterLockSetting?
   officeDesignRegistries OfficeDesignRegistry[]
@@ -407,6 +415,14 @@ model BusinessAgentConfig {
 }
 
 model Branch {
+  // @spec ADR-130 — booking, restaurant and display records.
+  bookableResources BookableResource[]
+  serviceHours      ServiceHours[]
+  reservations      Reservation[]
+  queueTickets      QueueTicket[]
+  floorPlans        FloorPlan[]
+  tableSessions     TableSession[]
+  displayDevices    DisplayDevice[]
   id         String @id @default(uuid())
   code       String @unique
   tenantId   String
@@ -441,6 +457,8 @@ model Branch {
 }
 
 model Person {
+  // @spec ADR-130 — shifts this person is assigned to a zone, room or table.
+  floorStaffAssignments FloorStaffAssignment[]
   id                   String    @id @default(uuid())
   code                 String    @unique
   displayName          String
@@ -7110,4 +7128,367 @@ model CounterLockSetting {
   version           Int      @default(1)
 
   business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+}
+
+// @req FR-309 — a thing that can be booked: a unique node (ZONE, ROOM, TABLE; may
+// form a tree) or a pool (EXTRA_SEAT, EXTRA_TABLE). Availability is computed from
+// allocations and blocks, never stored. `version` is also the write lock: every
+// booking increments it on the resource and all its ancestors (ADR-130 section 4).
+// @spec ADR-130
+model BookableResource {
+  id               String  @id @default(uuid())
+  tenantId   String
+  businessId String
+  branchId   String
+  code             String
+  name             String
+  kind             String
+  parentResourceId String?
+  quantity         Int     @default(1)
+  seatsPerUnit     Int     @default(0)
+  maxExtraSeats    Int     @default(0)
+  status           String  @default("ACTIVE")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  business Business @relation(fields: [businessId], references: [id])
+  branch   Branch   @relation(fields: [branchId], references: [id])
+  parent      BookableResource?      @relation("BookableResourceTree", fields: [parentResourceId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  children    BookableResource[]     @relation("BookableResourceTree")
+  allocations ResourceAllocation[]
+  blocks      ResourceBlock[]
+  assignments FloorStaffAssignment[]
+
+  @@unique([branchId, code])
+  @@index([businessId])
+  @@index([parentResourceId])
+}
+
+// @req FR-309 — one holder's claim on one resource over [startAt, endAt). The
+// holder is a reservation or (FR-311) a table session, named by type and id so
+// booking carries no foreign key into restaurant. Releasing sets releasedAt.
+model ResourceAllocation {
+  id         String    @id @default(uuid())
+  tenantId   String
+  businessId String
+  branchId   String
+  resourceId String
+  quantity   Int       @default(1)
+  startAt    DateTime
+  endAt      DateTime
+  holderType String
+  holderId   String
+  releasedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  resource BookableResource @relation(fields: [resourceId], references: [id])
+
+  @@index([resourceId, startAt])
+  @@index([holderType, holderId])
+  @@index([branchId, startAt])
+}
+
+// @req FR-309 — damage, repair or closure. An empty endAt means "until fixed".
+// A block never cancels a reservation; it flags it.
+model ResourceBlock {
+  id                String    @id @default(uuid())
+  tenantId   String
+  businessId String
+  branchId   String
+  resourceId        String
+  quantity          Int       @default(1)
+  reason            String
+  startAt           DateTime
+  endAt             DateTime?
+  createdByPersonId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  resource BookableResource @relation(fields: [resourceId], references: [id])
+
+  @@index([resourceId, startAt])
+  @@index([branchId])
+}
+
+// @req FR-309 — opening windows of a Branch in Asia/Bangkok minutes after
+// midnight. A row carries a weekday (0 = Sunday) or a serviceDay override;
+// closesMinute above 1440 runs past midnight. No rows means unrestricted.
+model ServiceHours {
+  id           String  @id @default(uuid())
+  tenantId   String
+  businessId String
+  branchId   String
+  weekday      Int?
+  serviceDay   String?
+  opensMinute  Int     @default(0)
+  closesMinute Int     @default(1440)
+  closed       Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  business Business @relation(fields: [businessId], references: [id])
+  branch   Branch   @relation(fields: [branchId], references: [id])
+
+  @@index([branchId])
+}
+
+// @req FR-309 — a staff-entered reservation. It holds many allocations that
+// succeed or fail together. It stores no order and no money; customerId and
+// salesOrderId are optional links into crm and commerce.
+model Reservation {
+  id                String    @id @default(uuid())
+  tenantId   String
+  businessId String
+  branchId   String
+  code              String
+  contactName       String
+  contactPhone      String?
+  partySize         Int
+  startAt           DateTime
+  endAt             DateTime
+  status            String    @default("CONFIRMED")
+  source            String    @default("STAFF")
+  note              String?
+  customerId        String?
+  salesOrderId      String?
+  flaggedAt         DateTime?
+  flagReason        String?
+  createdByPersonId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  business Business @relation(fields: [businessId], references: [id])
+  branch   Branch   @relation(fields: [branchId], references: [id])
+
+  @@unique([businessId, code])
+  @@index([branchId, startAt])
+}
+
+// @spec ADR-130 — a walk-in queue ticket per Branch and service day. No Customer is
+// created. Only the hash of the customer's QR token is stored.
+model QueueTicket {
+  id                String    @id @default(uuid())
+  tenantId   String
+  businessId String
+  branchId   String
+  serviceDay        String
+  number            Int
+  partySize         Int
+  callingName       String
+  phone             String?
+  status            String    @default("WAITING")
+  publicTokenHash   String?   @unique
+  calledAt          DateTime?
+  seatedAt          DateTime?
+  createdByPersonId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  business Business @relation(fields: [businessId], references: [id])
+  branch   Branch   @relation(fields: [branchId], references: [id])
+
+  @@unique([branchId, serviceDay, number])
+  @@index([businessId])
+}
+
+// @spec ADR-130 — a Branch floor plan. Its content lives in versions; publishing
+// swaps publishedVersionId in one transaction. Placement is not identity: a
+// booking refers to a resource id, never to a position on a plan.
+model FloorPlan {
+  id                 String  @id @default(uuid())
+  tenantId   String
+  businessId String
+  branchId   String
+  name               String
+  publishedVersionId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  business Business @relation(fields: [businessId], references: [id])
+  branch   Branch   @relation(fields: [branchId], references: [id])
+  versions FloorPlanVersion[]
+
+  @@unique([branchId, name])
+  @@index([businessId])
+}
+
+model FloorPlanVersion {
+  id                  String    @id @default(uuid())
+  tenantId   String
+  businessId String
+  branchId   String
+  planId              String
+  number              Int
+  status              String    @default("DRAFT")
+  publishedAt         DateTime?
+  publishedByPersonId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  plan     FloorPlan      @relation(fields: [planId], references: [id], onDelete: Cascade)
+  floors   Floor[]
+  layers   FloorLayer[]
+  elements FloorElement[]
+
+  @@unique([planId, number])
+}
+
+model Floor {
+  id         String @id @default(uuid())
+  tenantId   String
+  businessId String
+  branchId   String
+  versionId  String
+  stableKey  String
+  name       String
+  sortOrder  Int    @default(0)
+  widthCm    Int
+  heightCm   Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  planVersion FloorPlanVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+
+  @@unique([versionId, stableKey])
+}
+
+model FloorLayer {
+  id         String  @id @default(uuid())
+  tenantId   String
+  businessId String
+  branchId   String
+  versionId  String
+  stableKey  String
+  kind       String  @default("SYSTEM")
+  name       String
+  sortOrder  Int     @default(0)
+  visible    Boolean @default(true)
+  locked     Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  planVersion FloorPlanVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+
+  @@unique([versionId, stableKey])
+}
+
+// @spec ADR-130 — one placed piece. Geometry is centimetres with x and y at the
+// centre and rotation in degrees. stableKey survives across versions; floorKey
+// and layerKey name the stableKey of a Floor and FloorLayer of the same version.
+model FloorElement {
+  id         String  @id @default(uuid())
+  tenantId   String
+  businessId String
+  branchId   String
+  versionId  String
+  stableKey  String
+  floorKey   String
+  layerKey   String
+  type       String
+  label      String?
+  x          Int
+  y          Int
+  w          Int
+  h          Int
+  rotation   Int     @default(0)
+  heightCm   Int?
+  styleJson  String  @default("{}")
+  resourceId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  planVersion FloorPlanVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+
+  @@unique([versionId, stableKey])
+  @@index([resourceId])
+}
+
+// @spec ADR-130 — one seating. Its resources are ResourceAllocation rows with
+// holderType TABLE_SESSION.
+model TableSession {
+  id               String    @id @default(uuid())
+  tenantId   String
+  businessId String
+  branchId   String
+  code             String
+  partySize        Int
+  partyName        String?
+  status           String    @default("OPEN")
+  openedAt         DateTime  @default(now())
+  expectedEndAt    DateTime
+  closedAt         DateTime?
+  reservationId    String?
+  queueTicketId    String?
+  openedByPersonId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  business Business @relation(fields: [businessId], references: [id])
+  branch   Branch   @relation(fields: [branchId], references: [id])
+
+  @@unique([businessId, code])
+  @@index([branchId, status])
+}
+
+// @spec ADR-130 — one assignment of a person to a zone, room or table for one shift.
+// It never changes availability or permissions.
+model FloorStaffAssignment {
+  id                String   @id @default(uuid())
+  tenantId   String
+  businessId String
+  branchId   String
+  serviceDay        String
+  startAt           DateTime
+  endAt             DateTime
+  resourceId        String
+  personId          String
+  createdByPersonId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  resource BookableResource @relation(fields: [resourceId], references: [id])
+  person   Person           @relation(fields: [personId], references: [id])
+
+  @@index([branchId, serviceDay])
+  @@index([resourceId])
+  @@index([personId])
+}
+
+// @spec ADR-130 — a paired queue display. Credential material: only hashes are
+// stored and the rows are excluded from backup export.
+model DisplayDevice {
+  id               String    @id @default(uuid())
+  tenantId   String
+  businessId String
+  branchId   String
+  name             String
+  purpose          String    @default("QUEUE_DISPLAY")
+  tokenHash        String?   @unique
+  pairingCodeHash  String?   @unique
+  pairingExpiresAt DateTime?
+  lastSeenAt       DateTime?
+  revokedAt        DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  business Business @relation(fields: [businessId], references: [id])
+  branch   Branch   @relation(fields: [branchId], references: [id])
+
+  @@index([businessId])
+  @@index([branchId])
 }

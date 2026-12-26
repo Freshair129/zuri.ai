@@ -3,28 +3,39 @@ domain_id: DOM-RESTAURANT
 domain: restaurant
 modules:
   - restaurant
-owns_models: []
+owns_models:
+  - FloorPlan
+  - FloorPlanVersion
+  - Floor
+  - FloorLayer
+  - FloorElement
+  - TableSession
+  - FloorStaffAssignment
 technical_owner: TD-RESTAURANT
 status: declared
-version: "0.2.0"
+version: "0.4.0"
 created_at: "2026-12-26"
 updated_at: "2026-12-26"
 ---
 
 # Restaurant domain charter
 
-**Planned, not implemented.** No module, model, route or UI exists. The lane is
-declared by [ADR-130](../../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md);
-`owns_models` stays empty until a migration adds them.
+**Models only.** The models and their migration (written, **not applied to any
+real database**) exist; no service, route or screen does. The lane is declared by
+[ADR-130](../../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md).
+Seating builds on the holder contract published in the
+[booking charter](../booking/CHARTER.md).
 
 ## Mission
 
 Run the venue's floor: where tables, zones and rooms sit, who is seated, and
 later what the kitchen is making. Food-service behaviour only.
 
-## Planned records
+## Records
 
-Phase 1: `FloorPlan`, `FloorPlanItem`, `TableSession`, `FloorStaffAssignment`
+Phase 1: `FloorPlan`, `FloorPlanVersion`, `Floor`, `FloorLayer`, `FloorElement`
+(geometry in centimetres, `stableKey` across draft and published versions),
+`TableSession`, `FloorStaffAssignment`
 (who is on duty for a zone, room or table in one shift). Phase 2 and later:
 `TableSessionOrder`, `KitchenStation`, `KitchenTicket`, `KitchenTicketLine`.
 
@@ -66,3 +77,4 @@ with the booking lane.
 |---|---|---|---|---|---|
 | 0.1.0 | 2026-12-26 | declared | Lane declared by ADR-130; nothing implemented | uncommitted | Claude Sonnet 5.6 |
 | 0.2.0 | 2026-12-26 | declared | Adds planned per-shift staff assignment (ADR-130 section 7) | uncommitted | Claude Sonnet 5.6 |
+| 0.4.0 | 2026-12-26 | declared | Phase 1 models and unapplied migration; no service or screen | uncommitted | Claude Sonnet 5.6 |

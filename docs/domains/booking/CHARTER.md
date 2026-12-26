@@ -3,19 +3,26 @@ domain_id: DOM-BOOKING
 domain: booking
 modules:
   - booking
-owns_models: []
+owns_models:
+  - BookableResource
+  - ResourceAllocation
+  - ResourceBlock
+  - ServiceHours
+  - Reservation
+  - QueueTicket
 technical_owner: TD-BOOKING
 status: declared
-version: "0.1.0"
+version: "0.3.0"
 created_at: "2026-12-26"
 updated_at: "2026-12-26"
 ---
 
 # Booking domain charter
 
-**Planned, not implemented.** No module, model, route or UI exists. The lane is
-declared by [ADR-130](../../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md);
-`owns_models` stays empty until a migration adds them.
+**Foundation only.** The models, their migration (written, **not applied to any
+real database**) and the FR-309 application services exist. No route, screen,
+queue service or display exists yet. The lane is declared by
+[ADR-130](../../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md).
 
 ## Mission
 
@@ -23,10 +30,10 @@ Answer what can be booked, how much of it is free in a given time interval, who
 holds it, and who is waiting. It serves any Business type that takes bookings or
 a walk-in queue; it contains no kitchen or food behaviour.
 
-## Planned records
+## Records
 
 `BookableResource` (hierarchy and pools), `ResourceAllocation`, `ResourceBlock`,
-`ServiceHours`, `Reservation`, `QueueTicket`. Later: `ResourceAssetLink`,
+`ServiceHours`, `Reservation`, `QueueTicket` (model only). Later: `ResourceAssetLink`,
 `ServiceResourceRequirement`.
 
 Every row carries `tenantId`, `businessId` and `branchId` where it applies, a UUID
@@ -45,7 +52,73 @@ viewer.
 | Roles, PINs, display devices | identity | checks and device tokens |
 | Business and Branch master | business hierarchy | read |
 
-## Invariants (planned)
+## Published contracts
+
+Errors are `Error` with `status` and a code in `message`. Every `options` is
+`{ viewer, db?, now? }`; inputs are Zod-checked and times are ISO strings with an
+offset (holder functions take `Date`). Service hours are Asia/Bangkok minutes.
+
+**Module gate** (`business/application/business-module-access.js`)
+- `assertModuleAccess(db, viewer, businessId, { module | [modules], permission })`
+  → `{ id, tenantId, capabilitiesJson }`; 404 without scope or permission, 409
+  `MODULE_DISABLED`.
+- `loadBranch(db, business, branchId)` → `{ tenantId, businessId, branchId }`; 422
+  `BRANCH_NOT_FOUND`.
+- Permissions are in `identity/rbac.js` (`booking.read`,
+  `booking.reservation.write`, `booking.resource.write`, `restaurant.read`,
+  `restaurant.floor.write`, `restaurant.session.write`). No role grants them yet,
+  so only a Business OWNER passes.
+- A lane that ships a module sets its `built: true` in
+  `lib/business-capabilities.js`; until then it cannot be turned on.
+  `applyBusinessPreset(businessId, { version, preset: 'restaurant' }, options)`
+  needs all three built. Single switches use `updateBusinessCapability`.
+
+**Resources** (`application/resource-service.js`)
+- `createBookableResource({ businessId, branchId, code, name, kind, parentResourceId?, quantity?, seatsPerUnit?, maxExtraSeats? }, options)`
+- `updateBookableResource(id, { version, code?, name?, parentResourceId?, quantity?, seatsPerUnit?, maxExtraSeats?, status? }, options)`
+- `listBookableResources({ businessId, branchId }, options)`
+- `createResourceBlock({ resourceId, quantity?, reason, startAt, endAt? }, options)`
+  → block plus `affectedReservationIds`
+- `endResourceBlock(blockId, { version }, options)`
+- `replaceServiceHours({ businessId, branchId, rows }, options)`,
+  `listServiceHours({ businessId, branchId }, options)`
+
+`version` is also the booking write lock, so it moves on every booking of the
+resource or of anything below it: reload before editing and expect 409
+`RESOURCE_CHANGED`.
+
+**Reservations** (`application/reservation-service.js`)
+- `createReservation({ businessId, branchId, contactName, contactPhone?, partySize, startAt, endAt, status?, source?, note?, customerId?, items: [{ resourceId, quantity? }] }, options)`
+  → reservation with `allocations`, `seats`, `warnings`
+- `updateReservation(id, { version, …details, startAt?, endAt?, items? }, options)`
+- `setReservationStatus(id, { version, status }, options)` → 409 `RESERVATION_NOT_DUE`
+  (no-show before the start) or `RESERVATION_ENDED` (seating after the end)
+- `getReservation(id, options)`,
+  `listReservations({ businessId, branchId, from, to }, options)`
+- `getAvailability({ businessId, branchId, startAt, endAt }, options)` →
+  `resources[]` with `available`, `offeredSeats`, `reason`
+
+Not idempotent yet: a double submit makes two reservations when both fit.
+
+**Holder moves**, for restaurant seating and the queue
+(`application/allocation-service.js`). They do **not** check the viewer: call
+`assertModuleAccess` first, then compose them with your own writes inside
+`inBookingTransaction(db, async (tx) => …)`. `holderType` is `RESERVATION` or
+`TABLE_SESSION`; `scope` is `{ tenantId, businessId, branchId }`.
+- `allocate(tx, { scope, holderType, holderId, items, startAt, endAt })`
+- `transferHolder(tx, { scope, from, to })` — seating moves, never duplicates
+- `extendHolder(tx, { scope, holderType, holderId, endAt })` → never refused for a
+  clash; returns `affectedReservationIds` and flags them
+- `releaseHolder(tx, { scope, holderType, holderId })`
+
+**API routes to come** (none exist; thin handlers over the functions above):
+`/api/booking/resources[/{id}]`, `/api/booking/resources/{id}/blocks`,
+`/api/booking/blocks/{id}/end`, `/api/booking/service-hours`,
+`/api/booking/availability`, `/api/booking/reservations[/{id}]`,
+`/api/booking/reservations/{id}/status`, `/api/booking/queue-tickets[/{id}]`,
+`/api/businesses/{id}/preset`.
+
+## Invariants
 
 - Availability is computed from allocations and blocks, never stored as a count.
 - Intervals are half-open `[start, end)`.
@@ -66,3 +139,4 @@ viewer.
 | Version | Date | Status | Summary | Commit Hash | Agent |
 |---|---|---|---|---|---|
 | 0.1.0 | 2026-12-26 | declared | Lane declared by ADR-130; nothing implemented | uncommitted | Claude Sonnet 5.6 |
+| 0.3.0 | 2026-12-26 | declared | Foundation: models, unapplied migration, FR-309 services and published contracts | uncommitted | Claude Sonnet 5.6 |

@@ -61,6 +61,16 @@ export const PAYMENT_VERIFY_PERMISSION = 'commerce.payment.verify'
 export const PURCHASE_ORDER_WRITE_PERMISSION = 'procurement.po.write'
 export const GOODS_RECEIPT_POST_PERMISSION = 'procurement.receipt.post'
 
+// @req FR-309 — booking and floor permissions (ADR-130). No role
+// grants them yet: the host, server and kitchen roles wait for a reviewed
+// identity change, so today only a Business OWNER (implicitly) holds them.
+export const BOOKING_READ_PERMISSION = 'booking.read'
+export const BOOKING_RESERVATION_WRITE_PERMISSION = 'booking.reservation.write'
+export const BOOKING_RESOURCE_WRITE_PERMISSION = 'booking.resource.write'
+export const RESTAURANT_READ_PERMISSION = 'restaurant.read'
+export const RESTAURANT_FLOOR_WRITE_PERMISSION = 'restaurant.floor.write'
+export const RESTAURANT_SESSION_WRITE_PERMISSION = 'restaurant.session.write'
+
 export const ROLE_PERMISSIONS = Object.freeze({
   [ROLE_PRODUCT_OWNER]: Object.freeze([
     'product.read',
