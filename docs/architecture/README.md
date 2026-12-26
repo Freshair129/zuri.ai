@@ -72,6 +72,7 @@ Generated navigation for current source documents in the architecture grouping. 
 - [Project Manager — Full System Design](project-manager-system/README.md)
 - [Clock PIN and venue tablet: proposal for identity review](staff-shifts/clock-pin-proposal.md)
 - [ข้อเสนอ: ระบบกะพนักงาน](staff-shifts/proposal.md)
+- [ข้อเสนอ: นำเวลาจากเครื่องสแกนลายนิ้วมือเข้าระบบกะ](staff-shifts/scanner-import-proposal.md)
 - [Monorepo documentation and verification policy](VERIFICATION-POLICY.md)
 - [ADR-001 — Build Standalone Before Integrating with Zuri](../decisions/ADR-001-STANDALONE-ZURI-V2.md)
 - [ADR-002 — Ship Project Manager as a Zuri v1 Module, Promote to v2 on Trigger](../decisions/ADR-002-INTEGRATION-DIRECTION.md)
