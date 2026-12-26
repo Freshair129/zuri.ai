@@ -6,6 +6,22 @@ export function createWorkerLoop({ runtime, logger = () => {}, idleStartMs = 500
   let stopping = false
   let idleMs = idleStartMs
   let current = null
+  let cancelWait = null
+  function waitForBackoff(signal) {
+    return new Promise(resolve => {
+      let timer
+      const finish = () => {
+        clearTimeout(timer)
+        signal?.removeEventListener('abort', finish)
+        if (cancelWait === finish) cancelWait = null
+        resolve()
+      }
+      cancelWait = finish
+      timer = setTimeout(finish, idleMs)
+      signal?.addEventListener('abort', finish, { once: true })
+      if (signal?.aborted || stopping) finish()
+    })
+  }
   async function run({ signal } = {}) {
     while (!stopping && !signal?.aborted) {
       try {
@@ -14,19 +30,20 @@ export function createWorkerLoop({ runtime, logger = () => {}, idleStartMs = 500
         current = null
         logger({ event: 'conversation-runtime.tick', status: result?.status ?? 'UNKNOWN' })
         if (result?.status === 'IDLE') {
-          await new Promise(resolve => setTimeout(resolve, idleMs))
+          await waitForBackoff(signal)
           idleMs = Math.min(idleMaxMs, Math.max(idleStartMs, idleMs * 2))
         } else idleMs = idleStartMs
       } catch (error) {
         current = null
         logger({ event: 'conversation-runtime.unavailable', code: safeCode(error) })
-        await new Promise(resolve => setTimeout(resolve, idleMs))
+        await waitForBackoff(signal)
         idleMs = Math.min(idleMaxMs, Math.max(idleStartMs, idleMs * 2))
       }
     }
   }
   async function stop() {
     stopping = true
+    cancelWait?.()
     await current?.catch(() => {})
   }
   return Object.freeze({ run, stop })
