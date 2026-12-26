@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "migrationId": "warehouse-console-20261225",
+  "base": {
+    "commit": "3aa75a4b4ece55e8751e13ca7c6a796eb4a3efe1",
+    "indexSha256": "1a1ee1de1b268bde77766487461ea15d548c39afdd14f1cb5e628c40b6fd2b89",
+    "ledgerSha256": "db1e16adc8111f12a29500ac6b3f31da3f512fd42bb732c43cb44858c6884489"
+  },
+  "approval": {
+    "path": "docs/change-requests/inventory/warehouse-console-20261225.md",
+    "revision": "3aa75a4b4ece55e8751e13ca7c6a796eb4a3efe1",
+    "version": "0.1.0",
+    "sha256": "8acafb25cc9ebe7045fa6f26d958ef2a2263277fdfc5af3119986a801bafc622"
+  },
+  "records": [
+    {
+      "id": "FR-307",
+      "family": "FR",
+      "statement": "Warehouse console at `/warehouse`: the `warehouse` slot of SCM opens as a place-first view over the Inventory ledger. It lists every storage location that is active or holds stock with its on-hand units and SKU count, reports the stock that names no location as its own unlocated entry, and shows the SKUs held at the selected location. From a location a user moves stock to another location through the existing atomic transfer, and opens the Inventory stocktake desk with that location preselected. It adds no model, migration, API or write path: reading and writing keep the Inventory grant and authority, the slot keeps its `warehouse` grant and the `physicalStock` capability gate, and creating or editing locations stays in Inventory.",
+      "statementSha256": "bac88c906592795fe3ff1d3f1d627fa0ea90cf2a2724c0ac8c08a1ada28a25ac",
+      "subjectAnchor": "warehouse console at warehouse"
+    }
+  ]
+}

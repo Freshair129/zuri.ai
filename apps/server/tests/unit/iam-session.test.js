@@ -154,7 +154,7 @@ describe('FR-095 persisted IAM sessions', () => {
       env: { NODE_ENV: 'test' },
     })).resolves.toBe(2)
     expect(updateMany).toHaveBeenCalledWith(expect.objectContaining({
-      where: { personId: 'person-1', status: 'ACTIVE' },
+      where: { OR: [{ personId: 'person-1' }, { counterAnchorPersonId: 'person-1' }], status: 'ACTIVE' },
       data: expect.objectContaining({ status: 'REVOKED', version: { increment: 1 } }),
     }))
     expect(auditCreate).toHaveBeenCalledWith({

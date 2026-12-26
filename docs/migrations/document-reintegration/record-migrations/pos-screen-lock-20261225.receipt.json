@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "migrationId": "pos-screen-lock-20261225",
+  "status": "APPLIED",
+  "manifestSha256": "eaca8e0870b8e26f44c6ccfb83f86697b0e9bb91c4de4aa7d837b6454989123f",
+  "base": {
+    "commit": "bba70631c269bd4a6eb5cbacbfd59b4157df4395",
+    "indexSha256": "1a1ee1de1b268bde77766487461ea15d548c39afdd14f1cb5e628c40b6fd2b89",
+    "ledgerSha256": "beda8527f456b9c9593d42036fedec674ee697ae25065addc633beb1a9b85e3d"
+  },
+  "ids": [
+    "FR-301",
+    "SDD-115"
+  ],
+  "before": {
+    "docs/migrations/document-reintegration/record-migrations/pos-screen-lock-20261225.approval.md": null,
+    "docs/requirements/FR-301.md": null,
+    "docs/requirements/SDD-115.md": null,
+    "registry/document-registry/index.json": "1a1ee1de1b268bde77766487461ea15d548c39afdd14f1cb5e628c40b6fd2b89",
+    "docs/PRD-SDD-v1.0.md": "5ba8b6ca25b4474bae81c32188093d00618d3e4e28f6c2eac066191717f070c1",
+    "docs/FEATURES.md": "24cdbda7eb0dbdf998b4b10ea9d637cf998862731fdf113f778d1d5f77ea46a1",
+    "docs/.id-ledger.json": "beda8527f456b9c9593d42036fedec674ee697ae25065addc633beb1a9b85e3d"
+  },
+  "outputs": {
+    "docs/migrations/document-reintegration/record-migrations/pos-screen-lock-20261225.approval.md": "8c33e5eda5c5a3345f9eeeaa35b0443234ac1351ae947e4c71bf210a89407c86",
+    "docs/requirements/FR-301.md": "78c35450a0bcf7a3717e89b6db2d904b036a672afae7e687672d9e6e94719e00",
+    "docs/requirements/SDD-115.md": "0506de35bb00ee8b1e6d2417937f32182fc74c2687015c3393b8189040203909",
+    "registry/document-registry/index.json": "376560e21fb048a8c265f2022ae6136b53f6caaa54a7cee2161bb4abaeec7d6b",
+    "docs/PRD-SDD-v1.0.md": "687d9b7cd977e69992dc01651e72d4af1a898c258390e68043c49662d4fa59e1",
+    "docs/FEATURES.md": "24cdbda7eb0dbdf998b4b10ea9d637cf998862731fdf113f778d1d5f77ea46a1",
+    "docs/.id-ledger.json": "269dd5e00757985e3c86748508c23cf21948107e3a0fc0c75d31d8d59e494608"
+  }
+}

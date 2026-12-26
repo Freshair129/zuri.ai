@@ -177,6 +177,7 @@ function consumeDb(record, { claimCount = 1, transactionError } = {}) {
       }),
     },
     auditEvent: { create: vi.fn(async ({ data }) => ({ id: 'audit-2', ...data })) },
+    staffPosPin: { findMany: vi.fn(async () => []), deleteMany: vi.fn(async () => ({ count: 0 })) },
   }
   return {
     state,
@@ -213,6 +214,7 @@ describe('resetPassword consumption', () => {
     expect(result.success).toBe(true)
     expect(verifyPassword('a-new-password', db.state.credential)).toBe(true)
     expect(db.state.used).toBeInstanceOf(Date)
+    expect(db.tx.staffPosPin.deleteMany).toHaveBeenCalledWith({ where: { OR: [{ personId: TARGET.id }, { setByPersonId: TARGET.id }] } })
     expect(db.passwordResetToken.updateMany).toHaveBeenCalledWith({
       where: {
         id: 'prt-1',
@@ -223,7 +225,7 @@ describe('resetPassword consumption', () => {
     })
     // A stolen session must not survive the reset that exists to evict it.
     expect(db.session.updateMany).toHaveBeenCalledWith(expect.objectContaining({
-      where: { personId: TARGET.id, status: 'ACTIVE' },
+      where: { OR: [{ personId: TARGET.id }, { counterAnchorPersonId: TARGET.id }], status: 'ACTIVE' },
       data: expect.objectContaining({ revokeReason: 'PASSWORD_RESET' }),
     }))
   })

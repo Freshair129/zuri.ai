@@ -18,6 +18,8 @@ import { Bell, Command, LogOut, Map as MapIcon, Sparkles, UserRound } from 'luci
 import { useScope } from '@/context/ScopeContext'
 import { BASE_CONTEXT_LEVELS, SCOPE_VIEWS } from '@/config/scope-views'
 import { performSignOut } from '@/modules/identity/sign-out'
+// @req FR-301 — the counter's person pill and lock button.
+import { PosLockControls } from '@/modules/identity/ui/PosLock'
 import { isInstallationOperator } from '@/modules/identity/viewer-authority'
 import { useFetch } from '@/modules/project-manager/components/useApi'
 
@@ -147,6 +149,7 @@ export default function Topbar({ onOpenPalette }) {
       <div className="min-w-0 flex-1" />
 
       <div className="flex items-center gap-2">
+        <PosLockControls />
         <RoadmapButton />
         <button
           type="button"

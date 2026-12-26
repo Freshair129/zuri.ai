@@ -1173,6 +1173,11 @@ also rejects retired classification terminology in live authoritative documents.
     "useCase": "ขายหน้าร้านบนแท็บเล็ต เห็นตะกร้าและยอดรวมค้างด้านขวาตลอด รับเงินในแผงเดียวกันด้วยแป้นตัวเลขบนจอ"
   },
   {
+    "id": "FR-301",
+    "primaryDomain": "identity",
+    "useCase": "ล็อกจอเครื่องขายที่ใช้ร่วมกัน พนักงานปลดล็อกด้วย PIN ของตัวเอง บิลที่ค้างยังอยู่ และขายในชื่อคนที่กดบันทึก"
+  },
+  {
     "id": "FR-302",
     "primaryDomain": "project-manager",
     "useCase": "ดูคำขออนุมัติของโปรเจกต์ในที่เดียว และให้ผู้มีสิทธิ์ที่ไม่ใช่ผู้ขออนุมัติหรือปฏิเสธพร้อมเหตุผล"
@@ -1191,6 +1196,11 @@ also rejects retired classification terminology in live authoritative documents.
     "id": "FR-305",
     "primaryDomain": "project-manager",
     "useCase": "เปิดธรรมาภิบาลการส่งมอบจากเมนู เลือกโปรเจกต์ แล้วเข้าดูการตรวจทาน หลักฐาน และกิจกรรม"
+  },
+  {
+    "id": "FR-307",
+    "primaryDomain": "inventory",
+    "useCase": "ดูว่าแต่ละจุดจัดเก็บมีอะไรอยู่ ย้ายของออกจากจุดนั้น และเปิดตรวจนับจุดนั้นได้จากหน้าคลังสินค้า"
   }
 ]
 ```

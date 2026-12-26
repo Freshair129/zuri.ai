@@ -42,6 +42,8 @@ owns_models:
   - MfaFactor
   - RateLimitBucket
   - PasskeyCredential
+  - StaffPosPin
+  - CounterLockSetting
 ---
 
 # Domain charter — identity
@@ -71,6 +73,8 @@ the shared policy-enforcement point, the viewer gate, and PDPA erasure.
   this and what are they allowed to see", nothing else.
 
 ## Public contract
+
+- POS screen lock (FR-301, SDD-115, [ADR-127](../../decisions/ADR-127-POS-SCREEN-LOCK-AND-STAFF-PIN.md)): `/api/auth/pos-lock/**`, `counter-lock.js`, `pos-lock-service.js`, `staff-pin.js` and `pin-viewer.js`. The session port answers `LOCKED` or `PIN_RESTRICTED`; a route opts in with `allowPinSession`. Code that reads `Session` itself must use `isUnrestrictedSession`. Commerce calls `resolvePosRequest`, `armCounterSession` and `settleCounterAfterSale`.
 
 For the session contract, write-protection coverage, rate limits and the
 application/database isolation boundary, see [Identity System Diagram, sections

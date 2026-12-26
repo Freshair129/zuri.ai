@@ -161,6 +161,12 @@ current section menu, command search, Business context and picker, lens,
 Roadmap (operator only), language, profile and sign-out. Every other page and
 width keeps the layouts above.
 
+## 2.3 POS screen lock (FR-301, ADR-127)
+
+`/commerce/pos/lock` is the OWNER's screen-lock and staff PIN page, reached from
+the profile page's PIN card. The lock screen is an overlay, not a route. A PIN
+unlock reaches only `/commerce/pos` and `/commerce/orders/**`.
+
 ## 2b. Navigation journey & selection-by-page
 
 Selection happens on **pages**, never in a topbar dropdown. The Base Context Bar and breadcrumb

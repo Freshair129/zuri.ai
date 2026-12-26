@@ -10,7 +10,7 @@ import { makeViewer } from '../factories/viewer'
 import { ROLE_INVENTORY_MANAGER, ROLE_SALES_REP } from '@/modules/identity/rbac'
 import { createCategory, createProduct, createProductMaster } from '@/modules/inventory/application/inventory-catalog-service'
 import { createLocation } from '@/modules/inventory/application/warehouse-location-service'
-import { recordMovement } from '@/modules/inventory/application/inventory-stock-service'
+import { appendMovement, recordMovement } from '@/modules/inventory/application/inventory-stock-service'
 import { applyPaymentAction } from '@/modules/commerce/application/payment-service'
 import { checkoutPosSale, getPosTerminalCatalogue } from '@/modules/commerce/application/pos-cashier-service'
 import { updateBillingProfile } from '@/modules/commerce/application/billing-invoice-service'
@@ -120,5 +120,89 @@ describe('FR-183 atomic POS checkout', () => {
     const result = await checkout({ payment: { method: 'QR', receivedAmount: 20 } })
     expect(result).toMatchObject({ paymentStatus: 'PENDING', paymentMethod: 'QR', promptPay: { provider: 'PROMPTPAY', amountSatang: 2000 } })
     await expect(checkout({ payment: { method: 'QR', receivedAmount: 20 }, line: { qty: 1 } }, member)).rejects.toMatchObject({ status: 404 })
+  })
+})
+
+// The owner's rule (2026-12-26): a POS sale takes from the sales location first,
+// then from unlocated stock, and is refused only when both together are short.
+describe('FR-183 POS takes from the sales location, then from unlocated stock', () => {
+  let seq = 0
+  let shop, store
+  beforeAll(async () => {
+    shop = await createLocation({ businessId: business.id, code: 'LOC-FR183-SHOP', name: 'Shop floor', type: 'TH_FINISHED_GOODS' }, { viewer: owner })
+    store = await createLocation({ businessId: business.id, code: 'LOC-FR183-STORE', name: 'Back store', type: 'TH_FINISHED_GOODS' }, { viewer: owner })
+  })
+
+  const newProduct = async (trackingMode) => {
+    seq += 1
+    const category = await createCategory({ businessId: business.id, code: `pos-fb-${seq}`, nameTh: 'Fallback', nameEn: 'Fallback' }, { viewer: owner })
+    const master = await createProductMaster({ businessId: business.id, code: `PM-FB-${seq}`, categoryId: category.id, nameTh: 'Fallback', nameEn: 'Fallback' }, { viewer: owner })
+    return createProduct({ businessId: business.id, code: `SKU-FB-${seq}`, productMasterId: master.id, name: 'Fallback', ...(trackingMode ? { trackingMode } : {}) }, { viewer: owner })
+  }
+  const receive = (p, quantity, locationId, extra = {}) => recordMovement({ businessId: business.id, productId: p.id, kind: 'RECEIPT', quantity, ...(locationId ? { targetLocationId: locationId } : {}), ...extra }, { viewer: owner, now: NOW })
+  const sell = (p, qty) => checkoutPosSale(business.id, {
+    businessId: business.id, branchId: branch.id, warehouseLocationId: shop.id,
+    lines: [{ productId: p.id, qty, unitPrice: 10 }],
+    payment: { method: 'CASH', receivedAmount: 1000 },
+  }, { viewer: cashier, now: NOW })
+  const issues = (orderId) => prisma.stockMovement.findMany({ where: { salesOrderId: orderId, kind: 'ISSUE' }, include: { lot: true } })
+  const issued = async (orderId) => (await issues(orderId)).map((r) => [r.sourceLocationId, r.quantity]).sort((a, b) => a[1] - b[1])
+
+  it('splits the issue when the sales location holds only part of it', async () => {
+    const p = await newProduct()
+    await receive(p, 3, shop.id)
+    await receive(p, 4)
+    const result = await sell(p, 5)
+    expect(await issued(result.orderId)).toEqual([[shop.id, -3], [null, -2]])
+    expect(result.stockDeductions[0]).toMatchObject({ quantity: 5, onHandAfter: 2 })
+    expect(result.stockDeductions[0].movementIds).toHaveLength(2)
+  })
+
+  it('sells stock that was received without a location', async () => {
+    const p = await newProduct()
+    await receive(p, 4)
+    const result = await sell(p, 4)
+    expect(await issued(result.orderId)).toEqual([[null, -4]])
+  })
+
+  it('refuses, writing nothing, when the rest is held at another location', async () => {
+    const p = await newProduct()
+    await receive(p, 2, shop.id)
+    await receive(p, 1)
+    await receive(p, 5, store.id)
+    const before = await prisma.stockMovement.count({ where: { productId: p.id } })
+    await expect(sell(p, 4)).rejects.toMatchObject({ status: 409, message: 'INVENTORY_LOCATION_INSUFFICIENT_STOCK', details: { locationId: shop.id, onHand: 2, unlocated: 1, requested: 4 } })
+    expect(await prisma.stockMovement.count({ where: { productId: p.id } })).toBe(before)
+  })
+
+  it('counts a location already below zero against the unlocated stock', async () => {
+    const p = await newProduct()
+    await receive(p, 10)
+    await receive(p, 5, store.id)
+    // What a POS sale wrote before this rule: a located issue with nothing there.
+    await prisma.$transaction((tx) => appendMovement(tx, { businessId: business.id, productId: p.id, kind: 'ISSUE', quantity: 4, sourceLocationId: shop.id }, { viewer: owner }))
+    await expect(sell(p, 7)).rejects.toMatchObject({ message: 'INVENTORY_LOCATION_INSUFFICIENT_STOCK' })
+    const result = await sell(p, 6)
+    expect(await issued(result.orderId)).toEqual([[null, -6]])
+  })
+
+  it('takes the location lot before an earlier-expiring unlocated lot', async () => {
+    const p = await newProduct('LOT')
+    await receive(p, 2, shop.id, { lotCode: 'FB-LATE', expiresAt: '2028-06-01' })
+    await receive(p, 3, null, { lotCode: 'FB-EARLY', expiresAt: '2027-06-01' })
+    const result = await sell(p, 4)
+    const rows = (await issues(result.orderId)).map((r) => [r.lot.code, r.sourceLocationId, r.quantity]).sort()
+    expect(rows).toEqual([['FB-EARLY', null, -2], ['FB-LATE', shop.id, -2]])
+  })
+
+  it('takes a named serial from whichever of the two buckets holds it', async () => {
+    const p = await newProduct('SERIAL')
+    await receive(p, 1, shop.id, { serialNos: ['FB-S1'] })
+    await receive(p, 1, null, { serialNos: ['FB-S2'] })
+    await receive(p, 1, store.id, { serialNos: ['FB-S3'] })
+    const take = (serialNos) => prisma.$transaction((tx) => appendMovement(tx, { businessId: business.id, productId: p.id, kind: 'ISSUE', quantity: serialNos.length, serialNos, sourceLocationId: shop.id }, { viewer: owner, unlocatedFallback: true }))
+    await expect(take(['FB-S3'])).rejects.toMatchObject({ message: 'INVENTORY_LOCATION_INSUFFICIENT_STOCK' })
+    const result = await take(['FB-S1', 'FB-S2'])
+    expect(result.movements.map((r) => r.sourceLocationId)).toEqual([shop.id, null])
   })
 })
