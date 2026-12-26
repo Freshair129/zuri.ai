@@ -7,7 +7,9 @@
 // @req FR-300 — on /commerce/pos from 768px to 1279px a compact header, rail and
 // drawer replace the desktop chrome. The page itself keeps its place in the
 // tree, so a width change never remounts a sale.
-// @spec ADR-096, ADR-125 (D8), SDD-019
+// @req FR-301 — the screen lock overlays the shell without unmounting the page.
+// The chrome remounts when the person at the counter changes; the page does not.
+// @spec ADR-096, ADR-125 (D8), ADR-127, SDD-019, SDD-115
 // @tested tests/e2e/fr250-navigation.spec.js, tests/e2e/navigation-reachability.spec.js, tests/e2e/fr299-mobile-shell.spec.js, tests/e2e/fr300-tablet-pos.spec.js
 
 import { useEffect, useState } from 'react'
@@ -23,8 +25,18 @@ import { TabletDrawer, TabletHeader, TabletHeaderSlot, TabletRail } from './Tabl
 import { useIsTablet } from '@/lib/use-is-phone'
 import ProjectManagerBusinessNav from '@/modules/project-manager/components/ProjectManagerBusinessNav'
 import { domainForPath } from '@/config/domains'
+import { PosLockProvider, usePosLock } from '@/modules/identity/ui/PosLock'
 
 export default function AppShell({ children }) {
+  return (
+    <PosLockProvider>
+      <ShellLayout>{children}</ShellLayout>
+    </PosLockProvider>
+  )
+}
+
+function ShellLayout({ children }) {
+  const sessionKey = usePosLock()?.epoch ?? 0
   const [paletteOpen, setPaletteOpen] = useState(false)
   const pathname = usePathname()
   const isProjectsPath = domainForPath(pathname || '').key === 'projects'
@@ -51,16 +63,16 @@ export default function AppShell({ children }) {
     <TabletHeaderSlot.Provider value={headerSlot}>
     <div className={`flex flex-col ${tabletPos ? 'h-[100dvh]' : 'h-screen max-md:h-[100dvh]'}`}>
       {/* Row 1 — workspace/scope bar, full width, topmost layer (carries the viewed domain icon). */}
-      {!tabletPos && <Topbar onOpenPalette={() => setPaletteOpen(true)} />}
+      {!tabletPos && <Topbar key={`Topbar-${sessionKey}`} onOpenPalette={() => setPaletteOpen(true)} />}
       {/* Row 2 — domain bar, full width horizontal, no longer split by the sidebar. */}
-      {!tabletPos && <DomainBar />}
-      {tabletPos && <TabletHeader slotRef={setHeaderSlot} onOpenMenu={() => setDrawerOpen(true)} />}
+      {!tabletPos && <DomainBar key={`DomainBar-${sessionKey}`} />}
+      {tabletPos && <TabletHeader key={`TabletHeader-${sessionKey}`} slotRef={setHeaderSlot} onOpenMenu={() => setDrawerOpen(true)} />}
       {/* Below 768px these two rows give way to one header (ADR-125 D1). */}
-      <MobileHeader onOpenPalette={() => setPaletteOpen(true)} />
+      <MobileHeader key={`MobileHeader-${sessionKey}`} onOpenPalette={() => setPaletteOpen(true)} />
       {/* Row 3 — sidebar (in-flow) + content. Expanding the rail pushes content, never overlays it. */}
       <div className={`flex min-h-0 flex-1 ${isProjectsPath ? 'max-md:flex-col' : ''}`}>
-        {tabletPos && <TabletRail onOpenMenu={() => setDrawerOpen(true)} />}
-        {!tabletPos && <Sidebar />}
+        {tabletPos && <TabletRail key={`TabletRail-${sessionKey}`} onOpenMenu={() => setDrawerOpen(true)} />}
+        {!tabletPos && <Sidebar key={`Sidebar-${sessionKey}`} />}
         <div className="flex min-w-0 flex-1 flex-col">
           {/* "You are here" strip — scope › domain › page. */}
           {!tabletPos && (
@@ -96,7 +108,7 @@ export default function AppShell({ children }) {
         </div>
       </div>
       <MobileBottomNav onOpenPalette={() => setPaletteOpen(true)} />
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <CommandPalette key={`CommandPalette-${sessionKey}`} open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       {tabletPos && drawerOpen && <TabletDrawer onClose={() => setDrawerOpen(false)} onOpenPalette={() => setPaletteOpen(true)} />}
     </div>
     </TabletHeaderSlot.Provider>

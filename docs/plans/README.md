@@ -36,6 +36,8 @@ rewrite those pinned rows or move their consumed paths.
 
 ## Current implementation plans
 
+- [PM domain review and plan](PM-DOMAIN-REVIEW-AND-PLAN-20261225.md): candidate (`source_of_truth: false`). Findings, per-menu status, ordered slices and owner decisions; the owner selected S0, S1 and S4 on 2026-12-25.
+
 - [Private Runtime integration](PRIVATE-RUNTIME-INTEGRATION-20261031.md): owner-requested FR-267 transport hardening and opt-in Docker connectivity; real PRP/GPU qualification remains separate.
 
 ### Approved Compact self-host plan — Task5 continuation

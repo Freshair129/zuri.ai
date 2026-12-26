@@ -1,5 +1,5 @@
 {
-  "schemaSha256": "3b56c5e09874a6126387edffe16ef90ce3fcd1af3b82bf52676a2f688077b490",
+  "schemaSha256": "75ff6ed4457dca9f9df541262a98b64b2ef27e80af8fa45d333bd6ee3b8507a8",
   "applicationTables": [
     {
       "modelName": "AccessInvite",
@@ -210,6 +210,11 @@
       "modelName": "ConversationSession",
       "schemaName": "public",
       "tableName": "ConversationSession"
+    },
+    {
+      "modelName": "CounterLockSetting",
+      "schemaName": "public",
+      "tableName": "CounterLockSetting"
     },
     {
       "modelName": "Customer",
@@ -1002,6 +1007,11 @@
       "tableName": "SotDecision"
     },
     {
+      "modelName": "StaffPosPin",
+      "schemaName": "public",
+      "tableName": "StaffPosPin"
+    },
+    {
       "modelName": "StockMovement",
       "schemaName": "public",
       "tableName": "StockMovement"
@@ -1097,5 +1107,5 @@
       "tableName": "Workstream"
     }
   ],
-  "targetSchemaSha256": "42c68b6006e2ba931d56031dc7e6d77093fc05d1b6aacb13c49b355a024eb677"
+  "targetSchemaSha256": "4bd89a497452fb596e41ad69f0b09d7a8242ace354f3965f315d90479233c1d7"
 }

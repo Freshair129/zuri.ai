@@ -5,6 +5,7 @@
 //   tests/integration/tenant-relationship-boundary.test.js,
 //   tests/integration/fr038-inactive-membership-access.test.js
 import prisma from '@/lib/db'
+import { endCounterAccess, reconcileCounterPins } from './counter-authority'
 import { z } from 'zod'
 import { DOMAINS } from '@/config/domains'
 import { zMembershipRole } from '@/lib/validation/enums'
@@ -176,13 +177,25 @@ export async function updateUserPermissions(input, { db = prisma, resolve = reso
     error.status = 409
     throw error
   }
-  const updated = await db.membership.update({
-    where: { id: membership.id },
-    data: { role: data.role, domainKeysJson: JSON.stringify(data.domainKeys) },
-  })
-  await recordAudit(db, {
-    entityType: 'MEMBERSHIP', entityId: membership.id, action: 'PERMISSIONS_UPDATED',
-    payload: { role: data.role, domainKeys: data.domainKeys }, actorId: viewer.principal.id,
+  // @req FR-301 — a demotion ends the person's counter; any change of ownership
+  // drops the PINs it made stale.
+  const narrowed = (membership.role === 'OWNER' && data.role !== 'OWNER')
+    || parseDomainKeys(membership.domainKeysJson).some((key) => !data.domainKeys.includes(key))
+  const ownershipChanged = (membership.role === 'OWNER') !== (data.role === 'OWNER')
+  // One transaction: a role change never lands without its audit record.
+  const updated = await db.$transaction(async (tx) => {
+    const row = await tx.membership.update({
+      where: { id: membership.id },
+      data: { role: data.role, domainKeysJson: JSON.stringify(data.domainKeys) },
+    })
+    const counter = { personId: membership.personId, businessIds: [membership.businessId] }
+    if (narrowed) await endCounterAccess(tx, counter)
+    else if (ownershipChanged) await reconcileCounterPins(tx, counter)
+    await recordAudit(tx, {
+      entityType: 'MEMBERSHIP', entityId: membership.id, action: 'PERMISSIONS_UPDATED',
+      payload: { role: data.role, domainKeys: data.domainKeys }, actorId: viewer.principal.id,
+    })
+    return row
   })
   return { ...updated, domainKeys: data.domainKeys }
 }

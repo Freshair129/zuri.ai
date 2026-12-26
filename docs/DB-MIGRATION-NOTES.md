@@ -398,6 +398,17 @@ and `docker-compose.line-server.yml`, `ZURI_LINE_SERVER_ENABLED=true`, `/api/hea
 and `/login` both 200, and `zuri-ai-line-worker-1` logs a clean
 `{"event":"line.worker.tick","status":200,"outcome":"IDLE"}`.
 
+## Pending — POS screen lock (FR-301, ADR-127)
+
+`apps/server/supabase/migrations/20261225120000_pos_screen_lock.sql` adds the
+`Session` counter columns and the `StaffPosPin` and `CounterLockSetting` tables.
+It has not been applied to any database by the change that wrote it.
+
+**Apply it before deploying that code.** Sign-in and every session read select
+the new columns, so a code deploy first breaks all sign-in. The same deployment
+needs `ZURI_PIN_PEPPER` (at least 32 characters) in the Server environment before
+the lock can be enabled.
+
 ## Cautions
 
 - `AuditEvent` stream should be append-only in Postgres too (no updates/deletes;

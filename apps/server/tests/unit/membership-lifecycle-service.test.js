@@ -6,6 +6,13 @@ import {
   offboardPerson,
 } from '@/modules/identity/membership-lifecycle-service'
 import { makeViewer } from '../factories/viewer'
+import { endCounterAccess } from '@/modules/identity/counter-authority'
+
+// @req FR-301 — the counter rule has its own database tests; here only the call.
+vi.mock('@/modules/identity/counter-authority', () => ({
+  businessIdsOfGrant: vi.fn(async (db, grant) => (grant.businessId ? [grant.businessId] : ['business-a', 'business-b'])),
+  endCounterAccess: vi.fn(async () => {}),
+}))
 
 // @req FR-191 — the writer that did not exist. Before ADR-077, `Membership.status`
 // had no writer anywhere in the repository, so every assertion in this file
@@ -130,6 +137,8 @@ describe('membership lifecycle — transitions', () => {
         revokeReason: 'left the company',
       }),
     }))
+    // @req FR-301 — their counter in that Business ends, whatever else they keep.
+    expect(endCounterAccess).toHaveBeenCalledWith(expect.anything(), { personId: expect.any(String), businessIds: ['business-a'] })
   })
 
   it('never deletes a revoked grant', async () => {

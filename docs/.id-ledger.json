@@ -427,6 +427,7 @@
     "FR-298",
     "FR-299",
     "FR-300",
+    "FR-301",
     "FR-302",
     "FR-303",
     "FR-304",
@@ -569,6 +570,7 @@
     "SDD-112",
     "SDD-113",
     "SDD-114",
+    "SDD-115",
     "SEC-001",
     "SEC-002",
     "SEC-003",
@@ -866,6 +868,7 @@
     "ADR-124",
     "ADR-125",
     "ADR-126",
+    "ADR-127",
     "ZV2-CR-001",
     "ZV2-CR-002",
     "ZV2-CR-003",
@@ -5542,6 +5545,19 @@
         }
       ]
     },
+    "FR-301": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "04bd32acfd26639d0a5cb26dd0087d34498a42629df1b7f5f96818b9c24c5ece",
+      "history": [
+        {
+          "anchor": "pos screen lock with a pin per staff member",
+          "since": "2026-12-25",
+          "reason": "declared"
+        }
+      ]
+    },
     "FR-302": {
       "family": "FR",
       "source": "docs/PRD-SDD-v1.0.md",
@@ -7416,6 +7432,19 @@
         {
           "anchor": "versioned binary source projection",
           "since": "2026-10-18",
+          "reason": "declared"
+        }
+      ]
+    },
+    "SDD-115": {
+      "family": "SDD",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "c4f5915be46d9ec4d1da69aee14b978e43a7577e7738680848610bb7427f07df",
+      "history": [
+        {
+          "anchor": "screen lock enforced on the persisted session",
+          "since": "2026-12-25",
           "reason": "declared"
         }
       ]
@@ -11384,6 +11413,19 @@
         {
           "anchor": "pos cash is verified at checkout",
           "since": "2026-12-24",
+          "reason": "declared"
+        }
+      ]
+    },
+    "ADR-127": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-127-POS-SCREEN-LOCK-AND-STAFF-PIN.md",
+      "status": "current",
+      "statement_digest": "2c011c162504395e3fc91bf9734dd092287ef15db849b0c40078fb49007c492e",
+      "history": [
+        {
+          "anchor": "pos screen lock and staff pin",
+          "since": "2026-12-25",
           "reason": "declared"
         }
       ]

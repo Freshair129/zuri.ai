@@ -174,6 +174,10 @@ src/modules/commerce/
 └── index.js                                    stable module exports
 ```
 
+The POS screen lock (FR-301, ADR-127) is owned by the identity domain. POS
+catalogue and checkout call identity to resolve, arm and settle the counter
+Session; `/commerce/pos/lock` renders identity's settings component.
+
 Runtime surfaces are `/commerce`, `/commerce/orders`, `/commerce/invoices`,
 `/commerce/pos` and `/api/commerce/**`.
 

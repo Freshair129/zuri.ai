@@ -81,7 +81,7 @@ SET zuri.smartgift_drop_dry_run = 'on';
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f dry-run.sql
 ```
 
-Expected: one `NOTICE  SMARTGIFT_DROP: <table>: <n> row(s)` per table (176 tables, children first) and a final error
+Expected: one `NOTICE  SMARTGIFT_DROP: <table>: <n> row(s)` per table (176 tables, 178 once the FR-301 screen-lock migration has been applied; children first) and a final error
 `SMARTGIFT_DROP_DRY_RUN: <n> row(s) would be deleted; everything has been rolled back`. Nothing is committed.
 Review the counts with the owner. Any other error is a stop:
 
