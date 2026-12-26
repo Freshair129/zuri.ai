@@ -1,7 +1,14 @@
 import React, { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+const governanceHookMocks = vi.hoisted(() => ({ useScope: vi.fn(), useFetch: vi.fn() }))
+vi.mock('@/context/ScopeContext', () => ({ useScope: governanceHookMocks.useScope }))
+vi.mock('@/modules/project-manager/components/useApi', () => ({
+  LoadingCard: () => 'กำลังโหลดข้อมูล',
+  useFetch: governanceHookMocks.useFetch,
+}))
 import { PM_MODULES, moduleForBusinessPath, moduleForProjectPath, projectPath } from '@/modules/project-manager/navigation'
+import GovernancePage from '@/app/(pm)/governance/page'
 import {
   ActivityFeed,
   ProjectPicker,
@@ -40,6 +47,26 @@ describe('Delivery Governance navigation', () => {
   it('keeps Risks planned with no route', () => {
     expect(governance.plannedProjectTabs.map((tab) => tab.id)).toEqual(['dg.risks'])
     expect(governance.projectTabs.map((tab) => tab.id)).toEqual(['dg.reviews', 'dg.test-release', 'dg.activity'])
+  })
+})
+
+describe('Delivery Governance page', () => {
+  it('shows loading until scope settles, then asks the user to choose a Business', () => {
+    governanceHookMocks.useScope.mockReturnValue({ loaded: false, shell: { activeBusinessId: null }, selection: { businessId: null } })
+    governanceHookMocks.useFetch.mockReturnValue({ data: null, loading: true, error: null, reload: vi.fn() })
+
+    const loadingHtml = render(GovernancePage, {})
+
+    expect(loadingHtml).toContain('ธรรมาภิบาลการส่งมอบ')
+    expect(loadingHtml).toContain('กำลังโหลดข้อมูล')
+    expect(loadingHtml).not.toContain('เลือกธุรกิจก่อน')
+
+    governanceHookMocks.useScope.mockReturnValue({ loaded: true, shell: { activeBusinessId: null }, selection: { businessId: null } })
+    const emptyHtml = render(GovernancePage, {})
+
+    expect(emptyHtml).toContain('เลือกธุรกิจก่อน')
+    expect(emptyHtml).toContain('เลือกธุรกิจจากตัวเลือกด้านบนเพื่อดูรายการโปรเจกต์')
+    expect(governanceHookMocks.useFetch).toHaveBeenCalledWith(null)
   })
 })
 
@@ -91,6 +118,32 @@ describe('Delivery Governance views', () => {
     expect(html).toContain('ปล่อยใช้งาน')
     expect(html).not.toContain('DEPLOY')
     expect(html).not.toContain('PLAN IMPORTED')
+  })
+
+  it('labels every Project Manager action shown by the activity feed in Thai', () => {
+    const actions = [
+      ['PLAN_DELTA_COMMITTED', 'ยืนยันการเปลี่ยนแผน'],
+      ['TEAM_MEMBER_ADDED', 'เพิ่มสมาชิกทีม'],
+      ['TEAM_ROLE_CHANGED', 'เปลี่ยนบทบาทสมาชิกทีม'],
+      ['TEAM_MEMBER_REMOVED', 'นำสมาชิกออกจากทีม'],
+      ['MISSION_SUBMITTED', 'ส่งภารกิจ'],
+      ['RELINKED', 'เชื่อมไฟล์อีกครั้ง'],
+      ['REVEALED', 'เปิดเผยไฟล์'],
+    ]
+    const html = render(ActivityFeed, { events: actions.map(([action], index) => ({
+      id: `event-${index}`,
+      occurredAt: '2026-12-25T01:00:00.000Z',
+      action,
+      entityType: 'PROJECT',
+      entityId: `project-${index}`,
+      title: null,
+      actorType: 'SYSTEM',
+      actorName: null,
+    })) })
+    for (const [action, label] of actions) {
+      expect(html).toContain(label)
+      expect(html).not.toContain(action.replaceAll('_', ' '))
+    }
   })
 
   it('links each Project of the picker to its reviews', () => {
