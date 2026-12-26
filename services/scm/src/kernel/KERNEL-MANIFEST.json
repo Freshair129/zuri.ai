@@ -4,8 +4,8 @@
     {
       "source": "apps/server/src/lib/validation/enums.js",
       "kernel": "src/kernel/lib/enums.js",
-      "sourceSha256": "ee9db6cad6daa8d9c1643477bee9e90eada388e72bc202da7ac5b5ce0c18ed4b",
-      "kernelSha256": "ee9db6cad6daa8d9c1643477bee9e90eada388e72bc202da7ac5b5ce0c18ed4b"
+      "sourceSha256": "6bf4e9d33fcb8112d30f0c352d1b0ed1eeb795af51ec642d69719bf82b697916",
+      "kernelSha256": "6bf4e9d33fcb8112d30f0c352d1b0ed1eeb795af51ec642d69719bf82b697916"
     },
     {
       "source": "apps/server/src/modules/commerce/domain/pricing-formula.js",

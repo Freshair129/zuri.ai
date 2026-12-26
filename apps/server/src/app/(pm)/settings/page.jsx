@@ -7,6 +7,7 @@ import { MODE_LABELS, MODE_DEFAULT_STRATEGY } from '@/lib/validation/enums'
 import { useScope } from '@/context/ScopeContext'
 import { api, useFetch } from '@/modules/project-manager/components/useApi'
 import { isInstallationOperator } from '@/modules/identity/viewer-authority'
+import RestaurantModulesCard from '@/modules/booking/components/RestaurantModulesCard'
 
 /**
  * Developer database commands — rendered only in a development build.
@@ -218,6 +219,7 @@ export default function SettingsPage() {
       <div className="grid grid-cols-2 gap-4 max-md:grid-cols-1">
         <AddBusinessCard scope={scope} />
         <PhysicalStockCard scope={scope} />
+        <RestaurantModulesCard scope={scope} />
         <PlatformControlCard />
         <Card>
           <SectionTitle caption="Your account and current Business memberships">Identity</SectionTitle>

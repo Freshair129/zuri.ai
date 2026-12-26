@@ -34,7 +34,8 @@ beforeAll(async () => {
   owner = makeViewer({ ownedBusinessIds: [business.id], visibleBusinessIds: [business.id] })
   await applyBusinessPreset(business.id, { version: business.version, preset: 'restaurant' }, { viewer: owner })
 })
-afterAll(() => { for (const key of MODULES) BUSINESS_CAPABILITIES[key].built = false })
+const shipped = MODULES.map((key) => BUSINESS_CAPABILITIES[key].built)
+afterAll(() => MODULES.forEach((key, i) => { BUSINESS_CAPABILITIES[key].built = shipped[i] }))
 
 /** A fresh Branch holding the ADR-130 section 5 layout. */
 async function venue() {
