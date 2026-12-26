@@ -3,7 +3,8 @@ id: ZAI:RESTAURANT-BUNDLE-PROPOSAL-20261226
 doc_type: design
 status: beta
 source_of_truth: false
-version: "0.3.0"
+version: "0.4.0"
+prior_art: none-found (npm run docs:find -- "restaurant table reservation queue")
 checked_at: "2026-12-26"
 checked_base_revision: "24a79d1a"
 ---
@@ -12,7 +13,9 @@ checked_base_revision: "24a79d1a"
 
 **สถานะ: วางแผนไว้ ยังไม่ได้ทำ** ไม่มีโค้ด schema หรือ migration
 
-เอกสารนี้ไม่ใช่แหล่งอ้างอิงหลัก แหล่งหลักคือ [ADR-130](../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md), charter [booking](../domains/booking/CHARTER.md) และ [restaurant](../domains/restaurant/CHARTER.md) และ requirement FR-308 ถึง FR-311
+เอกสารนี้ไม่ใช่แหล่งอ้างอิงหลัก แหล่งหลักคือ [ADR-130](../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md), charter [booking](../domains/booking/CHARTER.md) และ [restaurant](../domains/restaurant/CHARTER.md) และ requirement FR-308 ถึง FR-312
+
+**0.4.0:** owner ขอให้แสดงพนักงานประจำโซน เพิ่มในเฟส 1 (ดู "พนักงานประจำโซน" ในข้อ 6)
 
 **0.3.0:** owner อนุมัติ **ทิศทาง** ในแชตวันที่ 2026-12-26: จองห้อง ห้องส่วนตัว และทั้งโซนได้ ทำแพ็กเกจ (ห้อง โต๊ะ เก้าอี้ บริการ อาหาร) ได้ โดยส่วนอาหาร/BOM เติมทีหลัง และให้บันทึก ADR เพิ่มลำดับชั้นของทรัพยากร แพ็กเกจที่เลื่อนไปทีหลัง requirement และ [ภาพหน้าจอเฟส 1](../architecture/restaurant-bundle/phase1-mockup-20261226.html) ซึ่งรอ owner อนุมัติก่อนเขียนโค้ด [บันทึกการอนุมัติ](../change-requests/booking/restaurant-bundle-phase0-20261226.md)
 
@@ -284,6 +287,18 @@ Odoo ยังมีอีกทางคือให้เช่าสินค
 
 **กันจองพร้อมกัน:** ใน transaction เดียว ล็อกด้วยการเพิ่ม `version` ของทรัพยากรที่ขอ **และแม่ทุกชั้น** เรียงจากชั้นบนสุดก่อนแล้วตาม `id` จากนั้นอ่านลำดับชั้นซ้ำ ตรวจช่วงที่ทับกัน แล้วจึงบันทึกทั้งหมดหรือปฏิเสธทั้งหมด การจองลูกกับการจองแม่จึงมาเจอกันที่แถวของแม่เสมอ รายละเอียดอยู่ใน ADR-130 ข้อ 4 และยังไม่ได้ทดสอบ
 
+### พนักงานประจำโซน (เฟส 1)
+
+**เป็นเรื่องปกติของระบบร้านอาหาร:** Toast ให้ผู้มีสิทธิ์เลือกโต๊ะให้พนักงานเสิร์ฟก่อนเริ่มกะ [S10] และ GoTab กำหนดเขตของพนักงานเสิร์ฟก่อนกะ [S11] (อ่านจากผลค้นหา ไม่ได้เปิดหน้าเต็ม)
+
+- เก็บเป็นการมอบหมายรายกะ: สาขา วันทำการ เวลาเริ่ม-จบ โซน/ห้อง/โต๊ะ และ `personId` ไม่ใช่ช่องตายตัวบนโซน
+- หนึ่งโซนมีหลายคนได้ หนึ่งคนดูหลายโซนได้
+- มอบหมายที่แม่ครอบลูกทั้งหมด เว้นแต่ลูกมีของตัวเองในช่วงนั้น
+- ไม่กระทบจำนวนว่าง การจอง หรือสิทธิ์
+- เลือกได้เฉพาะคนที่มี `Employment` สถานะ `ACTIVE` ของธุรกิจ (และสาขานั้นถ้าระบุ) ไม่จำเป็นต้องมีบัญชีเข้าระบบ
+- ผังโต๊ะฝั่งพนักงานแสดงชื่อเรียกของพนักงาน จอคิวและหน้าลูกค้า **ไม่แสดง**
+- ไม่รวมการลงเวลา จัดตารางกะ และทิป
+
 ### แพ็กเกจ (เลื่อนไปทีหลัง)
 
 เฟส 1 ไม่ต้องเพิ่มอะไร นอกจากให้หนึ่งการจองมีได้หลายรายการจัดสรร เมื่อทำแพ็กเกจ:
@@ -387,6 +402,8 @@ restaurant
   FloorPlan          branch, name, version
   FloorPlanItem      resourceId, x, y, size, shape
   TableSession       party, opened/closed, expectedEnd
+  FloorStaffAssignment branch, serviceDay, start/end,
+                     resourceId, personId
   TableSessionOrder  sessionId, salesOrderId
   KitchenStation     branch, name, categories
   KitchenTicket      orderId, station, course, status
@@ -616,7 +633,7 @@ webhook → ตรวจผู้ส่ง → เก็บข้อมูลด
 
 ### เฟส 1: หน้าร้านและคิว ← เล็กที่สุดที่ใช้ได้จริง
 
-**รวม:** ผังโต๊ะ, โซนและห้องส่วนตัวที่จองได้, เก้าอี้และโต๊ะเสริม, แจ้งชำรุด, จองโดยพนักงาน, คิว walk-in, จัดที่นั่ง, หน้าลูกค้าดูคิวจาก QR และจอเรียกคิว
+**รวม:** ผังโต๊ะ, พนักงานประจำโซนรายกะ, โซนและห้องส่วนตัวที่จองได้, เก้าอี้และโต๊ะเสริม, แจ้งชำรุด, จองโดยพนักงาน, คิว walk-in, จัดที่นั่ง, หน้าลูกค้าดูคิวจาก QR และจอเรียกคิว
 
 **ไม่รวม:** ออเดอร์อาหาร เงิน สต็อก LINE push และ delivery ร้านใช้ POS เดิมรับเงินไปก่อน
 
@@ -629,7 +646,8 @@ webhook → ตรวจผู้ส่ง → เก็บข้อมูลด
 - รับคิวจนจัดที่นั่งได้บนแท็บเล็ตและมือถือ
 - เรียกคิวแล้วจอเปลี่ยนภายใน 5 วินาที
 - ธุรกิจอื่นหรือธุรกิจที่ปิดโมดูลเรียก API ไม่ได้
-- จอคิวไม่เผยชื่อหรือเบอร์
+- จอคิวไม่เผยชื่อหรือเบอร์ ทั้งของลูกค้าและพนักงาน
+- ผังแสดงพนักงานประจำโซนตามกะ โซนแม่ครอบห้องและโต๊ะ เว้นแต่มีของตัวเอง
 - ร้านนำร่องใช้ผ่านช่วงคนแน่นอย่างน้อยหนึ่งรอบ
 
 ### เฟส 2: สั่งอาหาร ครัว และคิดเงิน
@@ -722,4 +740,6 @@ A, B และ C รวมกันที่เฟส 1 ส่วน KDS เร�
 - [L1] LINE, ข้อมูลผู้ใช้ LIFF: https://developers.line.biz/en/docs/liff/using-user-profile/
 - [L2] LINE, การนับข้อความ: https://developers.line.biz/en/docs/messaging-api/pricing/
 - [L3] Relevant Audience, Reply API (แหล่งรอง): https://www.relevantaudience.com/social-media-marketing/line-reply-api-25000-free-messages-agency-global-platform/
+- [S10] Toast, จัดโต๊ะให้พนักงาน (สรุปค้นหา): https://support.toasttab.com/en/article/New-POS-Managing-Tables
+- [S11] GoTab, server spot assignments (สรุปค้นหา): https://success.gotab.io/knowledge/pos-server-spot-assignments
 - [P1] DLA Piper, Thailand data protection (แหล่งรอง, สรุปค้นหา): https://www.dlapiperdataprotection.com/?t=law&c=TH

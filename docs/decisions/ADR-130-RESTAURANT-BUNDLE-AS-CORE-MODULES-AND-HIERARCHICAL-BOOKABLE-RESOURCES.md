@@ -1,7 +1,7 @@
 ---
 id: ZAI:ADR-130
 title: A restaurant is one core plus per-Business modules, with hierarchical bookable resources
-version: "1.0.0"
+version: "1.1.0"
 status: accepted
 created_at: "2026-12-26"
 last_update: "2026-12-26"
@@ -29,6 +29,8 @@ relations:
     target: ZAI:FR-169
   - type: relates_to
     target: ZAI:FR-177
+  - type: relates_to
+    target: ZAI:FR-193
 ---
 
 # ADR-130 — Restaurant bundle: one core, per-Business modules, hierarchical bookable resources
@@ -195,6 +197,36 @@ output product; `KittingWorkOrder` (FR-177) consumes it to produce finished stoc
 is a candidate for the package item list, to be decided when packages are built;
 kitting is not reusable for a sale-time package.
 
+### 7. Staff on duty per zone (phase 1)
+
+Added on the owner's later message the same day, relayed by the lead session:
+"แสดงพนักงานที่อยู่ประจำโซนด้วยได้ไหม ปกติเค้าทำกันไหม". The owner asked for it;
+the design below is the lead's and the authoring agent's, not separately approved.
+
+`FloorStaffAssignment` (owned by `restaurant`) is one assignment for one shift:
+`branchId`, `serviceDay`, `startAt`/`endAt` (half-open, may cross midnight),
+`resourceId` (a `ZONE`, `ROOM` or `TABLE`, never a pool), `personId`. It is not a
+field on the zone.
+
+- One resource may have several staff and one person several resources. The same
+  person on the same resource may not have overlapping intervals.
+- **Inheritance:** at a given instant a resource shows its own assignments; if it
+  has none at that instant it shows those of the nearest ancestor that has some.
+- It **never** changes availability, booking or anyone's permissions.
+- Only a Person with an `ACTIVE` `Employment` (FR-193) in the Business, whose
+  `Employment.branchId` is empty or this Branch, can be assigned. No login or
+  Membership is needed. An assignment of someone later on leave or ended is not
+  shown as on duty.
+- `Person` stays with `identity` and `Employment` with the `project-manager` lane
+  (`people` module). `restaurant` reads them through a narrow contract returning
+  only `personId` and `displayName` of assignable staff: the People directory
+  itself requires the `people` domain grant, which floor staff need not have.
+- The staff-facing floor plan shows display names. The queue display and every
+  customer-facing page show none.
+- Who may assign (Business OWNER at least; a manager or host role later) is part
+  of the pending identity role review.
+- Out of scope: attendance, shift scheduling and tips.
+
 ## Alternatives considered
 
 | Alternative | Why not |
@@ -209,6 +241,9 @@ kitting is not reusable for a sale-time package.
 | Many-to-many resource composition instead of a tree | Allows a table in two rooms; no need identified, and the lock order gets harder. |
 | Materialised per-slot availability rows | Needs a slot size and a second copy of truth that drifts. |
 | Lock only the requested resources | Parent and child bookings would not meet on any row and could both succeed. |
+| A fixed staff field on the zone | Changes every shift, allows one person only and loses history. |
+| Staff as bookable resources | Assignment must not change availability; staff schedules are a later, separate need. |
+| Assignment owned by `booking` or by the People lane | It never affects availability, and the HR record should not learn floor resources. |
 | Serializable isolation or a Branch-wide lock | Works, but serialises or retries every booking in the Branch; revisit if the ancestor locks prove wrong. |
 
 ## Consequences
@@ -242,3 +277,4 @@ and sibling races.
 | Version | Date | Status | Summary | Commit Hash | Agent |
 |---|---|---|---|---|---|
 | 1.0.0 | 2026-12-26 | accepted | Direction, domains, hierarchical resource model, packages deferred | uncommitted | Claude Sonnet 5.6 |
+| 1.1.0 | 2026-12-26 | accepted | Section 7: per-shift staff assignment on zones, rooms and tables | uncommitted | Claude Sonnet 5.6 |

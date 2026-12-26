@@ -6,7 +6,7 @@ modules:
 owns_models: []
 technical_owner: TD-RESTAURANT
 status: declared
-version: "0.1.0"
+version: "0.2.0"
 created_at: "2026-12-26"
 updated_at: "2026-12-26"
 ---
@@ -24,7 +24,8 @@ later what the kitchen is making. Food-service behaviour only.
 
 ## Planned records
 
-Phase 1: `FloorPlan`, `FloorPlanItem`, `TableSession`. Phase 2 and later:
+Phase 1: `FloorPlan`, `FloorPlanItem`, `TableSession`, `FloorStaffAssignment`
+(who is on duty for a zone, room or table in one shift). Phase 2 and later:
 `TableSessionOrder`, `KitchenStation`, `KitchenTicket`, `KitchenTicketLine`.
 
 ## Not owned
@@ -36,6 +37,9 @@ Phase 1: `FloorPlan`, `FloorPlanItem`, `TableSession`. Phase 2 and later:
 | Ingredients, recipes, stock | inventory | consumption later through `ProductRecipe` |
 | Delivery credentials and webhooks | integration | receives mapped orders |
 | Roles, PINs, display devices | identity | checks and device tokens |
+| `Person` | identity | refers by `personId`, shows the display name |
+| `Employment` | project-manager (`people` module) | reads assignable staff through a narrow contract |
+| Attendance, shift scheduling, tips | none; out of scope | not built |
 
 ## Invariants (planned)
 
@@ -43,10 +47,14 @@ Phase 1: `FloorPlan`, `FloorPlanItem`, `TableSession`. Phase 2 and later:
 - A table state is shown in words, not colour alone.
 - Seating moves a reservation's allocations to the session; nothing is counted twice.
 - A sent kitchen line is voided with a reason, never deleted.
+- A staff assignment never changes availability or permissions; a resource
+  without its own assignment shows its nearest ancestor's.
+- Staff names never appear on the queue display or customer-facing pages.
 
 ## Requirements
 
-[FR-311](../../requirements/FR-311.md) (floor plan and seating). Planned. The
+[FR-311](../../requirements/FR-311.md) (floor plan and seating) and
+[FR-312](../../requirements/FR-312.md) (staff on duty per zone). Planned. The
 module switches it relies on are [FR-308](../../requirements/FR-308.md), owned
 with the booking lane.
 
@@ -55,3 +63,4 @@ with the booking lane.
 | Version | Date | Status | Summary | Commit Hash | Agent |
 |---|---|---|---|---|---|
 | 0.1.0 | 2026-12-26 | declared | Lane declared by ADR-130; nothing implemented | uncommitted | Claude Sonnet 5.6 |
+| 0.2.0 | 2026-12-26 | declared | Adds planned per-shift staff assignment (ADR-130 section 7) | uncommitted | Claude Sonnet 5.6 |

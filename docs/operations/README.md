@@ -71,6 +71,7 @@ Generated navigation for current source documents in the operations grouping. A 
 - [Private Runtime integration implementation plan](../plans/PRIVATE-RUNTIME-INTEGRATION-20261031.md)
 - [Project Manager Remaining Implementation Plan](../plans/PROJECT-MANAGER-IMPLEMENTATION-20261023.md)
 - [Plans location and retained sources](../plans/README.md)
+- [ข้อเสนอ: ชุดร้านอาหารบน zuri.ai](../plans/RESTAURANT-BUNDLE-PROPOSAL-20261226.md)
 - [SmartGift Business data removal — owner runbook](../plans/SMARTGIFT-BUSINESS-DROP-RUNBOOK-20261120.md)
 - [SmartGift / GoVibe remaining footprint — triage (2026-11-20)](../plans/SMARTGIFT-GOVIBE-FOOTPRINT-TRIAGE-20261120.md)
 - [TASK-ZAI-047 — Knowledge base console](../plans/TASK-ZAI-047-KNOWLEDGE-CONSOLE.md)

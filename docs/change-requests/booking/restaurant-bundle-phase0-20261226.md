@@ -5,6 +5,7 @@ title: Restaurant bundle phase 0 — rooms and zones bookable, packages later
 status: approved
 version: "0.1.0"
 approved_on: "2026-12-26"
+prior_art: none-found (npm run docs:find -- "restaurant table reservation queue")
 relations: [{"type":"references","target":"ZAI:ADR-130"},{"type":"references","target":"ZAI:FR-169"}]
 ---
 
