@@ -1,6 +1,7 @@
 import prisma from '@/lib/db'
 import { zEmploymentInput } from '@/lib/validation/entities'
 import { ownsBusiness, isInstallationOperator } from '@/modules/identity/viewer-authority'
+import { findPersonRelatedToTenant } from '@/modules/identity/tenant-relationship'
 import { assertDomainVisible } from '@/modules/identity/viewer-domains'
 import { recordAudit } from '@/modules/project-manager/application/audit'
 
@@ -14,6 +15,7 @@ import { recordAudit } from '@/modules/project-manager/application/audit'
 // tests/unit/fr193-employment-not-authorization.test.js.
 // @spec ADR-078 D1, BR-034, SDD-093
 // @tested tests/integration/fr193-employment-lifecycle.test.js,
+//   tests/integration/fr193-employment-tenant-boundary.test.js,
 //   tests/unit/fr193-employment-not-authorization.test.js
 
 const failure = (status, message) => Object.assign(new Error(message), { status })
@@ -38,6 +40,30 @@ function requireBusinessOwner(viewer, businessId) {
   if (!ownsBusiness(viewer, businessId)) throw failure(404, 'Business not found')
 }
 
+// @spec SEC-001, BR-001 — a Person id alone proves nothing: public signup means
+// another Tenant's Person exists in the same table. Admit the relationships a
+// Membership grant accepts, plus the two this HR record also needs: a contact
+// of this Tenant with no login (ADR-078), and someone it has employed before.
+// The HR facts stay here because identity never reads Employment (ADR-078 D1).
+async function findHireablePerson(db, { personId, tenantId, businessId }) {
+  const select = { id: true }
+  const related = await findPersonRelatedToTenant({
+    match: { id: personId }, tenantId, rosterBusinessId: businessId, select, db,
+  })
+  return related ?? db.person.findFirst({
+    where: {
+      id: personId,
+      OR: [
+        { employments: { some: { tenantId } } },
+        // PENDING is what LINE intake writes for a contact on first message.
+        { channelIdentities: { some: { tenantId, status: { not: 'REVOKED' } } } },
+        { externalIdentities: { some: { tenantId, revokedAt: null } } },
+      ],
+    },
+    select,
+  })
+}
+
 /** Create one Employment. Never grants system access — that is Membership's job. */
 export async function createEmployment(input, { viewer, db = prisma } = {}) {
   const data = zEmploymentInput.parse(input)
@@ -50,7 +76,7 @@ export async function createEmployment(input, { viewer, db = prisma } = {}) {
   if (!business || business.status === 'ARCHIVED') throw failure(404, 'Business not found')
   if (business.tenantId !== data.tenantId) throw failure(400, 'Tenant/Business ancestry mismatch')
 
-  const person = await db.person.findUnique({ where: { id: data.personId }, select: { id: true } })
+  const person = await findHireablePerson(db, data)
   if (!person) throw failure(404, 'Person not found')
 
   if (data.branchId) {

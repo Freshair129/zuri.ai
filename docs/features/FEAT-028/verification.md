@@ -38,6 +38,7 @@ status: generated
 - [apps/server/tests/integration/fr097-line-channel-onboarding.test.js](../../../apps/server/tests/integration/fr097-line-channel-onboarding.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr193-access-members.test.js](../../../apps/server/tests/integration/fr193-access-members.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr193-employment-lifecycle.test.js](../../../apps/server/tests/integration/fr193-employment-lifecycle.test.js) — `verifies` (`test-reference`)
+- [apps/server/tests/integration/fr193-employment-tenant-boundary.test.js](../../../apps/server/tests/integration/fr193-employment-tenant-boundary.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr193-employment-write-path.test.js](../../../apps/server/tests/integration/fr193-employment-write-path.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr193-remove-controls.test.js](../../../apps/server/tests/integration/fr193-remove-controls.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr309-bookable-resources.test.js](../../../apps/server/tests/integration/fr309-bookable-resources.test.js) — `verifies` (`transitive`)

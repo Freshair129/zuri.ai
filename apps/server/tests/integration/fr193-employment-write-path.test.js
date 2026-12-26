@@ -41,6 +41,7 @@ describe('FR-193 — the Employment write path is reachable over HTTP', () => {
     owner = makeViewer({ visibleBusinessIds: [business.id], ownedBusinessIds: [business.id] })
     outsider = makeViewer({ visibleBusinessIds: ['elsewhere'], ownedBusinessIds: ['elsewhere'] })
     staff = await prisma.person.create({ data: { code: 'PER-FR193W-1', displayName: 'Write Path Staff' } })
+    await prisma.workspaceMembership.create({ data: { portfolioId: portfolio.id, personId: staff.id } })
     // Holds access but no Employment — the exact production shape that made
     // the directory read empty while three Memberships were live.
     memberOnly = await prisma.person.create({ data: { code: 'PER-FR193W-2', displayName: 'Access Only' } })
