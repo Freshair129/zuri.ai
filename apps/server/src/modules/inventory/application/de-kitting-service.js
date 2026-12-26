@@ -11,6 +11,7 @@ import { appendMovement } from './inventory-stock-service'
 // @req FR-175 — returned components carry the shared moving-average unit cost.
 // @req FR-178 — controlled disassembly: a finished set is issued and its
 //   components are received back, in one transaction, at a stated location.
+// @req FR-174 — a named source must hold the sets being taken apart.
 //
 //   Two things it will not do. It will not return a branded component to a
 //   generic-stock location (BR-028): a `CUSTOM_COMPONENT` comes back to a
@@ -112,7 +113,7 @@ export async function deKitFinishedSets(input, { viewer, db = prisma, now = new 
       reason, reference, occurredAt,
       sourceLocationId: data.sourceLocationId ?? null,
       ...(data.lotId ? { lotId: data.lotId } : {}),
-    }, { viewer })
+    }, { viewer, requireSourceStock: true })
 
     // 2. What survived comes back; what did not is simply never received.
     const returned = []

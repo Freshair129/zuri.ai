@@ -70,8 +70,8 @@
     {
       "source": "apps/server/src/modules/inventory/domain/inventory-wip.js",
       "kernel": "src/kernel/inventory/inventory-wip.js",
-      "sourceSha256": "751a7763292f60c2a3e9d2ba3df737d206e8a1825c3d81e740a3e96859c2ca5d",
-      "kernelSha256": "61b6fa9acc39843ee008f311a46c3d2ff792db253bffb28150a90d21d752b39d"
+      "sourceSha256": "03bf0cbde2fa310baf5e9cfb0c18eb39c7b82589d44634c3b47e9373ae251d8f",
+      "kernelSha256": "bc6be6bec7f72f3c5acc374897bda7e840e15d594e3200a93c03352171e7ddef"
     },
     {
       "source": "apps/server/src/modules/inventory/domain/inventory-stocktake.js",

@@ -208,7 +208,14 @@ another, an intake that does not know the SKU exists. Since ADR-083:
 - `WarehouseLocation` — where stock is (FR-174), typed by one of nine
   supply-chain buckets, with `isVirtual` for the places the Business does not
   hold. `StockMovement` gained `sourceLocationId` / `targetLocationId`, and a
-  transfer is one movement pair in one transaction (BR-026).
+  transfer is one movement pair in one transaction (BR-026). It takes only what
+  the source location's own ledger sum holds (units, serials and lots), so a
+  transfer cannot move a location below zero. The same bound applies to a manual
+  issue, de-kitting and work-order consumption that name a source; an issue that
+  names none is bounded Business-wide. A POS sale is not bounded by its location
+  yet. A work order naming one location is released only if that location holds the
+  stock it will consume. A work order returns only what its own ledger rows still show at the work
+  location, and a `BLOCKED_SHORTAGE` run takes no second completion.
 - `CustomizationWorkOrder`, `KittingWorkOrder` — work in progress (FR-176,
   FR-177): what a run intends and how far it has got. They hold **no quantity
   the ledger also holds** — on-hand anywhere is still the sum of movements —
