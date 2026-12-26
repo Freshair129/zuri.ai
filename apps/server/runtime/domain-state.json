@@ -30670,7 +30670,7 @@
     },
     {
       "id": "FR-316",
-      "title": "Time clock with a clock-only staff PIN: on a venue device, a person with an active Employment in the Business chooses their name and enters their PIN to record clock-in, break or clock-out, and a manager can record a punch on their behalf with a reason. A clock PIN entry needs no cashier permission, creates, unlocks or changes no Session, opens no sales function and grants nothing; wrong attempts share the POS PIN limits and are audited. Recorded times are never overwritten, a correction is a new entry with a reason and editor, a missing clock-out is never guessed, unusual punches are listed for managers, and time records are kept at least 2 years after that pay period is paid.",
+      "title": "Time clock with a clock-only staff PIN: the PIN clock is withdrawn by the owner's decision of 2026-12-27 and is not to be built (no venue-device clock, no clock-only PIN and no staff self-entry by PIN); the title is kept only as this id's pinned subject. What remains of this requirement is manager entry: a shift manager can record a clock-in, break or clock-out on a person's behalf with a reason. Recorded times are never overwritten, a correction is a new entry with a reason and editor, a missing clock-out is never guessed, unusual punches are listed for managers, and time records are kept at least 2 years after that pay period is paid. Fingerprint scanner integration and punch import are undesigned, unapproved and no part of this requirement.",
       "kind": "requirement",
       "registryStatus": "planned",
       "requirementIds": [
@@ -30682,7 +30682,7 @@
         "project-manager",
         "shifts"
       ],
-      "useCase": "พนักงานครัวลงเวลาเข้าออกด้วย PIN บนแท็บเล็ตของร้าน โดย PIN นั้นเปิดหน้าขายไม่ได้",
+      "useCase": "ผู้จัดการบันทึกเวลาเข้า พัก หรือออกแทนพนักงานพร้อมเหตุผล",
       "progressPercent": 80,
       "ready": false,
       "readiness": "not_ready",

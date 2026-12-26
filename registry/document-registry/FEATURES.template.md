@@ -1199,7 +1199,7 @@ also rejects retired classification terminology in live authoritative documents.
   {
     "id": "FR-316",
     "primaryDomain": "shifts",
-    "useCase": "พนักงานครัวลงเวลาเข้าออกด้วย PIN บนแท็บเล็ตของร้าน โดย PIN นั้นเปิดหน้าขายไม่ได้"
+    "useCase": "ผู้จัดการบันทึกเวลาเข้า พัก หรือออกแทนพนักงานพร้อมเหตุผล"
   }
 ]
 ```

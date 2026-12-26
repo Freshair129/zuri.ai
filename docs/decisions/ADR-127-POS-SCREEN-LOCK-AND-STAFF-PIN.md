@@ -125,13 +125,13 @@ without signing out and losing the cart.
 - Resetting the PIN of the person whose PIN Session is the locked counter leaves
   that device on password sign-in.
 
-## Amendment 2026-12-26: clock-only PIN (planned, not implemented)
+## Amendment 2026-12-26: clock-only PIN (withdrawn 2026-12-27)
 
-[ADR-132](ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md) adds a second use of
-the staff PIN: recording one time punch for any actively employed person, without
-a cashier permission or a locked counter. It never creates, unlocks or changes a
-Session and grants nothing. Every decision above still governs POS unlock, and the
-code is unchanged until that work is built.
+[ADR-132](ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md) proposed a second use
+of the staff PIN for time punches. The owner dropped the PIN time clock on
+2026-12-27 ([change request](../change-requests/booking/drop-pin-clock-20261227.md))
+and it was never implemented. The POS screen lock and its per-person PIN stand;
+every decision above still governs POS unlock.
 
 ## CHANGELOG
 
@@ -139,3 +139,4 @@ code is unchanged until that work is built.
 |---|---|---|---|---|---|
 | 1.0.0 | 2026-12-25 | accepted | Screen lock and staff PIN | unrecorded | Claude Sonnet 5.6 |
 | 1.1.0 | 2026-12-26 | accepted | Clock-only PIN amendment by ADR-132, planned | uncommitted | Claude Sonnet 5.6 |
+| 1.2.0 | 2026-12-27 | accepted | Clock-only PIN amendment withdrawn; POS lock unchanged | uncommitted | Claude Sonnet 5.6 |

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "migrationId": "drop-pin-clock-20261227",
+  "status": "APPLIED",
+  "manifestSha256": "fb47c44ec817fad70b642aa0b75a5bc7848d92c4303843e36b9081f14493f772",
+  "base": {
+    "commit": "992645ee116c5ae26a758a689aff115f46c9c434",
+    "indexSha256": "5c94b23f45ffa704fe2abd862322e2086f4ca371bcc2f14b9018788855430df9",
+    "ledgerSha256": "efc310e10f01e3653cfad844d6d32edfa0db19e8612b404353748b61bc1d7369"
+  },
+  "ids": [
+    "FR-316"
+  ],
+  "before": {
+    "docs/migrations/document-reintegration/record-migrations/drop-pin-clock-20261227.approval.md": null,
+    "docs/requirements/FR-316.md": "11f3fb3d54471550940f56e331c6c599e0e765f9e7b86bf5ec40fcf21deaa918",
+    "registry/document-registry/index.json": "5c94b23f45ffa704fe2abd862322e2086f4ca371bcc2f14b9018788855430df9",
+    "docs/PRD-SDD-v1.0.md": "2050c48e9a4aa39b5b2c1f6a945355db64fcdeeea1ec416e5095669e3a24a558",
+    "docs/FEATURES.md": "1e5add714264fcc72bde7c175cadd485e926c62f8b5117740ca8fe04377f2db6"
+  },
+  "outputs": {
+    "docs/migrations/document-reintegration/record-migrations/drop-pin-clock-20261227.approval.md": "f8ad7ab0612facd0616921bf2c3e985b22502518bb74f4651a6e13c054037878",
+    "docs/requirements/FR-316.md": "d5a72ecb87d6d5f9624946d89f3b6e98a60b39e1acdc5194c0486262128a6526",
+    "registry/document-registry/index.json": "f08bdf2bdc91a78d692c3b4914dfd465f3c7b4de3c1539437f61110e681131c0",
+    "docs/PRD-SDD-v1.0.md": "f83b2ad3d596d177a7d57c84f2fe538d0afa5d9d18411114502ea2bffc7e1245",
+    "docs/FEATURES.md": "1e5add714264fcc72bde7c175cadd485e926c62f8b5117740ca8fe04377f2db6"
+  }
+}
