@@ -70,6 +70,7 @@ Generated navigation for current source documents in the architecture grouping. 
 - [Approval Gateway admission — design and delivery packet](project-manager-system/29-APPROVAL-GATEWAY-ADMISSION-DESIGN.md)
 - [Pipeline Builder contract foundation](project-manager-system/30-PIPELINE-CONTRACT-FOUNDATION.md)
 - [Project Manager — Full System Design](project-manager-system/README.md)
+- [Clock PIN and venue tablet: proposal for identity review](staff-shifts/clock-pin-proposal.md)
 - [ข้อเสนอ: ระบบกะพนักงาน](staff-shifts/proposal.md)
 - [Monorepo documentation and verification policy](VERIFICATION-POLICY.md)
 - [ADR-001 — Build Standalone Before Integrating with Zuri](../decisions/ADR-001-STANDALONE-ZURI-V2.md)

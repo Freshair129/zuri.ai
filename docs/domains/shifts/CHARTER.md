@@ -3,19 +3,29 @@ domain_id: DOM-SHIFTS
 domain: shifts
 modules:
   - shifts
-owns_models: []
+owns_models:
+  - ShiftPolicy
+  - StaffWorkProfile
+  - WorkPosition
+  - ShiftTemplate
+  - Shift
+  - TimePunch
 technical_owner: TD-SHIFTS
 status: declared
-version: "0.1.0"
+version: "0.2.0"
 created_at: "2026-12-26"
 updated_at: "2026-12-26"
 ---
 
 # Shifts domain charter
 
-**Planned, not implemented.** No module, model, route or UI exists. The lane is
-declared by [ADR-132](../../decisions/ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md);
-`owns_models` stays empty until a migration adds them.
+**Phase 1 partly implemented** on branch `feat/staff-shifts`: schedule, live
+board and manager punch entry. The clock PIN and the venue tablet are not built;
+they wait for the identity review
+([proposal](../../architecture/staff-shifts/clock-pin-proposal.md)). Migration
+`20261227100000_staff_shifts.sql` is written and not applied. The module switch
+`shifts` is off by default. The lane is declared by
+[ADR-132](../../decisions/ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md).
 
 ## Mission
 
@@ -23,10 +33,19 @@ Answer who is planned to work, who is actually here, who is next, and how much
 time was worked. It serves any Business type and sits under the team and people
 menu.
 
-## Planned records
+## Records
 
-Phase 1: `ShiftPolicy`, `StaffWorkProfile`, `WorkPosition`, `ShiftTemplate`,
-`Shift`, `TimePunch`. Later: `ShiftPlacement`, `ShiftRequest`, `LeaveRequest`.
+`ShiftPolicy` (per Branch), `StaffWorkProfile` (per person in a Business),
+`WorkPosition`, `ShiftTemplate`, `Shift`, `TimePunch`. Later, not built:
+`ShiftPlacement`, `ShiftRequest`, `LeaveRequest`.
+
+## Contracts
+
+- Routes under `/api/shifts`: schedule, publish, copy week, board, setup and
+  manager punch. All need a signed-in person.
+- Services in `src/modules/shifts/application/` are the only writers.
+- Permission `shifts.manage` is named and granted by no role, so only an OWNER
+  manages until the identity role review.
 
 ## Not owned
 
@@ -39,7 +58,7 @@ Phase 1: `ShiftPolicy`, `StaffWorkProfile`, `WorkPosition`, `ShiftTemplate`,
 | Pay, tips | none; out of scope | not built |
 | Project capacity (`workforce` candidate) | project-manager | may later read available hours |
 
-## Invariants (planned)
+## Invariants
 
 - Live status is computed from the schedule, punches and server time.
 - Actual times are never overwritten; a correction is a new punch with a reason.
@@ -51,10 +70,12 @@ Phase 1: `ShiftPolicy`, `StaffWorkProfile`, `WorkPosition`, `ShiftTemplate`,
 ## Requirements
 
 [FR-315](../../requirements/FR-315.md) (schedule and live board) and
-[FR-316](../../requirements/FR-316.md) (time clock and clock PIN). Both planned.
+[FR-316](../../requirements/FR-316.md) (time clock and clock PIN). Both stay `planned` in
+the registry: FR-315 is implemented on the branch, FR-316 only as manager entry.
 
 ## CHANGELOG
 
 | Version | Date | Status | Summary | Commit Hash | Agent |
 |---|---|---|---|---|---|
 | 0.1.0 | 2026-12-26 | declared | Lane declared by ADR-132; nothing implemented | uncommitted | Claude Sonnet 5.6 |
+| 0.2.0 | 2026-12-26 | declared | Six models, schedule, live board and manager punch entry; clock PIN not built | uncommitted | Claude Sonnet 5.6 |

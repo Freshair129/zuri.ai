@@ -884,3 +884,16 @@ migration is written, not applied (ADR-057).
 - Current 235-table binding: schema `f897435785d7bb0353bf907fd0925b7759d32f4cebda6ddda56e60770c9918fa`, target `033b8431e0fd6d7e243d95502d67d0a3b0bbb7baf1a854c95eb01d19fdb3ff7e`.
 - Both values were recomputed with the loader's own portable-schema rule. This is a mechanical hash check only.
 - The previous binding remains historical and is refused by the current loader and adapters.
+
+## Staff shifts census rebind (2026-12-27)
+
+FR-315 and FR-316 (ADR-132) add six portable tables: `ShiftPolicy`,
+`StaffWorkProfile`, `WorkPosition`, `ShiftTemplate`, `Shift` and `TimePunch`. The
+census grows from 235 to 241 application tables. This static binding does not
+authorize a live migration or recovery/erasure operation; the matching Supabase
+migration is written, not applied (ADR-057).
+
+- Previous 235-table binding: schema `f897435785d7bb0353bf907fd0925b7759d32f4cebda6ddda56e60770c9918fa`, target `033b8431e0fd6d7e243d95502d67d0a3b0bbb7baf1a854c95eb01d19fdb3ff7e`.
+- Current 241-table binding: schema `a65161f52632888c53aa218899a4c74a0ba8a34d18369a603a28b17d06bdd29e`, target `c0757dac02903711589db19aa1a0537b58877adec4c43a9c24c433fe42364111`.
+- Both values were recomputed with the loader's own portable-schema rule. This is a mechanical hash check only.
+- The previous binding remains historical and is refused by the current loader and adapters.

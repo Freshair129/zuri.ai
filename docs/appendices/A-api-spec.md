@@ -1,5 +1,7 @@
 # Appendix A — API Specification
 
+Version diff 1.136.0b to 1.137.0b (2026-12-26; author Claude): add the twelve FR-315 / FR-316 staff shift route handlers under `/api/shifts` (ADR-132). Inventory moves from 389 to 401 Next route handlers. Source only; migration not applied, not deployed.
+
 Version diff 1.135.0b to 1.136.0b (2026-12-25; author Claude): add the six FR-301 POS screen-lock route handlers, `423 SESSION_LOCKED` and `403 PIN_SESSION_RESTRICTED` on authenticated routes, and `409 POS_ACTOR_MISMATCH` on POS checkout. Inventory: 386 Next route handlers.
 
 Version diff 1.134.0b to 1.135.0b (2026-12-25; author Claude): add the Delivery Governance reads `GET /api/projects/[id]/approvals` (FR-302), `GET /api/projects/[id]/activity` (FR-304) and `GET /api/projects/governance-overview` (FR-305). Read-only; no schema change. Inventory moves from 380 to 383 Next route handlers.
@@ -259,7 +261,7 @@ The active route inventory removes `/api/agent/heartbeat`, `/api/agent/line-asse
 |---|---|---|---|
 | GET, POST, PUT, PATCH, DELETE, OPTIONS | `/api/unknown-route` | none — internal fallback target | `404 { error: 'Not found', code: 'NOT_FOUND' }`, `Cache-Control: no-store`. `next.config.js` rewrites any `/api/*` request that no handler claims to this route; not a client-facing endpoint |
 
-<!-- api-spec-counts: route_handlers=389 -->
+<!-- api-spec-counts: route_handlers=401 -->
 ### POS screen lock (FR-301 / ADR-127)
 
 A locked Session answers `423 SESSION_LOCKED`; a PIN Session outside its allowed
@@ -1477,6 +1479,26 @@ paths are allowed only in the explicitly labelled deferred section and are not
 included in the current handler count. A passing local check still does not prove
 production identity, external Secret Manager availability, LINE activation or
 canary evidence; those remain owner-gated release criteria.
+
+## Staff shifts — FR-315, FR-316 (ADR-132)
+
+All need a signed-in person, the `shifts` module on and the `people` domain.
+Staff with an ACTIVE Employment read; writes need an OWNER (or `shifts.manage`,
+which no role grants yet).
+
+| Route | Methods | Purpose |
+|---|---|---|
+| `/api/shifts` | GET, POST | schedule of a date range; draft a shift |
+| `/api/shifts/[shiftId]` | PATCH, DELETE | edit; delete a draft or cancel a published shift |
+| `/api/shifts/publish` | POST | publish a range, all or nothing |
+| `/api/shifts/copy-week` | POST | copy planned shifts as drafts |
+| `/api/shifts/board` | GET | live board |
+| `/api/shifts/setup` | GET | Branches, settings, templates, staff |
+| `/api/shifts/policy` | PUT | Branch timing rules |
+| `/api/shifts/positions` | POST | add a position |
+| `/api/shifts/templates`, `/api/shifts/templates/[templateId]` | POST, PATCH | add, archive a template |
+| `/api/shifts/terms` | PUT | a person's working term |
+| `/api/shifts/punches` | POST | manager punch entry or correction |
 
 ## CHANGELOG
 

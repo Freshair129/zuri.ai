@@ -7,7 +7,7 @@ import {
   Workflow, Gauge, TrendingUp,
   PackageCheck, MessageCircle, LayoutGrid, QrCode,
   Warehouse, Truck, ClipboardList,
-  Layers, Bot, KeyRound, Bookmark, Contact, Waypoints, FileText, Calculator,
+  Layers, Bot, KeyRound, Bookmark, Contact, Waypoints, FileText, Calculator, CalendarClock,
 } from 'lucide-react'
 import { businessHasCapability } from '@/lib/business-capabilities'
 
@@ -110,8 +110,11 @@ export const DOMAINS = [
     // deliberately `people` so it does not collide with a future `/hr` module.
     key: 'people', label: 'ทีมงานและบุคลากร', icon: Users, soon: false,
     sub: [
-      { label: 'ภาพรวม', path: '/people', icon: LayoutDashboard },
+      { label: 'ภาพรวม', path: '/people', icon: LayoutDashboard, exact: true },
       { label: 'รายชื่อบุคลากร', path: '/people/directory', icon: Users },
+      // @req FR-315 — staff shifts sit under the team menu (ADR-132 D9). The
+      // screens say so when the Business has the `shifts` module off.
+      { label: 'กะพนักงาน', path: '/people/shifts', icon: CalendarClock },
     ],
   },
   {

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { PageHeader, Card, SectionTitle, Field } from '@/components/ui'
 import { MODE_LABELS, MODE_DEFAULT_STRATEGY } from '@/lib/validation/enums'
 import { useScope } from '@/context/ScopeContext'
+import { businessHasCapability } from '@/lib/business-capabilities'
 import { api, useFetch } from '@/modules/project-manager/components/useApi'
 import { isInstallationOperator } from '@/modules/identity/viewer-authority'
 
@@ -210,6 +211,49 @@ function PhysicalStockCard({ scope }) {
   )
 }
 
+// @req FR-315 — the staff shift module switch (ADR-132), OWNER only; the route
+//   re-checks. Turning it off hides nothing that is stored.
+// @tested tests/unit/shifts/shifts-migration.test.js
+function ShiftsModuleCard({ scope }) {
+  const business = scope.shell.activeBusiness
+  const viewer = useFetch('/api/viewer')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState(null)
+  if (!business) return null
+  const isOwner = viewer.data?.ownedBusinessIds?.includes(business.id) ?? false
+  const enabled = businessHasCapability(business, 'shifts')
+
+  const toggle = async () => {
+    setBusy(true)
+    setError(null)
+    try {
+      await api(`/api/businesses/${business.id}/capabilities`, {
+        method: 'PATCH',
+        body: { version: business.version, capability: 'shifts', enabled: !enabled },
+      })
+      await scope.refresh()
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <Card>
+      <SectionTitle caption="ตารางกะ หน้าดูกะสด และบันทึกเวลาโดยผู้จัดการ อยู่ใต้เมนูทีมงานและบุคลากร">
+        กะพนักงาน
+      </SectionTitle>
+      <label className="flex items-center gap-2 text-xs">
+        <input type="checkbox" checked={enabled} disabled={busy || !isOwner} onChange={toggle} aria-label="กะพนักงาน" />
+        {enabled ? 'เปิดใช้' : 'ปิดอยู่'}
+      </label>
+      {!isOwner && <p className="mt-2 text-[10px] text-muted">เฉพาะ OWNER ของ Business นี้ที่ปรับได้</p>}
+      {error && <p role="alert" className="mt-2 text-[11px] text-red-700">{error}</p>}
+    </Card>
+  )
+}
+
 export default function SettingsPage() {
   const scope = useScope()
   return (
@@ -218,6 +262,7 @@ export default function SettingsPage() {
       <div className="grid grid-cols-2 gap-4 max-md:grid-cols-1">
         <AddBusinessCard scope={scope} />
         <PhysicalStockCard scope={scope} />
+        <ShiftsModuleCard scope={scope} />
         <PlatformControlCard />
         <Card>
           <SectionTitle caption="Your account and current Business memberships">Identity</SectionTitle>

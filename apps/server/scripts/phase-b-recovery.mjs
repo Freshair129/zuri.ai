@@ -61,9 +61,11 @@ const TARGET_LOCAL_SCHEMA_MODELS = Object.freeze([
 // excluded from portable snapshots, and Session gains the screen-lock columns.
 // @req FR-309 — the fourteen booking, floor and display tables (ADR-130) join the
 // census (235); all but the display device are portable.
-const FROZEN_SCHEMA_SHA256 = 'f897435785d7bb0353bf907fd0925b7759d32f4cebda6ddda56e60770c9918fa'
-const FROZEN_TARGET_SCHEMA_SHA256 = '033b8431e0fd6d7e243d95502d67d0a3b0bbb7baf1a854c95eb01d19fdb3ff7e'
-const FROZEN_APPLICATION_TABLE_COUNT = 235
+// @req FR-315, FR-316 — the six shift tables (ADR-132) join the census (241);
+// all are portable.
+const FROZEN_SCHEMA_SHA256 = 'a65161f52632888c53aa218899a4c74a0ba8a34d18369a603a28b17d06bdd29e'
+const FROZEN_TARGET_SCHEMA_SHA256 = 'c0757dac02903711589db19aa1a0537b58877adec4c43a9c24c433fe42364111'
+const FROZEN_APPLICATION_TABLE_COUNT = 241
 
 function ordinalCompare(a, b) {
   return a < b ? -1 : a > b ? 1 : 0
