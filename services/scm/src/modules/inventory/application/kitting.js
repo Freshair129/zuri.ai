@@ -1,5 +1,6 @@
 import { explodeRecipe } from '../../../kernel/inventory/inventory.js'
 import { isFinishedSetSku, kittedUnitCostSatang, movingAverageValuation } from '../../../kernel/inventory/inventory-costing.js'
+import { onHandAtLocation } from '../../../kernel/inventory/warehouse-location.js'
 import {
   KITTING_WORK_ORDER_ENTITY, dedicationRule, explodeWithScrap, kittingRequirements, kittingWorkOrderCode, workOrderDayKey,
   zCancelWorkOrder, zCompleteKittingWorkOrder, zOpenKittingWorkOrder, zWorkOrderAction,
@@ -8,14 +9,14 @@ import { denied, inventoryAuthority } from '../../../infrastructure/delegation.j
 import { enqueueOutbox, recordAudit } from '../../../infrastructure/evidence.js'
 import { availableToPromiseFor } from './atp.js'
 import { appendMovement } from './stock-ledger.js'
-import { transferInTransaction } from './transfers.js'
+import { heldForWorkOrder, transferInTransaction } from './transfers.js'
 import * as catalogRepo from '../adapters/catalog-repo.js'
 import * as repo from '../adapters/inventory-repo.js'
 import * as wipRepo from '../adapters/wip-repo.js'
 
 // @req FR-175 — component costs are the shared Business-wide moving valuation.
 // @spec ADR-074 D2, D3, D5; BR-027
-// @tested test/component/inventory-work-orders.test.js
+// @tested test/component/inventory-work-orders.test.js, test/component/inventory-source-stock.test.js
 // Kitting work orders (FR-177) inside SCM — port of apps/server
 // kitting-work-order-service with the same codes, order of refusals and audit
 // actions. OPEN explodes the recipe with its scrap allowance (BR-029) and FREEZES
@@ -147,6 +148,12 @@ function release(sql, scope, id, data, ctx) {
     } else {
       const onHand = repo.onHandOf(sql, line.componentProductId)
       if (onHand < line.grossQty) throw failure(409, 'INVENTORY_INSUFFICIENT_STOCK', { componentProductId: line.componentProductId, required: line.grossQty, onHand })
+      // An order naming one location is completed from it, so it must hold the components now.
+      const workLocationId = order.wipLocationId ?? order.sourceLocationId
+      if (workLocationId) {
+        const held = onHandAtLocation(wipRepo.movementsOf(sql, line.componentProductId), workLocationId)
+        if (held < line.grossQty) throw failure(409, 'INVENTORY_LOCATION_INSUFFICIENT_STOCK', { componentProductId: line.componentProductId, locationId: workLocationId, onHand: held, requested: line.grossQty })
+      }
     }
     staged.push({ componentProductId: line.componentProductId, quantity: line.grossQty })
   }
@@ -162,6 +169,8 @@ function complete(sql, scope, id, data, ctx) {
   if (order.status === 'COMPLETED') throw failure(409, 'KITTING_WORK_ORDER_COMPLETED')
   if (order.status === 'CANCELLED') throw failure(409, 'KITTING_WORK_ORDER_CANCELLED')
   if (order.status === 'DRAFT') throw failure(409, 'KITTING_WORK_ORDER_NOT_RELEASED')
+  // A short run has posted its consumption and returned its buffer; a second completion would consume again and overwrite what the first recorded.
+  if (order.status === 'BLOCKED_SHORTAGE') throw failure(409, 'KITTING_WORK_ORDER_BLOCKED')
 
   const scrapQty = data.scrapQty ?? 0
   const attempts = data.assembledQty + scrapQty
@@ -187,7 +196,7 @@ function complete(sql, scope, id, data, ctx) {
     const qtyPerSet = line.fixed ? (data.assembledQty > 0 ? line.grossQty / data.assembledQty : 0) : line.qtyPerBatch / line.batchSize
     costLines.push({ productId: line.componentProductId, unitCostSatang: unitCostOf(sql, line.componentProductId), qtyPerSet })
     if (useQty <= 0) continue
-    const result = appendMovement(sql, scope, { ...shared, productId: line.componentProductId, kind: 'ISSUE', quantity: useQty, reason: 'KITTING_CONSUMED', sourceLocationId: order.wipLocationId ?? order.sourceLocationId ?? null }, { now: ctx.now })
+    const result = appendMovement(sql, scope, { ...shared, productId: line.componentProductId, kind: 'ISSUE', quantity: useQty, reason: 'KITTING_CONSUMED', sourceLocationId: order.wipLocationId ?? order.sourceLocationId ?? null }, { now: ctx.now, requireSourceStock: true })
     consumed.push({ componentProductId: line.componentProductId, quantity: useQty, onHandAfter: result.onHandAfter })
   }
   // 2. The sets arrive carrying every component's landed cost plus the labour amortised across the run (FR-175).
@@ -199,7 +208,9 @@ function complete(sql, scope, id, data, ctx) {
   const returned = []
   if (order.sourceLocationId && order.wipLocationId) {
     for (const line of lines) {
-      const unused = line.grossQty - perAttempt(line, attempts)
+      const spare = line.grossQty - perAttempt(line, attempts)
+      if (spare <= 0) continue
+      const unused = Math.min(spare, heldForWorkOrder(sql, { workOrderId: order.id, productId: line.componentProductId, locationId: order.wipLocationId }))
       if (unused <= 0) continue
       transferInTransaction(sql, scope, { productId: line.componentProductId, sourceLocationId: order.wipLocationId, targetLocationId: order.sourceLocationId, quantity: unused, reason: 'KITTING_BUFFER_RETURNED', reference, occurredAt }, { business, workOrderId: order.id, now: ctx.now, requestId: ctx.requestId })
       returned.push({ componentProductId: line.componentProductId, quantity: unused })
