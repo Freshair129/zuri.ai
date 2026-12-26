@@ -1288,5 +1288,6 @@ export const CURRENT_SCHEMA_CONTRACTS = Object.freeze({
   "supabase/migrations/20261125120000_customer_code_tenant_scope.sql": "6fe618c3ca254b0457fda773e4c9e5c8d5cabbaaa4d02ab41cf7a5511bf8ab88",
   "supabase/migrations/20261225120000_pos_screen_lock.sql": "c91be56909962983f03807f475e21e4fa090c79f66108ca831d1ce1f01cdffc1",
   "supabase/migrations/20261226120000_booking_restaurant_foundation.sql": "f6c12913c77f49ad135fa1e5260f4109059a46f3cc29d3b8a459d9bee3d286f3",
-  "supabase/migrations/20261227100000_staff_shifts.sql": "c9fe46feecdf9d3bf9977fa2fa1ad0c1deec254b7fb01ecfdbf6e9a24f4686f1"
+  "supabase/migrations/20261227100000_staff_shifts.sql": "c9fe46feecdf9d3bf9977fa2fa1ad0c1deec254b7fb01ecfdbf6e9a24f4686f1",
+  "supabase/migrations/20261228100000_clock_pin.sql": "171e394dfed53e4ee1ad53f5d84cb3a52355b24513b6e949e7b63275c5d0bd40"
 })

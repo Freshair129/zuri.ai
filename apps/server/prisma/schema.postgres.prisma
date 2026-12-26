@@ -243,6 +243,8 @@ model Business {
   tableSessions     TableSession[]
   displayDevices    DisplayDevice[]
   staffPosPins       StaffPosPin[]
+  clockDevices                  ClockDevice[]
+  staffPinActivations           StaffPinActivation[]
   counterLockSetting CounterLockSetting?
   officeDesignRegistries OfficeDesignRegistry[]
   // @req FR-281, FR-282, FR-283 — external reported evidence retains native scope.
@@ -427,6 +429,7 @@ model Branch {
   shiftTemplates ShiftTemplate[]
   shifts         Shift[]
   timePunches    TimePunch[]
+  clockDevices   ClockDevice[]
   // @spec ADR-130 — booking, restaurant and display records.
   bookableResources BookableResource[]
   serviceHours      ServiceHours[]
@@ -515,6 +518,7 @@ model Person {
   channelIdentities             ChannelIdentity[]
   sessions                      Session[]
   staffPosPins                  StaffPosPin[]
+  staffPinActivations StaffPinActivation[]
   // @req FR-220 — agent harness installations this person approved (ADR-087).
   harnessCredentials            HarnessCredential[]            @relation("HarnessCredentialPerson")
   // @req FR-248, FR-249 — this person's route/action usage events (ADR-095 D2).
@@ -7122,6 +7126,12 @@ model StaffPosPin {
   // PIN, a password or passkey sign-in, or a new PIN.
   failedAttempts Int      @default(0)
   setByPersonId  String
+  // A clock-only PIN records time and never unlocks a POS counter (ADR-132).
+  clockOnly       Boolean @default(false)
+  // Wrong entries at the venue tablet in one Asia/Bangkok day; a right PIN does
+  // not reset it.
+  clockDayKey     String?
+  clockDayFailures Int    @default(0)
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
   version        Int      @default(1)
@@ -7131,6 +7141,60 @@ model StaffPosPin {
 
   @@unique([businessId, personId])
   @@index([personId])
+}
+
+// @req FR-316 — an enrolled venue tablet that may only list the names with a
+// shift and record a punch with that person's PIN. Credential material: only the
+// token hash is stored and the rows are excluded from backup export.
+// @spec ADR-132
+model ClockDevice {
+  id                 String    @id @default(uuid())
+  tenantId           String
+  businessId         String
+  branchId           String
+  name               String
+  tokenHash          String?   @unique
+  enrolledByPersonId String
+  lastSeenAt         DateTime?
+  revokedAt          DateTime?
+  revokeReason       String?
+  // Consecutive wrong entries, then the pause, then the day's total.
+  failStreak         Int       @default(0)
+  pausedUntil        DateTime?
+  dayKey             String?
+  dayFailures        Int       @default(0)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  version            Int       @default(1)
+
+  business Business @relation(fields: [businessId], references: [id])
+  branch   Branch   @relation(fields: [branchId], references: [id])
+
+  @@index([businessId])
+  @@index([branchId])
+}
+
+// @req FR-316 — the one-time code with which a person without a login chooses
+// their own clock PIN; one live code per person, hashed with the pepper.
+// Excluded from backup export.
+// @spec ADR-132
+model StaffPinActivation {
+  id               String    @id @default(uuid())
+  businessId       String
+  personId         String
+  codeHash         String?   @unique
+  expiresAt        DateTime
+  failedAttempts   Int       @default(0)
+  issuedByPersonId String
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  person   Person   @relation(fields: [personId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, personId])
+  @@index([personId])
+  @@index([issuedByPersonId])
 }
 
 // @req FR-301 — the OWNER's screen-lock choice for one Business; no row means off.
@@ -7656,7 +7720,8 @@ model TimePunch {
   type               String
   at                 DateTime
   method             String
-  reason             String
+  // A tablet punch (method PIN) has no reason; every manager entry does.
+  reason             String?
   recordedByPersonId String?
   replacesId         String?  @unique
   requestKey         String

@@ -36,6 +36,9 @@ const ALLOWLIST = new Set([
   // guard. It is a route pattern, never a path anything fetches; the guard's
   // own coverage test (write-route-coverage.test.js) asserts it covers every route.
   '/api/:path*',
+  // src/modules/identity/clock-device-service.js — the FR-316 device cookie's
+  // `Path` attribute, which scopes it to /api/clock/*; never a path anything fetches.
+  '/api/clock',
 ])
 
 /**

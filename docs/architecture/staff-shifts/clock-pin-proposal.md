@@ -1,11 +1,12 @@
 ---
 id: ZAI:STAFF-SHIFTS-CLOCK-PIN-PROPOSAL-20261226
 title: Clock PIN and venue tablet proposal for identity review
-version: "0.1.0"
-status: draft
+version: "1.0.0"
+status: approved
+approved_on: "2026-12-26"
 source_of_truth: false
 created_at: "2026-12-26"
-last_update: "2026-12-26"
+last_update: "2026-12-27"
 author: Claude Sonnet 5.6
 doc_type: architecture
 attributes:
@@ -20,7 +21,10 @@ relations:
 
 # Clock PIN and venue tablet: proposal for identity review
 
-This is a proposal. Nothing here is approved or implemented. It answers the three
+**Approved** by the owner in chat on 2026-12-26, as proposed
+([change request](../../change-requests/booking/clock-pin-approval-20261226.md)).
+This is a chat approval of the design, not a human review of any code. It answers
+the three
 questions [ADR-132](../../decisions/ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md)
 leaves open before [FR-316](../../requirements/FR-316.md) can be built.
 
@@ -103,6 +107,34 @@ reason.
 3. The daily and per-device limits in section 4.
 4. Whether a PIN may also be activated through LINE later (D2 says tablet first).
 
+**Answers (2026-12-26):** 1 to 3 approved as proposed. 4: LINE activation is
+later; the tablet comes first.
+
+## 7. Choices made while building the backend (not shown to the owner)
+
+- A wrong activation code cannot be attributed to one code, so it counts against
+  every live code of the tablet's Business; each is burnt at five. Someone at the
+  tablet can therefore burn other people's codes, and the OWNER issues new ones.
+- No code for an OWNER, or for a cashier without a login (a clock-only PIN would
+  replace the PIN that opens the POS).
+- An actively employed non-cashier **with** a login sets their PIN the ADR-127
+  way, in a Business with shifts on; that PIN is clock-only. Without this they
+  could never clock.
+- "Now or soon": a published shift of the Branch that starts within 60 minutes
+  (or the venue's early clock-in, if longer) and has not ended, or one the person
+  is still clocked in on, up to 24 hours after its end. No clock-in after the end.
+- A day is the Asia/Bangkok calendar day. The daily count includes clock entries
+  only; POS behaviour is unchanged.
+- The clock-only PIN is also deleted while the Employment is `ON_LEAVE`.
+- A tablet stays enrolled if its enrolling OWNER later loses ownership; any OWNER
+  can revoke it. Enrolment does not sign the OWNER out by itself: the screen does.
+- The name list shows no punch state. The screen offers every punch type and the
+  server refuses a wrong order after the PIN.
+- `identity` does not read `Employment` (ADR-078 D1). `shifts` tells it who is
+  active. Employment still grants no sign-in, scope or permission; it only allows
+  a clock-only PIN.
+- A PIN punch has no reason; the tablet id is kept in its audit event.
+
 `ZURI_PIN_PEPPER` must be provisioned where this runs; applying migrations and
 provisioning are separate operator steps.
 
@@ -111,3 +143,4 @@ provisioning are separate operator steps.
 | Version | Date | Status | Summary | Commit Hash | Agent |
 |---|---|---|---|---|---|
 | 0.1.0 | 2026-12-26 | draft | First proposal for identity review | uncommitted | Claude Sonnet 5.6 |
+| 1.0.0 | 2026-12-27 | approved | Owner chat approval of 2026-12-26 recorded; backend build choices added | uncommitted | Claude Sonnet 5.6 |

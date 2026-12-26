@@ -1,10 +1,10 @@
 ---
 id: ZAI:ADR-127
 title: POS screen lock and staff PIN on the persisted Session
-version: "1.1.0"
+version: "1.2.0"
 status: accepted
 created_at: "2026-12-25"
-last_update: "2026-12-26"
+last_update: "2026-12-27"
 author: Claude Sonnet 5.6
 superseded_by: null
 approval_scope: owner-approved-mockup-and-product-answers-only-design-detail-from-design-review-no-production-migration-no-secret-provisioning
@@ -125,13 +125,20 @@ without signing out and losing the cart.
 - Resetting the PIN of the person whose PIN Session is the locked counter leaves
   that device on password sign-in.
 
-## Amendment 2026-12-26: clock-only PIN (planned, not implemented)
+## Amendment 2026-12-26: clock-only PIN
 
 [ADR-132](ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md) adds a second use of
 the staff PIN: recording one time punch for any actively employed person, without
 a cashier permission or a locked counter. It never creates, unlocks or changes a
-Session and grants nothing. Every decision above still governs POS unlock, and the
-code is unchanged until that work is built.
+Session and grants nothing. Every decision above still governs POS unlock.
+
+As built (2026-12-27): `StaffPosPin.clockOnly` marks a PIN that the counter
+ignores everywhere (lock status, unlock and both PIN lists), so it can never
+unlock POS. A PIN set for an actively employed non-cashier with a login, or
+chosen through an activation code, is clock-only. A password reset also deletes
+the activation codes the person issued or was issued. The design and its limits
+are in the
+[clock PIN proposal](../architecture/staff-shifts/clock-pin-proposal.md).
 
 ## CHANGELOG
 
@@ -139,3 +146,4 @@ code is unchanged until that work is built.
 |---|---|---|---|---|---|
 | 1.0.0 | 2026-12-25 | accepted | Screen lock and staff PIN | unrecorded | Claude Sonnet 5.6 |
 | 1.1.0 | 2026-12-26 | accepted | Clock-only PIN amendment by ADR-132, planned | uncommitted | Claude Sonnet 5.6 |
+| 1.2.0 | 2026-12-27 | accepted | Clock-only PIN built: never a counter PIN | uncommitted | Claude Sonnet 5.6 |

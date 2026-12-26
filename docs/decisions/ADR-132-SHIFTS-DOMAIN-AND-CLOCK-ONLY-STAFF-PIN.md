@@ -1,10 +1,10 @@
 ---
 id: ZAI:ADR-132
 title: Staff shifts are their own shifts domain, with a clock-only PIN that opens nothing
-version: "1.0.0"
+version: "1.1.0"
 status: accepted
 created_at: "2026-12-26"
-last_update: "2026-12-26"
+last_update: "2026-12-27"
 author: Claude Sonnet 5.6
 superseded_by: null
 approval_scope: recommended-answers-to-D1-D9-only-documentation-only-no-code-no-schema-no-migration-no-secret-provisioning
@@ -27,8 +27,9 @@ relations:
 
 # ADR-132 — Shifts domain and clock-only staff PIN
 
-**Status:** Accepted on 2026-12-26. **Nothing in this ADR is implemented.** No
-code, schema, migration or route exists for it.
+**Status:** Accepted on 2026-12-26. Schedule, board and manager entry are built;
+the clock PIN backend is built (see the amendment below); no clock screen exists.
+No migration is applied by this repository.
 
 ## Authority
 
@@ -106,6 +107,30 @@ PIN of a person without a login, given that ADR-127 requires a password or passk
 Session for that and a manager-issued temporary code is only a proposal; and how
 the ADR-127 rules that delete PINs apply to non-cashiers.
 
+## Amendment 2026-12-27: the identity review answers
+
+The owner approved the
+[clock PIN proposal](../architecture/staff-shifts/clock-pin-proposal.md) in chat on
+2026-12-26
+([change request](../change-requests/booking/clock-pin-approval-20261226.md)). This
+closes the three questions left open above.
+
+- **The tablet** is an enrolled clock device (`ClockDevice`), not a Session. An
+  OWNER on a password or passkey Session enrolls it for one Branch. The server
+  keeps a hash of a random token; the tablet holds it in an HttpOnly,
+  SameSite=Strict cookie limited to `/api/clock`. It lists names with a shift now
+  or soon and records one punch with the person's PIN. Turning `shifts` off
+  revokes every tablet.
+- **A person with no login** chooses their own PIN with a one-time activation code
+  (`StaffPinActivation`, 8 digits, 15 minutes, hashed). That PIN is clock-only and
+  never unlocks POS. LINE activation is later.
+- **Deletion** follows section 3 of the proposal.
+- **Limits** follow section 4: 5 failures per person (shared with POS), 20 per
+  person per day, 10 in a row pause a tablet for 15 minutes and 30 in a day revoke
+  it, and a code is burnt at 5 wrong entries.
+
+Section 7 of the proposal lists the choices made while building.
+
 ## Relation to staff on duty per zone
 
 [FR-312](../requirements/FR-312.md) keeps per-shift zone assignment in
@@ -148,3 +173,4 @@ data. Requirements: [FR-315](../requirements/FR-315.md),
 | Version | Date | Status | Summary | Commit Hash | Agent |
 |---|---|---|---|---|---|
 | 1.0.0 | 2026-12-26 | accepted | Shifts domain, D1-D9, clock-only PIN | uncommitted | Claude Sonnet 5.6 |
+| 1.1.0 | 2026-12-27 | accepted | Identity review answered: clock device, activation code, limits | uncommitted | Claude Sonnet 5.6 |

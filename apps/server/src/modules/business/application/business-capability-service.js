@@ -18,6 +18,7 @@ import {
   BUSINESS_CAPABILITIES, BUSINESS_CAPABILITY_KEYS, BUSINESS_PRESETS, businessHasCapability, parseCapabilities,
 } from '@/lib/business-capabilities'
 import { countOpenModuleWork } from '@/modules/booking/application/open-module-work'
+import { revokeClockDevicesOfBusiness } from '@/modules/identity/clock-device-service'
 import { recordAudit } from '@/modules/project-manager/application/audit'
 
 function badRequest(message) {
@@ -116,6 +117,10 @@ export async function updateBusinessCapability(businessId, input, { db = prisma,
     const business = await writeCapabilities(tx, existing, next)
     // Counted after the write so the Business row is already locked.
     if (!data.enabled && await countOpenModuleWork(tx, businessId, data.capability)) throw conflict('MODULE_HAS_OPEN_WORK')
+    // @req FR-316 — turning shifts off revokes every clock tablet.
+    if (data.capability === 'shifts' && !data.enabled) {
+      await revokeClockDevicesOfBusiness(tx, businessId, { actorId: viewer?.principal?.id ?? null })
+    }
     await recordAudit(tx, {
       entityType: 'BUSINESS',
       entityId: businessId,

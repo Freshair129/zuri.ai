@@ -1094,6 +1094,12 @@ const ROUTE_VIEWER_BASELINE = path.join(SPEC_PACK, '.route-viewer-baseline.json'
       // one-time, ten-minute code (created by a signed-in Business OWNER) for a Branch-scoped token,
       // rate limited before any lookup. Proven by tests/integration/fr310-walk-in-queue.test.js.
       rel(file) === 'src/app/api/display/pair/route.js' ||
+      // FR-316 / ADR-132: the venue clock tablet has no browser session by construction. Both writes
+      // authenticate the enrolled device cookie (an OWNER enrolls it) before anything else, then a
+      // one-time code or the person's PIN under attempt limits. Proven by
+      // tests/integration/fr316-clock-pin.test.js.
+      rel(file) === 'src/app/api/clock/activate/route.js' ||
+      rel(file) === 'src/app/api/clock/punch/route.js' ||
       // FR-144 browser/QR approval: start mints no key; poll requires the
       // initiating Desktop secret and a consumed owner approval with fresh
       // Business authority. approve MUST keep its browser viewer check.

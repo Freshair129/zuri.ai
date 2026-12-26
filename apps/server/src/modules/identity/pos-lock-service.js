@@ -1,5 +1,7 @@
 // @req FR-301 — POS screen lock: arming a counter, lock, unlock, the OWNER's
 // setting and staff PINs.
+// @req FR-316 — a clock-only PIN is never a counter PIN; an employed non-cashier
+// with a login sets one through the same authority rules.
 // @spec SDD-115, ADR-127; BR-001; SEC-001; SEC-018
 // @tested tests/integration/pos-screen-lock.test.js
 import { randomUUID } from 'node:crypto'
@@ -8,6 +10,7 @@ import prisma from '@/lib/db'
 import { recordAudit } from '@/modules/project-manager/application/audit'
 import { generateSessionToken, persistSession, requireSessionSecret, verifyPassword } from './auth-service'
 import { counterIdleCutoff, COUNTER_IDLE_SECONDS, isSessionLocked, PIN_ASSURANCE } from './counter-lock'
+import { clockPinStaff } from './clock-pin-service'
 import { cashier, isPinCurrent, isOwnerNow } from './counter-authority'
 import { consumeRateLimit } from './rate-limit'
 import { resolveRequestViewer } from './request-viewer'
@@ -147,7 +150,7 @@ export async function getLockStatus(session, { db = prisma, now = new Date() } =
     user: { personId: session.principalId, displayName: person?.displayName ?? null, pin: row.assurance === PIN_ASSURANCE },
   }
   if (!locked) return status
-  const pins = await db.staffPosPin.findMany({ where: { businessId }, select: { businessId: true, personId: true, setByPersonId: true, failedAttempts: true } })
+  const pins = await db.staffPosPin.findMany({ where: { businessId, clockOnly: false }, select: { businessId: true, personId: true, setByPersonId: true, failedAttempts: true } })
   const byPerson = new Map(pins.map((pin) => [pin.personId, pin]))
   const staff = await currentPinHolders(db, await counterStaff(db, businessId, [...byPerson.keys()]), byPerson)
   return { ...status, staff: staff.map((entry) => ({ ...entry, blocked: byPerson.get(entry.personId).failedAttempts >= PIN_MAX_ATTEMPTS })) }
@@ -210,7 +213,8 @@ export async function unlockCounter(session, input, { db = prisma, env = process
   // The target and the Session, never the PIN. No daily cap (ADR-127).
   const recordWrongPin = () => recordAudit(db, { entityType: 'PERSON', entityId: personId, action: 'PIN_ATTEMPT_FAILED', actorType: 'SYSTEM', actorId: null, payload: { businessId, sessionId: row.id } })
 
-  const pinRow = await db.staffPosPin.findUnique({ where: { businessId_personId: { businessId, personId } } })
+  // A clock-only PIN is invisible here: refused as if there were none, and kept.
+  const pinRow = await db.staffPosPin.findFirst({ where: { businessId, personId, clockOnly: false } })
   let target = pinRow ? await cashier(db, personId, businessId) : null
   if (target && !(await isPinCurrent(db, pinRow, target.isOwner))) {
     await db.staffPosPin.deleteMany({ where: { id: pinRow.id } })
@@ -327,7 +331,7 @@ export async function listStaffPins(businessId, { viewer, db = prisma } = {}) {
   if (!ownsBusiness(viewer, businessId)) throw notFound()
   const [staff, pins] = await Promise.all([
     counterStaff(db, businessId),
-    db.staffPosPin.findMany({ where: { businessId }, select: { businessId: true, personId: true, setByPersonId: true, updatedAt: true, failedAttempts: true } }),
+    db.staffPosPin.findMany({ where: { businessId, clockOnly: false }, select: { businessId: true, personId: true, setByPersonId: true, updatedAt: true, failedAttempts: true } }),
   ])
   const byPerson = new Map(pins.map((pin) => [pin.personId, pin]))
   const holders = await currentPinHolders(db, staff.filter((entry) => byPerson.has(entry.personId)), byPerson)
@@ -358,7 +362,7 @@ export async function listOwnPins({ viewer, db = prisma } = {}) {
     if (!self) continue
     const [setting, pin] = await Promise.all([
       db.counterLockSetting.findUnique({ where: { businessId: business.id } }),
-      db.staffPosPin.findUnique({ where: { businessId_personId: { businessId: business.id, personId } }, select: { id: true } }),
+      db.staffPosPin.findFirst({ where: { businessId: business.id, personId, clockOnly: false }, select: { id: true } }),
     ])
     result.push({ businessId: business.id, businessName: business.name, enabled: setting?.enabled ?? false, hasPin: Boolean(pin), isOwner: self.isOwner })
   }
@@ -370,13 +374,16 @@ export async function listOwnPins({ viewer, db = prisma } = {}) {
  * resolves the viewer without the PIN allowance). Own PIN: current password.
  * An OWNER: staff of their Business, never another OWNER.
  */
-export async function setStaffPin(input, { viewer, db = prisma, env = process.env, now = new Date() } = {}) {
+export async function setStaffPin(input, { viewer, staff, db = prisma, env = process.env, now = new Date() } = {}) {
   const { businessId, personId, pin, currentPassword } = zSetPin.parse(input)
   const actorId = viewer.principal.id
   const self = personId === actorId
   if (!seesBusiness(viewer, businessId) || (!self && !ownsBusiness(viewer, businessId))) throw notFound()
-  const target = await cashier(db, personId, businessId)
+  const seller = await cashier(db, personId, businessId)
+  // FR-316 — an employed person who is not a cashier gets a clock-only PIN.
+  const target = seller ?? await clockPinStaff(db, personId, businessId, staff)
   if (!target) throw notFound()
+  const clockOnly = !seller
   if (!self && target.isOwner) throw failure(403, 'PIN_TARGET_IS_OWNER')
   // The PIN is judged by Membership at use, so it is refused here rather than
   // deleted at the first unlock at the cost of a device attempt.
@@ -393,11 +400,11 @@ export async function setStaffPin(input, { viewer, db = prisma, env = process.en
   await db.$transaction(async (tx) => {
     await tx.staffPosPin.upsert({
       where: { businessId_personId: { businessId, personId } },
-      create: { businessId, personId, pinHash, setByPersonId: actorId },
-      update: { pinHash, setByPersonId: actorId, failedAttempts: 0, version: { increment: 1 } },
+      create: { businessId, personId, pinHash, setByPersonId: actorId, clockOnly },
+      update: { pinHash, setByPersonId: actorId, clockOnly, failedAttempts: 0, version: { increment: 1 } },
     })
     await tx.session.updateMany({ where: { personId, assurance: PIN_ASSURANCE, status: 'ACTIVE' }, data: revocation('PIN_CHANGED', now) })
-    await recordAudit(tx, { entityType: 'PERSON', entityId: personId, action: 'PIN_SET', actorId, payload: { businessId, self } })
+    await recordAudit(tx, { entityType: 'PERSON', entityId: personId, action: 'PIN_SET', actorId, payload: { businessId, self, ...(clockOnly ? { clockOnly } : {}) } })
   })
   return { businessId, personId, hasPin: true }
 }

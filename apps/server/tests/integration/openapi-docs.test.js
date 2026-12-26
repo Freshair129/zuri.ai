@@ -485,7 +485,8 @@ describe('OpenAPI document', () => {
       // booking and the three queue-display routes): 390 + 19 = 409.
       // FR-315/FR-316 add twelve paths: 409 + 12 = 421.
       // plus the eight restaurant floor paths (FR-311..FR-314): 429.
-      pathCount: 429,
+      // FR-316 clock PIN adds eight paths: 429 + 8 = 437; nine operations: 563 + 9 = 572.
+      pathCount: 437,
       // FR-085 adds release GET on existing /api/work/{id}; no new path.
       // FR-133/FR-135 add GET to the existing /api/assets/intakes path (the
       // Register page's ready-intake list): one operation, no new path.
@@ -493,9 +494,11 @@ describe('OpenAPI document', () => {
       // +25 (FR-308/FR-309/FR-310) = 538.
       // +14 (FR-315/FR-316) = 552.
       // +11 (the restaurant floor) = 563.
-      operationCount: 563,
+      operationCount: 572,
     })
     expect(doc.paths['/api/display/pair'].post.security).toEqual([])
+    expect(doc.paths['/api/clock/punch'].post.security).toEqual([])
+    expect(doc.paths['/api/shifts/clock-codes'].post.security).not.toEqual([])
     expect(doc.paths['/api/booking/reservations'].post.security).not.toEqual([])
     const archiveExpiry = doc.paths['/api/crm/archive-expiry'].post
     expect(archiveExpiry.security).toEqual([{ RetentionSweepOperator: [] }])

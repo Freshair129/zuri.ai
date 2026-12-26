@@ -3,6 +3,8 @@ import { zEmploymentInput } from '@/lib/validation/entities'
 import { ownsBusiness, isInstallationOperator } from '@/modules/identity/viewer-authority'
 import { assertDomainVisible } from '@/modules/identity/viewer-domains'
 import { recordAudit } from '@/modules/project-manager/application/audit'
+import { dropClockPins } from '@/modules/identity/clock-pin-service'
+import { hasActiveEmployment } from './employment-read'
 
 // @req FR-193 — Employment is an HR record with its own lifecycle, separate
 // from Membership's access grant (ADR-078 D1). This is the ONE writer: a
@@ -109,6 +111,10 @@ export async function setEmploymentOnLeave(employmentId, { viewer, db = prisma }
     data: { status: 'ON_LEAVE', version: { increment: 1 } },
     select: EMPLOYMENT_SELECT,
   })
+  // @req FR-316 — the clock-only PIN does not outlive an ACTIVE Employment.
+  if (!(await hasActiveEmployment(db, employment.businessId, employment.personId))) {
+    await dropClockPins(db, { businessId: employment.businessId, personId: employment.personId })
+  }
   await recordAudit(db, { entityType: 'EMPLOYMENT', entityId: employmentId, action: 'EMPLOYMENT_ON_LEAVE', actorId: actor(viewer), payload: { businessId: employment.businessId, personId: employment.personId } })
   return updated
 }
@@ -156,6 +162,10 @@ export async function endEmployment(employmentId, { reason, endAt = new Date(), 
     data: { status: 'ENDED', endAt: at, version: { increment: 1 } },
     select: EMPLOYMENT_SELECT,
   })
+  // @req FR-316 — the clock-only PIN does not outlive an ACTIVE Employment.
+  if (!(await hasActiveEmployment(db, employment.businessId, employment.personId))) {
+    await dropClockPins(db, { businessId: employment.businessId, personId: employment.personId })
+  }
   await recordAudit(db, { entityType: 'EMPLOYMENT', entityId: employmentId, action: 'EMPLOYMENT_ENDED', actorId: actor(viewer), payload: { businessId: employment.businessId, personId: employment.personId, reason } })
   return updated
 }

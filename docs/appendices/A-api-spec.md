@@ -1,5 +1,7 @@
 # Appendix A — API Specification
 
+Version diff 1.139.0b to 1.140.0b (2026-12-27; author Claude): add the eight FR-316 venue clock route handlers (`/api/shifts/clock-devices`, its revoke, `clock-codes`, `clock-pins`, its `clear-block`, and `/api/clock/{names,activate,punch}`). Inventory moves from 428 to 436 runtime operations in the `api-spec-counts` marker. Source only; migration not applied, not deployed.
+
 Version diff 1.138.0b to 1.139.0b (2026-12-26; author Claude): add the eight restaurant floor route handlers (FR-311 to FR-314). Inventory moves from 420 to 428 runtime operations in the `api-spec-counts` marker.
 
 Version diff 1.136.0b to 1.137.0b (2026-12-26; author Claude): add the twelve FR-315 / FR-316 staff shift route handlers under `/api/shifts` (ADR-132). Inventory moves from 389 to 401 Next route handlers. Source only; migration not applied, not deployed.
@@ -263,7 +265,7 @@ The active route inventory removes `/api/agent/heartbeat`, `/api/agent/line-asse
 |---|---|---|---|
 | GET, POST, PUT, PATCH, DELETE, OPTIONS | `/api/unknown-route` | none — internal fallback target | `404 { error: 'Not found', code: 'NOT_FOUND' }`, `Cache-Control: no-store`. `next.config.js` rewrites any `/api/*` request that no handler claims to this route; not a client-facing endpoint |
 
-<!-- api-spec-counts: route_handlers=428 -->
+<!-- api-spec-counts: route_handlers=436 -->
 ### Restaurant floor (FR-311 to FR-314 / ADR-130, ADR-131)
 
 All need Business scope, a restaurant permission and the `tableService` switch
@@ -1548,6 +1550,31 @@ which no role grants yet).
 | `/api/shifts/templates`, `/api/shifts/templates/[templateId]` | POST, PATCH | add, archive a template |
 | `/api/shifts/terms` | PUT | a person's working term |
 | `/api/shifts/punches` | POST | manager punch entry or correction |
+
+### Venue clock tablet (FR-316)
+
+OWNER only, on a password or passkey Session:
+
+| Route | Methods | Purpose |
+|---|---|---|
+| `/api/shifts/clock-devices` | GET, POST | list tablets (`?businessId=`); enroll this browser `{businessId, branchId, name}` — sets the device cookie, returns `{device}` |
+| `/api/shifts/clock-devices/[deviceId]/revoke` | POST | `{version}` |
+| `/api/shifts/clock-codes` | POST | `{businessId, personId}` → `{personId, code, expiresAt}`; 409 `PIN_TARGET_HAS_LOGIN` / `PIN_TARGET_IS_CASHIER`, 403 `PIN_TARGET_IS_OWNER` |
+| `/api/shifts/clock-pins` | GET | `?businessId=` → `{people:[{personId, displayName, hasLogin, pin: READY/BLOCKED/NONE, clockOnly, codeExpiresAt, needsCode}]}` |
+| `/api/shifts/clock-pins/clear-block` | POST | `{businessId, personId}` |
+
+Device cookie only (no Session; other routes ignore the cookie); answers are
+`Cache-Control: no-store`:
+
+| Route | Methods | Request → response |
+|---|---|---|
+| `/api/clock/names` | GET | `{branchName, serverNow, people:[{personId, displayName}]}`; renews the cookie |
+| `/api/clock/activate` | POST | `{code, pin, pinConfirm}` → `{displayName}` |
+| `/api/clock/punch` | POST | `{personId, type, pin, requestKey}` → `{type, at, displayName}` |
+
+Errors: 401 `CLOCK_NOT_ENROLLED`, `PIN_INVALID`, `ACTIVATION_CODE_INVALID`;
+429 `PIN_BLOCKED`, `CLOCK_DEVICE_PAUSED`; 409 `MODULE_DISABLED`, `NO_SHIFT`,
+`PUNCH_SEQUENCE`, `REQUEST_KEY_REUSED`; 400 `PIN_CONFIRM_MISMATCH` or a weak PIN.
 
 ## CHANGELOG
 
