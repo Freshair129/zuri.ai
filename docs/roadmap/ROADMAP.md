@@ -10,7 +10,7 @@ relations:
 title: "ROADMAP: zuri-ai — Live Delivery State"
 doc_id: "ROADMAP-ZURI-V2-LAB"
 status: "approved"
-version: "2.182.0b"
+version: "2.183.0b"
 updated: "2026-12-26"
 owner: "Owen"
 source_of_truth: true
@@ -19,6 +19,8 @@ live_document: true
 
 # ROADMAP: zuri-ai — Live Delivery State
 
+> Revision 2.183.0b (2026-12-26): adds TASK-FR-308 and TASK-FR-309, the restaurant bundle foundation (ADR-130). Implemented on a branch, in `review`: no route or screen, not merged, not deployed, and the migration is not applied.
+>
 > Revision 2.182.0b (2026-12-26): adds TASK-FR-307, the Warehouse console approved by the owner in chat from a mockup ([ADR-129](../decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md)). Implemented on a branch, in `review`: not merged, not deployed.
 >
 > Revision 2.181.0b (2026-12-25): adds TASK-FR-301, the POS screen lock with a PIN per staff member, approved by the owner in chat from a mockup ([ADR-127](../decisions/ADR-127-POS-SCREEN-LOCK-AND-STAFF-PIN.md)). Implemented on a branch, in `review`: not merged, not deployed, and the migration is not applied.
@@ -719,6 +721,8 @@ live document ที่ GoVibe Mission Control อ่านตรง (roadmap pa
 | TASK-FR-298 | PHASE-V2-REPLACE | task | Read-only tenant data export for the tenant owner: allowlisted fields, tenant-isolated, audited, paged, no secrets | P1 | Claude lead (agent-implemented) | in-progress (PR open; review, merge and deployment remain separate) | FR-298; FR-224 | ../requirements/FR-298.md; ../change-requests/identity/tenant-data-export-20261213.md |
 | TASK-FR-300 | PHASE-V2-REPLACE | task | Tablet point of sale from 768px to 1279px on `/commerce/pos`: compact header, icon rail and menu drawer; product tiles beside a fixed cart panel; payment with a cash keypad and result in the panel | P1 | Claude (agent-implemented) | review (branch `feat/tablet-pos`, not merged; real tablet not verified; not deployed) | FR-300 | ../requirements/FR-300.md; ../decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md |
 | TASK-FR-301 | PHASE-V2-REPLACE | task | POS screen lock on a shared counter: idle and manual lock enforced by the server, unlock with each staff member's own PIN, pending cart kept | P1 | Claude (agent-implemented) | review (branch `feat/pos-screen-lock`, not merged; migration written, not applied; real devices not verified; not deployed) | FR-301 | ../requirements/FR-301.md; ../decisions/ADR-127-POS-SCREEN-LOCK-AND-STAFF-PIN.md |
+| TASK-FR-308 | PHASE-V2-REPLACE | task | Restaurant module switches and business-type preset: capability keys, preset in one audited transaction, open-work guard and server-side module gate. Modules stay unbuilt until their screens ship; no preset route or UI | P1 | Claude foundation lane (agent-implemented) | review (branch `feat/restaurant-foundation`, not merged, not deployed) | FR-308 | ../requirements/FR-308.md; ../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md |
+| TASK-FR-309 | PHASE-V2-REPLACE | task | Bookable resources, hierarchical and pool allocation, blocks, service hours and staff reservations: models, migration and services. No route or screen yet | P1 | Claude foundation lane (agent-implemented) | review (branch `feat/restaurant-foundation`, not merged; migration written, not applied; not deployed) | FR-309 | ../requirements/FR-309.md; ../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md |
 | TASK-FR-307 | PHASE-V2-REPLACE | task | Warehouse console at `/warehouse`: what each location holds, unlocated stock, a move out of a location and the stocktake preselect, over the existing Inventory APIs | P1 | Claude (agent-implemented) | review (branch `claude/lane-warehouse-ui-3daf3c`, not merged, not deployed; bins and count campaigns not built) | FR-307 | ../requirements/FR-307.md; ../decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md |
 | TASK-FR-299 | PHASE-V2-REPLACE | task | Mobile app shell below 768px: bottom navigation, menu sheet, Business quick switch and touch/contrast rules; Business overview; order list, new order, full-screen order, payment record/verify, empty and error states; product list, goods receipt, issue and adjustment, with an optional lot expiry on receipt (movement contract extension); project board and work list; member list and permissions | P1 | Claude (agent-implemented) | review (designed frames 1-17 merged in PRs #918, #919, #921-#926; frame 18 not accepted; ADR-125 open items are not promised; browser-spec results not recorded; real phone, iOS Safari and Android back not verified; not deployed) | FR-299 | ../requirements/FR-299.md; ../decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md |
 | TASK-FR-302 | PHASE-V2-REPLACE | task | Delivery Governance views (FR-302..305): per-Project review queue, release evidence from gates, activity feed and the Business-level Project picker. Nothing sends approval requests yet, so the review queue stays empty until a producer exists; Risks stays planned | P1 | Claude PM lane (agent-implemented) | review (merged through PR #940; deployment remains separate) | FR-302; FR-303; FR-304; FR-305 | ../change-requests/project-manager/delivery-governance-views-20261225.md |

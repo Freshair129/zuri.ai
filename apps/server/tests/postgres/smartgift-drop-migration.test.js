@@ -164,6 +164,19 @@ describe('SmartGift Business drop migration', () => {
       }
     })
 
+    it('still runs where the booking tables have not been created yet (ADR-130 applied later)', async () => {
+      const tables = ['ResourceAllocation', 'ResourceBlock', 'FloorStaffAssignment', 'FloorElement', 'FloorLayer', 'Floor',
+        'FloorPlanVersion', 'FloorPlan', 'ServiceHours', 'Reservation', 'QueueTicket', 'TableSession', 'DisplayDevice', 'BookableResource']
+      for (const table of tables) await client.query(`ALTER TABLE "${table}" RENAME TO "${table}_absent"`)
+      await client.query(`SET zuri.smartgift_drop_dry_run = 'on'`)
+      try {
+        await expect(client.query(MIGRATION)).rejects.toThrow(/SMARTGIFT_DROP_DRY_RUN/)
+      } finally {
+        await client.query('RESET zuri.smartgift_drop_dry_run')
+        for (const table of tables) await client.query(`ALTER TABLE "${table}_absent" RENAME TO "${table}"`)
+      }
+    })
+
     it('deletes exactly the target Business and its dependants, keeps everything else', async () => {
       notices.length = 0
       await client.query(MIGRATION)

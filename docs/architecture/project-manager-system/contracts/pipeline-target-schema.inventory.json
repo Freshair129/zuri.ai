@@ -1,5 +1,5 @@
 {
-  "schemaSha256": "75ff6ed4457dca9f9df541262a98b64b2ef27e80af8fa45d333bd6ee3b8507a8",
+  "schemaSha256": "f897435785d7bb0353bf907fd0925b7759d32f4cebda6ddda56e60770c9918fa",
   "applicationTables": [
     {
       "modelName": "AccessInvite",
@@ -95,6 +95,11 @@
       "modelName": "AuditEvent",
       "schemaName": "public",
       "tableName": "AuditEvent"
+    },
+    {
+      "modelName": "BookableResource",
+      "schemaName": "public",
+      "tableName": "BookableResource"
     },
     {
       "modelName": "Branch",
@@ -272,6 +277,11 @@
       "tableName": "Dependency"
     },
     {
+      "modelName": "DisplayDevice",
+      "schemaName": "public",
+      "tableName": "DisplayDevice"
+    },
+    {
       "modelName": "EdgeDeviceCredential",
       "schemaName": "public",
       "tableName": "EdgeDeviceCredential"
@@ -325,6 +335,36 @@
       "modelName": "FileLink",
       "schemaName": "public",
       "tableName": "FileLink"
+    },
+    {
+      "modelName": "Floor",
+      "schemaName": "public",
+      "tableName": "Floor"
+    },
+    {
+      "modelName": "FloorElement",
+      "schemaName": "public",
+      "tableName": "FloorElement"
+    },
+    {
+      "modelName": "FloorLayer",
+      "schemaName": "public",
+      "tableName": "FloorLayer"
+    },
+    {
+      "modelName": "FloorPlan",
+      "schemaName": "public",
+      "tableName": "FloorPlan"
+    },
+    {
+      "modelName": "FloorPlanVersion",
+      "schemaName": "public",
+      "tableName": "FloorPlanVersion"
+    },
+    {
+      "modelName": "FloorStaffAssignment",
+      "schemaName": "public",
+      "tableName": "FloorStaffAssignment"
     },
     {
       "modelName": "Gate",
@@ -942,6 +982,11 @@
       "tableName": "PurchaseOrderLine"
     },
     {
+      "modelName": "QueueTicket",
+      "schemaName": "public",
+      "tableName": "QueueTicket"
+    },
+    {
       "modelName": "RateLimitBucket",
       "schemaName": "public",
       "tableName": "RateLimitBucket"
@@ -967,6 +1012,21 @@
       "tableName": "RequirementBinding"
     },
     {
+      "modelName": "Reservation",
+      "schemaName": "public",
+      "tableName": "Reservation"
+    },
+    {
+      "modelName": "ResourceAllocation",
+      "schemaName": "public",
+      "tableName": "ResourceAllocation"
+    },
+    {
+      "modelName": "ResourceBlock",
+      "schemaName": "public",
+      "tableName": "ResourceBlock"
+    },
+    {
       "modelName": "RoleBinding",
       "schemaName": "public",
       "tableName": "RoleBinding"
@@ -990,6 +1050,11 @@
       "modelName": "SerialUnit",
       "schemaName": "public",
       "tableName": "SerialUnit"
+    },
+    {
+      "modelName": "ServiceHours",
+      "schemaName": "public",
+      "tableName": "ServiceHours"
     },
     {
       "modelName": "Session",
@@ -1040,6 +1105,11 @@
       "modelName": "SyncCursor",
       "schemaName": "public",
       "tableName": "SyncCursor"
+    },
+    {
+      "modelName": "TableSession",
+      "schemaName": "public",
+      "tableName": "TableSession"
     },
     {
       "modelName": "TaxRegistrationBranch",
@@ -1107,5 +1177,5 @@
       "tableName": "Workstream"
     }
   ],
-  "targetSchemaSha256": "4bd89a497452fb596e41ad69f0b09d7a8242ace354f3965f315d90479233c1d7"
+  "targetSchemaSha256": "033b8431e0fd6d7e243d95502d67d0a3b0bbb7baf1a854c95eb01d19fdb3ff7e"
 }

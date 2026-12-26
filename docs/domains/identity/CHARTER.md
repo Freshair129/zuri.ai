@@ -44,6 +44,7 @@ owns_models:
   - PasskeyCredential
   - StaffPosPin
   - CounterLockSetting
+  - DisplayDevice
 ---
 
 # Domain charter — identity

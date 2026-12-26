@@ -67,6 +67,7 @@ status: generated
 - [apps/server/tests/integration/fr225-line-oa-self-serve-onboarding.test.js](../../../apps/server/tests/integration/fr225-line-oa-self-serve-onboarding.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr227-line-oa-webhook-registration.test.js](../../../apps/server/tests/integration/fr227-line-oa-webhook-registration.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr238-line-studio-description-admission.test.js](../../../apps/server/tests/integration/fr238-line-studio-description-admission.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/integration/fr309-bookable-resources.test.js](../../../apps/server/tests/integration/fr309-bookable-resources.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/line-non-text-admission.test.js](../../../apps/server/tests/integration/line-non-text-admission.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/line-server-backup.test.js](../../../apps/server/tests/integration/line-server-backup.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/line-stock-policy-backup.test.js](../../../apps/server/tests/integration/line-stock-policy-backup.test.js) — `verifies` (`transitive`)

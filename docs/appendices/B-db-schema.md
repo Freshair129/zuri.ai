@@ -404,6 +404,26 @@ and continues numbering. The Supabase SQL is written and **not applied**.
 
 `Session` adds counterBusinessId, counterIdleSeconds, counterActivityAt, lockedAt, pinFailures and counterAnchorPersonId.
 
+## Booking and restaurant foundation (FR-309 to FR-312 / ADR-130)
+
+Every row carries tenantId, businessId, branchId, a UUID key and version.
+Migration `20261226120000_booking_restaurant_foundation` (additive, RLS forced)
+is written and **not applied** to any real database.
+
+| Model | Fields | Notes |
+|---|---|---|
+| BookableResource | code, name, kind, parentResourceId → self, quantity, seatsPerUnit, maxExtraSeats, status; unique (branchId, code) | `version` is the booking write lock |
+| ResourceAllocation | resourceId → BookableResource, quantity, startAt, endAt, holderType, holderId, releasedAt | half-open interval; no FK to the holder |
+| ResourceBlock | resourceId → BookableResource, quantity, reason, startAt, endAt, createdByPersonId | empty endAt = until fixed |
+| ServiceHours | weekday or serviceDay, opensMinute, closesMinute, closed | no rows = unrestricted |
+| Reservation | code (unique per Business), contactName, contactPhone, partySize, startAt, endAt, status, source, customerId, salesOrderId, flaggedAt, flagReason | no money |
+| QueueTicket | serviceDay, number (unique per Branch and day), partySize, callingName, phone, status, publicTokenHash | |
+| FloorPlan / FloorPlanVersion | name, publishedVersionId / planId, number, status, publishedAt | draft and published content |
+| Floor / FloorLayer / FloorElement | versionId, stableKey; size; kind, order, visible, locked; floorKey, layerKey, type, x, y, w, h, rotation, heightCm, styleJson, resourceId | centimetres, centre origin |
+| TableSession | code, partySize, status, openedAt, expectedEndAt, closedAt, reservationId, queueTicketId | |
+| FloorStaffAssignment | serviceDay, startAt, endAt, resourceId → BookableResource, personId → Person | |
+| DisplayDevice | name, purpose, tokenHash, pairingCodeHash, pairingExpiresAt, lastSeenAt, revokedAt | identity lane; excluded from backup export |
+
 ## Phase B Feature authority (FR-252 / ADR-097)
 
 The additive six-table schema has SQLite and PostgreSQL migration twins named

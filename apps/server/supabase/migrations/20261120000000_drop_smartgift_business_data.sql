@@ -42,6 +42,20 @@ DECLARE
   target_tenant constant text := '77cdbe70-3111-4a04-922a-8059be99a8b0';
   retained      constant text[] := ARRAY['MarketingReportPolicy', 'MarketingReportBinding', 'MarketingExternalReport'];
   spec          jsonb := '[
+  {"t":"ResourceAllocation","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["resourceId"],"p":"BookableResource","r":["id"]}]},
+  {"t":"ResourceBlock","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["resourceId"],"p":"BookableResource","r":["id"]}]},
+  {"t":"FloorStaffAssignment","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["resourceId"],"p":"BookableResource","r":["id"]}]},
+  {"t":"FloorElement","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["versionId"],"p":"FloorPlanVersion","r":["id"]}]},
+  {"t":"FloorLayer","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["versionId"],"p":"FloorPlanVersion","r":["id"]}]},
+  {"t":"Floor","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["versionId"],"p":"FloorPlanVersion","r":["id"]}]},
+  {"t":"FloorPlanVersion","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["planId"],"p":"FloorPlan","r":["id"]}]},
+  {"t":"FloorPlan","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["branchId"],"p":"Branch","r":["id"]}]},
+  {"t":"ServiceHours","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["branchId"],"p":"Branch","r":["id"]}]},
+  {"t":"Reservation","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["branchId"],"p":"Branch","r":["id"]}]},
+  {"t":"QueueTicket","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["branchId"],"p":"Branch","r":["id"]}]},
+  {"t":"TableSession","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["branchId"],"p":"Branch","r":["id"]}]},
+  {"t":"DisplayDevice","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["branchId"],"p":"Branch","r":["id"]}]},
+  {"t":"BookableResource","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["branchId"],"p":"Branch","r":["id"]},{"c":["parentResourceId"],"p":"BookableResource","r":["id"]}]},
   {"t":"StaffPosPin","fk":[{"c":["businessId"],"p":"Business","r":["id"]}]},
   {"t":"CounterLockSetting","fk":[{"c":["businessId"],"p":"Business","r":["id"]}]},
   {"t":"AccessInvite","fk":[{"c":["businessId"],"p":"Business","r":["id"]}]},
@@ -261,10 +275,12 @@ BEGIN
     RAISE EXCEPTION 'SMARTGIFT_DROP_REQUIRES_RLS_BYPASS_ROLE: % cannot see every row through RLS', current_user;
   END IF;
 
-  -- The screen-lock tables (FR-301) come from a later migration; this file may be applied
-  -- before or after it, so they are skipped only while they do not exist.
+  -- The screen-lock (FR-301) and booking/restaurant (ADR-130) tables come from later
+  -- migrations; this file may be applied before or after them, so they are skipped only
+  -- while they do not exist.
   SELECT jsonb_agg(a.x ORDER BY a.ord) INTO spec FROM jsonb_array_elements(spec) WITH ORDINALITY AS a(x, ord)
-    WHERE a.x ->> 't' NOT IN ('StaffPosPin', 'CounterLockSetting') OR to_regclass(format('public.%I', a.x ->> 't')) IS NOT NULL;
+    WHERE a.x ->> 't' NOT IN ('StaffPosPin', 'CounterLockSetting',
+      'ResourceAllocation', 'ResourceBlock', 'FloorStaffAssignment', 'FloorElement', 'FloorLayer', 'Floor', 'FloorPlanVersion', 'FloorPlan', 'ServiceHours', 'Reservation', 'QueueTicket', 'TableSession', 'DisplayDevice', 'BookableResource') OR to_regclass(format('public.%I', a.x ->> 't')) IS NOT NULL;
   n := jsonb_array_length(spec);
 
   -- 1. membership, parents first (spec is children first, so walk it backwards)

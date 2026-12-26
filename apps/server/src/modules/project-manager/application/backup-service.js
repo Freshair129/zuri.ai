@@ -497,6 +497,12 @@ export const SNAPSHOT_MODELS = [
   // @req FR-127 — analyses are derived children of Conversation and must travel
   // with it so an export/import round trip does not silently lose CRM context.
   'conversationAnalysis', 'auditEvent',
+  // @req FR-309 — booking, floor and seating records (ADR-130) hang off
+  // Business, Branch and Person (above). Parents first; BookableResource is also
+  // ordered parents-first within itself (restoreOrder below). DisplayDevice is excluded.
+  'bookableResource', 'serviceHours', 'reservation', 'queueTicket',
+  'floorPlan', 'floorPlanVersion', 'floor', 'floorLayer', 'floorElement',
+  'tableSession', 'resourceAllocation', 'resourceBlock', 'floorStaffAssignment',
   // @req FR-133, FR-134, FR-135, FR-136 — Asset truth and its evidence,
   // reference, temporal and calculation history are one recoverable unit.
   // Parent rows precede children for restore; reverse deletion preserves FKs.
@@ -581,6 +587,9 @@ export const SNAPSHOT_EXCLUDED_MODELS = {
   counterLockSetting:
     'FR-301 screen-lock settings are a security control tied to those PINs. They are not exported; a restored ' +
     'installation starts with the lock off until a current Business OWNER enables it (ADR-127).',
+  displayDevice:
+    'ADR-130 display pairing and device token hashes are credential material. They are never exported or restored; ' +
+    'a restored installation pairs its queue displays again.',
   rateLimitBucket:
     'FR-224 rate-limit counters are ephemeral request accounting, not business data. A restore starts every ' +
     'window empty; carrying counts across installations would refuse or admit requests on another deployment’s traffic.',
@@ -598,6 +607,21 @@ export const SNAPSHOT_EXCLUDED_MODELS = {
     'Device-local mount paths. Deleted explicitly before the sweep and never restored: a mount names a ' +
     'filesystem on one machine, so carrying it into another installation would point at a path that does ' +
     'not exist there (SEC-007).',
+}
+
+// @req FR-309 — a resource tree restores parents before children (self foreign key).
+export function parentsFirst(rows) {
+  const byId = new Map(rows.map((row) => [row.id, row]))
+  const ordered = []
+  const placed = new Set()
+  const place = (row) => {
+    if (!row || placed.has(row.id)) return
+    placed.add(row.id)
+    place(byId.get(row.parentResourceId))
+    ordered.push(row)
+  }
+  rows.forEach(place)
+  return ordered
 }
 
 function localAssets(snapshot) {
@@ -2723,7 +2747,8 @@ export async function importSnapshot(snapshot, {
       for (const model of replaceableModels) {
         const rows = model === 'archiveManifest'
           ? preview.archiveRecovery.manifestRows
-          : model === 'pricingRuleSet' ? preview.pricingRecovery.ruleRows : snapshot.tables[model] || []
+          : model === 'pricingRuleSet' ? preview.pricingRecovery.ruleRows
+            : model === 'bookableResource' ? parentsFirst(snapshot.tables[model] || []) : snapshot.tables[model] || []
         for (const row of rows) await tx[model].create({ data: restoredRow(model, row, { lineWorkerMemoryRecovery: preview.lineWorkerMemoryRecovery }) })
       }
       for (const mount of normalizedRemounts) {
