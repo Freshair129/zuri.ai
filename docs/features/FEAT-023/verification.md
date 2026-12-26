@@ -84,6 +84,7 @@ status: generated
 - [apps/server/tests/unit/marketing-navigation.test.js](../../../apps/server/tests/unit/marketing-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/pricing-backup.test.js](../../../apps/server/tests/unit/pricing-backup.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/procurement-routes.test.js](../../../apps/server/tests/unit/procurement-routes.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/restaurant-navigation.test.js](../../../apps/server/tests/unit/restaurant-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/scm-core-facade.test.js](../../../apps/server/tests/unit/scm-core-facade.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/scm-group-navigation.test.js](../../../apps/server/tests/unit/scm-group-navigation.test.js) — `verifies` (`transitive`)
 
@@ -151,6 +152,7 @@ status: generated
 - [apps/server/tests/unit/marketing/paid-media-revenue-render.test.js](../../../apps/server/tests/unit/marketing/paid-media-revenue-render.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/pricing-backup.test.js](../../../apps/server/tests/unit/pricing-backup.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/procurement-routes.test.js](../../../apps/server/tests/unit/procurement-routes.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/restaurant-navigation.test.js](../../../apps/server/tests/unit/restaurant-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/scm-core-facade.test.js](../../../apps/server/tests/unit/scm-core-facade.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/scm-group-navigation.test.js](../../../apps/server/tests/unit/scm-group-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/scm-revenue-parity.test.js](../../../apps/server/tests/unit/scm-revenue-parity.test.js) — `verifies` (`test-reference`)

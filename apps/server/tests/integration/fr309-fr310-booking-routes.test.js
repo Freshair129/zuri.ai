@@ -41,7 +41,7 @@ beforeAll(async () => {
 })
 
 describe('booking routes', () => {
-  it('turns built modules on, and the preset waits for every module', async () => {
+  it('turns built modules on, and the preset turns on the rest', async () => {
     const where = { businessId: business.id, branchId: branch.id }
     expect((await json(resources.GET(get(where)))).body).toMatchObject({ error: 'MODULE_DISABLED' })
     let version = business.version
@@ -50,8 +50,9 @@ describe('booking routes', () => {
       expect(changed.status).toBe(200)
       version = changed.body.version
     }
-    const refused = await json(preset.POST(send('POST', { version, preset: 'restaurant' }), params(business.id)))
-    expect(refused).toMatchObject({ status: 409, body: { error: 'MODULE_NOT_BUILT' } })
+    // All three modules ship built (FR-311), so the preset now succeeds.
+    const applied = await json(preset.POST(send('POST', { version, preset: 'restaurant' }), params(business.id)))
+    expect(applied.status).toBe(200)
     expect((await json(resources.GET(get(where)))).status).toBe(200)
   })
 

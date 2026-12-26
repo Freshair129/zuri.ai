@@ -418,6 +418,11 @@ export const CURRENT_API_ROUTE_INVENTORY = [
   ['/api/auth/pos-lock/unlock', ['POST']],
   ['/api/auth/pos-lock/settings', ['GET', 'PUT']],
   ['/api/auth/pos-lock/pins', ['GET', 'PUT']],
+  // @req FR-311, FR-312, FR-314 — the restaurant floor.
+  ['/api/restaurant/floor', ['GET']], ['/api/restaurant/floor-plan', ['GET']],
+  ['/api/restaurant/floor-plan/draft', ['POST', 'PUT', 'DELETE']], ['/api/restaurant/floor-plan/publish', ['POST']],
+  ['/api/restaurant/sessions', ['POST']], ['/api/restaurant/sessions/{id}', ['PATCH']],
+  ['/api/restaurant/staff', ['GET', 'POST']], ['/api/restaurant/staff/{id}', ['DELETE']],
 ]
 
 const zRouteInventoryRequest = z.record(z.string(), z.unknown()).openapi({

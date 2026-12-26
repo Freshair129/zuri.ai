@@ -50,8 +50,8 @@ function standardSpace(overrides = {}) {
 
 describe('FR-286 pinned Standard Business template', () => {
   it('matches the current domain and application role catalogues at v1 introduction', () => {
-    // `booking` arrived after v1 and belongs to opt-in modules (FR-308).
-    const reserved = new Set(['operations', 'warehouse', 'platform', 'booking'])
+    // `booking` and `restaurant` arrived after v1 and belong to opt-in modules (FR-308).
+    const reserved = new Set(['operations', 'warehouse', 'platform', 'booking', 'restaurant'])
     const currentGrantableDomains = DOMAINS.map(({ key }) => key).filter((key) => !reserved.has(key))
 
     expect(currentGrantableDomains).toEqual(STANDARD_BUSINESS_DOMAINS)

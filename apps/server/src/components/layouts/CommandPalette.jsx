@@ -29,7 +29,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Search } from 'lucide-react'
-import { DOMAINS, isDomainVisible } from '@/config/domains'
+import { DOMAINS, isDomainAllowedForBusiness, isDomainVisible } from '@/config/domains'
 import { EXECUTION_NAV } from '@/config/modules'
 import { domainsForBusiness } from '@/modules/identity/viewer-domains'
 import { useScope } from '@/context/ScopeContext'
@@ -61,8 +61,11 @@ const RESOURCE_ROUTES = [
  *   `undefined` means "not resolved yet" and stays unfiltered, matching
  *   `DomainBar` — the guard, not the palette, is what denies a route.
  */
-export function buildRouteEntries(granted) {
-  const visible = DOMAINS.filter((domain) => !domain.soon && isDomainVisible(domain.key, granted))
+export function buildRouteEntries(granted, business) {
+  // @req FR-311 — the restaurant floor is listed only for a Business that
+  // turned the module on; the other slots keep their grant-only listing.
+  const visible = DOMAINS.filter((domain) => !domain.soon && isDomainVisible(domain.key, granted)
+    && (domain.key !== 'restaurant' || isDomainAllowedForBusiness(domain, business)))
   const fromDomains = visible.flatMap((domain) =>
     domain.sub.map((item) => ({ kind: 'Route', label: `${domain.label} · ${item.label}`, path: item.path })),
   )
@@ -89,7 +92,7 @@ export default function CommandPalette({ open, onClose }) {
   const granted = viewer.data ? domainsForBusiness(viewer.data, scope.selection?.businessId) : undefined
 
   const entries = useMemo(() => {
-    const routes = buildRouteEntries(granted)
+    const routes = buildRouteEntries(granted, scope.shell.activeBusiness)
     const execs = EXECUTION_NAV.map((e) => ({
       kind: 'Execution',
       label: `มุมมอง${modeLabelTh(MODE_SLUGS[e.slug])}`,
@@ -107,7 +110,7 @@ export default function CommandPalette({ open, onClose }) {
       path: `/workspaces/${w.id}`,
     }))
     return [...routes, ...execs, ...projects, ...workspaces]
-  }, [granted, scope.scopedProjects, scope.scopedWorkspaces])
+  }, [granted, scope.shell.activeBusiness, scope.scopedProjects, scope.scopedWorkspaces])
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()

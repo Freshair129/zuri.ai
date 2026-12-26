@@ -10,7 +10,7 @@ relations:
 title: "ROADMAP: zuri-ai — Live Delivery State"
 doc_id: "ROADMAP-ZURI-V2-LAB"
 status: "approved"
-version: "2.185.0b"
+version: "2.186.0b"
 updated: "2026-12-26"
 owner: "Owen"
 source_of_truth: true
@@ -18,6 +18,8 @@ live_document: true
 ---
 
 # ROADMAP: zuri-ai — Live Delivery State
+
+> Revision 2.186.0b (2026-12-26): adds TASK-FR-311..314, the restaurant floor plan, seating and staff per zone, in `review` on a branch: not merged, not deployed.
 
 > Revision 2.185.0b (2026-12-26): adds TASK-FR-315 and TASK-FR-316, staff shifts (ADR-132). Schedule, live board and manager punch entry are implemented on a branch, in `review`; the clock PIN and venue tablet are not built; not merged, not deployed, and the migration is not applied.
 > Revision 2.184.0b (2026-12-26): adds TASK-FR-310 and records the FR-309 routes and screens. Implemented on a branch, in `review`: not merged, not deployed, and the booking migration is not applied.
@@ -729,6 +731,10 @@ live document ที่ GoVibe Mission Control อ่านตรง (roadmap pa
 | TASK-FR-310 | PHASE-V2-REPLACE | task | Walk-in queue (issue, call, skip, seat), paired queue displays that show numbers only, and the customer's own queue page; turns on the reservations and walk-in queue switches | P1 | Claude queue lane (agent-implemented) | review (branch `feat/restaurant-queue`, not merged, not deployed; migration not applied) | FR-310 | ../requirements/FR-310.md; ../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md |
 | TASK-FR-315 | PHASE-V2-REPLACE | task | Staff shifts: module switch, shift templates, weekly schedule with publish and copy, live board with computed status, under the team menu | P1 | Claude shifts lane (agent-implemented) | review (branch `feat/staff-shifts`, not merged; migration written, not applied; real devices not verified; not deployed) | FR-315 | ../requirements/FR-315.md; ../decisions/ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md |
 | TASK-FR-316 | PHASE-V2-REPLACE | task | Time clock: manager punch entry and correction with a reason and the unusual-punch list. Clock-only PIN and venue tablet not built, pending identity review | P1 | Claude shifts lane (agent-implemented) | in-progress (manager entry on branch `feat/staff-shifts`; PIN part blocked on identity review) | FR-316 | ../requirements/FR-316.md; ../architecture/staff-shifts/clock-pin-proposal.md |
+| TASK-FR-311 | PHASE-V2-REPLACE | task | Floor plan and seating: POS / tablet floor screen, table sessions over the booking holder contracts | P1 | Claude floor lane (agent-implemented) | review (branch `feat/restaurant-floor`, not merged, not deployed; booking migration not applied) | FR-311 | ../requirements/FR-311.md; ../decisions/ADR-131-FLOOR-PLAN-EDITOR-ONE-PLAN-TWO-VIEWS.md |
+| TASK-FR-312 | PHASE-V2-REPLACE | task | Staff on duty per zone, room or table, per shift | P1 | Claude floor lane (agent-implemented) | review (branch `feat/restaurant-floor`, not merged, not deployed; booking migration not applied) | FR-312 | ../requirements/FR-312.md; ../decisions/ADR-131-FLOOR-PLAN-EDITOR-ONE-PLAN-TWO-VIEWS.md |
+| TASK-FR-313 | PHASE-V2-REPLACE | task | Floor plan editor, POS view only: walls, doors, furniture, tables, undo and keyboard. No multi-select; the showcase view is not built | P1 | Claude floor lane (agent-implemented) | review (branch `feat/restaurant-floor`, not merged, not deployed; booking migration not applied) | FR-313 | ../requirements/FR-313.md; ../decisions/ADR-131-FLOOR-PLAN-EDITOR-ONE-PLAN-TWO-VIEWS.md |
+| TASK-FR-314 | PHASE-V2-REPLACE | task | Draft, publish checks and versions of a floor plan | P1 | Claude floor lane (agent-implemented) | review (branch `feat/restaurant-floor`, not merged, not deployed; booking migration not applied) | FR-314 | ../requirements/FR-314.md; ../decisions/ADR-131-FLOOR-PLAN-EDITOR-ONE-PLAN-TWO-VIEWS.md |
 | TASK-FR-307 | PHASE-V2-REPLACE | task | Warehouse console at `/warehouse`: what each location holds, unlocated stock, a move out of a location and the stocktake preselect, over the existing Inventory APIs | P1 | Claude (agent-implemented) | review (branch `claude/lane-warehouse-ui-3daf3c`, not merged, not deployed; bins and count campaigns not built) | FR-307 | ../requirements/FR-307.md; ../decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md |
 | TASK-FR-299 | PHASE-V2-REPLACE | task | Mobile app shell below 768px: bottom navigation, menu sheet, Business quick switch and touch/contrast rules; Business overview; order list, new order, full-screen order, payment record/verify, empty and error states; product list, goods receipt, issue and adjustment, with an optional lot expiry on receipt (movement contract extension); project board and work list; member list and permissions | P1 | Claude (agent-implemented) | review (designed frames 1-17 merged in PRs #918, #919, #921-#926; frame 18 not accepted; ADR-125 open items are not promised; browser-spec results not recorded; real phone, iOS Safari and Android back not verified; not deployed) | FR-299 | ../requirements/FR-299.md; ../decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md |
 | TASK-FR-302 | PHASE-V2-REPLACE | task | Delivery Governance views (FR-302..305): per-Project review queue, release evidence from gates, activity feed and the Business-level Project picker. Nothing sends approval requests yet, so the review queue stays empty until a producer exists; Risks stays planned | P1 | Claude PM lane (agent-implemented) | review (merged through PR #940; deployment remains separate) | FR-302; FR-303; FR-304; FR-305 | ../change-requests/project-manager/delivery-governance-views-20261225.md |

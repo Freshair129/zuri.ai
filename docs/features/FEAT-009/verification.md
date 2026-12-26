@@ -70,6 +70,7 @@ status: generated
 - [apps/server/tests/unit/line-studio-design-preview-render.test.js](../../../apps/server/tests/unit/line-studio-design-preview-render.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/marketing-navigation.test.js](../../../apps/server/tests/unit/marketing-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/procurement-routes.test.js](../../../apps/server/tests/unit/procurement-routes.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/restaurant-navigation.test.js](../../../apps/server/tests/unit/restaurant-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/scm-group-navigation.test.js](../../../apps/server/tests/unit/scm-group-navigation.test.js) — `verifies` (`transitive`)
 
 ## [ZAI:FR-093](requirements/FR-093.md)

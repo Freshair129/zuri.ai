@@ -1,5 +1,7 @@
 # Appendix A — API Specification
 
+Version diff 1.138.0b to 1.139.0b (2026-12-26; author Claude): add the eight restaurant floor route handlers (FR-311 to FR-314). Inventory moves from 420 to 428 runtime operations in the `api-spec-counts` marker.
+
 Version diff 1.136.0b to 1.137.0b (2026-12-26; author Claude): add the twelve FR-315 / FR-316 staff shift route handlers under `/api/shifts` (ADR-132). Inventory moves from 389 to 401 Next route handlers. Source only; migration not applied, not deployed.
 
 Version diff 1.135.0b to 1.136.0b (2026-12-25; author Claude): add the six FR-301 POS screen-lock route handlers, `423 SESSION_LOCKED` and `403 PIN_SESSION_RESTRICTED` on authenticated routes, and `409 POS_ACTOR_MISMATCH` on POS checkout. Inventory: 386 Next route handlers.
@@ -261,7 +263,22 @@ The active route inventory removes `/api/agent/heartbeat`, `/api/agent/line-asse
 |---|---|---|---|
 | GET, POST, PUT, PATCH, DELETE, OPTIONS | `/api/unknown-route` | none — internal fallback target | `404 { error: 'Not found', code: 'NOT_FOUND' }`, `Cache-Control: no-store`. `next.config.js` rewrites any `/api/*` request that no handler claims to this route; not a client-facing endpoint |
 
-<!-- api-spec-counts: route_handlers=420 -->
+<!-- api-spec-counts: route_handlers=428 -->
+### Restaurant floor (FR-311 to FR-314 / ADR-130, ADR-131)
+
+All need Business scope, a restaurant permission and the `tableService` switch
+(`404` out of scope, `409 MODULE_DISABLED`). Writes are same-origin only.
+
+| Method | Path | Contract | Refusals |
+|---|---|---|---|
+| GET | `/api/restaurant/floor` | `businessId`: Branches to open; with `branchId`: published plan, resources, table states, today's arrivals and queue, staff on duty | `404`; `409`; `422 BRANCH_NOT_FOUND` |
+| GET | `/api/restaurant/floor-plan` | versions, the open draft and its checks | `404`; `409` |
+| POST, PUT, DELETE | `/api/restaurant/floor-plan/draft` | start a draft (optionally `fromVersionId`), save the whole document with its `version`, discard it | `409 FLOOR_DRAFT_EXISTS \| FLOOR_DRAFT_CHANGED`; `422`; `400` |
+| POST | `/api/restaurant/floor-plan/publish` | publish the draft; registers and archives booking resources in one audited transaction | `409 FLOOR_PLAN_INVALID \| FLOOR_DRAFT_CHANGED \| RESOURCE_HAS_ALLOCATIONS` |
+| POST | `/api/restaurant/sessions` | seat a walk-in, a queue ticket or a reservation | `409 TABLE_OCCUPIED \| RESOURCE_UNAVAILABLE`; `422` |
+| PATCH | `/api/restaurant/sessions/[id]` | `move`, `extend`, `close` or `clear` with the session `version` | `404`; `409 SESSION_CHANGED \| SESSION_NOT_OPEN` |
+| GET, POST | `/api/restaurant/staff` | assignable staff and assignments; assign one shift | `409 ASSIGNMENT_OVERLAPS`; `422 PERSON_NOT_ASSIGNABLE` |
+| DELETE | `/api/restaurant/staff/[id]` | remove an assignment | `404` |
 ### POS screen lock (FR-301 / ADR-127)
 
 A locked Session answers `423 SESSION_LOCKED`; a PIN Session outside its allowed

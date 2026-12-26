@@ -41,6 +41,7 @@ status: generated
 - [apps/server/tests/integration/fr193-employment-write-path.test.js](../../../apps/server/tests/integration/fr193-employment-write-path.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr193-remove-controls.test.js](../../../apps/server/tests/integration/fr193-remove-controls.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/fr309-bookable-resources.test.js](../../../apps/server/tests/integration/fr309-bookable-resources.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/integration/fr311-floor-and-seating.test.js](../../../apps/server/tests/integration/fr311-floor-and-seating.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr315-shift-schedule.test.js](../../../apps/server/tests/integration/fr315-shift-schedule.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/identity-link.test.js](../../../apps/server/tests/integration/identity-link.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/line-non-text-admission.test.js](../../../apps/server/tests/integration/line-non-text-admission.test.js) — `verifies` (`transitive`)

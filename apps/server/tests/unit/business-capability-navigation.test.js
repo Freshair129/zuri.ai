@@ -13,10 +13,10 @@ const unset = { capabilitiesJson: '{}' }
 const warehouse = () => DOMAINS.find((d) => d.key === 'warehouse')
 
 describe('the Warehouse slot is capability-gated on top of being a domain', () => {
-  it('is declared with the physicalStock capability, and only Booking is gated besides it', () => {
+  it('is declared with the physicalStock capability; only Booking and the restaurant floor add gates', () => {
     expect(warehouse().capability).toBe('physicalStock')
-    // @req FR-309 — Booking is gated on either of its own modules (ADR-130).
-    expect(DOMAINS.filter((d) => d.capability).map((d) => d.key).sort()).toEqual(['booking', 'warehouse'])
+    // @req FR-309, FR-311 — Booking and the floor are gated on their own modules (ADR-130).
+    expect(DOMAINS.filter((d) => d.capability).map((d) => d.key).sort()).toEqual(['booking', 'restaurant', 'warehouse'])
   })
 
   it('isDomainAllowedForBusiness reads the capability directly', () => {

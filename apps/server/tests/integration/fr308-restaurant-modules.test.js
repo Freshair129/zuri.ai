@@ -30,12 +30,18 @@ async function seedBusiness() {
 }
 
 describe('FR-308 modules that are not built', () => {
-  beforeAll(seedBusiness)
+  const shipped = MODULES.map((key) => BUSINESS_CAPABILITIES[key].built)
+  beforeAll(async () => {
+    // All three modules ship built; the refusal is proven by switching the flags off.
+    for (const key of MODULES) BUSINESS_CAPABILITIES[key].built = false
+    await seedBusiness()
+  })
+  afterAll(() => MODULES.forEach((key, i) => { BUSINESS_CAPABILITIES[key].built = shipped[i] }))
 
   it('are off by default, and neither the switch nor the preset can turn them on', async () => {
     expect(await enabled()).toEqual([])
-    expect(MODULES.filter((key) => BUSINESS_CAPABILITIES[key].built)).toEqual(['reservations', 'walkInQueue'])
-    for (const capability of ['tableService']) {
+    expect(shipped).toEqual([true, true, true])
+    for (const capability of MODULES) {
       expect(BUSINESS_CAPABILITIES[capability]).toMatchObject({ default: false, built: false })
       await expect(updateBusinessCapability(business.id, { version: business.version, capability, enabled: true }, { viewer: owner() }))
         .rejects.toMatchObject({ status: 409, message: 'MODULE_NOT_BUILT' })

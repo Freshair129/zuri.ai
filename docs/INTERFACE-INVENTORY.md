@@ -1,5 +1,5 @@
 ---
-version: "1.49.0b"
+version: "1.51.0b"
 created_at: "2026-08-18T00:00:00+07:00,ATHER"
 last_update: "2026-12-26T00:00:00+07:00,Claude"
 status: "candidate"
@@ -14,13 +14,15 @@ attributes:
 
 Version diff 1.48.0b to 1.49.0b (2026-12-26): add the FR-315 staff shift pages `/people/shifts`, `/people/shifts/schedule` and `/people/shifts/settings` and one People menu entry; 135 page routes after merging the booking pages.
 
+Version diff 1.50.0b to 1.51.0b (2026-12-26): add `/restaurant/floor`, the restaurant floor plan (FR-311 to FR-314, ADR-131) under the new `restaurant` domain key; 136 page routes, 18 operational domain keys, 66 sub-domain entries.
+
 Version diff 1.47.0b to 1.48.0b (2026-12-25): add `/warehouse`, the FR-307 place-first Warehouse console (ADR-129); 125 page routes.
 
 Version diff 1.46.1b to 1.47.0b (2026-12-25): add the Delivery Governance routes `/governance`, `/projects/[projectId]/reviews`, `/release-evidence` and `/activity` (FR-302 to FR-305); 123 page routes.
 
 Version diff 1.46.0b to 1.46.1b (2026-11-17): reconcile the recipe UI with current `main` after the ADR-119 pricing-page removal. The composed source has 119 page routes and 59 operational subdomain entries; `/inventory/recipes` remains present and the removed pricing page stays retired.
 
-Version diff 1.47.0b to 1.48.0b (2026-12-26): add the five Booking pages, the public queue display and the customer's queue page (FR-309, FR-310); 132 page routes, 17 operational domain keys, 64 sub-domain entries.
+Version diff 1.48.0b to 1.49.0b (2026-12-26): add the five Booking pages, the public queue display and the customer's queue page (FR-309, FR-310); 132 page routes, 17 operational domain keys, 64 sub-domain entries.
 
 Version diff 1.45.0b to 1.46.0b (2026-11-10): add `/inventory/recipes` for FR-156 recipe and BOM management, and a Recipes entry in the Inventory sidebar; 120 page routes, 60 operational subdomain entries.
 
@@ -45,14 +47,14 @@ Version diff 1.37.0b -> 1.38.0b: retire Edge and harness pairing routes, describ
 
 | Field | Value |
 |---|---|
-| **Version** | 1.48.0b |
+| **Version** | 1.51.0b |
 | **Status** | Candidate — normalized registry; runtime status is per interface |
 | **Last Updated** | 2026-11-17 |
 | **Primary responsibility** | Canonical registry of current user-visible interfaces and implementation status |
 | **Runtime evidence** | `src/app/**/page.jsx`, `src/config/domains.js`, route/layout files |
 | **Change authority** | [ZV2-CR-007](changes/ZV2-CR-007-INTERFACE-INVENTORY-NORMALIZATION.md) |
 
-<!-- interface-inventory-counts: page_routes=135; operational_domain_keys=17; operational_subdomain_entries=65; business_home_shell_slots=1 -->
+<!-- interface-inventory-counts: page_routes=136; operational_domain_keys=18; operational_subdomain_entries=66; business_home_shell_slots=1 -->
 
 ## 1. Responsibility and authority boundary
 
@@ -263,6 +265,12 @@ uncounted product shows "—", never a zero.
 | `/inventory/products/[productId]` | SKU detail — identifiers and unit conversions | BusinessShell → Inventory (from a SKU code on the Dashboard or the Dashboard's code lookup; not a tab) | Read the SKU header (on-hand, tracking, base unit); list, add and two-step retire barcodes / GTIN / supplier / manufacturer / legacy codes with the pack unit each sits on; declare, edit and two-step retire unit conversions ("1 BOX12 = 12 EA") | Business visibility and the `inventory` domain to read; Inventory write authority for a change; loading (desks disabled), SKU from another Business or archived/merged (read-only with the reason), service or serial SKU (no conversion desk, reason shown), bad GTIN check digit (caught before send), identifier held by another SKU (names and links it), version conflict, retired rows on request | implemented; `src/app/(pm)/inventory/products/[productId]/page.jsx`, FR-203, FR-204 (ADR-083) |
 | `/inventory/catalog-intake` | Import — catalogue intake (Inventory tab 8) | BusinessShell → Inventory / Import | Download this Business's workbook template; upload a filled `.xlsx` or paste JSON items and read the preview — each row's decision (create, match with additions, unchanged, conflict, invalid), the SKU it matched and by what, the issues and warnings; confirm the whole batch or cancel; reopen a recent intake from any channel, LINE included | Business visibility and the `inventory` domain to read; Inventory write authority to preview, confirm or cancel; no Business selected, workbook not the template (header, sheet, size, rows), uncommittable plan (confirm disabled with the reason), expired or stale plan, cancelled or committed intake | implemented locally; `src/app/(pm)/inventory/catalog-intake/page.jsx`, FR-208, FR-209 (ADR-084); production migration pending |
 
+### 3.6b2 Restaurant domain (ร้านอาหาร)
+
+| Route | Interface | Shell → parent | Purpose | Access | States | Requirements |
+|---|---|---|---|---|---|---|
+| `/restaurant/floor` | Restaurant floor, POS / tablet view (live mode and edit mode) | BusinessShell → Restaurant | table states and staff on duty; seat, move, extend, close and clear; edit a draft floor plan and publish it | Business visibility plus `restaurant.read`; writes need the floor or session permission; only with the `tableService` switch | module off, no Branch, no published plan, live, edit, save conflict | FR-311, FR-312, FR-313, FR-314 |
+
 ### 3.6c Knowledge (GKS) domain
 
 The knowledge lane's navigation slot (FR-214, ADR-085). The label names the
@@ -394,7 +402,7 @@ explicitly so “domain count” cannot silently mix the two concepts:
 | Count | Current value | Source interpretation |
 |---|---:|---|
 | Source `DOMAINS` entries | 17 | `business-home` plus sixteen operational domains |
-| Operational domain keys | 16 | `commerce`, `customer`, `market`, `growth`, `operations`, `people`, `projects`, `assets`, `line-oa`, `inventory`, `warehouse`, `procurement`, `platform`, `scm`, `crm` and `knowledge` (FR-214) |
+| Operational domain keys | 17 | `restaurant`, `commerce`, `customer`, `market`, `growth`, `operations`, `people`, `projects`, `assets`, `line-oa`, `inventory`, `warehouse`, `procurement`, `platform`, `scm`, `crm` and `knowledge` (FR-214) |
 | Business Home shell slots | 1 | `business-home`, `/overview`, always visible, not an operational domain |
 | Source sub-domain entries | 56 | includes Business Home Dashboard |
 | Operational sub-domain entries | 55 | excludes Business Home Dashboard |

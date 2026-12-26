@@ -12,7 +12,7 @@ owns_models:
   - QueueTicket
 technical_owner: TD-BOOKING
 status: declared
-version: "0.4.0"
+version: "0.5.0"
 created_at: "2026-12-26"
 updated_at: "2026-12-26"
 ---
@@ -136,6 +136,17 @@ and bad tokens are rate limited; revoking stops the screen on its next request.
   clash; returns `affectedReservationIds` and flags them
 - `releaseHolder(tx, { scope, holderType, holderId })`
 
+**Floor plan and seating reads and writes** (`application/floor-contract.js`),
+for restaurant. No viewer check, same rule as holder moves; writers take `tx`.
+- `listBranchResources(db, scope)`, `listLiveClaims(db, scope, from)` →
+  current and future allocations and blocks (publish refuses to remove a
+  resource that has one), `listHolderAllocations(db, scope, holderType, ids)`,
+  `listSeatable(db, scope, { from, to, serviceDay })`
+- `writeResource(tx, { scope, id?, fields, actorId })` — publish registers the
+  table, room and zone resources; restaurant validates the tree shape
+- `markReservationSeated`, `completeSeatedReservation`; a queue ticket is
+  marked seated through `setQueueTicketStatus`
+
 **API routes** (thin handlers over the functions above):
 `/api/booking/branches`, `/api/booking/resources[/{id}]`,
 `/api/booking/resources/{id}/blocks`, `/api/booking/blocks`,
@@ -173,3 +184,4 @@ and bad tokens are rate limited; revoking stops the screen on its next request.
 | 0.1.0 | 2026-12-26 | declared | Lane declared by ADR-130; nothing implemented | uncommitted | Claude Sonnet 5.6 |
 | 0.3.0 | 2026-12-26 | declared | Foundation: models, unapplied migration, FR-309 services and published contracts | uncommitted | Claude Sonnet 5.6 |
 | 0.4.0 | 2026-12-26 | declared | FR-309 routes and screens; FR-310 queue, displays and customer ticket page | uncommitted | Claude Sonnet 5.6 |
+| 0.5.0 | 2026-12-26 | declared | Floor contract for the restaurant floor plan and seating | uncommitted | Claude Sonnet 5.6 |

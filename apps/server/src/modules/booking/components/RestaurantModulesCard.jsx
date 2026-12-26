@@ -33,7 +33,7 @@ export default function RestaurantModulesCard({ scope }) {
 
   return (
     <Card>
-      <SectionTitle caption="ปิดอยู่เป็นค่าเริ่มต้น เปิดแล้วจะมีเมนู “จองและคิว”">โมดูลร้านอาหาร</SectionTitle>
+      <SectionTitle caption="ปิดอยู่เป็นค่าเริ่มต้น เปิดแล้วจะมีเมนู “จองและคิว” และผังโต๊ะจะมีเมนู “ร้านอาหาร”">โมดูลร้านอาหาร</SectionTitle>
       {modules.map((key) => {
         const enabled = businessHasCapability(business, key)
         const built = BUSINESS_CAPABILITIES[key].built

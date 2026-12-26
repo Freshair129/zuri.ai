@@ -23,7 +23,8 @@ export const BUSINESS_CAPABILITIES = {
   // its own line. A module that is not built cannot be turned on.
   reservations: { default: false, built: true },
   walkInQueue: { default: false, built: true },
-  tableService: { default: false, built: false },
+  // @req FR-311 — the floor plan, seating and staff per zone ship this module.
+  tableService: { default: false, built: true },
   // @req FR-315 — shift schedule and live board (ADR-132): a core module any
   // Business can turn on, off by default.
   shifts: { default: false, built: true },

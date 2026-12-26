@@ -46,7 +46,7 @@ describe('CRM groups the customer-facing domains without becoming one', () => {
   })
 
   it('stands in the bar once, beside SCM, where its first child used to be', () => {
-    const slots = domainBarSlots()
+    const slots = domainBarSlots({ capabilitiesJson: '{"tableService":true}' })
     const crmSlot = slots.find((slot) => slot.kind === 'group' && slot.group.key === 'crm')
     expect(crmSlot.children.map((child) => child.key)).toEqual(crm().childKeys)
 

@@ -99,6 +99,7 @@ const ROUTES = [
   // this request 404s and `failOnStatusCode: false` below tolerates it, exactly
   // as it does for the `operations` slot above.
   '/warehouse',
+  '/restaurant/floor',
   // @req FR-161 — the CRM sales tasks page.
   '/customer/sales-tasks',
   // @req FR-164 — the Procurement dashboard and the purchase-orders console.
