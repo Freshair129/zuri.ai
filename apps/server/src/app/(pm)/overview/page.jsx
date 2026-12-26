@@ -591,7 +591,7 @@ function BusinessOverview({ scope }) {
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {/* Business Home is this page — linking to itself would be a
                   no-op tile, so the slot is excluded from its own shortcut list. */}
-              {DOMAINS.filter((domain) => !domain.soon && domain.key !== 'business-home' && isDomainAllowedForBusiness(domain, scope.shell.activeBusiness)).map((domain) => {
+              {DOMAINS.filter((domain) => !domain.soon && domain.key !== 'business-home').filter((domain) => isDomainAllowedForBusiness(domain, scope.shell.activeBusiness)).map((domain) => {
                 const Icon = domain.icon
                 return (
                   <Link key={domain.key} href={domain.sub[0].path} className="flex items-center gap-3 rounded-xl border border-[var(--border)] p-3 transition hover:bg-[var(--brand-surface)]">

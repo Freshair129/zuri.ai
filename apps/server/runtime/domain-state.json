@@ -42,7 +42,7 @@
     "requirementCount": 300,
     "verifiedRequirementCount": 246,
     "progressPercent": 92,
-    "gapCount": 125,
+    "gapCount": 124,
     "gaps": [
       {
         "domain": "agent",
@@ -305,6 +305,7 @@
           "apps/server/tests/integration/fr308-restaurant-modules.test.js",
           "apps/server/tests/unit/business-capabilities.test.js",
           "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/business-provisioning-template.test.js",
           "apps/server/tests/unit/platform-control-guard.test.js"
         ]
       },
@@ -360,9 +361,11 @@
           "apps/server/tests/integration/fr308-restaurant-modules.test.js",
           "apps/server/tests/integration/fr311-floor-and-seating.test.js",
           "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/unit/asset-management-navigation.test.js",
           "apps/server/tests/unit/business-capabilities.test.js",
           "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/business-provisioning-template.test.js",
           "apps/server/tests/unit/command-palette-index.test.js",
           "apps/server/tests/unit/crm-group-navigation.test.js",
           "apps/server/tests/unit/domain-navigation.test.js",
@@ -389,6 +392,7 @@
           "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
           "apps/server/tests/integration/fr311-floor-and-seating.test.js",
           "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/unit/restaurant-floor-domain.test.js"
         ]
       },
@@ -1714,23 +1718,6 @@
       },
       {
         "domain": "project-manager",
-        "id": "API-OPENAPI-001",
-        "severity": "high",
-        "check": "httpApi",
-        "summary": "API route is not represented in the machine-readable OpenAPI generator",
-        "evidence": [
-          "/api/restaurant/floor",
-          "/api/restaurant/floor-plan",
-          "/api/restaurant/floor-plan/draft",
-          "/api/restaurant/floor-plan/publish",
-          "/api/restaurant/sessions",
-          "/api/restaurant/sessions/[id]",
-          "/api/restaurant/staff",
-          "/api/restaurant/staff/[id]"
-        ]
-      },
-      {
-        "domain": "project-manager",
         "id": "CONTRACT-001",
         "severity": "medium",
         "check": "runtimeContract",
@@ -2708,6 +2695,7 @@
           "apps/server/tests/integration/fr308-restaurant-modules.test.js",
           "apps/server/tests/unit/business-capabilities.test.js",
           "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/business-provisioning-template.test.js",
           "apps/server/tests/unit/platform-control-guard.test.js"
         ]
       },
@@ -2757,6 +2745,7 @@
           "apps/server/src/app/api/restaurant/sessions/route.js",
           "apps/server/src/components/layouts/CommandPalette.jsx",
           "apps/server/src/config/domains.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
           "apps/server/tests/e2e/fr041-business-first.spec.js",
           "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
           "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
@@ -2766,9 +2755,11 @@
           "apps/server/tests/integration/fr308-restaurant-modules.test.js",
           "apps/server/tests/integration/fr311-floor-and-seating.test.js",
           "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/unit/asset-management-navigation.test.js",
           "apps/server/tests/unit/business-capabilities.test.js",
           "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/business-provisioning-template.test.js",
           "apps/server/tests/unit/command-palette-index.test.js",
           "apps/server/tests/unit/crm-group-navigation.test.js",
           "apps/server/tests/unit/domain-navigation.test.js",
@@ -2795,9 +2786,11 @@
           "apps/server/src/app/api/restaurant/staff/[id]/route.js",
           "apps/server/src/app/api/restaurant/staff/route.js",
           "apps/server/src/modules/people/application/assignable-staff-reader.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
           "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
           "apps/server/tests/integration/fr311-floor-and-seating.test.js",
           "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/unit/restaurant-floor-domain.test.js"
         ]
       },
@@ -2841,9 +2834,11 @@
           "apps/server/src/app/api/restaurant/floor-plan/draft/route.js",
           "apps/server/src/app/api/restaurant/floor-plan/publish/route.js",
           "apps/server/src/app/api/restaurant/floor-plan/route.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
           "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
           "apps/server/tests/integration/fr311-floor-and-seating.test.js",
           "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/unit/restaurant-floor-domain.test.js"
         ]
       },
@@ -2884,9 +2879,11 @@
           "apps/server/tests/integration/fr308-restaurant-modules.test.js",
           "apps/server/tests/integration/fr311-floor-and-seating.test.js",
           "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/unit/asset-management-navigation.test.js",
           "apps/server/tests/unit/business-capabilities.test.js",
           "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/business-provisioning-template.test.js",
           "apps/server/tests/unit/command-palette-index.test.js",
           "apps/server/tests/unit/crm-group-navigation.test.js",
           "apps/server/tests/unit/domain-navigation.test.js",
@@ -2918,6 +2915,7 @@
           "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
           "apps/server/tests/integration/fr311-floor-and-seating.test.js",
           "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/unit/restaurant-floor-domain.test.js"
         ]
       },
@@ -2973,6 +2971,7 @@
           "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
           "apps/server/tests/integration/fr311-floor-and-seating.test.js",
           "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/unit/restaurant-floor-domain.test.js"
         ]
       }
@@ -3417,7 +3416,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 390,
+            "openApiPaths": 398,
             "missingFromOpenApi": 0
           }
         },
@@ -4007,7 +4006,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 8,
+          "testCount": 9,
           "evidence": [
             "apps/server/src/modules/booking/application/open-module-work.js",
             "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
@@ -4017,6 +4016,7 @@
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/business-provisioning-template.test.js",
             "apps/server/tests/unit/platform-control-guard.test.js"
           ]
         },
@@ -4062,7 +4062,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 25,
+          "testCount": 27,
           "evidence": [
             "apps/server/src/modules/booking/application/floor-contract.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
@@ -4074,9 +4074,11 @@
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/business-provisioning-template.test.js",
             "apps/server/tests/unit/command-palette-index.test.js",
             "apps/server/tests/unit/crm-group-navigation.test.js",
             "apps/server/tests/unit/domain-navigation.test.js",
@@ -4098,12 +4100,13 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 4,
+          "testCount": 5,
           "evidence": [
             "apps/server/src/modules/booking/application/floor-contract.js",
             "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/restaurant-floor-domain.test.js"
           ]
         }
@@ -4206,6 +4209,7 @@
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/business-provisioning-template.test.js",
             "apps/server/tests/unit/platform-control-guard.test.js"
           ]
         },
@@ -4259,9 +4263,11 @@
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/business-provisioning-template.test.js",
             "apps/server/tests/unit/command-palette-index.test.js",
             "apps/server/tests/unit/crm-group-navigation.test.js",
             "apps/server/tests/unit/domain-navigation.test.js",
@@ -4287,6 +4293,7 @@
             "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/restaurant-floor-domain.test.js"
           ]
         }
@@ -4637,7 +4644,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 390,
+            "openApiPaths": 398,
             "missingFromOpenApi": 0
           }
         },
@@ -6256,7 +6263,7 @@
           "details": {
             "routes": 39,
             "inventoried": 37,
-            "openApiPaths": 390,
+            "openApiPaths": 398,
             "missingFromOpenApi": 1
           }
         },
@@ -7165,7 +7172,7 @@
           "details": {
             "routes": 19,
             "inventoried": 19,
-            "openApiPaths": 390,
+            "openApiPaths": 398,
             "missingFromOpenApi": 0
           }
         },
@@ -7746,7 +7753,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 390,
+            "openApiPaths": 398,
             "missingFromOpenApi": 0
           }
         },
@@ -9034,7 +9041,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 390,
+            "openApiPaths": 398,
             "missingFromOpenApi": 0
           }
         },
@@ -9276,7 +9283,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 390,
+            "openApiPaths": 398,
             "missingFromOpenApi": 0
           }
         },
@@ -9530,7 +9537,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 390,
+            "openApiPaths": 398,
             "missingFromOpenApi": 0
           }
         },
@@ -9940,7 +9947,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 390,
+            "openApiPaths": 398,
             "missingFromOpenApi": 0
           }
         },
@@ -10238,7 +10245,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 390,
+            "openApiPaths": 398,
             "missingFromOpenApi": 0
           }
         },
@@ -12806,7 +12813,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 3,
-          "testCount": 8,
+          "testCount": 9,
           "evidence": [
             "apps/server/src/app/(pm)/settings/page.jsx",
             "apps/server/src/modules/business/application/business-capability-service.js",
@@ -12818,6 +12825,7 @@
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/business-provisioning-template.test.js",
             "apps/server/tests/unit/platform-control-guard.test.js"
           ]
         },
@@ -12859,8 +12867,8 @@
           "title": "Floor plan and seating",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 7,
-          "testCount": 25,
+          "codeCount": 8,
+          "testCount": 27,
           "evidence": [
             "apps/server/src/app/(pm)/restaurant/floor/page.jsx",
             "apps/server/src/app/(pm)/settings/page.jsx",
@@ -12869,6 +12877,7 @@
             "apps/server/src/app/api/restaurant/sessions/route.js",
             "apps/server/src/components/layouts/CommandPalette.jsx",
             "apps/server/src/config/domains.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
             "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
@@ -12878,9 +12887,11 @@
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/business-provisioning-template.test.js",
             "apps/server/tests/unit/command-palette-index.test.js",
             "apps/server/tests/unit/crm-group-navigation.test.js",
             "apps/server/tests/unit/domain-navigation.test.js",
@@ -12901,16 +12912,18 @@
           "title": "Staff on duty per zone",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 4,
-          "testCount": 4,
+          "codeCount": 5,
+          "testCount": 5,
           "evidence": [
             "apps/server/src/app/api/restaurant/floor/route.js",
             "apps/server/src/app/api/restaurant/staff/[id]/route.js",
             "apps/server/src/app/api/restaurant/staff/route.js",
             "apps/server/src/modules/people/application/assignable-staff-reader.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/restaurant-floor-domain.test.js"
           ]
         },
@@ -12950,15 +12963,17 @@
           "title": "Floor plan draft, check and publish versions",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 3,
-          "testCount": 4,
+          "codeCount": 4,
+          "testCount": 5,
           "evidence": [
             "apps/server/src/app/api/restaurant/floor-plan/draft/route.js",
             "apps/server/src/app/api/restaurant/floor-plan/publish/route.js",
             "apps/server/src/app/api/restaurant/floor-plan/route.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/restaurant-floor-domain.test.js"
           ]
         }
@@ -12987,33 +13002,17 @@
           }
         },
         "httpApi": {
-          "status": "partial",
+          "status": "verified",
           "evidence": [
             "docs/appendices/A-api-spec.md",
             "src/modules/project-manager/api-docs/openapi.js"
           ],
-          "gaps": [
-            {
-              "id": "API-OPENAPI-001",
-              "severity": "high",
-              "summary": "API route is not represented in the machine-readable OpenAPI generator",
-              "evidence": [
-                "/api/restaurant/floor",
-                "/api/restaurant/floor-plan",
-                "/api/restaurant/floor-plan/draft",
-                "/api/restaurant/floor-plan/publish",
-                "/api/restaurant/sessions",
-                "/api/restaurant/sessions/[id]",
-                "/api/restaurant/staff",
-                "/api/restaurant/staff/[id]"
-              ]
-            }
-          ],
+          "gaps": [],
           "details": {
             "routes": 212,
             "inventoried": 212,
-            "openApiPaths": 390,
-            "missingFromOpenApi": 8
+            "openApiPaths": 398,
+            "missingFromOpenApi": 0
           }
         },
         "mcp": {
@@ -13166,22 +13165,6 @@
           "evidence": [
             "/assets/receiving",
             "/projects/[projectId]/domain-view"
-          ]
-        },
-        {
-          "id": "API-OPENAPI-001",
-          "severity": "high",
-          "check": "httpApi",
-          "summary": "API route is not represented in the machine-readable OpenAPI generator",
-          "evidence": [
-            "/api/restaurant/floor",
-            "/api/restaurant/floor-plan",
-            "/api/restaurant/floor-plan/draft",
-            "/api/restaurant/floor-plan/publish",
-            "/api/restaurant/sessions",
-            "/api/restaurant/sessions/[id]",
-            "/api/restaurant/staff",
-            "/api/restaurant/staff/[id]"
           ]
         },
         {
@@ -14133,6 +14116,7 @@
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/business-provisioning-template.test.js",
             "apps/server/tests/unit/platform-control-guard.test.js"
           ]
         },
@@ -14180,6 +14164,7 @@
             "apps/server/src/app/api/restaurant/sessions/route.js",
             "apps/server/src/components/layouts/CommandPalette.jsx",
             "apps/server/src/config/domains.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
             "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
@@ -14189,9 +14174,11 @@
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/business-provisioning-template.test.js",
             "apps/server/tests/unit/command-palette-index.test.js",
             "apps/server/tests/unit/crm-group-navigation.test.js",
             "apps/server/tests/unit/domain-navigation.test.js",
@@ -14217,9 +14204,11 @@
             "apps/server/src/app/api/restaurant/staff/[id]/route.js",
             "apps/server/src/app/api/restaurant/staff/route.js",
             "apps/server/src/modules/people/application/assignable-staff-reader.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/restaurant-floor-domain.test.js"
           ]
         },
@@ -14261,9 +14250,11 @@
             "apps/server/src/app/api/restaurant/floor-plan/draft/route.js",
             "apps/server/src/app/api/restaurant/floor-plan/publish/route.js",
             "apps/server/src/app/api/restaurant/floor-plan/route.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/restaurant-floor-domain.test.js"
           ]
         }
@@ -14352,7 +14343,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 7,
-          "testCount": 25,
+          "testCount": 27,
           "evidence": [
             "apps/server/src/modules/restaurant/application/floor-view-service.js",
             "apps/server/src/modules/restaurant/application/session-service.js",
@@ -14370,9 +14361,11 @@
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/business-provisioning-template.test.js",
             "apps/server/tests/unit/command-palette-index.test.js",
             "apps/server/tests/unit/crm-group-navigation.test.js",
             "apps/server/tests/unit/domain-navigation.test.js",
@@ -14394,7 +14387,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 6,
-          "testCount": 4,
+          "testCount": 5,
           "evidence": [
             "apps/server/src/modules/restaurant/application/floor-view-service.js",
             "apps/server/src/modules/restaurant/application/shared.js",
@@ -14405,6 +14398,7 @@
             "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/restaurant-floor-domain.test.js"
           ]
         },
@@ -14451,7 +14445,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 6,
-          "testCount": 4,
+          "testCount": 5,
           "evidence": [
             "apps/server/src/modules/restaurant/application/floor-plan-service.js",
             "apps/server/src/modules/restaurant/application/shared.js",
@@ -14462,6 +14456,7 @@
             "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/restaurant-floor-domain.test.js"
           ]
         }
@@ -14572,9 +14567,11 @@
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/business-provisioning-template.test.js",
             "apps/server/tests/unit/command-palette-index.test.js",
             "apps/server/tests/unit/crm-group-navigation.test.js",
             "apps/server/tests/unit/domain-navigation.test.js",
@@ -14605,6 +14602,7 @@
             "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/restaurant-floor-domain.test.js"
           ]
         },
@@ -14658,6 +14656,7 @@
             "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
             "apps/server/tests/integration/fr311-floor-and-seating.test.js",
             "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/restaurant-floor-domain.test.js"
           ]
         }
@@ -28360,7 +28359,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 5,
-          "testCount": 8
+          "testCount": 9
         }
       ],
       "evidence": [
@@ -28376,6 +28375,7 @@
         "apps/server/tests/integration/fr308-restaurant-modules.test.js",
         "apps/server/tests/unit/business-capabilities.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
+        "apps/server/tests/unit/business-provisioning-template.test.js",
         "apps/server/tests/unit/platform-control-guard.test.js"
       ]
     },
@@ -28498,8 +28498,8 @@
           "title": "Floor plan and seating",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 16,
-          "testCount": 25
+          "codeCount": 17,
+          "testCount": 27
         }
       ],
       "evidence": [
@@ -28512,6 +28512,7 @@
         "apps/server/src/config/domains.js",
         "apps/server/src/lib/business-capabilities.js",
         "apps/server/src/modules/booking/application/floor-contract.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/restaurant/application/floor-view-service.js",
         "apps/server/src/modules/restaurant/application/session-service.js",
         "apps/server/src/modules/restaurant/application/shared.js",
@@ -28528,9 +28529,11 @@
         "apps/server/tests/integration/fr308-restaurant-modules.test.js",
         "apps/server/tests/integration/fr311-floor-and-seating.test.js",
         "apps/server/tests/integration/fr311-floor-routes.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
         "apps/server/tests/unit/business-capabilities.test.js",
         "apps/server/tests/unit/business-capability-navigation.test.js",
+        "apps/server/tests/unit/business-provisioning-template.test.js",
         "apps/server/tests/unit/command-palette-index.test.js",
         "apps/server/tests/unit/crm-group-navigation.test.js",
         "apps/server/tests/unit/domain-navigation.test.js",
@@ -28572,8 +28575,8 @@
           "title": "Staff on duty per zone",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 10,
-          "testCount": 4
+          "codeCount": 11,
+          "testCount": 5
         }
       ],
       "evidence": [
@@ -28581,6 +28584,7 @@
         "apps/server/src/app/api/restaurant/staff/[id]/route.js",
         "apps/server/src/app/api/restaurant/staff/route.js",
         "apps/server/src/modules/people/application/assignable-staff-reader.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/restaurant/application/floor-view-service.js",
         "apps/server/src/modules/restaurant/application/shared.js",
         "apps/server/src/modules/restaurant/application/staff-service.js",
@@ -28590,6 +28594,7 @@
         "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
         "apps/server/tests/integration/fr311-floor-and-seating.test.js",
         "apps/server/tests/integration/fr311-floor-routes.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/unit/restaurant-floor-domain.test.js"
       ]
     },
@@ -28683,8 +28688,8 @@
           "title": "Floor plan draft, check and publish versions",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 10,
-          "testCount": 4
+          "codeCount": 11,
+          "testCount": 5
         }
       ],
       "evidence": [
@@ -28692,6 +28697,7 @@
         "apps/server/src/app/api/restaurant/floor-plan/publish/route.js",
         "apps/server/src/app/api/restaurant/floor-plan/route.js",
         "apps/server/src/modules/booking/application/floor-contract.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/restaurant/application/floor-plan-service.js",
         "apps/server/src/modules/restaurant/application/shared.js",
         "apps/server/src/modules/restaurant/domain/floor-plan.js",
@@ -28701,6 +28707,7 @@
         "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
         "apps/server/tests/integration/fr311-floor-and-seating.test.js",
         "apps/server/tests/integration/fr311-floor-routes.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/unit/restaurant-floor-domain.test.js"
       ]
     },
