@@ -50,7 +50,8 @@ describe('composeMenu', () => {
       .toEqual(['ซัพพลายเชน', 'ลูกค้าสัมพันธ์', 'ด้านอื่นของธุรกิจ'])
     const onBar = composeBottomBar(ALL, BUSINESS).map((item) => item.key)
     const reachable = [...onBar, ...menuKeys(ALL)]
-    for (const domain of DOMAINS.filter((d) => !d.hiddenFromDomainBar)) {
+    // `booking` is absent here: its modules are off for this Business (FR-308).
+    for (const domain of DOMAINS.filter((d) => !d.hiddenFromDomainBar && d.key !== 'booking')) {
       expect(reachable.filter((key) => key === domain.key), domain.key).toHaveLength(1)
     }
   })

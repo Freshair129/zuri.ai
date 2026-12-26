@@ -1,5 +1,5 @@
 ---
-version: "1.47.0b"
+version: "1.48.0b"
 created_at: "2026-08-18T00:00:00+07:00,ATHER"
 last_update: "2026-11-17T00:00:00+07:00,Codex"
 status: "candidate"
@@ -17,6 +17,8 @@ Version diff 1.47.0b to 1.48.0b (2026-12-25): add `/warehouse`, the FR-307 place
 Version diff 1.46.1b to 1.47.0b (2026-12-25): add the Delivery Governance routes `/governance`, `/projects/[projectId]/reviews`, `/release-evidence` and `/activity` (FR-302 to FR-305); 123 page routes.
 
 Version diff 1.46.0b to 1.46.1b (2026-11-17): reconcile the recipe UI with current `main` after the ADR-119 pricing-page removal. The composed source has 119 page routes and 59 operational subdomain entries; `/inventory/recipes` remains present and the removed pricing page stays retired.
+
+Version diff 1.47.0b to 1.48.0b (2026-12-26): add the five Booking pages, the public queue display and the customer's queue page (FR-309, FR-310); 132 page routes, 17 operational domain keys, 64 sub-domain entries.
 
 Version diff 1.45.0b to 1.46.0b (2026-11-10): add `/inventory/recipes` for FR-156 recipe and BOM management, and a Recipes entry in the Inventory sidebar; 120 page routes, 60 operational subdomain entries.
 
@@ -48,7 +50,7 @@ Version diff 1.37.0b -> 1.38.0b: retire Edge and harness pairing routes, describ
 | **Runtime evidence** | `src/app/**/page.jsx`, `src/config/domains.js`, route/layout files |
 | **Change authority** | [ZV2-CR-007](changes/ZV2-CR-007-INTERFACE-INVENTORY-NORMALIZATION.md) |
 
-<!-- interface-inventory-counts: page_routes=125; operational_domain_keys=16; operational_subdomain_entries=59; business_home_shell_slots=1 -->
+<!-- interface-inventory-counts: page_routes=132; operational_domain_keys=17; operational_subdomain_entries=64; business_home_shell_slots=1 -->
 
 ## 1. Responsibility and authority boundary
 
@@ -152,6 +154,18 @@ read — totals from lines, paid from verified payments — never from the page.
 | `/commerce/pos` | POS checkout | BusinessShell → Commerce / POS | choose configured Branch and WarehouseLocation, add active Inventory products with manual per-line prices, record a sale and cash/transfer/etc. payment as PENDING, and show the existing verification state | Business and `commerce` + `inventory` visibility; checkout requires the existing order/inventory write authorities; empty, loading, error, unavailable location, validation and pending states | implemented; `src/app/(pm)/commerce/pos/page.jsx`, FR-183 / ADR-065 |
 | `/commerce/pos/lock` | POS screen lock settings | BusinessShell → Commerce / POS | turn the lock on, set idle time and lock-after-sale, set staff PINs | Business OWNER only; others see a refusal; loading and error states | implemented; `src/app/(pm)/commerce/pos/lock/page.jsx`, FR-301 / ADR-127 |
 | `/commerce/pricing-rules` | สูตรคำนวณราคา | BusinessShell → Commerce / Pricing Rules | versioned formulas and variables, server simulation, immutable approval, version diff, ledger-backed sell-side admission | Business OWNER; loading, empty, invalid formula, conflict, revoked/expired, queue admission distinct from publication | implementation; FR-253 / ADR-098 |
+
+### Booking and walk-in queue (FR-309, FR-310 / ADR-130)
+
+| Route | Interface | Shell/context | Primary content and actions | Required states/access | Status and evidence |
+|---|---|---|---|---|---|
+| `/booking` | Booking overview | BusinessShell → Booking / Overview | today's waiting queue and reservations; links to setup and displays | module on; Business OWNER today; module-off, no-Branch, loading, ready | implemented on a branch; `src/app/(pm)/booking/page.jsx` |
+| `/booking/reservations` | Reservations | BusinessShell → Booking / Reservations | pick time and tables, enter the booker, list the day and move statuses | same access; loading, error, empty, busy | implemented on a branch; FR-309 |
+| `/booking/queue` | Walk-in queue | BusinessShell → Booking / Queue | issue a number with its QR link; call, skip, seat, cancel | same access; loading, error, empty, busy | implemented on a branch; FR-310 |
+| `/booking/setup` | Tables and opening hours | BusinessShell → Booking / Setup | add a Branch, zones, rooms, tables and extras; close and reopen; weekly opening hours | same access | implemented on a branch; FR-309 |
+| `/booking/displays` | Queue displays | BusinessShell → Booking / Displays | create a display, show its pairing code, revoke | same access | implemented on a branch; FR-310 |
+| `/queue-display` | Queue display | no shell, no session | enter the pairing code, then the current and recent numbers only | display token; pairing, ready, stale, revoked | implemented on a branch; FR-310 |
+| `/queue-ticket` | Customer's own queue place | no shell, no session | own number, status, parties ahead, current number | token in the URL fragment; loading, ready, stale, expired | implemented on a branch; FR-310 |
 
 ### 3.2c Procurement domain
 
