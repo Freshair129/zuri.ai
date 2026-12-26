@@ -59,9 +59,11 @@ const TARGET_LOCAL_SCHEMA_MODELS = Object.freeze([
 // GoodsReceipt cost-provenance fields are bound without changing the table count.
 // @req FR-301 — StaffPosPin and CounterLockSetting join the census (221); both are
 // excluded from portable snapshots, and Session gains the screen-lock columns.
-const FROZEN_SCHEMA_SHA256 = '75ff6ed4457dca9f9df541262a98b64b2ef27e80af8fa45d333bd6ee3b8507a8'
-const FROZEN_TARGET_SCHEMA_SHA256 = '4bd89a497452fb596e41ad69f0b09d7a8242ace354f3965f315d90479233c1d7'
-const FROZEN_APPLICATION_TABLE_COUNT = 221
+// @req FR-309 — the fourteen booking, floor and display tables (ADR-130) join the
+// census (235); all but the display device are portable.
+const FROZEN_SCHEMA_SHA256 = '06ca29a5524badf84b8cf962bb930a14295a81f23653a891fbc0ec443d58fb0d'
+const FROZEN_TARGET_SCHEMA_SHA256 = 'a19c08b52166f7713849ce2cf8dfc356717447f23745135ac0dc777b353e333a'
+const FROZEN_APPLICATION_TABLE_COUNT = 235
 
 function ordinalCompare(a, b) {
   return a < b ? -1 : a > b ? 1 : 0

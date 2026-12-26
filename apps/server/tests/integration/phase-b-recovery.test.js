@@ -36,9 +36,17 @@ const MISSION_MODELS = ['AgentMissionDraft', 'AgentMissionEvidence']
 const POST_204_MODELS = ['BusinessAgentConfig', 'AgentApprovalRequest', 'AgentApprovalDecision', 'AgentApprovalNotification']
 const POST_204_DELEGATES = POST_204_MODELS.map(name => name[0].toLowerCase() + name.slice(1))
 
-// Every earlier binding predates the two FR-301 tables.
+const BOOKING_MODELS = ['BookableResource', 'DisplayDevice', 'Floor', 'FloorElement', 'FloorLayer', 'FloorPlan', 'FloorPlanVersion',
+  'FloorStaffAssignment', 'QueueTicket', 'Reservation', 'ResourceAllocation', 'ResourceBlock', 'ServiceHours', 'TableSession']
+
+// Every earlier binding predates the FR-309 booking tables.
+function beforeFr309() {
+  return inventory.applicationTables.filter(({ modelName }) => !BOOKING_MODELS.includes(modelName))
+}
+
+// Every binding before the screen lock also predates the two FR-301 tables.
 function beforeFr301() {
-  return inventory.applicationTables.filter(({ modelName }) => !['CounterLockSetting', 'StaffPosPin'].includes(modelName))
+  return beforeFr309().filter(({ modelName }) => !['CounterLockSetting', 'StaffPosPin'].includes(modelName))
 }
 
 function emptySnapshot() {
@@ -124,10 +132,10 @@ describe('Phase B offline recovery runners', () => {
   // both histories are portable, while restore invalidates every nonterminal request.
   // @req TASK-ZAI-011 — notification history joins portable snapshots and the pinned census.
   // @req TASK-ZAI-012 — mission draft/evidence join the complete portable recovery census.
-  it('loads the committed pinned 221-table inventory and preserves prior mappings', () => {
-    expect(inventory.applicationTables).toHaveLength(221)
-    expect(inventory.schemaSha256).toBe('75ff6ed4457dca9f9df541262a98b64b2ef27e80af8fa45d333bd6ee3b8507a8')
-    expect(inventory.targetSchemaSha256).toBe('4bd89a497452fb596e41ad69f0b09d7a8242ace354f3965f315d90479233c1d7')
+  it('loads the committed pinned 235-table inventory and preserves prior mappings', () => {
+    expect(inventory.applicationTables).toHaveLength(235)
+    expect(inventory.schemaSha256).toBe('06ca29a5524badf84b8cf962bb930a14295a81f23653a891fbc0ec443d58fb0d')
+    expect(inventory.targetSchemaSha256).toBe('a19c08b52166f7713849ce2cf8dfc356717447f23745135ac0dc777b353e333a')
     expect(inventory.applicationTables.map(({ modelName }) => modelName)).toEqual(
       expect.arrayContaining(['CustomerRetentionConsent', 'LegalHoldArchiveKey'])
     )
@@ -163,10 +171,15 @@ describe('Phase B offline recovery runners', () => {
     expect(previous208.applicationTables).toHaveLength(208)
     expect(previous208.targetSchemaSha256).toBe('af3a57bba8079615e6f8c85718e731eade38aa8de5840e78958231e50fc5e683')
 
+    // @req FR-309 — the last 221-table binding is historical and refused.
+    const previous221 = inventoryVariant({ applicationTables: beforeFr309(), schemaSha256: '75ff6ed4457dca9f9df541262a98b64b2ef27e80af8fa45d333bd6ee3b8507a8' })
+    expect(previous221.targetSchemaSha256).toBe('4bd89a497452fb596e41ad69f0b09d7a8242ace354f3965f315d90479233c1d7')
+    expect(() => createPrismaTransactionFacade({}, previous221)).toThrow(/current 235-table inventory/)
+
     // @req FR-301 — the last 219-table binding is historical and refused.
     const previous219 = inventoryVariant({ applicationTables: beforeFr301(), schemaSha256: '3b56c5e09874a6126387edffe16ef90ce3fcd1af3b82bf52676a2f688077b490' })
     expect(previous219.targetSchemaSha256).toBe('42c68b6006e2ba931d56031dc7e6d77093fc05d1b6aacb13c49b355a024eb677')
-    expect(() => createPrismaTransactionFacade({}, previous219)).toThrow(/current 221-table inventory/)
+    expect(() => createPrismaTransactionFacade({}, previous219)).toThrow(/current 235-table inventory/)
   })
 
 
@@ -174,15 +187,15 @@ describe('Phase B offline recovery runners', () => {
     const previous = inventoryVariant({ applicationTables: beforeFr301().filter(({ modelName }) => !modelName.startsWith('OfficeDesign')), schemaSha256: 'b12a377d5df29d33af80f618815cfd4c9e1857383f25e03aceef8edd72aa1ca1' })
     expect(previous.applicationTables).toHaveLength(214)
     expect(previous.targetSchemaSha256).toBe('9d14f1abbc8817020e0c51ceae8c2a34ad13ef6ae13fdec0f0caba31703b64f3')
-    expect(() => createPrismaTransactionFacade({}, previous)).toThrow(/current 221-table inventory/)
+    expect(() => createPrismaTransactionFacade({}, previous)).toThrow(/current 235-table inventory/)
   })
 
   it('refuses the previous published 212-model Mission binding after OR2 custody composition', () => {
     const prior = inventoryVariant({ applicationTables: beforeFr301().filter(({ modelName }) => !['ManagedBlobRecoveryInstallationFence','ManagedBlobRecoveryOperation','OfficeDesignRegistry','OfficeDesignIdentity','OfficeDesignRevision','OfficeDesignBlob','OfficeDesignImportReceipt'].includes(modelName)), schemaSha256: 'cb954d301f3c54229207b314df1bfe617eda83d8550bce450808be3743598a18' })
     expect(prior.applicationTables).toHaveLength(212)
     expect(prior.targetSchemaSha256).toBe('f00f474c2917d2a9f8feb8ab0fe990c84afd82e60fb9f8c898546a26a240c76e')
-    expect(() => createPrismaTransactionFacade({}, prior)).toThrow(/current 221-table inventory/)
-    expect(() => createPostgresRecoveryAdapter({ connectionString: 'postgresql://127.0.0.1/unused_or2_prior', inventory: prior })).toThrow(/current 221-table inventory/)
+    expect(() => createPrismaTransactionFacade({}, prior)).toThrow(/current 235-table inventory/)
+    expect(() => createPostgresRecoveryAdapter({ connectionString: 'postgresql://127.0.0.1/unused_or2_prior', inventory: prior })).toThrow(/current 235-table inventory/)
   })
   it('refuses the previous 209-table Pipeline C1 binding after FR-235 composition', async () => {
     const previous = inventoryVariant({
@@ -200,8 +213,8 @@ describe('Phase B offline recovery runners', () => {
       const bytes = Buffer.from(JSON.stringify(emptySnapshot()))
       expect(await runCleanTargetRestore({ inventory: previous, adapter, snapshotBytes: bytes, expectedSnapshotSha256: computeSnapshotSha256(bytes), validateSnapshotRecovery: validRecovery })).toMatchObject({ status: 'REFUSED', errorCode: 'TARGET_SCHEMA_UNVERIFIED' })
       expect(await runProtectedExport({ inventory: previous, adapter, extractSnapshot: async () => ({ snapshot: historicalCompleteSnapshot(), ...historicalExportedModelContract() }), validateSnapshotRecovery: validRecovery })).toMatchObject({ status: 'REFUSED', errorCode: 'TARGET_SCHEMA_UNVERIFIED', snapshot: null })
-      expect(() => createPrismaTransactionFacade({}, previous)).toThrow(/current 221-table inventory/)
-      expect(() => createPostgresRecoveryAdapter({ connectionString: 'postgresql://127.0.0.1/unused_pipeline_c1_old_qa', inventory: previous })).toThrow(/current 221-table inventory/)
+      expect(() => createPrismaTransactionFacade({}, previous)).toThrow(/current 235-table inventory/)
+      expect(() => createPostgresRecoveryAdapter({ connectionString: 'postgresql://127.0.0.1/unused_pipeline_c1_old_qa', inventory: previous })).toThrow(/current 235-table inventory/)
       expect(adapter.events).not.toContain('begin')
     } finally { await rm(dir, { recursive: true, force: true }) }
   })
@@ -309,7 +322,7 @@ describe('Phase B offline recovery runners', () => {
     }
   })
 
-  it('keeps target-local transfer tables outside the 221-table portable PostgreSQL catalog', async () => {
+  it('keeps target-local transfer tables outside the 235-table portable PostgreSQL catalog', async () => {
     const queries = []
     const targetLocalTables = ['ManagedBlobBackupTransferJob', 'ManagedBlobBackupTransferEntry']
     const client = { release() {}, async query(sql, values) {
@@ -327,14 +340,14 @@ describe('Phase B offline recovery runners', () => {
     const adapter = createPostgresRecoveryAdapter({ connectionString: 'postgresql://127.0.0.1/unused_phase_b_adapter_qa', inventory })
     try {
       const tx = await adapter.begin()
-      expect(await tx.reconcileCatalog()).toEqual({ expectedCount: 221, catalogCount: 221 })
+      expect(await tx.reconcileCatalog()).toEqual({ expectedCount: 235, catalogCount: 235 })
       await tx.assertPrivileges({ write: true })
       await tx.lockApplicationTables()
       expect(Object.keys(await tx.countAllApplicationTables()).sort()).toEqual(inventory.applicationTables.map(entry => entry.modelName))
       const names = inventory.applicationTables.map(entry => `"public"."${entry.tableName}"`)
       expect(queries.filter(query => query.sql.includes('has_table_privilege')).map(query => query.values[0])).toEqual(names)
       expect(queries.filter(query => query.sql.startsWith('LOCK TABLE') && query.sql.includes('SHARE ROW EXCLUSIVE')).map(query => query.sql)).toEqual(names.map(name => `LOCK TABLE ${name} IN SHARE ROW EXCLUSIVE MODE`))
-      expect(queries.filter(query => query.sql.startsWith('SELECT COUNT'))).toHaveLength(221)
+      expect(queries.filter(query => query.sql.startsWith('SELECT COUNT'))).toHaveLength(235)
       await tx.rollback()
     } finally { connect.mockRestore(); await adapter.close() }
   })
@@ -456,8 +469,8 @@ describe('Phase B offline recovery runners', () => {
         const bytes = Buffer.from(JSON.stringify(emptySnapshot()))
         expect(await runCleanTargetRestore({ inventory: previous, adapter, snapshotBytes: bytes, expectedSnapshotSha256: computeSnapshotSha256(bytes), validateSnapshotRecovery: validRecovery })).toMatchObject({ status: 'REFUSED', errorCode: 'TARGET_SCHEMA_UNVERIFIED' })
         expect(await runProtectedExport({ inventory: previous, adapter, extractSnapshot: async () => ({ snapshot: historicalCompleteSnapshot(), ...historicalExportedModelContract() }), validateSnapshotRecovery: validRecovery })).toMatchObject({ status: 'REFUSED', errorCode: 'TARGET_SCHEMA_UNVERIFIED', snapshot: null })
-        expect(() => createPrismaTransactionFacade({}, previous)).toThrow(/current 221-table inventory/)
-        expect(() => createPostgresRecoveryAdapter({ connectionString: 'postgresql://127.0.0.1/unused_composed_qa', inventory: previous })).toThrow(/current 221-table inventory/)
+        expect(() => createPrismaTransactionFacade({}, previous)).toThrow(/current 235-table inventory/)
+        expect(() => createPostgresRecoveryAdapter({ connectionString: 'postgresql://127.0.0.1/unused_composed_qa', inventory: previous })).toThrow(/current 235-table inventory/)
         expect(adapter.events).not.toContain('begin')
       } finally { await rm(dir, { recursive: true, force: true }) }
     })
@@ -581,7 +594,7 @@ describe('Phase B offline recovery runners', () => {
   })
 
   it('keeps transfer-custody models outside the frozen portable inventory', async () => {
-    expect(inventory.applicationTables).toHaveLength(221)
+    expect(inventory.applicationTables).toHaveLength(235)
     const modelNames = inventory.applicationTables.map((entry) => entry.modelName)
     expect(modelNames).not.toContain('ManagedBlobBackupTransferJob')
     expect(modelNames).not.toContain('ManagedBlobBackupTransferEntry')
@@ -840,8 +853,8 @@ describe('Phase B offline recovery runners', () => {
       expect(exported).toMatchObject({ status: 'REFUSED', errorCode: 'TARGET_SCHEMA_UNVERIFIED' })
       expect(exportAdapter.events).not.toContain('begin')
 
-      expect(() => createPrismaTransactionFacade({}, candidate)).toThrow(/current 221-table inventory/)
-      expect(() => createPostgresRecoveryAdapter({ connectionString: 'postgresql://127.0.0.1/example', inventory: candidate })).toThrow(/current 221-table inventory/)
+      expect(() => createPrismaTransactionFacade({}, candidate)).toThrow(/current 235-table inventory/)
+      expect(() => createPostgresRecoveryAdapter({ connectionString: 'postgresql://127.0.0.1/example', inventory: candidate })).toThrow(/current 235-table inventory/)
     }
   })
 
