@@ -5745,14 +5745,16 @@
       "family": "FR",
       "source": "docs/PRD-SDD-v1.0.md",
       "status": "current",
-      "statement_digest": "0a9fcbf6a60bcabe9396f4c1577774c811032d83a80ee1ae2836540b597c3139",
+      "statement_digest": "f75c768a3b45fb4049846ef44b3bc8d283f2e722df4e859740262e5ac6f26e95",
       "history": [
         {
           "anchor": "time clock with a clock only staff pin",
           "since": "2026-12-26",
           "reason": "declared"
         }
-      ]
+      ],
+      "statement_digest_reviewed_at": "2026-12-26",
+      "statement_digest_reason": "Owner chat decision of 2026-12-27 withdraws the PIN time clock half of FR-316; the subject stays time clock and manager punch entry with its correction and retention rules remains. Recorded by the lead session."
     },
     "NFR-001": {
       "family": "NFR",
