@@ -1,7 +1,7 @@
 ---
 id: ZAI:STAFF-SHIFTS-SCANNER-IMPORT-PROPOSAL-20261227
 title: Fingerprint scanner time import proposal
-version: "0.1.0"
+version: "0.2.0"
 status: draft
 source_of_truth: false
 prior_art: docs/architecture/staff-shifts/proposal.md
@@ -223,6 +223,15 @@ ScanUserMapping id (UUID), sourceId, externalUserCode, employmentId,
 
 แนะนำ: ส่งไฟล์ตัวอย่างก่อน แล้วค่อยอนุมัติการสร้าง
 
+### คำตอบ (2026-12-27)
+
+owner ตอบในแชตว่า "คำถาม 4 ข้อตามคำแนะนำเลย" lead session จึงใช้คำแนะนำต่อไปนี้ คำตอบเหล่านี้**ไม่ใช่การอนุมัติให้สร้าง**
+
+- **Q1:** ยังไม่ทราบยี่ห้อหรือรุ่น ออกแบบให้ไม่ผูกยี่ห้อ (จับคู่คอลัมน์เอง) และตรวจกับไฟล์จริงก่อนประกาศว่าใช้ได้ (เกณฑ์ข้อ 13)
+- **Q2:** นำเข้าไฟล์วันละครั้งหรือสัปดาห์ละครั้งพอสำหรับเฟส 1 ยังไม่ต่อตรง หน้าดูกะสดจึงไม่สด
+- **Q3:** ไม่บังคับให้สแกนตอนพัก สแกน 2 ครั้งเป็นเข้า/ออก 4 ครั้งเป็นเข้า/พัก/กลับ/ออก ตามข้อ 7
+- **Q4:** จัดกะใน zuri ก่อนเสมอ คง D7 สแกนที่ไม่มีกะพักไว้ให้ผู้จัดการสร้างกะเสริม
+
 ## 15. ข้อที่ยืนยันไม่ได้
 
 - ไม่ได้ทดสอบกับเครื่องหรือไฟล์จริงใด ๆ
@@ -259,3 +268,4 @@ ScanUserMapping id (UUID), sourceId, externalUserCode, employmentId,
 | Version | Date | Status | Summary | Commit Hash | Agent |
 |---|---|---|---|---|---|
 | 0.1.0 | 2026-12-27 | draft | Scanner file import design and mockup; nothing approved to build | uncommitted | Claude Sonnet 5.6 |
+| 0.2.0 | 2026-12-27 | draft | Owner asked to take the recommended answers to Q1-Q4; build still not approved | uncommitted | Claude Sonnet 5.6 |
