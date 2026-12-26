@@ -433,6 +433,10 @@
     "FR-304",
     "FR-305",
     "FR-307",
+    "FR-308",
+    "FR-309",
+    "FR-310",
+    "FR-311",
     "NFR-001",
     "NFR-002",
     "NFR-003",
@@ -5622,6 +5626,58 @@
         {
           "anchor": "warehouse console at warehouse",
           "since": "2026-12-25",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-308": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "609f8e0403582a8496e70a2e1a20f38385e74392aac96dc11c15711e7b2a5d9f",
+      "history": [
+        {
+          "anchor": "restaurant module switches and business type preset",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-309": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "c14daf42188fed37595a3058077a6f51b995175b660ae11ddcfb79efffc50bc4",
+      "history": [
+        {
+          "anchor": "bookable resources with a hierarchy and staff reservations",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-310": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "063ce24fb30cce43c2c93df6b33f33c05d9e4faf7bdd93e0a89e6d9146c5c8d2",
+      "history": [
+        {
+          "anchor": "walk in queue and queue display",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-311": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "3d7798e5624eee01e86762346d54589b65993292ebe8109f1b0db50f45b86ea0",
+      "history": [
+        {
+          "anchor": "floor plan and seating",
+          "since": "2026-12-26",
           "reason": "declared"
         }
       ]
