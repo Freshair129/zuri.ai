@@ -9,7 +9,8 @@ import { domainsForBusiness } from '@/modules/identity/viewer-domains'
 import { makeViewer } from '../factories/viewer'
 
 const ALL = DOMAINS.map((domain) => domain.key)
-const BUSINESS = { id: 'biz-1' }
+// tableService on, so the restaurant slot (FR-311) is among the listed domains.
+const BUSINESS = { id: 'biz-1', capabilitiesJson: '{"tableService":true}' }
 const bar = (granted, business = BUSINESS) => composeBottomBar(granted, business).map((item) => item.label)
 const menuKeys = (granted, business = BUSINESS) => composeMenu(granted, business).flatMap((s) => s.domains.map((d) => d.key))
 

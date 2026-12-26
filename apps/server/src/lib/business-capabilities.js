@@ -23,7 +23,8 @@ export const BUSINESS_CAPABILITIES = {
   // its own line. A module that is not built cannot be turned on.
   reservations: { default: false, built: false },
   walkInQueue: { default: false, built: false },
-  tableService: { default: false, built: false },
+  // @req FR-311 — the floor plan, seating and staff per zone ship this module.
+  tableService: { default: false, built: true },
 }
 
 /** @req FR-308 — a business-type preset is the set of modules it turns on. */

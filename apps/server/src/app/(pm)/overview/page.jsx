@@ -37,7 +37,7 @@ import { buildFirstRunChecklist, countBusinessMembers } from '@/modules/business
 import BusinessKpiScorecard from '@/modules/project-manager/components/BusinessKpiScorecard'
 import BusinessWigExecution from '@/modules/project-manager/components/BusinessWigExecution'
 import { RoadmapModal, GoalModal, LinkProjectModal, KeyResultModal, CheckInModal } from '@/modules/project-manager/components/StrategyEditModals'
-import { DOMAINS } from '@/config/domains'
+import { DOMAINS, isDomainAllowedForBusiness } from '@/config/domains'
 import { buildBusinessHomeReadModel, DOMAIN_STATE } from '@/modules/business/application/business-home-read-model'
 // @req FR-268 — the same pure status calculator the attention queue uses for
 // its Key-Result row (business-home-read-model.js), so a card's pill and an
@@ -591,7 +591,7 @@ function BusinessOverview({ scope }) {
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {/* Business Home is this page — linking to itself would be a
                   no-op tile, so the slot is excluded from its own shortcut list. */}
-              {DOMAINS.filter((domain) => !domain.soon && domain.key !== 'business-home').map((domain) => {
+              {DOMAINS.filter((domain) => !domain.soon && domain.key !== 'business-home' && isDomainAllowedForBusiness(domain, scope.shell.activeBusiness)).map((domain) => {
                 const Icon = domain.icon
                 return (
                   <Link key={domain.key} href={domain.sub[0].path} className="flex items-center gap-3 rounded-xl border border-[var(--border)] p-3 transition hover:bg-[var(--brand-surface)]">

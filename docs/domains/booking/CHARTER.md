@@ -12,7 +12,7 @@ owns_models:
   - QueueTicket
 technical_owner: TD-BOOKING
 status: declared
-version: "0.3.0"
+version: "0.4.0"
 created_at: "2026-12-26"
 updated_at: "2026-12-26"
 ---
@@ -111,6 +111,16 @@ Not idempotent yet: a double submit makes two reservations when both fit.
   clash; returns `affectedReservationIds` and flags them
 - `releaseHolder(tx, { scope, holderType, holderId })`
 
+**Floor plan and seating reads and writes** (`application/floor-contract.js`),
+for restaurant. No viewer check, same rule as holder moves; writers take `tx`.
+- `listBranchResources(db, scope)`, `listLiveClaims(db, scope, from)` →
+  current and future allocations and blocks (publish refuses to remove a
+  resource that has one), `listHolderAllocations(db, scope, holderType, ids)`,
+  `listSeatable(db, scope, { from, to, serviceDay })`
+- `writeResource(tx, { scope, id?, fields, actorId })` — publish registers the
+  table, room and zone resources; restaurant validates the tree shape
+- `markReservationSeated`, `completeSeatedReservation`, `markQueueTicketSeated`
+
 **API routes to come** (none exist; thin handlers over the functions above):
 `/api/booking/resources[/{id}]`, `/api/booking/resources/{id}/blocks`,
 `/api/booking/blocks/{id}/end`, `/api/booking/service-hours`,
@@ -140,3 +150,4 @@ Not idempotent yet: a double submit makes two reservations when both fit.
 |---|---|---|---|---|---|
 | 0.1.0 | 2026-12-26 | declared | Lane declared by ADR-130; nothing implemented | uncommitted | Claude Sonnet 5.6 |
 | 0.3.0 | 2026-12-26 | declared | Foundation: models, unapplied migration, FR-309 services and published contracts | uncommitted | Claude Sonnet 5.6 |
+| 0.4.0 | 2026-12-26 | declared | Floor contract for the restaurant floor plan and seating | uncommitted | Claude Sonnet 5.6 |

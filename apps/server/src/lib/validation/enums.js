@@ -845,7 +845,8 @@ export const RESERVATION_TRANSITIONS = {
 }
 export const RESERVATION_SOURCES = ['STAFF', 'PHONE', 'LINE', 'WEB']
 export const QUEUE_TICKET_STATUSES = ['WAITING', 'CALLED', 'SEATED', 'SKIPPED', 'CANCELLED']
-export const TABLE_SESSION_STATUSES = ['OPEN', 'CLOSED']
+// CLEARING: the party left and the tables wait to be cleared (FR-311).
+export const TABLE_SESSION_STATUSES = ['OPEN', 'CLEARING', 'CLOSED']
 export const FLOOR_PLAN_VERSION_STATUSES = ['DRAFT', 'PUBLISHED', 'ARCHIVED']
 export const FLOOR_LAYER_KINDS = ['SYSTEM', 'CUSTOM']
 export const FLOOR_ELEMENT_TYPES = [

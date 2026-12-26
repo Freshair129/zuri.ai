@@ -1,5 +1,6 @@
 'use client'
 
+import { businessHasCapability } from '@/lib/business-capabilities'
 import { useState } from 'react'
 import Link from 'next/link'
 import { PageHeader, Card, SectionTitle, Field } from '@/components/ui'
@@ -210,6 +211,47 @@ function PhysicalStockCard({ scope }) {
   )
 }
 
+// @req FR-308, FR-311 — the owner turns table service on for a restaurant. Off
+//   by default; off hides the floor plan menu and the API refuses it.
+// @tested tests/e2e/fr311-restaurant-floor.spec.js
+function TableServiceCard({ scope }) {
+  const business = scope.shell.activeBusiness
+  const viewer = useFetch('/api/viewer')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState(null)
+  if (!business) return null
+  const isOwner = viewer.data?.ownedBusinessIds?.includes(business.id) ?? false
+  const enabled = businessHasCapability(business, 'tableService')
+
+  const toggle = async () => {
+    setBusy(true)
+    setError(null)
+    try {
+      await api(`/api/businesses/${business.id}/capabilities`, {
+        method: 'PATCH',
+        body: { version: business.version, capability: 'tableService', enabled: !enabled },
+      })
+      await scope.refresh()
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <Card>
+      <SectionTitle caption="สำหรับร้านที่มีโต๊ะ: ผังร้าน เปิดโต๊ะ และจัดพนักงานตามโซน">โต๊ะและผังร้าน</SectionTitle>
+      <label className="flex items-center gap-2 text-xs">
+        <input type="checkbox" checked={enabled} disabled={busy || !isOwner} onChange={toggle} aria-label="โต๊ะและผังร้าน" />
+        {enabled ? 'เปิดใช้ — มีเมนูร้านอาหาร' : 'ปิดอยู่'}
+      </label>
+      {!isOwner && <p className="mt-2 text-[10px] text-muted">เฉพาะ OWNER ของ Business นี้ที่ปรับได้</p>}
+      {error && <p role="alert" className="mt-2 text-[11px] text-red-700">{error}</p>}
+    </Card>
+  )
+}
+
 export default function SettingsPage() {
   const scope = useScope()
   return (
@@ -218,6 +260,7 @@ export default function SettingsPage() {
       <div className="grid grid-cols-2 gap-4 max-md:grid-cols-1">
         <AddBusinessCard scope={scope} />
         <PhysicalStockCard scope={scope} />
+        <TableServiceCard scope={scope} />
         <PlatformControlCard />
         <Card>
           <SectionTitle caption="Your account and current Business memberships">Identity</SectionTitle>

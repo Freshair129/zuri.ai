@@ -34,7 +34,9 @@ describe('FR-308 modules that are not built', () => {
 
   it('are off by default, and neither the switch nor the preset can turn them on', async () => {
     expect(await enabled()).toEqual([])
-    for (const capability of MODULES) {
+    // tableService ships with the floor plan (FR-311); the other two are not built yet.
+    expect(BUSINESS_CAPABILITIES.tableService).toMatchObject({ default: false, built: true })
+    for (const capability of MODULES.filter((key) => key !== 'tableService')) {
       expect(BUSINESS_CAPABILITIES[capability]).toMatchObject({ default: false, built: false })
       await expect(updateBusinessCapability(business.id, { version: business.version, capability, enabled: true }, { viewer: owner() }))
         .rejects.toMatchObject({ status: 409, message: 'MODULE_NOT_BUILT' })
@@ -50,7 +52,9 @@ describe('FR-308 built modules', () => {
     for (const key of MODULES) BUSINESS_CAPABILITIES[key].built = true
     await seedBusiness()
   })
-  afterAll(() => { for (const key of MODULES) BUSINESS_CAPABILITIES[key].built = false })
+  afterAll(() => {
+    for (const key of MODULES) BUSINESS_CAPABILITIES[key].built = key === 'tableService'
+  })
 
   it('the restaurant preset turns the three modules on in one version bump with one audit event', async () => {
     const result = await applyBusinessPreset(business.id, { version: business.version, preset: 'restaurant' }, { viewer: owner() })

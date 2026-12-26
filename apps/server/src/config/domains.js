@@ -106,6 +106,16 @@ export const DOMAINS = [
     sub: [{ label: 'ภาพรวม', path: '/operations', icon: LayoutDashboard }],
   },
   {
+    // @req FR-311, FR-313 — the restaurant lane's own slot: the floor plan staff
+    // seat parties on. Shown only when the Business turned `tableService` on
+    // (FR-308), so no other kind of Business sees it. `restaurant` is the
+    // Membership/RBAC route key; it is not the reserved `operations` slot.
+    // @spec ADR-130, ADR-131
+    // @tested tests/unit/restaurant-navigation.test.js
+    key: 'restaurant', label: 'ร้านอาหาร', icon: UtensilsCrossed, capability: 'tableService', basePath: '/restaurant/floor',
+    sub: [{ label: 'ภาพรวม', path: '/restaurant/floor', icon: LayoutDashboard }],
+  },
+  {
     // HR / People is a Business domain peer of Development. The internal key is
     // deliberately `people` so it does not collide with a future `/hr` module.
     key: 'people', label: 'ทีมงานและบุคลากร', icon: Users, soon: false,
@@ -396,6 +406,8 @@ export function domainBarSlots(business) {
     if (domain.hiddenFromDomainBar) continue
     const group = groupForDomainKey(domain.key)
     if (!group) {
+      // A standalone domain can also belong to one Business capability (FR-311).
+      if (!isDomainAllowedForBusiness(domain, business)) continue
       slots.push({ kind: 'domain', domain })
       continue
     }

@@ -13,9 +13,10 @@ const unset = { capabilitiesJson: '{}' }
 const warehouse = () => DOMAINS.find((d) => d.key === 'warehouse')
 
 describe('the Warehouse slot is capability-gated on top of being a domain', () => {
-  it('is declared with the physicalStock capability, and nothing else in the registry is', () => {
+  it('is declared with the physicalStock capability; only the restaurant floor adds another gate', () => {
     expect(warehouse().capability).toBe('physicalStock')
-    expect(DOMAINS.filter((d) => d.capability)).toEqual([warehouse()])
+    expect(DOMAINS.filter((d) => d.capability).map((d) => [d.key, d.capability]))
+      .toEqual([['restaurant', 'tableService'], ['warehouse', 'physicalStock']])
   })
 
   it('isDomainAllowedForBusiness reads the capability directly', () => {

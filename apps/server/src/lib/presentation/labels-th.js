@@ -119,6 +119,7 @@ export const DOMAIN_LABELS_TH = Object.freeze({
   market: 'ข้อมูลตลาด',
   growth: 'การตลาด',
   operations: 'งานปฏิบัติการ',
+  restaurant: 'ร้านอาหาร',
   people: 'ทีมงาน',
   projects: 'โปรเจกต์และงาน',
   assets: 'ทรัพย์สิน',
