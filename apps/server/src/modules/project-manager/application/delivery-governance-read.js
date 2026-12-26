@@ -16,6 +16,36 @@ import { loadAuthorizedProject } from './project-execution-trace-service'
 export const APPROVAL_LIST_LIMIT = 200
 export const ACTIVITY_DEFAULT_LIMIT = 50
 export const ACTIVITY_MAX_LIMIT = 100
+export const ACTIVITY_ENTITY_ID_CHUNK_SIZE = 5000
+
+function chunks(ids, size) {
+  const unique = [...new Set(ids.filter(Boolean))]
+  const result = []
+  for (let index = 0; index < unique.length; index += size) result.push(unique.slice(index, index + size))
+  return result
+}
+
+function approvalScope(project, viewer) {
+  if (project.businessId) return { businessId: project.businessId }
+  if (viewer?.isPlatform) return {}
+  return { businessId: { in: [...new Set(viewer?.visibleBusinessIds || [])] } }
+}
+
+function approvalWhereClauses(projectId, scope) {
+  const businessIds = scope.businessId?.in
+  if (Array.isArray(businessIds)) {
+    return chunks(businessIds, ACTIVITY_ENTITY_ID_CHUNK_SIZE)
+      .map((ids) => ({ projectId, businessId: { in: ids } }))
+  }
+  return [{ projectId, ...scope }]
+}
+
+function newestFirst(left, right) {
+  const byDate = new Date(right.createdAt || right.occurredAt).getTime()
+    - new Date(left.createdAt || left.occurredAt).getTime()
+  if (byDate) return byDate
+  return left.id === right.id ? 0 : left.id < right.id ? 1 : -1
+}
 
 async function personNames(db, ids) {
   const wanted = [...new Set(ids.filter(Boolean))]
@@ -26,16 +56,18 @@ async function personNames(db, ids) {
 
 export async function listProjectApprovals(projectId, { viewer, db = prisma, now = new Date() } = {}) {
   const project = await loadAuthorizedProject(projectId, { viewer, db })
-  // A shared Project has no Business of its own; each request names one, and
-  // only the ones this viewer sees are listed.
-  const scope = project.businessId
-    ? { businessId: project.businessId }
-    : viewer?.isPlatform ? {} : { businessId: { in: viewer?.visibleBusinessIds || [] } }
-  const rows = await db.projectApprovalRequest.findMany({
-    where: { projectId, ...scope },
-    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-    take: APPROVAL_LIST_LIMIT + 1,
-  })
+  const clauses = approvalWhereClauses(projectId, approvalScope(project, viewer))
+  const [rowGroups, pendingCounts] = await Promise.all([
+    Promise.all(clauses.map((where) => db.projectApprovalRequest.findMany({
+      where,
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      take: APPROVAL_LIST_LIMIT + 1,
+    }))),
+    Promise.all(clauses.map((where) => db.projectApprovalRequest.count({
+      where: { ...where, state: 'PENDING', expiresAt: { gt: now } },
+    }))),
+  ])
+  const rows = rowGroups.flat().sort(newestFirst)
   const approvals = rows.slice(0, APPROVAL_LIST_LIMIT).map(approvalDto)
   const names = await personNames(db, approvals.flatMap((row) => [row.requestedByPersonId, row.decidedByPersonId]))
   const viewerId = viewer?.principal?.id || viewer?.personId || null
@@ -65,22 +97,22 @@ export async function listProjectApprovals(projectId, { viewer, db = prisma, now
   })
   return {
     approvals: items,
-    pendingCount: items.filter((row) => row.state === 'PENDING').length,
+    pendingCount: pendingCounts.reduce((total, count) => total + count, 0),
     truncated: rows.length > APPROVAL_LIST_LIMIT,
     limit: APPROVAL_LIST_LIMIT,
   }
 }
 
 // Every record of the Project, deleted ones included: their removal is history.
-async function projectRecords(db, projectId) {
+async function projectRecords(db, project, viewer) {
+  const projectId = project.id
   // Project files are the one record here that is deleted outright, so their
   // history is found again through the Project id their audit event recorded.
   const removedFiles = await db.auditEvent.findMany({
     where: { entityType: 'PROJECT_FILE', payloadJson: { contains: `"projectId":"${projectId}"` } },
     select: { entityId: true },
   })
-  const [project, workstreams, containers, items, milestones, gates, legacyFiles, files, runs, approvals] = await Promise.all([
-    db.project.findUnique({ where: { id: projectId }, select: { id: true, name: true } }),
+  const [workstreams, containers, items, milestones, gates, legacyFiles, files, runs] = await Promise.all([
     db.workstream.findMany({ where: { projectId }, select: { id: true, name: true } }),
     db.workContainer.findMany({ where: { workstream: { projectId } }, select: { id: true, title: true } }),
     db.workItem.findMany({ where: { workstream: { projectId } }, select: { id: true, title: true } }),
@@ -89,8 +121,12 @@ async function projectRecords(db, projectId) {
     db.projectFile.findMany({ where: { projectId }, select: { id: true, name: true } }),
     db.fileAsset.findMany({ where: { projectId }, select: { id: true, name: true } }),
     db.projectExecutionRun.findMany({ where: { projectId }, select: { executionRunId: true } }),
-    db.projectApprovalRequest.findMany({ where: { projectId }, select: { id: true, actionClass: true } }),
   ])
+  const approvalClauses = approvalWhereClauses(projectId, approvalScope(project, viewer))
+  const approvals = (await Promise.all(approvalClauses.map((where) => db.projectApprovalRequest.findMany({
+    where,
+    select: { id: true, actionClass: true },
+  })))).flat()
   const byType = new Map()
   const add = (type, rows, title = () => null, key = (row) => row.id) => {
     if (rows.length) byType.set(type, new Map(rows.map((row) => [key(row), title(row)])))
@@ -106,37 +142,38 @@ async function projectRecords(db, projectId) {
   add('FILE_ASSET', files, (row) => row.name)
   add('EXECUTION_RUN', runs, () => null, (row) => row.executionRunId)
   add('PROJECT_APPROVAL_REQUEST', approvals, (row) => row.actionClass)
-  const endpointIds = [...byType.values()].flatMap((records) => [...records.keys()])
-  const dependencies = await db.dependency.findMany({
-    where: { OR: [{ sourceId: { in: endpointIds } }, { targetId: { in: endpointIds } }] },
-    select: { id: true },
-  })
-  add('DEPENDENCY', dependencies)
   return byType
 }
 
 export async function listProjectActivity(projectId, {
   viewer, db = prisma, page = 1, limit = ACTIVITY_DEFAULT_LIMIT, entityType = null,
+  activityChunkSize = ACTIVITY_ENTITY_ID_CHUNK_SIZE,
 } = {}) {
-  await loadAuthorizedProject(projectId, { viewer, db })
-  const byType = await projectRecords(db, projectId)
-  const scoped = [...byType].map(([type, records]) => ({ entityType: type, entityId: { in: [...records.keys()] } }))
-  const present = await db.auditEvent.groupBy({ by: ['entityType'], where: { OR: scoped } })
-  const where = { OR: entityType ? scoped.filter((clause) => clause.entityType === entityType) : scoped }
+  const project = await loadAuthorizedProject(projectId, { viewer, db })
+  const byType = await projectRecords(db, project, viewer)
+  const requestedChunkSize = Math.trunc(Number(activityChunkSize)) || ACTIVITY_ENTITY_ID_CHUNK_SIZE
+  const chunkSize = Math.min(Math.max(requestedChunkSize, 1), ACTIVITY_ENTITY_ID_CHUNK_SIZE)
+  const scoped = [...byType].flatMap(([type, records]) => chunks([...records.keys()], chunkSize)
+    .map((ids) => ({ entityType: type, entityId: { in: ids } })))
+  const matching = entityType ? scoped.filter((clause) => clause.entityType === entityType) : scoped
   const size = Math.min(Math.max(Number(limit) || ACTIVITY_DEFAULT_LIMIT, 1), ACTIVITY_MAX_LIMIT)
-  const current = Math.max(Number(page) || 1, 1)
-  const [rows, total] = where.OR.length
-    ? await Promise.all([
-      db.auditEvent.findMany({
-        where,
-        orderBy: [{ occurredAt: 'desc' }, { id: 'desc' }],
-        skip: (current - 1) * size,
-        take: size,
-        select: { id: true, occurredAt: true, action: true, entityType: true, entityId: true, actorType: true, actorId: true },
-      }),
-      db.auditEvent.count({ where }),
-    ])
-    : [[], 0]
+  const current = Math.max(Math.trunc(Number(page) || 1), 1)
+  const counts = await Promise.all(scoped.map((where) => db.auditEvent.count({ where })))
+  const total = counts.reduce((sum, count, index) => {
+    return !entityType || scoped[index].entityType === entityType ? sum + count : sum
+  }, 0)
+  const start = (current - 1) * size
+  const end = Math.min(current * size, total)
+  const rowGroups = start < total
+    ? await Promise.all(matching.map((where) => db.auditEvent.findMany({
+      where,
+      orderBy: [{ occurredAt: 'desc' }, { id: 'desc' }],
+      take: end,
+      select: { id: true, occurredAt: true, action: true, entityType: true, entityId: true, actorType: true, actorId: true },
+    })))
+    : []
+  const rows = rowGroups.flat().sort(newestFirst).slice(start, end)
+  const entityTypes = [...new Set(scoped.filter((_, index) => counts[index] > 0).map((clause) => clause.entityType))].sort()
   const names = await personNames(db, rows.map((row) => row.actorId))
   return {
     events: rows.map((row) => ({
@@ -149,7 +186,7 @@ export async function listProjectActivity(projectId, {
       actorType: row.actorType,
       actorName: names.get(row.actorId) || null,
     })),
-    entityTypes: present.map((group) => group.entityType).sort(),
+    entityTypes,
     page: current,
     limit: size,
     total,
