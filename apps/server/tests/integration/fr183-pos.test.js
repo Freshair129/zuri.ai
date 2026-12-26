@@ -186,6 +186,52 @@ describe('FR-183 POS takes from the sales location, then from unlocated stock', 
     expect(await issued(result.orderId)).toEqual([[null, -6]])
   })
 
+  // A negative unlocated balance does not reduce what the location holds (owner, 2026-12-26).
+  const issueUnlocated = (p, quantity) => prisma.$transaction((tx) => appendMovement(tx, { businessId: business.id, productId: p.id, kind: 'ISSUE', quantity }, { viewer: owner }))
+
+  it('sells what the location holds while the unlocated balance is negative', async () => {
+    const p = await newProduct()
+    await receive(p, 5, shop.id)
+    await receive(p, 10, store.id)
+    await issueUnlocated(p, 5) // a sales order fulfilled with no location
+    const result = await sell(p, 3)
+    expect(await issued(result.orderId)).toEqual([[shop.id, -3]])
+  })
+
+  it('refuses more than the location holds while the unlocated balance is negative', async () => {
+    const p = await newProduct()
+    await receive(p, 5, shop.id)
+    await receive(p, 10, store.id)
+    await issueUnlocated(p, 5)
+    const before = await prisma.stockMovement.count({ where: { productId: p.id } })
+    await expect(sell(p, 6)).rejects.toMatchObject({ status: 409, message: 'INVENTORY_LOCATION_INSUFFICIENT_STOCK', details: { locationId: shop.id, onHand: 5, unlocated: -5, requested: 6 } })
+    expect(await prisma.stockMovement.count({ where: { productId: p.id } })).toBe(before)
+  })
+
+  it('still refuses a sale that would take the Business-wide on-hand below zero (FR-155)', async () => {
+    const p = await newProduct()
+    await receive(p, 5, shop.id)
+    await issueUnlocated(p, 5)
+    await expect(sell(p, 1)).rejects.toMatchObject({ status: 409, message: 'INVENTORY_INSUFFICIENT_STOCK' })
+  })
+
+  it('sells the location lot while the same lot is negative in the unlocated stock', async () => {
+    const p = await newProduct('LOT')
+    await receive(p, 5, shop.id, { lotCode: 'NEG-A', expiresAt: '2027-06-01' })
+    await receive(p, 10, store.id, { lotCode: 'NEG-A' })
+    await issueUnlocated(p, 5)
+    const result = await sell(p, 3)
+    expect((await issues(result.orderId)).map((r) => [r.lot.code, r.sourceLocationId, r.quantity])).toEqual([['NEG-A', shop.id, -3]])
+  })
+
+  it('keeps a lot bounded by its Business-wide on-hand', async () => {
+    const p = await newProduct('LOT')
+    await receive(p, 5, shop.id, { lotCode: 'DRAWN-A', expiresAt: '2027-06-01' })
+    await receive(p, 10, store.id, { lotCode: 'DRAWN-B', expiresAt: '2028-06-01' })
+    await issueUnlocated(p, 5) // FEFO draws DRAWN-A to zero Business-wide
+    await expect(sell(p, 1)).rejects.toMatchObject({ status: 409, message: 'INVENTORY_LOCATION_INSUFFICIENT_STOCK' })
+  })
+
   it('takes the location lot before an earlier-expiring unlocated lot', async () => {
     const p = await newProduct('LOT')
     await receive(p, 2, shop.id, { lotCode: 'FB-LATE', expiresAt: '2028-06-01' })

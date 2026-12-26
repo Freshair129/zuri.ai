@@ -25,7 +25,8 @@ import { ORDER_SELECT, orderDto } from './sales-order-service'
 // at checkout by the cashier who took it (ADR-126, the one POS exemption from
 // FR-196, audited as selfVerified); every other method stays PENDING for the
 // existing FR-163 verifier. A counted line takes from the chosen location
-// first, then from unlocated stock, and is refused when both together are short.
+// first, then from unlocated stock, and is refused when the location plus any
+// positive unlocated stock is short; a negative unlocated balance is ignored.
 // @spec ADR-065; ADR-126; BR-001; BR-002; BR-026; SEC-001
 // @tested tests/integration/fr183-pos.test.js
 

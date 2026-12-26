@@ -67,7 +67,9 @@ import { INT32_MAX } from '../domain/inventory-stocktake'
 //   internal callers do not ask for it yet.
 // @req FR-183 — `unlocatedFallback` (a POS sale) takes from the named location
 //   first and the rest from unlocated stock, one row for each, and is refused
-//   only when the two signed sums together are short. A lot is taken from the
+//   only when the location's signed sum plus any positive unlocated stock is
+//   short (a negative unlocated balance does not count against the location),
+//   or the Business-wide on-hand (of the SKU, or of the lot) is. A lot is taken from the
 //   location's lots (FEFO) before the unlocated ones, a serial from whichever of
 //   the two holds it. Stock held at another location does not count.
 // @spec BR-002 (lot numbers and serials are attributes, never keys); SEC-001; FR-072;
@@ -147,7 +149,12 @@ async function movementsIn(tx, productId, locationIds) {
 const locationShortage = (locationId, details) =>
   Object.assign(failure(409, 'INVENTORY_LOCATION_INSUFFICIENT_STOCK'), { details: { locationId, ...details } })
 
-const heldIn = (rows, locationIds) => locationIds.reduce((sum, id) => sum + onHandAtLocation(rows, id), 0)
+// What these buckets hold between them. Unlocated stock (`null`) only adds: a
+// negative unlocated balance never reduces what a location holds.
+const heldIn = (rows, locationIds) => locationIds.reduce((sum, id) => {
+  const held = onHandAtLocation(rows, id)
+  return sum + (id === null ? Math.max(0, held) : held)
+}, 0)
 
 // ── Lot ─────────────────────────────────────────────────────────────────────
 
