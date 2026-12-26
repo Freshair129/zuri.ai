@@ -37,3 +37,20 @@ test('smoke Core answers the production v2 handshake and keeps v1 available', as
   const prepared = await pendingPrepare
   assert.equal(prepared.question, 'smoke drain')
 })
+
+// The image smoke depends on no job being handed out, or counted, before arming.
+test('a disarmed smoke Core hands out its one job only after /test/arm', async t => {
+  const stub = createSmokeCoreServer({ token: TOKEN, armed: false })
+  stub.server.listen(0, '127.0.0.1')
+  await once(stub.server, 'listening')
+  t.after(() => new Promise((resolve, reject) => stub.server.close(error => error ? reject(error) : resolve())))
+
+  const baseUrl = `http://127.0.0.1:${stub.server.address().port}`
+  const client = createProductionCoreClient({ baseUrl, token: TOKEN, timeoutMs: 1000 })
+
+  assert.equal(await client.call('claim', { claimantId: 'smoke-runtime' }), null)
+  assert.equal(stub.state.claimCalls, 0)
+  assert.equal((await fetch(`${baseUrl}/test/arm`, { method: 'POST' })).status, 200)
+  assert.equal((await client.call('claim', { claimantId: 'smoke-runtime' })).jobId, '2e41e30e-6a42-4da0-845e-90d6cdfa5ab7')
+  assert.equal(await client.call('claim', { claimantId: 'smoke-runtime' }), null)
+})

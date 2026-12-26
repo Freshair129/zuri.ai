@@ -677,28 +677,6 @@ jobs:
       - name: Record hosted image build
         run: echo "HOSTED_IMAGE_BUILD=PASS image=zuri-conversation-runtime:ci"
 
-      - name: TEMPORARY reproduce the smoke flake
-        shell: bash
-        run: |
-          awk '/name: Drain and stop the image in a disposable project$/{f=1;next} f&&/^        run: \|/{r=1;next} r&&/^        env:/{exit} r{print substr($0,11)}' .github/workflows/governance.yml > "$RUNNER_TEMP/smoke.sh"
-          failed=0
-          for i in $(seq 1 25); do
-            if ! GITHUB_RUN_ATTEMPT="$i" bash "$RUNNER_TEMP/smoke.sh" > "$RUNNER_TEMP/smoke-$i.log" 2>&1; then
-              failed=$((failed+1))
-              if [ "$failed" -le 2 ]; then cat "$RUNNER_TEMP/smoke-$i.log"; fi
-              grep '::error::' "$RUNNER_TEMP/smoke-$i.log" || true
-            else
-              grep 'IMAGE_START_SMOKE=PASS ' "$RUNNER_TEMP/smoke-$i.log"
-            fi
-          done
-          echo "REPRO failed=$failed of 25"
-        env:
-          CR_SMOKE_IMAGE: zuri-conversation-runtime:ci
-          CR_SMOKE_CORE_IMAGE: zuri-conversation-runtime-core:ci
-          CR_SMOKE_PORT: '0'
-          CR_SMOKE_BIND: 127.0.0.1
-          CR_SMOKE_TOKEN: ci-only-conversation-runtime-token-not-a-secret-000000
-
       - name: Drain and stop the image in a disposable project
         shell: bash
         run: |
@@ -746,6 +724,10 @@ jobs:
           done
           test "$health" = "healthy"
           echo "smoke phase=healthy"
+          # `prepare` is held until the release below, and the Runtime gives up on it
+          # after its 10 s Core timeout. Offer the job only now, so image start and
+          # health probe time cannot eat into that window.
+          "${compose[@]}" exec -T smoke-core node -e "fetch('http://127.0.0.1:4010/test/arm',{method:'POST'}).then(r=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))"
           smoke_core_state() {
             "${compose[@]}" exec -T smoke-core node -e "fetch('http://127.0.0.1:4010/test/state').then(r=>r.json()).then(v=>process.stdout.write(JSON.stringify(v))).catch(()=>process.exit(1))"
           }

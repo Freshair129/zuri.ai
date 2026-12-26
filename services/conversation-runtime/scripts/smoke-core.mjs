@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 // @tested services/conversation-runtime/test/smoke-core.test.js
 // Disposable Core/provider stub used only by the CI image drain smoke.
 export function createSmokeCoreServer({ token = process.env.CONVERSATION_RUNTIME_TOKEN,
-  providerBaseUrl = process.env.SMOKE_PROVIDER_BASE_URL ?? 'http://127.0.0.1:4010' } = {}) {
+  providerBaseUrl = process.env.SMOKE_PROVIDER_BASE_URL ?? 'http://127.0.0.1:4010', armed = true } = {}) {
   if (typeof token !== 'string' || token.length < 32) throw new Error('SMOKE_CORE_TOKEN_REQUIRED')
 
   const jobId = '2e41e30e-6a42-4da0-845e-90d6cdfa5ab7'
@@ -19,6 +19,9 @@ export function createSmokeCoreServer({ token = process.env.CONVERSATION_RUNTIME
   const accountId = 'fb3e6b5f-5440-4cee-9c4d-02214243df47'
   const state = { claimCalls: 0, prepareCalls: 0, prepareEntered: false, providerCalls: 0,
     completeCalls: 0, sendCalls: 0, traceKinds: [] }
+  // The held `prepare` call is bounded by the Runtime's Core timeout (10 s), so
+  // the CI smoke starts disarmed and arms only when it is ready to drain.
+  let claimArmed = armed
   let releasePrepareGate
   let markPrepareEntered
   const prepareGate = new Promise(resolve => { releasePrepareGate = resolve })
@@ -39,6 +42,10 @@ export function createSmokeCoreServer({ token = process.env.CONVERSATION_RUNTIME
     const url = new URL(request.url ?? '/', 'http://127.0.0.1')
     if (request.method === 'GET' && url.pathname === '/test/health') return send(response, 200, { status: 'UP' })
     if (request.method === 'GET' && url.pathname === '/test/state') return send(response, 200, state)
+    if (request.method === 'POST' && url.pathname === '/test/arm') {
+      claimArmed = true
+      return send(response, 200, { armed: true })
+    }
     if (request.method === 'POST' && url.pathname === '/test/release') {
       releasePrepareGate()
       return send(response, 200, { released: true })
@@ -71,8 +78,8 @@ export function createSmokeCoreServer({ token = process.env.CONVERSATION_RUNTIME
     let data
     switch (operation) {
       case 'claim':
-        state.claimCalls += 1
-        data = state.claimCalls === 1 ? claim : null
+        if (claimArmed) state.claimCalls += 1
+        data = claimArmed && state.claimCalls === 1 ? claim : null
         break
       case 'resolve':
         data = { authorized: true, version: 1, scope: { tenantId, businessId, accountId,
@@ -116,7 +123,7 @@ export function createSmokeCoreServer({ token = process.env.CONVERSATION_RUNTIME
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { server } = createSmokeCoreServer()
+  const { server } = createSmokeCoreServer({ armed: false })
   server.listen(4010, '0.0.0.0')
   // The disposable provider uses real TLS so the image smoke exercises the same
   // URL policy as production; the private Core fixture retains its HTTP port.
