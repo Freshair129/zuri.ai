@@ -217,9 +217,12 @@ export function moduleForProjectPath(pathname, projectId) {
     return PM_MODULES[0]
   }
   if (PM_WORK_VIEWS.some((view) => relative === view.suffix)) return PM_MODULES[1]
-  if (PM_MODULES[2].projectTabs.some((tab) => relative === tab.suffix)) return PM_MODULES[2]
-  if (PM_MODULES[3].projectTabs.some((tab) => relative === tab.suffix)) return PM_MODULES[3]
-  if (PM_MODULES[4].projectTabs.some((tab) => relative === tab.suffix)) return PM_MODULES[4]
+  const deliveryDesign = PM_MODULES.find((module) => module.id === 'module.delivery-design')
+  if (deliveryDesign?.projectTabs.some((tab) => relative === tab.suffix)) return deliveryDesign
+  const resources = PM_MODULES.find((module) => module.id === 'module.resource-coordination')
+  if (resources?.projectTabs.some((tab) => relative === tab.suffix)) return resources
+  const governance = PM_MODULES.find((module) => module.id === 'module.delivery-governance')
+  if (governance?.projectTabs.some((tab) => relative === tab.suffix)) return governance
   return null
 }
 
