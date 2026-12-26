@@ -878,7 +878,9 @@
     "ZV2-CR-007",
     "ZV2-CR-008",
     "ZV2-CR-009",
-    "ZV2-CR-010"
+    "ZV2-CR-010",
+    "FR-307",
+    "ADR-129"
   ],
   "ids": {
     "BR-001": {
@@ -5605,6 +5607,19 @@
       "history": [
         {
           "anchor": "delivery governance navigation",
+          "since": "2026-12-25",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-307": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "4b3c8a2219d2725357cb289b8eea5f9968d313a3ea570c98605fc86edfc0a9b7",
+      "history": [
+        {
+          "anchor": "warehouse console at warehouse",
           "since": "2026-12-25",
           "reason": "declared"
         }
@@ -11556,6 +11571,19 @@
         {
           "anchor": "asset evidence intake execution",
           "since": "2026-09-02",
+          "reason": "declared"
+        }
+      ]
+    },
+    "ADR-129": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md",
+      "status": "current",
+      "statement_digest": "8309c34d7dfa8d60b70884dbf1aeb6ec2023b713dabc0e92c155987e8b30019d",
+      "history": [
+        {
+          "anchor": "the warehouse slot opens as a place first view",
+          "since": "2026-12-25",
           "reason": "declared"
         }
       ]

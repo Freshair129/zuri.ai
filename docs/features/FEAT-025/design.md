@@ -28,6 +28,8 @@ Feature record: [ZAI:FEAT-025 canonical record](feature.md).
 
 > 🟠 implemented locally 2026-09-10 (ADR-074 D1, D2) — `WarehouseLocation` + two columns + migration `20260910120000_smartgift_scm_wip`, `inventory/domain/warehouse-location.js`, `application/location-transfer-service.js`; `tests/integration/fr174-warehouse-locations.test.js`
 **Existing source/design/context links** (graph navigation; the relation is not new evidence):
+- [Warehouse console, a place-first view of stock](../../change-requests/inventory/warehouse-console-20261225.md) — `references` · `metadata` · `current`
+- [ADR-129 — The Warehouse slot opens as a place-first view](../../decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md) — `relates` · `metadata` · `current`
 - [Zuri V2 — Project Manager Module: PRD & SDD](../../PRD-SDD-v1.0.md) — `specifies` · `compatibility-export` · `current`
 
 ### [ZAI:FR-175 canonical record](requirements/FR-175.md)
@@ -120,6 +122,8 @@ Feature record: [ZAI:FEAT-025 canonical record](feature.md).
 
 > 🔵 owner-approved 2026-09-11 — contract `.brain/rca/2026-09-11-warehouse-p4-console-contract.md` revision 0.8 and feature note `docs/domains/inventory/features/FR-184-inventory-stocktake.md`; implementation and local verification in progress, production migration excluded
 **Existing source/design/context links** (graph navigation; the relation is not new evidence):
+- [Warehouse console, a place-first view of stock](../../change-requests/inventory/warehouse-console-20261225.md) — `references` · `metadata` · `current`
+- [ADR-129 — The Warehouse slot opens as a place-first view](../../decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md) — `relates` · `metadata` · `current`
 - [Zuri V2 — Project Manager Module: PRD & SDD](../../PRD-SDD-v1.0.md) — `specifies` · `compatibility-export` · `current`
 
 ## Limits

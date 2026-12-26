@@ -101,14 +101,11 @@ describe('SCM groups the supply-chain domains without becoming one', () => {
     }
   })
 
-  it('marks the reserved sibling so the sidebar disables it instead of linking', () => {
-    // `/warehouse` has no page. A link there is a 404; the item says so instead.
+  it('links Warehouse to its console now that the page exists', () => {
+    // @req FR-307
     const warehouse = sidebarDomainForPath('/inventory').sub.find((item) => item.path === '/warehouse')
-    expect(warehouse.soon).toBe(true)
-    expect(DOMAINS.find((domain) => domain.key === 'warehouse').soon).toBe(true)
-    for (const key of ['inventory', 'procurement', 'commerce']) {
-      expect(DOMAINS.find((domain) => domain.key === key).soon).not.toBe(true)
-    }
+    expect(warehouse.soon).toBeFalsy()
+    expect(warehouse.label).toBe('คลังสินค้า')
   })
 
   it('leaves every ungrouped domain alone', () => {

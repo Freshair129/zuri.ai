@@ -110,6 +110,7 @@ Generated navigation for current source documents in the product grouping. A pat
 - [FR-202 — Variant identity: one physical variant is one SKU](../domains/inventory/features/FR-202-variant-identity.md)
 - [FR-205 — The SKU lifecycle, and the merge that never deletes](../domains/inventory/features/FR-205-sku-lifecycle-and-merge.md)
 - [FR-210 — The LINE `#sku` command](../domains/inventory/features/FR-210-line-sku-command.md)
+- [FR-307 — Warehouse console](../domains/inventory/features/FR-307-warehouse-console.md)
 - [Inventory ontology (reference)](../domains/inventory/ONTOLOGY.md)
 - [LINE business-knowledge pilot](../domains/knowledge/features/FR-047-line-business-knowledge-pilot.md)
 - [FR-071 — Supabase data pipeline monitor and replay](../domains/knowledge/features/FR-071-supabase-data-pipeline-monitor-and-replay.md)
