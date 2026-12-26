@@ -1,0 +1,52 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>POS screen lock mockup (proposal)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Thai','Leelawadee UI',system-ui,sans-serif;background:#cfd4dc;color:#1F2937;padding:20px}
+.dev{width:1024px;height:768px;position:relative;overflow:hidden;display:flex;flex-direction:column;margin-bottom:24px}
+.lock{background:#222B3A;color:#fff;align-items:center;justify-content:center;gap:18px}
+h1{font-size:26px}.sub{color:#9CA6B8;font-size:14px}
+.people{display:grid;grid-template-columns:repeat(3,200px);gap:14px}
+.person{height:132px;border-radius:18px;background:#2E3A4E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:800}
+.av{width:52px;height:52px;border-radius:50%;background:#E8820C;display:grid;place-items:center;font-size:22px}
+.note{background:#FFF3E2;color:#7A4400;border-radius:12px;padding:10px 16px;font-weight:700;font-size:14px}
+.dots{display:flex;gap:16px}.dots i{width:18px;height:18px;border-radius:50%;border:2px solid #fff}.dots i.f{background:#fff}
+.pad{display:grid;grid-template-columns:repeat(3,92px);gap:12px}.pad span{height:68px;border-radius:14px;background:#2E3A4E;display:grid;place-items:center;font-size:26px;font-weight:800}
+.err{color:#FFB4AE;font-weight:800}
+.link{color:#9CA6B8;font-size:13px;text-decoration:underline}
+.pos{background:#F7F8FA}
+.top{height:56px;background:#222B3A;color:#fff;display:flex;align-items:center;padding:0 14px;gap:12px;font-weight:800}
+.sp{flex:1}
+.pill{height:44px;border:1px solid #ffffff44;border-radius:22px;display:flex;align-items:center;padding:0 14px;gap:8px;font-size:14px}
+.btnl{height:44px;border-radius:22px;background:#E8820C;display:flex;align-items:center;padding:0 16px;font-size:14px}
+.ghost{flex:1;display:grid;grid-template-columns:1fr 380px;opacity:.45}
+.ghost .g{padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-content:start}
+.ghost .g div{height:116px;background:#fff;border:1px solid #E5E7EB;border-radius:16px}
+.ghost .c{background:#fff;border-left:1px solid #E5E7EB}
+.toast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);background:#1F2937;color:#fff;border-radius:16px;padding:14px 18px;display:flex;gap:16px;align-items:center;font-weight:700;white-space:nowrap}
+.toast b{background:#E8820C;border-radius:12px;padding:10px 16px}
+.page{background:#F7F8FA;padding:32px;gap:16px}
+.card{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:18px;width:640px}
+.row{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-top:1px solid #F0F1F4;font-size:15px}
+.row:first-of-type{border:0}
+.sel{border:1px solid #E5E7EB;border-radius:10px;padding:10px 14px;font-weight:800}
+.tag{font-size:12px;font-weight:800;border-radius:6px;padding:3px 9px;background:#E7F6EC;color:#1B7F46}
+.tag.no{background:#F0F1F4;color:#6B7280}
+h2{font-size:17px;margin:6px 0}
+</style></head><body>
+<h2>L1 · จอล็อก — เลือกชื่อตัวเอง</h2>
+<div class="dev lock" id="l1"><div style="font-size:34px">🔒</div><h1>จอล็อกอยู่</h1><div class="sub">ร้านตัวอย่าง · สาขาหลัก — แตะชื่อของคุณเพื่อใช้งาน</div>
+<div class="note">มีบิลค้าง 2 รายการ ของ สมชาย — ยังอยู่ครบ</div>
+<div class="people"><div class="person"><div class="av">ส</div>สมชาย</div><div class="person"><div class="av">น</div>น้ำฝน</div><div class="person"><div class="av">ก</div>กิตติ (ผู้จัดการ)</div></div>
+<div class="link">เข้าสู่ระบบด้วยรหัสผ่าน / ออกจากระบบ</div></div>
+<h2>L2 · ใส่ PIN</h2>
+<div class="dev lock" id="l2"><div class="av">น</div><h1>น้ำฝน</h1><div class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></div><div class="err">PIN ครั้งก่อนไม่ถูกต้อง — เหลืออีก 4 ครั้ง</div>
+<div class="pad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span style="font-size:15px">ย้อนกลับ</span><span>0</span><span>⌫</span></div></div>
+<h2>L3 · ขณะขาย — เห็นชื่อคนใช้ ปุ่มล็อก และเตือนก่อนล็อก</h2>
+<div class="dev pos" id="l3"><div class="top">☰ &nbsp;ร้านตัวอย่าง · POS<div class="sp"></div><div class="pill">👤 น้ำฝน</div><div class="btnl">🔒 ล็อกจอ</div></div>
+<div class="ghost"><div class="g"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="c"></div></div>
+<div class="toast">จะล็อกจอใน 10 วินาที <b>ใช้งานต่อ</b></div></div>
+<h2>L4 · ผู้จัดการตั้งค่า</h2>
+<div class="dev page" id="l4"><h1>ล็อกจอเครื่องขาย</h1>
+<div class="card"><div class="row"><span>ล็อกเมื่อไม่มีการแตะจอ</span><span class="sel">1 นาที ▾</span></div><div class="row"><span>ล็อกหลังขายเสร็จทุกบิล</span><span class="sel">ปิด ▾</span></div><div class="row"><span>ใส่ PIN ผิดได้</span><span class="sel">5 ครั้ง แล้วต้องใช้รหัสผ่าน</span></div></div>
+<div class="card"><div class="row"><b>พนักงาน</b><b>PIN</b></div><div class="row"><span>สมชาย</span><span><span class="tag">ตั้งแล้ว</span>&nbsp; <span class="sel">ตั้งใหม่</span></span></div><div class="row"><span>น้ำฝน</span><span><span class="tag">ตั้งแล้ว</span>&nbsp; <span class="sel">ตั้งใหม่</span></span></div><div class="row"><span>พนักงานใหม่</span><span><span class="tag no">ยังไม่ตั้ง</span>&nbsp; <span class="sel">ตั้ง PIN</span></span></div></div></div>
+</body></html>

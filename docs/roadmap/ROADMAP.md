@@ -10,7 +10,7 @@ relations:
 title: "ROADMAP: zuri-ai — Live Delivery State"
 doc_id: "ROADMAP-ZURI-V2-LAB"
 status: "approved"
-version: "2.180.0b"
+version: "2.181.0b"
 updated: "2026-12-25"
 owner: "Owen"
 source_of_truth: true
@@ -19,6 +19,8 @@ live_document: true
 
 # ROADMAP: zuri-ai — Live Delivery State
 
+> Revision 2.181.0b (2026-12-25): adds TASK-FR-301, the POS screen lock with a PIN per staff member, approved by the owner in chat from a mockup ([ADR-127](../decisions/ADR-127-POS-SCREEN-LOCK-AND-STAFF-PIN.md)). Implemented on a branch, in `review`: not merged, not deployed, and the migration is not applied.
+>
 > Revision 2.180.1b (2026-12-26): wording only. TASK-FR-302 merged through PR #940; FEAT-007 canvas is no longer described as design-only (see the TASK-FEAT-007 row). No status, scope or acceptance changes.
 >
 > Revision 2.180.0b (2026-12-25): adds TASK-FR-302, the Delivery Governance views (FR-302 to FR-305) approved by the owner from a mockup. Implemented on a branch; not merged or deployed.
@@ -714,6 +716,7 @@ live document ที่ GoVibe Mission Control อ่านตรง (roadmap pa
 | TASK-FR-297 | PHASE-V2-REPLACE | task | Per-Person TOTP verification rate limit shared by enrollment confirmation and TOTP step-up | P0 | Codex | in-progress (local implementation; review, merge and deployment remain separate) | FR-297; FR-224 | ../requirements/FR-297.md; ../change-requests/identity/authentication-rate-limits-20261108.md |
 | TASK-FR-298 | PHASE-V2-REPLACE | task | Read-only tenant data export for the tenant owner: allowlisted fields, tenant-isolated, audited, paged, no secrets | P1 | Claude lead (agent-implemented) | in-progress (PR open; review, merge and deployment remain separate) | FR-298; FR-224 | ../requirements/FR-298.md; ../change-requests/identity/tenant-data-export-20261213.md |
 | TASK-FR-300 | PHASE-V2-REPLACE | task | Tablet point of sale from 768px to 1279px on `/commerce/pos`: compact header, icon rail and menu drawer; product tiles beside a fixed cart panel; payment with a cash keypad and result in the panel | P1 | Claude (agent-implemented) | review (branch `feat/tablet-pos`, not merged; real tablet not verified; not deployed) | FR-300 | ../requirements/FR-300.md; ../decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md |
+| TASK-FR-301 | PHASE-V2-REPLACE | task | POS screen lock on a shared counter: idle and manual lock enforced by the server, unlock with each staff member's own PIN, pending cart kept | P1 | Claude (agent-implemented) | review (branch `feat/pos-screen-lock`, not merged; migration written, not applied; real devices not verified; not deployed) | FR-301 | ../requirements/FR-301.md; ../decisions/ADR-127-POS-SCREEN-LOCK-AND-STAFF-PIN.md |
 | TASK-FR-299 | PHASE-V2-REPLACE | task | Mobile app shell below 768px: bottom navigation, menu sheet, Business quick switch and touch/contrast rules; Business overview; order list, new order, full-screen order, payment record/verify, empty and error states; product list, goods receipt, issue and adjustment, with an optional lot expiry on receipt (movement contract extension); project board and work list; member list and permissions | P1 | Claude (agent-implemented) | review (designed frames 1-17 merged in PRs #918, #919, #921-#926; frame 18 not accepted; ADR-125 open items are not promised; browser-spec results not recorded; real phone, iOS Safari and Android back not verified; not deployed) | FR-299 | ../requirements/FR-299.md; ../decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md |
 | TASK-FR-302 | PHASE-V2-REPLACE | task | Delivery Governance views (FR-302..305): per-Project review queue, release evidence from gates, activity feed and the Business-level Project picker. Nothing sends approval requests yet, so the review queue stays empty until a producer exists; Risks stays planned | P1 | Claude PM lane (agent-implemented) | review (merged through PR #940; deployment remains separate) | FR-302; FR-303; FR-304; FR-305 | ../change-requests/project-manager/delivery-governance-views-20261225.md |
 | TASK-FR-284 | PHASE-V2-REPLACE | task | Portable Windows/POSIX managed FileAsset content, contained staging and promotion, case-aware reconciliation, and honest partial snapshot restore | P1 | Codex / Luna | done (PR #657 merged; local implementation and gates verified; production NOT_RUN) | FR-284; SDD-113; FR-045; SEC-007; ADR-016 | ../requirements/FR-284.md; ../requirements/SDD-113.md; ../change-requests/project-manager/portable-managed-files-20261014.md |

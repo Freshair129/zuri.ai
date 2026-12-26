@@ -1,6 +1,7 @@
 // @req FR-292, FR-293 — durable installation exclusion and native authority ordering.
 // @spec ADR-115, SEC-008
 // @tested tests/integration/managed-blob-recovery-custody.test.js
+import { isUnrestrictedSession } from '@/modules/identity/counter-lock' // FR-301
 import { isPostgres } from './pipeline-writer'
 import { recoveryError } from './managed-blob-recovery-contract'
 import { randomUUID } from 'node:crypto'
@@ -24,7 +25,8 @@ export async function commitRecoveryFileCAS(tx, { file, descriptor: d, ref, iden
       tokenHash: identity.tokenHash, status: 'ACTIVE', revokedAt: null, expiresAt: { gt: now } } })
     const witness = await tx.membership.findFirst({ where: { id: { in: witnessIds }, role: 'OWNER', status: 'ACTIVE',
       OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] } })
-    if (!session || identity.expiresAt * 1000 <= now.getTime()) throw recoveryError(401, 'AUTH_REQUIRED')
+    // @req FR-301 — a locked or PIN Session is no authority here.
+    if (!isUnrestrictedSession(session, now.getTime()) || identity.expiresAt * 1000 <= now.getTime()) throw recoveryError(401, 'AUTH_REQUIRED')
     if (!witness) throw recoveryError(404, 'MANAGED_BLOB_RECOVERY_NOT_FOUND')
     return (await tx.fileAsset.updateMany({ where: { id: file.id, version: d.fileVersion, status: 'ACTIVE', deletedAt: null,
       tenantId: d.tenantId, businessId: d.businessId, storageKind: 'MANAGED_BLOB', blobRef: file.blobRef, sha256: d.sha256, size: d.byteLength },
@@ -37,7 +39,9 @@ export async function commitRecoveryFileCAS(tx, { file, descriptor: d, ref, iden
     WHERE "id"=$2 AND "version"=$3 AND "status"='ACTIVE' AND "deletedAt" IS NULL
       AND "tenantId"=$4 AND "businessId"=$5 AND "storageKind"='MANAGED_BLOB' AND "blobRef"=$6 AND "sha256"=$7 AND "size"=$8
       AND EXISTS (SELECT 1 FROM "Session" s WHERE s.id=$9 AND s."personId"=$10 AND s."tokenHash"=$11
-        AND s.status='ACTIVE' AND s."revokedAt" IS NULL AND s."expiresAt">timezone('UTC',clock_timestamp()))
+        AND s.status='ACTIVE' AND s."revokedAt" IS NULL AND s."expiresAt">timezone('UTC',clock_timestamp())
+        AND s.assurance<>'PIN' AND s."lockedAt" IS NULL AND (s."counterBusinessId" IS NULL
+          OR s."counterActivityAt">=timezone('UTC',clock_timestamp())-(s."counterIdleSeconds"+15)*interval '1 second'))
       AND $12::double precision > extract(epoch FROM clock_timestamp())
       AND EXISTS (SELECT 1 FROM "Membership" m WHERE m.id IN (SELECT jsonb_array_elements_text($13::jsonb))
         AND m."personId"=$10 AND m."tenantId"=$4 AND m.role='OWNER' AND m.status='ACTIVE'

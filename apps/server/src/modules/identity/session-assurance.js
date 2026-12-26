@@ -6,6 +6,7 @@
 import prisma from '@/lib/db'
 import { httpError } from '@/app/api/_helpers'
 import { recordAudit } from '@/modules/project-manager/application/audit'
+import { isUnrestrictedSession } from './counter-lock'
 
 export const ASSURANCE_LEVELS = Object.freeze({
   AAL1: 1,
@@ -83,8 +84,12 @@ export async function elevateSession({ tokenHash, personId, reason = 'STEP_UP_VE
     expiresAt: { gt: currentTime },
     revokedAt: null,
   }
-  const session = await db.session.findFirst({ where, select: { id: true } })
-  if (!session) throw httpError(401, 'ACTIVE_SESSION_REQUIRED')
+  const session = await db.session.findFirst({
+    where,
+    select: { id: true, assurance: true, lockedAt: true, counterBusinessId: true, counterIdleSeconds: true, counterActivityAt: true },
+  })
+  // @req FR-301 — a PIN or locked Session can never be stepped up.
+  if (!isUnrestrictedSession(session, currentTime.getTime())) throw httpError(401, 'ACTIVE_SESSION_REQUIRED')
 
   const updated = await db.session.updateMany({
     where: { ...where, id: session.id },

@@ -41,7 +41,9 @@ DECLARE
   target_code   constant text := 'BUS-SMARTGIFT';
   target_tenant constant text := '77cdbe70-3111-4a04-922a-8059be99a8b0';
   retained      constant text[] := ARRAY['MarketingReportPolicy', 'MarketingReportBinding', 'MarketingExternalReport'];
-  spec          constant jsonb := '[
+  spec          jsonb := '[
+  {"t":"StaffPosPin","fk":[{"c":["businessId"],"p":"Business","r":["id"]}]},
+  {"t":"CounterLockSetting","fk":[{"c":["businessId"],"p":"Business","r":["id"]}]},
   {"t":"AccessInvite","fk":[{"c":["businessId"],"p":"Business","r":["id"]}]},
   {"t":"AgentApprovalNotification","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["approvalRequestId"],"p":"AgentApprovalRequest","r":["id"]},{"c":["decisionId"],"p":"AgentApprovalDecision","r":["id"]}]},
   {"t":"AgentMissionEvidence","fk":[{"c":["draftId"],"p":"AgentMissionDraft","r":["id"]},{"c":["workItemId"],"p":"WorkItem","r":["id"]},{"c":["businessId"],"p":"Business","r":["id"]}]},
@@ -220,7 +222,7 @@ DECLARE
   {"t":"Workspace","fk":[{"c":["businessId"],"p":"Business","r":["id"]}]}
 ]'::jsonb;
   dry_run       constant boolean := coalesce(current_setting('zuri.smartgift_drop_dry_run', true), '') = 'on';
-  n             constant int := jsonb_array_length(spec);
+  n             int;
   i             int;
   k             int;
   t             text;
@@ -258,6 +260,12 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = current_user AND (rolsuper OR rolbypassrls)) THEN
     RAISE EXCEPTION 'SMARTGIFT_DROP_REQUIRES_RLS_BYPASS_ROLE: % cannot see every row through RLS', current_user;
   END IF;
+
+  -- The screen-lock tables (FR-301) come from a later migration; this file may be applied
+  -- before or after it, so they are skipped only while they do not exist.
+  SELECT jsonb_agg(a.x ORDER BY a.ord) INTO spec FROM jsonb_array_elements(spec) WITH ORDINALITY AS a(x, ord)
+    WHERE a.x ->> 't' NOT IN ('StaffPosPin', 'CounterLockSetting') OR to_regclass(format('public.%I', a.x ->> 't')) IS NOT NULL;
+  n := jsonb_array_length(spec);
 
   -- 1. membership, parents first (spec is children first, so walk it backwards)
   CREATE TEMP TABLE "sg_m_Business" (tid tid NOT NULL) ON COMMIT DROP;

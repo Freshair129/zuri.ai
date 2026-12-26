@@ -1,9 +1,12 @@
 // @req FR-046, FR-095, FR-096, FR-107, FR-252 — request identity comes from a
 // server-owned, persisted session adapter; the installation-operator capability
 // is resolved per request from the PlatformGrant store.
-// @spec ADR-017, ADR-045 D2-D4, ADR-097, ADR-124 D2, SDD-024, SDD-052, SEC-008, SEC-018
+// @req FR-301 — a locked counter Session and a PIN Session are their own states,
+// never AUTHENTICATED unless a route asks for the PIN one.
+// @spec ADR-017, ADR-045 D2-D4, ADR-097, ADR-124 D2, ADR-127, SDD-024, SDD-052, SDD-115, SEC-008, SEC-018
 // @tested tests/unit/fr046-session-port.test.js, tests/unit/iam-session.test.js, tests/unit/operator-bootstrap.test.js,
-//   tests/unit/session-idle-timeout.test.js, tests/integration/session-idle-multi-instance.test.js
+//   tests/unit/session-idle-timeout.test.js, tests/integration/session-idle-multi-instance.test.js,
+//   tests/integration/pos-screen-lock.test.js
 
 import prisma from '@/lib/db'
 import {
@@ -17,6 +20,7 @@ import {
 import { hasOperatorGrant } from './operator-bootstrap'
 import { hasSuperadminGrant } from './superadmin-grant'
 import { recordAudit } from '@/modules/project-manager/application/audit'
+import { counterIdleCutoff, isCounterIdleExpired, PIN_ASSURANCE } from './counter-lock'
 
 // Exported because FR-123's consent gate has to bind its anti-CSRF and signed
 // request tokens to *this* session, and therefore has to read the same cookie
@@ -83,7 +87,7 @@ async function sessionStoreCall(operation) {
 /**
  * Provider-neutral request session port.
  */
-export function createSessionPort({ readTrustedSession = async () => null, env = process.env, db = prisma, now = () => Date.now() } = {}) {
+export function createSessionPort({ readTrustedSession = async () => null, env = process.env, db = prisma, now = () => Date.now(), allowPinSession = false, touch = true } = {}) {
   return {
     async read(request) {
       const trusted = normalizeTrustedSession(await readTrustedSession(request))
@@ -99,6 +103,8 @@ export function createSessionPort({ readTrustedSession = async () => null, env =
         // Development-only legacy tokens without `sid` remain compatible;
         // production never accepts them.
         let persistedExpiresAt = null
+        let counter = null
+        let pinSession = false
         if (session.sessionId) {
           if (typeof db.session?.findUnique !== 'function') {
             if (env.NODE_ENV === 'production') throw new Error('SESSION_STORE_UNAVAILABLE')
@@ -160,7 +166,52 @@ export function createSessionPort({ readTrustedSession = async () => null, env =
               return { state: 'UNAUTHENTICATED' }
             }
 
-            if (typeof db.session.updateMany === 'function') {
+            // @req FR-301 — lock lazily, after the sign-in idle check above so a
+            // locked Session still expires. A locked request moves nothing.
+            pinSession = persisted.assurance === PIN_ASSURANCE
+            if (persisted.counterBusinessId) {
+              counter = {
+                businessId: persisted.counterBusinessId,
+                anchorPersonId: persisted.counterAnchorPersonId ?? null,
+                remember: session.remember === true,
+              }
+            }
+            if (pinSession) {
+              // A PIN Session with no counter to lock it, or for a disabled
+              // person, is no session at all.
+              if (!counter) return { state: 'UNAUTHENTICATED' }
+              const person = await sessionStoreCall(() => db.person.findUnique({ where: { id: session.principalId }, select: { accessDisabledAt: true } }))
+              if (!person || person.accessDisabledAt) return { state: 'UNAUTHENTICATED' }
+            }
+            const idleLocked = isCounterIdleExpired(persisted, nowMs)
+            if (idleLocked && !persisted.lockedAt) {
+              await sessionStoreCall(() => db.session.updateMany({
+                where: {
+                  id: session.sessionId,
+                  status: 'ACTIVE',
+                  lockedAt: null,
+                  ...(persisted.counterActivityAt && persisted.counterIdleSeconds > 0
+                    ? { counterActivityAt: { lt: counterIdleCutoff(persisted.counterIdleSeconds, nowMs) } }
+                    : {}),
+                },
+                data: { lockedAt: new Date(nowMs), version: { increment: 1 } },
+              }))
+            }
+            if (persisted.lockedAt || idleLocked) {
+              return {
+                state: 'LOCKED',
+                principalId: session.principalId,
+                sessionId: session.sessionId,
+                expiresAt: persisted.expiresAt,
+                pinSession,
+                counter,
+              }
+            }
+            if (pinSession && !allowPinSession) {
+              return { state: 'PIN_RESTRICTED', principalId: session.principalId, sessionId: session.sessionId }
+            }
+
+            if (touch && typeof db.session.updateMany === 'function') {
               if (nowMs - lastSeenAt.getTime() >= SESSION_LAST_SEEN_THROTTLE_SECONDS * 1000) {
                 await sessionStoreCall(() => db.session.updateMany({
                   where: {
@@ -186,9 +237,12 @@ export function createSessionPort({ readTrustedSession = async () => null, env =
           // denies the very next request (NFR-019 discipline). Where the store
           // does not exist (test doubles, pre-migration databases) this reads
           // false — the pre-FR-107 behavior, never a widened one.
-          platformGrant: await hasOperatorGrant(session.principalId, db),
+          // @req FR-301 — a PIN Session is never asked about an installation grant.
+          platformGrant: pinSession ? false : await hasOperatorGrant(session.principalId, db),
           // @req FR-200 — never take this capability from cookie claims or headers.
-          ...(await hasSuperadminGrant(session.principalId, db) ? { superadminGrant: true } : {}),
+          ...(!pinSession && await hasSuperadminGrant(session.principalId, db) ? { superadminGrant: true } : {}),
+          ...(pinSession ? { pinSession: true } : {}),
+          ...(counter ? { counter } : {}),
           sessionId: session.sessionId ?? `legacy-${session.issuedAt}-${session.expiresAt}`,
           ...(persistedExpiresAt ? { expiresAt: persistedExpiresAt } : {}),
         }

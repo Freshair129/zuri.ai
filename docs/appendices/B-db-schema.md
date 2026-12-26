@@ -395,6 +395,15 @@ the issuer identity authority; issued documents retain request hashes and
 restrict parent deletion. Backup export/restore validates the billing manifest
 and continues numbering. The Supabase SQL is written and **not applied**.
 
+## POS screen lock (FR-301 / ADR-127)
+
+| Model | Fields | Notes |
+|---|---|---|
+| StaffPosPin | id, businessId → Business (Cascade), personId → Person (Cascade), pinHash, failedAttempts, setByPersonId, version; unique (businessId, personId) | scrypt over a peppered PIN; excluded from backup export |
+| CounterLockSetting | id, businessId (unique) → Business (Cascade), enabled default false, idleSeconds default 60, lockAfterSale default false, updatedByPersonId, version | per-Business OWNER setting; excluded from backup export |
+
+`Session` adds counterBusinessId, counterIdleSeconds, counterActivityAt, lockedAt, pinFailures and counterAnchorPersonId.
+
 ## Phase B Feature authority (FR-252 / ADR-097)
 
 The additive six-table schema has SQLite and PostgreSQL migration twins named

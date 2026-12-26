@@ -16,6 +16,7 @@ import prisma from '@/lib/db'
 import { recordAudit } from '@/modules/project-manager/application/audit'
 import { AUTH_SESSION_COOKIE, hashSessionToken } from './auth-service'
 import { readRequestCookie } from './session-port'
+import { isUnrestrictedSession } from './counter-lock'
 import { CREDENTIAL_RATE_LIMITS, LINE_VALIDATION_KEY, consumeRateLimit, credentialWriteKey } from './rate-limit'
 
 export const MFA_ENROLMENT_PATH = '/api/auth/mfa/totp/enroll'
@@ -80,6 +81,7 @@ export async function assertRecentStepUp({
     row.personId === personId &&
     row.status === 'ACTIVE' &&
     row.revokedAt == null &&
+    isUnrestrictedSession(row, currentTime.getTime()) && // FR-301
     new Date(row.expiresAt).getTime() > currentTime.getTime()
   const elevatedUntil = row?.elevatedUntil == null ? Number.NaN : new Date(row.elevatedUntil).getTime()
   if (!live || !(elevatedUntil > currentTime.getTime())) {
