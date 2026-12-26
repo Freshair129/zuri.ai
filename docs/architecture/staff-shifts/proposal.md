@@ -4,13 +4,13 @@ title: Staff shift system proposal
 version: "1.0.0"
 status: beta
 source_of_truth: false
-prior_art: none-found (npm run docs:find -- "shift schedule time clock")
+prior_art: docs/architecture/project-manager-system/15-WORKFORCE-CAPACITY-SCHEDULE-AND-PERFORMANCE.md
 created_at: "2026-12-26"
 last_update: "2026-12-26"
 author: Opus design agent
-doc_type: design
+doc_type: architecture
 attributes:
-  doc_type: design
+  doc_type: architecture
   domain: shifts
 ---
 

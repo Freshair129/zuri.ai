@@ -8,9 +8,9 @@ prior_art: none-found (npm run docs:find -- "floor plan editor")
 created_at: "2026-12-26"
 last_update: "2026-12-26"
 author: Opus design agent
-doc_type: design
+doc_type: architecture
 attributes:
-  doc_type: design
+  doc_type: architecture
   domain: restaurant
 ---
 
