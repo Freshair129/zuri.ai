@@ -37,12 +37,12 @@
   "overall": {
     "status": "partial",
     "domainCount": 15,
-    "featureCount": 185,
+    "featureCount": 186,
     "readyFeatureCount": 121,
-    "requirementCount": 290,
+    "requirementCount": 291,
     "verifiedRequirementCount": 246,
     "progressPercent": 93.2,
-    "gapCount": 103,
+    "gapCount": 105,
     "gaps": [
       {
         "domain": "agent",
@@ -1080,6 +1080,35 @@
           "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
           "apps/server/tests/unit/unsure-write.test.js",
           "apps/server/tests/unit/work-board-phone.test.js"
+        ]
+      },
+      {
+        "domain": "inventory",
+        "id": "REQ-FR-307",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-307 is partial",
+        "evidence": [
+          "apps/server/src/app/(pm)/inventory/stocktakes/page.jsx",
+          "apps/server/src/app/(pm)/warehouse/page.jsx",
+          "apps/server/src/modules/inventory/components/warehouse/MoveSheet.jsx",
+          "apps/server/src/modules/inventory/components/warehouse/WarehouseConsole.jsx",
+          "apps/server/src/modules/inventory/ui/warehouse-view.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr184-stocktake.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+          "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js",
+          "apps/server/tests/unit/warehouse-console.test.js"
         ]
       },
       {
@@ -2464,6 +2493,31 @@
           "apps/server/tests/unit/fr250-navigation.test.js",
           "apps/server/tests/unit/project-work-route.test.js"
         ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-307",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-307 is partial",
+        "evidence": [
+          "apps/server/src/config/domains.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr184-stocktake.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+          "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js",
+          "apps/server/tests/unit/warehouse-console.test.js"
+        ]
       }
     ]
   },
@@ -3524,7 +3578,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 12
+          "testCount": 14
         },
         {
           "id": "FR-186",
@@ -4667,7 +4721,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 7
+          "testCount": 8
         },
         {
           "id": "FR-038",
@@ -4675,7 +4729,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 27
+          "testCount": 28
         },
         {
           "id": "FR-044",
@@ -6514,12 +6568,20 @@
           "testCount": 6
         },
         {
+          "id": "FR-169",
+          "title": "A Business declares feature capabilities (Business.capabilitiesJson), distinct from a Membership grant",
+          "declared": "n/a",
+          "status": "verified",
+          "codeCount": 1,
+          "testCount": 24
+        },
+        {
           "id": "FR-174",
           "title": "Every stock movement may name where it came from and where it went, and a transfer is the only way stock changes place",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 12,
-          "testCount": 23
+          "codeCount": 13,
+          "testCount": 25
         },
         {
           "id": "FR-175",
@@ -6582,8 +6644,8 @@
           "title": "Atomic POS checkout composes existing Commerce orders, pending payments and Inventory",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 2,
-          "testCount": 12
+          "codeCount": 3,
+          "testCount": 14
         },
         {
           "id": "FR-184",
@@ -6785,6 +6847,36 @@
             "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
           ]
+        },
+        {
+          "id": "FR-307",
+          "title": "Warehouse console at /warehouse",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 5,
+          "testCount": 15,
+          "evidence": [
+            "apps/server/src/app/(pm)/inventory/stocktakes/page.jsx",
+            "apps/server/src/app/(pm)/warehouse/page.jsx",
+            "apps/server/src/modules/inventory/components/warehouse/MoveSheet.jsx",
+            "apps/server/src/modules/inventory/components/warehouse/WarehouseConsole.jsx",
+            "apps/server/src/modules/inventory/ui/warehouse-view.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr184-stocktake.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/warehouse-console.test.js"
+          ]
         }
       ],
       "checks": {
@@ -6804,8 +6896,8 @@
             }
           ],
           "details": {
-            "routes": 9,
-            "inventoried": 9,
+            "routes": 10,
+            "inventoried": 10,
             "missing": 0
           }
         },
@@ -6900,6 +6992,7 @@
         "docs/domains/inventory/features/FR-202-variant-identity.md",
         "docs/domains/inventory/features/FR-205-sku-lifecycle-and-merge.md",
         "docs/domains/inventory/features/FR-210-line-sku-command.md",
+        "docs/domains/inventory/features/FR-307-warehouse-console.md",
         "src/modules/project-manager/api-docs/openapi.js",
         "src/modules/project-manager/import/plan-schema.js"
       ],
@@ -7033,14 +7126,42 @@
             "apps/server/tests/unit/unsure-write.test.js",
             "apps/server/tests/unit/work-board-phone.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-307",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-307 is partial",
+          "evidence": [
+            "apps/server/src/app/(pm)/inventory/stocktakes/page.jsx",
+            "apps/server/src/app/(pm)/warehouse/page.jsx",
+            "apps/server/src/modules/inventory/components/warehouse/MoveSheet.jsx",
+            "apps/server/src/modules/inventory/components/warehouse/WarehouseConsole.jsx",
+            "apps/server/src/modules/inventory/ui/warehouse-view.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr184-stocktake.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/warehouse-console.test.js"
+          ]
         }
       ],
       "details": {
-        "routes": 52,
+        "routes": 53,
         "apiRoutes": 43,
-        "pageRoutes": 9,
+        "pageRoutes": 10,
         "ownedModels": 22,
-        "featureNotes": 9
+        "featureNotes": 10
       },
       "featureIds": [
         "FEAT-020",
@@ -7049,11 +7170,12 @@
         "FEAT-032",
         "FR-167",
         "FR-168",
-        "FR-169"
+        "FR-169",
+        "FR-307"
       ],
-      "featureCount": 7,
+      "featureCount": 8,
       "readyFeatureCount": 3,
-      "progressPercent": 100
+      "progressPercent": 99.3
     },
     "knowledge": {
       "status": "partial",
@@ -9682,7 +9804,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 7
+          "testCount": 8
         },
         {
           "id": "FR-037",
@@ -9698,7 +9820,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 27
+          "testCount": 28
         },
         {
           "id": "FR-039",
@@ -10152,8 +10274,8 @@
           "title": "Team as an organisational grouping",
           "declared": "done",
           "status": "verified",
-          "codeCount": 7,
-          "testCount": 19
+          "codeCount": 9,
+          "testCount": 21
         },
         {
           "id": "FR-090",
@@ -10529,7 +10651,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-172",
@@ -10553,7 +10675,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 23
+          "testCount": 25
         },
         {
           "id": "FR-176",
@@ -10593,7 +10715,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 12
+          "testCount": 14
         },
         {
           "id": "FR-184",
@@ -11811,6 +11933,32 @@
             "apps/server/tests/unit/fr250-navigation.test.js",
             "apps/server/tests/unit/project-work-route.test.js"
           ]
+        },
+        {
+          "id": "FR-307",
+          "title": "Warehouse console at /warehouse",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 1,
+          "testCount": 15,
+          "evidence": [
+            "apps/server/src/config/domains.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr184-stocktake.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/warehouse-console.test.js"
+          ]
         }
       ],
       "checks": {
@@ -12906,6 +13054,30 @@
             "apps/server/tests/unit/fr250-navigation.test.js",
             "apps/server/tests/unit/project-work-route.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-307",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-307 is partial",
+          "evidence": [
+            "apps/server/src/config/domains.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr184-stocktake.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/warehouse-console.test.js"
+          ]
         }
       ],
       "details": {
@@ -13914,12 +14086,13 @@
           "title": "Team as an organisational grouping",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 8,
-          "testCount": 19
+          "codeCount": 10,
+          "testCount": 21
         }
       ],
       "evidence": [
         "apps/server/prisma/seed.js",
+        "apps/server/src/app/(pm)/projects/[projectId]/team/page.jsx",
         "apps/server/src/app/(pm)/projects/page.jsx",
         "apps/server/src/app/api/projects/[id]/teams/route.js",
         "apps/server/src/app/api/projects/overview/route.js",
@@ -13938,6 +14111,7 @@
         "apps/server/src/modules/project-manager/application/projects-dashboard-read-model.js",
         "apps/server/src/modules/project-manager/application/team-service.js",
         "apps/server/src/modules/project-manager/components/ProjectModal.jsx",
+        "apps/server/src/modules/project-manager/components/ProjectTeamGrouping.jsx",
         "apps/server/src/modules/project-manager/components/project-status-options.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
@@ -13983,6 +14157,8 @@
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/project-list-contract.test.js",
         "apps/server/tests/unit/project-status-options.test.js",
+        "apps/server/tests/unit/project-team-grouping.test.js",
+        "apps/server/tests/unit/project-team-service.test.js",
         "apps/server/tests/unit/projects-dashboard-read-model.test.js",
         "apps/server/tests/unit/projects-dashboard-schema-migration.test.js",
         "apps/server/tests/unit/projects-dashboard-ui.test.js",
@@ -16244,8 +16420,8 @@
           "title": "Every stock movement may name where it came from and where it went, and a transfer is the only way stock changes place",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 13,
-          "testCount": 23
+          "codeCount": 14,
+          "testCount": 25
         },
         {
           "id": "FR-175",
@@ -16361,6 +16537,7 @@
         "apps/server/src/modules/inventory/application/location-transfer-service.js",
         "apps/server/src/modules/inventory/application/warehouse-location-service.js",
         "apps/server/src/modules/inventory/components/recipe-ui.js",
+        "apps/server/src/modules/inventory/components/warehouse/WarehouseConsole.jsx",
         "apps/server/src/modules/inventory/domain/inventory-costing.js",
         "apps/server/src/modules/inventory/domain/inventory-stocktake.js",
         "apps/server/src/modules/inventory/domain/inventory-wip.js",
@@ -16375,6 +16552,7 @@
         "apps/server/tests/e2e/fr156-inventory-recipes.spec.js",
         "apps/server/tests/e2e/fr184-stocktake.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+        "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
         "apps/server/tests/integration/backup.test.js",
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
         "apps/server/tests/integration/fr075-restore-authorization.test.js",
@@ -16424,6 +16602,7 @@
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/scm-console-routes.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
+        "apps/server/tests/unit/warehouse-console.test.js",
         "apps/server/tests/unit/warehouse-location.test.js"
       ]
     },
@@ -20294,7 +20473,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 5,
-          "testCount": 7
+          "testCount": 8
         }
       ],
       "evidence": [
@@ -20307,6 +20486,7 @@
         "apps/server/tests/integration/tenant-relationship-boundary.test.js",
         "apps/server/tests/unit/fr036-team-authorization.test.js",
         "apps/server/tests/unit/fr089-br018-team-grants-nothing.test.js",
+        "apps/server/tests/unit/project-team-grouping.test.js",
         "apps/server/tests/unit/project-team-service.test.js",
         "apps/server/tests/unit/team-invite-ui-polish.test.js",
         "apps/server/tests/unit/viewer-authority.test.js"
@@ -20337,7 +20517,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 17,
-          "testCount": 27
+          "testCount": 28
         }
       ],
       "evidence": [
@@ -20381,6 +20561,7 @@
         "apps/server/tests/unit/platform-users-page-render.test.js",
         "apps/server/tests/unit/platform-users-view.test.js",
         "apps/server/tests/unit/profile-permission-service.test.js",
+        "apps/server/tests/unit/project-team-grouping.test.js",
         "apps/server/tests/unit/project-team-service.test.js",
         "apps/server/tests/unit/team-invite-ui-polish.test.js",
         "apps/server/tests/unit/viewer-authority.test.js",
@@ -23917,6 +24098,7 @@
       ],
       "primaryDomain": "inventory",
       "contributorDomains": [
+        "inventory",
         "project-manager"
       ],
       "useCase": "เจ้าของธุรกิจที่ขายเฉพาะบริการเข้าไปที่ตั้งค่า แล้วปิดสวิตช์ Physical Stock ทันทีที่ปิด โมดูล Warehouse หายไปจากแถบเมนูบนและเมนูซ้ายของ SCM ทั้งหมด ไม่ใช่แค่กดไม่ได้ ธุรกิจอื่นที่มีสต๊อกจริงยังเห็น Warehouse เหมือนเดิมเพราะค่าเริ่มต้นเปิดไว้",
@@ -23930,12 +24112,13 @@
           "title": "A Business declares feature capabilities (Business.capabilitiesJson), distinct from a Membership grant",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 8,
-          "testCount": 23
+          "codeCount": 9,
+          "testCount": 24
         }
       ],
       "evidence": [
         "apps/server/src/app/(pm)/settings/page.jsx",
+        "apps/server/src/app/(pm)/warehouse/page.jsx",
         "apps/server/src/app/api/businesses/[id]/capabilities/route.js",
         "apps/server/src/components/layouts/DomainBar.jsx",
         "apps/server/src/components/layouts/Sidebar.jsx",
@@ -23945,6 +24128,7 @@
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+        "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
         "apps/server/tests/integration/adaptive-shell.test.js",
         "apps/server/tests/integration/business-provisioning-template.test.js",
@@ -24160,8 +24344,8 @@
           "title": "Atomic POS checkout composes existing Commerce orders, pending payments and Inventory",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 14,
-          "testCount": 12
+          "codeCount": 15,
+          "testCount": 14
         }
       ],
       "evidence": [
@@ -24176,13 +24360,16 @@
         "apps/server/src/modules/commerce/components/UnsureSale.jsx",
         "apps/server/src/modules/commerce/components/phone/PosPhone.jsx",
         "apps/server/src/modules/commerce/components/tablet/PosTablet.jsx",
+        "apps/server/src/modules/inventory/application/inventory-stock-service.js",
         "apps/server/src/modules/inventory/application/scm-core-facade.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/branch-reference-reader.js",
         "apps/server/tests/e2e/fr186-billing-pos.spec.js",
         "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
         "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+        "apps/server/tests/integration/fr155-inventory-stock.test.js",
         "apps/server/tests/integration/fr183-pos.test.js",
+        "apps/server/tests/integration/fr184-inventory-stocktake.test.js",
         "apps/server/tests/integration/fr186-billing.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/scm-core-facade-http.test.js",
@@ -26451,6 +26638,60 @@
         "apps/server/tests/unit/delivery-governance-ui.test.js",
         "apps/server/tests/unit/fr250-navigation.test.js",
         "apps/server/tests/unit/project-work-route.test.js"
+      ]
+    },
+    {
+      "id": "FR-307",
+      "title": "Warehouse console at `/warehouse`: the `warehouse` slot of SCM opens as a place-first view over the Inventory ledger. It lists every storage location that is active or holds stock with its on-hand units and SKU count, reports the stock that names no location as its own unlocated entry, and shows the SKUs held at the selected location. From a location a user moves stock to another location through the existing atomic transfer, and opens the Inventory stocktake desk with that location preselected. It adds no model, migration, API or write path: reading and writing keep the Inventory grant and authority, the slot keeps its `warehouse` grant and the `physicalStock` capability gate, and creating or editing locations stays in Inventory.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-307"
+      ],
+      "primaryDomain": "inventory",
+      "contributorDomains": [
+        "inventory",
+        "project-manager"
+      ],
+      "useCase": "ดูว่าแต่ละจุดจัดเก็บมีอะไรอยู่ ย้ายของออกจากจุดนั้น และเปิดตรวจนับจุดนั้นได้จากหน้าคลังสินค้า",
+      "progressPercent": 80,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-307 is partial"
+      ],
+      "requirements": [
+        {
+          "id": "FR-307",
+          "title": "Warehouse console at /warehouse",
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 6,
+          "testCount": 15
+        }
+      ],
+      "evidence": [
+        "apps/server/src/app/(pm)/inventory/stocktakes/page.jsx",
+        "apps/server/src/app/(pm)/warehouse/page.jsx",
+        "apps/server/src/config/domains.js",
+        "apps/server/src/modules/inventory/components/warehouse/MoveSheet.jsx",
+        "apps/server/src/modules/inventory/components/warehouse/WarehouseConsole.jsx",
+        "apps/server/src/modules/inventory/ui/warehouse-view.js",
+        "apps/server/tests/e2e/fr041-business-first.spec.js",
+        "apps/server/tests/e2e/fr184-stocktake.spec.js",
+        "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+        "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
+        "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/business-capability-navigation.test.js",
+        "apps/server/tests/unit/crm-group-navigation.test.js",
+        "apps/server/tests/unit/domain-navigation.test.js",
+        "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+        "apps/server/tests/unit/inventory-routes.test.js",
+        "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+        "apps/server/tests/unit/marketing-navigation.test.js",
+        "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/scm-group-navigation.test.js",
+        "apps/server/tests/unit/warehouse-console.test.js"
       ]
     }
   ],

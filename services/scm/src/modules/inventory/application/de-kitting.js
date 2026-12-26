@@ -73,7 +73,7 @@ export function deKitFinishedSets(sql, scope, input, ctx) {
   const reference = data.reference ?? `DEKIT:${recipe.code}`
   const reason = data.reason ?? 'DE_KITTING'
   // 1. The sets stop existing.
-  const issued = appendMovement(sql, scope, { businessId: business.id, productId: finished.id, kind: 'ISSUE', quantity: explosion.producedQty, reason, reference, occurredAt, sourceLocationId: data.sourceLocationId ?? null, requestId: ctx.requestId, ...(data.lotId ? { lotId: data.lotId } : {}) }, { now: ctx.now })
+  const issued = appendMovement(sql, scope, { businessId: business.id, productId: finished.id, kind: 'ISSUE', quantity: explosion.producedQty, reason, reference, occurredAt, sourceLocationId: data.sourceLocationId ?? null, requestId: ctx.requestId, ...(data.lotId ? { lotId: data.lotId } : {}) }, { now: ctx.now, requireSourceStock: true })
   // 2. What survived comes back; what did not is never received.
   const returned = []
   const writtenOff = []

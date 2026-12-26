@@ -197,3 +197,4 @@ Generated navigation for current source documents in the architecture grouping. 
 - [ADR-125 — Below 768px the Business shell becomes a mobile app shell](../decisions/ADR-125-MOBILE-APP-SHELL-BELOW-768PX.md)
 - [ADR-126 — POS cash is verified at checkout](../decisions/ADR-126-POS-CASH-VERIFIED-AT-CHECKOUT.md)
 - [ADR-127 — POS screen lock and staff PIN](../decisions/ADR-127-POS-SCREEN-LOCK-AND-STAFF-PIN.md)
+- [ADR-129 — The Warehouse slot opens as a place-first view](../decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md)

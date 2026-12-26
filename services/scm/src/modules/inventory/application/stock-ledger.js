@@ -1,9 +1,10 @@
 // @req FR-155, FR-165 — the public movement command reserves GOODS_RECEIPT for Procurement's receipt writer.
 // @spec ADR-074 D3 — callers cannot bypass recorded receipt cost provenance through Inventory.
-// @tested test/component/inventory-stock.test.js
+// @tested test/component/inventory-stock.test.js, test/component/inventory-source-stock.test.js
 import { PRODUCT_LOT_ENTITY, allocateFefo, movementDelta, movementRule, serialStatusAfter, stockSummaryRow, zCreateLot, zRecordMovement } from '../../../kernel/inventory/inventory.js'
 import { dedicationRule, shelfLifeIssueRule } from '../../../kernel/inventory/inventory-wip.js'
 import { toBaseQuantity } from '../../../kernel/inventory/inventory-governance.js'
+import { onHandAtLocation } from '../../../kernel/inventory/warehouse-location.js'
 import { STOCK_MOVEMENT_ENTITY, SERIAL_UNIT_ENTITY } from '../domain/entities.js'
 import { inventoryAuthority } from '../../../infrastructure/delegation.js'
 import { enqueueOutbox, recordAudit } from '../../../infrastructure/evidence.js'
@@ -23,6 +24,14 @@ import * as repo from '../adapters/inventory-repo.js'
 // An ADJUSTMENT corrects with its own sign (a serial SKU refuses one, by kernel
 // rule); a serial ISSUE names one IN_STOCK unit per quantity and moves it to
 // ISSUED. Both joined in the stocktake tranche (D-3 retired).
+//
+// @req FR-174 — an issue that asks for `requireSourceStock` and names a source
+// (a transfer, a manual issue, de-kitting, work-order consumption) takes only
+// what that location holds: the quantity, each named serial and each lot picked
+// are bounded by its signed ledger sum, read under the same fence. A lot also
+// stays bounded by its Business-wide on-hand. An issue that names no location is
+// bounded Business-wide only. A POS sale and the other internal callers do not
+// ask for it (as in apps/server).
 
 const failure = (status, code, details) => Object.assign(new Error(code), { status, code, retryable: false, ...(details ? { details } : {}) })
 
@@ -30,7 +39,7 @@ const failure = (status, code, details) => Object.assign(new Error(code), { stat
  * Append one movement (several rows for a serial receipt or a FEFO issue)
  * inside the caller's unit of work. `input` has the legacy appendMovement shape.
  */
-export function appendMovement(sql, scope, input, { now }) {
+export function appendMovement(sql, scope, input, { now, requireSourceStock = false }) {
   const business = inventoryAuthority.require(scope, input.businessId, { write: true })
   repo.acquireFence(sql, { tenantId: business.tenantId, businessId: business.id, now })
   if (!['RECEIPT', 'ISSUE', 'ADJUSTMENT'].includes(input.kind)) throw failure(422, 'INVENTORY_MOVEMENT_KIND_INVALID', { kind: input.kind })
@@ -52,6 +61,12 @@ export function appendMovement(sql, scope, input, { now }) {
   const before = repo.onHandOf(sql, product.id)
   if (before + delta < 0) throw failure(409, 'INVENTORY_INSUFFICIENT_STOCK')
   if (!Number.isSafeInteger(before + delta) || before + delta > 2_147_483_647) throw failure(409, 'INVENTORY_QUANTITY_OVERFLOW')
+
+  const boundedBySource = requireSourceStock && data.kind === 'ISSUE' && Boolean(data.sourceLocationId)
+  const sourceRows = boundedBySource ? repo.movementsAt(sql, product.id, data.sourceLocationId) : null
+  const heldAtSource = sourceRows ? onHandAtLocation(sourceRows, data.sourceLocationId) : null
+  const sourceShortage = () => failure(409, 'INVENTORY_LOCATION_INSUFFICIENT_STOCK', { locationId: data.sourceLocationId, onHand: heldAtSource, requested: Math.abs(delta) })
+  if (sourceRows && heldAtSource < Math.abs(delta)) throw sourceShortage()
 
   let lot = null
   if (data.lotId) {
@@ -93,6 +108,7 @@ export function appendMovement(sql, scope, input, { now }) {
     for (const serialNo of data.serialNos) {
       const unit = repo.serialByNo(sql, product.id, serialNo)
       if (!unit || unit.status !== 'IN_STOCK') throw failure(409, 'INVENTORY_SERIAL_NOT_IN_STOCK')
+      if (sourceRows && onHandAtLocation(sourceRows.filter((r) => r.serialUnitId === unit.id), data.sourceLocationId) < 1) throw sourceShortage()
       const issued = repo.issueSerial(sql, unit, now)
       const row = repo.insertMovement(sql, { ...base, lotId: issued.lotId ?? base.lotId, serialUnitId: issued.id, quantity: movementDelta('ISSUE', 1) })
       recordAudit(sql, { entityType: SERIAL_UNIT_ENTITY, entityId: issued.id, action: 'SERIAL_UNIT_ISSUED', actorId: scope.actorId, tenantId: business.tenantId, businessId: business.id, requestId: data.requestId, now, payload: { businessId: business.id, productId: product.id, serialNo, status: issued.status, movementId: row.id } })
@@ -109,18 +125,24 @@ export function appendMovement(sql, scope, input, { now }) {
     }
   } else if (product.trackingMode === 'LOT' && data.kind === 'ISSUE') {
     const byLot = repo.onHandByLot(sql, product.id)
+    // What this issue may take from a lot: its on-hand, and when bounded by its source no more than that location holds of it.
+    const available = (lotId) => {
+      const total = byLot.get(lotId) ?? 0
+      return sourceRows ? Math.min(total, onHandAtLocation(sourceRows.filter((r) => r.lotId === lotId), data.sourceLocationId)) : total
+    }
     if (lot) {
       if ((byLot.get(lot.id) ?? 0) < Math.abs(delta)) throw failure(409, 'INVENTORY_LOT_INSUFFICIENT_STOCK')
+      if (available(lot.id) < Math.abs(delta)) throw sourceShortage()
       rows.push(repo.insertMovement(sql, { ...base, quantity: delta }))
       allocations.push({ lotId: lot.id, qty: Math.abs(delta) })
     } else {
       const lots = repo.openLotsOf(sql, product.id)
       const issuable = lots.filter((l) => shelfLifeIssueRule(product, l, occurredDate).ok)
-      const { allocations: picked, remainder } = allocateFefo(issuable.map((l) => ({ ...l, onHand: byLot.get(l.id) ?? 0 })), Math.abs(delta))
-      if (remainder > (byLot.get(null) ?? 0)) {
-        const blocked = lots.filter((l) => !shelfLifeIssueRule(product, l, occurredDate).ok && (byLot.get(l.id) ?? 0) > 0)
-        if (blocked.length) throw failure(409, 'INVENTORY_LOT_STORAGE_EXPIRED', { blockedLots: blocked.map((l) => ({ lotId: l.id, lotCode: l.code, onHand: byLot.get(l.id) ?? 0 })), maxStorageDays: product.maxStorageDays })
-        throw failure(409, 'INVENTORY_INSUFFICIENT_STOCK')
+      const { allocations: picked, remainder } = allocateFefo(issuable.map((l) => ({ ...l, onHand: available(l.id) })), Math.abs(delta))
+      if (remainder > Math.max(0, available(null))) {
+        const blocked = lots.filter((l) => !shelfLifeIssueRule(product, l, occurredDate).ok && available(l.id) > 0)
+        if (blocked.length) throw failure(409, 'INVENTORY_LOT_STORAGE_EXPIRED', { blockedLots: blocked.map((l) => ({ lotId: l.id, lotCode: l.code, onHand: available(l.id) })), maxStorageDays: product.maxStorageDays })
+        throw sourceRows ? sourceShortage() : failure(409, 'INVENTORY_INSUFFICIENT_STOCK')
       }
       for (const pick of picked) { rows.push(repo.insertMovement(sql, { ...base, lotId: pick.lotId, quantity: -pick.qty })); allocations.push(pick) }
       if (remainder > 0) { rows.push(repo.insertMovement(sql, { ...base, lotId: null, quantity: -remainder })); allocations.push({ lotId: null, qty: remainder }) }
@@ -203,7 +225,7 @@ export const lotWriterOf = (scope, body) => inventoryAuthority.require(scope, zC
 export function recordMovement(sql, scope, input, ctx) {
   const data = zRecordMovement.parse(input)
   if (data.reason === 'GOODS_RECEIPT') throw failure(422, 'INVENTORY_RECEIPT_REASON_RESERVED')
-  const result = appendMovement(sql, scope, { ...data, occurredAt: iso(data.occurredAt), requestId: ctx.requestId }, { now: ctx.now })
+  const result = appendMovement(sql, scope, { ...data, occurredAt: iso(data.occurredAt), requestId: ctx.requestId }, { now: ctx.now, requireSourceStock: true })
   return { response: { movement: result }, affected: { productId: result.productId, kind: result.kind, quantity: result.quantity, movementIds: result.movements.map((m) => m.id) } }
 }
 

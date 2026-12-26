@@ -1196,6 +1196,11 @@ also rejects retired classification terminology in live authoritative documents.
     "id": "FR-305",
     "primaryDomain": "project-manager",
     "useCase": "เปิดธรรมาภิบาลการส่งมอบจากเมนู เลือกโปรเจกต์ แล้วเข้าดูการตรวจทาน หลักฐาน และกิจกรรม"
+  },
+  {
+    "id": "FR-307",
+    "primaryDomain": "inventory",
+    "useCase": "ดูว่าแต่ละจุดจัดเก็บมีอะไรอยู่ ย้ายของออกจากจุดนั้น และเปิดตรวจนับจุดนั้นได้จากหน้าคลังสินค้า"
   }
 ]
 ```

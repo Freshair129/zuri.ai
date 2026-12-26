@@ -48,6 +48,7 @@ Generated navigation for current source documents in the governance grouping. A 
 - [LINE Ollama with a TEST ONLY GenesisRAG17 source](../change-requests/integration/line-ollama-test-only-genesisrag17-20261024.md)
 - [TEST ONLY natural-language LINE stock and published price](../change-requests/integration/line-product-facts-natural-language-20261024.md)
 - [TASK-ZAI-017 — FlowAccount additive FR-290 reassessment](../change-requests/integration/TASK017-FLOWACCOUNT-MCP-FR290-REASSESSMENT-20261022.md)
+- [Warehouse console, a place-first view of stock](../change-requests/inventory/warehouse-console-20261225.md)
 - [Managed binary knowledge parsing and immutable source locations](../change-requests/knowledge/binary-document-parsing-20261018.md)
 - [GenesisRAG17 Ownership and Reliability Implementation Plan](../change-requests/knowledge/genesisrag17-implementation-20261023.md)
 - [GenesisRAG17 ownership and reliability design](../change-requests/knowledge/genesisrag17-ownership-reliability-20261023.md)

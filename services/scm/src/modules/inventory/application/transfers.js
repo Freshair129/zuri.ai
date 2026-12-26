@@ -1,5 +1,5 @@
 import { STOCK_MOVEMENT_ENTITY } from '../../../kernel/inventory/inventory.js'
-import { transferRule } from '../../../kernel/inventory/warehouse-location.js'
+import { onHandAtLocation, transferRule } from '../../../kernel/inventory/warehouse-location.js'
 import { recordAudit } from '../../../infrastructure/evidence.js'
 import { appendMovement } from './stock-ledger.js'
 import * as repo from '../adapters/inventory-repo.js'
@@ -11,11 +11,9 @@ import * as wipRepo from '../adapters/wip-repo.js'
 // writer (so FEFO, the below-zero refusal and the shelf-life guard apply), the
 // receipt half's lot-intake increment undone (a transfer is not an arrival), and
 // one STOCK_TRANSFER_RECORDED audit. Business-wide on-hand is unchanged by
-// construction (BR-026). Used by the work orders' release / complete / cancel.
-//
-// Transitional scope: the standalone transfer command (transferStock) and the
-// location writers move with the stocktake/transfers group; only this core moves
-// now, because a work order cannot stage stock without it.
+// construction (BR-026). A transfer takes only what its source location holds
+// (INVENTORY_LOCATION_INSUFFICIENT_STOCK). Used by the work orders' release /
+// complete / cancel and the standalone transfer command.
 
 const failure = (status, code, details) => Object.assign(new Error(code), { status, code, retryable: false }, details === undefined ? {} : { details })
 
@@ -24,6 +22,16 @@ function requireLocation(sql, id, businessId) {
   const location = repo.locationById(sql, id)
   if (!location || location.businessId !== businessId) throw failure(422, 'WAREHOUSE_LOCATION_NOT_FOUND')
   return location
+}
+
+/**
+ * What one work order still has of a product at a location, from its own ledger
+ * rows. A return is capped by this: a run that already gave its buffer back
+ * holds none, and another run's units on the same bench are not its to return.
+ */
+export function heldForWorkOrder(sql, { workOrderId, productId, locationId }) {
+  const rows = wipRepo.movementsOf(sql, productId).filter((row) => row.workOrderId === workOrderId)
+  return Math.max(0, onHandAtLocation(rows, locationId))
 }
 
 /**
@@ -46,7 +54,7 @@ export function transferInTransaction(sql, scope, data, { business, workOrderId 
     reference, occurredAt, costSatang: data.costSatang ?? null, workOrderId, requestId,
     ...(data.serialNos?.length ? { serialNos: data.serialNos } : {}),
   }
-  const issued = appendMovement(sql, scope, { ...shared, kind: 'ISSUE', sourceLocationId: source.id, ...(data.lotId ? { lotId: data.lotId } : {}), ...(data.lotCode ? { lotCode: data.lotCode } : {}) }, { now })
+  const issued = appendMovement(sql, scope, { ...shared, kind: 'ISSUE', sourceLocationId: source.id, ...(data.lotId ? { lotId: data.lotId } : {}), ...(data.lotCode ? { lotCode: data.lotCode } : {}) }, { now, requireSourceStock: true })
 
   const lotTracked = product.trackingMode === 'LOT'
   const mirror = lotTracked && issued.allocations.length ? issued.allocations : [{ lotId: lotTracked ? issued.lotId : null, qty: data.quantity }]
