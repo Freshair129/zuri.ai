@@ -1,14 +1,17 @@
 'use client'
 
 // @req FR-036 — team manager exposes scoped memberships and active assignee load.
+// @req FR-089 — Team grouping management is added without changing FR-036 membership authority.
 // @spec SDD-015, BR-001, SEC-003, docs/features/FR-036-project-team.md
 // @tested tests/unit/project-team-service.test.js
+// @tested tests/unit/project-team-grouping.test.js
 import { useState } from 'react'
 import { useParams } from 'next/navigation'
 import { UserMinus, UserPlus } from 'lucide-react'
 import { Card, EmptyState, ErrorState, PageHeader, SectionTitle, StatusPill } from '@/components/ui'
 import { inactiveState } from '@/modules/identity/member-list-view'
 import { api, LoadingCard, useFetch } from '@/modules/project-manager/components/useApi'
+import ProjectTeamGrouping from '@/modules/project-manager/components/ProjectTeamGrouping'
 
 function MemberRow({ member, canManage, onRoleChange, onRemove }) {
   // @req FR-038 — a row that gives no access says so instead of showing a role.
@@ -147,6 +150,11 @@ export default function ProjectTeamPage() {
           )}
         </Card>
       </div>
+      <ProjectTeamGrouping
+        projectId={projectId}
+        businessId={data.businessId ?? data.workspace?.businessId ?? null}
+        projectMembers={data.members}
+      />
     </div>
   )
 }

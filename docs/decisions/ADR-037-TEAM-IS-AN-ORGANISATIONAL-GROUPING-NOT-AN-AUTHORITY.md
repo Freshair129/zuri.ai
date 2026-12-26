@@ -1,7 +1,7 @@
 ---
-version: "0.1.0b"
+version: "0.2.0b"
 created_at: "2026-08-19T12:40:00+07:00,CLAUDE"
-last_update: "2026-08-19T12:40:00+07:00,CLAUDE"
+last_update: "2026-12-26T09:00:00+07:00,CLAUDE"
 status: "beta"
 superseded_by: null
 attributes:
@@ -118,6 +118,20 @@ So: FR-089 adds the entity; the FR-036 surface is untouched by it; and the
 reconciliation of the two — whether the Team tab should show real Teams — is
 deliberately deferred and written down here so it is a decision someone takes
 rather than a mess someone finds.
+
+#### D5 update (2026-12-26): the Team tab shows real Teams
+
+The owner decided that Team cards stay on the FR-036 "ทีม" tab (quoted
+"อยู่ที่เดิม", given in chat to the lead session and relayed to the
+implementing session). This closes the question D5 deferred:
+
+- The FR-036 member list and `listProjectTeam` keep their name and meaning.
+- The tab adds two separate cards below it: Teams attached to the Project, and,
+  for viewers who may manage them, the Teams of the Business.
+- D1 and BR-018 are unchanged: a Team grants nothing, and the tab says so.
+
+The deferral sentences in D5 above, and in the FR-089 statement, record the
+position before this decision. The pinned FR-089 source row is not edited.
 
 ## Consequences
 
