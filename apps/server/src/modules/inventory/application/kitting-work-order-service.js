@@ -19,8 +19,9 @@ import {
 import { loadBusiness, notFound } from './inventory-authority'
 import { availableToPromiseFor } from './inventory-atp-service'
 import { appendMovement } from './inventory-stock-service'
+import { onHandAtLocation } from '../domain/warehouse-location'
 import { readInventoryValuation } from './inventory-valuation-service'
-import { transferInTransaction } from './location-transfer-service'
+import { heldForWorkOrder, transferInTransaction } from './location-transfer-service'
 
 // @req FR-177 — the only writer of `KittingWorkOrder`: the assembly of one
 //   finished gift set from one bill of materials.
@@ -230,9 +231,15 @@ export async function releaseKittingWorkOrder(id, input, { viewer, db = prisma, 
           quantity: line.grossQty, reason: 'KITTING_ISSUE', reference: `KWO:${order.code}`, occurredAt,
         }, { viewer, business, workOrderId: order.id })
       } else {
-        const movements = await tx.stockMovement.findMany({ where: { productId: line.componentProductId }, select: { quantity: true } })
+        const movements = await tx.stockMovement.findMany({ where: { productId: line.componentProductId }, select: { quantity: true, sourceLocationId: true, targetLocationId: true } })
         const onHand = stockOnHand(movements)
         if (onHand < line.grossQty) throw Object.assign(failure(409, 'INVENTORY_INSUFFICIENT_STOCK'), { details: { componentProductId: line.componentProductId, required: line.grossQty, onHand } })
+        // An order naming one location is completed from it, so it must hold the components now.
+        const workLocationId = order.wipLocationId ?? order.sourceLocationId
+        if (workLocationId) {
+          const held = onHandAtLocation(movements, workLocationId)
+          if (held < line.grossQty) throw Object.assign(failure(409, 'INVENTORY_LOCATION_INSUFFICIENT_STOCK'), { details: { componentProductId: line.componentProductId, locationId: workLocationId, onHand: held, requested: line.grossQty } })
+        }
       }
       staged.push({ componentProductId: line.componentProductId, quantity: line.grossQty })
     }
@@ -263,6 +270,9 @@ export async function completeKittingWorkOrder(id, input, { viewer, db = prisma,
     if (order.status === 'COMPLETED') throw failure(409, 'KITTING_WORK_ORDER_COMPLETED')
     if (order.status === 'CANCELLED') throw failure(409, 'KITTING_WORK_ORDER_CANCELLED')
     if (order.status === 'DRAFT') throw failure(409, 'KITTING_WORK_ORDER_NOT_RELEASED')
+    // A short run has posted its consumption and returned its buffer; a second
+    // completion would consume again and overwrite what the first recorded.
+    if (order.status === 'BLOCKED_SHORTAGE') throw failure(409, 'KITTING_WORK_ORDER_BLOCKED')
 
     const scrapQty = data.scrapQty ?? 0
     const attempts = data.assembledQty + scrapQty
@@ -306,7 +316,7 @@ export async function completeKittingWorkOrder(id, input, { viewer, db = prisma,
         reason: 'KITTING_CONSUMED', reference, occurredAt,
         sourceLocationId: order.wipLocationId ?? order.sourceLocationId ?? null,
         customerId: order.customerId ?? null, salesOrderId: order.salesOrderId ?? null, workOrderId: order.id,
-      }, { viewer })
+      }, { viewer, requireSourceStock: true })
       consumed.push({ componentProductId: line.componentProductId, quantity: useQty, onHandAfter: result.onHandAfter })
     }
 
@@ -329,7 +339,9 @@ export async function completeKittingWorkOrder(id, input, { viewer, db = prisma,
     const returned = []
     if (order.sourceLocationId && order.wipLocationId) {
       for (const line of lines) {
-        const unused = line.grossQty - perAttempt(line, attempts)
+        const spare = line.grossQty - perAttempt(line, attempts)
+        if (spare <= 0) continue
+        const unused = Math.min(spare, await heldForWorkOrder(tx, { workOrderId: order.id, productId: line.componentProductId, locationId: order.wipLocationId }))
         if (unused <= 0) continue
         await transferInTransaction(tx, {
           businessId: business.id, productId: line.componentProductId,

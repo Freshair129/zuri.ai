@@ -150,3 +150,119 @@ describe('FR-174 Warehouse locations and the located ledger', () => {
     expect(await prisma.warehouseLocation.findUnique({ where: { id: spare.id } })).not.toBeNull()
   })
 })
+
+describe('FR-174 A transfer takes only what its source location holds', () => {
+  const DOMAIN_LIST = ['projects', 'platform', 'inventory']
+  let biz, boss, masterId, from, to, other
+
+  const id = () => biz.id
+  const product = (code, extra = {}) => createProduct({ businessId: id(), code, productMasterId: masterId, name: code, ...extra }, { viewer: boss })
+  const receive = (productId, quantity, location, extra = {}) =>
+    recordMovement({ businessId: id(), productId, kind: 'RECEIPT', quantity, ...(location ? { targetLocationId: location.id } : {}), ...extra }, { viewer: boss })
+  const move = (productId, quantity, source, target, extra = {}) =>
+    transferStock({ businessId: id(), productId, sourceLocationId: source.id, targetLocationId: target.id, quantity, ...extra }, { viewer: boss })
+  const held = async (productId) => Object.fromEntries((await locationStock({ businessId: id(), productId, viewer: boss })).located.map((r) => [r.code, r.onHand]))
+  const rowCount = (productId) => prisma.stockMovement.count({ where: { productId } })
+  const shortage = { status: 409, message: 'INVENTORY_LOCATION_INSUFFICIENT_STOCK' }
+
+  beforeAll(async () => {
+    const portfolio = await createPortfolio({ code: 'PF-SRC', name: 'Source Group' })
+    const t = await createTenant({ portfolioId: portfolio.id, code: 'TNT-SRC', name: 'Source Tenant' })
+    biz = await createBusiness({ tenantId: t.id, code: 'BUS-SRC', name: 'Source Business' })
+    boss = makeViewer({ visibleBusinessIds: [id()], ownedBusinessIds: [id()], visibleDomains: DOMAIN_LIST })
+    const category = await createCategory({ businessId: id(), code: 'parts', nameTh: 'ชิ้นส่วน', nameEn: 'Parts' }, { viewer: boss })
+    masterId = (await createProductMaster({ businessId: id(), code: 'PM-SRC', categoryId: category.id, nameTh: 'ชิ้นส่วน', nameEn: 'Part' }, { viewer: boss })).id
+    from = await createLocation({ businessId: id(), code: 'SRC-A', name: 'ต้นทาง', type: 'TH_CENTRAL_RAW' }, { viewer: boss })
+    to = await createLocation({ businessId: id(), code: 'SRC-B', name: 'ปลายทาง', type: 'TH_FINISHED_GOODS' }, { viewer: boss })
+    other = await createLocation({ businessId: id(), code: 'SRC-C', name: 'อื่น', type: 'TH_CENTRAL_RAW' }, { viewer: boss })
+  })
+
+  it('AC-174.8 — stock held elsewhere or unlocated does not count toward the source', async () => {
+    const p = await product('SRC-PLAIN')
+    await receive(p.id, 10, from)
+    await receive(p.id, 100, other)
+    await receive(p.id, 100, null)
+    const before = await rowCount(p.id)
+
+    await expect(move(p.id, 11, from, to)).rejects.toMatchObject({ ...shortage, details: { locationId: from.id, onHand: 10, requested: 11 } })
+    expect(await rowCount(p.id)).toBe(before)
+
+    await move(p.id, 10, from, to)
+    await expect(move(p.id, 1, from, to)).rejects.toMatchObject(shortage)
+    expect(await held(p.id)).toEqual({ 'SRC-A': 0, 'SRC-B': 10, 'SRC-C': 100 })
+  })
+
+  it('AC-174.9 — FEFO picks only from the lots the source location holds', async () => {
+    const p = await product('SRC-LOT', { trackingMode: 'LOT' })
+    await receive(p.id, 50, other, { lotCode: 'EARLY', expiresAt: '2027-01-01' })
+    await receive(p.id, 20, from, { lotCode: 'LATE', expiresAt: '2028-01-01' })
+    const late = await prisma.productLot.findFirst({ where: { productId: p.id, code: 'LATE' } })
+
+    await expect(move(p.id, 21, from, to)).rejects.toMatchObject(shortage)
+    await expect(move(p.id, 1, from, to, { lotCode: 'EARLY' })).rejects.toMatchObject(shortage)
+
+    const moved = await move(p.id, 15, from, to)
+    expect(moved.allocations).toEqual([{ lotId: late.id, qty: 15 }])
+  })
+
+  it('AC-174.9 — a lot drawn down by an unlocated issue gives the source no more than the lot still has', async () => {
+    const p = await product('SRC-LOT-DRAWN', { trackingMode: 'LOT' })
+    await receive(p.id, 30, from, { lotCode: 'DRAWN' })
+    await receive(p.id, 30, from, { lotCode: 'WHOLE' })
+    const drawn = await prisma.productLot.findFirst({ where: { productId: p.id, code: 'DRAWN' } })
+    const whole = await prisma.productLot.findFirst({ where: { productId: p.id, code: 'WHOLE' } })
+    await recordMovement({ businessId: id(), productId: p.id, kind: 'ISSUE', quantity: 25, lotId: drawn.id }, { viewer: boss })
+
+    const moved = await move(p.id, 30, from, to)
+    expect(moved.allocations).toEqual([{ lotId: drawn.id, qty: 5 }, { lotId: whole.id, qty: 25 }])
+  })
+
+  it('AC-174.9 — a location short of loose units still moves what its lots cover', async () => {
+    const p = await product('SRC-LOT-LOOSE', { trackingMode: 'LOT' })
+    await receive(p.id, 20, from, { lotCode: 'L1' })
+    await receive(p.id, 20, null, { lotCode: 'L1' })
+    await recordMovement({ businessId: id(), productId: p.id, kind: 'ADJUSTMENT', quantity: 5 }, { viewer: boss })
+    await recordMovement({ businessId: id(), productId: p.id, kind: 'ADJUSTMENT', quantity: -3, sourceLocationId: from.id }, { viewer: boss })
+    const lot = await prisma.productLot.findFirst({ where: { productId: p.id, code: 'L1' } })
+
+    expect((await move(p.id, 10, from, to)).allocations).toEqual([{ lotId: lot.id, qty: 10 }])
+  })
+
+  it('AC-174.10 — a serial unit moves only from the location that holds it', async () => {
+    const p = await product('SRC-SERIAL', { trackingMode: 'SERIAL' })
+    await receive(p.id, 1, from, { serialNos: ['SN-A'] })
+    await receive(p.id, 1, other, { serialNos: ['SN-C'] })
+
+    await expect(move(p.id, 1, from, to, { serialNos: ['SN-C'] })).rejects.toMatchObject(shortage)
+    await move(p.id, 1, from, to, { serialNos: ['SN-A'] })
+    expect(await held(p.id)).toEqual({ 'SRC-A': 0, 'SRC-B': 1, 'SRC-C': 1 })
+  })
+
+  it('AC-174.12 — a plain issue naming a source takes only what that location holds', async () => {
+    const p = await product('SRC-ISSUE')
+    await receive(p.id, 5, from)
+    await receive(p.id, 100, null)
+    const issue = (quantity, source) =>
+      recordMovement({ businessId: id(), productId: p.id, kind: 'ISSUE', quantity, ...(source ? { sourceLocationId: source.id } : {}) }, { viewer: boss })
+    const before = await rowCount(p.id)
+
+    await expect(issue(6, from)).rejects.toMatchObject({ ...shortage, details: { locationId: from.id, onHand: 5, requested: 6 } })
+    expect(await rowCount(p.id)).toBe(before)
+
+    await issue(5, from)
+    await expect(issue(1, from)).rejects.toMatchObject(shortage)
+    // Legacy unlocated stock stays usable by a caller that names no location.
+    expect((await issue(100)).onHandAfter).toBe(0)
+  })
+
+  it('AC-174.11 — two transfers racing for the same stock cannot both take it', async () => {
+    const p = await product('SRC-RACE')
+    await receive(p.id, 10, from)
+    await receive(p.id, 10, other)
+
+    const results = await Promise.allSettled([move(p.id, 8, from, to), move(p.id, 8, from, to)])
+    expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1)
+    expect(results.find((r) => r.status === 'rejected').reason).toMatchObject(shortage)
+    expect((await held(p.id))['SRC-A']).toBe(2)
+  })
+})

@@ -15,9 +15,10 @@ import {
   zOpenCustomizationWorkOrder,
   zWorkOrderAction,
 } from '../domain/inventory-wip'
+import { onHandAtLocation } from '../domain/warehouse-location'
 import { loadBusiness, notFound } from './inventory-authority'
 import { appendMovement } from './inventory-stock-service'
-import { transferInTransaction } from './location-transfer-service'
+import { heldForWorkOrder, transferInTransaction } from './location-transfer-service'
 import { readInventoryValuation } from './inventory-valuation-service'
 
 // @req FR-176 — the only writer of `CustomizationWorkOrder`: the durable record
@@ -256,9 +257,15 @@ export async function releaseCustomizationWorkOrder(id, input, { viewer, db = pr
     } else {
       // No locations modelled: prove the stock exists before promising the
       // shop floor it does, using the same recomputed on-hand the ledger uses.
-      const movements = await tx.stockMovement.findMany({ where: { productId: order.rawProductId }, select: { quantity: true } })
+      const movements = await tx.stockMovement.findMany({ where: { productId: order.rawProductId }, select: { quantity: true, sourceLocationId: true, targetLocationId: true } })
       const onHand = movements.reduce((sum, m) => sum + m.quantity, 0)
       if (onHand < grossQty) throw Object.assign(failure(409, 'INVENTORY_INSUFFICIENT_STOCK'), { details: { required: grossQty, onHand } })
+      // An order naming one location is completed from it, so it must hold the stock now.
+      const workLocationId = order.wipLocationId ?? order.sourceLocationId
+      if (workLocationId) {
+        const held = onHandAtLocation(movements, workLocationId)
+        if (held < grossQty) throw Object.assign(failure(409, 'INVENTORY_LOCATION_INSUFFICIENT_STOCK'), { details: { locationId: workLocationId, onHand: held, requested: grossQty } })
+      }
     }
 
     const updated = await casUpdate(tx, order, { status: 'IN_PROGRESS', issuedQty: grossQty, startedAt: occurredAt })
@@ -309,7 +316,7 @@ export async function completeCustomizationWorkOrder(id, input, { viewer, db = p
         reason: 'CUSTOMIZATION_CONSUMED', reference, occurredAt,
         sourceLocationId: order.wipLocationId ?? order.sourceLocationId ?? null,
         customerId: order.customerId ?? null, salesOrderId: order.salesOrderId ?? null, workOrderId: order.id,
-      }, { viewer })
+      }, { viewer, requireSourceStock: true })
     }
     // A misprinted tumbler is a loss, not inventory: it is issued out of stock
     // and never received into the quarantine location as though it could still
@@ -322,7 +329,7 @@ export async function completeCustomizationWorkOrder(id, input, { viewer, db = p
         reason: 'CUSTOMIZATION_SCRAP', reference, occurredAt,
         sourceLocationId: order.wipLocationId ?? order.sourceLocationId ?? null,
         customerId: order.customerId ?? null, salesOrderId: order.salesOrderId ?? null, workOrderId: order.id,
-      }, { viewer })
+      }, { viewer, requireSourceStock: true })
     }
 
     // 2. The branded output arrives, carrying the raw landed cost plus this
@@ -346,11 +353,14 @@ export async function completeCustomizationWorkOrder(id, input, { viewer, db = p
     // 3. The unused buffer is still blank hardware. It goes back to the raw
     //    store rather than sitting on a bench nobody counts.
     let returned = null
-    if (rule.run.unusedBufferQty > 0 && order.wipLocationId && order.sourceLocationId) {
+    const toReturn = rule.run.unusedBufferQty > 0 && order.wipLocationId && order.sourceLocationId
+      ? Math.min(rule.run.unusedBufferQty, await heldForWorkOrder(tx, { workOrderId: order.id, productId: raw.id, locationId: order.wipLocationId }))
+      : 0
+    if (toReturn > 0) {
       returned = await transferInTransaction(tx, {
         businessId: business.id, productId: raw.id,
         sourceLocationId: order.wipLocationId, targetLocationId: order.sourceLocationId,
-        quantity: rule.run.unusedBufferQty, reason: 'CUSTOMIZATION_BUFFER_RETURNED', reference, occurredAt,
+        quantity: toReturn, reason: 'CUSTOMIZATION_BUFFER_RETURNED', reference, occurredAt,
       }, { viewer, business, workOrderId: order.id })
     }
 
@@ -408,17 +418,20 @@ export async function cancelCustomizationWorkOrder(id, input, { viewer, db = pri
     // it is a write-off a person decides (BR-028).
     let returned = null
     const unworked = Math.max(0, order.issuedQty - order.completedQty - order.scrapQty)
-    if (unworked > 0 && order.wipLocationId && order.sourceLocationId) {
+    const toReturn = unworked > 0 && order.wipLocationId && order.sourceLocationId
+      ? Math.min(unworked, await heldForWorkOrder(tx, { workOrderId: order.id, productId: order.rawProductId, locationId: order.wipLocationId }))
+      : 0
+    if (toReturn > 0) {
       returned = await transferInTransaction(tx, {
         businessId: business.id, productId: order.rawProductId,
         sourceLocationId: order.wipLocationId, targetLocationId: order.sourceLocationId,
-        quantity: unworked, reason: 'CUSTOMIZATION_CANCELLED', reference: `CWO:${order.code}`, occurredAt,
+        quantity: toReturn, reason: 'CUSTOMIZATION_CANCELLED', reference: `CWO:${order.code}`, occurredAt,
       }, { viewer, business, workOrderId: order.id })
     }
     const updated = await casUpdate(tx, order, { status: 'CANCELLED', cancelledAt: occurredAt })
     await recordAudit(tx, {
       entityType: CUSTOMIZATION_WORK_ORDER_ENTITY, entityId: order.id, action: 'CUSTOMIZATION_WORK_ORDER_CANCELLED', actorId: actor(viewer),
-      payload: { businessId: business.id, code: order.code, returnedQty: unworked, reason: data.reason ?? null, version: order.version + 1 },
+      payload: { businessId: business.id, code: order.code, returnedQty: toReturn, reason: data.reason ?? null, version: order.version + 1 },
     })
     return { order: customizationDto(updated), returned }
   })
