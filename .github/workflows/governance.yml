@@ -683,7 +683,25 @@ jobs:
           set -euo pipefail
           project="conversation-runtime-smoke-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           compose=(docker compose --project-name "$project" -f services/conversation-runtime/docker-compose.smoke.yml)
-          cleanup() { "${compose[@]}" down --remove-orphans >/dev/null 2>&1 || true; }
+          # Every assertion below is a bare `test`, so report which one failed and
+          # what the containers looked like before `down` removes them.
+          diagnose() {
+            set +e
+            echo "::group::smoke diagnostics"
+            "${compose[@]}" ps --all
+            for id in $("${compose[@]}" ps --all --quiet); do
+              docker inspect --format '{{.Name}} status={{.State.Status}} exit_code={{.State.ExitCode}} oom_killed={{.State.OOMKilled}} started={{.State.StartedAt}} finished={{.State.FinishedAt}}' "$id"
+              docker inspect --format '{{json .State.Health}}' "$id"
+            done
+            "${compose[@]}" logs --no-color --timestamps
+            echo "::endgroup::"
+          }
+          cleanup() {
+            status=$?
+            if [ "$status" -ne 0 ]; then diagnose; fi
+            "${compose[@]}" down --remove-orphans >/dev/null 2>&1 || true
+          }
+          trap 'echo "::error::smoke assertion failed (exit $?) at script line $LINENO: $BASH_COMMAND"' ERR
           trap cleanup EXIT
           "${compose[@]}" up -d --build
           container="$("${compose[@]}" ps -q conversation-runtime)"
@@ -698,12 +716,18 @@ jobs:
           test "$live" = "200"
           ready="$(curl --silent --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:${port}/readyz" || true)"
           test "$ready" = "200"
+          echo "smoke phase=ready"
           for attempt in $(seq 1 15); do
             health="$(docker inspect --format '{{.State.Health.Status}}' "$container")"
             if [ "$health" = "healthy" ]; then break; fi
             sleep 1
           done
           test "$health" = "healthy"
+          echo "smoke phase=healthy"
+          # `prepare` is held until the release below, and the Runtime gives up on it
+          # after its 10 s Core timeout. Offer the job only now, so image start and
+          # health probe time cannot eat into that window.
+          "${compose[@]}" exec -T smoke-core node -e "fetch('http://127.0.0.1:4010/test/arm',{method:'POST'}).then(r=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))"
           smoke_core_state() {
             "${compose[@]}" exec -T smoke-core node -e "fetch('http://127.0.0.1:4010/test/state').then(r=>r.json()).then(v=>process.stdout.write(JSON.stringify(v))).catch(()=>process.exit(1))"
           }
@@ -714,6 +738,7 @@ jobs:
           done
           test -n "$state"
           [[ "$state" == *'"prepareEntered":true'* ]]
+          echo "smoke phase=prepare-held"
           docker stop --time 10 "$container" >/dev/null 2>&1 &
           stop_pid=$!
           ready_during_drain="200"
@@ -723,8 +748,11 @@ jobs:
             sleep 0.2
           done
           test "$ready_during_drain" = "503"
+          echo "smoke phase=draining"
           "${compose[@]}" exec -T smoke-core node -e "fetch('http://127.0.0.1:4010/test/release',{method:'POST'}).then(r=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))"
+          echo "smoke phase=released"
           wait "$stop_pid"
+          echo "smoke phase=stopped"
           state="$(docker inspect --format '{{.State.Status}}' "$container")"
           exit_code="$(docker inspect --format '{{.State.ExitCode}}' "$container")"
           test "$state" = "exited"
