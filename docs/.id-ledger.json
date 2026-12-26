@@ -432,6 +432,7 @@
     "FR-303",
     "FR-304",
     "FR-305",
+    "FR-307",
     "NFR-001",
     "NFR-002",
     "NFR-003",
@@ -869,6 +870,8 @@
     "ADR-125",
     "ADR-126",
     "ADR-127",
+    "ADR-129",
+    "ADR-130",
     "ZV2-CR-001",
     "ZV2-CR-002",
     "ZV2-CR-003",
@@ -878,9 +881,7 @@
     "ZV2-CR-007",
     "ZV2-CR-008",
     "ZV2-CR-009",
-    "ZV2-CR-010",
-    "FR-307",
-    "ADR-129"
+    "ZV2-CR-010"
   ],
   "ids": {
     "BR-001": {
@@ -11445,6 +11446,32 @@
         }
       ]
     },
+    "ADR-129": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md",
+      "status": "current",
+      "statement_digest": "8309c34d7dfa8d60b70884dbf1aeb6ec2023b713dabc0e92c155987e8b30019d",
+      "history": [
+        {
+          "anchor": "the warehouse slot opens as a place first view",
+          "since": "2026-12-25",
+          "reason": "declared"
+        }
+      ]
+    },
+    "ADR-130": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md",
+      "status": "current",
+      "statement_digest": "20cbf3f198e39d873f0c5b2d538a5a1b0e81f8925da19d30fbb5df268bd82a48",
+      "history": [
+        {
+          "anchor": "restaurant bundle",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
     "ZV2-CR-001": {
       "family": "ZV2-CR",
       "source": "docs/changes/ZV2-CR-001-MANAGED-LOCAL-FILES-AND-CACHE.md",
@@ -11571,19 +11598,6 @@
         {
           "anchor": "asset evidence intake execution",
           "since": "2026-09-02",
-          "reason": "declared"
-        }
-      ]
-    },
-    "ADR-129": {
-      "family": "ADR",
-      "source": "docs/decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md",
-      "status": "current",
-      "statement_digest": "8309c34d7dfa8d60b70884dbf1aeb6ec2023b713dabc0e92c155987e8b30019d",
-      "history": [
-        {
-          "anchor": "the warehouse slot opens as a place first view",
-          "since": "2026-12-25",
           "reason": "declared"
         }
       ]
