@@ -42,7 +42,7 @@
     "requirementCount": 300,
     "verifiedRequirementCount": 246,
     "progressPercent": 91.2,
-    "gapCount": 116,
+    "gapCount": 115,
     "gaps": [
       {
         "domain": "agent",
@@ -303,6 +303,7 @@
           "apps/server/tests/integration/fr308-restaurant-modules.test.js",
           "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
           "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/unit/business-capabilities.test.js",
           "apps/server/tests/unit/business-provisioning-template.test.js",
           "apps/server/tests/unit/mobile-nav.test.js"
@@ -336,6 +337,7 @@
           "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/phase-b-recovery.test.js",
           "apps/server/tests/integration/phase-b-web-recovery.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -379,6 +381,7 @@
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
           "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
           "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
           "apps/server/tests/integration/xlsx-intake.test.js",
           "apps/server/tests/unit/asset-management-navigation.test.js",
@@ -1065,6 +1068,7 @@
           "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/phase-b-recovery.test.js",
           "apps/server/tests/integration/phase-b-web-recovery.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -1106,6 +1110,7 @@
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
           "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
           "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
           "apps/server/tests/integration/xlsx-intake.test.js",
           "apps/server/tests/unit/asset-management-navigation.test.js",
@@ -1770,34 +1775,6 @@
         "evidence": [
           "/assets/receiving",
           "/projects/[projectId]/domain-view"
-        ]
-      },
-      {
-        "domain": "project-manager",
-        "id": "API-OPENAPI-001",
-        "severity": "high",
-        "check": "httpApi",
-        "summary": "API route is not represented in the machine-readable OpenAPI generator",
-        "evidence": [
-          "/api/booking/availability",
-          "/api/booking/blocks",
-          "/api/booking/blocks/[id]/end",
-          "/api/booking/branches",
-          "/api/booking/displays",
-          "/api/booking/displays/[id]/revoke",
-          "/api/booking/queue-tickets",
-          "/api/booking/queue-tickets/[id]",
-          "/api/booking/reservations",
-          "/api/booking/reservations/[id]",
-          "/api/booking/reservations/[id]/status",
-          "/api/booking/resources",
-          "/api/booking/resources/[id]",
-          "/api/booking/resources/[id]/blocks",
-          "/api/booking/service-hours",
-          "/api/businesses/[id]/preset",
-          "/api/display/pair",
-          "/api/display/queue",
-          "/api/display/ticket"
         ]
       },
       {
@@ -2772,10 +2749,12 @@
           "apps/server/src/app/api/businesses/[id]/preset/route.js",
           "apps/server/src/modules/business/application/business-capability-service.js",
           "apps/server/src/modules/business/application/business-module-access.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
           "apps/server/tests/integration/fr169-business-capability.test.js",
           "apps/server/tests/integration/fr308-restaurant-modules.test.js",
           "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
           "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/unit/business-capabilities.test.js",
           "apps/server/tests/unit/business-provisioning-template.test.js",
           "apps/server/tests/unit/mobile-nav.test.js"
@@ -2803,6 +2782,7 @@
           "apps/server/src/app/api/booking/resources/route.js",
           "apps/server/src/app/api/booking/service-hours/route.js",
           "apps/server/src/config/domains.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
           "apps/server/src/modules/project-manager/application/backup-service.js",
           "apps/server/tests/e2e/fr041-business-first.spec.js",
           "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
@@ -2818,6 +2798,7 @@
           "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/phase-b-recovery.test.js",
           "apps/server/tests/integration/phase-b-web-recovery.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -2863,6 +2844,7 @@
           "apps/server/src/app/api/display/ticket/route.js",
           "apps/server/src/config/domains.js",
           "apps/server/src/context/ScopeContext.jsx",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
           "apps/server/tests/e2e/fr041-business-first.spec.js",
           "apps/server/tests/e2e/fr046-entry-contract.spec.js",
           "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
@@ -2870,6 +2852,7 @@
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
           "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
           "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
           "apps/server/tests/integration/xlsx-intake.test.js",
           "apps/server/tests/unit/asset-management-navigation.test.js",
@@ -3332,7 +3315,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 390,
+            "openApiPaths": 409,
             "missingFromOpenApi": 0
           }
         },
@@ -3922,7 +3905,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 2,
-          "testCount": 7,
+          "testCount": 8,
           "evidence": [
             "apps/server/src/modules/booking/application/open-module-work.js",
             "apps/server/src/modules/booking/components/RestaurantModulesCard.jsx",
@@ -3930,6 +3913,7 @@
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-provisioning-template.test.js",
             "apps/server/tests/unit/mobile-nav.test.js"
@@ -3941,7 +3925,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 7,
-          "testCount": 38,
+          "testCount": 39,
           "evidence": [
             "apps/server/src/modules/booking/application/allocation-service.js",
             "apps/server/src/modules/booking/application/branch-options.js",
@@ -3964,6 +3948,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -3996,7 +3981,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 3,
-          "testCount": 26,
+          "testCount": 27,
           "evidence": [
             "apps/server/src/modules/booking/application/queue-service.js",
             "apps/server/src/modules/booking/components/BookingScreen.jsx",
@@ -4008,6 +3993,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
@@ -4126,6 +4112,7 @@
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-provisioning-template.test.js",
             "apps/server/tests/unit/mobile-nav.test.js"
@@ -4158,6 +4145,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -4200,6 +4188,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
@@ -4568,7 +4557,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 390,
+            "openApiPaths": 409,
             "missingFromOpenApi": 0
           }
         },
@@ -6118,7 +6107,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 38,
+          "testCount": 39,
           "evidence": [
             "apps/server/src/modules/identity/rbac.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
@@ -6135,6 +6124,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -6167,7 +6157,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 26,
+          "testCount": 27,
           "evidence": [
             "apps/server/src/modules/identity/display-device-service.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
@@ -6177,6 +6167,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
@@ -6240,7 +6231,7 @@
           "details": {
             "routes": 39,
             "inventoried": 37,
-            "openApiPaths": 390,
+            "openApiPaths": 409,
             "missingFromOpenApi": 1
           }
         },
@@ -6712,6 +6703,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -6752,6 +6744,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
@@ -7200,7 +7193,7 @@
           "details": {
             "routes": 19,
             "inventoried": 19,
-            "openApiPaths": 390,
+            "openApiPaths": 409,
             "missingFromOpenApi": 0
           }
         },
@@ -7781,7 +7774,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 390,
+            "openApiPaths": 409,
             "missingFromOpenApi": 0
           }
         },
@@ -9069,7 +9062,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 390,
+            "openApiPaths": 409,
             "missingFromOpenApi": 0
           }
         },
@@ -9311,7 +9304,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 390,
+            "openApiPaths": 409,
             "missingFromOpenApi": 0
           }
         },
@@ -9565,7 +9558,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 390,
+            "openApiPaths": 409,
             "missingFromOpenApi": 0
           }
         },
@@ -9975,7 +9968,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 390,
+            "openApiPaths": 409,
             "missingFromOpenApi": 0
           }
         },
@@ -10273,7 +10266,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 390,
+            "openApiPaths": 409,
             "missingFromOpenApi": 0
           }
         },
@@ -12840,16 +12833,18 @@
           "title": "Restaurant module switches and business-type preset",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 3,
-          "testCount": 7,
+          "codeCount": 4,
+          "testCount": 8,
           "evidence": [
             "apps/server/src/app/api/businesses/[id]/preset/route.js",
             "apps/server/src/modules/business/application/business-capability-service.js",
             "apps/server/src/modules/business/application/business-module-access.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/tests/integration/fr169-business-capability.test.js",
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-provisioning-template.test.js",
             "apps/server/tests/unit/mobile-nav.test.js"
@@ -12860,8 +12855,8 @@
           "title": "Bookable resources with a hierarchy and staff reservations",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 16,
-          "testCount": 38,
+          "codeCount": 17,
+          "testCount": 39,
           "evidence": [
             "apps/server/src/app/(pm)/booking/page.jsx",
             "apps/server/src/app/(pm)/booking/reservations/page.jsx",
@@ -12878,6 +12873,7 @@
             "apps/server/src/app/api/booking/resources/route.js",
             "apps/server/src/app/api/booking/service-hours/route.js",
             "apps/server/src/config/domains.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/src/modules/project-manager/application/backup-service.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
@@ -12893,6 +12889,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -12924,8 +12921,8 @@
           "title": "Walk-in queue and queue display",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 12,
-          "testCount": 26,
+          "codeCount": 13,
+          "testCount": 27,
           "evidence": [
             "apps/server/src/app/(pm)/booking/displays/page.jsx",
             "apps/server/src/app/(pm)/booking/page.jsx",
@@ -12939,6 +12936,7 @@
             "apps/server/src/app/api/display/ticket/route.js",
             "apps/server/src/config/domains.js",
             "apps/server/src/context/ScopeContext.jsx",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr046-entry-contract.spec.js",
             "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
@@ -12946,6 +12944,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
@@ -12992,44 +12991,17 @@
           }
         },
         "httpApi": {
-          "status": "partial",
+          "status": "verified",
           "evidence": [
             "docs/appendices/A-api-spec.md",
             "src/modules/project-manager/api-docs/openapi.js"
           ],
-          "gaps": [
-            {
-              "id": "API-OPENAPI-001",
-              "severity": "high",
-              "summary": "API route is not represented in the machine-readable OpenAPI generator",
-              "evidence": [
-                "/api/booking/availability",
-                "/api/booking/blocks",
-                "/api/booking/blocks/[id]/end",
-                "/api/booking/branches",
-                "/api/booking/displays",
-                "/api/booking/displays/[id]/revoke",
-                "/api/booking/queue-tickets",
-                "/api/booking/queue-tickets/[id]",
-                "/api/booking/reservations",
-                "/api/booking/reservations/[id]",
-                "/api/booking/reservations/[id]/status",
-                "/api/booking/resources",
-                "/api/booking/resources/[id]",
-                "/api/booking/resources/[id]/blocks",
-                "/api/booking/service-hours",
-                "/api/businesses/[id]/preset",
-                "/api/display/pair",
-                "/api/display/queue",
-                "/api/display/ticket"
-              ]
-            }
-          ],
+          "gaps": [],
           "details": {
             "routes": 223,
             "inventoried": 223,
-            "openApiPaths": 390,
-            "missingFromOpenApi": 19
+            "openApiPaths": 409,
+            "missingFromOpenApi": 0
           }
         },
         "mcp": {
@@ -13182,33 +13154,6 @@
           "evidence": [
             "/assets/receiving",
             "/projects/[projectId]/domain-view"
-          ]
-        },
-        {
-          "id": "API-OPENAPI-001",
-          "severity": "high",
-          "check": "httpApi",
-          "summary": "API route is not represented in the machine-readable OpenAPI generator",
-          "evidence": [
-            "/api/booking/availability",
-            "/api/booking/blocks",
-            "/api/booking/blocks/[id]/end",
-            "/api/booking/branches",
-            "/api/booking/displays",
-            "/api/booking/displays/[id]/revoke",
-            "/api/booking/queue-tickets",
-            "/api/booking/queue-tickets/[id]",
-            "/api/booking/reservations",
-            "/api/booking/reservations/[id]",
-            "/api/booking/reservations/[id]/status",
-            "/api/booking/resources",
-            "/api/booking/resources/[id]",
-            "/api/booking/resources/[id]/blocks",
-            "/api/booking/service-hours",
-            "/api/businesses/[id]/preset",
-            "/api/display/pair",
-            "/api/display/queue",
-            "/api/display/ticket"
           ]
         },
         {
@@ -14153,10 +14098,12 @@
             "apps/server/src/app/api/businesses/[id]/preset/route.js",
             "apps/server/src/modules/business/application/business-capability-service.js",
             "apps/server/src/modules/business/application/business-module-access.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/tests/integration/fr169-business-capability.test.js",
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/business-capabilities.test.js",
             "apps/server/tests/unit/business-provisioning-template.test.js",
             "apps/server/tests/unit/mobile-nav.test.js"
@@ -14183,6 +14130,7 @@
             "apps/server/src/app/api/booking/resources/route.js",
             "apps/server/src/app/api/booking/service-hours/route.js",
             "apps/server/src/config/domains.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/src/modules/project-manager/application/backup-service.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
@@ -14198,6 +14146,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -14242,6 +14191,7 @@
             "apps/server/src/app/api/display/ticket/route.js",
             "apps/server/src/config/domains.js",
             "apps/server/src/context/ScopeContext.jsx",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr046-entry-contract.spec.js",
             "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
@@ -14249,6 +14199,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
             "apps/server/tests/unit/asset-management-navigation.test.js",
@@ -28092,8 +28043,8 @@
           "title": "Restaurant module switches and business-type preset",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 6,
-          "testCount": 7
+          "codeCount": 7,
+          "testCount": 8
         }
       ],
       "evidence": [
@@ -28103,10 +28054,12 @@
         "apps/server/src/modules/booking/components/RestaurantModulesCard.jsx",
         "apps/server/src/modules/business/application/business-capability-service.js",
         "apps/server/src/modules/business/application/business-module-access.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/tests/integration/fr169-business-capability.test.js",
         "apps/server/tests/integration/fr308-restaurant-modules.test.js",
         "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
         "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/unit/business-capabilities.test.js",
         "apps/server/tests/unit/business-provisioning-template.test.js",
         "apps/server/tests/unit/mobile-nav.test.js"
@@ -28139,8 +28092,8 @@
           "title": "Bookable resources with a hierarchy and staff reservations",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 25,
-          "testCount": 38
+          "codeCount": 26,
+          "testCount": 39
         }
       ],
       "evidence": [
@@ -28168,6 +28121,7 @@
         "apps/server/src/modules/booking/components/booking-client.js",
         "apps/server/src/modules/booking/domain/availability.js",
         "apps/server/src/modules/identity/rbac.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/backup-service.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
@@ -28183,6 +28137,7 @@
         "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/phase-b-recovery.test.js",
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
         "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -28236,8 +28191,8 @@
           "title": "Walk-in queue and queue display",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 20,
-          "testCount": 26
+          "codeCount": 21,
+          "testCount": 27
         }
       ],
       "evidence": [
@@ -28261,6 +28216,7 @@
         "apps/server/src/modules/booking/components/BookingScreen.jsx",
         "apps/server/src/modules/booking/components/booking-client.js",
         "apps/server/src/modules/identity/display-device-service.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr046-entry-contract.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
@@ -28268,6 +28224,7 @@
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
         "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
         "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
         "apps/server/tests/integration/xlsx-intake.test.js",
         "apps/server/tests/unit/asset-management-navigation.test.js",
