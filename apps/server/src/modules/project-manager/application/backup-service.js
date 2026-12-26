@@ -503,6 +503,10 @@ export const SNAPSHOT_MODELS = [
   'bookableResource', 'serviceHours', 'reservation', 'queueTicket',
   'floorPlan', 'floorPlanVersion', 'floor', 'floorLayer', 'floorElement',
   'tableSession', 'resourceAllocation', 'resourceBlock', 'floorStaffAssignment',
+  // @req FR-315, FR-316 — shift settings, shifts and time punches (ADR-132) hang
+  // off Business, Branch, Person and Employment. Parents first; a correction
+  // punch restores after the one it replaces (restoreOrder below).
+  'shiftPolicy', 'staffWorkProfile', 'workPosition', 'shiftTemplate', 'shift', 'timePunch',
   // @req FR-133, FR-134, FR-135, FR-136 — Asset truth and its evidence,
   // reference, temporal and calculation history are one recoverable unit.
   // Parent rows precede children for restore; reverse deletion preserves FKs.
@@ -610,14 +614,14 @@ export const SNAPSHOT_EXCLUDED_MODELS = {
 }
 
 // @req FR-309 — a resource tree restores parents before children (self foreign key).
-export function parentsFirst(rows) {
+export function parentsFirst(rows, parentKey = 'parentResourceId') {
   const byId = new Map(rows.map((row) => [row.id, row]))
   const ordered = []
   const placed = new Set()
   const place = (row) => {
     if (!row || placed.has(row.id)) return
     placed.add(row.id)
-    place(byId.get(row.parentResourceId))
+    place(byId.get(row[parentKey]))
     ordered.push(row)
   }
   rows.forEach(place)
@@ -2748,7 +2752,8 @@ export async function importSnapshot(snapshot, {
         const rows = model === 'archiveManifest'
           ? preview.archiveRecovery.manifestRows
           : model === 'pricingRuleSet' ? preview.pricingRecovery.ruleRows
-            : model === 'bookableResource' ? parentsFirst(snapshot.tables[model] || []) : snapshot.tables[model] || []
+            : model === 'bookableResource' ? parentsFirst(snapshot.tables[model] || [])
+              : model === 'timePunch' ? parentsFirst(snapshot.tables[model] || [], 'replacesId') : snapshot.tables[model] || []
         for (const row of rows) await tx[model].create({ data: restoredRow(model, row, { lineWorkerMemoryRecovery: preview.lineWorkerMemoryRecovery }) })
       }
       for (const mount of normalizedRemounts) {

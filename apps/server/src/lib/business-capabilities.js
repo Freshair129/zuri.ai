@@ -24,6 +24,9 @@ export const BUSINESS_CAPABILITIES = {
   reservations: { default: false, built: true },
   walkInQueue: { default: false, built: true },
   tableService: { default: false, built: false },
+  // @req FR-315 — shift schedule and live board (ADR-132): a core module any
+  // Business can turn on, off by default.
+  shifts: { default: false, built: true },
 }
 
 /** @req FR-308 — a business-type preset is the set of modules it turns on. */

@@ -1,5 +1,5 @@
 {
-  "schemaSha256": "f897435785d7bb0353bf907fd0925b7759d32f4cebda6ddda56e60770c9918fa",
+  "schemaSha256": "a65161f52632888c53aa218899a4c74a0ba8a34d18369a603a28b17d06bdd29e",
   "applicationTables": [
     {
       "modelName": "AccessInvite",
@@ -1062,6 +1062,21 @@
       "tableName": "Session"
     },
     {
+      "modelName": "Shift",
+      "schemaName": "public",
+      "tableName": "Shift"
+    },
+    {
+      "modelName": "ShiftPolicy",
+      "schemaName": "public",
+      "tableName": "ShiftPolicy"
+    },
+    {
+      "modelName": "ShiftTemplate",
+      "schemaName": "public",
+      "tableName": "ShiftTemplate"
+    },
+    {
       "modelName": "SotDataPlaneKey",
       "schemaName": "public",
       "tableName": "SotDataPlaneKey"
@@ -1075,6 +1090,11 @@
       "modelName": "StaffPosPin",
       "schemaName": "public",
       "tableName": "StaffPosPin"
+    },
+    {
+      "modelName": "StaffWorkProfile",
+      "schemaName": "public",
+      "tableName": "StaffWorkProfile"
     },
     {
       "modelName": "StockMovement",
@@ -1137,6 +1157,11 @@
       "tableName": "TenantRetentionOverride"
     },
     {
+      "modelName": "TimePunch",
+      "schemaName": "public",
+      "tableName": "TimePunch"
+    },
+    {
       "modelName": "UsageEvent",
       "schemaName": "public",
       "tableName": "UsageEvent"
@@ -1162,6 +1187,11 @@
       "tableName": "WorkItem"
     },
     {
+      "modelName": "WorkPosition",
+      "schemaName": "public",
+      "tableName": "WorkPosition"
+    },
+    {
       "modelName": "Workspace",
       "schemaName": "public",
       "tableName": "Workspace"
@@ -1177,5 +1207,5 @@
       "tableName": "Workstream"
     }
   ],
-  "targetSchemaSha256": "033b8431e0fd6d7e243d95502d67d0a3b0bbb7baf1a854c95eb01d19fdb3ff7e"
+  "targetSchemaSha256": "c0757dac02903711589db19aa1a0537b58877adec4c43a9c24c433fe42364111"
 }

@@ -35,6 +35,9 @@ const GOVERNED_FAMILIES = [
   { dir: resolve(SRC, 'app', 'api', 'crm'), domainKey: 'customer' },
   { dir: resolve(SRC, 'app', 'api', 'market'), domainKey: 'market' },
   { dir: resolve(SRC, 'app', 'api', 'people'), domainKey: 'people' },
+  // FR-315: the shift services ask through two guards in `shift-access`, which
+  // call the predicate (proved below), so a route reaches it one level further.
+  { dir: resolve(SRC, 'app', 'api', 'shifts'), domainKey: 'people', guards: ['assertShiftManager', 'assertShiftReader'] },
 ]
 
 // Structurally exempt, not a widened ratchet: a per-Business domain-visibility check
@@ -102,8 +105,8 @@ function enforcementSources(routeFile) {
 }
 
 /** The whole decision, pure, so the ratchet can be shown to fail as well as pass. */
-export function reachesPredicate(sources) {
-  return sources.some((source) => source.includes(PREDICATE))
+export function reachesPredicate(sources, guards = []) {
+  return sources.some((source) => [PREDICATE, ...guards].some((name) => source.includes(name)))
 }
 
 describe('every governed API route reaches the domain-visibility predicate', () => {
@@ -122,7 +125,7 @@ describe('every governed API route reaches the domain-visibility predicate', () 
     for (const family of GOVERNED_FAMILIES) {
       for (const routeFile of routeFilesUnder(family.dir)) {
         if (STRUCTURALLY_EXEMPT_ROUTES.has(routeFile)) continue
-        if (!reachesPredicate(enforcementSources(routeFile))) {
+        if (!reachesPredicate(enforcementSources(routeFile), family.guards)) {
           unguarded.push(
             `${relative(ROOT, routeFile)} — neither the handler nor any module it imports ` +
             `calls ${PREDICATE}(viewer, businessId, '${family.domainKey}')`,
@@ -131,6 +134,12 @@ describe('every governed API route reaches the domain-visibility predicate', () 
       }
     }
     expect(unguarded, unguarded.join('\n')).toEqual([])
+  })
+
+  it('has shift guards that both call the predicate', () => {
+    const source = readFileSync(resolve(SRC, 'modules', 'shifts', 'application', 'shift-access.js'), 'utf8')
+    const calls = source.match(/assertDomainVisible\(viewer, \w+, 'people'\)/g) ?? []
+    expect(calls).toHaveLength(2)
   })
 
   it('is capable of failing, on the shape a new unguarded route would have', () => {

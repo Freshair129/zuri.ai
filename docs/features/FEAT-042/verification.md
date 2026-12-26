@@ -52,6 +52,7 @@ status: generated
 - [apps/server/tests/unit/observability-logger.test.js](../../../apps/server/tests/unit/observability-logger.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/platform-control-guard.test.js](../../../apps/server/tests/unit/platform-control-guard.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/pricing-backup.test.js](../../../apps/server/tests/unit/pricing-backup.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/shifts/shifts-migration.test.js](../../../apps/server/tests/unit/shifts/shifts-migration.test.js) — `verifies` (`transitive`)
 
 ## [ZAI:FR-248](requirements/FR-248.md)
 
@@ -90,6 +91,7 @@ status: generated
 - [apps/server/tests/unit/platform-control-guard.test.js](../../../apps/server/tests/unit/platform-control-guard.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/platform-control-route-contract.test.js](../../../apps/server/tests/unit/platform-control-route-contract.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/pricing-backup.test.js](../../../apps/server/tests/unit/pricing-backup.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/shifts/shifts-migration.test.js](../../../apps/server/tests/unit/shifts/shifts-migration.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/sign-out.test.js](../../../apps/server/tests/unit/sign-out.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/usage-events-tracker.test.js](../../../apps/server/tests/unit/usage-events-tracker.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/usage-events-view.test.js](../../../apps/server/tests/unit/usage-events-view.test.js) — `verifies` (`test-reference`)
@@ -132,6 +134,7 @@ status: generated
 - [apps/server/tests/unit/platform-control-guard.test.js](../../../apps/server/tests/unit/platform-control-guard.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/platform-control-route-contract.test.js](../../../apps/server/tests/unit/platform-control-route-contract.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/pricing-backup.test.js](../../../apps/server/tests/unit/pricing-backup.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/shifts/shifts-migration.test.js](../../../apps/server/tests/unit/shifts/shifts-migration.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/sign-out.test.js](../../../apps/server/tests/unit/sign-out.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/usage-events-tracker.test.js](../../../apps/server/tests/unit/usage-events-tracker.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/usage-events-view.test.js](../../../apps/server/tests/unit/usage-events-view.test.js) — `verifies` (`test-reference`)

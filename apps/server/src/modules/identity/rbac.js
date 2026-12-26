@@ -71,6 +71,11 @@ export const RESTAURANT_READ_PERMISSION = 'restaurant.read'
 export const RESTAURANT_FLOOR_WRITE_PERMISSION = 'restaurant.floor.write'
 export const RESTAURANT_SESSION_WRITE_PERMISSION = 'restaurant.session.write'
 
+// @req FR-315, FR-316 — the shift manager permission (ADR-132). No role grants
+// it yet: the "shift manager" role waits for a reviewed identity change, so
+// today only a Business OWNER (implicitly) holds it.
+export const SHIFTS_MANAGE_PERMISSION = 'shifts.manage'
+
 export const ROLE_PERMISSIONS = Object.freeze({
   [ROLE_PRODUCT_OWNER]: Object.freeze([
     'product.read',

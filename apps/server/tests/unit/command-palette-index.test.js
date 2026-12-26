@@ -36,7 +36,8 @@ describe('command palette route index', () => {
   })
 
   it('filters domain routes and resources by the active Business grant', () => {
-    expect(paths(['people'])).toEqual(['/overview', '/people', '/people/directory'])
+    // @req FR-315 — staff shifts sit under the team menu (ADR-132 D9).
+    expect(paths(['people'])).toEqual(['/overview', '/people', '/people/directory', '/people/shifts'])
     expect(paths(['projects'])).toContain('/projects')
     expect(paths(['projects'])).toContain('/workspaces')
     expect(paths(['projects'])).not.toContain('/people')
