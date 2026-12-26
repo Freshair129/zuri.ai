@@ -1,6 +1,7 @@
 // @req FR-293 — only the transfer orchestrator can carry the validated backup exception.
 // @spec ADR-115, SEC-008
 // @tested tests/integration/managed-blob-transfer.test.js
+import { isUnrestrictedSession } from '@/modules/identity/counter-lock' // FR-301
 import { isPostgres } from './pipeline-writer'
 
 const snapshotPermits = new WeakMap()
@@ -56,7 +57,7 @@ export async function assertManagedBlobTransferOperator(tx, proof) {
     tx.person.findUnique({ where: { id: proof.actorId } }),
     tx.platformGrant.findUnique({ where: { id: proof.grantId } }),
   ])
-  const live = session && session.personId === proof.actorId && session.tokenHash === proof.tokenHash
+  const live = isUnrestrictedSession(session, now.getTime()) && session.personId === proof.actorId && session.tokenHash === proof.tokenHash
     && session.status === 'ACTIVE' && !session.revokedAt && session.expiresAt > now
     && proof.tokenExpiresAt > now.getTime()
     && person && person.accessDisabledAt == null

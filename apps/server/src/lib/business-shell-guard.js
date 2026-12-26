@@ -10,9 +10,12 @@ import { classifyViewerFailure } from './viewer-failure'
 // outage, not a login failure, and must not collapse into the AUTH_REQUIRED
 // redirect (D1-journey-states-tests-docs-01).
 // @spec ADR-017, SDD-024, SEC-008
-// @tested tests/unit/business-shell-guard.test.js
+// @req FR-301 — a locked counter shows the lock screen, not the login page; a PIN
+// Session stays on the counter's pages.
+// @tested tests/unit/business-shell-guard.test.js, tests/unit/identity/pos-lock-client.test.js
 
 const ENTRY_PATHS = new Set(['/', '/login', '/businesses'])
+const COUNTER_PAGE = '/commerce/pos'
 
 export function projectIdFromPath(pathname = '') {
   const match = String(pathname).match(/^\/projects\/([^/]+)/)
@@ -55,6 +58,7 @@ export function resolveBusinessShellDecision({
 } = {}) {
   if (ENTRY_PATHS.has(pathname)) return { state: 'BYPASS' }
   if (viewerError) {
+    if (viewerError === 'SESSION_LOCKED') return { state: 'SESSION_LOCKED' }
     // @req FR-046 — SESSION_UNAVAILABLE (the session store is down) is kept
     // apart from AUTH_REQUIRED (no valid session) here so the guard never
     // redirects an outage to /login as if the viewer had been logged out.
@@ -65,6 +69,14 @@ export function resolveBusinessShellDecision({
   }
   if (viewerLoading || !scopeLoaded) return { state: 'LOADING' }
   if (!viewer) return { state: 'AUTH_REQUIRED', redirect: '/login' }
+
+  if (viewer.isPinSession) {
+    const counter = viewer.pinCounterBusinessId
+    if (selection?.businessId !== counter) return { state: 'SELECT_COUNTER', businessId: counter }
+    if (pathname !== COUNTER_PAGE && pathname !== '/commerce/orders' && !pathname.startsWith('/commerce/orders/')) {
+      return { state: 'FORBIDDEN', redirect: COUNTER_PAGE, reason: 'PIN_SESSION' }
+    }
+  }
 
   const businessId = selection?.businessId || null
   if (!businessId) return { state: 'BUSINESS_REQUIRED', redirect: '/businesses' }

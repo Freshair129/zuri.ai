@@ -336,6 +336,12 @@ CREATE TABLE "Session" (
     "revokedAt" TIMESTAMP(3),
     "revokeReason" TEXT,
     "version" INTEGER NOT NULL DEFAULT 1,
+    "counterBusinessId" TEXT,
+    "counterIdleSeconds" INTEGER,
+    "counterActivityAt" TIMESTAMP(3),
+    "lockedAt" TIMESTAMP(3),
+    "pinFailures" INTEGER NOT NULL DEFAULT 0,
+    "counterAnchorPersonId" TEXT,
 
     CONSTRAINT "Session_pkey" PRIMARY KEY ("id")
 );
@@ -4520,6 +4526,36 @@ CREATE TABLE "LineProductDisclosurePolicy" (
     CONSTRAINT "LineProductDisclosurePolicy_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "StaffPosPin" (
+    "id" TEXT NOT NULL,
+    "businessId" TEXT NOT NULL,
+    "personId" TEXT NOT NULL,
+    "pinHash" TEXT NOT NULL,
+    "failedAttempts" INTEGER NOT NULL DEFAULT 0,
+    "setByPersonId" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "version" INTEGER NOT NULL DEFAULT 1,
+
+    CONSTRAINT "StaffPosPin_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "CounterLockSetting" (
+    "id" TEXT NOT NULL,
+    "businessId" TEXT NOT NULL,
+    "enabled" BOOLEAN NOT NULL DEFAULT false,
+    "idleSeconds" INTEGER NOT NULL DEFAULT 60,
+    "lockAfterSale" BOOLEAN NOT NULL DEFAULT false,
+    "updatedByPersonId" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "version" INTEGER NOT NULL DEFAULT 1,
+
+    CONSTRAINT "CounterLockSetting_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE UNIQUE INDEX "Portfolio_code_key" ON "Portfolio"("code");
 
@@ -4690,6 +4726,12 @@ CREATE INDEX "Session_personId_status_idx" ON "Session"("personId", "status");
 
 -- CreateIndex
 CREATE INDEX "Session_expiresAt_status_idx" ON "Session"("expiresAt", "status");
+
+-- CreateIndex
+CREATE INDEX "Session_counterBusinessId_status_idx" ON "Session"("counterBusinessId", "status");
+
+-- CreateIndex
+CREATE INDEX "Session_counterAnchorPersonId_status_idx" ON "Session"("counterAnchorPersonId", "status");
 
 -- CreateIndex
 CREATE INDEX "MfaFactor_personId_status_idx" ON "MfaFactor"("personId", "status");
@@ -6470,6 +6512,15 @@ CREATE INDEX "LineProductDisclosurePolicy_name_en_lookup_idx" ON "LineProductDis
 -- CreateIndex
 CREATE UNIQUE INDEX "LineProductDisclosurePolicy_scope_product_key" ON "LineProductDisclosurePolicy"("tenantId", "businessId", "lineOaAccountId", "productId");
 
+-- CreateIndex
+CREATE INDEX "StaffPosPin_personId_idx" ON "StaffPosPin"("personId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "StaffPosPin_businessId_personId_key" ON "StaffPosPin"("businessId", "personId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "CounterLockSetting_businessId_key" ON "CounterLockSetting"("businessId");
+
 -- AddForeignKey
 ALTER TABLE "Tenant" ADD CONSTRAINT "Tenant_portfolioId_fkey" FOREIGN KEY ("portfolioId") REFERENCES "Portfolio"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
@@ -7789,4 +7840,13 @@ ALTER TABLE "LineProductDisclosurePolicy" ADD CONSTRAINT "LineProductDisclosureP
 
 -- AddForeignKey
 ALTER TABLE "LineProductDisclosurePolicy" ADD CONSTRAINT "LineProductDisclosurePolicy_productId_tenantId_businessId_fkey" FOREIGN KEY ("productId", "tenantId", "businessId") REFERENCES "Product"("id", "tenantId", "businessId") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "StaffPosPin" ADD CONSTRAINT "StaffPosPin_businessId_fkey" FOREIGN KEY ("businessId") REFERENCES "Business"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "StaffPosPin" ADD CONSTRAINT "StaffPosPin_personId_fkey" FOREIGN KEY ("personId") REFERENCES "Person"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "CounterLockSetting" ADD CONSTRAINT "CounterLockSetting_businessId_fkey" FOREIGN KEY ("businessId") REFERENCES "Business"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 

@@ -573,6 +573,14 @@ export const SNAPSHOT_EXCLUDED_MODELS = {
     'FR-220 agent harness credentials are credential material — a SHA-256 lookup hash bound to one Person and ' +
     'installation. They are never exported or restored, so a recovery cannot resurrect a revoked device, and ' +
     'each harness pairs again under the authority that holds it then (ADR-087 D3).',
+  // @req FR-301 — the PIN hash is credential material, and the setting is the
+  // control it protects; neither is portable.
+  staffPosPin:
+    'FR-301 screen-lock PIN hashes are credential material. They are never exported or restored, so a recovery ' +
+    'cannot resurrect a PIN that was replaced; staff set a new PIN after a restore.',
+  counterLockSetting:
+    'FR-301 screen-lock settings are a security control tied to those PINs. They are not exported; a restored ' +
+    'installation starts with the lock off until a current Business OWNER enables it (ADR-127).',
   rateLimitBucket:
     'FR-224 rate-limit counters are ephemeral request accounting, not business data. A restore starts every ' +
     'window empty; carrying counts across installations would refuse or admit requests on another deployment’s traffic.',

@@ -18,6 +18,7 @@ import { ShellAccount } from './MobileShell'
 import { DOMAINS, domainForPath, groupForDomainKey } from '@/config/domains'
 import { composeBottomBar } from '@/lib/mobile-nav'
 import { domainsForBusiness } from '@/modules/identity/viewer-domains'
+import { PosLockControls } from '@/modules/identity/ui/PosLock'
 import { useScope } from '@/context/ScopeContext'
 import { useFetch } from '@/modules/project-manager/components/useApi'
 
@@ -39,6 +40,8 @@ export function TabletHeader({ slotRef, onOpenMenu }) {
         <p className="truncate text-[11px] text-white/60">{groupForDomainKey(domain.key)?.label ?? domain.label} · POS</p>
       </div>
       <div ref={slotRef} className="flex min-w-0 items-center gap-2" />
+      {/* @req FR-301 */}
+      <PosLockControls />
       <Link href="/notifications" aria-label="การแจ้งเตือน" className={iconButton}>
         <Bell size={20} aria-hidden />
       </Link>

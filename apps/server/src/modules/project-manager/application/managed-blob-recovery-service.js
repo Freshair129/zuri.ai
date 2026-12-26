@@ -1,6 +1,7 @@
 // @req FR-292 — authorized preparation input from persisted session and file scope.
 // @spec ADR-115, SEC-008
 // @tested tests/integration/managed-blob-recovery.test.js
+import { isUnrestrictedSession } from '@/modules/identity/counter-lock' // FR-301
 import prisma from '@/lib/db'
 import { AUTH_SESSION_COOKIE, hashSessionToken, requireSessionSecret, verifySessionToken } from '@/modules/identity/auth-service'
 import { readRequestCookie } from '@/modules/identity/session-port'
@@ -29,7 +30,8 @@ export async function readManagedBlobRecoveryPreparation({ request, fileId, inpu
         tx.fileAsset.findUnique({ where: { id: typeof fileId === 'string' ? fileId : '' } }),
       ])
       const now = new Date()
-      if (!session || session.personId !== identity.principalId || session.tokenHash !== hashSessionToken(token)
+      // @req FR-301 — a locked or PIN Session is no authority here.
+      if (!isUnrestrictedSession(session, now.getTime()) || session.personId !== identity.principalId || session.tokenHash !== hashSessionToken(token)
         || session.status !== 'ACTIVE' || session.revokedAt != null || session.expiresAt <= now
         || !person || person.accessDisabledAt != null) throw recoveryError(401, 'AUTH_REQUIRED')
       const denied = () => recoveryError(404, 'MANAGED_BLOB_RECOVERY_NOT_FOUND')
