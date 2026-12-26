@@ -25,6 +25,8 @@ export const onHandByProduct = (sql, businessId) => new Map(sql.all('SELECT prod
 /** On-hand per lot of one product, from the ledger; lot-less rows sum under `null`. */
 export const onHandByLot = (sql, productId) => new Map(sql.all('SELECT lotId, SUM(quantity) AS q FROM StockMovement WHERE productId = ? GROUP BY lotId', productId).map((r) => [r.lotId ?? null, r.q]))
 export const openLotsOf = (sql, productId) => sql.all(`SELECT ${LOT_COLUMNS} FROM ProductLot WHERE productId = ? AND status = 'OPEN'`, productId)
+/** The ledger rows of one product that touch one location; `onHandAtLocation` reads them. */
+export const movementsAt = (sql, productId, locationId) => sql.all('SELECT quantity, lotId, serialUnitId, sourceLocationId, targetLocationId FROM StockMovement WHERE productId = ? AND (sourceLocationId = ? OR targetLocationId = ?)', productId, locationId, locationId)
 export const locationById = (sql, id) => sql.get('SELECT id, code, tenantId, businessId, name, type, isVirtual, status FROM WarehouseLocation WHERE id = ?', id) ?? null
 
 export function acquireFence(sql, { tenantId, businessId, now }) {
