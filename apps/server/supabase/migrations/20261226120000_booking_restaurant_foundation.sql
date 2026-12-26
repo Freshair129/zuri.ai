@@ -299,7 +299,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS "QueueTicket_publicTokenHash_key" ON "QueueTic
 CREATE INDEX IF NOT EXISTS "QueueTicket_businessId_idx" ON "QueueTicket"("businessId");
 CREATE UNIQUE INDEX IF NOT EXISTS "QueueTicket_branchId_serviceDay_number_key" ON "QueueTicket"("branchId", "serviceDay", "number");
 CREATE INDEX IF NOT EXISTS "FloorPlan_businessId_idx" ON "FloorPlan"("businessId");
-CREATE UNIQUE INDEX IF NOT EXISTS "FloorPlan_branchId_name_key" ON "FloorPlan"("branchId", "name");
+CREATE UNIQUE INDEX IF NOT EXISTS "FloorPlan_branchId_key" ON "FloorPlan"("branchId");
 CREATE UNIQUE INDEX IF NOT EXISTS "FloorPlanVersion_planId_number_key" ON "FloorPlanVersion"("planId", "number");
 CREATE UNIQUE INDEX IF NOT EXISTS "Floor_versionId_stableKey_key" ON "Floor"("versionId", "stableKey");
 CREATE UNIQUE INDEX IF NOT EXISTS "FloorLayer_versionId_stableKey_key" ON "FloorLayer"("versionId", "stableKey");

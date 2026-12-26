@@ -31,6 +31,7 @@ Feature record: [ZAI:FEAT-028 canonical record](feature.md).
 - [Resources — กำลังคน ตารางงาน และ Performance](../../architecture/project-manager-system/15-WORKFORCE-CAPACITY-SCHEDULE-AND-PERFORMANCE.md) — `references` · `metadata` · `current`
 - [Staff on duty per zone](../../change-requests/booking/restaurant-staff-zone-assignment-20261226.md) — `references` · `metadata` · `current`
 - [ADR-130 — Restaurant bundle: one core, per-Business modules, hierarchical bookable resources](../../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md) — `relates` · `metadata` · `current`
+- [ADR-132 — Shifts domain and clock-only staff PIN](../../decisions/ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md) — `relates` · `metadata` · `current`
 - [Zuri V2 — Project Manager Module: PRD & SDD](../../PRD-SDD-v1.0.md) — `specifies` · `compatibility-export` · `current`
 
 ### [ZAI:FR-194 canonical record](requirements/FR-194.md)

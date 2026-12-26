@@ -134,8 +134,8 @@ describe('Phase B offline recovery runners', () => {
   // @req TASK-ZAI-012 — mission draft/evidence join the complete portable recovery census.
   it('loads the committed pinned 235-table inventory and preserves prior mappings', () => {
     expect(inventory.applicationTables).toHaveLength(235)
-    expect(inventory.schemaSha256).toBe('06ca29a5524badf84b8cf962bb930a14295a81f23653a891fbc0ec443d58fb0d')
-    expect(inventory.targetSchemaSha256).toBe('a19c08b52166f7713849ce2cf8dfc356717447f23745135ac0dc777b353e333a')
+    expect(inventory.schemaSha256).toBe('f897435785d7bb0353bf907fd0925b7759d32f4cebda6ddda56e60770c9918fa')
+    expect(inventory.targetSchemaSha256).toBe('033b8431e0fd6d7e243d95502d67d0a3b0bbb7baf1a854c95eb01d19fdb3ff7e')
     expect(inventory.applicationTables.map(({ modelName }) => modelName)).toEqual(
       expect.arrayContaining(['CustomerRetentionConsent', 'LegalHoldArchiveKey'])
     )

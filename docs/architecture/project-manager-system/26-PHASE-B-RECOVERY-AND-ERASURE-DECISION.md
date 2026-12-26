@@ -881,6 +881,6 @@ authorize a live migration or recovery/erasure operation; the matching Supabase
 migration is written, not applied (ADR-057).
 
 - Previous 221-table binding: schema `75ff6ed4457dca9f9df541262a98b64b2ef27e80af8fa45d333bd6ee3b8507a8`, target `4bd89a497452fb596e41ad69f0b09d7a8242ace354f3965f315d90479233c1d7`.
-- Current 235-table binding: schema `06ca29a5524badf84b8cf962bb930a14295a81f23653a891fbc0ec443d58fb0d`, target `a19c08b52166f7713849ce2cf8dfc356717447f23745135ac0dc777b353e333a`.
+- Current 235-table binding: schema `f897435785d7bb0353bf907fd0925b7759d32f4cebda6ddda56e60770c9918fa`, target `033b8431e0fd6d7e243d95502d67d0a3b0bbb7baf1a854c95eb01d19fdb3ff7e`.
 - Both values were recomputed with the loader's own portable-schema rule. This is a mechanical hash check only.
 - The previous binding remains historical and is refused by the current loader and adapters.

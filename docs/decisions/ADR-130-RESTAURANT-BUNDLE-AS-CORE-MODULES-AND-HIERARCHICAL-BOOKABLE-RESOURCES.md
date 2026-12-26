@@ -1,7 +1,7 @@
 ---
 id: ZAI:ADR-130
 title: A restaurant is one core plus per-Business modules, with hierarchical bookable resources
-version: "1.1.0"
+version: "1.2.0"
 status: accepted
 created_at: "2026-12-26"
 last_update: "2026-12-26"
@@ -259,12 +259,15 @@ field on the zone.
   PostgreSQL to mean anything.
 - New roles (host, server, kitchen), PIN allowlists and `DisplayDevice` need a
   reviewed identity change before code.
-- Screens need the owner's approval of the
+- Screens: the owner approved the
   [phase 1 mockup](../architecture/restaurant-bundle/phase1-mockup-20261226.html)
-  before any code.
-- **Floor plan editor: design pending owner review.** The visual editor (floors,
-  layers, walls, doors, drag and drop, two visual styles) is designed separately
-  and is not decided by this ADR. The phase 1 mockup shows a status view only.
+  in chat on 2026-12-26
+  ([change request](../change-requests/booking/restaurant-floor-editor-and-shifts-20261226.md)).
+- The floor plan editor is decided in
+  [ADR-131](ADR-131-FLOOR-PLAN-EDITOR-ONE-PLAN-TWO-VIEWS.md); it was not part of
+  this ADR.
+- Attendance and shift scheduling, out of scope for section 7, are decided in
+  [ADR-132](ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md).
 - **Open, not decided here:** deposit (recommended default: off; staff verify
   money) and extra-seat or room pricing (recommended default: free in phase 1;
   charged later as a `SERVICE` product).
@@ -281,3 +284,4 @@ and sibling races.
 |---|---|---|---|---|---|
 | 1.0.0 | 2026-12-26 | accepted | Direction, domains, hierarchical resource model, packages deferred | uncommitted | Claude Sonnet 5.6 |
 | 1.1.0 | 2026-12-26 | accepted | Section 7: per-shift staff assignment on zones, rooms and tables | uncommitted | Claude Sonnet 5.6 |
+| 1.2.0 | 2026-12-26 | accepted | Records mockup approval; points to ADR-131 and ADR-132 | uncommitted | Claude Sonnet 5.6 |

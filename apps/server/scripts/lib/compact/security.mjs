@@ -1287,5 +1287,5 @@ export const CURRENT_SCHEMA_CONTRACTS = Object.freeze({
   "supabase/migrations/20261120000000_drop_smartgift_business_data.sql": "68c3966c7d99b36a17153e3f66ef9c6ee2cdaded713b1a97e6cb4f8765d68504",
   "supabase/migrations/20261125120000_customer_code_tenant_scope.sql": "6fe618c3ca254b0457fda773e4c9e5c8d5cabbaaa4d02ab41cf7a5511bf8ab88",
   "supabase/migrations/20261225120000_pos_screen_lock.sql": "c91be56909962983f03807f475e21e4fa090c79f66108ca831d1ce1f01cdffc1",
-  "supabase/migrations/20261226120000_booking_restaurant_foundation.sql": "032e4a4eea9848721274d84fb09f165c71816b750f9bab8579817c8897562e2a"
+  "supabase/migrations/20261226120000_booking_restaurant_foundation.sql": "f6c12913c77f49ad135fa1e5260f4109059a46f3cc29d3b8a459d9bee3d286f3"
 })

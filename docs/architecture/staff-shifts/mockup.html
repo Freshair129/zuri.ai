@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบจำลองระบบกะพนักงาน</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--amber:#E8820C;--dark:#8A4B00;--tint:#FDE8D0;--surface:#FFF8F0;--bg:#F7F8FA;--card:#fff;--mid:#EFF1F3;--ink:#1F2937;--soft:#4B5563;--line:#D5D9DF;--blue:#D6ECFA;--blueInk:#23566F;--red:#A61B1B;--redBg:#FDE7E7;--green:#1B6B3A;--greenBg:#E2F4E8;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Thai",Manrope,"Leelawadee UI",Thonburi,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,select,input{font:inherit;color:inherit;min-height:44px}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;touch-action:manipulation}
+button:hover{background:var(--surface)}
+button:disabled{opacity:.55;cursor:not-allowed}
+select,input{border:1px solid #8B94A1;border-radius:10px;padding:8px 10px;background:#fff;width:100%}
+:focus-visible{outline:3px solid #1D5FBF;outline-offset:2px}
+.primary{background:var(--amber);border-color:var(--amber);color:#1F1300}.primary:hover{background:#F09420}
+.danger{color:var(--red);border-color:#D99}
+h1,h2,h3,p{margin:0}h1{font-size:18px}h2{font-size:20px;line-height:1.3}h3{font-size:16px}
+.soft{color:var(--soft)}.small{font-size:14px}
+.num{font-variant-numeric:tabular-nums}
+header{background:rgb(31,41,55);color:#fff;padding:10px 16px}
+.bar{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.bar .grow{flex:1 1 160px}
+#clock{font-size:24px;font-weight:700}
+.demo{background:var(--surface);border-bottom:1px solid var(--line);padding:8px 16px}
+.demo .in{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.demo label{display:flex;align-items:center;gap:6px;font-size:14px}.demo select{width:auto}
+main{max-width:1120px;margin:auto;padding:16px}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav>div{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+nav button{border:0;padding:6px 2px;font-size:14px;min-height:56px;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--tint);color:#6B3A00}
+.badge{display:inline-block;min-width:20px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;line-height:20px}
+.sec{margin-top:20px}.sec>h2{margin-bottom:8px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.card{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:400}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.name{font-size:18px;font-weight:700}
+.st{margin-top:8px;border-radius:8px;padding:7px 10px;display:flex;justify-content:space-between;gap:8px;font-weight:600;background:var(--mid)}
+.st.bad{background:var(--redBg);color:var(--red)}.st.warn{background:var(--tint);color:#6B3A00}.st.ok{background:var(--greenBg);color:var(--green)}.st.rest{background:var(--blue);color:var(--blueInk)}
+.st b{white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:#fff}
+.tag.x{border-color:var(--amber);background:var(--surface);color:var(--dark);font-weight:600}
+.note{padding:12px 14px;border-radius:10px;background:var(--mid);margin-top:10px}
+.note.warn{background:var(--tint)}.note.bad{background:var(--redBg);color:var(--red)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0}
+.days button{padding:6px 0;line-height:1.25;font-size:14px}
+.days button[aria-pressed=true]{background:var(--ink);color:#fff}
+.wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+thead th{background:var(--mid)}
+td button{display:block;width:100%;padding:4px 6px;text-align:left;font-size:13px;line-height:1.35;margin-bottom:4px}
+.draft{border-style:dashed!important;border-color:var(--dark)!important;background:var(--surface)}
+.weekgrid{display:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.people{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:12px}
+.people button{min-height:64px;text-align:left}
+.pad{max-width:320px;margin:12px auto;text-align:center}
+.dots{font-size:30px;letter-spacing:12px;height:46px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.keys button{min-height:60px;font-size:22px}
+.actions{display:grid;gap:10px;max-width:420px;margin:16px auto}.actions button{min-height:60px;font-size:18px}
+dialog{border:0;border-radius:14px;padding:18px;width:min(94vw,460px);max-height:90vh;overflow:auto;color:var(--ink)}
+dialog::backdrop{background:rgba(15,23,42,.55)}
+.field{display:block;margin-top:12px;font-weight:600}.field select,.field input{margin-top:4px;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;max-width:92vw;z-index:20}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:900px){
+ .weekgrid{display:block}.daylist{display:none}.days{display:none}
+ body{padding-bottom:24px}
+ nav{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line)}
+ nav>div{max-width:1120px}nav button{min-height:48px;font-size:16px}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="grow"><h1 id="shop"></h1><div class="small">เสาร์ 26 ธันวาคม 2569</div></div>
+  <div id="clock" class="num" aria-label="เวลาจำลอง"></div>
+</div></header>
+<div class="demo"><div class="in">
+  <strong class="small">ข้อมูลตัวอย่าง</strong>
+  <label>มุมมอง <select id="role"><option value="m">ผู้จัดการ</option><option value="s">พนักงาน</option></select></label>
+  <label>ธุรกิจ <select id="biz"><option value="food">ร้านอาหาร</option><option value="shop">ร้านค้าปลีก</option></select></label>
+  <label>เวลา <select id="speed"><option value="1">ตามจริง</option><option value="60">เร็ว 60 เท่า</option><option value="0">หยุด</option></select></label>
+  <button id="reset">เริ่มใหม่</button>
+</div></div>
+<nav><div role="tablist" aria-label="เมนูระบบกะ" id="tabs"></div></nav>
+<main id="view" role="tabpanel" tabindex="-1"></main>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<div id="toast" hidden></div>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ---------- กติกา (ค่าตัวอย่าง ร้านตั้งเองได้) ---------- */
+const POLICY = { grace: 5, early: 15, soon: 30, weekMax: 48 };
+const TODAY = 5, START = 16 * 60 + 42;
+const DAYS = ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.', 'อา.'], DATES = [21, 22, 23, 24, 25, 26, 27];
+const BIZ = {
+  food: { shop: 'ครัวบ้านสวน สาขาอารีย์', pos: { a: 'แคชเชียร์', b: 'ครัว', c: 'เสิร์ฟ' }, place: { a: 'หน้าร้าน', b: 'ครัว', c: 'โซนสวน', d: 'โซนห้องแอร์' }, placeName: 'โซน' },
+  shop: { shop: 'บ้านสวนมาร์ท สาขาอารีย์', pos: { a: 'แคชเชียร์', b: 'คลังสินค้า', c: 'พนักงานขาย' }, place: { a: 'เคาน์เตอร์', b: 'หลังร้าน', c: 'แผนกของใช้', d: 'แผนกของสด' }, placeName: 'แผนก' }
+};
+const TERM = { R: 'ประจำ', P: 'พาร์ตไทม์', T: 'ชั่วคราว' };
+const PEOPLE = {
+  nid: ['นิด', 'R', 'a'], ton: ['ต้น', 'R', 'b'], fon: ['ฝน', 'T', 'c'], bas: ['บาส', 'R', 'c'], muk: ['มุก', 'P', 'a'],
+  jay: ['เจ', 'R', 'b'], oat: ['โอ๊ต', 'P', 'c'], prae: ['แพร', 'R', 'b'], koi: ['ก้อย', 'R', 'a'], arm: ['อาร์ม', 'P', 'b']
+};
+const TEMPLATES = { m: ['เช้า', 540, 1020], a: ['บ่าย', 720, 1260], e: ['เย็น', 1020, 1380], n: ['ดึก', 1320, 1800] };
+
+/* ---------- ฟังก์ชันคำนวณล้วน ---------- */
+function statusOf(s, now) {
+  const p = s.punch || {};
+  if (s.absent) return { k: 'absent', tone: 'bad', attention: false, text: 'ผู้จัดการยืนยันว่าขาด' };
+  if (p.out != null) return { k: 'done', tone: '', text: 'ออกงานแล้ว', time: hm(p.out) };
+  if (p.in == null) {
+    if (now < s.start) return { k: 'upcoming', tone: '', text: 'เริ่มในอีก', left: s.start - now };
+    const wait = now - s.start;
+    if (wait < POLICY.grace) return { k: 'due', tone: 'warn', attention: true, text: 'ถึงเวลาแล้ว ยังไม่ลงเวลา', up: wait };
+    return { k: 'missing', tone: 'bad', attention: true, text: 'ยังไม่มา', up: wait };
+  }
+  if (p.brk != null) {
+    const used = now - p.brk, limit = s.brk || 60;
+    return used > limit ? { k: 'breakover', tone: 'warn', attention: true, text: 'พักเกินเวลา', up: used - limit }
+      : { k: 'break', tone: 'rest', text: 'พักอยู่ เหลือ', left: limit - used };
+  }
+  if (now >= s.end) return { k: 'over', tone: 'warn', attention: true, text: 'เลยเวลาเลิก ยังไม่ออก', up: now - s.end };
+  const left = s.end - now;
+  return left <= POLICY.soon ? { k: 'soon', tone: 'warn', text: 'ใกล้หมดกะ เหลือ', left } : { k: 'work', tone: 'ok', text: 'กำลังทำงาน เหลือ', left };
+}
+function lateOf(s) { const p = s.punch || {}; return p.in != null && p.in - s.start >= POLICY.grace ? Math.floor(p.in - s.start) : 0; }
+function hm(m) { m = Math.floor(m); const d = m >= 1440 ? ' (วันถัดไป)' : ''; m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0') + d; }
+function dur(min) {
+  const sec = Math.max(0, Math.floor(min * 60 + 1e-6)), h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+  return h ? h + ' ชม. ' + m + ' นาที' : m + ' นาที ' + String(s).padStart(2, '0') + ' วิ';
+}
+function hoursOf(s) { return (s.end - s.start - (s.brk || 0)) / 60; }
+function conflicts(all) {
+  const out = [], by = {};
+  all.filter(s => s.who).forEach(s => (by[s.who] = by[s.who] || []).push(s));
+  for (const w in by) {
+    const l = by[w].slice().sort((a, b) => a.day * 1440 + a.start - b.day * 1440 - b.start), n = PEOPLE[w][0];
+    for (let i = 1; i < l.length; i++) if (l[i].day * 1440 + l[i].start < l[i - 1].day * 1440 + l[i - 1].end) out.push({ block: true, t: n + ' มีกะเวลาซ้อนกัน วัน' + DAYS[l[i].day] });
+    const h = l.reduce((a, s) => a + hoursOf(s), 0);
+    if (h > POLICY.weekMax) out.push({ t: n + ' รวม ' + Number(h.toFixed(1)) + ' ชม. เกิน 48 ชม. ต่อสัปดาห์' });
+    if (new Set(l.map(s => s.day)).size === 7) out.push({ t: n + ' ไม่มีวันหยุดในสัปดาห์นี้' });
+  }
+  return out;
+}
+
+/* ---------- ข้อมูลตัวอย่าง ---------- */
+let S, seq;
+function mk(day, who, start, end, o) { return Object.assign({ id: 's' + (++seq), day, who, start, end, brk: 60, pos: who ? PEOPLE[who][2] : 'c', place: who ? PEOPLE[who][2] : 'd', draft: false, punch: {} }, o); }
+function seed() {
+  seq = 0; const l = [];
+  l.push(mk(5, 'nid', 540, 1020, { punch: { in: 536 } }), mk(5, 'ton', 600, 1140, { punch: { in: 614 } }),
+    mk(5, 'fon', 660, 1200, { extra: true, place: 'd', brk: 30, punch: { in: 658, brk: 980 } }), mk(5, 'bas', 990, 1320),
+    mk(5, 'muk', 1000, 1320, { brk: 0 }), mk(5, 'jay', 720, 1260, { cover: 'prae', punch: { in: 718 } }), mk(5, 'oat', 480, 990, { punch: { in: 480 } }),
+    mk(5, 'koi', 1020, 1380), mk(5, 'arm', 1050, 1410), mk(5, null, 1080, 1320, { extra: true, brk: 0 }));
+  for (let d = 0; d < 5; d++) l.push(mk(d, 'nid', 540, 1020, { punch: { in: 538, out: 1021 } }), mk(d, 'koi', 1020, 1380, { punch: { in: 1018, out: 1381 } }));
+  for (const d of [0, 1, 3, 4]) l.push(mk(d, 'ton', 600, 1140, { punch: { in: 600, out: 1142 } }), mk(d, 'prae', 720, 1260, { punch: { in: 719, out: 1260 } }));
+  for (const d of [1, 2, 4]) l.push(mk(d, 'bas', 960, 1320, { punch: { in: 958, out: 1322 } }), mk(d, 'jay', 720, 1260, { punch: { in: 715, out: 1261 } }));
+  l.push(mk(6, 'jay', 720, 1260, { draft: true }), mk(6, 'arm', 1020, 1380, { draft: true }), mk(6, 'muk', 540, 1020, { draft: true }), mk(6, 'bas', 720, 1260, { draft: true }));
+  const open = l.find(s => !s.who);
+  S = { tab: S ? S.tab : 'now', role: S ? S.role : 'm', biz: S ? S.biz : 'food', day: TODAY, shifts: l, clockWho: null, pin: '', ok: false, fails: {}, msg: '',
+    reqs: [{ id: 'r1', type: 'claim', who: 'oat', shift: open.id, st: 'wait' },
+      { id: 'r2', type: 'swap', who: 'jay', to: 'ton', shift: l.find(s => s.day === 6 && s.who === 'jay').id, st: 'wait' },
+      { id: 'r3', type: 'leave', who: 'bas', shift: l.find(s => s.day === 6 && s.who === 'bas').id, st: 'wait' }] };
+}
+/* ---------- เวลาจำลอง ---------- */
+let base = START, t0 = performance.now(), speed = 1;
+const now = () => Math.min(1439.99, base + (performance.now() - t0) / 60000 * speed); // แบบจำลองหยุดก่อนเที่ยงคืน
+function setSpeed(v) { base = now(); t0 = performance.now(); speed = v; }
+
+/* ---------- แสดงผล ---------- */
+const $ = q => document.querySelector(q), B = () => BIZ[S.biz], mgr = () => S.role === 'm';
+const nm = w => w ? PEOPLE[w][0] : 'ยังไม่มีคน';
+const today = () => S.shifts.filter(s => s.day === TODAY && !s.draft);
+/* เพื่อนร่วมงานไม่เห็นข้อมูลมาสายหรือขาดของคนอื่น */
+function shown(s) {
+  const x = statusOf(s, now());
+  if (mgr()) return x;
+  if (['missing', 'due', 'absent'].includes(x.k)) return { k: 'wait', tone: '', text: 'ยังไม่เริ่มงาน' };
+  if (['breakover', 'break'].includes(x.k)) return { k: 'break', tone: 'rest', text: 'พักอยู่' };
+  if (x.k === 'over') return { k: 'work', tone: 'ok', text: 'กำลังทำงาน' };
+  return x;
+}
+function timeText(x) { return x.left != null ? dur(x.left) : x.up != null ? dur(x.up) : x.time || ''; }
+function tags(s) {
+  const a = [];
+  if (s.who) a.push('<span class="tag' + (PEOPLE[s.who][1] === 'T' ? ' x' : '') + '">' + TERM[PEOPLE[s.who][1]] + '</span>');
+  if (s.extra) a.push('<span class="tag x">กะเสริม</span>');
+  if (s.cover) a.push('<span class="tag x">มาแทน ' + nm(s.cover) + '</span>');
+  if (s.swapped) a.push('<span class="tag x">สลับกับ ' + nm(s.swapped) + '</span>');
+  if (s.draft) a.push('<span class="tag x">ฉบับร่าง</span>');
+  if (mgr() && lateOf(s)) a.push('<span class="tag x">มาสาย ' + lateOf(s) + ' นาที</span>');
+  return a.join('');
+}
+function card(s) {
+  const x = shown(s), el = mgr() ? 'button' : 'div';
+  return '<' + el + ' class="card" id="c-' + s.id + '"' + (mgr() ? ' data-act="detail" data-id="' + s.id + '"' : '') + '><span class="top"><span class="name">' + nm(s.who) + '</span><span class="num soft">' + hm(s.start) + '–' + hm(s.end) + '</span></span>' +
+    '<span class="soft">' + B().pos[s.pos] + ' · ' + B().place[s.place] + '</span>' +
+    '<span class="st ' + x.tone + '"><span>' + x.text + '</span><b class="num" data-cd="' + s.id + '">' + timeText(x) + '</b></span><span class="tags">' + tags(s) + '</span></' + el + '>';
+}
+const V = {};
+V.now = () => {
+  const l = today().filter(s => s.who), n = now();
+  const on = l.filter(s => { const k = statusOf(s, n).k; return !['upcoming', 'done', 'absent'].includes(k); });
+  const att = mgr() ? on.filter(s => statusOf(s, n).attention) : [], rest = on.filter(s => !att.includes(s)).sort((a, b) => a.end - b.end);
+  const working = l.filter(s => s.punch.in != null && s.punch.out == null);
+  const done = l.filter(s => ['done', 'absent'].includes(statusOf(s, n).k));
+  let h = '<h2>กะตอนนี้</h2><p class="soft">อยู่ที่ร้าน ' + working.length + ' คน' + (mgr() ? ' · ต้องดู ' + att.length + ' คน' : '') + '</p>';
+  if (att.length) h += '<section class="sec"><h2>ต้องดูตอนนี้</h2><div class="cards">' + att.map(card).join('') + '</div></section>';
+  h += '<section class="sec"><h2>' + (mgr() ? 'กำลังทำงาน' : 'ใครอยู่กะนี้') + '</h2>' + (rest.length ? '<div class="cards">' + rest.map(card).join('') + '</div>' : '<p class="note">ไม่มีพนักงานในกลุ่มนี้</p>') + '</section>';
+  if (done.length) h += '<section class="sec"><h2>จบกะแล้ว</h2><div class="cards">' + done.map(card).join('') + '</div></section>';
+  return h;
+};
+V.next = () => {
+  const n = now(), l = today().filter(s => s.start > n && s.punch.in == null).sort((a, b) => a.start - b.start), g = {};
+  l.forEach(s => (g[s.start] = g[s.start] || []).push(s));
+  let h = '<h2>กะถัดไป</h2>';
+  if (!l.length) {
+    const t = S.shifts.filter(s => s.day === TODAY + 1 && !s.draft).sort((a, b) => a.start - b.start);
+    return h + '<p class="note">วันนี้ไม่มีกะที่จะเริ่มอีกแล้ว ' + (t.length ? 'กะแรกพรุ่งนี้ ' + hm(t[0].start) + ' ' + nm(t[0].who) : 'ตารางพรุ่งนี้ยังไม่เผยแพร่') + '</p>';
+  }
+  Object.keys(g).map(Number).sort((a, b) => a - b).forEach((k, i) => {
+    h += '<section class="sec"><h2>' + hm(k) + ' <span class="soft small">' + (i ? 'ต่อจากนั้น' : 'กะถัดไป') + ' ' + g[k].length + ' คน</span></h2><div class="cards">' + g[k].map(s => s.who ? card(s) :
+      '<div class="card"><span class="top"><span class="name">ยังว่าง 1 ตำแหน่ง</span><span class="num soft">' + hm(s.start) + '–' + hm(s.end) + '</span></span><span class="soft">' + B().pos[s.pos] + ' · ' + B().place[s.place] + '</span><span class="tags">' + tags(s) + '</span>' +
+      (mgr() ? '<div class="row"><button id="fill-' + s.id + '" data-act="fill" data-id="' + s.id + '">เลือกคนลงกะ</button></div>' : '') + '</div>').join('') + '</div></section>';
+  });
+  const end = today().filter(s => s.who && s.punch.in != null && s.punch.out == null && s.end > n).sort((a, b) => a.end - b.end)[0];
+  if (end) h += '<p class="note">คนถัดไปที่จะเลิกงาน: <strong>' + nm(end.who) + '</strong> เวลา ' + hm(end.end) + '</p>';
+  return h;
+};
+function visible() { return S.shifts.filter(s => mgr() || !s.draft); }
+function shiftLabel(s) { return hm(s.start) + '–' + hm(s.end); }
+V.plan = () => {
+  const l = visible(), dr = l.filter(s => s.draft), cf = mgr() ? conflicts(S.shifts) : [];
+  let h = '<div class="head"><div><h2>ตารางกะ</h2><p class="soft">21–27 ธันวาคม 2569</p></div>' + (mgr() ? '<div class="row" style="margin:0"><button id="add" data-act="add">เพิ่มกะ</button><button id="pub" class="primary" data-act="publish"' + (dr.length && !cf.some(c => c.block) ? '' : ' disabled') + '>เผยแพร่ ' + dr.length + ' กะ</button></div>' : '') + '</div>';
+  if (cf.length) h += '<div class="note ' + (cf.some(c => c.block) ? 'bad' : 'warn') + '"><strong>ตรวจก่อนเผยแพร่</strong><br>' + cf.map(c => (c.block ? 'ต้องแก้: ' : 'เตือน: ') + c.t).join('<br>') + '</div>';
+  else if (mgr() && dr.length) h += '<p class="note">พนักงานยังไม่เห็นกะที่เป็นฉบับร่าง</p>';
+  h += '<div class="days">' + DAYS.map((d, i) => '<button id="d' + i + '" data-act="day" data-id="' + i + '" aria-pressed="' + (S.day === i) + '">' + d + '<br>' + DATES[i] + '</button>').join('') + '</div>';
+  const dl = l.filter(s => s.day === S.day).sort((a, b) => a.start - b.start);
+  h += '<div class="daylist cards">' + (dl.length ? dl.map(s => '<' + (mgr() ? 'button data-act="edit" data-id="' + s.id + '"' : 'div') + ' id="l-' + s.id + '" class="card' + (s.draft ? ' draft' : '') + '"><span class="top"><span class="name">' + nm(s.who) + '</span><span class="num">' + shiftLabel(s) + '</span></span><span class="soft">' + B().pos[s.pos] + ' · ' + B().place[s.place] + '</span><span class="tags">' + tags(s) + '</span></' + (mgr() ? 'button' : 'div') + '>').join('') : '<p class="note">วันนี้ยังไม่มีกะ</p>') + '</div>';
+  h += '<div class="weekgrid"><div class="wrap" tabindex="0" role="region" aria-label="ตารางทั้งสัปดาห์"><table><thead><tr><th scope="col">พนักงาน</th>' + DAYS.map((d, i) => '<th scope="col">' + d + ' ' + DATES[i] + (i === TODAY ? ' วันนี้' : '') + '</th>').join('') + (mgr() ? '<th scope="col">รวม</th>' : '') + '</tr></thead><tbody>' +
+    Object.keys(PEOPLE).concat([null]).map(w => {
+      const m = l.filter(s => s.who === w); if (!w && !m.length) return '';
+      return '<tr><th scope="row">' + nm(w) + (w ? '<br><span class="soft small">' + TERM[PEOPLE[w][1]] + '</span>' : '') + '</th>' + DAYS.map((_, i) => '<td>' + m.filter(s => s.day === i).map(s => mgr() ? '<button id="g-' + s.id + '" class="' + (s.draft ? 'draft' : '') + '" data-act="edit" data-id="' + s.id + '">' + shiftLabel(s) + '<br>' + B().pos[s.pos] + (s.draft ? ' (ร่าง)' : '') + '</button>' : shiftLabel(s) + '<br>' + B().pos[s.pos]).join('') + '</td>').join('') + (mgr() ? '<td class="num">' + (w ? Number(m.reduce((a, s) => a + hoursOf(s), 0).toFixed(1)) + ' ชม.' : '') + '</td>' : '') + '</tr>';
+    }).join('') + '</tbody></table></div></div>';
+  return h;
+};
+V.req = () => {
+  const lab = { claim: 'ขอรับกะที่ว่าง', swap: 'ขอให้เพื่อนแทน', leave: 'ขอลา' };
+  if (!mgr()) return '<h2>คำขอ</h2><p class="note">ในระบบจริง พนักงานเห็นเฉพาะคำขอของตนเอง และส่งคำขอจาก LINE เลือกมุมมองผู้จัดการเพื่อดูการอนุมัติ</p>';
+  return '<h2>คำขอ</h2><p class="soft">กะเดิมยังเป็นของคนเดิมจนกว่าจะอนุมัติ</p><div class="cards sec">' + S.reqs.map(r => {
+    const s = S.shifts.find(x => x.id === r.shift), msg = { ok: 'อนุมัติแล้ว', no: 'ไม่อนุมัติ', stale: 'กะนี้เปลี่ยนไปแล้ว คำขอนี้ใช้ไม่ได้' }[r.st];
+    return '<div class="card"><h3>' + nm(r.who) + ' ' + lab[r.type] + '</h3><p>' + (s ? DAYS[s.day] + ' ' + DATES[s.day] + ' · ' + shiftLabel(s) + ' · ' + B().pos[s.pos] : 'กะนี้ถูกลบแล้ว') + '</p>' + (r.type === 'swap' ? '<p class="soft">' + nm(r.to) + ' ตอบรับแล้ว</p>' : r.type === 'leave' ? '<p class="soft">ถ้าอนุมัติ กะนี้จะว่างและต้องหาคนแทน</p>' : '') +
+      (r.st === 'wait' ? '<div class="row"><button class="primary" id="ok-' + r.id + '" data-act="approve" data-id="' + r.id + '">อนุมัติ</button><button id="no-' + r.id + '" data-act="reject" data-id="' + r.id + '">ไม่อนุมัติ</button></div>' : '<p class="note">' + msg + '</p>') + '</div>';
+  }).join('') + '</div>';
+};
+/* กะที่ลงเวลาได้: กะที่เปิดอยู่มาก่อน แล้วจึงกะที่ใกล้เริ่ม */
+function clockShift(w) { const l = today().filter(s => s.who === w && !s.absent).sort((a, b) => a.start - b.start); return l.find(s => s.punch.in != null && s.punch.out == null) || l.find(s => s.punch.in == null) || l[l.length - 1]; }
+V.clock = () => {
+  if (S.msg) return '<h2>ลงเวลา</h2><div class="note" role="status"><h3>' + S.msg + '</h3></div><div class="row"><button class="primary" id="again" data-act="clockback">เสร็จแล้ว</button></div>';
+  if (!S.clockWho) return '<h2>ลงเวลา</h2><p class="soft">แตะชื่อของคุณ</p><div class="people">' + [...new Set(today().filter(s => s.who).map(s => s.who))].map(w => { const s = clockShift(w); return '<button id="w-' + w + '" data-act="who" data-id="' + w + '">' + nm(w) + (s ? '<br><span class="soft small num">' + shiftLabel(s) + '</span>' : '') + '</button>'; }).join('') + '</div><p class="note">แบบนี้ใช้บนแท็บเล็ตของร้าน การลงเวลาไม่ได้เปิดหน้าขายหรือให้สิทธิ์อื่น</p>';
+  const w = S.clockWho;
+  if (!S.ok) {
+    const f = S.fails[w] || 0;
+    return '<div class="head"><h2>' + nm(w) + '</h2><button id="back" data-act="clockback">เปลี่ยนคน</button></div>' + (f >= 5 ? '<p class="note bad">ใส่ PIN ผิดครบ 5 ครั้ง ให้ผู้จัดการช่วย</p>' :
+      '<div class="pad"><p>ใส่ PIN 4 หลัก</p><div class="dots" aria-hidden="true">' + '●'.repeat(S.pin.length) + '○'.repeat(4 - S.pin.length) + '</div>' + (f ? '<p class="note bad" role="alert">PIN ไม่ถูกต้อง เหลือ ' + (5 - f) + ' ครั้ง</p>' : '') +
+      '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => '<button id="k' + k + '" data-act="key" data-id="' + k + '">' + k + '</button>').join('') + '<button id="kc" data-act="key" data-id="c">ล้าง</button><button id="k0" data-act="key" data-id="0">0</button><button id="kb" data-act="key" data-id="b" aria-label="ลบหนึ่งหลัก">⌫</button></div><p class="soft small" style="margin-top:12px">PIN ตัวอย่างคือ 2580</p></div>');
+  }
+  const s = clockShift(w), n = now(), p = s ? s.punch : {};
+  let a = '';
+  if (!s) a = '<p class="note">วันนี้ไม่มีกะที่ลงเวลาได้ ให้แจ้งผู้จัดการ</p>';
+  else if (p.out != null) a = '<p class="note">กะนี้ออกงานแล้ว</p>';
+  else if (p.in == null) a = n < s.start - POLICY.early ? '<p class="note warn">ยังเร็วไป ลงเวลาได้ตั้งแต่ ' + hm(s.start - POLICY.early) + ' หรือให้ผู้จัดการอนุมัติ</p>' : '<button class="primary" id="pin" data-act="punch" data-id="in">เข้างาน</button>';
+  else if (p.brk != null) a = '<button class="primary" id="pbe" data-act="punch" data-id="be">กลับจากพัก</button>';
+  else a = '<button id="pbs" data-act="punch" data-id="bs">เริ่มพัก</button><button class="primary" id="pout" data-act="punch" data-id="out">ออกงาน</button>';
+  return '<div class="head"><h2>สวัสดี ' + nm(w) + '</h2><button id="back" data-act="clockback">ไม่ใช่ฉัน</button></div>' + (s ? '<p class="soft">กะ ' + shiftLabel(s) + ' · ' + B().pos[s.pos] + ' · ' + B().place[s.place] + '</p>' : '') + '<div class="actions">' + a + '</div>';
+};
+const TABS = { now: 'ตอนนี้', next: 'ถัดไป', plan: 'ตาราง', req: 'คำขอ', clock: 'ลงเวลา' };
+function render() {
+  const keep = document.activeElement && document.activeElement.id, sc = $('.wrap') && $('.wrap').scrollLeft;
+  $('#shop').textContent = B().shop;
+  const wait = S.reqs.filter(r => r.st === 'wait').length;
+  $('#tabs').innerHTML = Object.keys(TABS).map(k => '<button role="tab" id="t-' + k + '" aria-controls="view" aria-selected="' + (S.tab === k) + '" tabindex="' + (S.tab === k ? 0 : -1) + '" data-act="tab" data-id="' + k + '">' + TABS[k] + (k === 'req' && mgr() && wait ? ' <span class="badge">' + wait + '</span>' : '') + '</button>').join('');
+  $('#view').innerHTML = V[S.tab](); $('#view').setAttribute('aria-labelledby', 't-' + S.tab);
+  if (sc && $('.wrap')) $('.wrap').scrollLeft = sc;
+  if (keep && !$('#dlg').open) { (document.getElementById(keep) || $('#view')).focus({ preventScroll: true }); }
+  sig = signature();
+}
+let sig = '', prevK = {};
+const signature = () => S.shifts.filter(s => s.day === TODAY).map(s => s.id + statusOf(s, now()).k).join();
+function tick() {
+  const n = now();
+  $('#clock').textContent = hm(n).slice(0, 5) + ':' + String(Math.floor(n * 60) % 60).padStart(2, '0');
+  if (mgr()) today().filter(s => s.who).forEach(s => { const k = statusOf(s, n).k; if (prevK[s.id] && prevK[s.id] !== k && ['missing', 'soon', 'over', 'breakover'].includes(k)) $('#live').textContent = nm(s.who) + ' ' + statusOf(s, n).text; prevK[s.id] = k; });
+  if (signature() !== sig) { sig = signature(); if (S.tab !== 'plan' && S.tab !== 'req') render(); }
+  document.querySelectorAll('[data-cd]').forEach(e => { const s = S.shifts.find(x => x.id === e.dataset.cd); if (s) e.textContent = timeText(shown(s)); });
+}
+let toastT;
+function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; $('#live').textContent = t; clearTimeout(toastT); toastT = setTimeout(() => { e.hidden = true; }, 3200); }
+function focusView() { $('#view').focus({ preventScroll: true }); window.scrollTo(0, 0); }
+
+/* ---------- กล่องโต้ตอบ ---------- */
+const opt = (o, v) => Object.keys(o).map(k => '<option value="' + k + '"' + (k === v ? ' selected' : '') + '>' + o[k] + '</option>').join('');
+const names = () => Object.fromEntries(Object.keys(PEOPLE).map(k => [k, PEOPLE[k][0] + ' (' + TERM[PEOPLE[k][1]] + ')']));
+const timeIn = m => hm(m).slice(0, 5), toMin = v => { const a = v.split(':'); return a[0] * 60 + +a[1]; };
+let onSave = null, opener = null;
+function open(html, save) { opener = document.activeElement && document.activeElement.id; $('#dlg').innerHTML = html; onSave = save; $('#dlg').showModal(); }
+function close() { $('#dlg').close(); }
+function detail(id) {
+  const s = S.shifts.find(x => x.id === id), x = statusOf(s, now()), p = s.punch;
+  open('<h2 id="dlgT">' + nm(s.who) + '</h2><p>' + shiftLabel(s) + ' · ' + B().pos[s.pos] + ' · ' + B().place[s.place] + '</p><div class="tags">' + tags(s) + '</div><div class="note">' + x.text + ' ' + timeText(x) + '<br>เข้างาน: ' + (p.in != null ? hm(p.in) + (p.by ? ' (ผู้จัดการบันทึก: ' + p.by + ')' : ' (PIN ที่ร้าน)') : 'ยังไม่มี') + '</div>' +
+    (p.in == null && !s.absent ? '<label class="field">เวลาที่มาจริง<input type="time" id="fT" value="' + timeIn(now()) + '"></label><label class="field">เหตุผลที่บันทึกแทน<select id="fR"><option>ลืม PIN</option><option>แท็บเล็ตใช้ไม่ได้</option><option>ลืมลงเวลา</option></select></label><div class="row"><button class="primary" data-act="save">บันทึกว่ามาแล้ว</button>' + (now() >= s.start ? '<button class="danger" data-act="absent" data-id="' + id + '">ยืนยันว่าขาด</button>' : '') + '</div>' : '') +
+    '<div class="row"><button data-act="close">ปิด</button></div>', () => { const t = toMin($('#fT').value); if (!(t <= now())) return 'เวลาที่มาต้องไม่เกินเวลาปัจจุบัน'; p.in = t; p.by = $('#fR').value; toast('บันทึกเวลาของ' + nm(s.who) + 'แล้ว'); });
+}
+function editShift(id, onlyPerson) {
+  const s = id ? S.shifts.find(x => x.id === id) : null, d = s || { who: 'ton', day: Math.max(S.day, TODAY), start: 1020, end: 1380, pos: 'b', place: 'b', brk: 60 };
+  if (s && s.day < TODAY || s && s.punch.in != null) return open('<h2 id="dlgT">' + nm(s.who) + '</h2><p>' + DAYS[s.day] + ' ' + DATES[s.day] + ' · ' + shiftLabel(s) + '</p><p class="note">กะนี้เริ่มแล้วหรือผ่านไปแล้ว จึงแก้แผนไม่ได้ ถ้าเวลาเข้าออกผิด ให้แก้ที่เวลาจริงพร้อมเหตุผล</p><div class="row"><button data-act="close">ปิด</button></div>', null);
+  const dayOpts = Object.fromEntries(DAYS.map((x, i) => [i, x + ' ' + DATES[i]]).filter(x => x[0] >= TODAY)), tplOpts = Object.fromEntries(Object.keys(TEMPLATES).map(k => [k, TEMPLATES[k][0] + ' ' + hm(TEMPLATES[k][1]) + '–' + hm(TEMPLATES[k][2])]));
+  const h = onlyPerson ? 'hidden' : '';
+  open('<h2 id="dlgT">' + (onlyPerson ? 'เลือกคนลงกะ' : s ? 'แก้กะ' : 'เพิ่มกะ') + '</h2><label class="field">พนักงาน<select id="fW">' + (s && !s.who ? '<option value="">เลือกพนักงาน</option>' : '') + opt(names(), d.who) + '</select></label>' +
+    '<div ' + h + '><label class="field">วัน<select id="fD">' + opt(dayOpts, String(d.day)) + '</select></label><label class="field">ใช้เวลาจากแม่แบบ<select id="fP"><option value="">กำหนดเอง</option>' + opt(tplOpts) + '</select></label><div class="two"><label class="field">เริ่ม<input type="time" id="fS" value="' + timeIn(d.start) + '"></label><label class="field">เลิก<input type="time" id="fE" value="' + timeIn(d.end) + '"></label></div><div class="two"><label class="field">ตำแหน่ง<select id="fO">' + opt(B().pos, d.pos) + '</select></label><label class="field">' + B().placeName + '<select id="fZ">' + opt(B().place, d.place) + '</select></label></div><label class="field">ประเภทกะ<select id="fX"><option value="">กะตามแผน</option><option value="1"' + (d.extra ? ' selected' : '') + '>กะเสริม</option></select></label></div>' +
+    '<div class="row"><button class="primary" data-act="save">บันทึกฉบับร่าง</button>' + (s && !onlyPerson ? '<button class="danger" data-act="del" data-id="' + id + '">ลบกะ</button>' : '') + '<button data-act="close">ยกเลิก</button></div>', () => {
+      const who = $('#fW').value; if (!who) return 'เลือกพนักงานก่อน';
+      const a = toMin($('#fS').value); let b = toMin($('#fE').value); if (!Number.isFinite(a) || !Number.isFinite(b)) return 'ใส่เวลาเริ่มและเลิก'; if (b <= a) b += 1440;
+      const v = { who, day: +$('#fD').value, start: a, end: b, pos: $('#fO').value, place: $('#fZ').value, extra: !!$('#fX').value, brk: b - a > 300 ? 60 : 0 };
+      const test = S.shifts.filter(x => x !== s).concat([Object.assign({}, s, v)]);
+      if (conflicts(test).some(c => c.block)) return nm(who) + ' มีกะเวลาซ้อนกัน เลือกคนหรือเวลาอื่น';
+      if (s) { if (s.who !== who) { s.swapped = null; s.cover = null; } Object.assign(s, v, { draft: true }); } else S.shifts.push(mk(v.day, who, a, b, Object.assign(v, { draft: true })));
+      S.day = v.day; S.tab = 'plan'; toast('บันทึกฉบับร่างแล้ว กดเผยแพร่เมื่อพร้อม');
+    });
+  $('#fP').addEventListener('change', e => { const t = TEMPLATES[e.target.value]; if (t) { $('#fS').value = timeIn(t[1]); $('#fE').value = timeIn(t[2]); } });
+}
+function decide(r, ok) {
+  const s = S.shifts.find(x => x.id === r.shift);
+  if (!ok) { r.st = 'no'; return toast('ไม่อนุมัติคำขอแล้ว'); }
+  const stale = !s || (r.type === 'claim' ? !!s.who : s.who !== r.who);
+  if (stale) { r.st = 'stale'; return toast('กะนี้เปลี่ยนไปแล้ว'); }
+  const who = r.type === 'claim' ? r.who : r.type === 'swap' ? r.to : null;
+  if (who && conflicts(S.shifts.map(x => x === s ? Object.assign({}, s, { who }) : x)).some(c => c.block)) return toast('อนุมัติไม่ได้ ' + nm(who) + ' มีกะซ้อน');
+  if (r.type === 'swap') s.cover = r.who;
+  s.who = who; r.st = 'ok'; toast(who ? 'อนุมัติแล้ว กะนี้เป็นของ' + nm(who) : 'อนุมัติวันลาแล้ว กะนี้ว่างอยู่');
+}
+function pinKey(k) {
+  if ((S.fails[S.clockWho] || 0) >= 5) return;
+  if (k === 'c') S.pin = ''; else if (k === 'b') S.pin = S.pin.slice(0, -1); else if (S.pin.length < 4) S.pin += k;
+  if (S.pin.length === 4) { if (S.pin === '2580') { S.ok = true; S.fails[S.clockWho] = 0; } else S.fails[S.clockWho] = (S.fails[S.clockWho] || 0) + 1; S.pin = ''; }
+  render(); if (S.ok) focusView();
+}
+const ACT = {
+  tab(id) { S.tab = id; S.clockWho = null; S.pin = ''; S.ok = false; S.msg = ''; render(); window.scrollTo(0, 0); },
+  detail, fill: id => editShift(id, true), edit: id => editShift(id), add: () => editShift(null), close,
+  day(id) { S.day = +id; render(); },
+  save() { const err = onSave && onSave(); if (err) { let e = $('#dlgErr'); if (!e) { e = document.createElement('p'); e.id = 'dlgErr'; e.className = 'note bad'; e.setAttribute('role', 'alert'); $('#dlg').append(e); } e.textContent = err; e.scrollIntoView({ block: 'nearest' }); return; } close(); render(); },
+  del(id) { S.shifts = S.shifts.filter(s => s.id !== id); close(); render(); toast('ลบกะแล้ว'); },
+  absent(id) { S.shifts.find(s => s.id === id).absent = true; close(); render(); toast('บันทึกว่าขาดแล้ว'); },
+  publish() { const d = S.shifts.filter(s => s.draft); d.forEach(s => { s.draft = false; }); render(); toast('เผยแพร่ ' + d.length + ' กะแล้ว พนักงานเห็นตารางได้'); },
+  approve(id) { decide(S.reqs.find(r => r.id === id), true); render(); }, reject(id) { decide(S.reqs.find(r => r.id === id), false); render(); },
+  who(id) { S.clockWho = id; S.pin = ''; render(); focusView(); }, key: pinKey,
+  clockback() { S.clockWho = null; S.pin = ''; S.ok = false; S.msg = ''; render(); focusView(); },
+  punch(k) {
+    const s = clockShift(S.clockWho), n = Math.floor(now()), p = s.punch;
+    if (k === 'in') p.in = n; if (k === 'bs') p.brk = n; if (k === 'be') delete p.brk; if (k === 'out') p.out = n;
+    S.msg = nm(s.who) + ' ' + { in: 'เข้างาน', bs: 'เริ่มพัก', be: 'กลับจากพัก', out: 'ออกงาน' }[k] + ' ' + hm(n); render(); const e = $('#again'); if (e) e.focus();
+  }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) ACT[b.dataset.act](b.dataset.id); });
+$('#dlg').addEventListener('close', () => { ((opener && document.getElementById(opener)) || $('#view')).focus({ preventScroll: true }); });
+$('#tabs').addEventListener('keydown', e => {
+  const k = Object.keys(TABS), i = k.indexOf(S.tab), j = { ArrowRight: (i + 1) % 5, ArrowLeft: (i + 4) % 5, Home: 0, End: 4 }[e.key];
+  if (j != null) { e.preventDefault(); ACT.tab(k[j]); $('#t-' + k[j]).focus(); }
+});
+document.addEventListener('keydown', e => {
+  if (S.tab !== 'clock' || !S.clockWho || S.ok || $('#dlg').open || /SELECT|INPUT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^\d$/.test(e.key)) pinKey(e.key); else if (e.key === 'Backspace') { e.preventDefault(); pinKey('b'); }
+});
+$('#role').addEventListener('change', e => { S.role = e.target.value; render(); });
+$('#biz').addEventListener('change', e => { S.biz = e.target.value; render(); });
+$('#speed').addEventListener('change', e => setSpeed(+e.target.value));
+$('#reset').addEventListener('click', () => { base = START; t0 = performance.now(); prevK = {}; seed(); render(); tick(); });
+seed(); render(); tick(); setInterval(tick, 500);
+</script>
+</body>
+</html>

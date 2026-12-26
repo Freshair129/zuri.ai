@@ -7309,7 +7309,7 @@ model FloorPlan {
   branch   Branch   @relation(fields: [branchId], references: [id])
   versions FloorPlanVersion[]
 
-  @@unique([branchId, name])
+  @@unique([branchId])
   @@index([businessId])
 }
 
