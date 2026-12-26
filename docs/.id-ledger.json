@@ -877,6 +877,8 @@
     "ADR-127",
     "ADR-129",
     "ADR-130",
+    "ADR-131",
+    "ADR-132",
     "ZV2-CR-001",
     "ZV2-CR-002",
     "ZV2-CR-003",
@@ -11537,6 +11539,32 @@
       "history": [
         {
           "anchor": "restaurant bundle",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "ADR-131": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-131-FLOOR-PLAN-EDITOR-ONE-PLAN-TWO-VIEWS.md",
+      "status": "current",
+      "statement_digest": "ff8a646ecdf4e0190c676935b0b350dea5baa15b44d9dfa031db5176b7e68580",
+      "history": [
+        {
+          "anchor": "floor plan editor",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "ADR-132": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md",
+      "status": "current",
+      "statement_digest": "fa1cfa476eba8afea3cf3ed14c6de92a708dc0c093c9efcb351de9e25978a26a",
+      "history": [
+        {
+          "anchor": "shifts domain and clock only staff pin",
           "since": "2026-12-26",
           "reason": "declared"
         }

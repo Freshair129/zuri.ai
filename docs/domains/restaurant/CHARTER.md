@@ -6,7 +6,7 @@ modules:
 owns_models: []
 technical_owner: TD-RESTAURANT
 status: declared
-version: "0.2.0"
+version: "0.3.0"
 created_at: "2026-12-26"
 updated_at: "2026-12-26"
 ---
@@ -24,7 +24,8 @@ later what the kitchen is making. Food-service behaviour only.
 
 ## Planned records
 
-Phase 1: `FloorPlan`, `FloorPlanItem`, `TableSession`, `FloorStaffAssignment`
+Phase 1: `FloorPlan`, `FloorPlanVersion`, `Floor`, `FloorLayer`, `FloorElement`,
+`TableSession`, `FloorStaffAssignment`
 (who is on duty for a zone, room or table in one shift). Phase 2 and later:
 `TableSessionOrder`, `KitchenStation`, `KitchenTicket`, `KitchenTicketLine`.
 
@@ -39,13 +40,15 @@ Phase 1: `FloorPlan`, `FloorPlanItem`, `TableSession`, `FloorStaffAssignment`
 | Roles, PINs, display devices | identity | checks and device tokens |
 | `Person` | identity | refers by `personId`, shows the display name |
 | `Employment` | project-manager (`people` module) | reads assignable staff through a narrow contract |
-| Attendance, shift scheduling, tips | none; out of scope | not built |
+| Attendance, shift scheduling | shifts (ADR-132) | no connection in phase 1 |
+| Tips | none; out of scope | not built |
 
 ## Invariants (planned)
 
 - A table's position is edited in a separate mode, never by an accidental drag.
-  The visual editor design is pending owner review and is not part of this lane's
-  declared records yet.
+  The editor is decided in
+  [ADR-131](../../decisions/ADR-131-FLOOR-PLAN-EDITOR-ONE-PLAN-TWO-VIEWS.md):
+  draft and published versions, POS view first, model view later and view-only.
 - A table state is shown in words, not colour alone.
 - Seating moves a reservation's allocations to the session; nothing is counted twice.
 - A sent kitchen line is voided with a reason, never deleted.
@@ -57,7 +60,8 @@ Phase 1: `FloorPlan`, `FloorPlanItem`, `TableSession`, `FloorStaffAssignment`
 
 [FR-311](../../requirements/FR-311.md) (floor plan and seating) and
 [FR-312](../../requirements/FR-312.md) (staff on duty per zone). Planned. The
-module switches it relies on are [FR-308](../../requirements/FR-308.md), owned
+editor is [FR-313](../../requirements/FR-313.md) and
+[FR-314](../../requirements/FR-314.md), also planned. The module switches it relies on are [FR-308](../../requirements/FR-308.md), owned
 with the booking lane.
 
 ## CHANGELOG
@@ -66,3 +70,4 @@ with the booking lane.
 |---|---|---|---|---|---|
 | 0.1.0 | 2026-12-26 | declared | Lane declared by ADR-130; nothing implemented | uncommitted | Claude Sonnet 5.6 |
 | 0.2.0 | 2026-12-26 | declared | Adds planned per-shift staff assignment (ADR-130 section 7) | uncommitted | Claude Sonnet 5.6 |
+| 0.3.0 | 2026-12-26 | declared | Floor plan editor records (ADR-131); shifts boundary (ADR-132) | uncommitted | Claude Sonnet 5.6 |
