@@ -2,13 +2,13 @@
   "version": 1,
   "migrationId": "floor-editor-and-shifts-20261226",
   "base": {
-    "commit": "304081d6ece37ef5b20227d9ee8880b79feeb027",
+    "commit": "53cb67ce0155bca4e9f07fd477eb06b032ed0127",
     "indexSha256": "c30f83982d6d0894fe4ca1f398f9f38d40e89af2e4476b1694bab40dc7cb81e7",
     "ledgerSha256": "458a0b177a6a988cfaea559b01a3c3ac89b9ea2e709b7a18151f7bea08afa123"
   },
   "approval": {
     "path": "docs/change-requests/booking/restaurant-floor-editor-and-shifts-20261226.md",
-    "revision": "304081d6ece37ef5b20227d9ee8880b79feeb027",
+    "revision": "53cb67ce0155bca4e9f07fd477eb06b032ed0127",
     "version": "0.1.0",
     "sha256": "76250dbc08ebf433983535f315b4d152f0c91e6828a1bc0be9fa510f47f1c9f7"
   },

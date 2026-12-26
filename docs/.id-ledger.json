@@ -438,6 +438,10 @@
     "FR-310",
     "FR-311",
     "FR-312",
+    "FR-313",
+    "FR-314",
+    "FR-315",
+    "FR-316",
     "NFR-001",
     "NFR-002",
     "NFR-003",
@@ -5693,6 +5697,58 @@
       "history": [
         {
           "anchor": "staff on duty per zone",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-313": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "2480c44342af3235e5470e9781f785efe6cfe7d5088c9caa4cb5fceb28f53aca",
+      "history": [
+        {
+          "anchor": "floor plan editor with floors layers and typed elements",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-314": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "8febd958f62429d8898251883518763a95de6fe5104c12558a5a390e9d040428",
+      "history": [
+        {
+          "anchor": "floor plan draft check and publish versions",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-315": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "dc68b9d63a469c8fba121a3a7e967729c35e8ff1d6131abcf2196ad994c03797",
+      "history": [
+        {
+          "anchor": "shift schedule and live shift board",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-316": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "0a9fcbf6a60bcabe9396f4c1577774c811032d83a80ee1ae2836540b597c3139",
+      "history": [
+        {
+          "anchor": "time clock with a clock only staff pin",
           "since": "2026-12-26",
           "reason": "declared"
         }
