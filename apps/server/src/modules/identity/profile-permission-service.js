@@ -182,16 +182,20 @@ export async function updateUserPermissions(input, { db = prisma, resolve = reso
   const narrowed = (membership.role === 'OWNER' && data.role !== 'OWNER')
     || parseDomainKeys(membership.domainKeysJson).some((key) => !data.domainKeys.includes(key))
   const ownershipChanged = (membership.role === 'OWNER') !== (data.role === 'OWNER')
-  const updated = await db.membership.update({
-    where: { id: membership.id },
-    data: { role: data.role, domainKeysJson: JSON.stringify(data.domainKeys) },
-  })
-  const counter = { personId: membership.personId, businessIds: [membership.businessId] }
-  if (narrowed) await endCounterAccess(db, counter)
-  else if (ownershipChanged) await reconcileCounterPins(db, counter)
-  await recordAudit(db, {
-    entityType: 'MEMBERSHIP', entityId: membership.id, action: 'PERMISSIONS_UPDATED',
-    payload: { role: data.role, domainKeys: data.domainKeys }, actorId: viewer.principal.id,
+  // One transaction: a role change never lands without its audit record.
+  const updated = await db.$transaction(async (tx) => {
+    const row = await tx.membership.update({
+      where: { id: membership.id },
+      data: { role: data.role, domainKeysJson: JSON.stringify(data.domainKeys) },
+    })
+    const counter = { personId: membership.personId, businessIds: [membership.businessId] }
+    if (narrowed) await endCounterAccess(tx, counter)
+    else if (ownershipChanged) await reconcileCounterPins(tx, counter)
+    await recordAudit(tx, {
+      entityType: 'MEMBERSHIP', entityId: membership.id, action: 'PERMISSIONS_UPDATED',
+      payload: { role: data.role, domainKeys: data.domainKeys }, actorId: viewer.principal.id,
+    })
+    return row
   })
   return { ...updated, domainKeys: data.domainKeys }
 }

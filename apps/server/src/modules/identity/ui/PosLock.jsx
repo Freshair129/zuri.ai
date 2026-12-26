@@ -149,6 +149,10 @@ export function PosLockProvider({ children }) {
     refresh()
   }, [refresh])
 
+  // The hold exists to show the change on the counter page. Off that page there
+  // is nothing to show, and the lock screen must cover at once.
+  useEffect(() => { if (pathname !== COUNTER_PAGE) releaseHold() }, [pathname, releaseHold])
+
   const onUnlocked = useCallback(() => {
     markInput()
     tellOtherTabs()

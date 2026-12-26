@@ -86,7 +86,14 @@ without signing out and losing the cart.
    OWNER, and the PINs a person set for others are deleted when that person stops
    being an OWNER of the Business. The same conditions are checked again when a
    PIN is used or listed, so a role writer that removes nothing keeps nothing
-   alive.
+   alive. A password reset also deletes the PINs that account set for others and
+   ends their PIN Sessions.
+
+   A superadmin grant gives no counter authority. PIN authority and the anchor
+   check are judged on Memberships only: a superadmin who is not OWNER of the
+   Business by Membership cannot set a staff PIN (403), and a counter signed in
+   by a superadmin with no cashier Membership cannot be unlocked by PIN — once
+   locked, its Session is ended and the device signs in with a password.
 8. **Client.** A locked request answers 423 `SESSION_LOCKED`; a PIN Session on
    another route answers 403. The lock overlay covers the shell; only the POS
    page stays mounted under it, and every other page is unmounted. A tab

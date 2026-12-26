@@ -14,6 +14,7 @@ import {
 import { createSessionPort } from '@/modules/identity/session-port'
 import { resolveRequestViewer } from '@/modules/identity/request-viewer'
 import { elevateSession } from '@/modules/identity/session-assurance'
+import { setStaffPin } from '@/modules/identity/pos-lock-service'
 import { erasePrincipal } from '@/modules/identity/erase-principal'
 import { revokeMembership, suspendMembership } from '@/modules/identity/membership-lifecycle-service'
 import { grantBusinessMembership } from '@/modules/identity/membership-grant-service'
@@ -497,6 +498,50 @@ describe('authority removed after the counter was armed or the PIN was set', () 
     const { resetToken } = await mintPasswordReset({ targetPersonId: dao.id, viewer: await viewerOf() })
     expect((await resetPassword({ token: resetToken, newPassword: 'another-long-passphrase' })).success).toBe(true)
     expect(await pinsOf(dao)).toBe(0)
+  })
+
+  it('a password reset removes the PINs that account set for others, and their PIN sessions', async () => {
+    const setter = await person('Setter', { role: 'OWNER' })
+    const signedIn = await login(setter)
+    expect((await setPin(signedIn.cookie, people.somchai, '3691')).status).toBe(200)
+    const pin = await pinSession(people.somchai, '3691')
+    const { resetToken } = await mintPasswordReset({ targetPersonId: setter.id, viewer: await viewerOf() })
+    expect((await resetPassword({ token: resetToken, newPassword: 'another-long-passphrase' })).success).toBe(true)
+    expect(await pinsOf(people.somchai)).toBe(0)
+    expect((await sessionRow(pin.sessionId)).status).toBe('REVOKED')
+    // A PIN somebody else set is not touched.
+    expect(await pinsOf(people.namfon)).toBe(1)
+  })
+
+  it('a superadmin who is not OWNER by membership cannot set a staff PIN', async () => {
+    const root = await person('Root', { role: 'MEMBER', roles: [] })
+    const viewer = await resolveViewer({ principalId: root.id, superadminGrant: true })
+    await expect(setStaffPin({ businessId: business.id, personId: people.somchai.id, pin: '3691' }, { viewer }))
+      .rejects.toMatchObject({ status: 403, message: 'PIN_SETTER_NOT_OWNER' })
+    const kept = await prisma.staffPosPin.findFirst({ where: { businessId: business.id, personId: people.somchai.id } })
+    expect(kept.setByPersonId).toBe(people.owner.id)
+  })
+
+  it.each([
+    ['a demotion', 'MEMBER', ['projects']],
+    ['a promotion', 'OWNER', ['commerce', 'inventory', 'projects']],
+  ])('%s whose audit cannot be written changes nothing', async (_name, role, domainKeys) => {
+    const dao = await twoShops()
+    const counter = await lockedCounter(dao)
+    const failingAudit = (client) => new Proxy(client, {
+      get(target, key) {
+        if (key === 'auditEvent') return { create: async () => { throw new Error('audit unavailable') } }
+        if (key === '$transaction') return (run) => target.$transaction((tx) => run(failingAudit(tx)))
+        const value = target[key]
+        return typeof value === 'function' ? value.bind(target) : value
+      },
+    })
+    const membership = await membershipOf(dao)
+    await expect(updateUserPermissions({ membershipId: membership.id, role, domainKeys }, { ...asOwner, db: failingAudit(prisma) }))
+      .rejects.toThrow('audit unavailable')
+    expect(await membershipOf(dao)).toMatchObject({ role: 'MEMBER', domainKeysJson: membership.domainKeysJson })
+    expect(await pinsOf(dao)).toBe(1)
+    expect((await sessionRow(counter.sessionId)).status).toBe('ACTIVE')
   })
 
   it('promotion to OWNER removes a PIN someone else set, and keeps one the person set', async () => {

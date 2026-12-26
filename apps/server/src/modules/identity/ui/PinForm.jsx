@@ -15,6 +15,7 @@ const REFUSALS = {
   CURRENT_PASSWORD_INVALID: 'รหัสผ่านปัจจุบันไม่ถูกต้อง',
   PIN_UNAVAILABLE: 'ระบบ PIN ยังไม่พร้อมใช้งาน',
   PIN_TARGET_IS_OWNER: 'ตั้ง PIN ของเจ้าของคนอื่นไม่ได้',
+  PIN_SETTER_NOT_OWNER: 'ตั้ง PIN ให้พนักงานได้เฉพาะเจ้าของร้านนี้',
 }
 
 export default function PinForm({ businessId, personId, self, name, onSaved, onCancel }) {

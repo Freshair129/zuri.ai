@@ -19,7 +19,8 @@ export async function cashier(db, personId, businessId) {
   return eligible ? { person, isOwner: ownsBusiness(full, businessId) } : null
 }
 
-async function isOwnerNow(db, personId, businessId) {
+/** OWNER by Membership: a superadmin or platform grant is not counted. */
+export async function isOwnerNow(db, personId, businessId) {
   const person = await db.person.findUnique({ where: { id: personId }, select: { accessDisabledAt: true } })
   if (!person || person.accessDisabledAt) return false
   return ownsBusiness(await resolveViewer({ principalId: personId, db }), businessId)
@@ -59,6 +60,24 @@ export async function reconcileCounterPins(db, { personId, businessIds, now = ne
     await db.staffPosPin.deleteMany({ where: { id: { in: stale.map((pin) => pin.id) } } })
     await db.session.updateMany({
       where: { status: 'ACTIVE', assurance: PIN_ASSURANCE, counterBusinessId: businessId, personId: { in: stale.map((pin) => pin.personId) } },
+      data: revocation('PIN_REMOVED', now),
+    })
+  }
+}
+
+/**
+ * An account's password was reset, so whoever knew it is untrusted: delete its
+ * own PINs and those it set for others, and end the PIN sessions of the latter.
+ */
+export async function dropPinsOfResetAccount(db, { personId, now = new Date() }) {
+  const set = await db.staffPosPin.findMany({
+    where: { setByPersonId: personId, personId: { not: personId } },
+    select: { businessId: true, personId: true },
+  })
+  await db.staffPosPin.deleteMany({ where: { OR: [{ personId }, { setByPersonId: personId }] } })
+  for (const pin of set) {
+    await db.session.updateMany({
+      where: { status: 'ACTIVE', assurance: PIN_ASSURANCE, counterBusinessId: pin.businessId, personId: pin.personId },
       data: revocation('PIN_REMOVED', now),
     })
   }

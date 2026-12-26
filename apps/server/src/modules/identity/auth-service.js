@@ -4,6 +4,7 @@ import { isInstallationOperator } from './viewer-authority'
 import { ownerMayResetPerson } from './tenant-relationship'
 import { STEP_UP_WINDOW_SECONDS } from './session-assurance'
 import { recordAudit } from '@/modules/project-manager/application/audit'
+import { dropPinsOfResetAccount } from './counter-authority'
 
 // @req FR-046, FR-095 — credential login verifies PersonCredential and issues a signed,
 // persisted, revocable session.
@@ -440,8 +441,8 @@ export async function resetPassword({ token, newPassword, db = prisma, now = Dat
         update: { passwordHash },
         create: { personId: record.personId, passwordHash },
       })
-      // @req FR-301 — a POS PIN must not outlive the password it was set under.
-      await tx.staffPosPin.deleteMany({ where: { personId: record.personId } })
+      // @req FR-301 — no PIN this account holds or set outlives the password.
+      await dropPinsOfResetAccount(tx, { personId: record.personId, now: nowDate })
       await recordAudit(tx, {
         entityType: 'PERSON',
         entityId: record.personId,

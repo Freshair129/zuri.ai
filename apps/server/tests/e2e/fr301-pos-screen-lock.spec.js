@@ -199,4 +199,28 @@ test.describe('FR-301 POS screen lock', () => {
     await expect.poll(() => other.evaluate(() => window.__stale ?? null).catch(() => 'loading'), { timeout: 30000 }).toBeNull()
     await other.close()
   })
+
+  test('leaving the counter during the after-sale hold shows the lock screen, not a blank page', async ({ page }) => {
+    test.setTimeout(180000)
+    const fixture = await createPosFixture(prisma)
+    const namfon = await addStaff(fixture.business, 'น้ำฝน')
+    await enterBusiness(page, fixture, { width: 1024, height: 768 })
+    await configure(page, fixture.business, [[namfon, '739105']], { lockAfterSale: true })
+    await page.goto('/commerce/pos')
+    await expect(lockButton(page)).toBeVisible()
+
+    const panel = page.getByRole('complementary', { name: 'แผงการขาย' })
+    await page.getByTestId('pos-product').filter({ hasText: fixture.yogurt.code }).getByRole('button').click()
+    await panel.getByLabel('ราคา/หน่วย 1', { exact: true }).fill('45')
+    await panel.getByRole('button', { name: /^รับเงิน/ }).click()
+    await panel.getByRole('button', { name: 'พอดี', exact: true }).click()
+    await panel.getByRole('button', { name: /^บันทึกการขาย/ }).click()
+    await expect(panel.getByRole('button', { name: 'ขายบิลต่อไป', exact: true })).toBeVisible()
+    await expect(lockScreen(page)).toHaveCount(0)
+
+    // A client-side navigation: a full load would drop the hold by itself.
+    await page.locator('a[href^="/commerce"]:not([href="/commerce/pos"]):visible').first().click()
+    await expect(page).not.toHaveURL(/\/commerce\/pos$/)
+    await expect(lockScreen(page)).toBeVisible()
+  })
 })

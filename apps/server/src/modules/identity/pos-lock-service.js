@@ -8,7 +8,7 @@ import prisma from '@/lib/db'
 import { recordAudit } from '@/modules/project-manager/application/audit'
 import { generateSessionToken, persistSession, requireSessionSecret, verifyPassword } from './auth-service'
 import { counterIdleCutoff, COUNTER_IDLE_SECONDS, isSessionLocked, PIN_ASSURANCE } from './counter-lock'
-import { cashier, isPinCurrent } from './counter-authority'
+import { cashier, isPinCurrent, isOwnerNow } from './counter-authority'
 import { consumeRateLimit } from './rate-limit'
 import { resolveRequestViewer } from './request-viewer'
 import { createSessionPort } from './session-port'
@@ -378,6 +378,9 @@ export async function setStaffPin(input, { viewer, db = prisma, env = process.en
   const target = await cashier(db, personId, businessId)
   if (!target) throw notFound()
   if (!self && target.isOwner) throw failure(403, 'PIN_TARGET_IS_OWNER')
+  // The PIN is judged by Membership at use, so it is refused here rather than
+  // deleted at the first unlock at the cost of a device attempt.
+  if (!self && !(await isOwnerNow(db, actorId, businessId))) throw failure(403, 'PIN_SETTER_NOT_OWNER')
   assertPinAcceptable(pin)
   requirePinPepper(env)
   if (self) {
