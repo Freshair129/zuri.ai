@@ -4163,7 +4163,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 7
+          "testCount": 8
         },
         {
           "id": "FR-038",
@@ -4171,7 +4171,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 27
+          "testCount": 28
         },
         {
           "id": "FR-044",
@@ -8965,7 +8965,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 7
+          "testCount": 8
         },
         {
           "id": "FR-037",
@@ -8981,7 +8981,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 27
+          "testCount": 28
         },
         {
           "id": "FR-039",
@@ -9435,8 +9435,8 @@
           "title": "Team as an organisational grouping",
           "declared": "done",
           "status": "verified",
-          "codeCount": 7,
-          "testCount": 19
+          "codeCount": 9,
+          "testCount": 21
         },
         {
           "id": "FR-090",
@@ -13002,12 +13002,13 @@
           "title": "Team as an organisational grouping",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 8,
-          "testCount": 19
+          "codeCount": 10,
+          "testCount": 21
         }
       ],
       "evidence": [
         "apps/server/prisma/seed.js",
+        "apps/server/src/app/(pm)/projects/[projectId]/team/page.jsx",
         "apps/server/src/app/(pm)/projects/page.jsx",
         "apps/server/src/app/api/projects/[id]/teams/route.js",
         "apps/server/src/app/api/projects/overview/route.js",
@@ -13026,6 +13027,7 @@
         "apps/server/src/modules/project-manager/application/projects-dashboard-read-model.js",
         "apps/server/src/modules/project-manager/application/team-service.js",
         "apps/server/src/modules/project-manager/components/ProjectModal.jsx",
+        "apps/server/src/modules/project-manager/components/ProjectTeamGrouping.jsx",
         "apps/server/src/modules/project-manager/components/project-status-options.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
@@ -13071,6 +13073,8 @@
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/project-list-contract.test.js",
         "apps/server/tests/unit/project-status-options.test.js",
+        "apps/server/tests/unit/project-team-grouping.test.js",
+        "apps/server/tests/unit/project-team-service.test.js",
         "apps/server/tests/unit/projects-dashboard-read-model.test.js",
         "apps/server/tests/unit/projects-dashboard-schema-migration.test.js",
         "apps/server/tests/unit/projects-dashboard-ui.test.js",
@@ -19382,7 +19386,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 5,
-          "testCount": 7
+          "testCount": 8
         }
       ],
       "evidence": [
@@ -19395,6 +19399,7 @@
         "apps/server/tests/integration/tenant-relationship-boundary.test.js",
         "apps/server/tests/unit/fr036-team-authorization.test.js",
         "apps/server/tests/unit/fr089-br018-team-grants-nothing.test.js",
+        "apps/server/tests/unit/project-team-grouping.test.js",
         "apps/server/tests/unit/project-team-service.test.js",
         "apps/server/tests/unit/team-invite-ui-polish.test.js",
         "apps/server/tests/unit/viewer-authority.test.js"
@@ -19425,7 +19430,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 17,
-          "testCount": 27
+          "testCount": 28
         }
       ],
       "evidence": [
@@ -19469,6 +19474,7 @@
         "apps/server/tests/unit/platform-users-page-render.test.js",
         "apps/server/tests/unit/platform-users-view.test.js",
         "apps/server/tests/unit/profile-permission-service.test.js",
+        "apps/server/tests/unit/project-team-grouping.test.js",
         "apps/server/tests/unit/project-team-service.test.js",
         "apps/server/tests/unit/team-invite-ui-polish.test.js",
         "apps/server/tests/unit/viewer-authority.test.js",

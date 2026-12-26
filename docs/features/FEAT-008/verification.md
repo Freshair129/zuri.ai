@@ -125,6 +125,7 @@ status: generated
 ### Code paths — graph bindings
 
 - [apps/server/prisma/seed.js](../../../apps/server/prisma/seed.js) — `implements` (`annotation`)
+- [apps/server/src/app/(pm)/projects/\[projectId\]/team/page.jsx](../../../apps/server/src/app/%28pm%29/projects/%5BprojectId%5D/team/page.jsx) — `implements` (`annotation`)
 - [apps/server/src/app/(pm)/projects/page.jsx](../../../apps/server/src/app/%28pm%29/projects/page.jsx) — `implements` (`annotation`)
 - [apps/server/src/app/api/projects/\[id\]/teams/route.js](../../../apps/server/src/app/api/projects/%5Bid%5D/teams/route.js) — `implements` (`annotation`)
 - [apps/server/src/app/api/teams/\[id\]/members/route.js](../../../apps/server/src/app/api/teams/%5Bid%5D/members/route.js) — `implements` (`annotation`)
@@ -132,6 +133,7 @@ status: generated
 - [apps/server/src/app/api/teams/route.js](../../../apps/server/src/app/api/teams/route.js) — `implements` (`annotation`)
 - [apps/server/src/modules/project-manager/application/backup-service.js](../../../apps/server/src/modules/project-manager/application/backup-service.js) — `implements` (`annotation`)
 - [apps/server/src/modules/project-manager/application/team-service.js](../../../apps/server/src/modules/project-manager/application/team-service.js) — `implements` (`annotation`)
+- [apps/server/src/modules/project-manager/components/ProjectTeamGrouping.jsx](../../../apps/server/src/modules/project-manager/components/ProjectTeamGrouping.jsx) — `implements` (`annotation`)
 
 ### Test paths — graph bindings
 
@@ -152,6 +154,8 @@ status: generated
 - [apps/server/tests/unit/fr045-backup-contract.test.js](../../../apps/server/tests/unit/fr045-backup-contract.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/fr089-br018-team-grants-nothing.test.js](../../../apps/server/tests/unit/fr089-br018-team-grants-nothing.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/pricing-backup.test.js](../../../apps/server/tests/unit/pricing-backup.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/project-team-grouping.test.js](../../../apps/server/tests/unit/project-team-grouping.test.js) — `verifies` (`test-reference`)
+- [apps/server/tests/unit/project-team-service.test.js](../../../apps/server/tests/unit/project-team-service.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/projects-dashboard-schema-migration.test.js](../../../apps/server/tests/unit/projects-dashboard-schema-migration.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/projects-dashboard-ui.test.js](../../../apps/server/tests/unit/projects-dashboard-ui.test.js) — `verifies` (`transitive`)
 
