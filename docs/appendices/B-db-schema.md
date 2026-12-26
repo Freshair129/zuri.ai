@@ -854,3 +854,17 @@ is the Branch-local start day.
 | `ShiftTemplate` | a reusable start, length and break | per Branch |
 | `Shift` | one person's shift, or an open shift | `DRAFT`, `PUBLISHED`, `CANCELLED` |
 | `TimePunch` | one recorded event | never updated; a correction sets `replacesId`; unique `(businessId, requestKey)` |
+
+### Venue clock tablet — FR-316
+
+Migration `20261228100000_clock_pin.sql` (written, not applied by this change),
+RLS enabled and forced, `anon` and `authenticated` revoked. Owned by `identity`;
+both new tables are left out of backup export.
+
+| Model | Fields | Note |
+|---|---|---|
+| `ClockDevice` | tenantId, businessId, branchId, name, tokenHash?, enrolledByPersonId, lastSeenAt, revokedAt, revokeReason, failStreak, pausedUntil, dayKey, dayFailures, version | one enrolled tablet; token hash cleared on revoke |
+| `StaffPinActivation` | businessId, personId, codeHash?, expiresAt, failedAttempts, issuedByPersonId; unique (businessId, personId) | one pending one-time code |
+
+`StaffPosPin` gains `clockOnly` (never a counter PIN), `clockDayKey` and
+`clockDayFailures`. `TimePunch.reason` becomes nullable: a `PIN` punch has none.

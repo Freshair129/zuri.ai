@@ -12,18 +12,19 @@ owns_models:
   - TimePunch
 technical_owner: TD-SHIFTS
 status: declared
-version: "0.2.0"
+version: "0.3.0"
 created_at: "2026-12-26"
-updated_at: "2026-12-26"
+updated_at: "2026-12-27"
 ---
 
 # Shifts domain charter
 
-**Phase 1 partly implemented** on branch `feat/staff-shifts`: schedule, live
-board and manager punch entry. The clock PIN and the venue tablet are not built;
-they wait for the identity review
-([proposal](../../architecture/staff-shifts/clock-pin-proposal.md)). Migration
-`20261227100000_staff_shifts.sql` is written and not applied. The module switch
+**Phase 1 partly implemented**: schedule, live board, manager punch entry and the
+backend of the venue clock tablet
+([approved design](../../architecture/staff-shifts/clock-pin-proposal.md)). The
+tablet screens and the unusual-punch list are not built. Migrations
+`20261227100000_staff_shifts.sql` and `20261228100000_clock_pin.sql` are written;
+this repository records no application of them. The module switch
 `shifts` is off by default. The lane is declared by
 [ADR-132](../../decisions/ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md).
 
@@ -43,6 +44,11 @@ menu.
 
 - Routes under `/api/shifts`: schedule, publish, copy week, board, setup and
   manager punch. All need a signed-in person.
+- `/api/shifts/clock-devices`, `clock-codes` and `clock-pins` are the OWNER's
+  tablet and PIN administration. `/api/clock/{names,activate,punch}` take only the
+  tablet's device cookie. Their identity logic lives in `identity`
+  (`clock-device-service.js`, `clock-pin-service.js`); the punch is written here
+  (`clock-service.js`).
 - Services in `src/modules/shifts/application/` are the only writers.
 - Permission `shifts.manage` is named and granted by no role, so only an OWNER
   manages until the identity role review.
@@ -71,7 +77,7 @@ menu.
 
 [FR-315](../../requirements/FR-315.md) (schedule and live board) and
 [FR-316](../../requirements/FR-316.md) (time clock and clock PIN). Both stay `planned` in
-the registry: FR-315 is implemented on the branch, FR-316 only as manager entry.
+the registry: FR-316 has manager entry and the tablet backend, no screen.
 
 ## CHANGELOG
 
@@ -79,3 +85,4 @@ the registry: FR-315 is implemented on the branch, FR-316 only as manager entry.
 |---|---|---|---|---|---|
 | 0.1.0 | 2026-12-26 | declared | Lane declared by ADR-132; nothing implemented | uncommitted | Claude Sonnet 5.6 |
 | 0.2.0 | 2026-12-26 | declared | Six models, schedule, live board and manager punch entry; clock PIN not built | uncommitted | Claude Sonnet 5.6 |
+| 0.3.0 | 2026-12-27 | declared | Venue clock tablet backend: device, clock-only PIN, punch | uncommitted | Claude Sonnet 5.6 |

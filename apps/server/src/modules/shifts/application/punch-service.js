@@ -1,7 +1,7 @@
 // @req FR-316 — the only writer of TimePunch: manager entry on behalf with a
 //   reason. Rows are never changed; a correction names the row it replaces. A
-//   manager does not record their own time (an OWNER does). The clock PIN is not
-//   built: it waits for the identity review of ADR-132.
+//   manager does not record their own time (an OWNER does). A tablet punch
+//   with a clock PIN is written by clock-service.js, under the same rules.
 // @spec ADR-132; BR-001; SEC-001
 // @tested tests/integration/fr316-manager-punch.test.js
 import { z } from 'zod'

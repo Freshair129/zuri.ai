@@ -585,6 +585,12 @@ export const SNAPSHOT_EXCLUDED_MODELS = {
     'each harness pairs again under the authority that holds it then (ADR-087 D3).',
   // @req FR-301 — the PIN hash is credential material, and the setting is the
   // control it protects; neither is portable.
+  // @req FR-316 — tablet token and activation code hashes are credential material.
+  clockDevice:
+    'FR-316 clock tablet token hashes are credential material. They are never exported or restored; ' +
+    'a restored installation enrolls its tablets again.',
+  staffPinActivation:
+    'FR-316 one-time PIN activation codes are short-lived credential material. They are never exported or restored.',
   staffPosPin:
     'FR-301 screen-lock PIN hashes are credential material. They are never exported or restored, so a recovery ' +
     'cannot resurrect a PIN that was replaced; staff set a new PIN after a restore.',

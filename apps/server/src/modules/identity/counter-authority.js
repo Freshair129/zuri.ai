@@ -75,6 +75,8 @@ export async function dropPinsOfResetAccount(db, { personId, now = new Date() })
     select: { businessId: true, personId: true },
   })
   await db.staffPosPin.deleteMany({ where: { OR: [{ personId }, { setByPersonId: personId }] } })
+  // @req FR-316 — nor does a clock activation code this account issued.
+  await db.staffPinActivation.deleteMany({ where: { OR: [{ personId }, { issuedByPersonId: personId }] } })
   for (const pin of set) {
     await db.session.updateMany({
       where: { status: 'ACTIVE', assurance: PIN_ASSURANCE, counterBusinessId: pin.businessId, personId: pin.personId },

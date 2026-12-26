@@ -139,6 +139,8 @@ export async function erasePrincipal(input, {
     // @req FR-301 — the PIN goes with the person, and so does every Session
     // unlocked from a counter they signed in on.
     await tx.staffPosPin.deleteMany({ where: { personId, business: { tenantId } } })
+    // @req FR-316 — and a pending clock activation code.
+    await tx.staffPinActivation.deleteMany({ where: { personId, business: { tenantId } } })
     const sessions = await tx.session.updateMany({
       where: { status: 'ACTIVE', OR: [{ personId }, { counterAnchorPersonId: personId }] },
       data: {

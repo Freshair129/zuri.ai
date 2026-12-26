@@ -178,6 +178,7 @@ function consumeDb(record, { claimCount = 1, transactionError } = {}) {
     },
     auditEvent: { create: vi.fn(async ({ data }) => ({ id: 'audit-2', ...data })) },
     staffPosPin: { findMany: vi.fn(async () => []), deleteMany: vi.fn(async () => ({ count: 0 })) },
+    staffPinActivation: { deleteMany: vi.fn(async () => ({ count: 0 })) },
   }
   return {
     state,

@@ -63,9 +63,11 @@ const TARGET_LOCAL_SCHEMA_MODELS = Object.freeze([
 // census (235); all but the display device are portable.
 // @req FR-315, FR-316 — the six shift tables (ADR-132) join the census (241);
 // all are portable.
-const FROZEN_SCHEMA_SHA256 = 'a65161f52632888c53aa218899a4c74a0ba8a34d18369a603a28b17d06bdd29e'
-const FROZEN_TARGET_SCHEMA_SHA256 = 'c0757dac02903711589db19aa1a0537b58877adec4c43a9c24c433fe42364111'
-const FROZEN_APPLICATION_TABLE_COUNT = 241
+// @req FR-316 — the clock tablet and PIN activation code tables join the census
+// (243); both are credential material and excluded from portable snapshots.
+const FROZEN_SCHEMA_SHA256 = 'dbbb5f3b362ced9120f74ae182befca2cf785780b70a468a648d3d3cf2692af8'
+const FROZEN_TARGET_SCHEMA_SHA256 = 'a5aa4512a5e802011145911e362377273139ce0c912ab6fed38e406c701de0be'
+const FROZEN_APPLICATION_TABLE_COUNT = 243
 
 function ordinalCompare(a, b) {
   return a < b ? -1 : a > b ? 1 : 0

@@ -43,6 +43,8 @@ owns_models:
   - RateLimitBucket
   - PasskeyCredential
   - StaffPosPin
+  - ClockDevice
+  - StaffPinActivation
   - CounterLockSetting
   - DisplayDevice
 ---
@@ -75,6 +77,7 @@ the shared policy-enforcement point, the viewer gate, and PDPA erasure.
 
 ## Public contract
 
+- Venue clock (FR-316, [ADR-132](../../decisions/ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md)): `clock-device-service.js` (enrolled tablet token, no Session) and `clock-pin-service.js` (activation code, clock-only PIN, attempt limits, deletion). `shifts` calls `verifyClockPin`; `people` calls `dropClockPins`; `business` calls `revokeClockDevicesOfBusiness`. `identity` still reads no `Employment` (ADR-078 D1): callers pass a `staff` port (`shifts/application/clock-staff.js`) that says who is active, and without it no clock-only PIN can be set or used.
 - POS screen lock (FR-301, SDD-115, [ADR-127](../../decisions/ADR-127-POS-SCREEN-LOCK-AND-STAFF-PIN.md)): `/api/auth/pos-lock/**`, `counter-lock.js`, `pos-lock-service.js`, `staff-pin.js` and `pin-viewer.js`. The session port answers `LOCKED` or `PIN_RESTRICTED`; a route opts in with `allowPinSession`. Code that reads `Session` itself must use `isUnrestrictedSession`. Commerce calls `resolvePosRequest`, `armCounterSession` and `settleCounterAfterSale`.
 
 For the session contract, write-protection coverage, rate limits and the

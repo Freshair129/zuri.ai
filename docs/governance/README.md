@@ -20,6 +20,7 @@ Generated navigation for current source documents in the governance grouping. A 
 - [Appendix F — Glossary](../appendices/F-glossary.md)
 - [Agent Approval Gateway v1](../change-requests/agent-approval/APPROVAL-GATEWAY-V1.md)
 - [Agent Factory v1 local contract](../change-requests/agent-factory/AGENT-FACTORY-V1.md)
+- [Clock PIN and venue tablet](../change-requests/booking/clock-pin-approval-20261226.md)
 - [Restaurant bundle phase 0](../change-requests/booking/restaurant-bundle-phase0-20261226.md)
 - [Phase 1 screens, floor plan editor and staff shifts](../change-requests/booking/restaurant-floor-editor-and-shifts-20261226.md)
 - [Staff on duty per zone](../change-requests/booking/restaurant-staff-zone-assignment-20261226.md)
