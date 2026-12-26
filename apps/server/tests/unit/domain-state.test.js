@@ -106,8 +106,9 @@ describe('domain state projection', () => {
     // `inventory` joined on 2026-09-06 (FR-154/FR-155, DOM-INVENTORY);
     // `commerce` on 2026-09-07 (FR-166/FR-163, DOM-COMMERCE);
     // `procurement` on 2026-09-07 (FR-164/FR-165, DOM-PROCUREMENT).
+    // `booking` and `restaurant` were declared on 2026-12-26 (ADR-130; planned, no module yet).
     expect(Object.keys(state.domains).sort()).toEqual([
-      'agent', 'asset-management', 'commerce', 'crm', 'file-management', 'identity', 'integration', 'inventory', 'knowledge', 'line-oa-studio', 'market-intelligence', 'marketing', 'platform-control', 'procurement', 'project-manager',
+      'agent', 'asset-management', 'booking', 'commerce', 'crm', 'file-management', 'identity', 'integration', 'inventory', 'knowledge', 'line-oa-studio', 'market-intelligence', 'marketing', 'platform-control', 'procurement', 'project-manager', 'restaurant',
     ])
   })
 
