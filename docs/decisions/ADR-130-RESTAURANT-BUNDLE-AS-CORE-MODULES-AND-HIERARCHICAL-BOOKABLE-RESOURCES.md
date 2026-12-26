@@ -262,6 +262,9 @@ field on the zone.
 - Screens need the owner's approval of the
   [phase 1 mockup](../architecture/restaurant-bundle/phase1-mockup-20261226.html)
   before any code.
+- **Floor plan editor: design pending owner review.** The visual editor (floors,
+  layers, walls, doors, drag and drop, two visual styles) is designed separately
+  and is not decided by this ADR. The phase 1 mockup shows a status view only.
 - **Open, not decided here:** deposit (recommended default: off; staff verify
   money) and extra-seat or room pricing (recommended default: free in phase 1;
   charged later as a `SERVICE` product).

@@ -9202,6 +9202,31 @@
       "requirementCells": [],
       "exportDocument": "docs/PRD-SDD-v1.0.md",
       "exportOrder": 526
+    },
+    {
+      "id": "FR-312",
+      "namespace": "ZAI",
+      "family": "FR",
+      "recordVersion": 2,
+      "status": "active",
+      "path": "docs/requirements/FR-312.md",
+      "provenance": "authored",
+      "authoredBaseRevision": "ad845a359087be4f0f310715fc2ed02da18ed6ab",
+      "approvalRevision": "ad845a359087be4f0f310715fc2ed02da18ed6ab",
+      "approvalPath": "docs/change-requests/booking/restaurant-staff-zone-assignment-20261226.md",
+      "approvalVersion": "0.1.0",
+      "approvalSha256": "9334f09387f4b8733e3541c0c05236f7a59b6cd4216994c5e4190909beac27c2",
+      "migrationId": "restaurant-staff-zone-20261226",
+      "manifestPath": "docs/migrations/document-reintegration/record-migrations/restaurant-staff-zone-20261226.manifest.json",
+      "manifestSha256": "bc2acba8aff1af629161b5df07f918299b3cdf640e37eea4eccd8da96aaf4516",
+      "rowSha256": "341a3a74c41cb1869e13b72d9612e4c2c5ddd729218ed5a608c6b4fd35a06204",
+      "statementSha256": "4f2bca0a464f816949dcd59f6f85fe8ebd0c88a1f9518d13e69aff2e2d4e928d",
+      "subjectAnchor": "staff on duty per zone",
+      "recordSha256": "743de8763263401c2cae6bc63712241c319fbe4d0224418cc594101ad446d337",
+      "statementCell": 2,
+      "requirementCells": [],
+      "exportDocument": "docs/PRD-SDD-v1.0.md",
+      "exportOrder": 527
     }
   ]
 }

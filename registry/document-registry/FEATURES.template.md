@@ -1175,6 +1175,11 @@ also rejects retired classification terminology in live authoritative documents.
     "id": "FR-311",
     "primaryDomain": "restaurant",
     "useCase": "ดูผังโซน ห้อง และโต๊ะ แล้วจัดลูกค้าเข้านั่ง (วางแผนไว้)"
+  },
+  {
+    "id": "FR-312",
+    "primaryDomain": "restaurant",
+    "useCase": "มอบหมายพนักงานประจำโซนในกะ และเห็นชื่อบนผังร้าน (วางแผนไว้)"
   }
 ]
 ```

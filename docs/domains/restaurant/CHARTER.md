@@ -44,6 +44,8 @@ Phase 1: `FloorPlan`, `FloorPlanItem`, `TableSession`, `FloorStaffAssignment`
 ## Invariants (planned)
 
 - A table's position is edited in a separate mode, never by an accidental drag.
+  The visual editor design is pending owner review and is not part of this lane's
+  declared records yet.
 - A table state is shown in words, not colour alone.
 - Seating moves a reservation's allocations to the session; nothing is counted twice.
 - A sent kitchen line is voided with a reason, never deleted.

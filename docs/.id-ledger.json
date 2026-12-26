@@ -437,6 +437,7 @@
     "FR-309",
     "FR-310",
     "FR-311",
+    "FR-312",
     "NFR-001",
     "NFR-002",
     "NFR-003",
@@ -5677,6 +5678,19 @@
       "history": [
         {
           "anchor": "floor plan and seating",
+          "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-312": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "4f2bca0a464f816949dcd59f6f85fe8ebd0c88a1f9518d13e69aff2e2d4e928d",
+      "history": [
+        {
+          "anchor": "staff on duty per zone",
           "since": "2026-12-26",
           "reason": "declared"
         }

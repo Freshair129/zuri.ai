@@ -37,11 +37,11 @@
   "overall": {
     "status": "partial",
     "domainCount": 17,
-    "featureCount": 190,
+    "featureCount": 191,
     "readyFeatureCount": 121,
-    "requirementCount": 295,
+    "requirementCount": 296,
     "verifiedRequirementCount": 246,
-    "progressPercent": 91.9,
+    "progressPercent": 91.6,
     "gapCount": 105,
     "gaps": [
       {
@@ -13277,9 +13277,10 @@
         "featureNotes": 0
       },
       "featureIds": [
-        "FR-311"
+        "FR-311",
+        "FR-312"
       ],
-      "featureCount": 1,
+      "featureCount": 2,
       "readyFeatureCount": 0,
       "progressPercent": 0
     }
@@ -26931,6 +26932,35 @@
         {
           "id": "FR-311",
           "title": "Floor plan and seating",
+          "status": "planned",
+          "progressPercent": 0,
+          "codeCount": 0,
+          "testCount": 0
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "FR-312",
+      "title": "Staff on duty per zone: staff assignments are recorded per shift (Branch, service day, start and end time, a zone, room or table, and a person), never as a fixed field on the zone. One zone may have several staff and one person several zones, and only a person with an active Employment in the Business and Branch can be assigned. A resource without its own assignment at a time shows that of its nearest ancestor. An assignment changes neither availability nor any permission. The staff floor plan shows the display name on each zone; the public queue display and customer-facing pages show no staff names. Attendance, shift scheduling and tips are not part of this requirement.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-312"
+      ],
+      "primaryDomain": "restaurant",
+      "contributorDomains": [],
+      "useCase": "มอบหมายพนักงานประจำโซนในกะ และเห็นชื่อบนผังร้าน (วางแผนไว้)",
+      "progressPercent": 0,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-312 is planned"
+      ],
+      "requirements": [
+        {
+          "id": "FR-312",
+          "title": "Staff on duty per zone",
           "status": "planned",
           "progressPercent": 0,
           "codeCount": 0,
