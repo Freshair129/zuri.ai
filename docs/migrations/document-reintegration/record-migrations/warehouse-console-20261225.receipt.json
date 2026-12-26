@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "migrationId": "warehouse-console-20261225",
+  "status": "APPLIED",
+  "manifestSha256": "fbdc48a5178d08601e8800190d9aacf1fb2d1fd79e4889804cb85e4d6545da52",
+  "base": {
+    "commit": "3aa75a4b4ece55e8751e13ca7c6a796eb4a3efe1",
+    "indexSha256": "1a1ee1de1b268bde77766487461ea15d548c39afdd14f1cb5e628c40b6fd2b89",
+    "ledgerSha256": "db1e16adc8111f12a29500ac6b3f31da3f512fd42bb732c43cb44858c6884489"
+  },
+  "ids": [
+    "FR-307"
+  ],
+  "before": {
+    "docs/migrations/document-reintegration/record-migrations/warehouse-console-20261225.approval.md": null,
+    "docs/requirements/FR-307.md": null,
+    "registry/document-registry/index.json": "1a1ee1de1b268bde77766487461ea15d548c39afdd14f1cb5e628c40b6fd2b89",
+    "docs/PRD-SDD-v1.0.md": "5ba8b6ca25b4474bae81c32188093d00618d3e4e28f6c2eac066191717f070c1",
+    "docs/FEATURES.md": "24cdbda7eb0dbdf998b4b10ea9d637cf998862731fdf113f778d1d5f77ea46a1",
+    "docs/.id-ledger.json": "db1e16adc8111f12a29500ac6b3f31da3f512fd42bb732c43cb44858c6884489"
+  },
+  "outputs": {
+    "docs/migrations/document-reintegration/record-migrations/warehouse-console-20261225.approval.md": "8acafb25cc9ebe7045fa6f26d958ef2a2263277fdfc5af3119986a801bafc622",
+    "docs/requirements/FR-307.md": "7c5e0b95f9431edf397977bc5cba95d8c254ad26aabea1299f1d1e353f9d1942",
+    "registry/document-registry/index.json": "e5ef8e59c0fa6c292777c838bbf94297bc2bf0201e8455334f129d18869d5296",
+    "docs/PRD-SDD-v1.0.md": "206b9002c47f5af554179bca89c00f79408de2341d8f9e9256fae628e98d24f0",
+    "docs/FEATURES.md": "24cdbda7eb0dbdf998b4b10ea9d637cf998862731fdf113f778d1d5f77ea46a1",
+    "docs/.id-ledger.json": "9ac9276bff2033baa8661a32ff7c7b8699e23bc8d9ef349a0a628a113051e01a"
+  }
+}
