@@ -42,7 +42,7 @@
     "requirementCount": 300,
     "verifiedRequirementCount": 246,
     "progressPercent": 91.5,
-    "gapCount": 122,
+    "gapCount": 121,
     "gaps": [
       {
         "domain": "agent",
@@ -1042,6 +1042,7 @@
           "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/phase-b-recovery.test.js",
           "apps/server/tests/integration/phase-b-web-recovery.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -1092,6 +1093,7 @@
           "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/phase-b-web-recovery.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
           "apps/server/tests/integration/xlsx-intake.test.js",
@@ -1758,27 +1760,6 @@
         "severity": "high",
         "check": "httpApi",
         "summary": "API route is not present in Appendix A",
-        "evidence": [
-          "/api/shifts",
-          "/api/shifts/[shiftId]",
-          "/api/shifts/board",
-          "/api/shifts/copy-week",
-          "/api/shifts/policy",
-          "/api/shifts/positions",
-          "/api/shifts/publish",
-          "/api/shifts/punches",
-          "/api/shifts/setup",
-          "/api/shifts/templates",
-          "/api/shifts/templates/[templateId]",
-          "/api/shifts/terms"
-        ]
-      },
-      {
-        "domain": "project-manager",
-        "id": "API-OPENAPI-001",
-        "severity": "high",
-        "check": "httpApi",
-        "summary": "API route is not represented in the machine-readable OpenAPI generator",
         "evidence": [
           "/api/shifts",
           "/api/shifts/[shiftId]",
@@ -2829,6 +2810,7 @@
           "apps/server/src/app/api/shifts/terms/route.js",
           "apps/server/src/config/domains.js",
           "apps/server/src/modules/people/application/employment-read.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
           "apps/server/src/modules/project-manager/application/backup-service.js",
           "apps/server/tests/e2e/fr041-business-first.spec.js",
           "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
@@ -2847,6 +2829,7 @@
           "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/phase-b-recovery.test.js",
           "apps/server/tests/integration/phase-b-web-recovery.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -2886,6 +2869,7 @@
         "evidence": [
           "apps/server/src/app/api/shifts/punches/route.js",
           "apps/server/src/modules/people/application/employment-read.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
           "apps/server/src/modules/project-manager/application/backup-service.js",
           "apps/server/tests/integration/backup.test.js",
           "apps/server/tests/integration/crm-conversation-analysis.test.js",
@@ -2899,6 +2883,7 @@
           "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/phase-b-web-recovery.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
           "apps/server/tests/integration/xlsx-intake.test.js",
@@ -2965,6 +2950,7 @@
           "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/phase-b-recovery.test.js",
           "apps/server/tests/integration/phase-b-web-recovery.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -3019,6 +3005,7 @@
           "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/marketing-backup.test.js",
           "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/phase-b-web-recovery.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
           "apps/server/tests/integration/xlsx-intake.test.js",
@@ -3477,7 +3464,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 390,
+            "openApiPaths": 402,
             "missingFromOpenApi": 0
           }
         },
@@ -4594,7 +4581,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 390,
+            "openApiPaths": 402,
             "missingFromOpenApi": 0
           }
         },
@@ -6178,7 +6165,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 45,
+          "testCount": 46,
           "evidence": [
             "apps/server/src/modules/identity/rbac.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
@@ -6198,6 +6185,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -6234,7 +6222,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 26,
+          "testCount": 27,
           "evidence": [
             "apps/server/src/modules/identity/rbac.js",
             "apps/server/tests/integration/backup.test.js",
@@ -6249,6 +6237,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
@@ -6307,7 +6296,7 @@
           "details": {
             "routes": 39,
             "inventoried": 37,
-            "openApiPaths": 390,
+            "openApiPaths": 402,
             "missingFromOpenApi": 1
           }
         },
@@ -6814,6 +6803,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -6863,6 +6853,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
@@ -7306,7 +7297,7 @@
           "details": {
             "routes": 19,
             "inventoried": 19,
-            "openApiPaths": 390,
+            "openApiPaths": 402,
             "missingFromOpenApi": 0
           }
         },
@@ -7886,7 +7877,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 390,
+            "openApiPaths": 402,
             "missingFromOpenApi": 0
           }
         },
@@ -9173,7 +9164,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 390,
+            "openApiPaths": 402,
             "missingFromOpenApi": 0
           }
         },
@@ -9415,7 +9406,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 390,
+            "openApiPaths": 402,
             "missingFromOpenApi": 0
           }
         },
@@ -9669,7 +9660,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 390,
+            "openApiPaths": 402,
             "missingFromOpenApi": 0
           }
         },
@@ -10079,7 +10070,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 390,
+            "openApiPaths": 402,
             "missingFromOpenApi": 0
           }
         },
@@ -10377,7 +10368,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 390,
+            "openApiPaths": 402,
             "missingFromOpenApi": 0
           }
         },
@@ -12995,8 +12986,8 @@
           "title": "Shift schedule and live shift board",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 18,
-          "testCount": 45,
+          "codeCount": 19,
+          "testCount": 46,
           "evidence": [
             "apps/server/src/app/(pm)/people/shifts/page.jsx",
             "apps/server/src/app/(pm)/people/shifts/schedule/page.jsx",
@@ -13015,6 +13006,7 @@
             "apps/server/src/app/api/shifts/terms/route.js",
             "apps/server/src/config/domains.js",
             "apps/server/src/modules/people/application/employment-read.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/src/modules/project-manager/application/backup-service.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
@@ -13033,6 +13025,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -13068,11 +13061,12 @@
           "title": "Time clock with a clock-only staff PIN",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 3,
-          "testCount": 26,
+          "codeCount": 4,
+          "testCount": 27,
           "evidence": [
             "apps/server/src/app/api/shifts/punches/route.js",
             "apps/server/src/modules/people/application/employment-read.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/src/modules/project-manager/application/backup-service.js",
             "apps/server/tests/integration/backup.test.js",
             "apps/server/tests/integration/crm-conversation-analysis.test.js",
@@ -13086,6 +13080,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
@@ -13151,32 +13146,13 @@
                 "/api/shifts/templates/[templateId]",
                 "/api/shifts/terms"
               ]
-            },
-            {
-              "id": "API-OPENAPI-001",
-              "severity": "high",
-              "summary": "API route is not represented in the machine-readable OpenAPI generator",
-              "evidence": [
-                "/api/shifts",
-                "/api/shifts/[shiftId]",
-                "/api/shifts/board",
-                "/api/shifts/copy-week",
-                "/api/shifts/policy",
-                "/api/shifts/positions",
-                "/api/shifts/publish",
-                "/api/shifts/punches",
-                "/api/shifts/setup",
-                "/api/shifts/templates",
-                "/api/shifts/templates/[templateId]",
-                "/api/shifts/terms"
-              ]
             }
           ],
           "details": {
             "routes": 216,
             "inventoried": 204,
-            "openApiPaths": 390,
-            "missingFromOpenApi": 12
+            "openApiPaths": 402,
+            "missingFromOpenApi": 0
           }
         },
         "mcp": {
@@ -13336,26 +13312,6 @@
           "severity": "high",
           "check": "httpApi",
           "summary": "API route is not present in Appendix A",
-          "evidence": [
-            "/api/shifts",
-            "/api/shifts/[shiftId]",
-            "/api/shifts/board",
-            "/api/shifts/copy-week",
-            "/api/shifts/policy",
-            "/api/shifts/positions",
-            "/api/shifts/publish",
-            "/api/shifts/punches",
-            "/api/shifts/setup",
-            "/api/shifts/templates",
-            "/api/shifts/templates/[templateId]",
-            "/api/shifts/terms"
-          ]
-        },
-        {
-          "id": "API-OPENAPI-001",
-          "severity": "high",
-          "check": "httpApi",
-          "summary": "API route is not represented in the machine-readable OpenAPI generator",
           "evidence": [
             "/api/shifts",
             "/api/shifts/[shiftId]",
@@ -14374,6 +14330,7 @@
             "apps/server/src/app/api/shifts/terms/route.js",
             "apps/server/src/config/domains.js",
             "apps/server/src/modules/people/application/employment-read.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/src/modules/project-manager/application/backup-service.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
             "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
@@ -14392,6 +14349,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -14430,6 +14388,7 @@
           "evidence": [
             "apps/server/src/app/api/shifts/punches/route.js",
             "apps/server/src/modules/people/application/employment-read.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/src/modules/project-manager/application/backup-service.js",
             "apps/server/tests/integration/backup.test.js",
             "apps/server/tests/integration/crm-conversation-analysis.test.js",
@@ -14443,6 +14402,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
@@ -14617,7 +14577,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 12,
-          "testCount": 45,
+          "testCount": 46,
           "evidence": [
             "apps/server/src/modules/shifts/application/board-service.js",
             "apps/server/src/modules/shifts/application/setup-service.js",
@@ -14648,6 +14608,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -14684,7 +14645,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 5,
-          "testCount": 26,
+          "testCount": 27,
           "evidence": [
             "apps/server/src/modules/shifts/application/board-service.js",
             "apps/server/src/modules/shifts/application/punch-service.js",
@@ -14703,6 +14664,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
@@ -14839,6 +14801,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-recovery.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -14892,6 +14855,7 @@
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/marketing-backup.test.js",
             "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/phase-b-web-recovery.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
@@ -28782,8 +28746,8 @@
           "title": "Shift schedule and live shift board",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 33,
-          "testCount": 45
+          "codeCount": 34,
+          "testCount": 46
         }
       ],
       "evidence": [
@@ -28807,6 +28771,7 @@
         "apps/server/src/lib/validation/enums.js",
         "apps/server/src/modules/identity/rbac.js",
         "apps/server/src/modules/people/application/employment-read.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/backup-service.js",
         "apps/server/src/modules/shifts/application/board-service.js",
         "apps/server/src/modules/shifts/application/setup-service.js",
@@ -28837,6 +28802,7 @@
         "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/phase-b-recovery.test.js",
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
         "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -28894,8 +28860,8 @@
           "title": "Time clock with a clock-only staff PIN",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 10,
-          "testCount": 26
+          "codeCount": 11,
+          "testCount": 27
         }
       ],
       "evidence": [
@@ -28903,6 +28869,7 @@
         "apps/server/src/lib/validation/enums.js",
         "apps/server/src/modules/identity/rbac.js",
         "apps/server/src/modules/people/application/employment-read.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/backup-service.js",
         "apps/server/src/modules/shifts/application/board-service.js",
         "apps/server/src/modules/shifts/application/punch-service.js",
@@ -28921,6 +28888,7 @@
         "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/marketing-backup.test.js",
         "apps/server/tests/integration/marketing-content-backup.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/phase-b-web-recovery.test.js",
         "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
         "apps/server/tests/integration/xlsx-intake.test.js",

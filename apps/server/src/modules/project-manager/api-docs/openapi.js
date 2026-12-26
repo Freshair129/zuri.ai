@@ -349,6 +349,8 @@ export const CURRENT_API_ROUTE_INVENTORY = [
   // (never key material); POST mints; DELETE revokes.
   ['/api/platform/api-access-keys', ['GET', 'POST']], ['/api/platform/api-access-keys/{id}', ['DELETE']],
   ['/api/platform/integrations', ['GET', 'POST']], ['/api/platform/integrations/line-registry', ['GET', 'POST']], ['/api/platform/users', ['GET', 'PATCH']], ['/api/profile', ['GET']], ['/api/progress/portfolio', ['GET']], ['/api/progress/project/{id}', ['GET']], ['/api/progress/workstream/{id}', ['GET']],
+  // @req FR-315, FR-316 — staff shifts (ADR-132): schedule, live board, settings and manager punch entry.
+  ['/api/shifts', ['GET', 'POST']], ['/api/shifts/{shiftId}', ['PATCH', 'DELETE']], ['/api/shifts/publish', ['POST']], ['/api/shifts/copy-week', ['POST']], ['/api/shifts/board', ['GET']], ['/api/shifts/setup', ['GET']], ['/api/shifts/policy', ['PUT']], ['/api/shifts/positions', ['POST']], ['/api/shifts/templates', ['POST']], ['/api/shifts/templates/{templateId}', ['PATCH']], ['/api/shifts/terms', ['PUT']], ['/api/shifts/punches', ['POST']],
   ['/api/projects', ['GET', 'POST']], ['/api/projects/{id}', ['GET', 'PATCH', 'DELETE']], ['/api/projects/{id}/dependencies', ['GET']], ['/api/projects/{id}/files', ['GET', 'POST']], ['/api/projects/{id}/files/{fileId}', ['DELETE']], ['/api/projects/{id}/inventory', ['GET']], ['/api/projects/{id}/roadmap', ['GET']], ['/api/projects/{id}/domain-view', ['GET']],
   // @req FR-069, FR-070 — PM-owned execution trace resource and explicit replay command.
   ['/api/projects/{id}/execution-runs/{executionRunId}', ['GET']], ['/api/projects/{id}/execution-runs/{executionRunId}/replay', ['POST']],
