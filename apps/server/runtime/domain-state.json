@@ -6510,7 +6510,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 34
+          "testCount": 35
         },
         {
           "id": "FR-195",
@@ -12640,7 +12640,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 34
+          "testCount": 35
         },
         {
           "id": "FR-194",
@@ -20133,7 +20133,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 34
+          "testCount": 35
         },
         {
           "id": "FR-194",
@@ -20178,6 +20178,7 @@
         "apps/server/tests/integration/fr186-billing.test.js",
         "apps/server/tests/integration/fr193-access-members.test.js",
         "apps/server/tests/integration/fr193-employment-lifecycle.test.js",
+        "apps/server/tests/integration/fr193-employment-tenant-boundary.test.js",
         "apps/server/tests/integration/fr193-employment-write-path.test.js",
         "apps/server/tests/integration/fr193-remove-controls.test.js",
         "apps/server/tests/integration/fr194-legal-entity-tax-branch.test.js",

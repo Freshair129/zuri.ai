@@ -20,6 +20,7 @@ describe('FR-193 Employment lifecycle', () => {
     owner = makeViewer({ visibleBusinessIds: [business.id], ownedBusinessIds: [business.id] })
     outsider = makeViewer({ visibleBusinessIds: ['other-business'], ownedBusinessIds: ['other-business'] })
     person = await prisma.person.create({ data: { code: 'PER-FR193', displayName: 'FR-193 Fixture Person' } })
+    await prisma.workspaceMembership.create({ data: { portfolioId: portfolio.id, personId: person.id } })
   })
 
   it('creates an Employment that grants no Membership and no access', async () => {
