@@ -220,6 +220,8 @@ model TaxRegistrationBranch {
 }
 
 model Business {
+  staffPosPins       StaffPosPin[]
+  counterLockSetting CounterLockSetting?
   officeDesignRegistries OfficeDesignRegistry[]
   // @req FR-281, FR-282, FR-283 — external reported evidence retains native scope.
   marketingReportPolicy MarketingReportPolicy?
@@ -471,6 +473,7 @@ model Person {
   externalIdentities            ExternalIdentity[]
   channelIdentities             ChannelIdentity[]
   sessions                      Session[]
+  staffPosPins                  StaffPosPin[]
   // @req FR-220 — agent harness installations this person approved (ADR-087).
   harnessCredentials            HarnessCredential[]            @relation("HarnessCredentialPerson")
   // @req FR-248, FR-249 — this person's route/action usage events (ADR-095 D2).
@@ -894,10 +897,23 @@ model Session {
   revokeReason   String?
   version        Int       @default(1)
 
+  // @req FR-301 — POS screen lock state lives on the Session, the only
+  // authority (ADR-127). All null/0 for a session no counter has armed.
+  counterBusinessId     String?
+  counterIdleSeconds    Int?
+  counterActivityAt     DateTime?
+  lockedAt              DateTime?
+  pinFailures           Int       @default(0)
+  // Who signed in with a password on this counter; their logout-all, reset,
+  // erasure and disable also end the PIN sessions unlocked from it.
+  counterAnchorPersonId String?
+
   person Person @relation(fields: [personId], references: [id], onDelete: Cascade)
 
   @@index([personId, status])
   @@index([expiresAt, status])
+  @@index([counterBusinessId, status])
+  @@index([counterAnchorPersonId, status])
 }
 
 // @req FR-094, FR-095 — multi-factor authentication factors (TOTP, SMS) for canonical principals.
@@ -7047,4 +7063,44 @@ model LineProductDisclosurePolicy {
   @@index([tenantId, businessId, lineOaAccountId, skuLookupSha256], map: "LineProductDisclosurePolicy_sku_lookup_idx")
   @@index([tenantId, businessId, lineOaAccountId, nameThLookupSha256], map: "LineProductDisclosurePolicy_name_th_lookup_idx")
   @@index([tenantId, businessId, lineOaAccountId, nameEnLookupSha256], map: "LineProductDisclosurePolicy_name_en_lookup_idx")
+}
+
+// @req FR-301 — one screen-lock PIN per staff member per Business. `pinHash` is
+// a peppered, salted scrypt hash; the PIN is never stored or logged.
+// Excluded from backup export.
+// @spec SDD-115, ADR-127
+model StaffPosPin {
+  id             String   @id @default(uuid())
+  businessId     String
+  personId       String
+  pinHash        String
+  // Wrong attempts, reserved before each verification; cleared by a correct
+  // PIN, a password or passkey sign-in, or a new PIN.
+  failedAttempts Int      @default(0)
+  setByPersonId  String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  version        Int      @default(1)
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  person   Person   @relation(fields: [personId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, personId])
+  @@index([personId])
+}
+
+// @req FR-301 — the OWNER's screen-lock choice for one Business; no row means off.
+// @spec SDD-115, ADR-127
+model CounterLockSetting {
+  id                String   @id @default(uuid())
+  businessId        String   @unique
+  enabled           Boolean  @default(false)
+  idleSeconds       Int      @default(60)
+  lockAfterSale     Boolean  @default(false)
+  updatedByPersonId String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  version           Int      @default(1)
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
 }

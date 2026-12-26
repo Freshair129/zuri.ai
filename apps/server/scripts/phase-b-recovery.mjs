@@ -57,9 +57,11 @@ const TARGET_LOCAL_SCHEMA_MODELS = Object.freeze([
 // @req TASK-ZAI-012 — include mission draft/evidence in the complete census;
 // portable snapshots preserve the rows and erasure tombstones redact personal source fields.
 // GoodsReceipt cost-provenance fields are bound without changing the table count.
-const FROZEN_SCHEMA_SHA256 = '3b56c5e09874a6126387edffe16ef90ce3fcd1af3b82bf52676a2f688077b490'
-const FROZEN_TARGET_SCHEMA_SHA256 = '42c68b6006e2ba931d56031dc7e6d77093fc05d1b6aacb13c49b355a024eb677'
-const FROZEN_APPLICATION_TABLE_COUNT = 219
+// @req FR-301 — StaffPosPin and CounterLockSetting join the census (221); both are
+// excluded from portable snapshots, and Session gains the screen-lock columns.
+const FROZEN_SCHEMA_SHA256 = '75ff6ed4457dca9f9df541262a98b64b2ef27e80af8fa45d333bd6ee3b8507a8'
+const FROZEN_TARGET_SCHEMA_SHA256 = '4bd89a497452fb596e41ad69f0b09d7a8242ace354f3965f315d90479233c1d7'
+const FROZEN_APPLICATION_TABLE_COUNT = 221
 
 function ordinalCompare(a, b) {
   return a < b ? -1 : a > b ? 1 : 0

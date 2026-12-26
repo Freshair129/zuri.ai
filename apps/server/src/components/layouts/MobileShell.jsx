@@ -23,6 +23,7 @@ import { composeBottomBar, composeMenu, domainRootPath, switchDestination } from
 import { domainsForBusiness } from '@/modules/identity/viewer-domains'
 import { isInstallationOperator } from '@/modules/identity/viewer-authority'
 import { performSignOut } from '@/modules/identity/sign-out'
+import { PosLockControls } from '@/modules/identity/ui/PosLock'
 import { useScope } from '@/context/ScopeContext'
 import { useFetch } from '@/modules/project-manager/components/useApi'
 
@@ -78,6 +79,8 @@ export function MobileHeader({ onOpenPalette }) {
           <span className="min-w-0 flex-1 truncate text-sm font-bold">{business?.name || 'เลือกธุรกิจ'}</span>
           <ChevronDown size={16} aria-hidden className="shrink-0 opacity-70" />
         </button>
+        {/* @req FR-301 */}
+        <PosLockControls compact />
         <button type="button" onClick={onOpenPalette} aria-label="ค้นหา" className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-xl">
           <Search size={20} aria-hidden />
         </button>

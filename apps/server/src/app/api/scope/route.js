@@ -43,6 +43,17 @@ function visibleScope(scope, viewer) {
   if (isInstallationOperator(viewer)) return scope
 
   const businesses = scope.businesses.filter((business) => seesBusiness(viewer, business.id))
+  // @req FR-301 — a PIN cashier gets the counter Business and no project data.
+  if (viewer.isPinSession) {
+    const tenants = scope.tenants.filter((tenant) => businesses.some((business) => business.tenantId === tenant.id))
+    return {
+      portfolios: scope.portfolios.filter((portfolio) => tenants.some((tenant) => tenant.portfolioId === portfolio.id)),
+      tenants,
+      businesses,
+      workspaces: [],
+      projects: [],
+    }
+  }
   const businessIds = new Set(businesses.map((business) => business.id))
   const tenantIds = new Set(businesses.map((business) => business.tenantId))
   const portfolioIds = new Set(
@@ -69,7 +80,7 @@ function visibleScope(scope, viewer) {
 
 export async function GET(request) {
   return handle(async () => {
-    const viewer = await resolveRequestViewer(request)
+    const viewer = await resolveRequestViewer(request, { allowPinSession: true })
     return visibleScope(await listScope(), viewer)
   })
 }

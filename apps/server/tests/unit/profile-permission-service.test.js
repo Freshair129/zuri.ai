@@ -45,6 +45,7 @@ describe('profile and permission service', () => {
         update: vi.fn().mockResolvedValue({ id: 'membership-a', role: 'MEMBER', domainKeysJson: '["projects"]' }),
       },
       auditEvent: { create: vi.fn().mockResolvedValue({}) },
+      $transaction: async (run) => run(db),
     }
     await updateUserPermissions({ membershipId: 'membership-a', role: 'MEMBER', domainKeys: ['projects'] }, { db, resolve: owner })
     expect(db.membership.update).toHaveBeenCalledWith(expect.objectContaining({ data: { role: 'MEMBER', domainKeysJson: '["projects"]' } }))

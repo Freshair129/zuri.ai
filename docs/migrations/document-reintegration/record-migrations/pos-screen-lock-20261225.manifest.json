@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "migrationId": "pos-screen-lock-20261225",
+  "base": {
+    "commit": "bba70631c269bd4a6eb5cbacbfd59b4157df4395",
+    "indexSha256": "1a1ee1de1b268bde77766487461ea15d548c39afdd14f1cb5e628c40b6fd2b89",
+    "ledgerSha256": "beda8527f456b9c9593d42036fedec674ee697ae25065addc633beb1a9b85e3d"
+  },
+  "approval": {
+    "path": "docs/change-requests/project-manager/pos-screen-lock-20261225.md",
+    "revision": "bba70631c269bd4a6eb5cbacbfd59b4157df4395",
+    "version": "0.1.0",
+    "sha256": "8c33e5eda5c5a3345f9eeeaa35b0443234ac1351ae947e4c71bf210a89407c86"
+  },
+  "records": [
+    {
+      "id": "FR-301",
+      "family": "FR",
+      "statement": "POS screen lock with a PIN per staff member: an OWNER turns it on per Business (off by default) and sets the idle time (default 1 minute, 10 second warning) and optional lock after each sale (default off). A shared counter device locks when idle, on a lock button or after a sale; the lock screen lists staff by name and each unlocks with their own 4 to 6 digit PIN, with password sign-in after 5 wrong attempts. A PIN unlock gives cashier access only, also for an OWNER. A pending cart survives the lock, another person may continue it and the sale is recorded under whoever saves it. Staff set their own PIN and an OWNER may set a staff PIN. The server enforces the lock.",
+      "statementSha256": "04bd32acfd26639d0a5cb26dd0087d34498a42629df1b7f5f96818b9c24c5ece",
+      "subjectAnchor": "pos screen lock with a pin per staff member"
+    },
+    {
+      "id": "SDD-115",
+      "family": "SDD",
+      "statement": "Screen lock enforced on the persisted Session: the POS catalogue or checkout of a Business with the lock on arms the Session, the server locks it after the idle limit plus a grace period and a client cannot disarm it. Unlock revokes the locked row and creates a new PIN assurance Session, never editing personId. PIN sessions are refused by default outside an explicit route allowlist and resolve an attenuated viewer. PINs are stored as peppered salted scrypt hashes with atomically reserved attempt limits per person and per device. Every other reader of the session cookie or Session applies the same lock and PIN refusal.",
+      "statementSha256": "c4f5915be46d9ec4d1da69aee14b978e43a7577e7738680848610bb7427f07df",
+      "subjectAnchor": "screen lock enforced on the persisted session"
+    }
+  ]
+}

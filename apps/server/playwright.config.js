@@ -7,7 +7,7 @@ const { appendServerTimingsPreload } = require('./tests/e2e/server-timings.cjs')
 // place, so the web server and the seeder cannot disagree, and a second worktree
 // does not collide with the first. The primary checkout still runs on :3100.
 const { e2eTarget } = require('./tests/e2e/e2e-target')
-const { E2E_PASSWORD, E2E_SESSION_SECRET } = require('./tests/e2e/e2e-auth')
+const { E2E_PASSWORD, E2E_SESSION_SECRET, E2E_PIN_PEPPER } = require('./tests/e2e/e2e-auth')
 const { E2E_PLUGIN_CLIENT_ID, E2E_PLUGIN_CLIENT_NAME, e2ePluginRedirectUri } = require('./tests/e2e/e2e-plugin')
 
 const target = e2eTarget()
@@ -200,6 +200,8 @@ module.exports = defineConfig({
       TOKIO_WORKER_THREADS: String(Math.max(32, os.cpus().length * 4 + 4)),
       PUBLIC_BASE_URL: target.baseURL,
       ZURI_SESSION_SECRET: E2E_SESSION_SECRET,
+      // @req FR-301 — test-only pepper for this isolated server.
+      ZURI_PIN_PEPPER: E2E_PIN_PEPPER,
       ZURI_SEED_OWNER_PASSWORD: E2E_PASSWORD,
       // @req FR-123 — the plugin boundary is fail-closed without a registered
       // client, so the consent screen cannot be reached at all unless this run

@@ -397,6 +397,14 @@ export const CURRENT_API_ROUTE_INVENTORY = [
   ['/api/auth/webauthn/login/verify', ['POST']],
   ['/api/auth/webauthn/credentials', ['GET', 'DELETE']],
   ['/api/auth/webauthn/step-up', ['POST']],
+  // @req FR-301 — POS screen lock: status, activity, lock, PIN unlock, the
+  // owner's per-Business setting and staff PINs (ADR-127).
+  ['/api/auth/pos-lock/status', ['GET']],
+  ['/api/auth/pos-lock/heartbeat', ['POST']],
+  ['/api/auth/pos-lock/lock', ['POST']],
+  ['/api/auth/pos-lock/unlock', ['POST']],
+  ['/api/auth/pos-lock/settings', ['GET', 'PUT']],
+  ['/api/auth/pos-lock/pins', ['GET', 'PUT']],
 ]
 
 const zRouteInventoryRequest = z.record(z.string(), z.unknown()).openapi({

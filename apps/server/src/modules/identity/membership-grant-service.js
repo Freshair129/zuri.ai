@@ -17,6 +17,7 @@ import { z } from 'zod'
 import { DOMAINS } from '@/config/domains'
 import { MEMBERSHIP_GRANT_SOURCES, MEMBERSHIP_ROLES, LIVE_ACCESS_STATUSES } from '@/lib/validation/enums'
 import { recordAudit } from '@/modules/project-manager/application/audit'
+import { businessIdsOfGrant, reconcileCounterPins } from './counter-authority'
 
 const DOMAIN_KEYS = DOMAINS.map((domain) => domain.key)
 
@@ -134,6 +135,11 @@ export async function grantBusinessMembership(input, { db = prisma } = {}) {
     reason: data.reason ?? null,
     afterJson: { status: 'ACTIVE', role: data.role, scopeType, domainKeys: data.domainKeys },
   })
+
+  // @req FR-301 — a new OWNER grant is a promotion: PINs set by others die with it.
+  if (data.role === 'OWNER') {
+    await reconcileCounterPins(db, { personId: data.personId, businessIds: await businessIdsOfGrant(db, data) })
+  }
 
   return created
 }

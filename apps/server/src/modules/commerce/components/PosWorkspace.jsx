@@ -12,6 +12,8 @@ import PosTablet from './tablet/PosTablet'
 import { useIsPhone, useIsTablet } from '@/lib/use-is-phone'
 import { useBackLayers } from '@/lib/use-back-layers'
 import { mayHaveSaved } from '@/lib/commerce-new-order'
+import { usePosLock } from '@/modules/identity/ui/PosLock'
+import { POS_ARMED_EVENT, readStoredCart, writeStoredCart } from '@/lib/pos-lock-client'
 import { changeSatang, checkoutBlocked, checkoutPayload, lineTotal, totalOf, validUnitPrice } from '@/lib/pos-checkout'
 
 // @req FR-183 — the POS console selects configured Branch/WarehouseLocation
@@ -25,12 +27,18 @@ import { changeSatang, checkoutBlocked, checkoutPayload, lineTotal, totalOf, val
 //   one step first.
 // @req FR-300 — 768px to 1279px presents the same state and checkout as product
 //   tiles beside a fixed cart panel (tablet/PosTablet.jsx).
-// @spec ADR-065; BR-001; BR-002; SEC-001; ADR-125 D7, D8
+// @req FR-301 — the cart is mirrored per Business so it survives a lock or a
+//   reload; a sale names the person on screen and is never resent by itself.
+// @spec ADR-065; BR-001; BR-002; SEC-001; ADR-125 D7, D8; ADR-127
 // @tested tests/integration/fr183-pos.test.js, tests/e2e/fr186-billing-pos.spec.js,
 //   tests/e2e/fr299-mobile-pos.spec.js, tests/e2e/fr300-tablet-pos.spec.js
 
 const fieldClass = 'w-full rounded-lg border border-[var(--border)] bg-white p-2 text-sm'
 const PAYMENT_LABEL = { TRANSFER: 'โอนเงิน', CASH: 'เงินสด', QR: 'QR', CARD: 'บัตร', OTHER: 'อื่น ๆ' }
+const SALE_REFUSAL = {
+  SESSION_LOCKED: 'จอล็อกอยู่ — บิลยังไม่ได้บันทึก ปลดล็อกแล้วกดบันทึกอีกครั้ง',
+  POS_ACTOR_MISMATCH: 'ผู้ใช้เครื่องเปลี่ยนแล้ว — บิลยังไม่ได้บันทึก ตรวจชื่อแล้วกดบันทึกอีกครั้ง',
+}
 const money = (value) => new Intl.NumberFormat('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value) || 0)
 async function api(url, method = 'GET', body) {
   const response = await fetch(url, {
@@ -82,6 +90,35 @@ export default function PosWorkspace({ businessId: businessIdProp }) {
   const [loadError, setLoadError] = useState(null)
   // Only to re-render after a Back press that was ignored, so its layer returns.
   const [, setHeldBack] = useState(0)
+  // @req FR-301 — the person the counter shows, and whose cart was restored.
+  const counter = usePosLock()
+  const cashierName = counter?.user?.displayName ?? ''
+  const [restoredFor, setRestoredFor] = useState(null)
+  const cartBy = useRef('')
+
+  useEffect(() => {
+    if (!businessId) return
+    const cart = readStoredCart(businessId)
+    setLines(cart?.lines ?? [])
+    setPaymentMethod(cart?.paymentMethod ?? 'CASH')
+    setReceivedAmount(cart?.receivedAmount ?? '')
+    setBankReference(cart?.bankReference ?? '')
+    setNote(cart?.note ?? '')
+    setTerminalLabel(cart?.terminalLabel ?? '')
+    if (cart?.branchId) setBranchId(cart.branchId)
+    if (cart?.warehouseLocationId) setWarehouseLocationId(cart.warehouseLocationId)
+    // A sale still on its way when the page went away may have been saved.
+    setUnsure(Boolean(cart?.unsure || cart?.sending))
+    cartBy.current = cart?.by ?? ''
+    setRestoredFor(businessId)
+  }, [businessId])
+
+  const snapshot = () => ({ lines, paymentMethod, receivedAmount, bankReference, note, terminalLabel, branchId, warehouseLocationId, unsure, by: cartBy.current })
+  useEffect(() => {
+    // Never write before this Business's cart has been read back.
+    if (!businessId || restoredFor !== businessId) return
+    writeStoredCart(businessId, { ...snapshot(), sending: sending.current })
+  }, [businessId, restoredFor, lines, paymentMethod, receivedAmount, bankReference, note, terminalLabel, branchId, warehouseLocationId, unsure, busy])
 
   useEffect(() => {
     activeBusinessRef.current = businessId
@@ -96,6 +133,8 @@ export default function PosWorkspace({ businessId: businessIdProp }) {
     if (generation !== requestGeneration.current || activeBusinessRef.current !== businessId) return
     setCatalogue(data)
     setLoadError(null)
+    // @req FR-301 — the server may have just armed this counter.
+    window.dispatchEvent(new Event(POS_ARMED_EVENT))
     setBranchId((current) => current || data.branches?.[0]?.id || '')
     setWarehouseLocationId((current) => current || data.warehouseLocations?.[0]?.id || '')
   }, [businessId])
@@ -110,12 +149,14 @@ export default function PosWorkspace({ businessId: businessIdProp }) {
   const change = paymentMethod === 'CASH' ? Math.max(0, changeSatang(lines, receivedAmount)) / 100 : 0
   // While a sale is saving the cart is what was sent: success empties it, so
   // anything added meanwhile would be lost without being charged.
-  const editLines = (next) => { if (!sending.current) setLines(next) }
+  // The cart is named for whoever last changed it (FR-301).
+  const claimCart = () => { if (cashierName) cartBy.current = cashierName }
+  const editLines = (next) => { if (!sending.current) { claimCart(); setLines(next) } }
   const setLine = (index, name, value) => editLines((current) => current.map((line, lineIndex) => lineIndex === index ? { ...line, [name]: value } : line))
 
   function addProduct(item) {
     if (sending.current) return
-    setResult(null); setError('')
+    nextSale(); claimCart()
     setLines((current) => {
       const existing = current.findIndex((line) => line.productId === item.productId)
       if (existing >= 0) return current.map((line, index) => index === existing ? { ...line, qty: String(Number(line.qty || 0) + 1) } : line)
@@ -137,7 +178,11 @@ export default function PosWorkspace({ businessId: businessIdProp }) {
     try {
       if (lines.some((line) => !validUnitPrice(line.unitPrice))) throw new Error('กรุณาระบุราคาต่อหน่วยให้ครบทุกรายการ')
       if (total <= 0) throw new Error('กรุณาระบุราคาต่อหน่วยที่มากกว่าศูนย์')
-      const payload = checkoutPayload({ businessId, branchId, warehouseLocationId, terminalLabel, lines, paymentMethod, receivedAmount, bankReference, note })
+      const payload = {
+        ...checkoutPayload({ businessId, branchId, warehouseLocationId, terminalLabel, lines, paymentMethod, receivedAmount, bankReference, note }),
+        ...(counter?.user ? { actingPersonId: counter.user.personId } : {}),
+      }
+      writeStoredCart(businessId, { ...snapshot(), sending: true })
       unanswered = true
       const response = await api('/api/commerce/pos/checkout', 'POST', payload)
       // An answer that cannot be read is no answer: the sale may exist.
@@ -148,11 +193,15 @@ export default function PosWorkspace({ businessId: businessIdProp }) {
       setBusy(false)
       // The sale stands; a stock reload that fails now is a load failure.
       release()
-      await refresh().catch(loadFailed)
+      // @req FR-301 — locked after the sale: show the change before covering it,
+      // and ask nothing more of a locked Session.
+      if (response.lockedAfterSale) counter?.holdForResult()
+      else await refresh().catch(loadFailed)
     } catch (err) {
       if (!stillCurrent()) return
       if (unanswered && mayHaveSaved(err)) setUnsure(true)
-      setError(err.message)
+      setError(SALE_REFUSAL[err.message] ?? err.message)
+      if (err.status === 409) window.dispatchEvent(new Event(POS_ARMED_EVENT))
     } finally {
       release()
       if (stillCurrent()) setBusy(false)
@@ -168,7 +217,7 @@ export default function PosWorkspace({ businessId: businessIdProp }) {
     if (sending.current) { setHeldBack((count) => count + 1); return }
     setError(''); setStep(next)
   }
-  const nextSale = () => { setError(''); setResult(null) }
+  const nextSale = () => { setError(''); setResult(null); counter?.releaseHold() }
   useBackLayers(!isPhone ? [] : result ? [nextSale] : [
     ...(step !== 'products' ? [() => goTo('products')] : []),
     ...(step === 'pay' ? [() => goTo('cart')] : []),
@@ -176,6 +225,7 @@ export default function PosWorkspace({ businessId: businessIdProp }) {
   ])
   const removeLine = (index) => {
     if (sending.current) return
+    claimCart()
     setLines((current) => current.filter((_, lineIndex) => lineIndex !== index))
     if (lines.length === 1) goTo('products')
   }
@@ -219,7 +269,7 @@ export default function PosWorkspace({ businessId: businessIdProp }) {
     {!business && <Card><p className="text-sm text-muted">เลือก Business ก่อนเพื่อเปิด POS</p></Card>}
     {(error || loadError) && <p role="alert" className="mb-3 text-sm text-red-700">{error || loadError.message}</p>}
     {unsure && <Card className="mb-4"><UnsureSale onSaved={saleWasSaved} onNotSaved={resendAllowed} /></Card>}
-    {result && <Card className="mb-4" role="status"><SectionTitle caption={result.paymentStatus === 'VERIFIED' ? 'รับเงินสดแล้ว นับเป็นยอดขายทันที' : 'การรับชำระจะตรวจสอบต่อในรายการ Commerce'}>บันทึกการขายแล้ว</SectionTitle><div className="grid gap-1 text-sm md:grid-cols-3"><p>ออเดอร์ <strong className="font-mono">{result.orderCode}</strong></p><p>การชำระ <strong>{result.paymentCode} · {result.paymentStatus === 'VERIFIED' ? 'ยืนยันแล้ว' : 'รอตรวจสอบ'}</strong></p><p>รวม <strong>{money(result.totalAmount)} บาท</strong>{result.paymentMethod === 'CASH' ? ` · เงินทอน ${money(result.changeAmount)} บาท` : ''}</p></div>{result.promptPay?.payload && <PaymentQR payload={result.promptPay.payload} amount={(result.promptPay.amountSatang ?? 0) / 100} />}</Card>}
+    {result && <Card className="mb-4" role="status"><SectionTitle caption={result.paymentStatus === 'VERIFIED' ? 'รับเงินสดแล้ว นับเป็นยอดขายทันที' : 'การรับชำระจะตรวจสอบต่อในรายการ Commerce'}>บันทึกการขายแล้ว</SectionTitle><div className="grid gap-1 text-sm md:grid-cols-3"><p>ออเดอร์ <strong className="font-mono">{result.orderCode}</strong></p><p>การชำระ <strong>{result.paymentCode} · {result.paymentStatus === 'VERIFIED' ? 'ยืนยันแล้ว' : 'รอตรวจสอบ'}</strong></p><p>รวม <strong>{money(result.totalAmount)} บาท</strong>{result.paymentMethod === 'CASH' ? ` · เงินทอน ${money(result.changeAmount)} บาท` : ''}</p></div>{result.promptPay?.payload && <PaymentQR payload={result.promptPay.payload} amount={(result.promptPay.amountSatang ?? 0) / 100} />}{result.lockedAfterSale && <button type="button" className="btn btn-primary mt-3" onClick={nextSale}>ขายบิลต่อไป</button>}</Card>}
 
     {business && <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(320px,0.8fr)]">
       <div className="grid gap-4">

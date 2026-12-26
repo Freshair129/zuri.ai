@@ -17,6 +17,8 @@ const E2E_USERNAME = process.env.ZURI_E2E_USERNAME || 'owner@local'
 const E2E_PASSWORD = process.env.ZURI_E2E_AUTH_PASSWORD || `e2e-only-${fixtureSuffix}`
 const E2E_SESSION_SECRET = process.env.ZURI_E2E_SESSION_SECRET || `e2e-session-${fixtureSuffix}`
 
+const E2E_PIN_PEPPER = `e2e-pin-pepper-${fixtureSuffix}`
+
 // `remember` is an option here rather than something the caller ticks first,
 // because this helper navigates to /login itself: a box checked before the call
 // is wiped by that navigation, and the test then silently asserts the default.
@@ -55,4 +57,4 @@ async function readScope(request) {
   return response.json()
 }
 
-module.exports = { E2E_USERNAME, E2E_PASSWORD, E2E_SESSION_SECRET, loginAsOwner, loginRequest, readScope }
+module.exports = { E2E_USERNAME, E2E_PASSWORD, E2E_SESSION_SECRET, E2E_PIN_PEPPER, loginAsOwner, loginRequest, readScope }
