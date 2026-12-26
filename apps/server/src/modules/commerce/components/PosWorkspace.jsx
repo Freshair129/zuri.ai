@@ -152,7 +152,7 @@ export default function PosWorkspace({ businessId: businessIdProp }) {
     } catch (err) {
       if (!stillCurrent()) return
       if (unanswered && mayHaveSaved(err)) setUnsure(true)
-      setError(err.message)
+      setError(err.message === 'INVENTORY_LOCATION_INSUFFICIENT_STOCK' ? 'คลังที่เลือกและของที่ไม่ระบุจุดรวมกันมีไม่พอ ตรวจยอดหรือโอนของเข้าคลังนี้ก่อน' : err.message)
     } finally {
       release()
       if (stillCurrent()) setBusy(false)
