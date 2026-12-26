@@ -10,8 +10,8 @@ relations:
 title: "ROADMAP: zuri-ai — Live Delivery State"
 doc_id: "ROADMAP-ZURI-V2-LAB"
 status: "approved"
-version: "2.181.0b"
-updated: "2026-12-25"
+version: "2.182.0b"
+updated: "2026-12-26"
 owner: "Owen"
 source_of_truth: true
 live_document: true
@@ -19,7 +19,7 @@ live_document: true
 
 # ROADMAP: zuri-ai — Live Delivery State
 
-> Revision 2.181.0b (2026-12-25): adds TASK-FR-307, the Warehouse console approved by the owner in chat from a mockup ([ADR-129](../decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md)). Implemented on a branch, in `review`: not merged, not deployed.
+> Revision 2.182.0b (2026-12-26): adds TASK-FR-307, the Warehouse console approved by the owner in chat from a mockup ([ADR-129](../decisions/ADR-129-WAREHOUSE-SLOT-OPENS-AS-A-PLACE-FIRST-VIEW.md)). Implemented on a branch, in `review`: not merged, not deployed.
 >
 > Revision 2.180.0b (2026-12-25): adds TASK-FR-302, the Delivery Governance views (FR-302 to FR-305) approved by the owner from a mockup. Implemented on a branch; not merged or deployed.
 >

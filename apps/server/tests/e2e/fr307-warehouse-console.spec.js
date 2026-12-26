@@ -99,6 +99,10 @@ test('keeps the sheet while a move is in flight and never resends an unconfirmed
   await page.keyboard.press('Escape')
   await page.goBack()
   await expect(sheet).toBeVisible()
+  // The first Back re-arms the layer, so a second one is absorbed too.
+  await page.goBack()
+  await expect(sheet).toBeVisible()
+  await expect(page).toHaveURL(/\/warehouse$/)
   release()
   await expect(sheet).toContainText('ยังยืนยันการย้ายไม่ได้')
   await expect(sheet.getByRole('button', { name: 'ยืนยันย้าย', exact: true })).toBeDisabled()

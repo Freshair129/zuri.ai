@@ -54,6 +54,7 @@ export default function WarehouseConsole({ businessId }) {
   const [move, setMove] = useState(null) // { productId } while the move sheet is open
   const latest = useRef(0)
   const moving = useRef(false) // a transfer is in flight
+  const [, setRefusedBack] = useState(0)
 
   const refresh = useCallback(async () => {
     const token = ++latest.current
@@ -88,9 +89,12 @@ export default function WarehouseConsole({ businessId }) {
     && targets.length > 0 && place.items.some((item) => item.onHand > 0)
 
   const open = (id) => { setMessage(''); setMove(null); setSelectedId(id) }
+  // While a transfer is in flight Back closes nothing. The render it forces lets
+  // the hook put the history entry back, so the next Back is absorbed too.
+  const back = (close) => () => (moving.current ? setRefusedBack((n) => n + 1) : close())
   useBackLayers([
-    ...(isPhone && selectedId ? [() => setSelectedId('')] : []),
-    ...(isPhone && move ? [() => { if (!moving.current) setMove(null) }] : []),
+    ...(isPhone && selectedId ? [back(() => setSelectedId(''))] : []),
+    ...(isPhone && move ? [back(() => { setMove(null); refresh() })] : []),
   ])
 
   const header = (
