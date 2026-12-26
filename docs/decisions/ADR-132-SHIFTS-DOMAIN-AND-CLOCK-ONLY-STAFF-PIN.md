@@ -1,10 +1,10 @@
 ---
 id: ZAI:ADR-132
 title: Staff shifts are their own shifts domain, with a clock-only PIN that opens nothing
-version: "1.0.0"
+version: "1.1.0"
 status: accepted
 created_at: "2026-12-26"
-last_update: "2026-12-26"
+last_update: "2026-12-27"
 author: Claude Sonnet 5.6
 superseded_by: null
 approval_scope: recommended-answers-to-D1-D9-only-documentation-only-no-code-no-schema-no-migration-no-secret-provisioning
@@ -13,7 +13,7 @@ approved_by: "Owner chat answer of 2026-12-26, relayed by the lead session; see 
 attributes:
   doc_type: architecture-decision
   domain: shifts
-  scope: "Shift schedule, live shift board, time punches, clock-only PIN amendment to ADR-127"
+  scope: "Shift schedule, live shift board, time punches; clock-only PIN amendment to ADR-127 withdrawn"
 relations:
   - type: relates_to
     target: ZAI:ADR-127
@@ -27,8 +27,30 @@ relations:
 
 # ADR-132 — Shifts domain and clock-only staff PIN
 
-**Status:** Accepted on 2026-12-26. **Nothing in this ADR is implemented.** No
-code, schema, migration or route exists for it.
+**Status:** Accepted on 2026-12-26, amended on 2026-12-27 (the title predates the
+amendment). The schedule, live
+board and manager punch entry are on `main`; their migration is written and not
+applied. **The PIN time clock is withdrawn and will not be built.**
+
+## Amendment 2026-12-27: no PIN time clock
+
+The owner said in chat
+([change request](../change-requests/booking/drop-pin-clock-20261227.md), English
+translation): "Time attendance is mostly already connected to fingerprint scanner
+systems; we do not want the PIN system."
+
+- **D1** is now schedule, live shift board and manager entry on behalf, with no PIN.
+- **D3** falls with the PIN: there is no personal PIN or venue clock device. D3 had
+  excluded face and finger scanning **by us**; the owner now points to scanner
+  systems that venues already run. How one would be integrated is **open and
+  undesigned**, no scanner model is chosen, and importing punches is neither
+  approved nor promised.
+- **D2** (clock in on the venue's tablet first, LINE later) described PIN
+  self-entry and no longer applies. No replacement way for staff to clock in is
+  decided. This reading follows from the decision; the owner did not name D2.
+- The **clock-only PIN amendment to ADR-127** is withdrawn. The POS screen lock and
+  its per-person PIN are unchanged.
+- Manager entry of punches, already built, is unchanged.
 
 ## Authority
 
@@ -42,9 +64,9 @@ owner.
 
 | # | Decision |
 |---|---|
-| D1 | Phase 1 is schedule, live shift board, PIN and manager entry on behalf. |
-| D2 | Clock in on the venue's tablet first; LINE later. |
-| D3 | Personal PIN, venue device and a manager list of unusual punches. No face or finger scan; a photo only if a real problem appears. |
+| D1 | Phase 1 is schedule, live shift board and manager entry on behalf. ~~PIN.~~ (amended 2026-12-27) |
+| D2 | ~~Clock in on the venue's tablet first; LINE later.~~ Withdrawn 2026-12-27 with the PIN clock. |
+| D3 | A manager list of unusual punches. ~~Personal PIN, venue device.~~ We build no face or finger scan; integrating a venue's existing fingerprint scanner system is open and undesigned (amended 2026-12-27). |
 | D4 | 5 minutes grace, then lateness counts from the shift start; the venue can change it. |
 | D5 | Lateness is visible to managers and the person only; colleagues see "not started". |
 | D6 | A swap needs the colleague to accept and then a manager to approve. |
@@ -80,31 +102,13 @@ owner.
    OWNER's own correction is audited. Until `BRANCH` scope is enforced a manager
    sees every Branch of the Business, so phase 1 suits a single-Branch venue.
 
-## Amendment to ADR-127: clock-only PIN
+## Amendment to ADR-127: clock-only PIN (withdrawn 2026-12-27)
 
-[ADR-127](ADR-127-POS-SCREEN-LOCK-AND-STAFF-PIN.md) lets a PIN work only against
-a live locked counter, for a person who is a cashier of the Business. Kitchen and
-temporary staff are not cashiers, so phase 1 adds a second, narrower use:
-
-- Any person with an `ACTIVE` `Employment` in the Business can have the PIN and use
-  it to record one time punch (in, break, out). No cashier or stock permission and
-  no Membership is needed.
-- A clock PIN entry **never** creates, unlocks or changes a Session, never sets a
-  cookie that another route accepts, and grants no permission. It cannot call the
-  sale APIs. Unlocking the POS is not clocking in.
-- For a person who is also a cashier it is the same PIN, and the existing hashing,
-  pepper, attempt reservation, person block and audit of wrong attempts apply,
-  with one shared attempt budget.
-- Everything else in ADR-127 is unchanged for POS unlock.
-
-The shared budget means wrong entries at the clock can block someone's POS unlock;
-a manager or owner must be able to clear it quickly.
-
-**Open before code (needs identity review):** what authenticates the venue tablet
-that sends a punch (it must not rely on the PIN alone); who sets and resets the
-PIN of a person without a login, given that ADR-127 requires a password or passkey
-Session for that and a manager-issued temporary code is only a proposal; and how
-the ADR-127 rules that delete PINs apply to non-cashiers.
+The 1.0.0 text added a second, clock-only use of the staff PIN for any actively
+employed person. It is withdrawn and was never implemented. ADR-127 governs POS
+unlock exactly as before. The open identity-review questions (venue tablet
+authentication, PINs for people without a login, PIN deletion for non-cashiers)
+lapse with it.
 
 ## Relation to staff on duty per zone
 
@@ -122,29 +126,28 @@ before they are connected.
 | Name it `workforce` | A project capacity candidate already uses that name and API path. |
 | Give kitchen staff POS permission so they can use the PIN | Grants selling and stock rights they do not need. |
 | A separate second PIN | Two secrets to remember and reset. |
-| Biometric clocking | Sensitive personal data under PDPA (D3). |
+| Biometric clocking built by us | Sensitive personal data under PDPA (D3). |
 
 ## Consequences
 
-- Needs, before code: the identity review above, a PIN migration, and
-  `ZURI_PIN_PEPPER` on each system that uses it. Applying migrations and
-  provisioning the secret are separate operator steps.
-- A shared PIN can still be told to a friend; the unusual-punch list helps a
-  manager check and does not prevent it.
+- There is no staff self-clock-in: punches are entered by a manager until a
+  further decision.
+- A fingerprint scanner integration would need its own requirement, design and
+  PDPA review.
 - Staff must be told what is recorded, why and for how long before use; the legal
   basis and the labour-law values are unverified and need legal advice.
 
 ## Verification
 
-Documentation only: `npm run govern`. Phase 1 acceptance: statuses at minute 0, 4,
-5 and across midnight; two devices clocking the same person in produce one punch;
-two managers cannot create overlapping shifts; a clock PIN cannot call a sale API;
-staff cannot read drafts or others' lateness; a queue display cannot read shift
-data. Requirements: [FR-315](../requirements/FR-315.md),
-[FR-316](../requirements/FR-316.md), both planned.
+Documentation: `npm run govern`. Phase 1 acceptance: statuses at minute 0, 4, 5
+and across midnight; two managers cannot create overlapping shifts; staff cannot
+read drafts or others' lateness; a queue display cannot read shift data.
+Requirements: [FR-315](../requirements/FR-315.md),
+[FR-316](../requirements/FR-316.md) (manager entry only).
 
 ## CHANGELOG
 
 | Version | Date | Status | Summary | Commit Hash | Agent |
 |---|---|---|---|---|---|
 | 1.0.0 | 2026-12-26 | accepted | Shifts domain, D1-D9, clock-only PIN | uncommitted | Claude Sonnet 5.6 |
+| 1.1.0 | 2026-12-27 | accepted | PIN time clock and clock-only PIN withdrawn by the owner; scanner integration open | uncommitted | Claude Sonnet 5.6 |
