@@ -42,6 +42,12 @@ DECLARE
   target_tenant constant text := '77cdbe70-3111-4a04-922a-8059be99a8b0';
   retained      constant text[] := ARRAY['MarketingReportPolicy', 'MarketingReportBinding', 'MarketingExternalReport'];
   spec          jsonb := '[
+  {"t":"TimePunch","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["branchId"],"p":"Branch","r":["id"]},{"c":["shiftId"],"p":"Shift","r":["id"]},{"c":["employmentId"],"p":"Employment","r":["id"]},{"c":["replacesId"],"p":"TimePunch","r":["id"]}]},
+  {"t":"Shift","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["branchId"],"p":"Branch","r":["id"]},{"c":["employmentId"],"p":"Employment","r":["id"]},{"c":["positionId"],"p":"WorkPosition","r":["id"]}]},
+  {"t":"ShiftTemplate","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["branchId"],"p":"Branch","r":["id"]},{"c":["positionId"],"p":"WorkPosition","r":["id"]}]},
+  {"t":"WorkPosition","fk":[{"c":["businessId"],"p":"Business","r":["id"]}]},
+  {"t":"StaffWorkProfile","fk":[{"c":["businessId"],"p":"Business","r":["id"]}]},
+  {"t":"ShiftPolicy","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["branchId"],"p":"Branch","r":["id"]}]},
   {"t":"ResourceAllocation","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["resourceId"],"p":"BookableResource","r":["id"]}]},
   {"t":"ResourceBlock","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["resourceId"],"p":"BookableResource","r":["id"]}]},
   {"t":"FloorStaffAssignment","fk":[{"c":["businessId"],"p":"Business","r":["id"]},{"c":["resourceId"],"p":"BookableResource","r":["id"]}]},
@@ -275,12 +281,13 @@ BEGIN
     RAISE EXCEPTION 'SMARTGIFT_DROP_REQUIRES_RLS_BYPASS_ROLE: % cannot see every row through RLS', current_user;
   END IF;
 
-  -- The screen-lock (FR-301) and booking/restaurant (ADR-130) tables come from later
+  -- The screen-lock (FR-301), booking/restaurant (ADR-130) and shifts (ADR-132) tables come from later
   -- migrations; this file may be applied before or after them, so they are skipped only
   -- while they do not exist.
   SELECT jsonb_agg(a.x ORDER BY a.ord) INTO spec FROM jsonb_array_elements(spec) WITH ORDINALITY AS a(x, ord)
     WHERE a.x ->> 't' NOT IN ('StaffPosPin', 'CounterLockSetting',
-      'ResourceAllocation', 'ResourceBlock', 'FloorStaffAssignment', 'FloorElement', 'FloorLayer', 'Floor', 'FloorPlanVersion', 'FloorPlan', 'ServiceHours', 'Reservation', 'QueueTicket', 'TableSession', 'DisplayDevice', 'BookableResource') OR to_regclass(format('public.%I', a.x ->> 't')) IS NOT NULL;
+      'ResourceAllocation', 'ResourceBlock', 'FloorStaffAssignment', 'FloorElement', 'FloorLayer', 'Floor', 'FloorPlanVersion', 'FloorPlan', 'ServiceHours', 'Reservation', 'QueueTicket', 'TableSession', 'DisplayDevice', 'BookableResource',
+      'TimePunch', 'Shift', 'ShiftTemplate', 'WorkPosition', 'StaffWorkProfile', 'ShiftPolicy') OR to_regclass(format('public.%I', a.x ->> 't')) IS NOT NULL;
   n := jsonb_array_length(spec);
 
   -- 1. membership, parents first (spec is children first, so walk it backwards)

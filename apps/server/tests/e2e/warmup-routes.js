@@ -57,7 +57,7 @@ const ROUTES = [
   '/growth/content', '/growth/content/new', '/growth/content/briefs/warmup', '/growth/content/assets/warmup',
   '/growth/operations',
   '/operations',
-  '/people', '/people/directory',
+  '/people', '/people/directory', '/people/shifts', '/people/shifts/schedule', '/people/shifts/settings',
   '/projects', '/work', '/execution', '/timeline', '/dependencies', '/milestones', '/files', '/repositories',
   // A Project's own sub-routes are separate route files and none of them was
   // warmed, so whichever spec reached one first paid the compile inside a 10s

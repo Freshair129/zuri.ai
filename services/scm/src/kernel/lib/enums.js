@@ -862,3 +862,14 @@ export const FLOOR_ELEMENT_TYPES = [
   'WALL', 'PILLAR', 'DOOR', 'WINDOW', 'STAIRS', 'AISLE', 'TABLE', 'BAR', 'KITCHEN', 'TOILET', 'PLANT', 'ZONE', 'ROOM',
 ]
 export const DISPLAY_DEVICE_PURPOSES = ['QUEUE_DISPLAY']
+
+// @req FR-315, FR-316 — shift and time-clock enums.
+// @spec ADR-132
+// @tested tests/integration/fr315-shift-schedule.test.js
+export const SHIFT_STATUSES = ['DRAFT', 'PUBLISHED', 'CANCELLED']
+export const SHIFT_SOURCES = ['PLANNED', 'EXTRA']
+export const STAFF_WORK_TERMS = ['REGULAR', 'PART_TIME', 'TEMPORARY']
+export const SHIFT_RECORD_STATUSES = ['ACTIVE', 'ARCHIVED']
+export const TIME_PUNCH_TYPES = ['IN', 'BREAK_START', 'BREAK_END', 'OUT']
+// PIN punches are FR-316 work that waits for the identity review (ADR-132).
+export const TIME_PUNCH_METHODS = ['MANAGER']

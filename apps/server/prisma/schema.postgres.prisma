@@ -227,6 +227,13 @@ model TaxRegistrationBranch {
 }
 
 model Business {
+  // @spec ADR-132 — shifts records.
+  shiftPolicies     ShiftPolicy[]
+  staffWorkProfiles StaffWorkProfile[]
+  workPositions     WorkPosition[]
+  shiftTemplates    ShiftTemplate[]
+  shifts            Shift[]
+  timePunches       TimePunch[]
   // @spec ADR-130 — booking, restaurant and display records.
   bookableResources BookableResource[]
   serviceHours      ServiceHours[]
@@ -415,6 +422,11 @@ model BusinessAgentConfig {
 }
 
 model Branch {
+  // @spec ADR-132 — shifts records.
+  shiftPolicies  ShiftPolicy[]
+  shiftTemplates ShiftTemplate[]
+  shifts         Shift[]
+  timePunches    TimePunch[]
   // @spec ADR-130 — booking, restaurant and display records.
   bookableResources BookableResource[]
   serviceHours      ServiceHours[]
@@ -457,6 +469,10 @@ model Branch {
 }
 
 model Person {
+  // @spec ADR-132 — shifts records.
+  staffWorkProfiles StaffWorkProfile[]
+  shifts            Shift[]
+  timePunches       TimePunch[]
   // @spec ADR-130 — shifts this person is assigned to a zone, room or table.
   floorStaffAssignments FloorStaffAssignment[]
   id                   String    @id @default(uuid())
@@ -869,6 +885,9 @@ model Membership {
 // @tested tests/unit/fr193-employment-not-authorization.test.js,
 //   tests/unit/people-service.test.js
 model Employment {
+  // @spec ADR-132 — shifts records.
+  shifts      Shift[]
+  timePunches TimePunch[]
   id         String  @id @default(uuid())
   personId   String
   tenantId   String
@@ -7491,4 +7510,169 @@ model DisplayDevice {
 
   @@index([businessId])
   @@index([branchId])
+}
+
+// @req FR-315 — venue settings for the shift board of one Branch.
+// @spec ADR-132
+// @tested tests/integration/fr315-shift-schedule.test.js
+model ShiftPolicy {
+  id                  String   @id @default(uuid())
+  tenantId            String
+  businessId          String
+  branchId            String   @unique
+  timezone            String   @default("Asia/Bangkok")
+  graceMinutes        Int      @default(5)
+  earlyClockInMinutes Int      @default(15)
+  endingSoonMinutes   Int      @default(30)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  version             Int      @default(1)
+
+  business Business @relation(fields: [businessId], references: [id])
+  branch   Branch   @relation(fields: [branchId], references: [id])
+
+  @@index([businessId])
+}
+
+// @req FR-315 — one person's working term in a Business; `version` is also the
+// lock that serialises that person's published shifts and punches.
+// @spec ADR-132
+// @tested tests/integration/fr315-shift-schedule.test.js
+model StaffWorkProfile {
+  id         String   @id @default(uuid())
+  tenantId   String
+  businessId String
+  personId   String
+  term       String   @default("REGULAR")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  version    Int      @default(1)
+
+  business Business @relation(fields: [businessId], references: [id])
+  person   Person   @relation(fields: [personId], references: [id], onDelete: Restrict)
+
+  @@unique([businessId, personId])
+  @@index([personId])
+}
+
+// @req FR-315 — a work position such as barista; holding one grants nothing.
+// @spec ADR-132
+// @tested tests/integration/fr315-shift-schedule.test.js
+model WorkPosition {
+  id         String   @id @default(uuid())
+  tenantId   String
+  businessId String
+  name       String
+  status     String   @default("ACTIVE")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  version    Int      @default(1)
+
+  business  Business        @relation(fields: [businessId], references: [id])
+  templates ShiftTemplate[]
+  shifts    Shift[]
+
+  @@unique([businessId, name])
+}
+
+// @req FR-315 — a reusable shift shape; times are minutes of the Branch day.
+// @spec ADR-132
+// @tested tests/integration/fr315-shift-schedule.test.js
+model ShiftTemplate {
+  id              String   @id @default(uuid())
+  tenantId        String
+  businessId      String
+  branchId        String
+  name            String
+  startMinute     Int
+  durationMinutes Int
+  breakMinutes    Int      @default(0)
+  positionId      String?
+  status          String   @default("ACTIVE")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  version         Int      @default(1)
+
+  business Business      @relation(fields: [businessId], references: [id])
+  branch   Branch        @relation(fields: [branchId], references: [id])
+  position WorkPosition? @relation(fields: [positionId], references: [id], onDelete: Restrict)
+
+  @@unique([branchId, name])
+  @@index([businessId])
+  @@index([positionId])
+}
+
+// @req FR-315 — one person's shift; an empty person is an open shift. The status
+// shown live is computed, never stored.
+// @spec ADR-132
+// @tested tests/integration/fr315-shift-schedule.test.js
+model Shift {
+  id             String    @id @default(uuid())
+  tenantId       String
+  businessId     String
+  branchId       String
+  workDate       String
+  startAt        DateTime
+  endAt          DateTime
+  breakMinutes   Int       @default(0)
+  employmentId   String?
+  personId       String?
+  positionId     String?
+  source         String    @default("PLANNED")
+  coversPersonId String?
+  status         String    @default("DRAFT")
+  note           String?
+  publishedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  version        Int       @default(1)
+
+  business   Business      @relation(fields: [businessId], references: [id])
+  branch     Branch        @relation(fields: [branchId], references: [id])
+  person     Person?       @relation(fields: [personId], references: [id], onDelete: Restrict)
+  employment Employment?   @relation(fields: [employmentId], references: [id], onDelete: Restrict)
+  position   WorkPosition? @relation(fields: [positionId], references: [id], onDelete: Restrict)
+  punches    TimePunch[]
+
+  @@index([businessId, personId, startAt])
+  @@index([branchId, workDate])
+  @@index([branchId, endAt])
+  @@index([employmentId])
+  @@index([positionId])
+}
+
+// @req FR-316 — an immutable time record. A correction is a new row naming the
+// one it replaces; nothing here is updated or deleted.
+// @spec ADR-132
+// @tested tests/integration/fr316-manager-punch.test.js
+model TimePunch {
+  id                 String   @id @default(uuid())
+  tenantId           String
+  businessId         String
+  branchId           String
+  shiftId            String
+  employmentId       String
+  personId           String
+  type               String
+  at                 DateTime
+  method             String
+  reason             String
+  recordedByPersonId String?
+  replacesId         String?  @unique
+  requestKey         String
+  createdAt          DateTime @default(now())
+
+  business   Business   @relation(fields: [businessId], references: [id])
+  branch     Branch     @relation(fields: [branchId], references: [id])
+  shift      Shift      @relation(fields: [shiftId], references: [id], onDelete: Restrict)
+  person     Person     @relation(fields: [personId], references: [id], onDelete: Restrict)
+  employment Employment @relation(fields: [employmentId], references: [id], onDelete: Restrict)
+  replaces   TimePunch? @relation("TimePunchCorrection", fields: [replacesId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  replacedBy TimePunch? @relation("TimePunchCorrection")
+
+  @@unique([businessId, requestKey])
+  @@index([shiftId])
+  @@index([branchId, at])
+  @@index([personId, at])
+  @@index([employmentId])
 }

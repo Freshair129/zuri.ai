@@ -1284,8 +1284,9 @@ export const CURRENT_SCHEMA_CONTRACTS = Object.freeze({
   "supabase/migrations/20261031120000_office_design_registry.sql": "69dadf359f6b7cc9ebed2d6303d92ba57352d9a90958401843b0384b652b1c1c",
   "supabase/migrations/20261102120000_managed_blob_backup_transfer.sql": "63e0152424e7c4149711aaa274ab9d50bd109331a1899bbe5e466ecabe41384a",
   "supabase/migrations/20261113090000_goods_receipt_cost_provenance.sql": "759e6a87eb9ee81b9abe6bf13042415ab4d48b1df9e5f31d69224c859e4faa0f",
-  "supabase/migrations/20261120000000_drop_smartgift_business_data.sql": "68c3966c7d99b36a17153e3f66ef9c6ee2cdaded713b1a97e6cb4f8765d68504",
+  "supabase/migrations/20261120000000_drop_smartgift_business_data.sql": "251dc8b726635c7ce7de7f6a98a79d80b56eb8a7f39999f594cab213a903abed",
   "supabase/migrations/20261125120000_customer_code_tenant_scope.sql": "6fe618c3ca254b0457fda773e4c9e5c8d5cabbaaa4d02ab41cf7a5511bf8ab88",
   "supabase/migrations/20261225120000_pos_screen_lock.sql": "c91be56909962983f03807f475e21e4fa090c79f66108ca831d1ce1f01cdffc1",
-  "supabase/migrations/20261226120000_booking_restaurant_foundation.sql": "f6c12913c77f49ad135fa1e5260f4109059a46f3cc29d3b8a459d9bee3d286f3"
+  "supabase/migrations/20261226120000_booking_restaurant_foundation.sql": "f6c12913c77f49ad135fa1e5260f4109059a46f3cc29d3b8a459d9bee3d286f3",
+  "supabase/migrations/20261227100000_staff_shifts.sql": "c9fe46feecdf9d3bf9977fa2fa1ad0c1deec254b7fb01ecfdbf6e9a24f4686f1"
 })

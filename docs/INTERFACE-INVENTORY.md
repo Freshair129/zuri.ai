@@ -1,7 +1,7 @@
 ---
-version: "1.50.0b"
+version: "1.51.0b"
 created_at: "2026-08-18T00:00:00+07:00,ATHER"
-last_update: "2026-11-17T00:00:00+07:00,Codex"
+last_update: "2026-12-26T00:00:00+07:00,Claude"
 status: "candidate"
 superseded_by: null
 attributes:
@@ -12,7 +12,9 @@ attributes:
 
 # Zuri V2 — Interface Inventory
 
-Version diff 1.49.0b to 1.50.0b (2026-12-26): add `/restaurant/floor`, the restaurant floor plan (FR-311 to FR-314, ADR-131) under the new `restaurant` domain key; 133 page routes, 18 operational domain keys, 65 sub-domain entries.
+Version diff 1.48.0b to 1.49.0b (2026-12-26): add the FR-315 staff shift pages `/people/shifts`, `/people/shifts/schedule` and `/people/shifts/settings` and one People menu entry; 135 page routes after merging the booking pages.
+
+Version diff 1.50.0b to 1.51.0b (2026-12-26): add `/restaurant/floor`, the restaurant floor plan (FR-311 to FR-314, ADR-131) under the new `restaurant` domain key; 136 page routes, 18 operational domain keys, 66 sub-domain entries.
 
 Version diff 1.47.0b to 1.48.0b (2026-12-25): add `/warehouse`, the FR-307 place-first Warehouse console (ADR-129); 125 page routes.
 
@@ -45,14 +47,14 @@ Version diff 1.37.0b -> 1.38.0b: retire Edge and harness pairing routes, describ
 
 | Field | Value |
 |---|---|
-| **Version** | 1.50.0b |
+| **Version** | 1.51.0b |
 | **Status** | Candidate — normalized registry; runtime status is per interface |
 | **Last Updated** | 2026-11-17 |
 | **Primary responsibility** | Canonical registry of current user-visible interfaces and implementation status |
 | **Runtime evidence** | `src/app/**/page.jsx`, `src/config/domains.js`, route/layout files |
 | **Change authority** | [ZV2-CR-007](changes/ZV2-CR-007-INTERFACE-INVENTORY-NORMALIZATION.md) |
 
-<!-- interface-inventory-counts: page_routes=133; operational_domain_keys=18; operational_subdomain_entries=65; business_home_shell_slots=1 -->
+<!-- interface-inventory-counts: page_routes=136; operational_domain_keys=18; operational_subdomain_entries=66; business_home_shell_slots=1 -->
 
 ## 1. Responsibility and authority boundary
 
@@ -214,6 +216,9 @@ page routes from nine navigation entries because its Dashboard and Settings entr
 |---|---|---|---|---|---|
 | `/people` | People Dashboard | BusinessShell → HR / People | People domain landing and directory entry | ready, empty, loading, error, forbidden | implemented; `src/app/(pm)/people/page.jsx`, FR-042 |
 | `/people/directory` | People Directory | BusinessShell → HR / People / Directory | Business-scoped people search and view | empty, loading, error, forbidden | implemented; `src/app/(pm)/people/directory/page.jsx`, FR-042 |
+| `/people/shifts` | Live shift board (FR-315; manager punch entry FR-316) | BusinessShell → HR / People / Shifts | who is working, late or next, open shifts; a manager records or corrects a punch | `people` domain, `shifts` module on; manager or ACTIVE Employment | implemented; `src/app/(pm)/people/shifts/page.jsx`, FR-315 |
+| `/people/shifts/schedule` | Weekly shift schedule | BusinessShell → HR / People / Shifts | draft, publish and copy shifts; staff read published ones | as above; writes need a manager | implemented; `src/app/(pm)/people/shifts/schedule/page.jsx`, FR-315 |
+| `/people/shifts/settings` | Shift settings | BusinessShell → HR / People / Shifts | timing rules, positions, templates, working terms | manager only | implemented; `src/app/(pm)/people/shifts/settings/page.jsx`, FR-315 |
 | `/platform/product-readiness` | Product Readiness | BusinessShell → Platform / Product Readiness | read-only projection of implementation progress, verified requirements, feature readiness and one example use case per feature | platform-visibility required, auth required, ready, filtered-empty | implemented beta; `src/app/(pm)/platform/product-readiness/page.jsx`, FR-124 |
 | `/platform/product-readiness/[domain]` | Product Readiness — domain lane | BusinessShell → Platform / Product Readiness / domain | the same contract scoped to one stable domain key | platform-visibility required, auth required, ready, unknown-domain not-found | implemented beta; `src/app/(pm)/platform/product-readiness/[domain]/page.jsx`, FR-124 |
 | `/platform/users` | Users and Permissions | BusinessShell → Platform / Users | OWNER-scoped membership role and domain grants; attaching an existing Person to an owned Business as MEMBER (FR-038); Enterprise API key list / mint / revoke for Tenant owners and the installation operator (FR-106) | owner-only, empty, loading, error, forbidden; add-member inline result and refusal; key panel hidden for a caller governing no Tenant; raw key shown once on mint; revoke behind a confirmation | implemented; `src/app/(pm)/platform/users/page.jsx`, `src/modules/identity/platform-users-view.js`, FR-038/062/106 |

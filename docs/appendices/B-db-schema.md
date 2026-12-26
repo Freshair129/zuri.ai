@@ -839,3 +839,18 @@ not authorization to migrate a deployed database.
 | Model | Fields | Boundary |
 |---|---|---|
 | LineProductDisclosurePolicy | UUID id; tenantId, businessId, lineOaAccountId, productId, sourceId; fieldsJson; sourceBindingJson; projectionSha256; nullable selected SKU/name lookup hashes; approvedByPersonId, approvedAt, reason; enabled default false; version and timestamps | Knowledge owns owner-approved per-product/per-field public disclosure. Composite Business/account/Product scope foreign keys; unique scoped account/Product. Preview-bound CAS and atomic audit; source deletion does not prevent withdrawal. Private RLS-protected table. Excluded from portable recovery; parent replacement clears grants. No ATP or price authority. |
+
+## Staff shifts — FR-315, FR-316 (ADR-132)
+
+Owned by `shifts`. Migration `20261227100000_staff_shifts.sql` (written, not
+applied), row security forced, no public grant. Times are UTC instants; `workDate`
+is the Branch-local start day.
+
+| Model | One row is | Notes |
+|---|---|---|
+| `ShiftPolicy` | a Branch's time zone, grace, early clock-in and ending-soon minutes | unique `branchId` |
+| `StaffWorkProfile` | a person's working term in a Business | unique `(businessId, personId)`; `version` is the per-person write lock |
+| `WorkPosition` | a named position | grants no access |
+| `ShiftTemplate` | a reusable start, length and break | per Branch |
+| `Shift` | one person's shift, or an open shift | `DRAFT`, `PUBLISHED`, `CANCELLED` |
+| `TimePunch` | one recorded event | never updated; a correction sets `replacesId`; unique `(businessId, requestKey)` |

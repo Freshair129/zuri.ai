@@ -32,6 +32,7 @@ status: generated
 - [apps/server/tests/integration/credential-vault-lifecycle.test.js](../../../apps/server/tests/integration/credential-vault-lifecycle.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/credential-vault.postgres.test.js](../../../apps/server/tests/integration/credential-vault.postgres.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/fr309-bookable-resources.test.js](../../../apps/server/tests/integration/fr309-bookable-resources.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/integration/fr315-shift-schedule.test.js](../../../apps/server/tests/integration/fr315-shift-schedule.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/notion-oauth-webhook.test.js](../../../apps/server/tests/integration/notion-oauth-webhook.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/integration/openapi-docs.test.js](../../../apps/server/tests/integration/openapi-docs.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/integration/pipeline-endpoint-matrix.test.js](../../../apps/server/tests/integration/pipeline-endpoint-matrix.test.js) — `verifies` (`transitive`)

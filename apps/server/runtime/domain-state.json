@@ -41,8 +41,8 @@
     "readyFeatureCount": 121,
     "requirementCount": 300,
     "verifiedRequirementCount": 246,
-    "progressPercent": 92.3,
-    "gapCount": 127,
+    "progressPercent": 92.8,
+    "gapCount": 136,
     "gaps": [
       {
         "domain": "agent",
@@ -84,6 +84,7 @@
           "apps/server/tests/integration/conversation-runtime-work-tool-port.test.js",
           "apps/server/tests/integration/fr072-work-service-authorization.test.js",
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
           "apps/server/tests/integration/line-project-work-tools.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -236,6 +237,7 @@
           "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
           "apps/server/tests/integration/fr072-project-file-authorization.test.js",
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
           "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
           "apps/server/tests/integration/pipeline-bundle-handoff.test.js",
@@ -331,6 +333,7 @@
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
           "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
           "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -382,6 +385,7 @@
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
           "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
           "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
           "apps/server/tests/integration/xlsx-intake.test.js",
@@ -1113,6 +1117,7 @@
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
           "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
           "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -1162,6 +1167,7 @@
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
           "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
           "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
           "apps/server/tests/integration/xlsx-intake.test.js",
@@ -1183,6 +1189,102 @@
           "apps/server/tests/unit/restaurant-navigation.test.js",
           "apps/server/tests/unit/scm-group-navigation.test.js",
           "apps/server/tests/unit/scope-view-context.test.js"
+        ]
+      },
+      {
+        "domain": "identity",
+        "id": "REQ-FR-315",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-315 is partial",
+        "evidence": [
+          "apps/server/src/modules/identity/rbac.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+          "apps/server/tests/e2e/smoke.spec.js",
+          "apps/server/tests/integration/adaptive-shell.test.js",
+          "apps/server/tests/integration/backup.test.js",
+          "apps/server/tests/integration/crm-conversation-analysis.test.js",
+          "apps/server/tests/integration/fr075-restore-authorization.test.js",
+          "apps/server/tests/integration/fr169-business-capability.test.js",
+          "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
+          "apps/server/tests/integration/fr316-manager-punch.test.js",
+          "apps/server/tests/integration/line-non-text-admission.test.js",
+          "apps/server/tests/integration/line-server-backup.test.js",
+          "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
+          "apps/server/tests/integration/marketing-backup.test.js",
+          "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/phase-b-recovery.test.js",
+          "apps/server/tests/integration/phase-b-web-recovery.test.js",
+          "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+          "apps/server/tests/integration/xlsx-intake.test.js",
+          "apps/server/tests/unit/agent-mission-recovery.test.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/booking/booking-navigation.test.js",
+          "apps/server/tests/unit/business-capabilities.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/command-palette-index.test.js",
+          "apps/server/tests/unit/context-composer.test.js",
+          "apps/server/tests/unit/conversation-analysis-contract.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/domain-visibility-server-enforcement.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+          "apps/server/tests/unit/fr045-backup-contract.test.js",
+          "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
+          "apps/server/tests/unit/plan-schema.test.js",
+          "apps/server/tests/unit/platform-control-guard.test.js",
+          "apps/server/tests/unit/pricing-backup.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/restaurant-navigation.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js",
+          "apps/server/tests/unit/shifts/shift-status.test.js",
+          "apps/server/tests/unit/shifts/shifts-labels.test.js",
+          "apps/server/tests/unit/shifts/shifts-migration.test.js",
+          "apps/server/tests/unit/shifts/shifts-routes.test.js"
+        ]
+      },
+      {
+        "domain": "identity",
+        "id": "REQ-FR-316",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-316 is partial",
+        "evidence": [
+          "apps/server/src/modules/identity/rbac.js",
+          "apps/server/tests/integration/backup.test.js",
+          "apps/server/tests/integration/crm-conversation-analysis.test.js",
+          "apps/server/tests/integration/fr075-restore-authorization.test.js",
+          "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
+          "apps/server/tests/integration/fr316-manager-punch.test.js",
+          "apps/server/tests/integration/line-non-text-admission.test.js",
+          "apps/server/tests/integration/line-server-backup.test.js",
+          "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
+          "apps/server/tests/integration/marketing-backup.test.js",
+          "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/phase-b-web-recovery.test.js",
+          "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+          "apps/server/tests/integration/xlsx-intake.test.js",
+          "apps/server/tests/unit/agent-mission-recovery.test.js",
+          "apps/server/tests/unit/context-composer.test.js",
+          "apps/server/tests/unit/conversation-analysis-contract.test.js",
+          "apps/server/tests/unit/fr045-backup-contract.test.js",
+          "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+          "apps/server/tests/unit/plan-schema.test.js",
+          "apps/server/tests/unit/pricing-backup.test.js",
+          "apps/server/tests/unit/shifts/shift-status.test.js",
+          "apps/server/tests/unit/shifts/shifts-labels.test.js",
+          "apps/server/tests/unit/shifts/shifts-migration.test.js",
+          "apps/server/tests/unit/shifts/shifts-routes.test.js"
         ]
       },
       {
@@ -1833,6 +1935,27 @@
       },
       {
         "domain": "project-manager",
+        "id": "API-INVENTORY-001",
+        "severity": "high",
+        "check": "httpApi",
+        "summary": "API route is not present in Appendix A",
+        "evidence": [
+          "/api/shifts",
+          "/api/shifts/[shiftId]",
+          "/api/shifts/board",
+          "/api/shifts/copy-week",
+          "/api/shifts/policy",
+          "/api/shifts/positions",
+          "/api/shifts/publish",
+          "/api/shifts/punches",
+          "/api/shifts/setup",
+          "/api/shifts/templates",
+          "/api/shifts/templates/[templateId]",
+          "/api/shifts/terms"
+        ]
+      },
+      {
+        "domain": "project-manager",
         "id": "CONTRACT-001",
         "severity": "medium",
         "check": "runtimeContract",
@@ -1940,6 +2063,7 @@
           "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
           "apps/server/tests/integration/fr072-project-file-authorization.test.js",
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
           "apps/server/tests/integration/local-file-mount-boundary.test.js",
           "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
           "apps/server/tests/integration/pipeline-bundle-handoff.test.js",
@@ -2005,6 +2129,7 @@
           "apps/server/tests/integration/conversation-runtime-work-tool-port.test.js",
           "apps/server/tests/integration/fr072-work-service-authorization.test.js",
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
           "apps/server/tests/integration/line-project-work-tools.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -2048,6 +2173,7 @@
           "apps/server/tests/integration/fr268-business-key-result-mutation.test.js",
           "apps/server/tests/integration/fr269-business-kpi-mutation.test.js",
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -2847,6 +2973,7 @@
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
           "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
           "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
           "apps/server/tests/integration/line-non-text-admission.test.js",
           "apps/server/tests/integration/line-server-backup.test.js",
           "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -2908,6 +3035,7 @@
           "apps/server/tests/integration/fr309-bookable-resources.test.js",
           "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
           "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
           "apps/server/tests/integration/xlsx-intake.test.js",
@@ -3040,6 +3168,123 @@
         ]
       },
       {
+        "domain": "project-manager",
+        "id": "REQ-FR-315",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-315 is partial",
+        "evidence": [
+          "apps/server/src/app/(pm)/people/shifts/page.jsx",
+          "apps/server/src/app/(pm)/people/shifts/schedule/page.jsx",
+          "apps/server/src/app/(pm)/people/shifts/settings/page.jsx",
+          "apps/server/src/app/(pm)/settings/page.jsx",
+          "apps/server/src/app/api/shifts/[shiftId]/route.js",
+          "apps/server/src/app/api/shifts/board/route.js",
+          "apps/server/src/app/api/shifts/copy-week/route.js",
+          "apps/server/src/app/api/shifts/policy/route.js",
+          "apps/server/src/app/api/shifts/positions/route.js",
+          "apps/server/src/app/api/shifts/publish/route.js",
+          "apps/server/src/app/api/shifts/route.js",
+          "apps/server/src/app/api/shifts/setup/route.js",
+          "apps/server/src/app/api/shifts/templates/[templateId]/route.js",
+          "apps/server/src/app/api/shifts/templates/route.js",
+          "apps/server/src/app/api/shifts/terms/route.js",
+          "apps/server/src/config/domains.js",
+          "apps/server/src/modules/people/application/employment-read.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
+          "apps/server/src/modules/project-manager/application/backup-service.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+          "apps/server/tests/e2e/smoke.spec.js",
+          "apps/server/tests/integration/adaptive-shell.test.js",
+          "apps/server/tests/integration/backup.test.js",
+          "apps/server/tests/integration/crm-conversation-analysis.test.js",
+          "apps/server/tests/integration/fr075-restore-authorization.test.js",
+          "apps/server/tests/integration/fr169-business-capability.test.js",
+          "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
+          "apps/server/tests/integration/fr316-manager-punch.test.js",
+          "apps/server/tests/integration/line-non-text-admission.test.js",
+          "apps/server/tests/integration/line-server-backup.test.js",
+          "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
+          "apps/server/tests/integration/marketing-backup.test.js",
+          "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/phase-b-recovery.test.js",
+          "apps/server/tests/integration/phase-b-web-recovery.test.js",
+          "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+          "apps/server/tests/integration/xlsx-intake.test.js",
+          "apps/server/tests/unit/agent-mission-recovery.test.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/booking/booking-navigation.test.js",
+          "apps/server/tests/unit/business-capabilities.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/command-palette-index.test.js",
+          "apps/server/tests/unit/context-composer.test.js",
+          "apps/server/tests/unit/conversation-analysis-contract.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/domain-visibility-server-enforcement.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+          "apps/server/tests/unit/fr045-backup-contract.test.js",
+          "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
+          "apps/server/tests/unit/plan-schema.test.js",
+          "apps/server/tests/unit/platform-control-guard.test.js",
+          "apps/server/tests/unit/pricing-backup.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/restaurant-navigation.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js",
+          "apps/server/tests/unit/shifts/shift-status.test.js",
+          "apps/server/tests/unit/shifts/shifts-labels.test.js",
+          "apps/server/tests/unit/shifts/shifts-migration.test.js",
+          "apps/server/tests/unit/shifts/shifts-routes.test.js"
+        ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-316",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-316 is partial",
+        "evidence": [
+          "apps/server/src/app/api/shifts/punches/route.js",
+          "apps/server/src/modules/people/application/employment-read.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
+          "apps/server/src/modules/project-manager/application/backup-service.js",
+          "apps/server/tests/integration/backup.test.js",
+          "apps/server/tests/integration/crm-conversation-analysis.test.js",
+          "apps/server/tests/integration/fr075-restore-authorization.test.js",
+          "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
+          "apps/server/tests/integration/fr316-manager-punch.test.js",
+          "apps/server/tests/integration/line-non-text-admission.test.js",
+          "apps/server/tests/integration/line-server-backup.test.js",
+          "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
+          "apps/server/tests/integration/marketing-backup.test.js",
+          "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/phase-b-web-recovery.test.js",
+          "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+          "apps/server/tests/integration/xlsx-intake.test.js",
+          "apps/server/tests/unit/agent-mission-recovery.test.js",
+          "apps/server/tests/unit/context-composer.test.js",
+          "apps/server/tests/unit/conversation-analysis-contract.test.js",
+          "apps/server/tests/unit/fr045-backup-contract.test.js",
+          "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+          "apps/server/tests/unit/plan-schema.test.js",
+          "apps/server/tests/unit/pricing-backup.test.js",
+          "apps/server/tests/unit/shifts/shift-status.test.js",
+          "apps/server/tests/unit/shifts/shifts-labels.test.js",
+          "apps/server/tests/unit/shifts/shifts-migration.test.js",
+          "apps/server/tests/unit/shifts/shifts-routes.test.js"
+        ]
+      },
+      {
         "domain": "restaurant",
         "id": "CONTRACT-001",
         "severity": "medium",
@@ -3168,6 +3413,131 @@
           "apps/server/tests/integration/fr311-floor-routes.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
           "apps/server/tests/unit/restaurant-floor-domain.test.js"
+        ]
+      },
+      {
+        "domain": "shifts",
+        "id": "CONTRACT-001",
+        "severity": "medium",
+        "check": "runtimeContract",
+        "summary": "At least one requirement in this domain is not fully code-and-test verified"
+      },
+      {
+        "domain": "shifts",
+        "id": "TEST-001",
+        "severity": "medium",
+        "check": "tests",
+        "summary": "At least one requirement lacks complete code-and-test evidence"
+      },
+      {
+        "domain": "shifts",
+        "id": "REQ-FR-315",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-315 is partial",
+        "evidence": [
+          "apps/server/src/modules/shifts/application/board-service.js",
+          "apps/server/src/modules/shifts/application/setup-service.js",
+          "apps/server/src/modules/shifts/application/shift-access.js",
+          "apps/server/src/modules/shifts/application/shift-service.js",
+          "apps/server/src/modules/shifts/application/transaction.js",
+          "apps/server/src/modules/shifts/components/ShiftBoard.jsx",
+          "apps/server/src/modules/shifts/components/ShiftSchedule.jsx",
+          "apps/server/src/modules/shifts/components/ShiftSettings.jsx",
+          "apps/server/src/modules/shifts/components/labels.js",
+          "apps/server/src/modules/shifts/components/shared.jsx",
+          "apps/server/src/modules/shifts/domain/status.js",
+          "apps/server/src/modules/shifts/domain/time.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+          "apps/server/tests/e2e/smoke.spec.js",
+          "apps/server/tests/integration/adaptive-shell.test.js",
+          "apps/server/tests/integration/backup.test.js",
+          "apps/server/tests/integration/crm-conversation-analysis.test.js",
+          "apps/server/tests/integration/fr075-restore-authorization.test.js",
+          "apps/server/tests/integration/fr169-business-capability.test.js",
+          "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
+          "apps/server/tests/integration/fr316-manager-punch.test.js",
+          "apps/server/tests/integration/line-non-text-admission.test.js",
+          "apps/server/tests/integration/line-server-backup.test.js",
+          "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
+          "apps/server/tests/integration/marketing-backup.test.js",
+          "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/phase-b-recovery.test.js",
+          "apps/server/tests/integration/phase-b-web-recovery.test.js",
+          "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+          "apps/server/tests/integration/xlsx-intake.test.js",
+          "apps/server/tests/unit/agent-mission-recovery.test.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/booking/booking-navigation.test.js",
+          "apps/server/tests/unit/business-capabilities.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/command-palette-index.test.js",
+          "apps/server/tests/unit/context-composer.test.js",
+          "apps/server/tests/unit/conversation-analysis-contract.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/domain-visibility-server-enforcement.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+          "apps/server/tests/unit/fr045-backup-contract.test.js",
+          "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
+          "apps/server/tests/unit/plan-schema.test.js",
+          "apps/server/tests/unit/platform-control-guard.test.js",
+          "apps/server/tests/unit/pricing-backup.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/restaurant-navigation.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js",
+          "apps/server/tests/unit/shifts/shift-status.test.js",
+          "apps/server/tests/unit/shifts/shifts-labels.test.js",
+          "apps/server/tests/unit/shifts/shifts-migration.test.js",
+          "apps/server/tests/unit/shifts/shifts-routes.test.js"
+        ]
+      },
+      {
+        "domain": "shifts",
+        "id": "REQ-FR-316",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-316 is partial",
+        "evidence": [
+          "apps/server/src/modules/shifts/application/board-service.js",
+          "apps/server/src/modules/shifts/application/punch-service.js",
+          "apps/server/src/modules/shifts/application/transaction.js",
+          "apps/server/src/modules/shifts/components/ShiftBoard.jsx",
+          "apps/server/src/modules/shifts/domain/status.js",
+          "apps/server/tests/integration/backup.test.js",
+          "apps/server/tests/integration/crm-conversation-analysis.test.js",
+          "apps/server/tests/integration/fr075-restore-authorization.test.js",
+          "apps/server/tests/integration/fr309-bookable-resources.test.js",
+          "apps/server/tests/integration/fr315-shift-schedule.test.js",
+          "apps/server/tests/integration/fr316-manager-punch.test.js",
+          "apps/server/tests/integration/line-non-text-admission.test.js",
+          "apps/server/tests/integration/line-server-backup.test.js",
+          "apps/server/tests/integration/line-stock-policy-backup.test.js",
+          "apps/server/tests/integration/local-file-mount-boundary.test.js",
+          "apps/server/tests/integration/marketing-backup.test.js",
+          "apps/server/tests/integration/marketing-content-backup.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/phase-b-web-recovery.test.js",
+          "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+          "apps/server/tests/integration/xlsx-intake.test.js",
+          "apps/server/tests/unit/agent-mission-recovery.test.js",
+          "apps/server/tests/unit/context-composer.test.js",
+          "apps/server/tests/unit/conversation-analysis-contract.test.js",
+          "apps/server/tests/unit/fr045-backup-contract.test.js",
+          "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+          "apps/server/tests/unit/plan-schema.test.js",
+          "apps/server/tests/unit/pricing-backup.test.js",
+          "apps/server/tests/unit/shifts/shift-status.test.js",
+          "apps/server/tests/unit/shifts/shifts-labels.test.js",
+          "apps/server/tests/unit/shifts/shifts-migration.test.js",
+          "apps/server/tests/unit/shifts/shifts-routes.test.js"
         ]
       }
     ]
@@ -3300,7 +3670,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 88
+          "testCount": 89
         },
         {
           "id": "FR-079",
@@ -3324,7 +3694,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 22,
+          "testCount": 23,
           "evidence": [
             "apps/server/src/modules/agent/line-project-work-tools.js",
             "apps/server/tests/e2e/fr299-mobile-work.spec.js",
@@ -3332,6 +3702,7 @@
             "apps/server/tests/integration/conversation-runtime-work-tool-port.test.js",
             "apps/server/tests/integration/fr072-work-service-authorization.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-project-work-tools.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -3490,7 +3861,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 19
+          "testCount": 20
         },
         {
           "id": "FR-235",
@@ -3498,7 +3869,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 76
+          "testCount": 77
         },
         {
           "id": "FR-256",
@@ -3522,7 +3893,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-266",
@@ -3530,7 +3901,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-277",
@@ -3538,7 +3909,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-285",
@@ -3611,7 +3982,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 417,
+            "openApiPaths": 429,
             "missingFromOpenApi": 0
           }
         },
@@ -3743,6 +4114,7 @@
             "apps/server/tests/integration/conversation-runtime-work-tool-port.test.js",
             "apps/server/tests/integration/fr072-work-service-authorization.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-project-work-tools.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -3891,7 +4263,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 46,
+          "testCount": 47,
           "evidence": [
             "apps/server/src/modules/asset-management/application/asset-lifecycle-service.js",
             "apps/server/tests/e2e/dependency-handoff.spec.js",
@@ -3902,6 +4274,7 @@
             "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
             "apps/server/tests/integration/fr072-project-file-authorization.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/pipeline-bundle-handoff.test.js",
@@ -3948,7 +4321,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 12,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-134",
@@ -3956,7 +4329,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-135",
@@ -3964,7 +4337,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 14,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-136",
@@ -3972,7 +4345,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 27
+          "testCount": 28
         },
         {
           "id": "FR-137",
@@ -4135,6 +4508,7 @@
             "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
             "apps/server/tests/integration/fr072-project-file-authorization.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/pipeline-bundle-handoff.test.js",
@@ -4221,7 +4595,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 7,
-          "testCount": 40,
+          "testCount": 41,
           "evidence": [
             "apps/server/src/modules/booking/application/allocation-service.js",
             "apps/server/src/modules/booking/application/branch-options.js",
@@ -4238,6 +4612,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -4278,7 +4653,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 3,
-          "testCount": 28,
+          "testCount": 29,
           "evidence": [
             "apps/server/src/modules/booking/application/queue-service.js",
             "apps/server/src/modules/booking/components/BookingScreen.jsx",
@@ -4290,6 +4665,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
@@ -4488,6 +4864,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -4538,6 +4915,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
@@ -4682,7 +5060,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 34
+          "testCount": 35
         },
         {
           "id": "FR-196",
@@ -4955,7 +5333,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 417,
+            "openApiPaths": 429,
             "missingFromOpenApi": 0
           }
         },
@@ -5402,7 +5780,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-147",
@@ -5546,7 +5924,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-278",
@@ -5881,7 +6259,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-075",
@@ -5889,7 +6267,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-076",
@@ -5977,7 +6355,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-106",
@@ -6060,7 +6438,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-148",
@@ -6100,7 +6478,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-166",
@@ -6116,7 +6494,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 49
+          "testCount": 50
         },
         {
           "id": "FR-192",
@@ -6124,7 +6502,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-193",
@@ -6132,7 +6510,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 33
+          "testCount": 34
         },
         {
           "id": "FR-195",
@@ -6140,7 +6518,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-196",
@@ -6505,7 +6883,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 40,
+          "testCount": 41,
           "evidence": [
             "apps/server/src/modules/identity/rbac.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
@@ -6516,6 +6894,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -6556,7 +6935,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 28,
+          "testCount": 29,
           "evidence": [
             "apps/server/src/modules/identity/display-device-service.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
@@ -6566,6 +6945,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
@@ -6587,6 +6967,104 @@
             "apps/server/tests/unit/restaurant-navigation.test.js",
             "apps/server/tests/unit/scm-group-navigation.test.js",
             "apps/server/tests/unit/scope-view-context.test.js"
+          ]
+        },
+        {
+          "id": "FR-315",
+          "title": "Shift schedule and live shift board",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 1,
+          "testCount": 49,
+          "evidence": [
+            "apps/server/src/modules/identity/rbac.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr169-business-capability.test.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/fr316-manager-punch.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/command-palette-index.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/domain-visibility-server-enforcement.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/shifts/shift-status.test.js",
+            "apps/server/tests/unit/shifts/shifts-labels.test.js",
+            "apps/server/tests/unit/shifts/shifts-migration.test.js",
+            "apps/server/tests/unit/shifts/shifts-routes.test.js"
+          ]
+        },
+        {
+          "id": "FR-316",
+          "title": "Time clock with a clock-only staff PIN",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 1,
+          "testCount": 27,
+          "evidence": [
+            "apps/server/src/modules/identity/rbac.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/fr316-manager-punch.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/shifts/shift-status.test.js",
+            "apps/server/tests/unit/shifts/shifts-labels.test.js",
+            "apps/server/tests/unit/shifts/shifts-migration.test.js",
+            "apps/server/tests/unit/shifts/shifts-routes.test.js"
           ]
         }
       ],
@@ -6631,7 +7109,7 @@
           "details": {
             "routes": 39,
             "inventoried": 37,
-            "openApiPaths": 417,
+            "openApiPaths": 429,
             "missingFromOpenApi": 1
           }
         },
@@ -7097,6 +7575,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -7145,6 +7624,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
@@ -7166,6 +7646,100 @@
             "apps/server/tests/unit/restaurant-navigation.test.js",
             "apps/server/tests/unit/scm-group-navigation.test.js",
             "apps/server/tests/unit/scope-view-context.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-315",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-315 is partial",
+          "evidence": [
+            "apps/server/src/modules/identity/rbac.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr169-business-capability.test.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/fr316-manager-punch.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/command-palette-index.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/domain-visibility-server-enforcement.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/shifts/shift-status.test.js",
+            "apps/server/tests/unit/shifts/shifts-labels.test.js",
+            "apps/server/tests/unit/shifts/shifts-migration.test.js",
+            "apps/server/tests/unit/shifts/shifts-routes.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-316",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-316 is partial",
+          "evidence": [
+            "apps/server/src/modules/identity/rbac.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/fr316-manager-punch.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/shifts/shift-status.test.js",
+            "apps/server/tests/unit/shifts/shifts-labels.test.js",
+            "apps/server/tests/unit/shifts/shifts-migration.test.js",
+            "apps/server/tests/unit/shifts/shifts-routes.test.js"
           ]
         }
       ],
@@ -7379,7 +7953,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-146",
@@ -7387,7 +7961,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-149",
@@ -7465,7 +8039,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 16,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-224",
@@ -7497,7 +8071,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 16
+          "testCount": 17
         },
         {
           "id": "FR-230",
@@ -7545,7 +8119,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-267",
@@ -7561,7 +8135,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 14
+          "testCount": 15
         },
         {
           "id": "FR-274",
@@ -7595,7 +8169,7 @@
           "details": {
             "routes": 19,
             "inventoried": 19,
-            "openApiPaths": 417,
+            "openApiPaths": 429,
             "missingFromOpenApi": 0
           }
         },
@@ -7765,7 +8339,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 88
+          "testCount": 89
         },
         {
           "id": "FR-154",
@@ -7805,7 +8379,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-165",
@@ -7813,7 +8387,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 47
+          "testCount": 48
         },
         {
           "id": "FR-166",
@@ -7837,7 +8411,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-174",
@@ -8177,7 +8751,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 417,
+            "openApiPaths": 429,
             "missingFromOpenApi": 0
           }
         },
@@ -8526,7 +9100,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 12
+          "testCount": 13
         },
         {
           "id": "FR-112",
@@ -8740,7 +9314,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 76
+          "testCount": 77
         },
         {
           "id": "FR-236",
@@ -9184,7 +9758,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 29,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-149",
@@ -9256,7 +9830,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-224",
@@ -9288,7 +9862,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 16
+          "testCount": 17
         },
         {
           "id": "FR-228",
@@ -9330,7 +9904,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 76
+          "testCount": 77
         },
         {
           "id": "FR-238",
@@ -9370,7 +9944,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-266",
@@ -9378,7 +9952,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-267",
@@ -9394,7 +9968,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-291",
@@ -9466,7 +10040,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 417,
+            "openApiPaths": 429,
             "missingFromOpenApi": 0
           }
         },
@@ -9708,7 +10282,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 417,
+            "openApiPaths": 429,
             "missingFromOpenApi": 0
           }
         },
@@ -9962,7 +10536,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 417,
+            "openApiPaths": 429,
             "missingFromOpenApi": 0
           }
         },
@@ -10185,7 +10759,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-095",
@@ -10201,7 +10775,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-142",
@@ -10301,7 +10875,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-248",
@@ -10309,7 +10883,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-249",
@@ -10317,7 +10891,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-258",
@@ -10372,7 +10946,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 417,
+            "openApiPaths": 429,
             "missingFromOpenApi": 0
           }
         },
@@ -10539,7 +11113,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 23,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-165",
@@ -10547,7 +11121,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 15,
-          "testCount": 47
+          "testCount": 48
         },
         {
           "id": "FR-168",
@@ -10670,7 +11244,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 417,
+            "openApiPaths": 429,
             "missingFromOpenApi": 0
           }
         },
@@ -10944,7 +11518,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-013",
@@ -11000,7 +11574,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-021",
@@ -11280,7 +11854,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 31,
-          "testCount": 88
+          "testCount": 89
         },
         {
           "id": "FR-073",
@@ -11296,7 +11870,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-075",
@@ -11304,7 +11878,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-077",
@@ -11400,7 +11974,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 20,
-          "testCount": 46,
+          "testCount": 47,
           "evidence": [
             "apps/server/src/app/api/resolve/route.js",
             "apps/server/src/modules/project-manager/api-docs/pipeline-contract.js",
@@ -11430,6 +12004,7 @@
             "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
             "apps/server/tests/integration/fr072-project-file-authorization.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/pipeline-bundle-handoff.test.js",
@@ -11476,7 +12051,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 13,
-          "testCount": 22,
+          "testCount": 23,
           "evidence": [
             "apps/server/src/app/api/work/[id]/route.js",
             "apps/server/src/app/api/work/route.js",
@@ -11496,6 +12071,7 @@
             "apps/server/tests/integration/conversation-runtime-work-tool-port.test.js",
             "apps/server/tests/integration/fr072-work-service-authorization.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-project-work-tools.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -11521,7 +12097,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 33
+          "testCount": 34
         },
         {
           "id": "FR-087",
@@ -11529,7 +12105,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 19
+          "testCount": 20
         },
         {
           "id": "FR-088",
@@ -11633,7 +12209,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-106",
@@ -11705,7 +12281,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 16,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-134",
@@ -11713,7 +12289,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-135",
@@ -11721,7 +12297,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 17,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-136",
@@ -11729,7 +12305,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 27
+          "testCount": 28
         },
         {
           "id": "FR-137",
@@ -11769,7 +12345,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-149",
@@ -11889,7 +12465,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-165",
@@ -11897,7 +12473,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 47
+          "testCount": 48
         },
         {
           "id": "FR-166",
@@ -11921,7 +12497,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-172",
@@ -12056,7 +12632,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 49
+          "testCount": 50
         },
         {
           "id": "FR-193",
@@ -12064,7 +12640,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 33
+          "testCount": 34
         },
         {
           "id": "FR-194",
@@ -12072,7 +12648,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 34
+          "testCount": 35
         },
         {
           "id": "FR-195",
@@ -12080,7 +12656,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-197",
@@ -12192,7 +12768,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-224",
@@ -12240,7 +12816,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 76
+          "testCount": 77
         },
         {
           "id": "FR-236",
@@ -12296,7 +12872,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-248",
@@ -12304,7 +12880,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-249",
@@ -12312,7 +12888,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-250",
@@ -12360,7 +12936,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-268",
@@ -12368,7 +12944,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 11,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-269",
@@ -12376,7 +12952,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 9,
-          "testCount": 28,
+          "testCount": 29,
           "evidence": [
             "apps/server/src/app/api/business/kpis/[id]/observations/route.js",
             "apps/server/src/app/api/business/kpis/[id]/route.js",
@@ -12395,6 +12971,7 @@
             "apps/server/tests/integration/fr268-business-key-result-mutation.test.js",
             "apps/server/tests/integration/fr269-business-kpi-mutation.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -12486,7 +13063,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 14
+          "testCount": 15
         },
         {
           "id": "FR-274",
@@ -12510,7 +13087,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-278",
@@ -13261,7 +13838,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 17,
-          "testCount": 40,
+          "testCount": 41,
           "evidence": [
             "apps/server/src/app/(pm)/booking/page.jsx",
             "apps/server/src/app/(pm)/booking/reservations/page.jsx",
@@ -13288,6 +13865,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -13328,7 +13906,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 13,
-          "testCount": 28,
+          "testCount": 29,
           "evidence": [
             "apps/server/src/app/(pm)/booking/displays/page.jsx",
             "apps/server/src/app/(pm)/booking/page.jsx",
@@ -13350,6 +13928,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
@@ -13484,6 +14063,125 @@
             "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/restaurant-floor-domain.test.js"
           ]
+        },
+        {
+          "id": "FR-315",
+          "title": "Shift schedule and live shift board",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 19,
+          "testCount": 49,
+          "evidence": [
+            "apps/server/src/app/(pm)/people/shifts/page.jsx",
+            "apps/server/src/app/(pm)/people/shifts/schedule/page.jsx",
+            "apps/server/src/app/(pm)/people/shifts/settings/page.jsx",
+            "apps/server/src/app/(pm)/settings/page.jsx",
+            "apps/server/src/app/api/shifts/[shiftId]/route.js",
+            "apps/server/src/app/api/shifts/board/route.js",
+            "apps/server/src/app/api/shifts/copy-week/route.js",
+            "apps/server/src/app/api/shifts/policy/route.js",
+            "apps/server/src/app/api/shifts/positions/route.js",
+            "apps/server/src/app/api/shifts/publish/route.js",
+            "apps/server/src/app/api/shifts/route.js",
+            "apps/server/src/app/api/shifts/setup/route.js",
+            "apps/server/src/app/api/shifts/templates/[templateId]/route.js",
+            "apps/server/src/app/api/shifts/templates/route.js",
+            "apps/server/src/app/api/shifts/terms/route.js",
+            "apps/server/src/config/domains.js",
+            "apps/server/src/modules/people/application/employment-read.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/src/modules/project-manager/application/backup-service.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr169-business-capability.test.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/fr316-manager-punch.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/command-palette-index.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/domain-visibility-server-enforcement.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/shifts/shift-status.test.js",
+            "apps/server/tests/unit/shifts/shifts-labels.test.js",
+            "apps/server/tests/unit/shifts/shifts-migration.test.js",
+            "apps/server/tests/unit/shifts/shifts-routes.test.js"
+          ]
+        },
+        {
+          "id": "FR-316",
+          "title": "Time clock with a clock-only staff PIN",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 4,
+          "testCount": 27,
+          "evidence": [
+            "apps/server/src/app/api/shifts/punches/route.js",
+            "apps/server/src/modules/people/application/employment-read.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/src/modules/project-manager/application/backup-service.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/fr316-manager-punch.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/shifts/shift-status.test.js",
+            "apps/server/tests/unit/shifts/shifts-labels.test.js",
+            "apps/server/tests/unit/shifts/shifts-migration.test.js",
+            "apps/server/tests/unit/shifts/shifts-routes.test.js"
+          ]
         }
       ],
       "checks": {
@@ -13504,22 +14202,42 @@
             }
           ],
           "details": {
-            "routes": 57,
-            "inventoried": 57,
+            "routes": 60,
+            "inventoried": 60,
             "missing": 0
           }
         },
         "httpApi": {
-          "status": "verified",
+          "status": "partial",
           "evidence": [
             "docs/appendices/A-api-spec.md",
             "src/modules/project-manager/api-docs/openapi.js"
           ],
-          "gaps": [],
+          "gaps": [
+            {
+              "id": "API-INVENTORY-001",
+              "severity": "high",
+              "summary": "API route is not present in Appendix A",
+              "evidence": [
+                "/api/shifts",
+                "/api/shifts/[shiftId]",
+                "/api/shifts/board",
+                "/api/shifts/copy-week",
+                "/api/shifts/policy",
+                "/api/shifts/positions",
+                "/api/shifts/publish",
+                "/api/shifts/punches",
+                "/api/shifts/setup",
+                "/api/shifts/templates",
+                "/api/shifts/templates/[templateId]",
+                "/api/shifts/terms"
+              ]
+            }
+          ],
           "details": {
-            "routes": 231,
+            "routes": 243,
             "inventoried": 231,
-            "openApiPaths": 417,
+            "openApiPaths": 429,
             "missingFromOpenApi": 0
           }
         },
@@ -13584,9 +14302,9 @@
             }
           ],
           "details": {
-            "mutations": 169,
-            "guardedMutations": 167,
-            "reads": 111,
+            "mutations": 180,
+            "guardedMutations": 178,
+            "reads": 114,
             "unguardedReads": 16
           }
         },
@@ -13673,6 +14391,26 @@
           "evidence": [
             "/assets/receiving",
             "/projects/[projectId]/domain-view"
+          ]
+        },
+        {
+          "id": "API-INVENTORY-001",
+          "severity": "high",
+          "check": "httpApi",
+          "summary": "API route is not present in Appendix A",
+          "evidence": [
+            "/api/shifts",
+            "/api/shifts/[shiftId]",
+            "/api/shifts/board",
+            "/api/shifts/copy-week",
+            "/api/shifts/policy",
+            "/api/shifts/positions",
+            "/api/shifts/publish",
+            "/api/shifts/punches",
+            "/api/shifts/setup",
+            "/api/shifts/templates",
+            "/api/shifts/templates/[templateId]",
+            "/api/shifts/terms"
           ]
         },
         {
@@ -13777,6 +14515,7 @@
             "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
             "apps/server/tests/integration/fr072-project-file-authorization.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/local-file-mount-boundary.test.js",
             "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
             "apps/server/tests/integration/pipeline-bundle-handoff.test.js",
@@ -13841,6 +14580,7 @@
             "apps/server/tests/integration/conversation-runtime-work-tool-port.test.js",
             "apps/server/tests/integration/fr072-work-service-authorization.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-project-work-tools.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -13883,6 +14623,7 @@
             "apps/server/tests/integration/fr268-business-key-result-mutation.test.js",
             "apps/server/tests/integration/fr269-business-kpi-mutation.test.js",
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -14660,6 +15401,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/line-non-text-admission.test.js",
             "apps/server/tests/integration/line-server-backup.test.js",
             "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -14720,6 +15462,7 @@
             "apps/server/tests/integration/fr309-bookable-resources.test.js",
             "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
             "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
             "apps/server/tests/integration/xlsx-intake.test.js",
@@ -14846,12 +15589,127 @@
             "apps/server/tests/integration/openapi-docs.test.js",
             "apps/server/tests/unit/restaurant-floor-domain.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-315",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-315 is partial",
+          "evidence": [
+            "apps/server/src/app/(pm)/people/shifts/page.jsx",
+            "apps/server/src/app/(pm)/people/shifts/schedule/page.jsx",
+            "apps/server/src/app/(pm)/people/shifts/settings/page.jsx",
+            "apps/server/src/app/(pm)/settings/page.jsx",
+            "apps/server/src/app/api/shifts/[shiftId]/route.js",
+            "apps/server/src/app/api/shifts/board/route.js",
+            "apps/server/src/app/api/shifts/copy-week/route.js",
+            "apps/server/src/app/api/shifts/policy/route.js",
+            "apps/server/src/app/api/shifts/positions/route.js",
+            "apps/server/src/app/api/shifts/publish/route.js",
+            "apps/server/src/app/api/shifts/route.js",
+            "apps/server/src/app/api/shifts/setup/route.js",
+            "apps/server/src/app/api/shifts/templates/[templateId]/route.js",
+            "apps/server/src/app/api/shifts/templates/route.js",
+            "apps/server/src/app/api/shifts/terms/route.js",
+            "apps/server/src/config/domains.js",
+            "apps/server/src/modules/people/application/employment-read.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/src/modules/project-manager/application/backup-service.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr169-business-capability.test.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/fr316-manager-punch.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/command-palette-index.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/domain-visibility-server-enforcement.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/shifts/shift-status.test.js",
+            "apps/server/tests/unit/shifts/shifts-labels.test.js",
+            "apps/server/tests/unit/shifts/shifts-migration.test.js",
+            "apps/server/tests/unit/shifts/shifts-routes.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-316",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-316 is partial",
+          "evidence": [
+            "apps/server/src/app/api/shifts/punches/route.js",
+            "apps/server/src/modules/people/application/employment-read.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/src/modules/project-manager/application/backup-service.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/fr316-manager-punch.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/shifts/shift-status.test.js",
+            "apps/server/tests/unit/shifts/shifts-labels.test.js",
+            "apps/server/tests/unit/shifts/shifts-migration.test.js",
+            "apps/server/tests/unit/shifts/shifts-routes.test.js"
+          ]
         }
       ],
       "details": {
-        "routes": 288,
-        "apiRoutes": 231,
-        "pageRoutes": 57,
+        "routes": 303,
+        "apiRoutes": 243,
+        "pageRoutes": 60,
         "ownedModels": 53,
         "featureNotes": 45
       },
@@ -15264,8 +16122,122 @@
       "progressPercent": 80
     },
     "shifts": {
-      "status": "verified",
-      "requirements": [],
+      "status": "partial",
+      "requirements": [
+        {
+          "id": "FR-315",
+          "title": "Shift schedule and live shift board",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 12,
+          "testCount": 49,
+          "evidence": [
+            "apps/server/src/modules/shifts/application/board-service.js",
+            "apps/server/src/modules/shifts/application/setup-service.js",
+            "apps/server/src/modules/shifts/application/shift-access.js",
+            "apps/server/src/modules/shifts/application/shift-service.js",
+            "apps/server/src/modules/shifts/application/transaction.js",
+            "apps/server/src/modules/shifts/components/ShiftBoard.jsx",
+            "apps/server/src/modules/shifts/components/ShiftSchedule.jsx",
+            "apps/server/src/modules/shifts/components/ShiftSettings.jsx",
+            "apps/server/src/modules/shifts/components/labels.js",
+            "apps/server/src/modules/shifts/components/shared.jsx",
+            "apps/server/src/modules/shifts/domain/status.js",
+            "apps/server/src/modules/shifts/domain/time.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr169-business-capability.test.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/fr316-manager-punch.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/command-palette-index.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/domain-visibility-server-enforcement.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/shifts/shift-status.test.js",
+            "apps/server/tests/unit/shifts/shifts-labels.test.js",
+            "apps/server/tests/unit/shifts/shifts-migration.test.js",
+            "apps/server/tests/unit/shifts/shifts-routes.test.js"
+          ]
+        },
+        {
+          "id": "FR-316",
+          "title": "Time clock with a clock-only staff PIN",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 5,
+          "testCount": 27,
+          "evidence": [
+            "apps/server/src/modules/shifts/application/board-service.js",
+            "apps/server/src/modules/shifts/application/punch-service.js",
+            "apps/server/src/modules/shifts/application/transaction.js",
+            "apps/server/src/modules/shifts/components/ShiftBoard.jsx",
+            "apps/server/src/modules/shifts/domain/status.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/fr316-manager-punch.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/shifts/shift-status.test.js",
+            "apps/server/tests/unit/shifts/shifts-labels.test.js",
+            "apps/server/tests/unit/shifts/shifts-migration.test.js",
+            "apps/server/tests/unit/shifts/shifts-routes.test.js"
+          ]
+        }
+      ],
       "checks": {
         "ui": {
           "status": "not_applicable",
@@ -15283,9 +16255,18 @@
           "gaps": []
         },
         "runtimeContract": {
-          "status": "not_applicable",
-          "evidence": [],
-          "gaps": []
+          "status": "partial",
+          "evidence": [
+            "docs/TRACE.md",
+            "src/modules/project-manager/import/plan-schema.js"
+          ],
+          "gaps": [
+            {
+              "id": "CONTRACT-001",
+              "severity": "medium",
+              "summary": "At least one requirement in this domain is not fully code-and-test verified"
+            }
+          ]
         },
         "jsonSchema": {
           "status": "not_applicable",
@@ -15293,9 +16274,15 @@
           "gaps": []
         },
         "database": {
-          "status": "not_applicable",
-          "evidence": [],
-          "gaps": []
+          "status": "verified",
+          "evidence": [
+            "apps/server/prisma/schema.prisma"
+          ],
+          "gaps": [],
+          "details": {
+            "models": 6,
+            "present": 6
+          }
         },
         "authorization": {
           "status": "not_applicable",
@@ -15303,20 +16290,153 @@
           "gaps": []
         },
         "tests": {
-          "status": "not_applicable",
-          "evidence": [],
-          "gaps": []
+          "status": "partial",
+          "evidence": [
+            "docs/TRACE.md"
+          ],
+          "gaps": [
+            {
+              "id": "TEST-001",
+              "severity": "medium",
+              "summary": "At least one requirement lacks complete code-and-test evidence"
+            }
+          ]
         }
       },
       "evidence": [
-        "docs/domains/shifts/CHARTER.md"
+        "apps/server/prisma/schema.prisma",
+        "docs/TRACE.md",
+        "docs/domains/shifts/CHARTER.md",
+        "src/modules/project-manager/import/plan-schema.js"
       ],
-      "gaps": [],
+      "gaps": [
+        {
+          "id": "CONTRACT-001",
+          "severity": "medium",
+          "check": "runtimeContract",
+          "summary": "At least one requirement in this domain is not fully code-and-test verified"
+        },
+        {
+          "id": "TEST-001",
+          "severity": "medium",
+          "check": "tests",
+          "summary": "At least one requirement lacks complete code-and-test evidence"
+        },
+        {
+          "id": "REQ-FR-315",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-315 is partial",
+          "evidence": [
+            "apps/server/src/modules/shifts/application/board-service.js",
+            "apps/server/src/modules/shifts/application/setup-service.js",
+            "apps/server/src/modules/shifts/application/shift-access.js",
+            "apps/server/src/modules/shifts/application/shift-service.js",
+            "apps/server/src/modules/shifts/application/transaction.js",
+            "apps/server/src/modules/shifts/components/ShiftBoard.jsx",
+            "apps/server/src/modules/shifts/components/ShiftSchedule.jsx",
+            "apps/server/src/modules/shifts/components/ShiftSettings.jsx",
+            "apps/server/src/modules/shifts/components/labels.js",
+            "apps/server/src/modules/shifts/components/shared.jsx",
+            "apps/server/src/modules/shifts/domain/status.js",
+            "apps/server/src/modules/shifts/domain/time.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr169-business-capability.test.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/fr316-manager-punch.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/booking/booking-navigation.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/command-palette-index.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/domain-visibility-server-enforcement.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js",
+            "apps/server/tests/unit/shifts/shift-status.test.js",
+            "apps/server/tests/unit/shifts/shifts-labels.test.js",
+            "apps/server/tests/unit/shifts/shifts-migration.test.js",
+            "apps/server/tests/unit/shifts/shifts-routes.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-316",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-316 is partial",
+          "evidence": [
+            "apps/server/src/modules/shifts/application/board-service.js",
+            "apps/server/src/modules/shifts/application/punch-service.js",
+            "apps/server/src/modules/shifts/application/transaction.js",
+            "apps/server/src/modules/shifts/components/ShiftBoard.jsx",
+            "apps/server/src/modules/shifts/domain/status.js",
+            "apps/server/tests/integration/backup.test.js",
+            "apps/server/tests/integration/crm-conversation-analysis.test.js",
+            "apps/server/tests/integration/fr075-restore-authorization.test.js",
+            "apps/server/tests/integration/fr309-bookable-resources.test.js",
+            "apps/server/tests/integration/fr315-shift-schedule.test.js",
+            "apps/server/tests/integration/fr316-manager-punch.test.js",
+            "apps/server/tests/integration/line-non-text-admission.test.js",
+            "apps/server/tests/integration/line-server-backup.test.js",
+            "apps/server/tests/integration/line-stock-policy-backup.test.js",
+            "apps/server/tests/integration/local-file-mount-boundary.test.js",
+            "apps/server/tests/integration/marketing-backup.test.js",
+            "apps/server/tests/integration/marketing-content-backup.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-web-recovery.test.js",
+            "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+            "apps/server/tests/integration/xlsx-intake.test.js",
+            "apps/server/tests/unit/agent-mission-recovery.test.js",
+            "apps/server/tests/unit/context-composer.test.js",
+            "apps/server/tests/unit/conversation-analysis-contract.test.js",
+            "apps/server/tests/unit/fr045-backup-contract.test.js",
+            "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+            "apps/server/tests/unit/plan-schema.test.js",
+            "apps/server/tests/unit/pricing-backup.test.js",
+            "apps/server/tests/unit/shifts/shift-status.test.js",
+            "apps/server/tests/unit/shifts/shifts-labels.test.js",
+            "apps/server/tests/unit/shifts/shifts-migration.test.js",
+            "apps/server/tests/unit/shifts/shifts-routes.test.js"
+          ]
+        }
+      ],
       "details": {
         "routes": 0,
         "apiRoutes": 0,
         "pageRoutes": 0,
-        "ownedModels": 0,
+        "ownedModels": 6,
         "featureNotes": 0
       },
       "featureIds": [
@@ -15325,7 +16445,7 @@
       ],
       "featureCount": 2,
       "readyFeatureCount": 0,
-      "progressPercent": 0
+      "progressPercent": 80
     }
   },
   "features": [
@@ -15520,7 +16640,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 13,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-269",
@@ -15528,7 +16648,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 10,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-270",
@@ -15611,6 +16731,7 @@
         "apps/server/tests/integration/fr269-business-kpi-mutation.test.js",
         "apps/server/tests/integration/fr270-business-wig-execution.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -16084,7 +17205,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 23,
-          "testCount": 46
+          "testCount": 47
         },
         {
           "id": "FR-085",
@@ -16092,7 +17213,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 15,
-          "testCount": 22
+          "testCount": 23
         }
       ],
       "evidence": [
@@ -16156,6 +17277,7 @@
         "apps/server/tests/integration/fr072-project-file-authorization.test.js",
         "apps/server/tests/integration/fr072-work-service-authorization.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/line-project-work-tools.test.js",
         "apps/server/tests/integration/local-file-mount-boundary.test.js",
         "apps/server/tests/integration/managed-blob-recovery-consumers.test.js",
@@ -16241,7 +17363,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 33
+          "testCount": 34
         },
         {
           "id": "FR-087",
@@ -16249,7 +17371,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 7,
-          "testCount": 19
+          "testCount": 20
         },
         {
           "id": "FR-088",
@@ -16301,6 +17423,7 @@
         "apps/server/tests/integration/fr089-team-scope.test.js",
         "apps/server/tests/integration/fr097-line-channel-onboarding.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/identity-link.test.js",
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
@@ -16848,7 +17971,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 2,
-          "testCount": 12
+          "testCount": 13
         },
         {
           "id": "FR-173",
@@ -16957,6 +18080,7 @@
         "apps/server/tests/integration/fr254-citation-artifact.test.js",
         "apps/server/tests/integration/fr254-knowledge-console.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/genesisrag17-deterministic-ids.test.js",
         "apps/server/tests/integration/genesisrag17-parser-2.test.js",
         "apps/server/tests/integration/genesisrag17-tier1-knowledge-admission-zero-pii.test.js",
@@ -17178,7 +18302,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 29,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-134",
@@ -17186,7 +18310,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 7,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-135",
@@ -17194,7 +18318,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 32,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-136",
@@ -17202,7 +18326,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 27
+          "testCount": 28
         }
       ],
       "evidence": [
@@ -17251,6 +18375,7 @@
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
         "apps/server/tests/integration/fr075-restore-authorization.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -17487,7 +18612,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 37,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-147",
@@ -17595,6 +18720,7 @@
         "apps/server/tests/integration/fr227-line-oa-webhook-registration.test.js",
         "apps/server/tests/integration/fr238-line-studio-description-admission.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -18474,7 +19600,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 33,
-          "testCount": 54
+          "testCount": 55
         },
         {
           "id": "FR-165",
@@ -18482,7 +19608,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 23,
-          "testCount": 47
+          "testCount": 48
         }
       ],
       "evidence": [
@@ -18540,6 +19666,7 @@
         "apps/server/tests/integration/fr164-procurement.test.js",
         "apps/server/tests/integration/fr165-goods-receipt.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -18887,7 +20014,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 49
+          "testCount": 50
         },
         {
           "id": "FR-192",
@@ -18895,7 +20022,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 6,
-          "testCount": 22
+          "testCount": 23
         }
       ],
       "evidence": [
@@ -18936,6 +20063,7 @@
         "apps/server/tests/integration/fr236-knowledge-candidate.test.js",
         "apps/server/tests/integration/fr269-business-kpi-mutation.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/governance-snapshot-capture.test.js",
         "apps/server/tests/integration/identity-erase-group-speakers.test.js",
         "apps/server/tests/integration/identity-erase-speaker-events.test.js",
@@ -19005,7 +20133,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 33
+          "testCount": 34
         },
         {
           "id": "FR-194",
@@ -19013,7 +20141,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 34
+          "testCount": 35
         }
       ],
       "evidence": [
@@ -19055,6 +20183,7 @@
         "apps/server/tests/integration/fr194-legal-entity-tax-branch.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
         "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/identity-link.test.js",
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
@@ -19113,7 +20242,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-196",
@@ -19188,6 +20317,7 @@
         "apps/server/tests/integration/fr196-sod-cannot-be-assembled.test.js",
         "apps/server/tests/integration/fr197-operator-grant-lifecycle.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -19804,7 +20934,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 23,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-224",
@@ -19836,7 +20966,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 16
+          "testCount": 17
         },
         {
           "id": "FR-228",
@@ -19911,6 +21041,7 @@
         "apps/server/tests/integration/fr238-line-studio-description-admission.test.js",
         "apps/server/tests/integration/fr266-model-provider-credential.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/line-channel-credential-routes.test.js",
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
@@ -20047,7 +21178,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 19
+          "testCount": 20
         }
       ],
       "evidence": [
@@ -20119,6 +21250,7 @@
         "apps/server/tests/integration/fr237-knowledge-gap-report.test.js",
         "apps/server/tests/integration/fr238-line-studio-description-admission.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/identity-erase-group-speakers.test.js",
         "apps/server/tests/integration/identity-erase-speaker-events.test.js",
         "apps/server/tests/integration/identity-erase.test.js",
@@ -20210,7 +21342,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 32,
-          "testCount": 76
+          "testCount": 77
         },
         {
           "id": "FR-236",
@@ -20316,6 +21448,7 @@
         "apps/server/tests/integration/fr238-line-studio-description-admission.test.js",
         "apps/server/tests/integration/fr277-line-grounding-shadow-compare.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/genesisrag17-parser-2.test.js",
         "apps/server/tests/integration/genesisrag17-tier1.test.js",
         "apps/server/tests/integration/knowledge-admission.integration.test.js",
@@ -20684,7 +21817,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-248",
@@ -20692,7 +21825,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-249",
@@ -20700,7 +21833,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 25
+          "testCount": 26
         }
       ],
       "evidence": [
@@ -20744,6 +21877,7 @@
         "apps/server/tests/unit/platform-control-guard.test.js",
         "apps/server/tests/unit/platform-control-route-contract.test.js",
         "apps/server/tests/unit/pricing-backup.test.js",
+        "apps/server/tests/unit/shifts/shifts-migration.test.js",
         "apps/server/tests/unit/sign-out.test.js",
         "apps/server/tests/unit/usage-events-tracker.test.js",
         "apps/server/tests/unit/usage-events-view.test.js",
@@ -20857,7 +21991,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 30
+          "testCount": 31
         },
         {
           "id": "FR-266",
@@ -20865,7 +21999,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-267",
@@ -20908,6 +22042,7 @@
         "apps/server/tests/integration/fr244-line-oa-business-hours.test.js",
         "apps/server/tests/integration/fr266-model-provider-credential.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/line-gks-grounding.test.js",
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-project-work-tools.test.js",
@@ -20972,7 +22107,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 14
+          "testCount": 15
         },
         {
           "id": "FR-274",
@@ -20999,6 +22134,7 @@
         "apps/server/tests/integration/credential-vault-lifecycle.test.js",
         "apps/server/tests/integration/credential-vault.postgres.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/notion-oauth-webhook.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
@@ -21553,7 +22689,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 25
+          "testCount": 26
         }
       ],
       "evidence": [
@@ -21571,6 +22707,7 @@
         "apps/server/tests/e2e/smoke.spec.js",
         "apps/server/tests/integration/external-ref-import.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/import-target-authorization.test.js",
         "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
         "apps/server/tests/integration/plan-import-legacy-replay.test.js",
@@ -21938,7 +23075,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 20
+          "testCount": 21
         }
       ],
       "evidence": [
@@ -21969,7 +23106,8 @@
         "apps/server/tests/unit/rollup.test.js",
         "apps/server/tests/unit/scope-view-context.test.js",
         "apps/server/tests/unit/shell-mode.test.js",
-        "apps/server/tests/unit/shell-runtime-claims.test.js"
+        "apps/server/tests/unit/shell-runtime-claims.test.js",
+        "apps/server/tests/unit/shifts/shifts-migration.test.js"
       ]
     },
     {
@@ -24419,7 +25557,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 33,
-          "testCount": 88
+          "testCount": 89
         }
       ],
       "evidence": [
@@ -24509,6 +25647,7 @@
         "apps/server/tests/integration/fr225-line-oa-self-serve-onboarding.test.js",
         "apps/server/tests/integration/fr238-line-studio-description-admission.test.js",
         "apps/server/tests/integration/fr308-restaurant-modules.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/line-channel-credential-routes.test.js",
         "apps/server/tests/integration/line-project-work-tools.test.js",
         "apps/server/tests/integration/local-file-mount-boundary.test.js",
@@ -24622,7 +25761,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 28
+          "testCount": 29
         }
       ],
       "evidence": [
@@ -24659,6 +25798,7 @@
         "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
         "apps/server/tests/unit/platform-control-guard.test.js",
         "apps/server/tests/unit/platform-users-view.test.js",
+        "apps/server/tests/unit/shifts/shifts-migration.test.js",
         "apps/server/tests/unit/viewer-authority.test.js",
         "apps/server/tests/unit/viewer-gate.test.js",
         "apps/server/tests/unit/workspace-invite-service.test.js"
@@ -24690,7 +25830,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 12,
-          "testCount": 52
+          "testCount": 53
         }
       ],
       "evidence": [
@@ -24754,6 +25894,7 @@
         "apps/server/tests/unit/platform-grant-migration.test.js",
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/scope-view-context.test.js",
+        "apps/server/tests/unit/shifts/shifts-migration.test.js",
         "apps/server/tests/unit/sign-out.test.js",
         "apps/server/tests/unit/topbar-no-dropdown.test.js",
         "apps/server/tests/unit/viewer-authority.test.js",
@@ -25261,7 +26402,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 23
+          "testCount": 24
         }
       ],
       "evidence": [
@@ -25300,6 +26441,7 @@
         "apps/server/tests/unit/programme-containers.test.js",
         "apps/server/tests/unit/programme-member-view.test.js",
         "apps/server/tests/unit/scope-view-context.test.js",
+        "apps/server/tests/unit/shifts/shifts-migration.test.js",
         "apps/server/tests/unit/sign-out.test.js",
         "apps/server/tests/unit/topbar-no-dropdown.test.js",
         "apps/server/tests/unit/viewer-failure.test.js"
@@ -26346,7 +27488,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 26
+          "testCount": 27
         }
       ],
       "evidence": [
@@ -26384,6 +27526,7 @@
         "apps/server/tests/unit/profile-permission-service.test.js",
         "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
+        "apps/server/tests/unit/shifts/shifts-migration.test.js",
         "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
       ]
     },
@@ -27312,7 +28455,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 6,
-          "testCount": 30
+          "testCount": 31
         }
       ],
       "evidence": [
@@ -27332,6 +28475,7 @@
         "apps/server/tests/integration/fr238-line-studio-description-admission.test.js",
         "apps/server/tests/integration/fr277-line-grounding-shadow-compare.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -29012,7 +30156,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 26,
-          "testCount": 40
+          "testCount": 41
         }
       ],
       "evidence": [
@@ -29050,6 +30194,7 @@
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
         "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
         "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
         "apps/server/tests/integration/line-stock-policy-backup.test.js",
@@ -29112,7 +30257,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 21,
-          "testCount": 28
+          "testCount": 29
         }
       ],
       "evidence": [
@@ -29144,6 +30289,7 @@
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
         "apps/server/tests/integration/fr309-fr310-booking-routes.test.js",
         "apps/server/tests/integration/fr310-walk-in-queue.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
         "apps/server/tests/integration/xlsx-intake.test.js",
@@ -29413,25 +30559,113 @@
         "FR-315"
       ],
       "primaryDomain": "shifts",
-      "contributorDomains": [],
+      "contributorDomains": [
+        "identity",
+        "project-manager",
+        "shifts"
+      ],
       "useCase": "ผู้จัดการจัดตารางกะและดูว่าตอนนี้ใครอยู่ ใครสาย และใครมาต่อ",
-      "progressPercent": 0,
+      "progressPercent": 80,
       "ready": false,
       "readiness": "not_ready",
       "blockers": [
-        "FR-315 is planned"
+        "FR-315 is partial"
       ],
       "requirements": [
         {
           "id": "FR-315",
           "title": "Shift schedule and live shift board",
-          "status": "planned",
-          "progressPercent": 0,
-          "codeCount": 0,
-          "testCount": 0
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 34,
+          "testCount": 49
         }
       ],
-      "evidence": []
+      "evidence": [
+        "apps/server/src/app/(pm)/people/shifts/page.jsx",
+        "apps/server/src/app/(pm)/people/shifts/schedule/page.jsx",
+        "apps/server/src/app/(pm)/people/shifts/settings/page.jsx",
+        "apps/server/src/app/(pm)/settings/page.jsx",
+        "apps/server/src/app/api/shifts/[shiftId]/route.js",
+        "apps/server/src/app/api/shifts/board/route.js",
+        "apps/server/src/app/api/shifts/copy-week/route.js",
+        "apps/server/src/app/api/shifts/policy/route.js",
+        "apps/server/src/app/api/shifts/positions/route.js",
+        "apps/server/src/app/api/shifts/publish/route.js",
+        "apps/server/src/app/api/shifts/route.js",
+        "apps/server/src/app/api/shifts/setup/route.js",
+        "apps/server/src/app/api/shifts/templates/[templateId]/route.js",
+        "apps/server/src/app/api/shifts/templates/route.js",
+        "apps/server/src/app/api/shifts/terms/route.js",
+        "apps/server/src/config/domains.js",
+        "apps/server/src/lib/business-capabilities.js",
+        "apps/server/src/lib/validation/enums.js",
+        "apps/server/src/modules/identity/rbac.js",
+        "apps/server/src/modules/people/application/employment-read.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
+        "apps/server/src/modules/project-manager/application/backup-service.js",
+        "apps/server/src/modules/shifts/application/board-service.js",
+        "apps/server/src/modules/shifts/application/setup-service.js",
+        "apps/server/src/modules/shifts/application/shift-access.js",
+        "apps/server/src/modules/shifts/application/shift-service.js",
+        "apps/server/src/modules/shifts/application/transaction.js",
+        "apps/server/src/modules/shifts/components/ShiftBoard.jsx",
+        "apps/server/src/modules/shifts/components/ShiftSchedule.jsx",
+        "apps/server/src/modules/shifts/components/ShiftSettings.jsx",
+        "apps/server/src/modules/shifts/components/labels.js",
+        "apps/server/src/modules/shifts/components/shared.jsx",
+        "apps/server/src/modules/shifts/domain/status.js",
+        "apps/server/src/modules/shifts/domain/time.js",
+        "apps/server/tests/e2e/fr041-business-first.spec.js",
+        "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+        "apps/server/tests/e2e/smoke.spec.js",
+        "apps/server/tests/integration/adaptive-shell.test.js",
+        "apps/server/tests/integration/backup.test.js",
+        "apps/server/tests/integration/crm-conversation-analysis.test.js",
+        "apps/server/tests/integration/fr075-restore-authorization.test.js",
+        "apps/server/tests/integration/fr169-business-capability.test.js",
+        "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
+        "apps/server/tests/integration/fr316-manager-punch.test.js",
+        "apps/server/tests/integration/line-non-text-admission.test.js",
+        "apps/server/tests/integration/line-server-backup.test.js",
+        "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
+        "apps/server/tests/integration/marketing-backup.test.js",
+        "apps/server/tests/integration/marketing-content-backup.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/integration/phase-b-recovery.test.js",
+        "apps/server/tests/integration/phase-b-web-recovery.test.js",
+        "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+        "apps/server/tests/integration/xlsx-intake.test.js",
+        "apps/server/tests/unit/agent-mission-recovery.test.js",
+        "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/booking/booking-navigation.test.js",
+        "apps/server/tests/unit/business-capabilities.test.js",
+        "apps/server/tests/unit/business-capability-navigation.test.js",
+        "apps/server/tests/unit/command-palette-index.test.js",
+        "apps/server/tests/unit/context-composer.test.js",
+        "apps/server/tests/unit/conversation-analysis-contract.test.js",
+        "apps/server/tests/unit/crm-group-navigation.test.js",
+        "apps/server/tests/unit/domain-navigation.test.js",
+        "apps/server/tests/unit/domain-visibility-server-enforcement.test.js",
+        "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+        "apps/server/tests/unit/fr045-backup-contract.test.js",
+        "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+        "apps/server/tests/unit/inventory-routes.test.js",
+        "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+        "apps/server/tests/unit/marketing-navigation.test.js",
+        "apps/server/tests/unit/plan-schema.test.js",
+        "apps/server/tests/unit/platform-control-guard.test.js",
+        "apps/server/tests/unit/pricing-backup.test.js",
+        "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
+        "apps/server/tests/unit/scm-group-navigation.test.js",
+        "apps/server/tests/unit/shifts/shift-status.test.js",
+        "apps/server/tests/unit/shifts/shifts-labels.test.js",
+        "apps/server/tests/unit/shifts/shifts-migration.test.js",
+        "apps/server/tests/unit/shifts/shifts-routes.test.js"
+      ]
     },
     {
       "id": "FR-316",
@@ -29442,25 +30676,68 @@
         "FR-316"
       ],
       "primaryDomain": "shifts",
-      "contributorDomains": [],
+      "contributorDomains": [
+        "identity",
+        "project-manager",
+        "shifts"
+      ],
       "useCase": "พนักงานครัวลงเวลาเข้าออกด้วย PIN บนแท็บเล็ตของร้าน โดย PIN นั้นเปิดหน้าขายไม่ได้",
-      "progressPercent": 0,
+      "progressPercent": 80,
       "ready": false,
       "readiness": "not_ready",
       "blockers": [
-        "FR-316 is planned"
+        "FR-316 is partial"
       ],
       "requirements": [
         {
           "id": "FR-316",
           "title": "Time clock with a clock-only staff PIN",
-          "status": "planned",
-          "progressPercent": 0,
-          "codeCount": 0,
-          "testCount": 0
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 11,
+          "testCount": 27
         }
       ],
-      "evidence": []
+      "evidence": [
+        "apps/server/src/app/api/shifts/punches/route.js",
+        "apps/server/src/lib/validation/enums.js",
+        "apps/server/src/modules/identity/rbac.js",
+        "apps/server/src/modules/people/application/employment-read.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
+        "apps/server/src/modules/project-manager/application/backup-service.js",
+        "apps/server/src/modules/shifts/application/board-service.js",
+        "apps/server/src/modules/shifts/application/punch-service.js",
+        "apps/server/src/modules/shifts/application/transaction.js",
+        "apps/server/src/modules/shifts/components/ShiftBoard.jsx",
+        "apps/server/src/modules/shifts/domain/status.js",
+        "apps/server/tests/integration/backup.test.js",
+        "apps/server/tests/integration/crm-conversation-analysis.test.js",
+        "apps/server/tests/integration/fr075-restore-authorization.test.js",
+        "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr315-shift-schedule.test.js",
+        "apps/server/tests/integration/fr316-manager-punch.test.js",
+        "apps/server/tests/integration/line-non-text-admission.test.js",
+        "apps/server/tests/integration/line-server-backup.test.js",
+        "apps/server/tests/integration/line-stock-policy-backup.test.js",
+        "apps/server/tests/integration/local-file-mount-boundary.test.js",
+        "apps/server/tests/integration/marketing-backup.test.js",
+        "apps/server/tests/integration/marketing-content-backup.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/integration/phase-b-web-recovery.test.js",
+        "apps/server/tests/integration/pipeline-endpoint-matrix.test.js",
+        "apps/server/tests/integration/xlsx-intake.test.js",
+        "apps/server/tests/unit/agent-mission-recovery.test.js",
+        "apps/server/tests/unit/context-composer.test.js",
+        "apps/server/tests/unit/conversation-analysis-contract.test.js",
+        "apps/server/tests/unit/fr045-backup-contract.test.js",
+        "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
+        "apps/server/tests/unit/plan-schema.test.js",
+        "apps/server/tests/unit/pricing-backup.test.js",
+        "apps/server/tests/unit/shifts/shift-status.test.js",
+        "apps/server/tests/unit/shifts/shifts-labels.test.js",
+        "apps/server/tests/unit/shifts/shifts-migration.test.js",
+        "apps/server/tests/unit/shifts/shifts-routes.test.js"
+      ]
     }
   ],
   "historicalFeatures": [

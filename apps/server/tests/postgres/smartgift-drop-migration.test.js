@@ -166,7 +166,8 @@ describe('SmartGift Business drop migration', () => {
 
     it('still runs where the booking tables have not been created yet (ADR-130 applied later)', async () => {
       const tables = ['ResourceAllocation', 'ResourceBlock', 'FloorStaffAssignment', 'FloorElement', 'FloorLayer', 'Floor',
-        'FloorPlanVersion', 'FloorPlan', 'ServiceHours', 'Reservation', 'QueueTicket', 'TableSession', 'DisplayDevice', 'BookableResource']
+        'FloorPlanVersion', 'FloorPlan', 'ServiceHours', 'Reservation', 'QueueTicket', 'TableSession', 'DisplayDevice', 'BookableResource',
+        'TimePunch', 'Shift', 'ShiftTemplate', 'WorkPosition', 'StaffWorkProfile', 'ShiftPolicy']
       for (const table of tables) await client.query(`ALTER TABLE "${table}" RENAME TO "${table}_absent"`)
       await client.query(`SET zuri.smartgift_drop_dry_run = 'on'`)
       try {

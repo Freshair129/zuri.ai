@@ -79,7 +79,7 @@ describe('Business domain navigation', () => {
   it('registers HR / People as a peer domain, not a Development sub-domain', () => {
     const people = DOMAINS.find((domain) => domain.key === 'people')
     expect(people.label).toBe('ทีมงานและบุคลากร')
-    expect(people.sub.map((item) => item.path)).toEqual(['/people', '/people/directory'])
+    expect(people.sub.map((item) => item.path)).toEqual(['/people', '/people/directory', '/people/shifts'])
     expect(DOMAINS.find((domain) => domain.key === 'projects').sub.map((item) => item.path)).not.toContain('/people')
   })
 
