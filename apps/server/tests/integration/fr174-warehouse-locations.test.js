@@ -238,6 +238,23 @@ describe('FR-174 A transfer takes only what its source location holds', () => {
     expect(await held(p.id)).toEqual({ 'SRC-A': 0, 'SRC-B': 1, 'SRC-C': 1 })
   })
 
+  it('AC-174.12 — a plain issue naming a source takes only what that location holds', async () => {
+    const p = await product('SRC-ISSUE')
+    await receive(p.id, 5, from)
+    await receive(p.id, 100, null)
+    const issue = (quantity, source) =>
+      recordMovement({ businessId: id(), productId: p.id, kind: 'ISSUE', quantity, ...(source ? { sourceLocationId: source.id } : {}) }, { viewer: boss })
+    const before = await rowCount(p.id)
+
+    await expect(issue(6, from)).rejects.toMatchObject({ ...shortage, details: { locationId: from.id, onHand: 5, requested: 6 } })
+    expect(await rowCount(p.id)).toBe(before)
+
+    await issue(5, from)
+    await expect(issue(1, from)).rejects.toMatchObject(shortage)
+    // Legacy unlocated stock stays usable by a caller that names no location.
+    expect((await issue(100)).onHandAfter).toBe(0)
+  })
+
   it('AC-174.11 — two transfers racing for the same stock cannot both take it', async () => {
     const p = await product('SRC-RACE')
     await receive(p.id, 10, from)

@@ -127,6 +127,18 @@ describe('FR-178 De-kitting', () => {
     expect(await onHand(brandedSet.id)).toBe(0)
   })
 
+  it('AC-178.5 — sets are disassembled only from a location that holds them (FR-174)', async () => {
+    await recordMovement({ businessId: b(), productId: plainSet.id, kind: 'RECEIPT', quantity: 10 }, { viewer: owner })
+    const before = await onHand(plainSet.id)
+
+    await expect(deKitFinishedSets({ businessId: b(), recipeId: plainRecipe.id, quantity: 10, sourceLocationId: wipLoc.id, targetLocationId: rawLoc.id }, { viewer: owner }))
+      .rejects.toMatchObject({ status: 409, message: 'INVENTORY_LOCATION_INSUFFICIENT_STOCK' })
+    expect(await onHand(plainSet.id)).toBe(before)
+
+    await deKitFinishedSets({ businessId: b(), recipeId: plainRecipe.id, quantity: 10, targetLocationId: rawLoc.id }, { viewer: owner })
+    expect(await onHand(plainSet.id)).toBe(before - 10)
+  })
+
   it('AC-178.4 — de-kitting refuses more sets than exist, an unknown recipe, and a viewer without write authority', async () => {
     await expect(deKitFinishedSets({ businessId: b(), recipeId: plainRecipe.id, quantity: 9999, sourceLocationId: fgLoc.id, targetLocationId: rawLoc.id }, { viewer: owner }))
       .rejects.toMatchObject({ status: 409, message: 'INVENTORY_INSUFFICIENT_STOCK' })

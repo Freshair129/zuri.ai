@@ -13,6 +13,7 @@ import { ROLE_INVENTORY_MANAGER } from '@/modules/identity/rbac'
 import { createCategory, createProduct, createProductMaster } from '@/modules/inventory/application/inventory-catalog-service'
 import { recordMovement } from '@/modules/inventory/application/inventory-stock-service'
 import { createLocation } from '@/modules/inventory/application/warehouse-location-service'
+import { transferStock } from '@/modules/inventory/application/location-transfer-service'
 import { onHandAtLocation } from '@/modules/inventory/domain/warehouse-location'
 import {
   cancelCustomizationWorkOrder,
@@ -177,7 +178,7 @@ describe('FR-176 Customization work orders', () => {
       .rejects.toMatchObject({ status: 409, message: 'CUSTOMIZATION_WORK_ORDER_COMPLETED' })
   })
 
-  it('AC-176.8 — a buffer a short run already returned is not returned again, by a cancel or a second completion (FR-174)', async () => {
+  it('AC-176.8 — a short run is closed to a second completion, and cancelling it returns nothing twice (FR-174)', async () => {
     const bench = await createLocation({ businessId: b(), code: 'CWO-BENCH', name: 'โต๊ะพิมพ์', type: 'TH_WIP_CUSTOMIZATION' }, { viewer: owner })
     const atBench = async () => {
       const rows = await prisma.stockMovement.findMany({ where: { productId: tumbler.id, OR: [{ sourceLocationId: bench.id }, { targetLocationId: bench.id }] } })
@@ -202,7 +203,58 @@ describe('FR-176 Customization work orders', () => {
     expect(cancelled.returned).toBeNull()
     expect(await atBench()).toBe(waiting)
 
-    const redone = await completeCustomizationWorkOrder(toRedo.id, { businessId: b(), version: toRedo.version, completedQty: 1 }, { viewer: owner })
-    expect(redone.returned).toBeNull()
+    const rows = await prisma.stockMovement.count()
+    await expect(completeCustomizationWorkOrder(toRedo.id, { businessId: b(), version: toRedo.version, completedQty: 1 }, { viewer: owner }))
+      .rejects.toMatchObject({ status: 409, message: 'CUSTOMIZATION_WORK_ORDER_BLOCKED' })
+    expect(await prisma.stockMovement.count()).toBe(rows)
+    expect(await prisma.customizationWorkOrder.findUnique({ where: { id: toRedo.id } })).toMatchObject({ completedQty: 80, scrapQty: 5 })
+  })
+
+  it('AC-176.9 — completion consumes only what the work location still holds (FR-174)', async () => {
+    const bench = await createLocation({ businessId: b(), code: 'CWO-EMPTIED', name: 'โต๊ะที่ถูกเก็บ', type: 'TH_WIP_CUSTOMIZATION' }, { viewer: owner })
+    await recordMovement({ businessId: b(), productId: tumbler.id, kind: 'RECEIPT', quantity: 100, targetLocationId: raw.id }, { viewer: owner })
+    const order = await openCustomizationWorkOrder({
+      businessId: b(), rawProductId: tumbler.id, technique: 'SILK_SCREEN', netQuantity: 40,
+      customerId: 'cust-d', salesOrderId: 'so-cust-d', sourceLocationId: raw.id, wipLocationId: bench.id,
+    }, { viewer: owner })
+    const released = await releaseCustomizationWorkOrder(order.id, { businessId: b(), version: order.version }, { viewer: owner })
+    await transferStock({ businessId: b(), productId: tumbler.id, sourceLocationId: bench.id, targetLocationId: raw.id, quantity: 10 }, { viewer: owner })
+    const rows = await prisma.stockMovement.count()
+
+    // All 41 issued are reported, so no buffer return is left to refuse the run: the consumption must.
+    await expect(completeCustomizationWorkOrder(released.id, { businessId: b(), version: released.version, completedQty: 40, scrapQty: 1 }, { viewer: owner }))
+      .rejects.toMatchObject({ status: 409, message: 'INVENTORY_LOCATION_INSUFFICIENT_STOCK' })
+    expect(await prisma.stockMovement.count()).toBe(rows)
+  })
+
+  it('AC-176.11 — a run that names one location is released only if that location holds the stock (FR-174)', async () => {
+    const shelf = await createLocation({ businessId: b(), code: 'CWO-ONE', name: 'ชั้นเดียว', type: 'TH_CENTRAL_RAW' }, { viewer: owner })
+    await recordMovement({ businessId: b(), productId: tumbler.id, kind: 'RECEIPT', quantity: 50 }, { viewer: owner })
+    let n = 0
+    const open = (locations) => openCustomizationWorkOrder({
+      businessId: b(), rawProductId: tumbler.id, technique: 'SILK_SCREEN', netQuantity: 10,
+      customerId: `cust-one-${++n}`, salesOrderId: `so-one-${n}`, ...locations,
+    }, { viewer: owner })
+    const release = (order) => releaseCustomizationWorkOrder(order.id, { businessId: b(), version: order.version }, { viewer: owner })
+    const refused = { status: 409, message: 'INVENTORY_LOCATION_INSUFFICIENT_STOCK' }
+
+    // Unlocated stock would satisfy a Business-wide check, and completion could then never consume it.
+    await expect(release(await open({ sourceLocationId: shelf.id }))).rejects.toMatchObject(refused)
+    await expect(release(await open({ wipLocationId: shelf.id }))).rejects.toMatchObject(refused)
+
+    await recordMovement({ businessId: b(), productId: tumbler.id, kind: 'RECEIPT', quantity: 11, targetLocationId: shelf.id }, { viewer: owner })
+    const released = await release(await open({ sourceLocationId: shelf.id }))
+    const done = await completeCustomizationWorkOrder(released.id, { businessId: b(), version: released.version, completedQty: 10 }, { viewer: owner })
+    expect(done.order.status).toBe('COMPLETED')
+  })
+
+  it('AC-176.10 — a run that names no location still consumes unlocated stock (FR-174)', async () => {
+    await recordMovement({ businessId: b(), productId: tumbler.id, kind: 'RECEIPT', quantity: 20 }, { viewer: owner })
+    const order = await openCustomizationWorkOrder({
+      businessId: b(), rawProductId: tumbler.id, technique: 'SILK_SCREEN', netQuantity: 10, customerId: 'cust-e', salesOrderId: 'so-cust-e',
+    }, { viewer: owner })
+    const released = await releaseCustomizationWorkOrder(order.id, { businessId: b(), version: order.version }, { viewer: owner })
+    const done = await completeCustomizationWorkOrder(released.id, { businessId: b(), version: released.version, completedQty: 10 }, { viewer: owner })
+    expect(done.order.status).toBe('COMPLETED')
   })
 })

@@ -15,6 +15,7 @@ import {
   zOpenCustomizationWorkOrder,
   zWorkOrderAction,
 } from '../domain/inventory-wip'
+import { onHandAtLocation } from '../domain/warehouse-location'
 import { loadBusiness, notFound } from './inventory-authority'
 import { appendMovement } from './inventory-stock-service'
 import { heldForWorkOrder, transferInTransaction } from './location-transfer-service'
@@ -256,9 +257,15 @@ export async function releaseCustomizationWorkOrder(id, input, { viewer, db = pr
     } else {
       // No locations modelled: prove the stock exists before promising the
       // shop floor it does, using the same recomputed on-hand the ledger uses.
-      const movements = await tx.stockMovement.findMany({ where: { productId: order.rawProductId }, select: { quantity: true } })
+      const movements = await tx.stockMovement.findMany({ where: { productId: order.rawProductId }, select: { quantity: true, sourceLocationId: true, targetLocationId: true } })
       const onHand = movements.reduce((sum, m) => sum + m.quantity, 0)
       if (onHand < grossQty) throw Object.assign(failure(409, 'INVENTORY_INSUFFICIENT_STOCK'), { details: { required: grossQty, onHand } })
+      // An order naming one location is completed from it, so it must hold the stock now.
+      const workLocationId = order.wipLocationId ?? order.sourceLocationId
+      if (workLocationId) {
+        const held = onHandAtLocation(movements, workLocationId)
+        if (held < grossQty) throw Object.assign(failure(409, 'INVENTORY_LOCATION_INSUFFICIENT_STOCK'), { details: { locationId: workLocationId, onHand: held, requested: grossQty } })
+      }
     }
 
     const updated = await casUpdate(tx, order, { status: 'IN_PROGRESS', issuedQty: grossQty, startedAt: occurredAt })
@@ -309,7 +316,7 @@ export async function completeCustomizationWorkOrder(id, input, { viewer, db = p
         reason: 'CUSTOMIZATION_CONSUMED', reference, occurredAt,
         sourceLocationId: order.wipLocationId ?? order.sourceLocationId ?? null,
         customerId: order.customerId ?? null, salesOrderId: order.salesOrderId ?? null, workOrderId: order.id,
-      }, { viewer })
+      }, { viewer, requireSourceStock: true })
     }
     // A misprinted tumbler is a loss, not inventory: it is issued out of stock
     // and never received into the quarantine location as though it could still
@@ -322,7 +329,7 @@ export async function completeCustomizationWorkOrder(id, input, { viewer, db = p
         reason: 'CUSTOMIZATION_SCRAP', reference, occurredAt,
         sourceLocationId: order.wipLocationId ?? order.sourceLocationId ?? null,
         customerId: order.customerId ?? null, salesOrderId: order.salesOrderId ?? null, workOrderId: order.id,
-      }, { viewer })
+      }, { viewer, requireSourceStock: true })
     }
 
     // 2. The branded output arrives, carrying the raw landed cost plus this
