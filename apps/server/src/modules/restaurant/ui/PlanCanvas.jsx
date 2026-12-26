@@ -11,8 +11,10 @@ import { clamp, ELEMENT_TYPES, snapToWall, AREA_ELEMENT_TYPES } from '../domain/
 import { TABLE_STATES } from '../domain/floor-state'
 import PlanShape from './PlanShape'
 
-const ORDER = ['ZONE', 'ROOM', 'AISLE', 'WALL', 'PILLAR', 'STAIRS', 'WINDOW', 'DOOR', 'BAR', 'KITCHEN', 'TOILET', 'PLANT', 'TABLE']
-const DRAG_FIRST_SELECT = ['WALL', 'AISLE', 'ZONE', 'ROOM']
+// Paint order, lowest first: areas and floors under walls, tables on top.
+const PAINT = { ZONE: 0, ROOM: 1, AISLE: 2, WALL: 3, PILLAR: 4, STAIRS: 5, WINDOW: 6, DOOR: 7, TABLE: 9 }
+const paint = (type) => PAINT[type] ?? 8
+const DRAG_FIRST_SELECT = ['WALL', 'AISLE', ...AREA_ELEMENT_TYPES]
 const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
 
 export default function PlanCanvas({
@@ -29,7 +31,7 @@ export default function PlanCanvas({
   const layers = new Map(doc.layers.map((row) => [row.key, row]))
   const elements = doc.elements
     .filter((row) => row.floorKey === floor.key && layers.get(row.layerKey)?.visible !== false)
-    .sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type) || b.w * b.h - a.w * a.h)
+    .sort((a, b) => paint(a.type) - paint(b.type) || b.w * b.h - a.w * a.h)
 
   const fit = useCallback(() => {
     if (!size.w || !size.h) return

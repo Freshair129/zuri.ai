@@ -7,10 +7,12 @@
 //
 // No viewer check here: callers pass a scope they have already authorized with
 // assertModuleAccess, and writers take the caller's transaction.
-import { NEW_RESERVATION_STATUSES } from '@/lib/validation/enums'
+import { NEW_RESERVATION_STATUSES, QUEUE_TICKET_STATUSES } from '@/lib/validation/enums'
 import { recordAudit } from '@/modules/project-manager/application/audit'
 import { activeAllocations, bookingError, liveBlocks, scopeData } from './allocation-service'
 
+// The first two statuses of a ticket are the ones still waiting for a table.
+const UNSEATED = QUEUE_TICKET_STATUSES.slice(0, 2)
 const branchWhere = (scope) => ({ businessId: scope.businessId, branchId: scope.branchId })
 
 export const listBranchResources = (db, scope) =>
@@ -36,7 +38,7 @@ export async function listSeatable(db, scope, { from, to, serviceDay }) {
     select: { id: true, code: true, contactName: true, partySize: true, startAt: true, endAt: true, status: true },
   })
   const queue = await db.queueTicket.findMany({
-    where: { ...branchWhere(scope), serviceDay, status: { in: ['WAITING', 'CALLED'] } },
+    where: { ...branchWhere(scope), serviceDay, status: { in: UNSEATED } },
     orderBy: { number: 'asc' },
     select: { id: true, number: true, callingName: true, partySize: true, status: true },
   })
@@ -95,7 +97,7 @@ export async function markQueueTicketSeated(tx, { scope, queueTicketId, now, act
   const current = await tx.queueTicket.findFirst({ where: { id: queueTicketId, ...branchWhere(scope) } })
   if (!current) throw bookingError(404, 'Queue ticket not found')
   const written = await tx.queueTicket.updateMany({
-    where: { id: current.id, status: { in: ['WAITING', 'CALLED'] } },
+    where: { id: current.id, status: { in: UNSEATED } },
     data: { status: 'SEATED', seatedAt: now, version: { increment: 1 } },
   })
   if (written.count !== 1) throw bookingError(409, 'QUEUE_TICKET_NOT_WAITING')

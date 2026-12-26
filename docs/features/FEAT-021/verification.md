@@ -82,6 +82,7 @@ status: generated
 - [apps/server/tests/unit/marketing/marketing-plan-route.test.js](../../../apps/server/tests/unit/marketing/marketing-plan-route.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/pricing-backup.test.js](../../../apps/server/tests/unit/pricing-backup.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/procurement-routes.test.js](../../../apps/server/tests/unit/procurement-routes.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/restaurant-navigation.test.js](../../../apps/server/tests/unit/restaurant-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/scm-group-navigation.test.js](../../../apps/server/tests/unit/scm-group-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/sidebar-visible-subdomains.test.js](../../../apps/server/tests/unit/sidebar-visible-subdomains.test.js) — `verifies` (`transitive`)
 
@@ -187,6 +188,7 @@ status: generated
 - [apps/server/tests/unit/marketing/marketing-campaign-route.test.js](../../../apps/server/tests/unit/marketing/marketing-campaign-route.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/pricing-backup.test.js](../../../apps/server/tests/unit/pricing-backup.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/procurement-routes.test.js](../../../apps/server/tests/unit/procurement-routes.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/restaurant-navigation.test.js](../../../apps/server/tests/unit/restaurant-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/scm-group-navigation.test.js](../../../apps/server/tests/unit/scm-group-navigation.test.js) — `verifies` (`transitive`)
 
 ## [ZAI:FR-157](requirements/FR-157.md)
@@ -252,6 +254,7 @@ status: generated
 - [apps/server/tests/unit/marketing/marketing-content-route.test.js](../../../apps/server/tests/unit/marketing/marketing-content-route.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/pricing-backup.test.js](../../../apps/server/tests/unit/pricing-backup.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/procurement-routes.test.js](../../../apps/server/tests/unit/procurement-routes.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/restaurant-navigation.test.js](../../../apps/server/tests/unit/restaurant-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/scm-group-navigation.test.js](../../../apps/server/tests/unit/scm-group-navigation.test.js) — `verifies` (`transitive`)
 
 ## [ZAI:FR-162](requirements/FR-162.md)

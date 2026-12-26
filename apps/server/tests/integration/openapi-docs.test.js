@@ -263,6 +263,7 @@ describe('OpenAPI document', () => {
       // FR-302, FR-304, FR-305 add three GET paths (project approvals, project
       // activity, governance overview).
       // FR-301 adds the six POS screen-lock paths with eight operations.
+      // FR-311..FR-314 add the eight restaurant floor paths with eleven operations.
       // FR-066/067's seven onboarding/invite routes — eight operations over
       // those seven paths since the owner roster GET joined the removal DELETE
       // on /api/workspace-memberships — plus FR-106's two
@@ -479,12 +480,12 @@ describe('OpenAPI document', () => {
       // FR-019 adds GET /api/docs/reference (the readable HTML page): 377 + 1 = 378.
       // FR-142 adds GET /api/health/deep (bearer-gated deep health): 378 + 1 = 379.
       // FR-298 adds GET /api/tenant/export (OWNER-only Tenant data export): 380 + 1 = 381.
-      pathCount: 390,
+      pathCount: 398,
       // FR-085 adds release GET on existing /api/work/{id}; no new path.
       // FR-133/FR-135 add GET to the existing /api/assets/intakes path (the
       // Register page's ready-intake list): one operation, no new path.
       // 494 + 6 (the /api/unknown-route fallback: GET POST PUT PATCH DELETE OPTIONS) = 500; +1 (GET /api/health/deep) = 501; +1 (GET /api/tenant/export) = 502.
-      operationCount: 513,
+      operationCount: 524,
     })
     const archiveExpiry = doc.paths['/api/crm/archive-expiry'].post
     expect(archiveExpiry.security).toEqual([{ RetentionSweepOperator: [] }])

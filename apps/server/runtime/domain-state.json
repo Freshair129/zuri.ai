@@ -41,8 +41,8 @@
     "readyFeatureCount": 121,
     "requirementCount": 300,
     "verifiedRequirementCount": 246,
-    "progressPercent": 90.9,
-    "gapCount": 112,
+    "progressPercent": 92,
+    "gapCount": 125,
     "gaps": [
       {
         "domain": "agent",
@@ -298,9 +298,14 @@
         "summary": "FR-308 is partial",
         "evidence": [
           "apps/server/src/modules/booking/application/open-module-work.js",
+          "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+          "apps/server/tests/e2e/smoke.spec.js",
+          "apps/server/tests/integration/adaptive-shell.test.js",
           "apps/server/tests/integration/fr169-business-capability.test.js",
           "apps/server/tests/integration/fr308-restaurant-modules.test.js",
-          "apps/server/tests/unit/business-capabilities.test.js"
+          "apps/server/tests/unit/business-capabilities.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/platform-control-guard.test.js"
         ]
       },
       {
@@ -336,6 +341,55 @@
           "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
           "apps/server/tests/unit/plan-schema.test.js",
           "apps/server/tests/unit/pricing-backup.test.js"
+        ]
+      },
+      {
+        "domain": "booking",
+        "id": "REQ-FR-311",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-311 is partial",
+        "evidence": [
+          "apps/server/src/modules/booking/application/floor-contract.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+          "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+          "apps/server/tests/e2e/smoke.spec.js",
+          "apps/server/tests/integration/adaptive-shell.test.js",
+          "apps/server/tests/integration/fr169-business-capability.test.js",
+          "apps/server/tests/integration/fr308-restaurant-modules.test.js",
+          "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+          "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/business-capabilities.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/command-palette-index.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
+          "apps/server/tests/unit/mobile-nav.test.js",
+          "apps/server/tests/unit/platform-control-guard.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/restaurant-floor-domain.test.js",
+          "apps/server/tests/unit/restaurant-navigation.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js"
+        ]
+      },
+      {
+        "domain": "booking",
+        "id": "REQ-FR-314",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-314 is partial",
+        "evidence": [
+          "apps/server/src/modules/booking/application/floor-contract.js",
+          "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+          "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+          "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/unit/restaurant-floor-domain.test.js"
         ]
       },
       {
@@ -1203,6 +1257,7 @@
           "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
           "apps/server/tests/unit/marketing-navigation.test.js",
           "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/restaurant-navigation.test.js",
           "apps/server/tests/unit/scm-group-navigation.test.js",
           "apps/server/tests/unit/warehouse-console.test.js"
         ]
@@ -1655,6 +1710,23 @@
         "evidence": [
           "/assets/receiving",
           "/projects/[projectId]/domain-view"
+        ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "API-OPENAPI-001",
+        "severity": "high",
+        "check": "httpApi",
+        "summary": "API route is not represented in the machine-readable OpenAPI generator",
+        "evidence": [
+          "/api/restaurant/floor",
+          "/api/restaurant/floor-plan",
+          "/api/restaurant/floor-plan/draft",
+          "/api/restaurant/floor-plan/publish",
+          "/api/restaurant/sessions",
+          "/api/restaurant/sessions/[id]",
+          "/api/restaurant/staff",
+          "/api/restaurant/staff/[id]"
         ]
       },
       {
@@ -2614,6 +2686,7 @@
           "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
           "apps/server/tests/unit/marketing-navigation.test.js",
           "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/restaurant-navigation.test.js",
           "apps/server/tests/unit/scm-group-navigation.test.js",
           "apps/server/tests/unit/warehouse-console.test.js"
         ]
@@ -2625,11 +2698,17 @@
         "check": "requirements",
         "summary": "FR-308 is partial",
         "evidence": [
+          "apps/server/src/app/(pm)/settings/page.jsx",
           "apps/server/src/modules/business/application/business-capability-service.js",
           "apps/server/src/modules/business/application/business-module-access.js",
+          "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+          "apps/server/tests/e2e/smoke.spec.js",
+          "apps/server/tests/integration/adaptive-shell.test.js",
           "apps/server/tests/integration/fr169-business-capability.test.js",
           "apps/server/tests/integration/fr308-restaurant-modules.test.js",
-          "apps/server/tests/unit/business-capabilities.test.js"
+          "apps/server/tests/unit/business-capabilities.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/platform-control-guard.test.js"
         ]
       },
       {
@@ -2662,6 +2741,239 @@
           "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
           "apps/server/tests/unit/plan-schema.test.js",
           "apps/server/tests/unit/pricing-backup.test.js"
+        ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-311",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-311 is partial",
+        "evidence": [
+          "apps/server/src/app/(pm)/restaurant/floor/page.jsx",
+          "apps/server/src/app/(pm)/settings/page.jsx",
+          "apps/server/src/app/api/restaurant/floor/route.js",
+          "apps/server/src/app/api/restaurant/sessions/[id]/route.js",
+          "apps/server/src/app/api/restaurant/sessions/route.js",
+          "apps/server/src/components/layouts/CommandPalette.jsx",
+          "apps/server/src/config/domains.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+          "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+          "apps/server/tests/e2e/smoke.spec.js",
+          "apps/server/tests/integration/adaptive-shell.test.js",
+          "apps/server/tests/integration/fr169-business-capability.test.js",
+          "apps/server/tests/integration/fr308-restaurant-modules.test.js",
+          "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+          "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/business-capabilities.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/command-palette-index.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
+          "apps/server/tests/unit/mobile-nav.test.js",
+          "apps/server/tests/unit/platform-control-guard.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/restaurant-floor-domain.test.js",
+          "apps/server/tests/unit/restaurant-navigation.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js"
+        ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-312",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-312 is partial",
+        "evidence": [
+          "apps/server/src/app/api/restaurant/floor/route.js",
+          "apps/server/src/app/api/restaurant/staff/[id]/route.js",
+          "apps/server/src/app/api/restaurant/staff/route.js",
+          "apps/server/src/modules/people/application/assignable-staff-reader.js",
+          "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+          "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+          "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/unit/restaurant-floor-domain.test.js"
+        ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-313",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-313 is partial",
+        "evidence": [
+          "apps/server/src/app/(pm)/restaurant/floor/page.jsx",
+          "apps/server/src/app/api/restaurant/floor-plan/draft/route.js",
+          "apps/server/src/config/domains.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+          "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+          "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+          "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/restaurant-editor-ops.test.js",
+          "apps/server/tests/unit/restaurant-floor-domain.test.js",
+          "apps/server/tests/unit/restaurant-navigation.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js"
+        ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-314",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-314 is partial",
+        "evidence": [
+          "apps/server/src/app/api/restaurant/floor-plan/draft/route.js",
+          "apps/server/src/app/api/restaurant/floor-plan/publish/route.js",
+          "apps/server/src/app/api/restaurant/floor-plan/route.js",
+          "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+          "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+          "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/unit/restaurant-floor-domain.test.js"
+        ]
+      },
+      {
+        "domain": "restaurant",
+        "id": "CONTRACT-001",
+        "severity": "medium",
+        "check": "runtimeContract",
+        "summary": "At least one requirement in this domain is not fully code-and-test verified"
+      },
+      {
+        "domain": "restaurant",
+        "id": "TEST-001",
+        "severity": "medium",
+        "check": "tests",
+        "summary": "At least one requirement lacks complete code-and-test evidence"
+      },
+      {
+        "domain": "restaurant",
+        "id": "REQ-FR-311",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-311 is partial",
+        "evidence": [
+          "apps/server/src/modules/restaurant/application/floor-view-service.js",
+          "apps/server/src/modules/restaurant/application/session-service.js",
+          "apps/server/src/modules/restaurant/application/shared.js",
+          "apps/server/src/modules/restaurant/domain/floor-state.js",
+          "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+          "apps/server/src/modules/restaurant/ui/LivePanel.jsx",
+          "apps/server/src/modules/restaurant/ui/PlanCanvas.jsx",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+          "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+          "apps/server/tests/e2e/smoke.spec.js",
+          "apps/server/tests/integration/adaptive-shell.test.js",
+          "apps/server/tests/integration/fr169-business-capability.test.js",
+          "apps/server/tests/integration/fr308-restaurant-modules.test.js",
+          "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+          "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/business-capabilities.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/command-palette-index.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
+          "apps/server/tests/unit/mobile-nav.test.js",
+          "apps/server/tests/unit/platform-control-guard.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/restaurant-floor-domain.test.js",
+          "apps/server/tests/unit/restaurant-navigation.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js"
+        ]
+      },
+      {
+        "domain": "restaurant",
+        "id": "REQ-FR-312",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-312 is partial",
+        "evidence": [
+          "apps/server/src/modules/restaurant/application/floor-view-service.js",
+          "apps/server/src/modules/restaurant/application/shared.js",
+          "apps/server/src/modules/restaurant/application/staff-service.js",
+          "apps/server/src/modules/restaurant/domain/floor-state.js",
+          "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+          "apps/server/src/modules/restaurant/ui/LivePanel.jsx",
+          "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+          "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+          "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/unit/restaurant-floor-domain.test.js"
+        ]
+      },
+      {
+        "domain": "restaurant",
+        "id": "REQ-FR-313",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-313 is partial",
+        "evidence": [
+          "apps/server/src/modules/restaurant/application/floor-plan-service.js",
+          "apps/server/src/modules/restaurant/application/plan-document.js",
+          "apps/server/src/modules/restaurant/domain/floor-plan.js",
+          "apps/server/src/modules/restaurant/ui/EditorPanel.jsx",
+          "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+          "apps/server/src/modules/restaurant/ui/PlanCanvas.jsx",
+          "apps/server/src/modules/restaurant/ui/PlanShape.jsx",
+          "apps/server/src/modules/restaurant/ui/editor-ops.js",
+          "apps/server/src/modules/restaurant/ui/usePlanEditor.js",
+          "apps/server/tests/e2e/fr041-business-first.spec.js",
+          "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+          "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+          "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+          "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/unit/asset-management-navigation.test.js",
+          "apps/server/tests/unit/business-capability-navigation.test.js",
+          "apps/server/tests/unit/crm-group-navigation.test.js",
+          "apps/server/tests/unit/domain-navigation.test.js",
+          "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+          "apps/server/tests/unit/inventory-routes.test.js",
+          "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+          "apps/server/tests/unit/marketing-navigation.test.js",
+          "apps/server/tests/unit/procurement-routes.test.js",
+          "apps/server/tests/unit/restaurant-editor-ops.test.js",
+          "apps/server/tests/unit/restaurant-floor-domain.test.js",
+          "apps/server/tests/unit/restaurant-navigation.test.js",
+          "apps/server/tests/unit/scm-group-navigation.test.js"
+        ]
+      },
+      {
+        "domain": "restaurant",
+        "id": "REQ-FR-314",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-314 is partial",
+        "evidence": [
+          "apps/server/src/modules/restaurant/application/floor-plan-service.js",
+          "apps/server/src/modules/restaurant/application/shared.js",
+          "apps/server/src/modules/restaurant/domain/floor-plan.js",
+          "apps/server/src/modules/restaurant/ui/EditorPanel.jsx",
+          "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+          "apps/server/src/modules/restaurant/ui/usePlanEditor.js",
+          "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+          "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+          "apps/server/tests/integration/fr311-floor-routes.test.js",
+          "apps/server/tests/unit/restaurant-floor-domain.test.js"
         ]
       }
     ]
@@ -3442,7 +3754,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 12,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-134",
@@ -3695,12 +4007,17 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 3,
+          "testCount": 8,
           "evidence": [
             "apps/server/src/modules/booking/application/open-module-work.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
             "apps/server/tests/integration/fr169-business-capability.test.js",
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
-            "apps/server/tests/unit/business-capabilities.test.js"
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js"
           ]
         },
         {
@@ -3737,6 +4054,57 @@
             "apps/server/tests/unit/fr076-product-owner-business-assignment.test.js",
             "apps/server/tests/unit/plan-schema.test.js",
             "apps/server/tests/unit/pricing-backup.test.js"
+          ]
+        },
+        {
+          "id": "FR-311",
+          "title": "Floor plan and seating",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 1,
+          "testCount": 25,
+          "evidence": [
+            "apps/server/src/modules/booking/application/floor-contract.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
+            "apps/server/tests/integration/fr169-business-capability.test.js",
+            "apps/server/tests/integration/fr308-restaurant-modules.test.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/command-palette-index.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "FR-314",
+          "title": "Floor plan draft, check and publish versions",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 1,
+          "testCount": 4,
+          "evidence": [
+            "apps/server/src/modules/booking/application/floor-contract.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js"
           ]
         }
       ],
@@ -3831,9 +4199,14 @@
           "summary": "FR-308 is partial",
           "evidence": [
             "apps/server/src/modules/booking/application/open-module-work.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
             "apps/server/tests/integration/fr169-business-capability.test.js",
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
-            "apps/server/tests/unit/business-capabilities.test.js"
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js"
           ]
         },
         {
@@ -3869,6 +4242,53 @@
             "apps/server/tests/unit/plan-schema.test.js",
             "apps/server/tests/unit/pricing-backup.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-311",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-311 is partial",
+          "evidence": [
+            "apps/server/src/modules/booking/application/floor-contract.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
+            "apps/server/tests/integration/fr169-business-capability.test.js",
+            "apps/server/tests/integration/fr308-restaurant-modules.test.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/command-palette-index.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-314",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-314 is partial",
+          "evidence": [
+            "apps/server/src/modules/booking/application/floor-contract.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js"
+          ]
         }
       ],
       "details": {
@@ -3896,7 +4316,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-166",
@@ -3904,7 +4324,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 11,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-175",
@@ -3960,7 +4380,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 18,
-          "testCount": 48
+          "testCount": 49
         },
         {
           "id": "FR-291",
@@ -4600,7 +5020,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 55
+          "testCount": 56
         },
         {
           "id": "FR-078",
@@ -4624,7 +5044,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 13,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-093",
@@ -4712,7 +5132,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 33
+          "testCount": 34
         },
         {
           "id": "FR-166",
@@ -4720,7 +5140,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-229",
@@ -4776,7 +5196,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-243",
@@ -5111,7 +5531,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 55
+          "testCount": 56
         },
         {
           "id": "FR-062",
@@ -5143,7 +5563,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-075",
@@ -5151,7 +5571,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-076",
@@ -5239,7 +5659,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-106",
@@ -5338,7 +5758,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-161",
@@ -5346,7 +5766,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 33
+          "testCount": 34
         },
         {
           "id": "FR-163",
@@ -5354,7 +5774,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-164",
@@ -5362,7 +5782,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-166",
@@ -5370,7 +5790,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-191",
@@ -5394,7 +5814,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-195",
@@ -6663,7 +7083,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-242",
@@ -6679,7 +7099,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-255",
@@ -6907,7 +7327,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 55
+          "testCount": 56
         },
         {
           "id": "FR-072",
@@ -6923,7 +7343,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 16,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-155",
@@ -6939,7 +7359,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 35
+          "testCount": 36
         },
         {
           "id": "FR-163",
@@ -6947,7 +7367,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-164",
@@ -6955,7 +7375,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-165",
@@ -6963,7 +7383,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-166",
@@ -6971,7 +7391,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-168",
@@ -6987,7 +7407,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 24
+          "testCount": 26
         },
         {
           "id": "FR-174",
@@ -7051,7 +7471,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 18,
-          "testCount": 18
+          "testCount": 19
         },
         {
           "id": "FR-183",
@@ -7115,7 +7535,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-207",
@@ -7139,7 +7559,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-210",
@@ -7268,7 +7688,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 5,
-          "testCount": 15,
+          "testCount": 16,
           "evidence": [
             "apps/server/src/app/(pm)/inventory/stocktakes/page.jsx",
             "apps/server/src/app/(pm)/warehouse/page.jsx",
@@ -7288,6 +7708,7 @@
             "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
             "apps/server/tests/unit/marketing-navigation.test.js",
             "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
             "apps/server/tests/unit/scm-group-navigation.test.js",
             "apps/server/tests/unit/warehouse-console.test.js"
           ]
@@ -7565,6 +7986,7 @@
             "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
             "apps/server/tests/unit/marketing-navigation.test.js",
             "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
             "apps/server/tests/unit/scm-group-navigation.test.js",
             "apps/server/tests/unit/warehouse-console.test.js"
           ]
@@ -7838,7 +8260,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 13
+          "testCount": 14
         },
         {
           "id": "FR-215",
@@ -7894,7 +8316,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-237",
@@ -7918,7 +8340,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 48
+          "testCount": 49
         },
         {
           "id": "FR-254",
@@ -7926,7 +8348,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-288",
@@ -8282,7 +8704,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 55
+          "testCount": 56
         },
         {
           "id": "FR-067",
@@ -8314,7 +8736,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-093",
@@ -8820,7 +9242,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 55
+          "testCount": 56
         },
         {
           "id": "FR-092",
@@ -8942,7 +9364,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 18,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-158",
@@ -8958,7 +9380,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 19,
-          "testCount": 40
+          "testCount": 41
         },
         {
           "id": "FR-160",
@@ -8966,7 +9388,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 20,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-162",
@@ -9331,7 +9753,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-095",
@@ -9347,7 +9769,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-142",
@@ -9447,7 +9869,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-248",
@@ -9455,7 +9877,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-249",
@@ -9463,7 +9885,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-258",
@@ -9677,7 +10099,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-164",
@@ -9685,7 +10107,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 23,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-165",
@@ -9693,7 +10115,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 15,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-168",
@@ -10146,7 +10568,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-021",
@@ -10242,7 +10664,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-040",
@@ -10266,7 +10688,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 26
+          "testCount": 27
         },
         {
           "id": "FR-043",
@@ -10290,7 +10712,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 29,
-          "testCount": 56
+          "testCount": 57
         },
         {
           "id": "FR-046",
@@ -10338,7 +10760,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-061",
@@ -10346,7 +10768,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 55
+          "testCount": 56
         },
         {
           "id": "FR-062",
@@ -10442,7 +10864,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-075",
@@ -10450,7 +10872,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-077",
@@ -10667,7 +11089,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 5,
-          "testCount": 31
+          "testCount": 32
         },
         {
           "id": "FR-087",
@@ -10707,7 +11129,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-092",
@@ -10779,7 +11201,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-106",
@@ -10835,7 +11257,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-127",
@@ -10851,7 +11273,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 16,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-134",
@@ -10963,7 +11385,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-155",
@@ -10979,7 +11401,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 35
+          "testCount": 36
         },
         {
           "id": "FR-157",
@@ -10987,7 +11409,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-158",
@@ -11003,7 +11425,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 40
+          "testCount": 41
         },
         {
           "id": "FR-160",
@@ -11011,7 +11433,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-161",
@@ -11019,7 +11441,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 33
+          "testCount": 34
         },
         {
           "id": "FR-163",
@@ -11027,7 +11449,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-164",
@@ -11035,7 +11457,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-165",
@@ -11043,7 +11465,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-166",
@@ -11051,7 +11473,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-167",
@@ -11059,7 +11481,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 15
+          "testCount": 16
         },
         {
           "id": "FR-169",
@@ -11067,7 +11489,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 7,
-          "testCount": 24
+          "testCount": 26
         },
         {
           "id": "FR-172",
@@ -11075,7 +11497,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 12
+          "testCount": 13
         },
         {
           "id": "FR-173",
@@ -11123,7 +11545,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 18
+          "testCount": 19
         },
         {
           "id": "FR-183",
@@ -11210,7 +11632,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 6,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-194",
@@ -11274,7 +11696,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-207",
@@ -11298,7 +11720,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-214",
@@ -11306,7 +11728,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 1,
-          "testCount": 13
+          "testCount": 14
         },
         {
           "id": "FR-215",
@@ -11394,7 +11816,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 8,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-237",
@@ -11442,7 +11864,7 @@
           "declared": "done",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-248",
@@ -11450,7 +11872,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-249",
@@ -11458,7 +11880,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 4,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-250",
@@ -11490,7 +11912,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 3,
-          "testCount": 48
+          "testCount": 49
         },
         {
           "id": "FR-254",
@@ -11498,7 +11920,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 10,
-          "testCount": 23
+          "testCount": 24
         },
         {
           "id": "FR-266",
@@ -12357,7 +12779,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 1,
-          "testCount": 15,
+          "testCount": 16,
           "evidence": [
             "apps/server/src/config/domains.js",
             "apps/server/tests/e2e/fr041-business-first.spec.js",
@@ -12373,6 +12795,7 @@
             "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
             "apps/server/tests/unit/marketing-navigation.test.js",
             "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
             "apps/server/tests/unit/scm-group-navigation.test.js",
             "apps/server/tests/unit/warehouse-console.test.js"
           ]
@@ -12382,14 +12805,20 @@
           "title": "Restaurant module switches and business-type preset",
           "declared": "planned",
           "status": "partial",
-          "codeCount": 2,
-          "testCount": 3,
+          "codeCount": 3,
+          "testCount": 8,
           "evidence": [
+            "apps/server/src/app/(pm)/settings/page.jsx",
             "apps/server/src/modules/business/application/business-capability-service.js",
             "apps/server/src/modules/business/application/business-module-access.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
             "apps/server/tests/integration/fr169-business-capability.test.js",
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
-            "apps/server/tests/unit/business-capabilities.test.js"
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js"
           ]
         },
         {
@@ -12424,6 +12853,114 @@
             "apps/server/tests/unit/plan-schema.test.js",
             "apps/server/tests/unit/pricing-backup.test.js"
           ]
+        },
+        {
+          "id": "FR-311",
+          "title": "Floor plan and seating",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 7,
+          "testCount": 25,
+          "evidence": [
+            "apps/server/src/app/(pm)/restaurant/floor/page.jsx",
+            "apps/server/src/app/(pm)/settings/page.jsx",
+            "apps/server/src/app/api/restaurant/floor/route.js",
+            "apps/server/src/app/api/restaurant/sessions/[id]/route.js",
+            "apps/server/src/app/api/restaurant/sessions/route.js",
+            "apps/server/src/components/layouts/CommandPalette.jsx",
+            "apps/server/src/config/domains.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
+            "apps/server/tests/integration/fr169-business-capability.test.js",
+            "apps/server/tests/integration/fr308-restaurant-modules.test.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/command-palette-index.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "FR-312",
+          "title": "Staff on duty per zone",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 4,
+          "testCount": 4,
+          "evidence": [
+            "apps/server/src/app/api/restaurant/floor/route.js",
+            "apps/server/src/app/api/restaurant/staff/[id]/route.js",
+            "apps/server/src/app/api/restaurant/staff/route.js",
+            "apps/server/src/modules/people/application/assignable-staff-reader.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js"
+          ]
+        },
+        {
+          "id": "FR-313",
+          "title": "Floor plan editor with floors, layers and typed elements",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 3,
+          "testCount": 18,
+          "evidence": [
+            "apps/server/src/app/(pm)/restaurant/floor/page.jsx",
+            "apps/server/src/app/api/restaurant/floor-plan/draft/route.js",
+            "apps/server/src/config/domains.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-editor-ops.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "FR-314",
+          "title": "Floor plan draft, check and publish versions",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 3,
+          "testCount": 4,
+          "evidence": [
+            "apps/server/src/app/api/restaurant/floor-plan/draft/route.js",
+            "apps/server/src/app/api/restaurant/floor-plan/publish/route.js",
+            "apps/server/src/app/api/restaurant/floor-plan/route.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js"
+          ]
         }
       ],
       "checks": {
@@ -12444,23 +12981,39 @@
             }
           ],
           "details": {
-            "routes": 51,
-            "inventoried": 51,
+            "routes": 52,
+            "inventoried": 52,
             "missing": 0
           }
         },
         "httpApi": {
-          "status": "verified",
+          "status": "partial",
           "evidence": [
             "docs/appendices/A-api-spec.md",
             "src/modules/project-manager/api-docs/openapi.js"
           ],
-          "gaps": [],
+          "gaps": [
+            {
+              "id": "API-OPENAPI-001",
+              "severity": "high",
+              "summary": "API route is not represented in the machine-readable OpenAPI generator",
+              "evidence": [
+                "/api/restaurant/floor",
+                "/api/restaurant/floor-plan",
+                "/api/restaurant/floor-plan/draft",
+                "/api/restaurant/floor-plan/publish",
+                "/api/restaurant/sessions",
+                "/api/restaurant/sessions/[id]",
+                "/api/restaurant/staff",
+                "/api/restaurant/staff/[id]"
+              ]
+            }
+          ],
           "details": {
-            "routes": 204,
-            "inventoried": 204,
+            "routes": 212,
+            "inventoried": 212,
             "openApiPaths": 390,
-            "missingFromOpenApi": 0
+            "missingFromOpenApi": 8
           }
         },
         "mcp": {
@@ -12524,9 +13077,9 @@
             }
           ],
           "details": {
-            "mutations": 150,
-            "guardedMutations": 149,
-            "reads": 97,
+            "mutations": 155,
+            "guardedMutations": 154,
+            "reads": 100,
             "unguardedReads": 14
           }
         },
@@ -12613,6 +13166,22 @@
           "evidence": [
             "/assets/receiving",
             "/projects/[projectId]/domain-view"
+          ]
+        },
+        {
+          "id": "API-OPENAPI-001",
+          "severity": "high",
+          "check": "httpApi",
+          "summary": "API route is not represented in the machine-readable OpenAPI generator",
+          "evidence": [
+            "/api/restaurant/floor",
+            "/api/restaurant/floor-plan",
+            "/api/restaurant/floor-plan/draft",
+            "/api/restaurant/floor-plan/publish",
+            "/api/restaurant/sessions",
+            "/api/restaurant/sessions/[id]",
+            "/api/restaurant/staff",
+            "/api/restaurant/staff/[id]"
           ]
         },
         {
@@ -13543,6 +14112,7 @@
             "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
             "apps/server/tests/unit/marketing-navigation.test.js",
             "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
             "apps/server/tests/unit/scm-group-navigation.test.js",
             "apps/server/tests/unit/warehouse-console.test.js"
           ]
@@ -13553,11 +14123,17 @@
           "check": "requirements",
           "summary": "FR-308 is partial",
           "evidence": [
+            "apps/server/src/app/(pm)/settings/page.jsx",
             "apps/server/src/modules/business/application/business-capability-service.js",
             "apps/server/src/modules/business/application/business-module-access.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
             "apps/server/tests/integration/fr169-business-capability.test.js",
             "apps/server/tests/integration/fr308-restaurant-modules.test.js",
-            "apps/server/tests/unit/business-capabilities.test.js"
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js"
           ]
         },
         {
@@ -13590,12 +14166,112 @@
             "apps/server/tests/unit/plan-schema.test.js",
             "apps/server/tests/unit/pricing-backup.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-311",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-311 is partial",
+          "evidence": [
+            "apps/server/src/app/(pm)/restaurant/floor/page.jsx",
+            "apps/server/src/app/(pm)/settings/page.jsx",
+            "apps/server/src/app/api/restaurant/floor/route.js",
+            "apps/server/src/app/api/restaurant/sessions/[id]/route.js",
+            "apps/server/src/app/api/restaurant/sessions/route.js",
+            "apps/server/src/components/layouts/CommandPalette.jsx",
+            "apps/server/src/config/domains.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
+            "apps/server/tests/integration/fr169-business-capability.test.js",
+            "apps/server/tests/integration/fr308-restaurant-modules.test.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/command-palette-index.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-312",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-312 is partial",
+          "evidence": [
+            "apps/server/src/app/api/restaurant/floor/route.js",
+            "apps/server/src/app/api/restaurant/staff/[id]/route.js",
+            "apps/server/src/app/api/restaurant/staff/route.js",
+            "apps/server/src/modules/people/application/assignable-staff-reader.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-313",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-313 is partial",
+          "evidence": [
+            "apps/server/src/app/(pm)/restaurant/floor/page.jsx",
+            "apps/server/src/app/api/restaurant/floor-plan/draft/route.js",
+            "apps/server/src/config/domains.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-editor-ops.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-314",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-314 is partial",
+          "evidence": [
+            "apps/server/src/app/api/restaurant/floor-plan/draft/route.js",
+            "apps/server/src/app/api/restaurant/floor-plan/publish/route.js",
+            "apps/server/src/app/api/restaurant/floor-plan/route.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js"
+          ]
         }
       ],
       "details": {
-        "routes": 255,
-        "apiRoutes": 204,
-        "pageRoutes": 51,
+        "routes": 264,
+        "apiRoutes": 212,
+        "pageRoutes": 52,
         "ownedModels": 53,
         "featureNotes": 45
       },
@@ -13668,8 +14344,128 @@
       "progressPercent": 96
     },
     "restaurant": {
-      "status": "verified",
-      "requirements": [],
+      "status": "partial",
+      "requirements": [
+        {
+          "id": "FR-311",
+          "title": "Floor plan and seating",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 7,
+          "testCount": 25,
+          "evidence": [
+            "apps/server/src/modules/restaurant/application/floor-view-service.js",
+            "apps/server/src/modules/restaurant/application/session-service.js",
+            "apps/server/src/modules/restaurant/application/shared.js",
+            "apps/server/src/modules/restaurant/domain/floor-state.js",
+            "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+            "apps/server/src/modules/restaurant/ui/LivePanel.jsx",
+            "apps/server/src/modules/restaurant/ui/PlanCanvas.jsx",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
+            "apps/server/tests/integration/fr169-business-capability.test.js",
+            "apps/server/tests/integration/fr308-restaurant-modules.test.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/command-palette-index.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "FR-312",
+          "title": "Staff on duty per zone",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 6,
+          "testCount": 4,
+          "evidence": [
+            "apps/server/src/modules/restaurant/application/floor-view-service.js",
+            "apps/server/src/modules/restaurant/application/shared.js",
+            "apps/server/src/modules/restaurant/application/staff-service.js",
+            "apps/server/src/modules/restaurant/domain/floor-state.js",
+            "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+            "apps/server/src/modules/restaurant/ui/LivePanel.jsx",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js"
+          ]
+        },
+        {
+          "id": "FR-313",
+          "title": "Floor plan editor with floors, layers and typed elements",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 9,
+          "testCount": 18,
+          "evidence": [
+            "apps/server/src/modules/restaurant/application/floor-plan-service.js",
+            "apps/server/src/modules/restaurant/application/plan-document.js",
+            "apps/server/src/modules/restaurant/domain/floor-plan.js",
+            "apps/server/src/modules/restaurant/ui/EditorPanel.jsx",
+            "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+            "apps/server/src/modules/restaurant/ui/PlanCanvas.jsx",
+            "apps/server/src/modules/restaurant/ui/PlanShape.jsx",
+            "apps/server/src/modules/restaurant/ui/editor-ops.js",
+            "apps/server/src/modules/restaurant/ui/usePlanEditor.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-editor-ops.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "FR-314",
+          "title": "Floor plan draft, check and publish versions",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 6,
+          "testCount": 4,
+          "evidence": [
+            "apps/server/src/modules/restaurant/application/floor-plan-service.js",
+            "apps/server/src/modules/restaurant/application/shared.js",
+            "apps/server/src/modules/restaurant/domain/floor-plan.js",
+            "apps/server/src/modules/restaurant/ui/EditorPanel.jsx",
+            "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+            "apps/server/src/modules/restaurant/ui/usePlanEditor.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js"
+          ]
+        }
+      ],
       "checks": {
         "ui": {
           "status": "not_applicable",
@@ -13687,9 +14483,18 @@
           "gaps": []
         },
         "runtimeContract": {
-          "status": "not_applicable",
-          "evidence": [],
-          "gaps": []
+          "status": "partial",
+          "evidence": [
+            "docs/TRACE.md",
+            "src/modules/project-manager/import/plan-schema.js"
+          ],
+          "gaps": [
+            {
+              "id": "CONTRACT-001",
+              "severity": "medium",
+              "summary": "At least one requirement in this domain is not fully code-and-test verified"
+            }
+          ]
         },
         "jsonSchema": {
           "status": "not_applicable",
@@ -13713,16 +14518,150 @@
           "gaps": []
         },
         "tests": {
-          "status": "not_applicable",
-          "evidence": [],
-          "gaps": []
+          "status": "partial",
+          "evidence": [
+            "docs/TRACE.md"
+          ],
+          "gaps": [
+            {
+              "id": "TEST-001",
+              "severity": "medium",
+              "summary": "At least one requirement lacks complete code-and-test evidence"
+            }
+          ]
         }
       },
       "evidence": [
         "apps/server/prisma/schema.prisma",
-        "docs/domains/restaurant/CHARTER.md"
+        "docs/TRACE.md",
+        "docs/domains/restaurant/CHARTER.md",
+        "src/modules/project-manager/import/plan-schema.js"
       ],
-      "gaps": [],
+      "gaps": [
+        {
+          "id": "CONTRACT-001",
+          "severity": "medium",
+          "check": "runtimeContract",
+          "summary": "At least one requirement in this domain is not fully code-and-test verified"
+        },
+        {
+          "id": "TEST-001",
+          "severity": "medium",
+          "check": "tests",
+          "summary": "At least one requirement lacks complete code-and-test evidence"
+        },
+        {
+          "id": "REQ-FR-311",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-311 is partial",
+          "evidence": [
+            "apps/server/src/modules/restaurant/application/floor-view-service.js",
+            "apps/server/src/modules/restaurant/application/session-service.js",
+            "apps/server/src/modules/restaurant/application/shared.js",
+            "apps/server/src/modules/restaurant/domain/floor-state.js",
+            "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+            "apps/server/src/modules/restaurant/ui/LivePanel.jsx",
+            "apps/server/src/modules/restaurant/ui/PlanCanvas.jsx",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/e2e/smoke.spec.js",
+            "apps/server/tests/integration/adaptive-shell.test.js",
+            "apps/server/tests/integration/fr169-business-capability.test.js",
+            "apps/server/tests/integration/fr308-restaurant-modules.test.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capabilities.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/command-palette-index.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/mobile-nav.test.js",
+            "apps/server/tests/unit/platform-control-guard.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-312",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-312 is partial",
+          "evidence": [
+            "apps/server/src/modules/restaurant/application/floor-view-service.js",
+            "apps/server/src/modules/restaurant/application/shared.js",
+            "apps/server/src/modules/restaurant/application/staff-service.js",
+            "apps/server/src/modules/restaurant/domain/floor-state.js",
+            "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+            "apps/server/src/modules/restaurant/ui/LivePanel.jsx",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-313",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-313 is partial",
+          "evidence": [
+            "apps/server/src/modules/restaurant/application/floor-plan-service.js",
+            "apps/server/src/modules/restaurant/application/plan-document.js",
+            "apps/server/src/modules/restaurant/domain/floor-plan.js",
+            "apps/server/src/modules/restaurant/ui/EditorPanel.jsx",
+            "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+            "apps/server/src/modules/restaurant/ui/PlanCanvas.jsx",
+            "apps/server/src/modules/restaurant/ui/PlanShape.jsx",
+            "apps/server/src/modules/restaurant/ui/editor-ops.js",
+            "apps/server/src/modules/restaurant/ui/usePlanEditor.js",
+            "apps/server/tests/e2e/fr041-business-first.spec.js",
+            "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/asset-management-navigation.test.js",
+            "apps/server/tests/unit/business-capability-navigation.test.js",
+            "apps/server/tests/unit/crm-group-navigation.test.js",
+            "apps/server/tests/unit/domain-navigation.test.js",
+            "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+            "apps/server/tests/unit/inventory-routes.test.js",
+            "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+            "apps/server/tests/unit/marketing-navigation.test.js",
+            "apps/server/tests/unit/procurement-routes.test.js",
+            "apps/server/tests/unit/restaurant-editor-ops.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js",
+            "apps/server/tests/unit/restaurant-navigation.test.js",
+            "apps/server/tests/unit/scm-group-navigation.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-314",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-314 is partial",
+          "evidence": [
+            "apps/server/src/modules/restaurant/application/floor-plan-service.js",
+            "apps/server/src/modules/restaurant/application/shared.js",
+            "apps/server/src/modules/restaurant/domain/floor-plan.js",
+            "apps/server/src/modules/restaurant/ui/EditorPanel.jsx",
+            "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+            "apps/server/src/modules/restaurant/ui/usePlanEditor.js",
+            "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+            "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+            "apps/server/tests/integration/fr311-floor-routes.test.js",
+            "apps/server/tests/unit/restaurant-floor-domain.test.js"
+          ]
+        }
+      ],
       "details": {
         "routes": 0,
         "apiRoutes": 0,
@@ -13738,7 +14677,7 @@
       ],
       "featureCount": 4,
       "readyFeatureCount": 0,
-      "progressPercent": 0
+      "progressPercent": 80
     },
     "shifts": {
       "status": "verified",
@@ -13840,7 +14779,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 31,
-          "testCount": 56
+          "testCount": 57
         },
         {
           "id": "FR-058",
@@ -13943,6 +14882,7 @@
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/project-file-service.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js"
       ]
     },
@@ -13987,7 +14927,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 39
+          "testCount": 40
         },
         {
           "id": "FR-268",
@@ -14138,6 +15078,7 @@
         "apps/server/tests/unit/production-migration-reconciliation.test.js",
         "apps/server/tests/unit/project-list-contract.test.js",
         "apps/server/tests/unit/projects-dashboard-ui.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/shell-mode.test.js",
         "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
@@ -14714,7 +15655,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 10,
-          "testCount": 31
+          "testCount": 32
         },
         {
           "id": "FR-087",
@@ -14814,6 +15755,7 @@
         "apps/server/tests/unit/projects-dashboard-read-model.test.js",
         "apps/server/tests/unit/projects-dashboard-schema-migration.test.js",
         "apps/server/tests/unit/projects-dashboard-ui.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/scope-view-context.test.js",
         "apps/server/tests/unit/sign-out.test.js",
@@ -14849,7 +15791,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 21,
-          "testCount": 28
+          "testCount": 29
         },
         {
           "id": "FR-093",
@@ -14915,6 +15857,7 @@
         "apps/server/tests/unit/marketing-navigation.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/reply-record-service.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js"
       ]
     },
@@ -15333,7 +16276,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 19,
-          "testCount": 23
+          "testCount": 24
         }
       ],
       "evidence": [
@@ -15527,6 +16470,7 @@
         "apps/server/tests/unit/private-business-object-storage.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/project-manager-mcp.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/structured-catalog-adapter.test.js"
       ]
@@ -15645,7 +16589,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 29,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-134",
@@ -15771,6 +16715,7 @@
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/project-inventory-read-model.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js"
       ]
     },
@@ -16351,7 +17296,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 31,
-          "testCount": 45
+          "testCount": 46
         },
         {
           "id": "FR-155",
@@ -16367,7 +17312,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 12,
-          "testCount": 35
+          "testCount": 36
         }
       ],
       "evidence": [
@@ -16467,6 +17412,7 @@
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/programme-containers.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-console-routes.test.js",
         "apps/server/tests/unit/scm-core-facade.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
@@ -16506,7 +17452,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 21,
-          "testCount": 36
+          "testCount": 37
         },
         {
           "id": "FR-158",
@@ -16522,7 +17468,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 23,
-          "testCount": 40
+          "testCount": 41
         },
         {
           "id": "FR-160",
@@ -16530,7 +17476,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 22,
-          "testCount": 37
+          "testCount": 38
         },
         {
           "id": "FR-162",
@@ -16702,6 +17648,7 @@
         "apps/server/tests/unit/marketing/paid-media-revenue-render.test.js",
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
       ]
@@ -16734,7 +17681,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 33
+          "testCount": 34
         }
       ],
       "evidence": [
@@ -16777,6 +17724,7 @@
         "apps/server/tests/unit/marketing/line-sales-dashboard-service.test.js",
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/sales-task-domain.test.js",
         "apps/server/tests/unit/sales-task-routes.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js"
@@ -16813,7 +17761,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 17,
-          "testCount": 42
+          "testCount": 43
         },
         {
           "id": "FR-166",
@@ -16821,7 +17769,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 21,
-          "testCount": 43
+          "testCount": 44
         }
       ],
       "evidence": [
@@ -16896,6 +17844,7 @@
         "apps/server/tests/unit/marketing/paid-media-revenue-render.test.js",
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-core-facade.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/scm-revenue-parity.test.js"
@@ -16931,7 +17880,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 33,
-          "testCount": 52
+          "testCount": 53
         },
         {
           "id": "FR-165",
@@ -16939,7 +17888,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 23,
-          "testCount": 45
+          "testCount": 46
         }
       ],
       "evidence": [
@@ -17032,6 +17981,7 @@
         "apps/server/tests/unit/procurement-domain.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/procurement-view.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-core-facade.test.js",
         "apps/server/tests/unit/scm-cost-sheet-parity.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
@@ -17142,7 +18092,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 21,
-          "testCount": 18
+          "testCount": 19
         },
         {
           "id": "FR-184",
@@ -17257,6 +18207,7 @@
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/procurement-domain.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-console-routes.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/warehouse-console.test.js",
@@ -17458,7 +18409,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 32
+          "testCount": 33
         },
         {
           "id": "FR-194",
@@ -17507,6 +18458,7 @@
         "apps/server/tests/integration/fr193-remove-controls.test.js",
         "apps/server/tests/integration/fr194-legal-entity-tax-branch.test.js",
         "apps/server/tests/integration/fr309-bookable-resources.test.js",
+        "apps/server/tests/integration/fr311-floor-and-seating.test.js",
         "apps/server/tests/integration/identity-link.test.js",
         "apps/server/tests/integration/line-non-text-admission.test.js",
         "apps/server/tests/integration/line-server-backup.test.js",
@@ -17821,7 +18773,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-207",
@@ -17901,6 +18853,7 @@
         "apps/server/tests/unit/module-tabs.test.js",
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-console-routes.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js"
       ]
@@ -17944,7 +18897,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 20
+          "testCount": 21
         },
         {
           "id": "FR-210",
@@ -18020,6 +18973,7 @@
         "apps/server/tests/unit/module-tabs.test.js",
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-console-routes.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/server-line-worker-routes.test.js",
@@ -18075,7 +19029,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 4,
-          "testCount": 13
+          "testCount": 14
         },
         {
           "id": "FR-215",
@@ -18117,6 +19071,7 @@
         "apps/server/tests/unit/pipeline-health-service.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/programme-containers.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/use-pipeline-health.test.js"
       ]
@@ -18664,7 +19619,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 16,
-          "testCount": 43
+          "testCount": 44
         },
         {
           "id": "FR-237",
@@ -18839,6 +19794,7 @@
         "apps/server/tests/unit/plan-schema.test.js",
         "apps/server/tests/unit/pricing-backup.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/runtime-isolation-probe.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/server-line-answer.test.js",
@@ -19128,7 +20084,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 22
+          "testCount": 23
         },
         {
           "id": "FR-248",
@@ -19136,7 +20092,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 25
+          "testCount": 26
         },
         {
           "id": "FR-249",
@@ -19144,7 +20100,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 25
+          "testCount": 26
         }
       ],
       "evidence": [
@@ -19164,6 +20120,7 @@
         "apps/server/src/modules/platform-control/components/UsagePageViewTracker.jsx",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/backup-service.js",
+        "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
         "apps/server/tests/integration/adaptive-shell.test.js",
         "apps/server/tests/integration/backup.test.js",
@@ -20382,7 +21339,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 20
+          "testCount": 21
         }
       ],
       "evidence": [
@@ -20396,6 +21353,7 @@
         "apps/server/src/modules/project-manager/progress/rollup.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr046-entry-contract.spec.js",
+        "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
         "apps/server/tests/integration/adaptive-shell.test.js",
         "apps/server/tests/integration/fr001-scope-crud.test.js",
@@ -21258,7 +22216,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 23
+          "testCount": 24
         }
       ],
       "evidence": [
@@ -21289,6 +22247,7 @@
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/project-execution-backpath.test.js",
         "apps/server/tests/unit/project-work-route.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/scope-view-context.test.js",
         "apps/server/tests/unit/sidebar-visible-subdomains.test.js",
@@ -21381,7 +22340,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 7,
-          "testCount": 26
+          "testCount": 27
         }
       ],
       "evidence": [
@@ -21417,6 +22376,7 @@
         "apps/server/tests/unit/people-route.test.js",
         "apps/server/tests/unit/people-service.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js"
       ]
     },
@@ -22354,7 +23314,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 55
+          "testCount": 56
         }
       ],
       "evidence": [
@@ -22421,6 +23381,7 @@
         "apps/server/tests/unit/people-service.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/profile-permission-service.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/sales-task-routes.test.js",
         "apps/server/tests/unit/scm-core-facade.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
@@ -23060,7 +24021,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 8,
-          "testCount": 28
+          "testCount": 29
         }
       ],
       "evidence": [
@@ -23073,6 +24034,7 @@
         "apps/server/src/modules/project-manager/application/business-provisioning-service.js",
         "apps/server/src/modules/project-manager/application/scope-service.js",
         "apps/server/tests/e2e/compact-core.spec.js",
+        "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
         "apps/server/tests/e2e/task14-business-two-isolation.spec.js",
         "apps/server/tests/integration/adaptive-shell.test.js",
@@ -23128,7 +24090,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 12,
-          "testCount": 52
+          "testCount": 53
         }
       ],
       "evidence": [
@@ -23144,6 +24106,7 @@
         "apps/server/src/modules/project-manager/application/backup-service.js",
         "apps/server/src/modules/project-manager/application/file-asset-service.js",
         "apps/server/src/modules/project-manager/application/scope-service.js",
+        "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
         "apps/server/tests/integration/adaptive-shell.test.js",
         "apps/server/tests/integration/backup.test.js",
@@ -23699,7 +24662,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 15,
-          "testCount": 23
+          "testCount": 24
         }
       ],
       "evidence": [
@@ -23721,6 +24684,7 @@
         "apps/server/tests/e2e/fr105-control-access-response.spec.js",
         "apps/server/tests/e2e/fr211-control-domain-map.spec.js",
         "apps/server/tests/e2e/fr299-mobile-shell.spec.js",
+        "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
         "apps/server/tests/integration/adaptive-shell.test.js",
         "apps/server/tests/integration/fr169-business-capability.test.js",
@@ -24387,7 +25351,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 6,
-          "testCount": 23
+          "testCount": 24
         }
       ],
       "evidence": [
@@ -24419,6 +25383,7 @@
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/program-delivery-metrics.test.js",
         "apps/server/tests/unit/program-task-evidence.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js"
       ]
     },
@@ -24690,7 +25655,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 3,
-          "testCount": 15
+          "testCount": 16
         }
       ],
       "evidence": [
@@ -24710,6 +25675,7 @@
         "apps/server/tests/unit/marketing-navigation.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/profile-permission-service.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
       ]
@@ -24780,7 +25746,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 9,
-          "testCount": 24
+          "testCount": 26
         }
       ],
       "evidence": [
@@ -24796,6 +25762,7 @@
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
         "apps/server/tests/e2e/fr307-warehouse-console.spec.js",
+        "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
         "apps/server/tests/integration/adaptive-shell.test.js",
         "apps/server/tests/integration/business-provisioning-template.test.js",
@@ -24815,6 +25782,7 @@
         "apps/server/tests/unit/platform-control-guard.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/profile-permission-service.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/sidebar-visible-subdomains.test.js"
       ]
@@ -24967,7 +25935,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 1,
-          "testCount": 12
+          "testCount": 13
         }
       ],
       "evidence": [
@@ -24983,6 +25951,7 @@
         "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
         "apps/server/tests/unit/marketing-navigation.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js"
       ]
     },
@@ -25522,7 +26491,7 @@
           "status": "verified",
           "progressPercent": 100,
           "codeCount": 23,
-          "testCount": 48
+          "testCount": 49
         }
       ],
       "evidence": [
@@ -25595,6 +26564,7 @@
         "apps/server/tests/unit/private-business-object-storage.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
         "apps/server/tests/unit/project-feature-forms.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/scm-pricing-parity.test.js"
       ]
@@ -27335,7 +28305,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 6,
-          "testCount": 15
+          "testCount": 16
         }
       ],
       "evidence": [
@@ -27358,6 +28328,7 @@
         "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
         "apps/server/tests/unit/marketing-navigation.test.js",
         "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
         "apps/server/tests/unit/scm-group-navigation.test.js",
         "apps/server/tests/unit/warehouse-console.test.js"
       ]
@@ -27388,18 +28359,24 @@
           "title": "Restaurant module switches and business-type preset",
           "status": "partial",
           "progressPercent": 80,
-          "codeCount": 4,
-          "testCount": 3
+          "codeCount": 5,
+          "testCount": 8
         }
       ],
       "evidence": [
+        "apps/server/src/app/(pm)/settings/page.jsx",
         "apps/server/src/lib/business-capabilities.js",
         "apps/server/src/modules/booking/application/open-module-work.js",
         "apps/server/src/modules/business/application/business-capability-service.js",
         "apps/server/src/modules/business/application/business-module-access.js",
+        "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+        "apps/server/tests/e2e/smoke.spec.js",
+        "apps/server/tests/integration/adaptive-shell.test.js",
         "apps/server/tests/integration/fr169-business-capability.test.js",
         "apps/server/tests/integration/fr308-restaurant-modules.test.js",
-        "apps/server/tests/unit/business-capabilities.test.js"
+        "apps/server/tests/unit/business-capabilities.test.js",
+        "apps/server/tests/unit/business-capability-navigation.test.js",
+        "apps/server/tests/unit/platform-control-guard.test.js"
       ]
     },
     {
@@ -27503,25 +28480,71 @@
         "FR-311"
       ],
       "primaryDomain": "restaurant",
-      "contributorDomains": [],
+      "contributorDomains": [
+        "booking",
+        "project-manager",
+        "restaurant"
+      ],
       "useCase": "ดูผังโซน ห้อง และโต๊ะ แล้วจัดลูกค้าเข้านั่ง (วางแผนไว้)",
-      "progressPercent": 0,
+      "progressPercent": 80,
       "ready": false,
       "readiness": "not_ready",
       "blockers": [
-        "FR-311 is planned"
+        "FR-311 is partial"
       ],
       "requirements": [
         {
           "id": "FR-311",
           "title": "Floor plan and seating",
-          "status": "planned",
-          "progressPercent": 0,
-          "codeCount": 0,
-          "testCount": 0
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 16,
+          "testCount": 25
         }
       ],
-      "evidence": []
+      "evidence": [
+        "apps/server/src/app/(pm)/restaurant/floor/page.jsx",
+        "apps/server/src/app/(pm)/settings/page.jsx",
+        "apps/server/src/app/api/restaurant/floor/route.js",
+        "apps/server/src/app/api/restaurant/sessions/[id]/route.js",
+        "apps/server/src/app/api/restaurant/sessions/route.js",
+        "apps/server/src/components/layouts/CommandPalette.jsx",
+        "apps/server/src/config/domains.js",
+        "apps/server/src/lib/business-capabilities.js",
+        "apps/server/src/modules/booking/application/floor-contract.js",
+        "apps/server/src/modules/restaurant/application/floor-view-service.js",
+        "apps/server/src/modules/restaurant/application/session-service.js",
+        "apps/server/src/modules/restaurant/application/shared.js",
+        "apps/server/src/modules/restaurant/domain/floor-state.js",
+        "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+        "apps/server/src/modules/restaurant/ui/LivePanel.jsx",
+        "apps/server/src/modules/restaurant/ui/PlanCanvas.jsx",
+        "apps/server/tests/e2e/fr041-business-first.spec.js",
+        "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+        "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+        "apps/server/tests/e2e/smoke.spec.js",
+        "apps/server/tests/integration/adaptive-shell.test.js",
+        "apps/server/tests/integration/fr169-business-capability.test.js",
+        "apps/server/tests/integration/fr308-restaurant-modules.test.js",
+        "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+        "apps/server/tests/integration/fr311-floor-routes.test.js",
+        "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/business-capabilities.test.js",
+        "apps/server/tests/unit/business-capability-navigation.test.js",
+        "apps/server/tests/unit/command-palette-index.test.js",
+        "apps/server/tests/unit/crm-group-navigation.test.js",
+        "apps/server/tests/unit/domain-navigation.test.js",
+        "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+        "apps/server/tests/unit/inventory-routes.test.js",
+        "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+        "apps/server/tests/unit/marketing-navigation.test.js",
+        "apps/server/tests/unit/mobile-nav.test.js",
+        "apps/server/tests/unit/platform-control-guard.test.js",
+        "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/restaurant-floor-domain.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
+        "apps/server/tests/unit/scm-group-navigation.test.js"
+      ]
     },
     {
       "id": "FR-312",
@@ -27532,25 +28555,43 @@
         "FR-312"
       ],
       "primaryDomain": "restaurant",
-      "contributorDomains": [],
+      "contributorDomains": [
+        "project-manager",
+        "restaurant"
+      ],
       "useCase": "มอบหมายพนักงานประจำโซนในกะ และเห็นชื่อบนผังร้าน (วางแผนไว้)",
-      "progressPercent": 0,
+      "progressPercent": 80,
       "ready": false,
       "readiness": "not_ready",
       "blockers": [
-        "FR-312 is planned"
+        "FR-312 is partial"
       ],
       "requirements": [
         {
           "id": "FR-312",
           "title": "Staff on duty per zone",
-          "status": "planned",
-          "progressPercent": 0,
-          "codeCount": 0,
-          "testCount": 0
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 10,
+          "testCount": 4
         }
       ],
-      "evidence": []
+      "evidence": [
+        "apps/server/src/app/api/restaurant/floor/route.js",
+        "apps/server/src/app/api/restaurant/staff/[id]/route.js",
+        "apps/server/src/app/api/restaurant/staff/route.js",
+        "apps/server/src/modules/people/application/assignable-staff-reader.js",
+        "apps/server/src/modules/restaurant/application/floor-view-service.js",
+        "apps/server/src/modules/restaurant/application/shared.js",
+        "apps/server/src/modules/restaurant/application/staff-service.js",
+        "apps/server/src/modules/restaurant/domain/floor-state.js",
+        "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+        "apps/server/src/modules/restaurant/ui/LivePanel.jsx",
+        "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+        "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+        "apps/server/tests/integration/fr311-floor-routes.test.js",
+        "apps/server/tests/unit/restaurant-floor-domain.test.js"
+      ]
     },
     {
       "id": "FR-313",
@@ -27561,25 +28602,59 @@
         "FR-313"
       ],
       "primaryDomain": "restaurant",
-      "contributorDomains": [],
+      "contributorDomains": [
+        "project-manager",
+        "restaurant"
+      ],
       "useCase": "ผู้จัดการวาดผังร้านหลายชั้น วางโต๊ะ กำแพง ประตู ทางเดิน โซน และห้อง โดยโต๊ะที่ย้ายยังคงการจองเดิม",
-      "progressPercent": 0,
+      "progressPercent": 80,
       "ready": false,
       "readiness": "not_ready",
       "blockers": [
-        "FR-313 is planned"
+        "FR-313 is partial"
       ],
       "requirements": [
         {
           "id": "FR-313",
           "title": "Floor plan editor with floors, layers and typed elements",
-          "status": "planned",
-          "progressPercent": 0,
-          "codeCount": 0,
-          "testCount": 0
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 12,
+          "testCount": 18
         }
       ],
-      "evidence": []
+      "evidence": [
+        "apps/server/src/app/(pm)/restaurant/floor/page.jsx",
+        "apps/server/src/app/api/restaurant/floor-plan/draft/route.js",
+        "apps/server/src/config/domains.js",
+        "apps/server/src/modules/restaurant/application/floor-plan-service.js",
+        "apps/server/src/modules/restaurant/application/plan-document.js",
+        "apps/server/src/modules/restaurant/domain/floor-plan.js",
+        "apps/server/src/modules/restaurant/ui/EditorPanel.jsx",
+        "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+        "apps/server/src/modules/restaurant/ui/PlanCanvas.jsx",
+        "apps/server/src/modules/restaurant/ui/PlanShape.jsx",
+        "apps/server/src/modules/restaurant/ui/editor-ops.js",
+        "apps/server/src/modules/restaurant/ui/usePlanEditor.js",
+        "apps/server/tests/e2e/fr041-business-first.spec.js",
+        "apps/server/tests/e2e/fr254-knowledge-console.spec.js",
+        "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+        "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+        "apps/server/tests/integration/fr311-floor-routes.test.js",
+        "apps/server/tests/unit/asset-management-navigation.test.js",
+        "apps/server/tests/unit/business-capability-navigation.test.js",
+        "apps/server/tests/unit/crm-group-navigation.test.js",
+        "apps/server/tests/unit/domain-navigation.test.js",
+        "apps/server/tests/unit/fr045-api-ui-contract.test.js",
+        "apps/server/tests/unit/inventory-routes.test.js",
+        "apps/server/tests/unit/knowledge-data-pipeline-map-ui.test.js",
+        "apps/server/tests/unit/marketing-navigation.test.js",
+        "apps/server/tests/unit/procurement-routes.test.js",
+        "apps/server/tests/unit/restaurant-editor-ops.test.js",
+        "apps/server/tests/unit/restaurant-floor-domain.test.js",
+        "apps/server/tests/unit/restaurant-navigation.test.js",
+        "apps/server/tests/unit/scm-group-navigation.test.js"
+      ]
     },
     {
       "id": "FR-314",
@@ -27590,25 +28665,44 @@
         "FR-314"
       ],
       "primaryDomain": "restaurant",
-      "contributorDomains": [],
+      "contributorDomains": [
+        "booking",
+        "project-manager",
+        "restaurant"
+      ],
       "useCase": "ผู้จัดการแก้ผังเป็นร่างแล้วเผยแพร่ทั้งฉบับ พนักงานหน้าร้านเห็นเฉพาะผังที่เผยแพร่พร้อมสถานะโต๊ะ",
-      "progressPercent": 0,
+      "progressPercent": 80,
       "ready": false,
       "readiness": "not_ready",
       "blockers": [
-        "FR-314 is planned"
+        "FR-314 is partial"
       ],
       "requirements": [
         {
           "id": "FR-314",
           "title": "Floor plan draft, check and publish versions",
-          "status": "planned",
-          "progressPercent": 0,
-          "codeCount": 0,
-          "testCount": 0
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 10,
+          "testCount": 4
         }
       ],
-      "evidence": []
+      "evidence": [
+        "apps/server/src/app/api/restaurant/floor-plan/draft/route.js",
+        "apps/server/src/app/api/restaurant/floor-plan/publish/route.js",
+        "apps/server/src/app/api/restaurant/floor-plan/route.js",
+        "apps/server/src/modules/booking/application/floor-contract.js",
+        "apps/server/src/modules/restaurant/application/floor-plan-service.js",
+        "apps/server/src/modules/restaurant/application/shared.js",
+        "apps/server/src/modules/restaurant/domain/floor-plan.js",
+        "apps/server/src/modules/restaurant/ui/EditorPanel.jsx",
+        "apps/server/src/modules/restaurant/ui/FloorConsole.jsx",
+        "apps/server/src/modules/restaurant/ui/usePlanEditor.js",
+        "apps/server/tests/e2e/fr311-restaurant-floor.spec.js",
+        "apps/server/tests/integration/fr311-floor-and-seating.test.js",
+        "apps/server/tests/integration/fr311-floor-routes.test.js",
+        "apps/server/tests/unit/restaurant-floor-domain.test.js"
+      ]
     },
     {
       "id": "FR-315",

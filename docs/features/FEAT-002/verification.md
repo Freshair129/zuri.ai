@@ -102,6 +102,7 @@ status: generated
 - [apps/server/tests/unit/procurement-routes.test.js](../../../apps/server/tests/unit/procurement-routes.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/project-list-contract.test.js](../../../apps/server/tests/unit/project-list-contract.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/projects-dashboard-ui.test.js](../../../apps/server/tests/unit/projects-dashboard-ui.test.js) — `verifies` (`test-reference`)
+- [apps/server/tests/unit/restaurant-navigation.test.js](../../../apps/server/tests/unit/restaurant-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/scm-group-navigation.test.js](../../../apps/server/tests/unit/scm-group-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/sidebar-visible-subdomains.test.js](../../../apps/server/tests/unit/sidebar-visible-subdomains.test.js) — `verifies` (`test-reference`)
 

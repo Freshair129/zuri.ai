@@ -11,7 +11,7 @@ import { recordAudit } from '@/modules/project-manager/application/audit'
 import { inBookingTransaction, lockResources } from '@/modules/booking/application/allocation-service'
 import { listBranchResources, listLiveClaims, writeResource } from '@/modules/booking/application/floor-contract'
 import { ancestorIds, descendantIds } from '@/modules/booking/domain/availability'
-import { BOOKABLE_ELEMENT_TYPES, checkPlan, emptyPlanDoc, nameKey } from '../domain/floor-plan'
+import { BOOKABLE_ELEMENT_TYPES, checkPlan, emptyPlanDoc, nameKey, parentKinds } from '../domain/floor-plan'
 import { parsePlanDoc, readPlanDoc, writePlanDoc } from './plan-document'
 import { actorOf, failure, floorScope } from './shared'
 
@@ -200,7 +200,7 @@ async function syncResources(tx, scope, doc, published, actorId, now) {
     const parentId = confirmed === undefined ? resource?.parentResourceId ?? null : confirmed === null ? null : idByKey.get(confirmed) ?? null
     if (parentId) {
       const parent = tree.get(parentId)
-      const allowed = element.type === 'TABLE' ? ['ZONE', 'ROOM'] : element.type === 'ROOM' ? ['ZONE'] : []
+      const allowed = parentKinds(element.type)
       if (!parent || !allowed.includes(parent.kind)) throw failure(422, 'RESOURCE_PARENT_INVALID')
     }
     if (resource && (resource.parentResourceId ?? null) !== parentId) {

@@ -5,9 +5,12 @@
 // @tested tests/unit/restaurant-floor-domain.test.js
 import { FLOOR_ELEMENT_TYPES } from '@/lib/validation/enums'
 
+import { UNIQUE_RESOURCE_KINDS } from '@/lib/validation/enums'
+
 export const AISLE_WARNING_CM = 90
-export const BOOKABLE_ELEMENT_TYPES = ['ZONE', 'ROOM', 'TABLE']
-export const AREA_ELEMENT_TYPES = ['ZONE', 'ROOM']
+// Zones first, then rooms, then tables: publish registers parents before children.
+export const BOOKABLE_ELEMENT_TYPES = UNIQUE_RESOURCE_KINDS
+export const AREA_ELEMENT_TYPES = UNIQUE_RESOURCE_KINDS.filter((kind) => kind !== 'TABLE')
 export const MAX_FLOORS = 10
 export const MAX_ELEMENTS_PER_FLOOR = 150
 
@@ -106,9 +109,12 @@ export function overlaps(a, b, slack = 2) {
 export const isDrawnInside = (area, element) =>
   area.key !== element.key && area.floorKey === element.floorKey && contains(area, element.x, element.y)
 
+/** A table sits in a zone or a room, a room in a zone: the kinds listed before its own. */
+export const parentKinds = (type) => UNIQUE_RESOURCE_KINDS.slice(0, Math.max(0, UNIQUE_RESOURCE_KINDS.indexOf(type)))
+
 /** The smallest area the element is drawn in. Only a suggestion: a person confirms it. */
 export function suggestParent(doc, element) {
-  const kinds = element.type === 'TABLE' ? ['ZONE', 'ROOM'] : element.type === 'ROOM' ? ['ZONE'] : []
+  const kinds = parentKinds(element.type)
   return doc.elements
     .filter((area) => kinds.includes(area.type) && isDrawnInside(area, element))
     .sort((a, b) => a.w * a.h - b.w * b.h)[0] ?? null

@@ -5,7 +5,7 @@
 // @spec ADR-131 (a parent suggested from the drawing applies only when a person confirms it)
 // @tested tests/e2e/fr311-restaurant-floor.spec.js
 
-import { ELEMENT_TYPES, suggestParent } from '../domain/floor-plan'
+import { BOOKABLE_ELEMENT_TYPES, ELEMENT_TYPES, parentKinds, suggestParent } from '../domain/floor-plan'
 import {
   addFloor, duplicateElement, patchElement, patchFloor, patchLayer, removeElement, removeFloor,
 } from './editor-ops'
@@ -34,9 +34,9 @@ function ElementForm({ editor, element, floor, onSelect }) {
   const doc = editor.doc
   const patch = (values) => editor.change((d) => patchElement(d, element.key, values))
   const style = (values) => patch({ style: { ...element.style, ...values } })
-  const bookable = ['TABLE', 'ROOM', 'ZONE'].includes(element.type)
+  const bookable = BOOKABLE_ELEMENT_TYPES.includes(element.type)
   const parents = doc.elements.filter((area) => area.floorKey === element.floorKey && area.key !== element.key
-    && (element.type === 'TABLE' ? ['ZONE', 'ROOM'] : ['ZONE']).includes(area.type))
+    && parentKinds(element.type).includes(area.type))
   const suggestion = suggestParent(doc, element)
   const onWall = ELEMENT_TYPES[element.type].onWall
   return (

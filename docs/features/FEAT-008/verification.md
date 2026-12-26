@@ -57,6 +57,7 @@ status: generated
 - [apps/server/tests/unit/project-list-contract.test.js](../../../apps/server/tests/unit/project-list-contract.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/projects-dashboard-read-model.test.js](../../../apps/server/tests/unit/projects-dashboard-read-model.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/projects-dashboard-ui.test.js](../../../apps/server/tests/unit/projects-dashboard-ui.test.js) — `verifies` (`test-reference`)
+- [apps/server/tests/unit/restaurant-navigation.test.js](../../../apps/server/tests/unit/restaurant-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/scm-group-navigation.test.js](../../../apps/server/tests/unit/scm-group-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/scope-view-context.test.js](../../../apps/server/tests/unit/scope-view-context.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/sign-out.test.js](../../../apps/server/tests/unit/sign-out.test.js) — `verifies` (`transitive`)

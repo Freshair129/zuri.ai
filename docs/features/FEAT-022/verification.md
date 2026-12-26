@@ -60,6 +60,7 @@ status: generated
 - [apps/server/tests/unit/marketing/line-sales-dashboard-service.test.js](../../../apps/server/tests/unit/marketing/line-sales-dashboard-service.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/pricing-backup.test.js](../../../apps/server/tests/unit/pricing-backup.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/procurement-routes.test.js](../../../apps/server/tests/unit/procurement-routes.test.js) — `verifies` (`transitive`)
+- [apps/server/tests/unit/restaurant-navigation.test.js](../../../apps/server/tests/unit/restaurant-navigation.test.js) — `verifies` (`transitive`)
 - [apps/server/tests/unit/sales-task-domain.test.js](../../../apps/server/tests/unit/sales-task-domain.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/sales-task-routes.test.js](../../../apps/server/tests/unit/sales-task-routes.test.js) — `verifies` (`test-reference`)
 - [apps/server/tests/unit/scm-group-navigation.test.js](../../../apps/server/tests/unit/scm-group-navigation.test.js) — `verifies` (`transitive`)

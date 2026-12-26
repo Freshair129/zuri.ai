@@ -2,14 +2,14 @@
 //   resize, duplicate, delete, floors and layers. Pure functions of the document.
 // @spec ADR-131
 // @tested tests/unit/restaurant-editor-ops.test.js
-import { clamp, ELEMENT_TYPES, snapToWall, nameKey } from '../domain/floor-plan'
+import { AREA_ELEMENT_TYPES, BOOKABLE_ELEMENT_TYPES, clamp, ELEMENT_TYPES, snapToWall, nameKey } from '../domain/floor-plan'
 
 export const newKey = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36)
 
 function nextName(doc, type) {
   const used = new Set(doc.elements.map((row) => nameKey(row.label)))
   if (type === 'TABLE') { let n = 1; while (used.has(`t${n}`)) n += 1; return `T${n}` }
-  if (type !== 'ZONE' && type !== 'ROOM') return ''
+  if (!AREA_ELEMENT_TYPES.includes(type)) return ''
   let n = 1
   const prefix = type === 'ZONE' ? 'โซน' : 'ห้อง'
   while (used.has(nameKey(`${prefix} ${n}`))) n += 1
@@ -45,7 +45,7 @@ export function duplicateElement(doc, key, copyKey = newKey()) {
   if (!source) return doc
   const floor = floorOf(doc, source.floorKey)
   const copy = {
-    ...source, key: copyKey, resourceId: null, label: ['TABLE', 'ZONE', 'ROOM'].includes(source.type) ? nextName(doc, source.type) : source.label,
+    ...source, key: copyKey, resourceId: null, label: BOOKABLE_ELEMENT_TYPES.includes(source.type) ? nextName(doc, source.type) : source.label,
     x: clamp(source.x + 60, 0, floor.widthCm), y: clamp(source.y + 60, 0, floor.heightCm), style: { ...source.style },
   }
   return { ...doc, elements: [...doc.elements, copy] }
