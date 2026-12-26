@@ -36,12 +36,12 @@
   },
   "overall": {
     "status": "partial",
-    "domainCount": 17,
-    "featureCount": 191,
+    "domainCount": 18,
+    "featureCount": 195,
     "readyFeatureCount": 121,
-    "requirementCount": 296,
+    "requirementCount": 300,
     "verifiedRequirementCount": 246,
-    "progressPercent": 91.6,
+    "progressPercent": 90.4,
     "gapCount": 105,
     "gaps": [
       {
@@ -13278,7 +13278,73 @@
       },
       "featureIds": [
         "FR-311",
-        "FR-312"
+        "FR-312",
+        "FR-313",
+        "FR-314"
+      ],
+      "featureCount": 4,
+      "readyFeatureCount": 0,
+      "progressPercent": 0
+    },
+    "shifts": {
+      "status": "verified",
+      "requirements": [],
+      "checks": {
+        "ui": {
+          "status": "not_applicable",
+          "evidence": [],
+          "gaps": []
+        },
+        "httpApi": {
+          "status": "not_applicable",
+          "evidence": [],
+          "gaps": []
+        },
+        "mcp": {
+          "status": "not_applicable",
+          "evidence": [],
+          "gaps": []
+        },
+        "runtimeContract": {
+          "status": "not_applicable",
+          "evidence": [],
+          "gaps": []
+        },
+        "jsonSchema": {
+          "status": "not_applicable",
+          "evidence": [],
+          "gaps": []
+        },
+        "database": {
+          "status": "not_applicable",
+          "evidence": [],
+          "gaps": []
+        },
+        "authorization": {
+          "status": "not_applicable",
+          "evidence": [],
+          "gaps": []
+        },
+        "tests": {
+          "status": "not_applicable",
+          "evidence": [],
+          "gaps": []
+        }
+      },
+      "evidence": [
+        "docs/domains/shifts/CHARTER.md"
+      ],
+      "gaps": [],
+      "details": {
+        "routes": 0,
+        "apiRoutes": 0,
+        "pageRoutes": 0,
+        "ownedModels": 0,
+        "featureNotes": 0
+      },
+      "featureIds": [
+        "FR-315",
+        "FR-316"
       ],
       "featureCount": 2,
       "readyFeatureCount": 0,
@@ -26961,6 +27027,122 @@
         {
           "id": "FR-312",
           "title": "Staff on duty per zone",
+          "status": "planned",
+          "progressPercent": 0,
+          "codeCount": 0,
+          "testCount": 0
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "FR-313",
+      "title": "Floor plan editor with floors, layers and typed elements: in a separate edit mode, a permitted user of a Branch builds one floor plan of several floors and system layers from walls, pillars, doors, windows, stairs, aisles, tables, bar, kitchen, toilet, plant, zone and room elements, placed by centimetre position, size, rotation and height, with every action also possible without dragging. An element for a bookable table, room or zone refers to a booking resource, keeps a stable identity across versions, and moving it changes no reservation; a parent suggested from the drawing takes effect only after a person confirms it. The top-down POS view is the first view of this one plan; a model view, when built, reads the same plan and is view-only.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-313"
+      ],
+      "primaryDomain": "restaurant",
+      "contributorDomains": [],
+      "useCase": "ผู้จัดการวาดผังร้านหลายชั้น วางโต๊ะ กำแพง ประตู ทางเดิน โซน และห้อง โดยโต๊ะที่ย้ายยังคงการจองเดิม",
+      "progressPercent": 0,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-313 is planned"
+      ],
+      "requirements": [
+        {
+          "id": "FR-313",
+          "title": "Floor plan editor with floors, layers and typed elements",
+          "status": "planned",
+          "progressPercent": 0,
+          "codeCount": 0,
+          "testCount": 0
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "FR-314",
+      "title": "Floor plan draft, check and publish versions: edits change only a draft version, concurrent edits of one draft are detected, and publishing replaces the whole plan in one audited transaction. Publishing is refused when it would remove a table, room or zone that has a seated party or a current or future allocation, or when table names are duplicated; overlapping tables and a blocked walkway are warnings. Staff and status views read only the published version, an earlier version can be copied into a new draft, and table states and staff names are computed overlays that are never stored in a plan version and never sent to a public display.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-314"
+      ],
+      "primaryDomain": "restaurant",
+      "contributorDomains": [],
+      "useCase": "ผู้จัดการแก้ผังเป็นร่างแล้วเผยแพร่ทั้งฉบับ พนักงานหน้าร้านเห็นเฉพาะผังที่เผยแพร่พร้อมสถานะโต๊ะ",
+      "progressPercent": 0,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-314 is planned"
+      ],
+      "requirements": [
+        {
+          "id": "FR-314",
+          "title": "Floor plan draft, check and publish versions",
+          "status": "planned",
+          "progressPercent": 0,
+          "codeCount": 0,
+          "testCount": 0
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "FR-315",
+      "title": "Shift schedule and live shift board: per Branch, a shift manager drafts shifts from templates or a copied week, one row per person or open shift, and publishes them, and staff see only published shifts and their own time. Overlapping shifts for one person in a Business cannot be published, even under concurrent edits, and a shift across midnight belongs to its start day. The board computes from the schedule, punches and server time who is working, late, not yet in or on break and who is next, with 5 minutes of venue-adjustable grace; lateness is visible to managers and the person only. Extra and covering shifts are labelled, and someone without a shift needs a manager to create an extra shift first. Public displays read no shift data, no pay or deduction is calculated, and shift records are separate from the cash-drawer round.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-315"
+      ],
+      "primaryDomain": "shifts",
+      "contributorDomains": [],
+      "useCase": "ผู้จัดการจัดตารางกะและดูว่าตอนนี้ใครอยู่ ใครสาย และใครมาต่อ",
+      "progressPercent": 0,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-315 is planned"
+      ],
+      "requirements": [
+        {
+          "id": "FR-315",
+          "title": "Shift schedule and live shift board",
+          "status": "planned",
+          "progressPercent": 0,
+          "codeCount": 0,
+          "testCount": 0
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "FR-316",
+      "title": "Time clock with a clock-only staff PIN: on a venue device, a person with an active Employment in the Business chooses their name and enters their PIN to record clock-in, break or clock-out, and a manager can record a punch on their behalf with a reason. A clock PIN entry needs no cashier permission, creates, unlocks or changes no Session, opens no sales function and grants nothing; wrong attempts share the POS PIN limits and are audited. Recorded times are never overwritten, a correction is a new entry with a reason and editor, a missing clock-out is never guessed, unusual punches are listed for managers, and time records are kept at least 2 years after that pay period is paid.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-316"
+      ],
+      "primaryDomain": "shifts",
+      "contributorDomains": [],
+      "useCase": "พนักงานครัวลงเวลาเข้าออกด้วย PIN บนแท็บเล็ตของร้าน โดย PIN นั้นเปิดหน้าขายไม่ได้",
+      "progressPercent": 0,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-316 is planned"
+      ],
+      "requirements": [
+        {
+          "id": "FR-316",
+          "title": "Time clock with a clock-only staff PIN",
           "status": "planned",
           "progressPercent": 0,
           "codeCount": 0,

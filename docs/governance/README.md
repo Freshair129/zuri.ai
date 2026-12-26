@@ -21,6 +21,7 @@ Generated navigation for current source documents in the governance grouping. A 
 - [Agent Approval Gateway v1](../change-requests/agent-approval/APPROVAL-GATEWAY-V1.md)
 - [Agent Factory v1 local contract](../change-requests/agent-factory/AGENT-FACTORY-V1.md)
 - [Restaurant bundle phase 0](../change-requests/booking/restaurant-bundle-phase0-20261226.md)
+- [Phase 1 screens, floor plan editor and staff shifts](../change-requests/booking/restaurant-floor-editor-and-shifts-20261226.md)
 - [Staff on duty per zone](../change-requests/booking/restaurant-staff-zone-assignment-20261226.md)
 - [Standard Business Template v1](../change-requests/business-provisioning/STANDARD-BUSINESS-TEMPLATE-V1.md)
 - [CR-001 — Sales, Conversation Intelligence, Engagement & Finance Domains](../change-requests/CR-001-SALES-REVENUE-INTELLIGENCE-DOMAINS.md)

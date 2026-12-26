@@ -2,12 +2,15 @@
 id: ZAI:FLOOR-PLAN-EDITOR-DESIGN-20261226
 title: Visual floor plan - comparison of two prototypes and recommendation
 version: "1.0.0"
-status: candidate-design-source
+status: beta
+source_of_truth: false
+prior_art: none-found (npm run docs:find -- "floor plan editor")
 created_at: "2026-12-26"
 last_update: "2026-12-26"
 author: Opus design agent
+doc_type: design
 attributes:
-  doc_type: design-source
+  doc_type: design
   domain: restaurant
 ---
 
