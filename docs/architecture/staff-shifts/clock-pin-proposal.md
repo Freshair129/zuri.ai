@@ -1,11 +1,11 @@
 ---
 id: ZAI:STAFF-SHIFTS-CLOCK-PIN-PROPOSAL-20261226
 title: Clock PIN and venue tablet proposal for identity review
-version: "0.1.0"
-status: draft
+version: "0.2.0"
+status: withdrawn
 source_of_truth: false
 created_at: "2026-12-26"
-last_update: "2026-12-26"
+last_update: "2026-12-27"
 author: Claude Sonnet 5.6
 doc_type: architecture
 attributes:
@@ -20,7 +20,12 @@ relations:
 
 # Clock PIN and venue tablet: proposal for identity review
 
-This is a proposal. Nothing here is approved or implemented. It answers the three
+**Withdrawn on 2026-12-27.** The owner does not want the PIN system
+([change request](../../change-requests/booking/drop-pin-clock-20261227.md)).
+Nothing below is to be built; it is kept as a record. It does not design a
+fingerprint scanner integration.
+
+This was a proposal. Nothing here was approved or implemented. It answered the three
 questions [ADR-132](../../decisions/ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md)
 leaves open before [FR-316](../../requirements/FR-316.md) can be built.
 
