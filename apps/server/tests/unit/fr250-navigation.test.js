@@ -124,8 +124,10 @@ describe('FR-250 Projects & Work navigation registry', () => {
     expect(resources.plannedProjectTabs.every((tab) => !Object.prototype.hasOwnProperty.call(tab, 'suffix'))).toBe(true)
     expect(deliveryDesign.projectTabs).toEqual([
       { id: 'dd.domains', label: 'โดเมนการดำเนินงาน', suffix: '/domain-view', readOnly: true },
-      { id: 'dd.features', label: 'ฟีเจอร์', suffix: '/feature-view', readOnly: true },
+      { id: 'dd.features', label: 'ฟีเจอร์', suffix: '/feature-view' },
     ])
+    expect(deliveryDesign.projectTabs.find((tab) => tab.id === 'dd.features')).not.toHaveProperty('readOnly')
+    expect(deliveryDesign.projectTabs.find((tab) => tab.id === 'dd.domains').readOnly).toBe(true)
     expect(deliveryDesign.plannedProjectTabs.map((tab) => tab.label)).toEqual([
       'ข้อกำหนด',
       'สถาปัตยกรรม',
