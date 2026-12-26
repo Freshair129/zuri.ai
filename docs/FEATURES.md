@@ -1226,6 +1226,26 @@ also rejects retired classification terminology in live authoritative documents.
     "id": "FR-312",
     "primaryDomain": "restaurant",
     "useCase": "มอบหมายพนักงานประจำโซนในกะ และเห็นชื่อบนผังร้าน (วางแผนไว้)"
+  },
+  {
+    "id": "FR-313",
+    "primaryDomain": "restaurant",
+    "useCase": "ผู้จัดการวาดผังร้านหลายชั้น วางโต๊ะ กำแพง ประตู ทางเดิน โซน และห้อง โดยโต๊ะที่ย้ายยังคงการจองเดิม"
+  },
+  {
+    "id": "FR-314",
+    "primaryDomain": "restaurant",
+    "useCase": "ผู้จัดการแก้ผังเป็นร่างแล้วเผยแพร่ทั้งฉบับ พนักงานหน้าร้านเห็นเฉพาะผังที่เผยแพร่พร้อมสถานะโต๊ะ"
+  },
+  {
+    "id": "FR-315",
+    "primaryDomain": "shifts",
+    "useCase": "ผู้จัดการจัดตารางกะและดูว่าตอนนี้ใครอยู่ ใครสาย และใครมาต่อ"
+  },
+  {
+    "id": "FR-316",
+    "primaryDomain": "shifts",
+    "useCase": "พนักงานครัวลงเวลาเข้าออกด้วย PIN บนแท็บเล็ตของร้าน โดย PIN นั้นเปิดหน้าขายไม่ได้"
   }
 ]
 ```
