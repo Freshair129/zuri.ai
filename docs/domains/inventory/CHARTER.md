@@ -212,8 +212,9 @@ another, an intake that does not know the SKU exists. Since ADR-083:
   the source location's own ledger sum holds (units, serials and lots), so a
   transfer cannot move a location below zero. The same bound applies to a manual
   issue, de-kitting and work-order consumption that name a source; an issue that
-  names none is bounded Business-wide. A POS sale is not bounded by its location
-  yet. A work order naming one location is released only if that location holds the
+  names none is bounded Business-wide. A POS sale takes
+  from its location first and then from unlocated stock (goods receipts name no
+  location yet), one row for each, and is refused when both together are short. A work order naming one location is released only if that location holds the
   stock it will consume. A work order returns only what its own ledger rows still show at the work
   location, and a `BLOCKED_SHORTAGE` run takes no second completion.
 - `CustomizationWorkOrder`, `KittingWorkOrder` — work in progress (FR-176,

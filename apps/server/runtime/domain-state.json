@@ -3578,7 +3578,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 9,
-          "testCount": 12
+          "testCount": 14
         },
         {
           "id": "FR-186",
@@ -6644,8 +6644,8 @@
           "title": "Atomic POS checkout composes existing Commerce orders, pending payments and Inventory",
           "declared": "n/a",
           "status": "verified",
-          "codeCount": 2,
-          "testCount": 12
+          "codeCount": 3,
+          "testCount": 14
         },
         {
           "id": "FR-184",
@@ -10715,7 +10715,7 @@
           "declared": "n/a",
           "status": "verified",
           "codeCount": 2,
-          "testCount": 12
+          "testCount": 14
         },
         {
           "id": "FR-184",
@@ -24344,8 +24344,8 @@
           "title": "Atomic POS checkout composes existing Commerce orders, pending payments and Inventory",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 14,
-          "testCount": 12
+          "codeCount": 15,
+          "testCount": 14
         }
       ],
       "evidence": [
@@ -24360,13 +24360,16 @@
         "apps/server/src/modules/commerce/components/UnsureSale.jsx",
         "apps/server/src/modules/commerce/components/phone/PosPhone.jsx",
         "apps/server/src/modules/commerce/components/tablet/PosTablet.jsx",
+        "apps/server/src/modules/inventory/application/inventory-stock-service.js",
         "apps/server/src/modules/inventory/application/scm-core-facade.js",
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/src/modules/project-manager/application/branch-reference-reader.js",
         "apps/server/tests/e2e/fr186-billing-pos.spec.js",
         "apps/server/tests/e2e/fr299-mobile-pos.spec.js",
         "apps/server/tests/e2e/fr300-tablet-pos.spec.js",
+        "apps/server/tests/integration/fr155-inventory-stock.test.js",
         "apps/server/tests/integration/fr183-pos.test.js",
+        "apps/server/tests/integration/fr184-inventory-stocktake.test.js",
         "apps/server/tests/integration/fr186-billing.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
         "apps/server/tests/integration/scm-core-facade-http.test.js",

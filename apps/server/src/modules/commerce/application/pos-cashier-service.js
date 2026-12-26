@@ -24,8 +24,9 @@ import { ORDER_SELECT, orderDto } from './sales-order-service'
 // all in one transaction. Cash change is integer-satang exact. CASH is VERIFIED
 // at checkout by the cashier who took it (ADR-126, the one POS exemption from
 // FR-196, audited as selfVerified); every other method stays PENDING for the
-// existing FR-163 verifier.
-// @spec ADR-065; ADR-126; BR-001; BR-002; SEC-001
+// existing FR-163 verifier. A counted line takes from the chosen location
+// first, then from unlocated stock, and is refused when both together are short.
+// @spec ADR-065; ADR-126; BR-001; BR-002; BR-026; SEC-001
 // @tested tests/integration/fr183-pos.test.js
 
 const failure = (status, message) => Object.assign(new Error(message), { status })
@@ -180,7 +181,7 @@ export async function checkoutPosSale(businessId, input, { viewer, db = prisma, 
         sourceLocationId: location.id,
         salesOrderId: order.id,
         customerId: customer?.id ?? null,
-      }, { viewer })
+      }, { viewer, unlocatedFallback: true })
       stockDeductions.push({ productId: line.product.id, code: line.product.code, quantity: line.qty, movementIds: movement.movements.map((row) => row.id), onHandAfter: movement.onHandAfter })
     }
     if (stockDeductions.length) await tx.salesOrder.update({ where: { id: order.id }, data: { stockIssuedAt: now } })

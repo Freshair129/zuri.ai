@@ -38,6 +38,7 @@ const PAYMENT_LABEL = { TRANSFER: 'โอนเงิน', CASH: 'เงิน�
 const SALE_REFUSAL = {
   SESSION_LOCKED: 'จอล็อกอยู่ — บิลยังไม่ได้บันทึก ปลดล็อกแล้วกดบันทึกอีกครั้ง',
   POS_ACTOR_MISMATCH: 'ผู้ใช้เครื่องเปลี่ยนแล้ว — บิลยังไม่ได้บันทึก ตรวจชื่อแล้วกดบันทึกอีกครั้ง',
+  INVENTORY_LOCATION_INSUFFICIENT_STOCK: 'คลังที่เลือกและของที่ไม่ระบุจุดรวมกันมีไม่พอ ตรวจยอดหรือโอนของเข้าคลังนี้ก่อน',
 }
 const money = (value) => new Intl.NumberFormat('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value) || 0)
 async function api(url, method = 'GET', body) {
