@@ -871,5 +871,5 @@ export const SHIFT_SOURCES = ['PLANNED', 'EXTRA']
 export const STAFF_WORK_TERMS = ['REGULAR', 'PART_TIME', 'TEMPORARY']
 export const SHIFT_RECORD_STATUSES = ['ACTIVE', 'ARCHIVED']
 export const TIME_PUNCH_TYPES = ['IN', 'BREAK_START', 'BREAK_END', 'OUT']
-// PIN punches are FR-316 work that waits for the identity review (ADR-132).
+// No PIN time clock: it was withdrawn (ADR-132). Manager entry is the only method.
 export const TIME_PUNCH_METHODS = ['MANAGER']
