@@ -17,15 +17,19 @@ checked_base_revision: "e8a00190bb72a6866e127c22643b3e4c78755835"
 
 A candidate plan for owner review. It decides nothing, allocates no ids,
 registers no requirement and changes no code. `ESI-*` keys are proposal-local.
+The owner approved its sequence and slice ESI-00 on 2027-01-01; that slice is
+[ADR-133](../decisions/ADR-133-EXTERNAL-SERVICE-INTEGRATION-BOUNDARY.md) and
+[FR-317 to FR-320](../change-requests/integration/external-service-integration-20270101.md).
+Decisions D1 to D6 stay open.
 It is a sequencing plan, not a task-by-task build plan: each slice gets its own
 FR, design and tests after the plan and the decisions in section 6 are agreed.
 
 ## 1. Scope
 
-An outside service, with its own server, web pages and Android app, stays a
+An outside service, with its own server and clients, stays a
 separate system and uses zuri-ai for the shared core (accounts, tenants, stock,
 customers, billing) over an API and events. It must keep working while zuri-ai
-is unreachable and catch up later. High-frequency telemetry and photos stay
+is unreachable and catch up later. Bulk operational data and media stay
 outside zuri-ai.
 
 | Key | Requirement (version 1) |
@@ -36,7 +40,7 @@ outside zuri-ai.
 | R4 | Tenant isolation enforced by the database on every surface opened to outside callers |
 | R5 | Rate limits and quotas per client and per tenant; per-tenant usage metering |
 | R6 | A versioned public API described in OpenAPI |
-| R7 | What stock and inventory exists, and what a car workshop's parts stock still needs |
+| R7 | What stock and inventory exists, and what a workshop's parts stock still needs |
 
 **Method and limits.** Static reading of `main` at `e8a00190b`. Nothing was
 executed against any database or deployment, and no environment or key file was
@@ -68,7 +72,8 @@ Exists:
   refresh token, accepted only by `/api/plugin/auth/capabilities`.
 
 Missing: scopes, business restriction, expiry, rotation and creator on the API
-key; a record of which key made each write (`actorId` is null for key writes);
+key; the key as audit actor (`actorId` is null for key writes; the key id is
+only in the import receipt payload);
 a client registry; refresh tokens; a bearer user session on business routes.
 
 ### R2 — outbound events
@@ -168,7 +173,7 @@ transfers, reservations and available-to-promise, stocktakes, reorder point and
 quantity, moving-average cost, suppliers, purchase orders, goods receipts, sales
 orders, payments, billing documents and POS.
 
-Missing for a car workshop:
+Missing for a workshop:
 
 | Gap | Note |
 |---|---|

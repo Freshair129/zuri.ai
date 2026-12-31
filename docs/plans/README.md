@@ -36,7 +36,7 @@ rewrite those pinned rows or move their consumed paths.
 
 ## Current implementation plans
 
-- [External service integration plan](EXTERNAL-SERVICE-INTEGRATION-PLAN-20261231.md): candidate (`source_of_truth: false`). Gap assessment, proposed design, ordered slices, risks and open decisions; nothing is approved.
+- [External service integration plan](EXTERNAL-SERVICE-INTEGRATION-PLAN-20261231.md): candidate (`source_of_truth: false`). Gap assessment, proposed design, ordered slices, risks and open decisions; the owner approved the sequence and ESI-00, D1 to D6 stay open.
 
 - [PM domain review and plan](PM-DOMAIN-REVIEW-AND-PLAN-20261225.md): candidate (`source_of_truth: false`). Findings, per-menu status, ordered slices and owner decisions; the owner selected S0, S1 and S4 on 2026-12-25.
 
