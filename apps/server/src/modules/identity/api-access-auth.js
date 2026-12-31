@@ -2,6 +2,13 @@ import { createHash, randomBytes } from 'node:crypto'
 import prisma from '../../lib/db.js'
 import { isInstallationOperator, ownsTenant } from './viewer-authority.js'
 import { recordAudit } from '../project-manager/application/audit.js'
+import {
+  isServiceCredential,
+  parseServiceBinding,
+  parseServiceGrant,
+  parseRotationOverlapMs,
+  SERVICE_CREDENTIAL_SCOPES,
+} from './service-credential-policy.js'
 
 // @req FR-106 — a bearer credential scoped to exactly one Tenant lets an
 // enterprise integrator authenticate to the FR-019 Enterprise API
@@ -15,8 +22,13 @@ import { recordAudit } from '../project-manager/application/audit.js'
 // because FR-106 names owners as minters and an owner has no shell on the
 // installation host. Mint and revoke are audited; the audit stream never
 // carries token material in any form.
-// @spec SEC-006, SEC-001, BR-002, ADR-047
-// @tested tests/unit/api-access-auth.test.js, tests/integration/enterprise-api-auth.test.js
+// @req FR-317 — the same table also holds scoped service credentials for an
+// outside service. The two kinds never cross: a credential with scopes is
+// invisible to the Enterprise API resolver, and an unscoped key is invisible to
+// the service-credential resolver.
+// @spec SEC-006, SEC-001, BR-002, ADR-047, ADR-133
+// @tested tests/unit/api-access-auth.test.js, tests/integration/enterprise-api-auth.test.js,
+//   tests/integration/fr317-service-credential.test.js
 
 export const API_ACCESS_KEY_PREFIX = 'apik'
 const KEY_SECRET_BYTES = 24
@@ -26,6 +38,13 @@ const KEY_PREFIX_LENGTH = API_ACCESS_KEY_PREFIX.length + 1 + 8
 
 function hashKey(rawKey) {
   return createHash('sha256').update(rawKey, 'utf8').digest('hex')
+}
+
+// A service credential is stored under its own hash domain. A release from before
+// FR-317 looks keys up by the plain hash and ignores scopes and expiry, so after a
+// rollback it must find nothing rather than a Tenant-wide, permanent key.
+function hashServiceKey(rawKey) {
+  return hashKey(`svc:${rawKey}`)
 }
 
 function failure(status, message) {
@@ -54,7 +73,18 @@ function mayGovernKeys(viewer, tenantId) {
  * (`scripts/mint-api-access-key.mjs`) passes the operator capability the
  * person at the machine already holds (the ADR-016 local premise).
  */
-export async function mintApiAccessKey({ label, tenantId, viewer, db = prisma } = {}) {
+function newSecret(hash) {
+  const rawKey = `${API_ACCESS_KEY_PREFIX}_${randomBytes(KEY_SECRET_BYTES).toString('base64url')}`
+  return { rawKey, keyHash: hash(rawKey), keyPrefix: rawKey.slice(0, KEY_PREFIX_LENGTH) }
+}
+
+/** What a caller is told about a service credential; empty for an Enterprise key. */
+function grantView(row) {
+  if (!isServiceCredential(row)) return {}
+  return { ...parseServiceBinding(row), expiresAt: row.expiresAt?.toISOString() ?? null }
+}
+
+export async function mintApiAccessKey({ label, tenantId, viewer, scopes, businessIds, expiresAt, db = prisma, now = new Date() } = {}) {
   if (typeof label !== 'string' || !label.trim()) throw failure(400, 'API_ACCESS_KEY_LABEL_REQUIRED')
   if (typeof tenantId !== 'string' || !tenantId.trim()) throw failure(400, 'API_ACCESS_KEY_TENANT_REQUIRED')
   // Authority before existence: an unauthorized caller learns nothing about
@@ -65,13 +95,29 @@ export async function mintApiAccessKey({ label, tenantId, viewer, db = prisma } 
   const tenant = await db.tenant.findUnique({ where: { id: tenantId }, select: { id: true } })
   if (!tenant) throw failure(404, 'TENANT_NOT_FOUND')
 
-  const rawKey = `${API_ACCESS_KEY_PREFIX}_${randomBytes(KEY_SECRET_BYTES).toString('base64url')}`
+  // FR-317: naming any part of a grant asks for a service credential, which
+  // then needs all of it. A partial request never becomes a Tenant-wide key.
+  const grant = [scopes, businessIds, expiresAt].some((value) => value !== undefined)
+    ? parseServiceGrant({ scopes, businessIds, expiresAt, now })
+    : null
+  if (grant) {
+    const known = await db.business.count({ where: { id: { in: grant.businessIds }, tenantId } })
+    if (known !== grant.businessIds.length) throw failure(400, 'API_ACCESS_KEY_BUSINESS_INVALID')
+  }
+
+  const { rawKey, keyHash, keyPrefix } = newSecret(grant ? hashServiceKey : hashKey)
   const row = await db.apiAccessKey.create({
     data: {
       label: label.trim(),
       tenantId,
-      keyHash: hashKey(rawKey),
-      keyPrefix: rawKey.slice(0, KEY_PREFIX_LENGTH),
+      keyHash,
+      keyPrefix,
+      createdById: viewer?.principal?.id ?? null,
+      ...(grant && {
+        scopesJson: JSON.stringify(grant.scopes),
+        businessIdsJson: JSON.stringify(grant.businessIds),
+        expiresAt: grant.expiresAt,
+      }),
     },
   })
   await recordAudit(db, {
@@ -81,11 +127,62 @@ export async function mintApiAccessKey({ label, tenantId, viewer, db = prisma } 
     // No token material here in any form — not even the display prefix. The
     // audit stream answers "who minted a key for which Tenant, when", never
     // anything about the secret.
-    payload: { tenantId: row.tenantId, label: row.label },
+    payload: { tenantId: row.tenantId, label: row.label, ...grantView(row) },
     actorId: viewer?.principal?.id ?? null,
+    tenantId: row.tenantId,
   })
 
-  return { id: row.id, key: rawKey, label: row.label, tenantId: row.tenantId }
+  return { id: row.id, key: rawKey, label: row.label, tenantId: row.tenantId, ...grantView(row) }
+}
+
+/**
+ * Replace a service credential (FR-317). The successor keeps the scopes and
+ * Businesses; the old secret stays valid for a short overlap so the consumer can
+ * switch without an outage, and never past its own expiry. One successor per
+ * credential. An Enterprise key has no grant to carry and is not rotatable here.
+ */
+export async function rotateServiceCredential(id, { viewer, overlapHours, expiresAt, db = prisma, now = new Date() } = {}) {
+  if (typeof id !== 'string' || !id.trim()) throw failure(404, 'API_ACCESS_KEY_NOT_FOUND')
+  const row = await db.apiAccessKey.findUnique({ where: { id } })
+  if (!row || !mayGovernKeys(viewer, row.tenantId)) throw failure(404, 'API_ACCESS_KEY_NOT_FOUND')
+  const overlapMs = parseRotationOverlapMs(overlapHours)
+  if (!isServiceCredential(row) || row.status !== 'ACTIVE' || row.replacedById || !(row.expiresAt > now)) {
+    throw failure(409, 'API_ACCESS_KEY_NOT_ROTATABLE')
+  }
+  const grant = parseServiceGrant({ ...parseServiceBinding(row), expiresAt: expiresAt ?? row.expiresAt, now })
+
+  const { rawKey, keyHash, keyPrefix } = newSecret(hashServiceKey)
+  const successor = await db.$transaction(async (tx) => {
+    const created = await tx.apiAccessKey.create({
+      data: {
+        label: row.label,
+        tenantId: row.tenantId,
+        keyHash,
+        keyPrefix,
+        createdById: viewer?.principal?.id ?? null,
+        scopesJson: row.scopesJson,
+        businessIdsJson: row.businessIdsJson,
+        expiresAt: grant.expiresAt,
+      },
+    })
+    const overlapEnd = new Date(Math.min(row.expiresAt.getTime(), now.getTime() + overlapMs))
+    const claimed = await tx.apiAccessKey.updateMany({
+      where: { id: row.id, status: 'ACTIVE', replacedById: null },
+      data: { replacedById: created.id, expiresAt: overlapEnd },
+    })
+    if (claimed.count !== 1) throw failure(409, 'API_ACCESS_KEY_NOT_ROTATABLE')
+    await recordAudit(tx, {
+      entityType: 'API_ACCESS_KEY',
+      entityId: row.id,
+      action: 'API_ACCESS_KEY_ROTATED',
+      payload: { tenantId: row.tenantId, successorId: created.id, successor: grantView(created), previousEndsAt: overlapEnd.toISOString() },
+      actorId: viewer?.principal?.id ?? null,
+      tenantId: row.tenantId,
+    })
+    return created
+  })
+
+  return { id: successor.id, key: rawKey, label: successor.label, tenantId: successor.tenantId, ...grantView(successor) }
 }
 
 /**
@@ -128,9 +225,14 @@ export async function listApiAccessKeys({ viewer, db = prisma } = {}) {
     select: {
       id: true, label: true, tenantId: true, keyPrefix: true,
       status: true, createdAt: true, revokedAt: true, lastUsedAt: true,
+      scopesJson: true, businessIdsJson: true, expiresAt: true, replacedById: true,
     },
   })
-  return { tenants, keys: rows }
+  const keys = rows.map(({ scopesJson, businessIdsJson, ...row }) => ({
+    ...row,
+    ...(isServiceCredential({ scopesJson }) ? parseServiceBinding({ scopesJson, businessIdsJson }) : {}),
+  }))
+  return { tenants, keys }
 }
 
 /**
@@ -161,6 +263,7 @@ export async function revokeApiAccessKey(id, { reason = 'REVOKED', viewer, db = 
       action: 'API_ACCESS_KEY_REVOKED',
       payload: { tenantId: row.tenantId, label: row.label, reason },
       actorId: viewer?.principal?.id ?? null,
+      tenantId: row.tenantId,
     })
   }
   return { id: row.id, revoked }
@@ -190,13 +293,41 @@ export async function resolveApiAccessViewer(request, { db = prisma } = {}) {
   const token = bearerToken(request)
   if (!token || !token.startsWith(`${API_ACCESS_KEY_PREFIX}_`)) return null
 
-  const row = await db.apiAccessKey.findUnique({ where: { keyHash: hashKey(token) } })
-  if (!row || row.status !== 'ACTIVE') return null
+  const row = await findActiveKey(hashKey(token), db)
+  if (!row || isServiceCredential(row)) return null
 
-  await db.apiAccessKey.updateMany({
-    where: { id: row.id, status: 'ACTIVE' },
-    data: { lastUsedAt: new Date() },
-  })
-
+  await markUsed(row.id, db)
   return { isApiAccess: true, tenantId: row.tenantId, serviceAccountId: row.id }
+}
+
+async function findActiveKey(keyHash, db, now = new Date()) {
+  const row = await db.apiAccessKey.findUnique({ where: { keyHash } })
+  if (!row || row.status !== 'ACTIVE') return null
+  if (row.expiresAt && row.expiresAt <= now) return null
+  return row
+}
+
+async function markUsed(id, db) {
+  await db.apiAccessKey.updateMany({ where: { id, status: 'ACTIVE' }, data: { lastUsedAt: new Date() } })
+}
+
+/**
+ * Resolve a FR-317 service credential for one named scope. A route must name the
+ * scope it needs; there is no "any scope" form. No usable credential answers
+ * `null`; a usable one without the scope is refused with 403. The viewer carries
+ * no `isApiAccess` and no Business visibility, so no existing predicate grants it
+ * anything.
+ */
+export async function resolveServiceCredential(request, { scope, db = prisma, now = new Date() } = {}) {
+  if (!SERVICE_CREDENTIAL_SCOPES.includes(scope)) throw new Error('SERVICE_SCOPE_REQUIRED')
+  const token = bearerToken(request)
+  if (!token || !token.startsWith(`${API_ACCESS_KEY_PREFIX}_`)) return null
+
+  const row = await findActiveKey(hashServiceKey(token), db, now)
+  if (!row || !isServiceCredential(row)) return null
+  const binding = parseServiceBinding(row)
+  if (!binding.scopes.includes(scope)) throw failure(403, 'API_ACCESS_KEY_SCOPE_DENIED')
+
+  await markUsed(row.id, db)
+  return { isServiceCredential: true, tenantId: row.tenantId, ...binding, serviceAccountId: row.id }
 }

@@ -4608,6 +4608,13 @@ model ApiAccessKey {
   revokeReason String?
   lastUsedAt   DateTime?
   version      Int       @default(1)
+  /// @req FR-317 — set together for a service credential; all null for an
+  /// Enterprise API key (FR-106), which keeps its Tenant-wide behaviour.
+  scopesJson      String?
+  businessIdsJson String?
+  expiresAt       DateTime?
+  createdById     String?
+  replacedById    String?
 
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 

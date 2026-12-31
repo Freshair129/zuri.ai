@@ -41,8 +41,8 @@
     "readyFeatureCount": 121,
     "requirementCount": 304,
     "verifiedRequirementCount": 246,
-    "progressPercent": 91.6,
-    "gapCount": 136,
+    "progressPercent": 91.8,
+    "gapCount": 138,
     "gaps": [
       {
         "domain": "agent",
@@ -1285,6 +1285,24 @@
           "apps/server/tests/unit/shifts/shifts-labels.test.js",
           "apps/server/tests/unit/shifts/shifts-migration.test.js",
           "apps/server/tests/unit/shifts/shifts-routes.test.js"
+        ]
+      },
+      {
+        "domain": "identity",
+        "id": "REQ-FR-317",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-317 is partial",
+        "evidence": [
+          "apps/server/src/modules/identity/api-access-auth.js",
+          "apps/server/src/modules/identity/service-credential-policy.js",
+          "apps/server/tests/integration/enterprise-api-auth.test.js",
+          "apps/server/tests/integration/fr317-service-credential.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/phase-b-recovery.test.js",
+          "apps/server/tests/unit/api-access-auth.test.js",
+          "apps/server/tests/unit/api-access-key-migration.test.js",
+          "apps/server/tests/unit/api-access-key-routes.test.js"
         ]
       },
       {
@@ -3285,6 +3303,24 @@
         ]
       },
       {
+        "domain": "project-manager",
+        "id": "REQ-FR-317",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-317 is partial",
+        "evidence": [
+          "apps/server/src/app/api/platform/api-access-keys/[id]/rotate/route.js",
+          "apps/server/src/app/api/platform/api-access-keys/route.js",
+          "apps/server/tests/integration/enterprise-api-auth.test.js",
+          "apps/server/tests/integration/fr317-service-credential.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/phase-b-recovery.test.js",
+          "apps/server/tests/unit/api-access-auth.test.js",
+          "apps/server/tests/unit/api-access-key-migration.test.js",
+          "apps/server/tests/unit/api-access-key-routes.test.js"
+        ]
+      },
+      {
         "domain": "restaurant",
         "id": "CONTRACT-001",
         "severity": "medium",
@@ -3982,7 +4018,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 429,
+            "openApiPaths": 430,
             "missingFromOpenApi": 0
           }
         },
@@ -5333,7 +5369,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 429,
+            "openApiPaths": 430,
             "missingFromOpenApi": 0
           }
         },
@@ -7066,6 +7102,25 @@
             "apps/server/tests/unit/shifts/shifts-migration.test.js",
             "apps/server/tests/unit/shifts/shifts-routes.test.js"
           ]
+        },
+        {
+          "id": "FR-317",
+          "title": "Tenant service credential for an outside service",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 2,
+          "testCount": 7,
+          "evidence": [
+            "apps/server/src/modules/identity/api-access-auth.js",
+            "apps/server/src/modules/identity/service-credential-policy.js",
+            "apps/server/tests/integration/enterprise-api-auth.test.js",
+            "apps/server/tests/integration/fr317-service-credential.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/unit/api-access-auth.test.js",
+            "apps/server/tests/unit/api-access-key-migration.test.js",
+            "apps/server/tests/unit/api-access-key-routes.test.js"
+          ]
         }
       ],
       "checks": {
@@ -7109,7 +7164,7 @@
           "details": {
             "routes": 39,
             "inventoried": 37,
-            "openApiPaths": 429,
+            "openApiPaths": 430,
             "missingFromOpenApi": 1
           }
         },
@@ -7741,6 +7796,23 @@
             "apps/server/tests/unit/shifts/shifts-migration.test.js",
             "apps/server/tests/unit/shifts/shifts-routes.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-317",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-317 is partial",
+          "evidence": [
+            "apps/server/src/modules/identity/api-access-auth.js",
+            "apps/server/src/modules/identity/service-credential-policy.js",
+            "apps/server/tests/integration/enterprise-api-auth.test.js",
+            "apps/server/tests/integration/fr317-service-credential.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/unit/api-access-auth.test.js",
+            "apps/server/tests/unit/api-access-key-migration.test.js",
+            "apps/server/tests/unit/api-access-key-routes.test.js"
+          ]
         }
       ],
       "details": {
@@ -7783,7 +7855,7 @@
       ],
       "featureCount": 29,
       "readyFeatureCount": 18,
-      "progressPercent": 92.1
+      "progressPercent": 94.2
     },
     "integration": {
       "status": "partial",
@@ -8170,7 +8242,7 @@
           "details": {
             "routes": 19,
             "inventoried": 19,
-            "openApiPaths": 429,
+            "openApiPaths": 430,
             "missingFromOpenApi": 0
           }
         },
@@ -8755,7 +8827,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 429,
+            "openApiPaths": 430,
             "missingFromOpenApi": 0
           }
         },
@@ -10044,7 +10116,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 429,
+            "openApiPaths": 430,
             "missingFromOpenApi": 0
           }
         },
@@ -10286,7 +10358,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 429,
+            "openApiPaths": 430,
             "missingFromOpenApi": 0
           }
         },
@@ -10540,7 +10612,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 429,
+            "openApiPaths": 430,
             "missingFromOpenApi": 0
           }
         },
@@ -10950,7 +11022,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 429,
+            "openApiPaths": 430,
             "missingFromOpenApi": 0
           }
         },
@@ -11248,7 +11320,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 429,
+            "openApiPaths": 430,
             "missingFromOpenApi": 0
           }
         },
@@ -14186,6 +14258,25 @@
             "apps/server/tests/unit/shifts/shifts-migration.test.js",
             "apps/server/tests/unit/shifts/shifts-routes.test.js"
           ]
+        },
+        {
+          "id": "FR-317",
+          "title": "Tenant service credential for an outside service",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 2,
+          "testCount": 7,
+          "evidence": [
+            "apps/server/src/app/api/platform/api-access-keys/[id]/rotate/route.js",
+            "apps/server/src/app/api/platform/api-access-keys/route.js",
+            "apps/server/tests/integration/enterprise-api-auth.test.js",
+            "apps/server/tests/integration/fr317-service-credential.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/unit/api-access-auth.test.js",
+            "apps/server/tests/unit/api-access-key-migration.test.js",
+            "apps/server/tests/unit/api-access-key-routes.test.js"
+          ]
         }
       ],
       "checks": {
@@ -14239,9 +14330,9 @@
             }
           ],
           "details": {
-            "routes": 243,
-            "inventoried": 231,
-            "openApiPaths": 429,
+            "routes": 244,
+            "inventoried": 232,
+            "openApiPaths": 430,
             "missingFromOpenApi": 0
           }
         },
@@ -14306,8 +14397,8 @@
             }
           ],
           "details": {
-            "mutations": 180,
-            "guardedMutations": 178,
+            "mutations": 181,
+            "guardedMutations": 179,
             "reads": 114,
             "unguardedReads": 16
           }
@@ -15708,11 +15799,28 @@
             "apps/server/tests/unit/shifts/shifts-migration.test.js",
             "apps/server/tests/unit/shifts/shifts-routes.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-317",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-317 is partial",
+          "evidence": [
+            "apps/server/src/app/api/platform/api-access-keys/[id]/rotate/route.js",
+            "apps/server/src/app/api/platform/api-access-keys/route.js",
+            "apps/server/tests/integration/enterprise-api-auth.test.js",
+            "apps/server/tests/integration/fr317-service-credential.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/unit/api-access-auth.test.js",
+            "apps/server/tests/unit/api-access-key-migration.test.js",
+            "apps/server/tests/unit/api-access-key-routes.test.js"
+          ]
         }
       ],
       "details": {
-        "routes": 303,
-        "apiRoutes": 243,
+        "routes": 304,
+        "apiRoutes": 244,
         "pageRoutes": 60,
         "ownedModels": 53,
         "featureNotes": 45
@@ -30753,25 +30861,40 @@
         "FR-317"
       ],
       "primaryDomain": "identity",
-      "contributorDomains": [],
+      "contributorDomains": [
+        "identity",
+        "project-manager"
+      ],
       "useCase": "A tenant owner issues an outside service its own scoped, expiring and revocable credential with limits and usage counts.",
-      "progressPercent": 0,
+      "progressPercent": 80,
       "ready": false,
       "readiness": "not_ready",
       "blockers": [
-        "FR-317 is planned"
+        "FR-317 is partial"
       ],
       "requirements": [
         {
           "id": "FR-317",
           "title": "Tenant service credential for an outside service",
-          "status": "planned",
-          "progressPercent": 0,
-          "codeCount": 0,
-          "testCount": 0
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 4,
+          "testCount": 7
         }
       ],
-      "evidence": []
+      "evidence": [
+        "apps/server/src/app/api/platform/api-access-keys/[id]/rotate/route.js",
+        "apps/server/src/app/api/platform/api-access-keys/route.js",
+        "apps/server/src/modules/identity/api-access-auth.js",
+        "apps/server/src/modules/identity/service-credential-policy.js",
+        "apps/server/tests/integration/enterprise-api-auth.test.js",
+        "apps/server/tests/integration/fr317-service-credential.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/integration/phase-b-recovery.test.js",
+        "apps/server/tests/unit/api-access-auth.test.js",
+        "apps/server/tests/unit/api-access-key-migration.test.js",
+        "apps/server/tests/unit/api-access-key-routes.test.js"
+      ]
     },
     {
       "id": "FR-318",

@@ -897,3 +897,15 @@ migration is written, not applied (ADR-057).
 - Current 241-table binding: schema `a65161f52632888c53aa218899a4c74a0ba8a34d18369a603a28b17d06bdd29e`, target `c0757dac02903711589db19aa1a0537b58877adec4c43a9c24c433fe42364111`.
 - Both values were recomputed with the loader's own portable-schema rule. This is a mechanical hash check only.
 - The previous binding remains historical and is refused by the current loader and adapters.
+
+## Service credential column rebind (2027-01-01)
+
+FR-317 (ADR-133) adds five nullable columns to the portable `ApiAccessKey` table.
+The census stays at 241 application tables. This static binding does not
+authorize a live migration or recovery/erasure operation; the matching Supabase
+migration is written, not applied (ADR-057).
+
+- Previous binding: schema `a65161f52632888c53aa218899a4c74a0ba8a34d18369a603a28b17d06bdd29e`, target `c0757dac02903711589db19aa1a0537b58877adec4c43a9c24c433fe42364111`.
+- Current binding: schema `1f8620a52b03b3cb187069c60f6ca00debf4cdbcca9611d2f710681e33fbc071`, target `1166daffb7245654c5153fba5c3361fa4e8ddd3279521ee099bbbcb16885a704`.
+- Both values were recomputed with the loader's own portable-schema rule. This is a mechanical hash check only.
+- The previous binding remains historical and is refused by the current loader and adapters.
