@@ -3,7 +3,7 @@ id: ZAI:EXTERNAL-SERVICE-INTEGRATION-20270101
 doc_type: change-request
 title: Register the requirements for external service integration
 status: approved
-version: "0.1.0"
+version: "0.1.1"
 approved_on: "2027-01-01"
 approval_scope: start-of-ESI-00-documentation-only-no-code-no-schema-no-migration-no-deployment
 prior_art: docs/plans/EXTERNAL-SERVICE-INTEGRATION-PLAN-20261231.md
@@ -23,6 +23,14 @@ The requirement statements below were composed by the authoring agent and were
 **not shown to the owner** before registration. Reviewing and merging the pull
 request is the point at which their wording can be changed or refused.
 
+## Owner confirmation of the wording
+
+Later on 2027-01-01, after registration, the owner was given a short Thai summary
+of the four statements with a link to this file and asked whether the wording
+could be used. The answer was that it can (translated from Thai). This confirms
+FR-317 to FR-320 as written. It does not accept ADR-133 or settle D1 to D6.
+The sealed approval copy of version 0.1.0 is unchanged.
+
 ## Scope of the decision
 
 - **Approved:** the plan's sequence and writing the ESI-00 records.
@@ -37,7 +45,7 @@ request is the point at which their wording can be changed or refused.
 
 This changes documentation only: no application code, schema or migration.
 
-## Requirement statements (wording not yet seen by the owner)
+## Requirement statements
 
 ```text
 | FR-317 | Tenant service credential for an outside service: a Tenant owner or installation operator issues a credential bound to one Tenant and a named set of its Businesses, with an explicit list of scopes and an expiry, and can rotate or revoke it. The versioned public surface of FR-318 accepts it only for the scope the route names and refuses by default, and every write made there records the credential as the audit actor. Per-credential and per-Tenant limits and quotas refuse an excess request with a retry time, and requests and writes are counted per Tenant and credential. Existing Enterprise API keys and the routes that accept them (FR-019, FR-106) keep their current behaviour. | planned |
