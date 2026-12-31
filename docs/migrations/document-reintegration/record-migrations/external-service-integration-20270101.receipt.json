@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "migrationId": "external-service-integration-20270101",
+  "status": "APPLIED",
+  "manifestSha256": "021a5a392b9eb08b4ef647ba36a2818a61fbf7a18c6bace7496983481a10f1df",
+  "base": {
+    "commit": "a3b80d37bf972d880f4adb16ac10518ce15e01e1",
+    "indexSha256": "f08bdf2bdc91a78d692c3b4914dfd465f3c7b4de3c1539437f61110e681131c0",
+    "ledgerSha256": "fec3c7062837f38540ba25effafacc8599e06f908c896ae66f74e107b3101075"
+  },
+  "ids": [
+    "FR-317",
+    "FR-318",
+    "FR-319",
+    "FR-320"
+  ],
+  "before": {
+    "docs/migrations/document-reintegration/record-migrations/external-service-integration-20270101.approval.md": null,
+    "docs/requirements/FR-317.md": null,
+    "docs/requirements/FR-318.md": null,
+    "docs/requirements/FR-319.md": null,
+    "docs/requirements/FR-320.md": null,
+    "registry/document-registry/index.json": "f08bdf2bdc91a78d692c3b4914dfd465f3c7b4de3c1539437f61110e681131c0",
+    "docs/PRD-SDD-v1.0.md": "f83b2ad3d596d177a7d57c84f2fe538d0afa5d9d18411114502ea2bffc7e1245",
+    "docs/FEATURES.md": "4734b409f947c93936b98d37c4f7e83e870495ca390ef843a123ab1744f3fadb",
+    "docs/.id-ledger.json": "fec3c7062837f38540ba25effafacc8599e06f908c896ae66f74e107b3101075"
+  },
+  "outputs": {
+    "docs/migrations/document-reintegration/record-migrations/external-service-integration-20270101.approval.md": "04c86a21dbefbc537301bb3f8ca1d765a3869fc9b73d0524e7f54ac2df5b82b4",
+    "docs/requirements/FR-317.md": "921b1fefc77908c8f98208a7a7a6ce4c87b6e8eed2aa5442a3573d3c1a45ca94",
+    "docs/requirements/FR-318.md": "6243a4b26ec6a86e0589cbbf06f3c1980bd2f5262c09b6e7aa7c982d6d221704",
+    "docs/requirements/FR-319.md": "869331ec8c02bc73a467a333ea56c056b746847eac2605d61d0873642f7ce939",
+    "docs/requirements/FR-320.md": "28c46aafaf245319e027bdeebd9b38c84fffd175b5168708348563842e80f86a",
+    "registry/document-registry/index.json": "08b510132058d3e43e7397dedee307dcc80e6bad6991165705d3e79d88e5aa07",
+    "docs/PRD-SDD-v1.0.md": "0fe2b0acfbbe7be1e1f43d211a47fce54bedb53587c7f7c170b85a732834d14b",
+    "docs/FEATURES.md": "4734b409f947c93936b98d37c4f7e83e870495ca390ef843a123ab1744f3fadb",
+    "docs/.id-ledger.json": "ab44f53b9cfb5a5af92f85b57417049079ec16b3989d5dabae4afbeb145fed9e"
+  }
+}
