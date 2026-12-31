@@ -883,6 +883,7 @@
     "ADR-130",
     "ADR-131",
     "ADR-132",
+    "ADR-133",
     "ZV2-CR-001",
     "ZV2-CR-002",
     "ZV2-CR-003",
@@ -11624,6 +11625,19 @@
         {
           "anchor": "shifts domain and clock only staff pin",
           "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "ADR-133": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-133-EXTERNAL-SERVICE-INTEGRATION-BOUNDARY.md",
+      "status": "current",
+      "statement_digest": "aae372ec13fcb064ef08874375c175e0ccc6aa5269078787286ad54c5b39ba12",
+      "history": [
+        {
+          "anchor": "boundary for external service integration",
+          "since": "2026-12-31",
           "reason": "declared"
         }
       ]
