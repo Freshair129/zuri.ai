@@ -11861,8 +11861,8 @@
           "title": "Repository ownership",
           "declared": "done",
           "status": "verified",
-          "codeCount": 5,
-          "testCount": 14
+          "codeCount": 7,
+          "testCount": 20
         },
         {
           "id": "FR-074",
@@ -25709,8 +25709,8 @@
           "title": "Repository ownership",
           "status": "verified",
           "progressPercent": 100,
-          "codeCount": 7,
-          "testCount": 14
+          "codeCount": 9,
+          "testCount": 20
         }
       ],
       "evidence": [
@@ -25721,9 +25721,12 @@
         "apps/server/src/lib/validation/entities.js",
         "apps/server/src/modules/project-manager/application/project-authorization.js",
         "apps/server/src/modules/project-manager/application/repository-service.js",
+        "apps/server/src/modules/project-manager/import/plan-import-service.js",
+        "apps/server/src/modules/project-manager/import/repository-scope.js",
         "apps/server/tests/e2e/fr041-business-first.spec.js",
         "apps/server/tests/e2e/smoke.spec.js",
         "apps/server/tests/integration/crm-conversation-analysis.test.js",
+        "apps/server/tests/integration/external-ref-import.test.js",
         "apps/server/tests/integration/fr072-file-asset-authorization.test.js",
         "apps/server/tests/integration/fr072-files-migrate-authorization.test.js",
         "apps/server/tests/integration/fr072-refusal-disclosure.test.js",
@@ -25731,7 +25734,12 @@
         "apps/server/tests/integration/fr073-repository-scope.test.js",
         "apps/server/tests/integration/fr097-line-channel-onboarding.test.js",
         "apps/server/tests/integration/identity-link.test.js",
+        "apps/server/tests/integration/import-target-authorization.test.js",
+        "apps/server/tests/integration/plan-import-legacy-replay.test.js",
+        "apps/server/tests/integration/plan-import-repository-scope.test.js",
+        "apps/server/tests/integration/plan-import.test.js",
         "apps/server/tests/integration/project-authorization.test.js",
+        "apps/server/tests/integration/project-business-binding.test.js",
         "apps/server/tests/integration/project-core.test.js",
         "apps/server/tests/integration/project-inventory.test.js",
         "apps/server/tests/unit/repositories-page-ui-contract.test.js"
