@@ -5,6 +5,7 @@
 // @tested tests/integration/fr317-service-credential.test.js
 
 export const SERVICE_CREDENTIAL_SCOPES = Object.freeze([
+  'businesses:read',
   'customers:read',
   'customers:write',
   'products:read',

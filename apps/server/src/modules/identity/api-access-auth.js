@@ -325,6 +325,9 @@ export async function resolveServiceCredential(request, { scope, db = prisma, no
 
   const row = await findActiveKey(hashServiceKey(token), db, now)
   if (!row || !isServiceCredential(row)) return null
+  // A suspended or archived Tenant gets nothing, as on the session paths.
+  const tenant = await db.tenant.findUnique({ where: { id: row.tenantId }, select: { status: true } })
+  if (tenant?.status !== 'ACTIVE') return null
   const binding = parseServiceBinding(row)
   if (!binding.scopes.includes(scope)) throw failure(403, 'API_ACCESS_KEY_SCOPE_DENIED')
 

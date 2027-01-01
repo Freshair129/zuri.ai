@@ -486,7 +486,9 @@ describe('OpenAPI document', () => {
       // booking and the three queue-display routes): 390 + 19 = 409.
       // FR-315/FR-316 add twelve paths: 409 + 12 = 421.
       // plus the eight restaurant floor paths (FR-311..FR-314): 429.
-      pathCount: 430,
+      // FR-318 adds the public surface: the business read, its contract document and
+      // the not-found fallback (6 methods): 430 + 3 = 433; 564 + 8 = 572.
+      pathCount: 433,
       // FR-085 adds release GET on existing /api/work/{id}; no new path.
       // FR-133/FR-135 add GET to the existing /api/assets/intakes path (the
       // Register page's ready-intake list): one operation, no new path.
@@ -494,7 +496,7 @@ describe('OpenAPI document', () => {
       // +25 (FR-308/FR-309/FR-310) = 538.
       // +14 (FR-315/FR-316) = 552.
       // +11 (the restaurant floor) = 563.
-      operationCount: 564,
+      operationCount: 572,
     })
     expect(doc.paths['/api/display/pair'].post.security).toEqual([])
     expect(doc.paths['/api/booking/reservations'].post.security).not.toEqual([])

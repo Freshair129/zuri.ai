@@ -1094,6 +1094,9 @@ const ROUTE_VIEWER_BASELINE = path.join(SPEC_PACK, '.route-viewer-baseline.json'
       // one-time, ten-minute code (created by a signed-in Business OWNER) for a Branch-scoped token,
       // rate limited before any lookup. Proven by tests/integration/fr310-walk-in-queue.test.js.
       rel(file) === 'src/app/api/display/pair/route.js' ||
+      // FR-318 / ADR-133: the public surface's not-found fallback. Every method answers 404 and
+      // nothing is read or written. Proven by tests/integration/fr318-public-api.test.js.
+      rel(file) === 'src/app/api/v1/[...path]/route.js' ||
       // FR-144 browser/QR approval: start mints no key; poll requires the
       // initiating Desktop secret and a consumed owner approval with fresh
       // Business authority. approve MUST keep its browser viewer check.

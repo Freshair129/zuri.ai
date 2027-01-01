@@ -1,5 +1,7 @@
 # Appendix A — API Specification
 
+Version diff 1.140.0b to 1.141.0b (2027-01-01; author Claude): add the FR-318 public surface `/api/v1` (business read, its OpenAPI document and a not-found fallback), closed by default, and the scope `businesses:read`. Inventory moves from 429 to 432 runtime operations in the `api-spec-counts` marker. No migration; not deployed.
+
 Version diff 1.139.0b to 1.140.0b (2027-01-01; author Claude): add `POST /api/platform/api-access-keys/[id]/rotate` and the FR-317 grant fields on the mint and list operations. No route accepts a service credential yet. Inventory moves from 428 to 429 runtime operations in the `api-spec-counts` marker. Migration written, not applied; not deployed.
 
 Version diff 1.138.0b to 1.139.0b (2026-12-26; author Claude): add the eight restaurant floor route handlers (FR-311 to FR-314). Inventory moves from 420 to 428 runtime operations in the `api-spec-counts` marker.
@@ -265,7 +267,22 @@ The active route inventory removes `/api/agent/heartbeat`, `/api/agent/line-asse
 |---|---|---|---|
 | GET, POST, PUT, PATCH, DELETE, OPTIONS | `/api/unknown-route` | none — internal fallback target | `404 { error: 'Not found', code: 'NOT_FOUND' }`, `Cache-Control: no-store`. `next.config.js` rewrites any `/api/*` request that no handler claims to this route; not a client-facing endpoint |
 
-<!-- api-spec-counts: route_handlers=429 -->
+<!-- api-spec-counts: route_handlers=432 -->
+### Public API v1 (FR-318 / ADR-133)
+
+A separate surface for outside services. It is closed unless
+`ZURI_PUBLIC_API_ENABLED="true"`; closed, every path answers `404`. Its typed
+contract is `GET /api/v1/openapi.json`. Every refusal has the shape
+`{ code, message, requestId, retryable, retryAfterSeconds? }`. Database
+isolation for this surface (plan slice ESI-03) is not built, so it must stay
+closed on any real deployment.
+
+| Method | Path | Contract | Refusals |
+|---|---|---|---|
+| GET | `/api/v1/businesses` | service credential with scope `businesses:read` → `{ data: [{ id, code, name }], nextCursor }`: the ACTIVE Businesses the credential is bound to, ordered by id. Query `limit` (1 to 200, default 50) and `cursor` | `401 UNAUTHENTICATED` (also when the Tenant is not ACTIVE); `403 SCOPE_DENIED`; `400 VALIDATION_FAILED` / `INVALID_CURSOR`; `429 API_RATE_LIMITED`; `500 INTERNAL_ERROR` |
+| GET | `/api/v1/openapi.json` | the OpenAPI 3.0.3 document of this surface; no credential, no Tenant data | `404 NOT_FOUND` while closed |
+| GET, POST, PUT, PATCH, DELETE, OPTIONS | `/api/v1/[...path]` | not-found fallback for unknown v1 paths. A method a real v1 route does not export gets the framework's empty `405` | `404 NOT_FOUND` |
+
 ### Restaurant floor (FR-311 to FR-314 / ADR-130, ADR-131)
 
 All need Business scope, a restaurant permission and the `tableService` switch

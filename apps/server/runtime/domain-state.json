@@ -41,8 +41,8 @@
     "readyFeatureCount": 121,
     "requirementCount": 304,
     "verifiedRequirementCount": 246,
-    "progressPercent": 91.8,
-    "gapCount": 138,
+    "progressPercent": 92.1,
+    "gapCount": 141,
     "gaps": [
       {
         "domain": "agent",
@@ -1314,6 +1314,13 @@
       },
       {
         "domain": "integration",
+        "id": "AUTH-002",
+        "severity": "medium",
+        "check": "authorization",
+        "summary": "At least one read route lacks a recognizable request viewer seam"
+      },
+      {
+        "domain": "integration",
         "id": "TEST-001",
         "severity": "medium",
         "check": "tests",
@@ -1334,6 +1341,25 @@
         "check": "requirements",
         "summary": "FR-255 is planned",
         "evidence": []
+      },
+      {
+        "domain": "integration",
+        "id": "REQ-FR-318",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-318 is partial",
+        "evidence": [
+          "apps/server/src/app/api/v1/[...path]/route.js",
+          "apps/server/src/app/api/v1/businesses/route.js",
+          "apps/server/src/app/api/v1/openapi.json/route.js",
+          "apps/server/src/modules/integration/public-api/contract.js",
+          "apps/server/src/modules/integration/public-api/http.js",
+          "apps/server/src/modules/integration/public-api/openapi.js",
+          "apps/server/src/modules/integration/public-api/pagination.js",
+          "apps/server/tests/integration/fr318-public-api.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/unit/identity/api-rate-limit.test.js"
+        ]
       },
       {
         "domain": "inventory",
@@ -3321,6 +3347,20 @@
         ]
       },
       {
+        "domain": "project-manager",
+        "id": "REQ-FR-318",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-318 is partial",
+        "evidence": [
+          "apps/server/src/modules/business/application/business-public-read.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
+          "apps/server/tests/integration/fr318-public-api.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/unit/identity/api-rate-limit.test.js"
+        ]
+      },
+      {
         "domain": "restaurant",
         "id": "CONTRACT-001",
         "severity": "medium",
@@ -4018,7 +4058,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 430,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -5369,7 +5409,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 430,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -7164,7 +7204,7 @@
           "details": {
             "routes": 39,
             "inventoried": 37,
-            "openApiPaths": 430,
+            "openApiPaths": 433,
             "missingFromOpenApi": 1
           }
         },
@@ -8217,6 +8257,26 @@
           "status": "verified",
           "codeCount": 4,
           "testCount": 2
+        },
+        {
+          "id": "FR-318",
+          "title": "Versioned public API for outside services",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 7,
+          "testCount": 3,
+          "evidence": [
+            "apps/server/src/app/api/v1/[...path]/route.js",
+            "apps/server/src/app/api/v1/businesses/route.js",
+            "apps/server/src/app/api/v1/openapi.json/route.js",
+            "apps/server/src/modules/integration/public-api/contract.js",
+            "apps/server/src/modules/integration/public-api/http.js",
+            "apps/server/src/modules/integration/public-api/openapi.js",
+            "apps/server/src/modules/integration/public-api/pagination.js",
+            "apps/server/tests/integration/fr318-public-api.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/unit/identity/api-rate-limit.test.js"
+          ]
         }
       ],
       "checks": {
@@ -8240,9 +8300,9 @@
           ],
           "gaps": [],
           "details": {
-            "routes": 19,
-            "inventoried": 19,
-            "openApiPaths": 430,
+            "routes": 22,
+            "inventoried": 22,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -8288,16 +8348,22 @@
           }
         },
         "authorization": {
-          "status": "verified",
+          "status": "partial",
           "evidence": [
             "docs/appendices/A-api-spec.md"
           ],
-          "gaps": [],
+          "gaps": [
+            {
+              "id": "AUTH-002",
+              "severity": "medium",
+              "summary": "At least one read route lacks a recognizable request viewer seam"
+            }
+          ],
           "details": {
             "mutations": 15,
             "guardedMutations": 15,
-            "reads": 8,
-            "unguardedReads": 0
+            "reads": 9,
+            "unguardedReads": 1
           }
         },
         "tests": {
@@ -8350,6 +8416,12 @@
           "summary": "At least one requirement in this domain is not fully code-and-test verified"
         },
         {
+          "id": "AUTH-002",
+          "severity": "medium",
+          "check": "authorization",
+          "summary": "At least one read route lacks a recognizable request viewer seam"
+        },
+        {
           "id": "TEST-001",
           "severity": "medium",
           "check": "tests",
@@ -8368,11 +8440,29 @@
           "check": "requirements",
           "summary": "FR-255 is planned",
           "evidence": []
+        },
+        {
+          "id": "REQ-FR-318",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-318 is partial",
+          "evidence": [
+            "apps/server/src/app/api/v1/[...path]/route.js",
+            "apps/server/src/app/api/v1/businesses/route.js",
+            "apps/server/src/app/api/v1/openapi.json/route.js",
+            "apps/server/src/modules/integration/public-api/contract.js",
+            "apps/server/src/modules/integration/public-api/http.js",
+            "apps/server/src/modules/integration/public-api/openapi.js",
+            "apps/server/src/modules/integration/public-api/pagination.js",
+            "apps/server/tests/integration/fr318-public-api.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/unit/identity/api-rate-limit.test.js"
+          ]
         }
       ],
       "details": {
-        "routes": 23,
-        "apiRoutes": 19,
+        "routes": 26,
+        "apiRoutes": 22,
         "pageRoutes": 4,
         "ownedModels": 22,
         "featureNotes": 14
@@ -8396,7 +8486,7 @@
       ],
       "featureCount": 15,
       "readyFeatureCount": 7,
-      "progressPercent": 78.3
+      "progressPercent": 81.7
     },
     "inventory": {
       "status": "partial",
@@ -8827,7 +8917,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 430,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -10116,7 +10206,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 430,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -10358,7 +10448,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 430,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -10612,7 +10702,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 430,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -11022,7 +11112,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 430,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -11320,7 +11410,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 430,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -14277,6 +14367,21 @@
             "apps/server/tests/unit/api-access-key-migration.test.js",
             "apps/server/tests/unit/api-access-key-routes.test.js"
           ]
+        },
+        {
+          "id": "FR-318",
+          "title": "Versioned public API for outside services",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 2,
+          "testCount": 3,
+          "evidence": [
+            "apps/server/src/modules/business/application/business-public-read.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/tests/integration/fr318-public-api.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/unit/identity/api-rate-limit.test.js"
+          ]
         }
       ],
       "checks": {
@@ -14332,7 +14437,7 @@
           "details": {
             "routes": 244,
             "inventoried": 232,
-            "openApiPaths": 430,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -15815,6 +15920,19 @@
             "apps/server/tests/unit/api-access-auth.test.js",
             "apps/server/tests/unit/api-access-key-migration.test.js",
             "apps/server/tests/unit/api-access-key-routes.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-318",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-318 is partial",
+          "evidence": [
+            "apps/server/src/modules/business/application/business-public-read.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/tests/integration/fr318-public-api.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/unit/identity/api-rate-limit.test.js"
           ]
         }
       ],
@@ -30905,25 +31023,41 @@
         "FR-318"
       ],
       "primaryDomain": "integration",
-      "contributorDomains": [],
+      "contributorDomains": [
+        "integration",
+        "project-manager"
+      ],
       "useCase": "An outside service integrates through a versioned, documented API whose tenant isolation the database enforces.",
-      "progressPercent": 0,
+      "progressPercent": 80,
       "ready": false,
       "readiness": "not_ready",
       "blockers": [
-        "FR-318 is planned"
+        "FR-318 is partial"
       ],
       "requirements": [
         {
           "id": "FR-318",
           "title": "Versioned public API for outside services",
-          "status": "planned",
-          "progressPercent": 0,
-          "codeCount": 0,
-          "testCount": 0
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 9,
+          "testCount": 3
         }
       ],
-      "evidence": []
+      "evidence": [
+        "apps/server/src/app/api/v1/[...path]/route.js",
+        "apps/server/src/app/api/v1/businesses/route.js",
+        "apps/server/src/app/api/v1/openapi.json/route.js",
+        "apps/server/src/modules/business/application/business-public-read.js",
+        "apps/server/src/modules/integration/public-api/contract.js",
+        "apps/server/src/modules/integration/public-api/http.js",
+        "apps/server/src/modules/integration/public-api/openapi.js",
+        "apps/server/src/modules/integration/public-api/pagination.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
+        "apps/server/tests/integration/fr318-public-api.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/unit/identity/api-rate-limit.test.js"
+      ]
     },
     {
       "id": "FR-319",
