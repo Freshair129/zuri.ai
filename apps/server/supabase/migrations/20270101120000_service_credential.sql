@@ -10,6 +10,14 @@
 -- applied BEFORE an application image that selects these columns is released.
 ALTER TABLE "ApiAccessKey" ADD COLUMN IF NOT EXISTS "scopesJson" text;
 ALTER TABLE "ApiAccessKey" ADD COLUMN IF NOT EXISTS "businessIdsJson" text;
-ALTER TABLE "ApiAccessKey" ADD COLUMN IF NOT EXISTS "expiresAt" timestamp(3);
+ALTER TABLE "ApiAccessKey" ADD COLUMN IF NOT EXISTS "expiresAt" timestamptz(3);
 ALTER TABLE "ApiAccessKey" ADD COLUMN IF NOT EXISTS "createdById" text;
 ALTER TABLE "ApiAccessKey" ADD COLUMN IF NOT EXISTS "replacedById" text;
+
+-- A grant is whole or absent: a half-written row is refused by the database.
+ALTER TABLE "ApiAccessKey" DROP CONSTRAINT IF EXISTS "ApiAccessKey_grant_whole";
+ALTER TABLE "ApiAccessKey" ADD CONSTRAINT "ApiAccessKey_grant_whole"
+  CHECK (num_nonnulls("scopesJson", "businessIdsJson", "expiresAt") IN (0, 3));
+ALTER TABLE "ApiAccessKey" DROP CONSTRAINT IF EXISTS "ApiAccessKey_replacedById_fkey";
+ALTER TABLE "ApiAccessKey" ADD CONSTRAINT "ApiAccessKey_replacedById_fkey"
+  FOREIGN KEY ("replacedById") REFERENCES "ApiAccessKey"("id") ON DELETE SET NULL;

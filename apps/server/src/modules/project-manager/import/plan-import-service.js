@@ -306,7 +306,10 @@ export async function dryRunPlan(rawPlan, { workspaceId, viewer, db = prisma,req
     const code = entity.code
     const decided = await resolveEntityIdentity({ kind, code, externalRefs: entity.externalRefs }, db)
     resolution[code] = decided
+    // A refused match is reported without saying which record it pointed at.
+    const withholdMatch = () => { resolution[code] = { ...decided, entityId: null, matchedCode: null } }
     if (decided.conflict) {
+      withholdMatch()
       conflicts.push({ kind, code, reason: decided.conflict })
       return null
     }
@@ -326,15 +329,18 @@ export async function dryRunPlan(rawPlan, { workspaceId, viewer, db = prisma,req
     if (decided.matchedBy === 'externalRef') {
       const existing = await db[model].findUnique({ where: { id: decided.entityId } })
       const conflict = (existing && scopeViolation(existing)) || (extraConflictCheck ? extraConflictCheck(existing) : null)
-      if (conflict) conflicts.push({ kind, code, reason: conflict })
-      else
-        updates.push({
-          kind,
-          code: decided.matchedCode,
-          title,
-          matchedBy: 'externalRef',
-          planCode: code !== decided.matchedCode ? code : undefined,
-        })
+      if (conflict) {
+        conflicts.push({ kind, code, reason: conflict })
+        withholdMatch()
+        return null
+      }
+      updates.push({
+        kind,
+        code: decided.matchedCode,
+        title,
+        matchedBy: 'externalRef',
+        planCode: code !== decided.matchedCode ? code : undefined,
+      })
       return existing
     }
 

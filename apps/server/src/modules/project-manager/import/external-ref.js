@@ -60,6 +60,8 @@ export async function resolveEntityIdentity({ kind, code, externalRefs = [] }, d
   }
   if (found.length === 0) return resolution // new mapping, created on commit
 
+  // A conflict never names a code or id the caller did not send: the mapped
+  // record may belong to another Tenant and no scope is checked yet (SEC-001).
   const wrongType = found.find((f) => f.ref.entityType !== expectedType)
   if (wrongType) {
     resolution.conflict = `external id ${wrongType.requested.system}:${wrongType.requested.value} is already mapped to a ${wrongType.ref.entityType}, not a ${expectedType}`
@@ -67,7 +69,7 @@ export async function resolveEntityIdentity({ kind, code, externalRefs = [] }, d
   }
   const dangling = found.find((f) => !f.record)
   if (dangling) {
-    resolution.conflict = `external id ${dangling.requested.system}:${dangling.requested.value} maps to a record that no longer exists (${dangling.ref.entityId})`
+    resolution.conflict = `external id ${dangling.requested.system}:${dangling.requested.value} cannot be used for a ${expectedType}`
     return resolution
   }
   const targets = new Set(found.map((f) => f.ref.entityId))
@@ -85,7 +87,7 @@ export async function resolveEntityIdentity({ kind, code, externalRefs = [] }, d
   const model = ENTITY_TYPE_TO_MODEL[expectedType]
   const byCode = await db[model].findUnique({ where: { code } })
   if (byCode && byCode.id !== target.ref.entityId) {
-    resolution.conflict = `external id maps to ${target.record.code} but code "${code}" already belongs to a different record`
+    resolution.conflict = `external id cannot be used with code "${code}", which already belongs to a different record`
   }
   return resolution
 }
