@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "migrationId": "external-service-integration-20270101",
+  "base": {
+    "commit": "a3b80d37bf972d880f4adb16ac10518ce15e01e1",
+    "indexSha256": "f08bdf2bdc91a78d692c3b4914dfd465f3c7b4de3c1539437f61110e681131c0",
+    "ledgerSha256": "fec3c7062837f38540ba25effafacc8599e06f908c896ae66f74e107b3101075"
+  },
+  "approval": {
+    "path": "docs/change-requests/integration/external-service-integration-20270101.md",
+    "revision": "a3b80d37bf972d880f4adb16ac10518ce15e01e1",
+    "version": "0.1.0",
+    "sha256": "04c86a21dbefbc537301bb3f8ca1d765a3869fc9b73d0524e7f54ac2df5b82b4"
+  },
+  "records": [
+    {
+      "id": "FR-317",
+      "family": "FR",
+      "statement": "Tenant service credential for an outside service: a Tenant owner or installation operator issues a credential bound to one Tenant and a named set of its Businesses, with an explicit list of scopes and an expiry, and can rotate or revoke it. The versioned public surface of FR-318 accepts it only for the scope the route names and refuses by default, and every write made there records the credential as the audit actor. Per-credential and per-Tenant limits and quotas refuse an excess request with a retry time, and requests and writes are counted per Tenant and credential. Existing Enterprise API keys and the routes that accept them (FR-019, FR-106) keep their current behaviour.",
+      "statementSha256": "bf6e151460a8d507f9f8c2eea669e1e4c5acffea5edb2bff99f21959c211b133",
+      "subjectAnchor": "tenant service credential for an outside service"
+    },
+    {
+      "id": "FR-318",
+      "family": "FR",
+      "statement": "Versioned public API for outside services: a separate version-prefixed surface, described by its own OpenAPI document that is checked against the routes, with one error envelope carrying stable codes and cursor pagination. Within its credential's scopes an outside service can read the Tenant's customers, products and stock availability. A published version changes only additively. Tenant isolation on this surface is enforced by the database itself, through a login that cannot bypass row security and policies that deny by default, so that a fault in application scoping cannot return or change another Tenant's rows.",
+      "statementSha256": "490160312bc2da2dfdd4398bb92e9d97b7cc33a64c4f2bcd6b2a38b0cd318ecf",
+      "subjectAnchor": "versioned public api for outside services"
+    },
+    {
+      "id": "FR-319",
+      "family": "FR",
+      "statement": "Idempotent intake of business records from an outside service: customers, billable lines including labour, and parts consumed or returned are submitted with an idempotency key and the time the work happened. Each request is either accepted with a retrievable receipt or refused with a stable code. A request repeated within the published receipt retention period returns the first result without a second effect, a reused key with different content is refused, outside identifiers are mapped per Tenant and client and never used as primary keys, one physical consumption reduces stock at most once, and existing stock rules apply unless a later decision changes them.",
+      "statementSha256": "12c0d9aeb4970efb2934c97ddbc6a2561b340d2cef4da1787e2f4e47df850d4c",
+      "subjectAnchor": "idempotent intake of business records from an outside"
+    },
+    {
+      "id": "FR-320",
+      "family": "FR",
+      "statement": "Outbound business events to an outside service: an event is recorded in the same transaction as the change it reports, can be pulled from a cursor within a published retention period so that a consumer that was offline catches up, and is also delivered to subscribed webhooks with a signature, a stable event id and a timestamp, retried with backoff and then held for inspection. Delivery is at least once, so a consumer must be able to recognise a repeated event by its id, and an event carries only data of the subscribing Tenant.",
+      "statementSha256": "4514ee829f691bc052c1f3c8a421e10b05e16ea07b76f0cdf9e03021c900c786",
+      "subjectAnchor": "outbound business events to an outside service"
+    }
+  ]
+}

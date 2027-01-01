@@ -141,8 +141,12 @@ describe('Phase B offline recovery runners', () => {
   // @req TASK-ZAI-012 — mission draft/evidence join the complete portable recovery census.
   it('loads the committed pinned 241-table inventory and preserves prior mappings', () => {
     expect(inventory.applicationTables).toHaveLength(241)
-    expect(inventory.schemaSha256).toBe('a65161f52632888c53aa218899a4c74a0ba8a34d18369a603a28b17d06bdd29e')
-    expect(inventory.targetSchemaSha256).toBe('c0757dac02903711589db19aa1a0537b58877adec4c43a9c24c433fe42364111')
+    expect(inventory.schemaSha256).toBe('1f8620a52b03b3cb187069c60f6ca00debf4cdbcca9611d2f710681e33fbc071')
+    expect(inventory.targetSchemaSha256).toBe('1166daffb7245654c5153fba5c3361fa4e8ddd3279521ee099bbbcb16885a704')
+    // @req FR-317 — the binding from before the service-credential columns is refused.
+    const beforeFr317 = inventoryVariant({ applicationTables: inventory.applicationTables, schemaSha256: 'a65161f52632888c53aa218899a4c74a0ba8a34d18369a603a28b17d06bdd29e' })
+    expect(beforeFr317.targetSchemaSha256).toBe('c0757dac02903711589db19aa1a0537b58877adec4c43a9c24c433fe42364111')
+    expect(() => createPrismaTransactionFacade({}, beforeFr317)).toThrow(/current 241-table inventory/)
     expect(inventory.applicationTables.map(({ modelName }) => modelName)).toEqual(
       expect.arrayContaining(['CustomerRetentionConsent', 'LegalHoldArchiveKey'])
     )

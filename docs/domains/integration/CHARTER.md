@@ -1,5 +1,5 @@
 ---
-version: "0.8.0b"
+version: "0.10.0b"
 status: active
 last_update: "2026-11-13T15:33:27+07:00,Codex"
 id: ZAI:DOMAIN-INTEGRATION
@@ -39,6 +39,7 @@ owns_routes:
   - src/app/api/platform/integrations/notion/webhook-verification/**
   - src/app/oauth/notion/callback/**
   - src/app/api/platform/sot/**
+  - src/app/api/v1/**
 owns_models:
   - IntegrationProvider
   - IntegrationConnection
@@ -181,6 +182,9 @@ needs a viewer: the owner-scoped management service behind the Platform surface.
 
 ## Public contracts
 
+- `src/modules/integration/public-api/` and `/api/v1/` — FR-318 (ADR-133): the
+  versioned surface for outside services. Handlers are thin: each reads through
+  the owning domain's application service. Closed by default.
 - `src/platform/integrations/core/secret-manager.js` — provider-neutral runtime
   source vocabulary and secret resolution contract.
 - `src/platform/integrations/providers/line/server-line-rich-menu-transport.js` —
@@ -396,6 +400,7 @@ material in any response (`line-channel-credential-service.js` for the last thre
 
 | Version | Date | Summary | Agent |
 |---|---|---|---|
+| 0.10.0b | 2027-01-01 | FR-318: owns `/api/v1/**`, the versioned public surface for outside services, closed by default | Claude |
 | 0.9.0b | 2026-11-13 | FR-230 / FR-245: the shared `--dry-run` worker now previews all four retention routes and reports their per-Tenant counts before any first real run | Codex |
 | 0.8.0b | 2026-11-13 | FR-230: invalid stored retention windows now fall back to the installation default and are reported; raw LINE sweep adds a bodyless count-only dry run and the shared worker exposes it through `--dry-run` | Codex |
 | 0.7.0b | 2026-11-12 | FR-230 / ADR-091 D2: Integration now tombstones expired LINE OA raw payloads in bounded pages, preserves the full envelope, skips live jobs and ADMITTING outbox rows, and exposes `/api/integration/raw-retention-sweep`; no deployment schedule is claimed | Codex |

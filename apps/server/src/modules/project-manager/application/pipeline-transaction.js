@@ -80,7 +80,8 @@ export async function resolvePipelineImportViewer(tx, workspace, suppliedViewer,
   const key = rows[0]?.row
   const business = await tx.business.findUnique({ where: { id: workspace.businessId || '' } })
   const tenant = business && await tx.tenant.findUnique({ where: { id: business.tenantId } })
-  if (!key || key.status !== 'ACTIVE' || !business || !tenant || key.tenantId !== tenant.id || key.tenantId !== suppliedViewer.tenantId || [business,tenant].some(inactivePipelineScope)) throw pipelineError('SCOPE_UNAVAILABLE',404)
+  // FR-317: a service credential (or anything that expires) never carries this Tenant-wide authority.
+  if (!key || key.status !== 'ACTIVE' || key.scopesJson || key.expiresAt || !business || !tenant || key.tenantId !== tenant.id || key.tenantId !== suppliedViewer.tenantId || [business,tenant].some(inactivePipelineScope)) throw pipelineError('SCOPE_UNAVAILABLE',404)
   for (const [model,delegate,id] of [['Business','business',business.id],['Tenant','tenant',tenant.id]]) await currentRows(tx,model,delegate,{id},settings.postgres,true)
   await currentRows(tx,'Workspace','workspace',workspace.id ? {id:workspace.id} : {businessId:business.id},settings.postgres,true)
   return { isApiAccess:true,tenantId:key.tenantId,serviceAccountId:key.id }
