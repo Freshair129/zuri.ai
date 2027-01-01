@@ -42,7 +42,7 @@
     "requirementCount": 304,
     "verifiedRequirementCount": 246,
     "progressPercent": 92.1,
-    "gapCount": 141,
+    "gapCount": 140,
     "gaps": [
       {
         "domain": "agent",
@@ -1311,13 +1311,6 @@
         "severity": "medium",
         "check": "runtimeContract",
         "summary": "At least one requirement in this domain is not fully code-and-test verified"
-      },
-      {
-        "domain": "integration",
-        "id": "AUTH-002",
-        "severity": "medium",
-        "check": "authorization",
-        "summary": "At least one read route lacks a recognizable request viewer seam"
       },
       {
         "domain": "integration",
@@ -8348,22 +8341,16 @@
           }
         },
         "authorization": {
-          "status": "partial",
+          "status": "verified",
           "evidence": [
             "docs/appendices/A-api-spec.md"
           ],
-          "gaps": [
-            {
-              "id": "AUTH-002",
-              "severity": "medium",
-              "summary": "At least one read route lacks a recognizable request viewer seam"
-            }
-          ],
+          "gaps": [],
           "details": {
             "mutations": 15,
             "guardedMutations": 15,
             "reads": 9,
-            "unguardedReads": 1
+            "unguardedReads": 0
           }
         },
         "tests": {
@@ -8414,12 +8401,6 @@
           "severity": "medium",
           "check": "runtimeContract",
           "summary": "At least one requirement in this domain is not fully code-and-test verified"
-        },
-        {
-          "id": "AUTH-002",
-          "severity": "medium",
-          "check": "authorization",
-          "summary": "At least one read route lacks a recognizable request viewer seam"
         },
         {
           "id": "TEST-001",
