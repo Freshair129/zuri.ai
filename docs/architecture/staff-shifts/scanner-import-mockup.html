@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบจำลองนำเข้าเวลาจากเครื่องสแกน</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--amber:#E8820C;--dark:#8A4B00;--tint:#FDE8D0;--surface:#FFF8F0;--bg:#F7F8FA;--mid:#EFF1F3;--ink:#1F2937;--soft:#4B5563;--line:#D5D9DF;--red:#A61B1B;--redBg:#FDE7E7;--green:#1B6B3A;--greenBg:#E2F4E8;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Thai",Manrope,"Leelawadee UI",Thonburi,sans-serif}
+button,select,input{font:inherit;color:inherit;min-height:44px}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 16px;font-weight:600}
+button:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:var(--amber);border-color:var(--amber);color:#1F1300}
+select,input[type=file]{border:1px solid #8B94A1;border-radius:10px;padding:8px 10px;background:#fff;width:100%;max-width:100%}
+:focus-visible{outline:3px solid #1D5FBF;outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:18px}h2{font-size:20px;margin-bottom:4px}h3{font-size:16px;margin:16px 0 8px}
+.soft{color:var(--soft)}.small{font-size:14px}.num{font-variant-numeric:tabular-nums}
+header{background:#1F2937;color:#fff;padding:10px 16px}
+.wrap{max-width:960px;margin:auto}
+main{padding:16px}
+ol.steps{display:flex;gap:6px;list-style:none;padding:8px 16px;margin:auto;max-width:960px;overflow-x:auto}
+ol.steps li{flex:1 0 auto;font-size:13px;padding:4px 10px;border-radius:20px;background:var(--mid);color:var(--soft);white-space:nowrap}
+ol.steps li[aria-current=step]{background:var(--tint);color:#6B3A00;font-weight:700}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+label{display:block;font-weight:600;font-size:14px}label select,label input{margin-top:4px;font-weight:400;font-size:16px}
+.note{padding:10px 12px;border-radius:10px;background:var(--mid);margin-top:12px}
+.note.warn{background:var(--tint)}.note.bad{background:var(--redBg);color:var(--red)}.note.ok{background:var(--greenBg);color:var(--green)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{background:var(--mid)}
+.rows{display:grid;gap:8px}
+.row{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.row.warn{border-color:var(--amber);background:var(--surface)}.row.hold{border-color:#C98;background:var(--redBg)}
+.row .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:1px 8px;background:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.stat b{display:block;font-size:24px}
+.actions{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+.actions button{flex:1 1 140px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chips button[aria-pressed=true]{background:var(--tint)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>ทีมงานและบุคลากร › กะ › นำเข้าเวลา</h1><div class="small">แบบจำลอง · ร้านและข้อมูลสมมติ · ไม่บันทึกอะไรจริง</div></div></header>
+<ol class="steps" id="steps"></ol>
+<main class="wrap"><div class="box" id="view" aria-live="polite"></div></main>
+<script>
+const STEPS=['อัปโหลด','จับคู่คอลัมน์','จับคู่พนักงาน','ตรวจตัวอย่าง','ยืนยัน','ผลลัพธ์'];
+const PEOPLE={e1:'ณัฐพร ใจดี',e2:'ธีรภัทร แสงทอง',e3:'กมลชนก ศรีสุข',e4:'ปิยะ วงศ์ใหญ่',e5:'สุชาดา บุญมา'};
+// Shift times are minutes from 00:00 of 24 Dec; values past 1440 are the next day.
+const SHIFTS=[
+ {id:'s1',p:'e1',name:'เช้า',start:480,end:960},
+ {id:'s2',p:'e2',name:'บ่าย',start:720,end:1200},
+ {id:'s3',p:'e3',name:'ดึก',start:1320,end:1800},
+ {id:'s4',p:'e4',name:'เช้า',start:480,end:960},
+];
+const MANUAL={s4:'ผู้จัดการบันทึก “เข้า 08:00” ไว้แล้ว'};
+// [scanner number, scanner name, "DD HH:MM:SS"]
+const SCANS=[
+ ['1','NATTAPORN','24 07:52:10'],['1','NATTAPORN','24 07:52:41'],['1','NATTAPORN','24 12:01:05'],['1','NATTAPORN','24 12:58:40'],['1','NATTAPORN','24 16:03:12'],
+ ['2','TEERAPAT','24 12:14:00'],['2','TEERAPAT','24 20:02:33'],
+ ['3','KAMOL','24 21:55:19'],['3','KAMOL','25 06:04:47'],
+ ['4','PIYA','24 07:58:30'],['4','PIYA','24 16:00:09'],
+ ['7','SUCHADA','24 10:02:00'],['7','SUCHADA','24 15:01:00'],
+ ['99','ADMIN','24 07:30:00'],
+];
+const S={step:0,file:'',dayFirst:true,useState:false,map:{'1':'e1','2':'e2','3':'e3','4':'e4','7':'','99':''},filter:'all',ack:false};
+const $=id=>document.getElementById(id);
+const min=s=>{const[d,t]=s.split(' ');const[h,m]=t.split(':');return (d-24)*1440+ +h*60+ +m};
+const hm=v=>String(Math.floor(v/60)%24).padStart(2,'0')+':'+String(v%60).padStart(2,'0')+(v>=1440?' (วันถัดไป)':'');
+
+function plan(){
+ const res=[],held=[];let dup=0;
+ const groups={};
+ for(const[code,,when]of SCANS){
+  const who=S.map[code];
+  if(who==='skip'){held.push({code,at:min(when),why:'ข้าม: ไม่ใช่พนักงาน',skip:true});continue}
+  if(!who){held.push({code,at:min(when),why:'ยังไม่รู้ว่าเลขนี้คือใคร'});continue}
+  (groups[who]??=[]).push({code,at:min(when)});
+ }
+ for(const[who,list]of Object.entries(groups)){
+  list.sort((a,b)=>a.at-b.at);
+  const kept=list.filter((x,i)=>{const same=i&&x.at-list[i-1].at<=2;if(same)dup++;return !same});
+  const shift=SHIFTS.find(s=>s.p===who);
+  const own=shift?kept.filter(x=>x.at>=shift.start-180&&x.at<=shift.end+360):[];
+  kept.filter(x=>!own.includes(x)).forEach(x=>held.push({...x,who,why:'ไม่มีกะ — สร้างกะเสริมก่อน'}));
+  if(!own.length)continue;
+  const n=own.length,punches=[],warn=[];
+  if(MANUAL[shift.id]){
+   punches.push(['ออก',own[n-1].at]);
+   held.push({...own[0],who,why:MANUAL[shift.id]+' จึงใช้รายการเดิม'});
+  }else if(n===1)punches.push(['เข้า',own[0].at]);
+  else if(n===4)['เข้า','เริ่มพัก','กลับจากพัก','ออก'].forEach((t,i)=>punches.push([t,own[i].at]));
+  else{punches.push(['เข้า',own[0].at],['ออก',own[n-1].at]);own.slice(1,-1).forEach(x=>held.push({...x,who,why:'สแกนกลางกะ ให้ผู้จัดการเลือก'}))}
+  if(!punches.some(p=>p[0]==='ออก'))warn.push('ยังไม่มีเวลาออก');
+  const late=own[0].at-shift.start;
+  if(!MANUAL[shift.id]&&late>=5)warn.push('มาสาย '+late+' นาที');
+  if(shift.end>1440)warn.push('กะข้ามเที่ยงคืน นับเป็นของ 24 ธ.ค.');
+  res.push({who,shift,punches,warn});
+ }
+ return{res,held,dup,count:res.reduce((a,r)=>a+r.punches.length,0)};
+}
+
+const actions=(next,label,disabled)=>`<div class="actions">${S.step?'<button data-go="-1">ย้อนกลับ</button>':''}<button class="primary" data-go="1" ${disabled?'disabled':''}>${label||next}</button></div>`;
+const sel=(label,opts,id)=>`<label>${label}<select id="${id||''}">${opts.map(o=>`<option>${o}</option>`).join('')}</select></label>`;
+
+const VIEWS=[
+()=>`<h2>เลือกไฟล์จากเครื่องสแกน</h2><p class="soft">ส่งออกแบบ “ทุกรายการ หนึ่งแถวต่อการสแกนหนึ่งครั้ง”</p>
+ <div class="grid" style="margin-top:12px">${sel('สาขา',['สาขาตลาดเก่า'])}${sel('เครื่องสแกน',['เครื่องหน้าครัว'])}
+ <label>ไฟล์ (.csv .txt .dat .xlsx)<input type="file" id="file" accept=".csv,.txt,.dat,.xlsx"></label></div>
+ ${S.file?`<div class="note ok">เลือกแล้ว: <b>${S.file}</b></div>`:'<div class="chips"><button id="demo">ใช้ไฟล์ตัวอย่าง</button></div>'}
+ <div class="note">รับเฉพาะเลขผู้ใช้และเวลา <b>ห้ามส่งไฟล์สำรองลายนิ้วมือหรือรูปหน้า</b></div>
+ ${actions('ต่อไป',null,!S.file)}`,
+()=>`<h2>จับคู่คอลัมน์</h2><p class="soft">ครั้งเดียวต่อเครื่อง ครั้งต่อไประบบจำให้</p>
+ <h3>ตัวอย่างจากไฟล์</h3><div class="scroll"><table><tr><th>No.</th><th>Name</th><th>DateTime</th><th>Status</th></tr>
+ ${SCANS.slice(0,3).map(([c,n,w])=>`<tr><td>${c}</td><td>${n}</td><td class="num">${w.slice(0,2)}/12/2569 ${w.slice(3)}</td><td>0</td></tr>`).join('')}</table></div>
+ <div class="grid" style="margin-top:12px">${sel('เลขผู้ใช้ในเครื่อง *',['No.','Name','Status'])}${sel('วันเวลา *',['DateTime'])}
+ ${sel('รูปแบบวันที่ *',['วัน/เดือน/ปี (พ.ศ.)','ปี-เดือน-วัน','เดือน/วัน/ปี'])}${sel('สถานะเข้า/ออกจากเครื่อง',['ไม่ใช้ (แนะนำ)','Status'])}
+ ${sel('ชื่อในเครื่อง (ช่วยจับคู่ ไม่บันทึก)',['Name','ไม่มี'])}</div>
+ <div class="note">อ่านแถวแรกได้เป็น <b>24 ธันวาคม 2569 เวลา 07:52</b> ถูกต้องหรือไม่</div>${actions('ถูกต้อง ต่อไป')}`,
+()=>{const unknown=['7','99'];return `<h2>จับคู่เลขในเครื่องกับพนักงาน</h2><p class="soft">รู้จักแล้ว 4 เลข · ยังไม่รู้จัก ${unknown.length} เลข</p>
+ <div class="rows" style="margin-top:12px">${unknown.map(c=>{const name=SCANS.find(x=>x[0]===c)[1];return `<div class="row"><div class="top"><span>เลข ${c} · “${name}”</span><span class="soft small">${SCANS.filter(x=>x[0]===c).length} รายการ</span></div>
+ <label style="margin-top:6px">คือใคร<select data-map="${c}"><option value="">ยังไม่รู้ (พักไว้)</option>${Object.entries(PEOPLE).filter(([id])=>!Object.entries(S.map).some(([k,v])=>v===id&&k!==c)).map(([id,n])=>`<option value="${id}" ${S.map[c]===id?'selected':''}>${n}</option>`).join('')}<option value="skip" ${S.map[c]==='skip'?'selected':''}>ไม่ใช่พนักงาน (ข้าม)</option></select></label>
+ ${c==='7'?'<div class="small soft" style="margin-top:4px">แนะนำ: สุชาดา บุญมา (ชื่อคล้าย) — ต้องเลือกเอง</div>':''}</div>`}).join('')}</div>${actions('ดูตัวอย่าง')}`},
+()=>{const p=plan();const open=p.held.filter(h=>!h.skip);
+ const people=p.res.filter(r=>S.filter!=='problem'||r.warn.length);
+ return `<h2>ตรวจตัวอย่าง</h2><p class="soft">ยังไม่มีอะไรถูกบันทึก</p>
+ <div class="stats num"><div class="stat"><b>${p.count}</b>จะบันทึก</div><div class="stat"><b>${open.length}</b>พักไว้</div><div class="stat"><b>${p.dup}</b>สแกนซ้ำ</div><div class="stat"><b>${p.held.length-open.length}</b>ข้าม</div></div>
+ <div class="chips"><button data-filter="all" aria-pressed="${S.filter==='all'}">ทั้งหมด</button><button data-filter="problem" aria-pressed="${S.filter==='problem'}">เฉพาะที่ต้องดู</button></div>
+ <h3>จะบันทึก</h3><div class="rows">${people.map(r=>`<div class="row ${r.warn.length?'warn':''}"><div class="top"><span>${PEOPLE[r.who]}</span><span class="soft">กะ${r.shift.name} ${hm(r.shift.start)}–${hm(r.shift.end)}</span></div>
+ <div class="tags num">${MANUAL[r.shift.id]?'<span class="tag soft">เข้า 08:00 (บันทึกไว้แล้ว)</span>':''}${r.punches.map(([t,at])=>`<span class="tag">${t} ${hm(at)}</span>`).join('')}</div>${r.warn.map(w=>`<div class="small">⚠ ${w}</div>`).join('')}</div>`).join('')}</div>
+ <h3>พักไว้ (ไม่หาย แก้แล้วประมวลผลใหม่ได้)</h3><div class="rows">${open.map(h=>`<div class="row hold"><div class="top"><span>${h.who?PEOPLE[h.who]:'เลข '+h.code}</span><span class="num">${hm(h.at)}</span></div><div class="small">${h.why}</div></div>`).join('')||'<div class="soft">ไม่มี</div>'}</div>${actions('ไปหน้ายืนยัน')}`},
+()=>{const p=plan();return `<h2>ยืนยันการนำเข้า</h2><p><b>${S.file}</b> · สาขาตลาดเก่า · เครื่องหน้าครัว</p>
+ <p>จะบันทึกเวลา <b>${p.count} รายการ</b> ของ <b>${p.res.length} คน</b> และพักไว้ <b>${p.held.filter(h=>!h.skip).length} รายการ</b></p>
+ <div class="note warn">เวลาที่บันทึกแล้วลบไม่ได้ แก้หรือยกเลิกได้โดยเพิ่มรายการใหม่พร้อมเหตุผล</div>
+ <label style="margin-top:12px;display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="ack" ${S.ack?'checked':''} style="width:22px;height:22px;min-height:0;margin:0"><span>ตรวจรายการที่ต้องดูแล้ว</span></label>${actions('ยืนยันนำเข้า',null,!S.ack)}`},
+()=>{const p=plan();return `<h2>นำเข้าแล้ว</h2><div class="note ok">รอบนำเข้า IMP-ตัวอย่าง-001 · บันทึก ${p.count} รายการ · พักไว้ ${p.held.filter(h=>!h.skip).length} · สแกนซ้ำ ${p.dup}</div>
+ <p style="margin-top:12px">ข้อมูลสแกนของสาขานี้ครบถึง <b>25 ธ.ค. 06:04</b> กะหลังจากนั้นแสดงว่า “รอข้อมูลสแกน”</p>
+ <p class="soft small">นำเข้าไฟล์เดิมอีกครั้งจะไม่สร้างรายการซ้ำ</p>
+ <div class="chips"><button id="again">ลองนำเข้าไฟล์เดิมอีกครั้ง</button><button id="undo">ยกเลิกรอบนี้</button><button id="restart">เริ่มใหม่</button></div><div id="msg"></div>`},
+];
+
+function render(){
+ $('steps').innerHTML=STEPS.map((s,i)=>`<li ${i===S.step?'aria-current="step"':''}>${i+1}. ${s}</li>`).join('');
+ $('view').innerHTML=VIEWS[S.step]();
+ $('steps').children[S.step].scrollIntoView({block:'nearest',inline:'center'});
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go){S.step+=+b.dataset.go;if(S.step<4)S.ack=false;render();scrollTo(0,0)}
+ else if(b.dataset.filter){S.filter=b.dataset.filter;render()}
+ else if(b.id==='demo'){S.file='scan-24-25-dec (ตัวอย่าง).csv';render()}
+ else if(b.id==='again')$('msg').innerHTML=`<div class="note">ไฟล์นี้นำเข้าแล้ว · รายการใหม่ 0 · เคยนำเข้าแล้ว ${SCANS.length}</div>`;
+ else if(b.id==='undo')$('msg').innerHTML='<div class="note warn">ของจริงต้องใส่เหตุผล แล้วระบบเพิ่มรายการ “ยกเลิก” ให้ทุกเวลาของรอบนี้ ไม่ลบประวัติ</div>';
+ else if(b.id==='restart'){Object.assign(S,{step:0,file:'',ack:false,filter:'all',map:{...S.map,'7':'','99':''}});render()}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ // The mockup never reads the chosen file; it only shows its name.
+ if(t.id==='file'&&t.files[0]){S.file=t.files[0].name.replace(/[<>&"]/g,'');render()}
+ else if(t.dataset.map){S.map[t.dataset.map]=t.value;render()}
+ else if(t.id==='ack'){S.ack=t.checked;render()}
+});
+render();
+</script>
+</body>
+</html>
