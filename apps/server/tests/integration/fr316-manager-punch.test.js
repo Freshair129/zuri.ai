@@ -1,6 +1,6 @@
 // @req FR-316 — manager entry on behalf: reason, order, one punch per request,
 //   corrections as new rows, no own-time entry by a non-owner manager. The
-//   clock PIN is not built (identity review pending).
+//   PIN time clock was withdrawn (ADR-132).
 // @spec ADR-132
 // @tested tests/integration/fr316-manager-punch.test.js
 import { beforeAll, describe, expect, it } from 'vitest'
