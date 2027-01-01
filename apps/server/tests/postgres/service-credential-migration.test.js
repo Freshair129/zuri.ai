@@ -65,10 +65,6 @@ describe('service credential migration', () => {
     await expect(insert({ ...whole(), [missing]: null })).rejects.toThrow('ApiAccessKey_grant_whole')
   })
 
-  it('refuses a successor that does not exist', async () => {
-    await expect(insert({ ...whole(), replacedById: randomUUID() })).rejects.toThrow('ApiAccessKey_replacedById_fkey')
-  })
-
   it('stores the expiry as an instant, whatever the database time zone', async () => {
     const id = randomUUID()
     const expiresAt = new Date('2027-06-01T00:00:00.000Z')

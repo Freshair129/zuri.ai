@@ -297,6 +297,9 @@ export async function dryRunPlan(rawPlan, { workspaceId, viewer, db = prisma,req
    * `classify` without stating its scope is a bug at declaration time, not a
    * silent hole discovered later.
    */
+  // The stored rows this plan was allowed to match, by plan code. Nothing else
+  // may be read for a code: a refused one can name another Tenant's record.
+  const accepted = new Map()
   const classify = async (model, kind, entity, title, scope, extraConflictCheck) => {
     if (!scope || typeof scope !== 'object') {
       throw new Error(
@@ -341,6 +344,7 @@ export async function dryRunPlan(rawPlan, { workspaceId, viewer, db = prisma,req
         matchedBy: 'externalRef',
         planCode: code !== decided.matchedCode ? code : undefined,
       })
+      accepted.set(code, existing)
       return existing
     }
 
@@ -364,8 +368,12 @@ export async function dryRunPlan(rawPlan, { workspaceId, viewer, db = prisma,req
       return null
     }
     const conflict = extraConflictCheck ? extraConflictCheck(existing) : null
-    if (conflict) conflicts.push({ kind, code, reason: conflict })
-    else updates.push({ kind, code, title })
+    if (conflict) {
+      conflicts.push({ kind, code, reason: conflict })
+      return null
+    }
+    updates.push({ kind, code, title })
+    accepted.set(code, existing)
     return existing
   }
 
@@ -439,8 +447,7 @@ export async function dryRunPlan(rawPlan, { workspaceId, viewer, db = prisma,req
   const existingEndpoint = async code => {
     const decided = resolution[code]
     if (!decided) return null
-    const model = {project:'project',workstream:'workstream',container:'workContainer',item:'workItem',milestone:'milestone',gate:'gate'}[decided.kind]
-    const row = decided.entityId ? await db[model].findUnique({where:{id:decided.entityId}}) : await db[model].findUnique({where:{code}})
+    const row = accepted.get(code)
     return row ? {type:KIND_TO_ENDPOINT[decided.kind],id:row.id} : null
   }
   for (const dependency of plan.dependencies || []) {

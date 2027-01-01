@@ -69,4 +69,22 @@ describe('refused external id', () => {
     const told = await outcomes(await mapRef('PROJECT', gone))
     expect(told).not.toContain(gone)
   })
+
+  it('answers a dependency on foreign records the same whether or not they have one', async () => {
+    const stream = await prisma.workstream.create({
+      data: { code: `WST-${id()}`, name: 's', projectId: victim.id, executionMode: 'SOFTWARE_SPRINT', progressStrategy: 'TASK_WEIGHT' },
+    })
+    await prisma.dependency.create({
+      data: { sourceType: 'PROJECT', sourceId: victim.id, targetType: 'WORKSTREAM', targetId: stream.id, dependencyType: 'BLOCKS' },
+    })
+    const input = {
+      schemaVersion: '1.0',
+      scope: { workspaceCode: mine.workspace.code },
+      project: { code: victim.code, name: 'p' },
+      workstreams: [{ code: stream.code, name: 's', executionMode: 'SOFTWARE_SPRINT', progressStrategy: 'TASK_WEIGHT' }],
+      dependencies: [{ sourceRef: victim.code, targetRef: stream.code, type: 'BLOCKS' }],
+    }
+    const preview = await dryRunPlan(input, { workspaceId: mine.workspace.id, viewer })
+    expect(preview.errors.join(' ')).toContain('CONTRACT_REQUIRED')
+  })
 })
