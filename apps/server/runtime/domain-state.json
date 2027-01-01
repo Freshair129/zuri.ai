@@ -37,12 +37,12 @@
   "overall": {
     "status": "partial",
     "domainCount": 18,
-    "featureCount": 195,
+    "featureCount": 199,
     "readyFeatureCount": 121,
-    "requirementCount": 300,
+    "requirementCount": 304,
     "verifiedRequirementCount": 246,
-    "progressPercent": 92.8,
-    "gapCount": 136,
+    "progressPercent": 92.1,
+    "gapCount": 140,
     "gaps": [
       {
         "domain": "agent",
@@ -1288,6 +1288,24 @@
         ]
       },
       {
+        "domain": "identity",
+        "id": "REQ-FR-317",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-317 is partial",
+        "evidence": [
+          "apps/server/src/modules/identity/api-access-auth.js",
+          "apps/server/src/modules/identity/service-credential-policy.js",
+          "apps/server/tests/integration/enterprise-api-auth.test.js",
+          "apps/server/tests/integration/fr317-service-credential.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/phase-b-recovery.test.js",
+          "apps/server/tests/unit/api-access-auth.test.js",
+          "apps/server/tests/unit/api-access-key-migration.test.js",
+          "apps/server/tests/unit/api-access-key-routes.test.js"
+        ]
+      },
+      {
         "domain": "integration",
         "id": "CONTRACT-001",
         "severity": "medium",
@@ -1316,6 +1334,26 @@
         "check": "requirements",
         "summary": "FR-255 is planned",
         "evidence": []
+      },
+      {
+        "domain": "integration",
+        "id": "REQ-FR-318",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-318 is partial",
+        "evidence": [
+          "apps/server/src/app/api/v1/[...path]/route.js",
+          "apps/server/src/app/api/v1/businesses/route.js",
+          "apps/server/src/app/api/v1/openapi.json/route.js",
+          "apps/server/src/modules/integration/public-api/contract.js",
+          "apps/server/src/modules/integration/public-api/http.js",
+          "apps/server/src/modules/integration/public-api/openapi.js",
+          "apps/server/src/modules/integration/public-api/pagination.js",
+          "apps/server/tests/integration/fr318-public-api.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/postgres/public-api-isolation.test.js",
+          "apps/server/tests/unit/identity/api-rate-limit.test.js"
+        ]
       },
       {
         "domain": "inventory",
@@ -3285,6 +3323,39 @@
         ]
       },
       {
+        "domain": "project-manager",
+        "id": "REQ-FR-317",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-317 is partial",
+        "evidence": [
+          "apps/server/src/app/api/platform/api-access-keys/[id]/rotate/route.js",
+          "apps/server/src/app/api/platform/api-access-keys/route.js",
+          "apps/server/tests/integration/enterprise-api-auth.test.js",
+          "apps/server/tests/integration/fr317-service-credential.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/integration/phase-b-recovery.test.js",
+          "apps/server/tests/unit/api-access-auth.test.js",
+          "apps/server/tests/unit/api-access-key-migration.test.js",
+          "apps/server/tests/unit/api-access-key-routes.test.js"
+        ]
+      },
+      {
+        "domain": "project-manager",
+        "id": "REQ-FR-318",
+        "severity": "medium",
+        "check": "requirements",
+        "summary": "FR-318 is partial",
+        "evidence": [
+          "apps/server/src/modules/business/application/business-public-read.js",
+          "apps/server/src/modules/project-manager/api-docs/openapi.js",
+          "apps/server/tests/integration/fr318-public-api.test.js",
+          "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/postgres/public-api-isolation.test.js",
+          "apps/server/tests/unit/identity/api-rate-limit.test.js"
+        ]
+      },
+      {
         "domain": "restaurant",
         "id": "CONTRACT-001",
         "severity": "medium",
@@ -3982,7 +4053,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 429,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -5333,7 +5404,7 @@
           "details": {
             "routes": 17,
             "inventoried": 17,
-            "openApiPaths": 429,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -7066,6 +7137,25 @@
             "apps/server/tests/unit/shifts/shifts-migration.test.js",
             "apps/server/tests/unit/shifts/shifts-routes.test.js"
           ]
+        },
+        {
+          "id": "FR-317",
+          "title": "Tenant service credential for an outside service",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 2,
+          "testCount": 7,
+          "evidence": [
+            "apps/server/src/modules/identity/api-access-auth.js",
+            "apps/server/src/modules/identity/service-credential-policy.js",
+            "apps/server/tests/integration/enterprise-api-auth.test.js",
+            "apps/server/tests/integration/fr317-service-credential.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/unit/api-access-auth.test.js",
+            "apps/server/tests/unit/api-access-key-migration.test.js",
+            "apps/server/tests/unit/api-access-key-routes.test.js"
+          ]
         }
       ],
       "checks": {
@@ -7109,7 +7199,7 @@
           "details": {
             "routes": 39,
             "inventoried": 37,
-            "openApiPaths": 429,
+            "openApiPaths": 433,
             "missingFromOpenApi": 1
           }
         },
@@ -7741,6 +7831,23 @@
             "apps/server/tests/unit/shifts/shifts-migration.test.js",
             "apps/server/tests/unit/shifts/shifts-routes.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-317",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-317 is partial",
+          "evidence": [
+            "apps/server/src/modules/identity/api-access-auth.js",
+            "apps/server/src/modules/identity/service-credential-policy.js",
+            "apps/server/tests/integration/enterprise-api-auth.test.js",
+            "apps/server/tests/integration/fr317-service-credential.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/unit/api-access-auth.test.js",
+            "apps/server/tests/unit/api-access-key-migration.test.js",
+            "apps/server/tests/unit/api-access-key-routes.test.js"
+          ]
         }
       ],
       "details": {
@@ -7778,11 +7885,12 @@
         "FR-296",
         "FR-297",
         "FR-298",
-        "FR-301"
+        "FR-301",
+        "FR-317"
       ],
-      "featureCount": 28,
+      "featureCount": 29,
       "readyFeatureCount": 18,
-      "progressPercent": 94.6
+      "progressPercent": 94.2
     },
     "integration": {
       "status": "partial",
@@ -8144,6 +8252,27 @@
           "status": "verified",
           "codeCount": 4,
           "testCount": 2
+        },
+        {
+          "id": "FR-318",
+          "title": "Versioned public API for outside services",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 7,
+          "testCount": 4,
+          "evidence": [
+            "apps/server/src/app/api/v1/[...path]/route.js",
+            "apps/server/src/app/api/v1/businesses/route.js",
+            "apps/server/src/app/api/v1/openapi.json/route.js",
+            "apps/server/src/modules/integration/public-api/contract.js",
+            "apps/server/src/modules/integration/public-api/http.js",
+            "apps/server/src/modules/integration/public-api/openapi.js",
+            "apps/server/src/modules/integration/public-api/pagination.js",
+            "apps/server/tests/integration/fr318-public-api.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/postgres/public-api-isolation.test.js",
+            "apps/server/tests/unit/identity/api-rate-limit.test.js"
+          ]
         }
       ],
       "checks": {
@@ -8167,9 +8296,9 @@
           ],
           "gaps": [],
           "details": {
-            "routes": 19,
-            "inventoried": 19,
-            "openApiPaths": 429,
+            "routes": 22,
+            "inventoried": 22,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -8223,7 +8352,7 @@
           "details": {
             "mutations": 15,
             "guardedMutations": 15,
-            "reads": 8,
+            "reads": 9,
             "unguardedReads": 0
           }
         },
@@ -8295,11 +8424,30 @@
           "check": "requirements",
           "summary": "FR-255 is planned",
           "evidence": []
+        },
+        {
+          "id": "REQ-FR-318",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-318 is partial",
+          "evidence": [
+            "apps/server/src/app/api/v1/[...path]/route.js",
+            "apps/server/src/app/api/v1/businesses/route.js",
+            "apps/server/src/app/api/v1/openapi.json/route.js",
+            "apps/server/src/modules/integration/public-api/contract.js",
+            "apps/server/src/modules/integration/public-api/http.js",
+            "apps/server/src/modules/integration/public-api/openapi.js",
+            "apps/server/src/modules/integration/public-api/pagination.js",
+            "apps/server/tests/integration/fr318-public-api.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/postgres/public-api-isolation.test.js",
+            "apps/server/tests/unit/identity/api-rate-limit.test.js"
+          ]
         }
       ],
       "details": {
-        "routes": 23,
-        "apiRoutes": 19,
+        "routes": 26,
+        "apiRoutes": 22,
         "pageRoutes": 4,
         "ownedModels": 22,
         "featureNotes": 14
@@ -8316,11 +8464,14 @@
         "FR-129",
         "FR-130",
         "FR-242",
-        "FR-290"
+        "FR-290",
+        "FR-318",
+        "FR-319",
+        "FR-320"
       ],
-      "featureCount": 12,
+      "featureCount": 15,
       "readyFeatureCount": 7,
-      "progressPercent": 90
+      "progressPercent": 81.7
     },
     "inventory": {
       "status": "partial",
@@ -8751,7 +8902,7 @@
           "details": {
             "routes": 43,
             "inventoried": 43,
-            "openApiPaths": 429,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -10040,7 +10191,7 @@
           "details": {
             "routes": 16,
             "inventoried": 16,
-            "openApiPaths": 429,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -10282,7 +10433,7 @@
           "details": {
             "routes": 3,
             "inventoried": 3,
-            "openApiPaths": 429,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -10536,7 +10687,7 @@
           "details": {
             "routes": 23,
             "inventoried": 23,
-            "openApiPaths": 429,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -10946,7 +11097,7 @@
           "details": {
             "routes": 7,
             "inventoried": 7,
-            "openApiPaths": 429,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -11244,7 +11395,7 @@
           "details": {
             "routes": 13,
             "inventoried": 13,
-            "openApiPaths": 429,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -14182,6 +14333,41 @@
             "apps/server/tests/unit/shifts/shifts-migration.test.js",
             "apps/server/tests/unit/shifts/shifts-routes.test.js"
           ]
+        },
+        {
+          "id": "FR-317",
+          "title": "Tenant service credential for an outside service",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 2,
+          "testCount": 7,
+          "evidence": [
+            "apps/server/src/app/api/platform/api-access-keys/[id]/rotate/route.js",
+            "apps/server/src/app/api/platform/api-access-keys/route.js",
+            "apps/server/tests/integration/enterprise-api-auth.test.js",
+            "apps/server/tests/integration/fr317-service-credential.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/unit/api-access-auth.test.js",
+            "apps/server/tests/unit/api-access-key-migration.test.js",
+            "apps/server/tests/unit/api-access-key-routes.test.js"
+          ]
+        },
+        {
+          "id": "FR-318",
+          "title": "Versioned public API for outside services",
+          "declared": "planned",
+          "status": "partial",
+          "codeCount": 2,
+          "testCount": 4,
+          "evidence": [
+            "apps/server/src/modules/business/application/business-public-read.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/tests/integration/fr318-public-api.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/postgres/public-api-isolation.test.js",
+            "apps/server/tests/unit/identity/api-rate-limit.test.js"
+          ]
         }
       ],
       "checks": {
@@ -14235,9 +14421,9 @@
             }
           ],
           "details": {
-            "routes": 243,
-            "inventoried": 231,
-            "openApiPaths": 429,
+            "routes": 244,
+            "inventoried": 232,
+            "openApiPaths": 433,
             "missingFromOpenApi": 0
           }
         },
@@ -14302,8 +14488,8 @@
             }
           ],
           "details": {
-            "mutations": 180,
-            "guardedMutations": 178,
+            "mutations": 181,
+            "guardedMutations": 179,
             "reads": 114,
             "unguardedReads": 16
           }
@@ -15704,11 +15890,42 @@
             "apps/server/tests/unit/shifts/shifts-migration.test.js",
             "apps/server/tests/unit/shifts/shifts-routes.test.js"
           ]
+        },
+        {
+          "id": "REQ-FR-317",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-317 is partial",
+          "evidence": [
+            "apps/server/src/app/api/platform/api-access-keys/[id]/rotate/route.js",
+            "apps/server/src/app/api/platform/api-access-keys/route.js",
+            "apps/server/tests/integration/enterprise-api-auth.test.js",
+            "apps/server/tests/integration/fr317-service-credential.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/integration/phase-b-recovery.test.js",
+            "apps/server/tests/unit/api-access-auth.test.js",
+            "apps/server/tests/unit/api-access-key-migration.test.js",
+            "apps/server/tests/unit/api-access-key-routes.test.js"
+          ]
+        },
+        {
+          "id": "REQ-FR-318",
+          "severity": "medium",
+          "check": "requirements",
+          "summary": "FR-318 is partial",
+          "evidence": [
+            "apps/server/src/modules/business/application/business-public-read.js",
+            "apps/server/src/modules/project-manager/api-docs/openapi.js",
+            "apps/server/tests/integration/fr318-public-api.test.js",
+            "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/postgres/public-api-isolation.test.js",
+            "apps/server/tests/unit/identity/api-rate-limit.test.js"
+          ]
         }
       ],
       "details": {
-        "routes": 303,
-        "apiRoutes": 243,
+        "routes": 304,
+        "apiRoutes": 244,
         "pageRoutes": 60,
         "ownedModels": 53,
         "featureNotes": 45
@@ -30747,6 +30964,154 @@
         "apps/server/tests/unit/shifts/shifts-migration.test.js",
         "apps/server/tests/unit/shifts/shifts-routes.test.js"
       ]
+    },
+    {
+      "id": "FR-317",
+      "title": "Tenant service credential for an outside service: a Tenant owner or installation operator issues a credential bound to one Tenant and a named set of its Businesses, with an explicit list of scopes and an expiry, and can rotate or revoke it. The versioned public surface of FR-318 accepts it only for the scope the route names and refuses by default, and every write made there records the credential as the audit actor. Per-credential and per-Tenant limits and quotas refuse an excess request with a retry time, and requests and writes are counted per Tenant and credential. Existing Enterprise API keys and the routes that accept them (FR-019, FR-106) keep their current behaviour.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-317"
+      ],
+      "primaryDomain": "identity",
+      "contributorDomains": [
+        "identity",
+        "project-manager"
+      ],
+      "useCase": "A tenant owner issues an outside service its own scoped, expiring and revocable credential with limits and usage counts.",
+      "progressPercent": 80,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-317 is partial"
+      ],
+      "requirements": [
+        {
+          "id": "FR-317",
+          "title": "Tenant service credential for an outside service",
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 4,
+          "testCount": 7
+        }
+      ],
+      "evidence": [
+        "apps/server/src/app/api/platform/api-access-keys/[id]/rotate/route.js",
+        "apps/server/src/app/api/platform/api-access-keys/route.js",
+        "apps/server/src/modules/identity/api-access-auth.js",
+        "apps/server/src/modules/identity/service-credential-policy.js",
+        "apps/server/tests/integration/enterprise-api-auth.test.js",
+        "apps/server/tests/integration/fr317-service-credential.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/integration/phase-b-recovery.test.js",
+        "apps/server/tests/unit/api-access-auth.test.js",
+        "apps/server/tests/unit/api-access-key-migration.test.js",
+        "apps/server/tests/unit/api-access-key-routes.test.js"
+      ]
+    },
+    {
+      "id": "FR-318",
+      "title": "Versioned public API for outside services: a separate version-prefixed surface, described by its own OpenAPI document that is checked against the routes, with one error envelope carrying stable codes and cursor pagination. Within its credential's scopes an outside service can read the Tenant's customers, products and stock availability. A published version changes only additively. Tenant isolation on this surface is enforced by the database itself, through a login that cannot bypass row security and policies that deny by default, so that a fault in application scoping cannot return or change another Tenant's rows.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-318"
+      ],
+      "primaryDomain": "integration",
+      "contributorDomains": [
+        "integration",
+        "project-manager"
+      ],
+      "useCase": "An outside service integrates through a versioned, documented API whose tenant isolation the database enforces.",
+      "progressPercent": 80,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-318 is partial"
+      ],
+      "requirements": [
+        {
+          "id": "FR-318",
+          "title": "Versioned public API for outside services",
+          "status": "partial",
+          "progressPercent": 80,
+          "codeCount": 9,
+          "testCount": 4
+        }
+      ],
+      "evidence": [
+        "apps/server/src/app/api/v1/[...path]/route.js",
+        "apps/server/src/app/api/v1/businesses/route.js",
+        "apps/server/src/app/api/v1/openapi.json/route.js",
+        "apps/server/src/modules/business/application/business-public-read.js",
+        "apps/server/src/modules/integration/public-api/contract.js",
+        "apps/server/src/modules/integration/public-api/http.js",
+        "apps/server/src/modules/integration/public-api/openapi.js",
+        "apps/server/src/modules/integration/public-api/pagination.js",
+        "apps/server/src/modules/project-manager/api-docs/openapi.js",
+        "apps/server/tests/integration/fr318-public-api.test.js",
+        "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/postgres/public-api-isolation.test.js",
+        "apps/server/tests/unit/identity/api-rate-limit.test.js"
+      ]
+    },
+    {
+      "id": "FR-319",
+      "title": "Idempotent intake of business records from an outside service: customers, billable lines including labour, and parts consumed or returned are submitted with an idempotency key and the time the work happened. Each request is either accepted with a retrievable receipt or refused with a stable code. A request repeated within the published receipt retention period returns the first result without a second effect, a reused key with different content is refused, outside identifiers are mapped per Tenant and client and never used as primary keys, one physical consumption reduces stock at most once, and existing stock rules apply unless a later decision changes them.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-319"
+      ],
+      "primaryDomain": "integration",
+      "contributorDomains": [],
+      "useCase": "An outside service records customers, billable lines and consumed parts once, even after retries and outages.",
+      "progressPercent": 0,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-319 is planned"
+      ],
+      "requirements": [
+        {
+          "id": "FR-319",
+          "title": "Idempotent intake of business records from an outside service",
+          "status": "planned",
+          "progressPercent": 0,
+          "codeCount": 0,
+          "testCount": 0
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "FR-320",
+      "title": "Outbound business events to an outside service: an event is recorded in the same transaction as the change it reports, can be pulled from a cursor within a published retention period so that a consumer that was offline catches up, and is also delivered to subscribed webhooks with a signature, a stable event id and a timestamp, retried with backoff and then held for inspection. Delivery is at least once, so a consumer must be able to recognise a repeated event by its id, and an event carries only data of the subscribing Tenant.",
+      "kind": "requirement",
+      "registryStatus": "planned",
+      "requirementIds": [
+        "FR-320"
+      ],
+      "primaryDomain": "integration",
+      "contributorDomains": [],
+      "useCase": "An outside service learns of changes through signed webhooks and catches up from a cursor after being offline.",
+      "progressPercent": 0,
+      "ready": false,
+      "readiness": "not_ready",
+      "blockers": [
+        "FR-320 is planned"
+      ],
+      "requirements": [
+        {
+          "id": "FR-320",
+          "title": "Outbound business events to an outside service",
+          "status": "planned",
+          "progressPercent": 0,
+          "codeCount": 0,
+          "testCount": 0
+        }
+      ],
+      "evidence": []
     }
   ],
   "historicalFeatures": [

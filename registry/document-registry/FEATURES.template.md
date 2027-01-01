@@ -1200,6 +1200,26 @@ also rejects retired classification terminology in live authoritative documents.
     "id": "FR-316",
     "primaryDomain": "shifts",
     "useCase": "ผู้จัดการบันทึกเวลาเข้า พัก หรือออกแทนพนักงานพร้อมเหตุผล"
+  },
+  {
+    "id": "FR-317",
+    "primaryDomain": "identity",
+    "useCase": "A tenant owner issues an outside service its own scoped, expiring and revocable credential with limits and usage counts."
+  },
+  {
+    "id": "FR-318",
+    "primaryDomain": "integration",
+    "useCase": "An outside service integrates through a versioned, documented API whose tenant isolation the database enforces."
+  },
+  {
+    "id": "FR-319",
+    "primaryDomain": "integration",
+    "useCase": "An outside service records customers, billable lines and consumed parts once, even after retries and outages."
+  },
+  {
+    "id": "FR-320",
+    "primaryDomain": "integration",
+    "useCase": "An outside service learns of changes through signed webhooks and catches up from a cursor after being offline."
   }
 ]
 ```

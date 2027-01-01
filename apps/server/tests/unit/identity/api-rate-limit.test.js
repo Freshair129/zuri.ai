@@ -126,6 +126,15 @@ describe('configuration', () => {
 })
 
 describe('apiRateLimitViewerKey', () => {
+  // FR-318: the public surface ignores cookies, so a made-up one must not open a new budget.
+  it('keys the public surface on the bearer credential only', () => {
+    const plain = apiRateLimitViewerKey(headers({ authorization: 'Bearer apik_x' }), '/api/v1/businesses')
+    const forged = apiRateLimitViewerKey(headers({ authorization: 'Bearer apik_x', cookie: 'zuri_session=random' }), '/api/v1/businesses')
+    expect(forged).toBe(plain)
+    expect(plain.startsWith('B:')).toBe(true)
+    expect(apiRateLimitViewerKey(headers({ cookie: 'zuri_session=random' }), '/api/v1/businesses')).toBeNull()
+  })
+
   it('hashes the session cookie, then bearer, never the raw credential', () => {
     const cookieKey = apiRateLimitViewerKey(headers({ cookie: 'a=1; zuri_session=secret-token' }))
     expect(cookieKey).toMatch(/^S:[0-9a-f]{64}$/)

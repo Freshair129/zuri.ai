@@ -56,6 +56,10 @@ const RETENTION_SWEEP_PATHS = new Set([
 // integration test enumerates src/app/api/**/route.js and fails when this
 // inventory or the generated document falls behind a route change.
 export const CURRENT_API_ROUTE_INVENTORY = [
+  // @req FR-318 — the public surface; its typed contract is /api/v1/openapi.json.
+  ['/api/v1/businesses', ['GET']],
+  ['/api/v1/openapi.json', ['GET']],
+  ['/api/v1/{...path}', ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']],
   // @req FR-294, FR-295 — scoped Visual Office design registration and selection.
   ['/api/office-design-targets', ['GET']],
   ['/api/businesses/{id}/office-designs', ['GET', 'POST']],
@@ -358,7 +362,7 @@ export const CURRENT_API_ROUTE_INVENTORY = [
   ['/api/milestones', ['GET', 'POST']], ['/api/milestones/{id}', ['PATCH']], ['/api/people', ['GET']], ['/api/people/employment', ['POST']], ['/api/people/employment/{employmentId}', ['PATCH']], ['/api/pipelines/health', ['GET']], ['/api/pipelines/runs', ['GET', 'POST']], ['/api/pipelines/runs/{executionRunId}', ['GET']], ['/api/pipelines/runs/{executionRunId}/events', ['POST']], ['/api/pipelines/runs/{executionRunId}/replay', ['POST']], ['/api/platform/sot/plan', ['GET']], ['/api/platform/sot/decisions', ['GET', 'POST']], ['/api/platform/sot/decisions/{decisionId}/decide', ['POST']], ['/api/platform/sot/decisions/export', ['GET']],
   // @req FR-106 — GET lists key metadata for the Tenants the caller may govern
   // (never key material); POST mints; DELETE revokes.
-  ['/api/platform/api-access-keys', ['GET', 'POST']], ['/api/platform/api-access-keys/{id}', ['DELETE']],
+  ['/api/platform/api-access-keys', ['GET', 'POST']], ['/api/platform/api-access-keys/{id}', ['DELETE']], ['/api/platform/api-access-keys/{id}/rotate', ['POST']],
   ['/api/platform/integrations', ['GET', 'POST']], ['/api/platform/integrations/line-registry', ['GET', 'POST']], ['/api/platform/users', ['GET', 'PATCH']], ['/api/profile', ['GET']], ['/api/progress/portfolio', ['GET']], ['/api/progress/project/{id}', ['GET']], ['/api/progress/workstream/{id}', ['GET']],
   // @req FR-315, FR-316 — staff shifts (ADR-132): schedule, live board, settings and manager punch entry.
   ['/api/shifts', ['GET', 'POST']], ['/api/shifts/{shiftId}', ['PATCH', 'DELETE']], ['/api/shifts/publish', ['POST']], ['/api/shifts/copy-week', ['POST']], ['/api/shifts/board', ['GET']], ['/api/shifts/setup', ['GET']], ['/api/shifts/policy', ['PUT']], ['/api/shifts/positions', ['POST']], ['/api/shifts/templates', ['POST']], ['/api/shifts/templates/{templateId}', ['PATCH']], ['/api/shifts/terms', ['PUT']], ['/api/shifts/punches', ['POST']],
@@ -914,6 +918,12 @@ function registerInventoryOperations(registry) {
         ...(DISPLAY_PATHS.has(path)
           // FR-310: a one-time pairing code, or an opaque display or ticket bearer; never a session.
           ? { security: [] }
+          // FR-318: a service credential on the business read; the contract and the
+          // not-found fallback need none.
+          : path === '/api/v1/businesses'
+          ? { security: [{ ServiceCredential: [] }], 'x-zuri-contract': 'zuri-public/v1' }
+          : path.startsWith('/api' + '/v1/')
+          ? { security: [], 'x-zuri-contract': 'zuri-public/v1' }
           : archiveExpiry
           ? { security: [{ RetentionSweepOperator: [] }], 'x-zuri-contract': 'chat-evidence-archive-expiry/v1' }
           : retentionSweep
@@ -1076,6 +1086,10 @@ export function buildOpenApiDocument({ serverUrl = '/' } = {}) {
     in: 'cookie',
     name: AUTH_SESSION_COOKIE,
     description: 'Current server-resolved session. Authorization is recomputed from live server state; no role is inferred from cookie labels.',
+  })
+  registry.registerComponent('securitySchemes', 'ServiceCredential', {
+    type: 'http', scheme: 'bearer',
+    description: 'FR-317 Tenant service credential, accepted only by the /api/v1 surface for the scope the operation names.',
   })
   registry.registerComponent('securitySchemes', 'ConversationRuntimeService', {
     type: 'http', scheme: 'bearer', bearerFormat: 'opaque service token',

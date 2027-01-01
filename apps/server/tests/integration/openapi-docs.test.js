@@ -260,6 +260,7 @@ describe('OpenAPI document', () => {
   it('labels generic inventory coverage without overwriting detailed intake contracts', () => {
     expect(doc['x-zuri-route-inventory']).toMatchObject({
       source: 'src/app/api/**/route.js plus explicit OAuth callbacks',
+      // FR-317 adds the service-credential rotate path with one operation.
       // FR-315 and FR-316 add twelve shift paths with fourteen operations.
       // FR-302, FR-304, FR-305 add three GET paths (project approvals, project
       // activity, governance overview).
@@ -485,7 +486,9 @@ describe('OpenAPI document', () => {
       // booking and the three queue-display routes): 390 + 19 = 409.
       // FR-315/FR-316 add twelve paths: 409 + 12 = 421.
       // plus the eight restaurant floor paths (FR-311..FR-314): 429.
-      pathCount: 429,
+      // FR-318 adds the public surface: the business read, its contract document and
+      // the not-found fallback (6 methods): 430 + 3 = 433; 564 + 8 = 572.
+      pathCount: 433,
       // FR-085 adds release GET on existing /api/work/{id}; no new path.
       // FR-133/FR-135 add GET to the existing /api/assets/intakes path (the
       // Register page's ready-intake list): one operation, no new path.
@@ -493,7 +496,7 @@ describe('OpenAPI document', () => {
       // +25 (FR-308/FR-309/FR-310) = 538.
       // +14 (FR-315/FR-316) = 552.
       // +11 (the restaurant floor) = 563.
-      operationCount: 563,
+      operationCount: 572,
     })
     expect(doc.paths['/api/display/pair'].post.security).toEqual([])
     expect(doc.paths['/api/booking/reservations'].post.security).not.toEqual([])

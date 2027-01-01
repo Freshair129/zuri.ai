@@ -204,3 +204,4 @@ Generated navigation for current source documents in the architecture grouping. 
 - [ADR-130 — Restaurant bundle: one core, per-Business modules, hierarchical bookable resources](../decisions/ADR-130-RESTAURANT-BUNDLE-AS-CORE-MODULES-AND-HIERARCHICAL-BOOKABLE-RESOURCES.md)
 - [ADR-131 — Floor plan editor: one plan, two views](../decisions/ADR-131-FLOOR-PLAN-EDITOR-ONE-PLAN-TWO-VIEWS.md)
 - [ADR-132 — Shifts domain and clock-only staff PIN](../decisions/ADR-132-SHIFTS-DOMAIN-AND-CLOCK-ONLY-STAFF-PIN.md)
+- [ADR-133 — Boundary for external service integration](../decisions/ADR-133-EXTERNAL-SERVICE-INTEGRATION-BOUNDARY.md)

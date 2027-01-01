@@ -146,8 +146,11 @@ function sessionCookieValue(headers) {
 }
 
 /** Viewer identity for bucketing: opaque credential, hashed. Never resolved against the DB. */
-export function apiRateLimitViewerKey(headers) {
-  const session = sessionCookieValue(headers)
+export function apiRateLimitViewerKey(headers, pathname) {
+  // FR-318: the public surface authenticates by bearer only. Counting its cookie
+  // would give a caller a fresh budget for every value it makes up.
+  const publicSurface = pathname?.startsWith('/api' + '/v1/')
+  const session = publicSurface ? null : sessionCookieValue(headers)
   if (session) return `S:${hash(session)}`
   const authorization = headers?.get?.('authorization')
   if (typeof authorization === 'string' && authorization.trim()) return `B:${hash(authorization.trim())}`
@@ -237,7 +240,7 @@ export function createApiRateLimiter({ db: injectedDb, now = Date.now, env = pro
 
         const limits = resolveApiRateLimits(env)
         const limit = limits[routeClass]
-        const viewer = apiRateLimitViewerKey(headers)
+        const viewer = apiRateLimitViewerKey(headers, pathname)
         const { consumeRateLimit, isRateLimitError, passwordLoginClientAddress } = await loadRateLimit()
         const address = safeAddress(passwordLoginClientAddress, headers, env)
         // No credential and no trusted address: nothing to attribute the request to,

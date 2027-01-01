@@ -63,8 +63,9 @@ const TARGET_LOCAL_SCHEMA_MODELS = Object.freeze([
 // census (235); all but the display device are portable.
 // @req FR-315, FR-316 — the six shift tables (ADR-132) join the census (241);
 // all are portable.
-const FROZEN_SCHEMA_SHA256 = 'a65161f52632888c53aa218899a4c74a0ba8a34d18369a603a28b17d06bdd29e'
-const FROZEN_TARGET_SCHEMA_SHA256 = 'c0757dac02903711589db19aa1a0537b58877adec4c43a9c24c433fe42364111'
+// FR-317 service-credential columns on ApiAccessKey are bound; still 241 tables.
+const FROZEN_SCHEMA_SHA256 = '1f8620a52b03b3cb187069c60f6ca00debf4cdbcca9611d2f710681e33fbc071'
+const FROZEN_TARGET_SCHEMA_SHA256 = '1166daffb7245654c5153fba5c3361fa4e8ddd3279521ee099bbbcb16885a704'
 const FROZEN_APPLICATION_TABLE_COUNT = 241
 
 function ordinalCompare(a, b) {

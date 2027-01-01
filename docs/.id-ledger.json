@@ -442,6 +442,10 @@
     "FR-314",
     "FR-315",
     "FR-316",
+    "FR-317",
+    "FR-318",
+    "FR-319",
+    "FR-320",
     "NFR-001",
     "NFR-002",
     "NFR-003",
@@ -883,6 +887,7 @@
     "ADR-130",
     "ADR-131",
     "ADR-132",
+    "ADR-133",
     "ZV2-CR-001",
     "ZV2-CR-002",
     "ZV2-CR-003",
@@ -5755,6 +5760,58 @@
       ],
       "statement_digest_reviewed_at": "2026-12-26",
       "statement_digest_reason": "Owner chat decision of 2026-12-27 withdraws the PIN time clock half of FR-316; the subject stays time clock and manager punch entry with its correction and retention rules remains. Recorded by the lead session."
+    },
+    "FR-317": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "bf6e151460a8d507f9f8c2eea669e1e4c5acffea5edb2bff99f21959c211b133",
+      "history": [
+        {
+          "anchor": "tenant service credential for an outside service",
+          "since": "2026-12-31",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-318": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "490160312bc2da2dfdd4398bb92e9d97b7cc33a64c4f2bcd6b2a38b0cd318ecf",
+      "history": [
+        {
+          "anchor": "versioned public api for outside services",
+          "since": "2026-12-31",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-319": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "12c0d9aeb4970efb2934c97ddbc6a2561b340d2cef4da1787e2f4e47df850d4c",
+      "history": [
+        {
+          "anchor": "idempotent intake of business records from an outside",
+          "since": "2026-12-31",
+          "reason": "declared"
+        }
+      ]
+    },
+    "FR-320": {
+      "family": "FR",
+      "source": "docs/PRD-SDD-v1.0.md",
+      "status": "current",
+      "statement_digest": "4514ee829f691bc052c1f3c8a421e10b05e16ea07b76f0cdf9e03021c900c786",
+      "history": [
+        {
+          "anchor": "outbound business events to an outside service",
+          "since": "2026-12-31",
+          "reason": "declared"
+        }
+      ]
     },
     "NFR-001": {
       "family": "NFR",
@@ -11624,6 +11681,19 @@
         {
           "anchor": "shifts domain and clock only staff pin",
           "since": "2026-12-26",
+          "reason": "declared"
+        }
+      ]
+    },
+    "ADR-133": {
+      "family": "ADR",
+      "source": "docs/decisions/ADR-133-EXTERNAL-SERVICE-INTEGRATION-BOUNDARY.md",
+      "status": "current",
+      "statement_digest": "aae372ec13fcb064ef08874375c175e0ccc6aa5269078787286ad54c5b39ba12",
+      "history": [
+        {
+          "anchor": "boundary for external service integration",
+          "since": "2026-12-31",
           "reason": "declared"
         }
       ]

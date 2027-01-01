@@ -750,6 +750,10 @@ function authorizationCheck(root, routes) {
     // tests/unit/agent-trace-retention-sweep-route.test.js.
     const hasAgentTraceRetentionAuth = route.route === '/api/agent/trace-retention-sweep'
       && body.includes("bearerMatches(request.headers.get('authorization'), process.env.ZURI_RETENTION_SWEEP_TOKEN)")
+    // FR-318 / ADR-133: the public surface's contract holds no Tenant data and is
+    // read without a credential, behind the operator's switch. Proven by
+    // tests/integration/fr318-public-api.test.js.
+    const isPublicContractRead = route.route === '/api/v1/openapi.json' && /publicApiEnabled\(\)/.test(body)
     for (const method of methods) {
       if (MUTATING_METHODS.includes(method)) {
         mutations += 1
@@ -757,7 +761,7 @@ function authorizationCheck(root, routes) {
       }
       if (method === 'GET') {
         reads += 1
-        if (!hasViewer) unguardedReads += 1
+        if (!hasViewer && !isPublicContractRead) unguardedReads += 1
       }
     }
   }

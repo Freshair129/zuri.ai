@@ -43,3 +43,15 @@ describe('FR-106 ApiAccessKey Supabase migration', () => {
     expect(migrationSql()).not.toMatch(/schema_migrations/i)
   })
 })
+
+describe('FR-317 service credential migration', () => {
+  const sql = fs.readFileSync(path.join(process.cwd(), 'supabase', 'migrations', '20270101120000_service_credential.sql'), 'utf8')
+
+  it('only adds nullable columns, so existing keys need no backfill', () => {
+    const statements = sql.replace(/--.*$/gm, '').split(';').map((statement) => statement.trim()).filter(Boolean)
+    expect(statements).toHaveLength(5)
+    for (const statement of statements) {
+      expect(statement).toMatch(/^ALTER TABLE "ApiAccessKey" ADD COLUMN IF NOT EXISTS "\w+" (text|timestamp\(3\))$/)
+    }
+  })
+})
