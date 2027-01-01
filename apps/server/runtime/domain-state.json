@@ -1351,6 +1351,7 @@
           "apps/server/src/modules/integration/public-api/pagination.js",
           "apps/server/tests/integration/fr318-public-api.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/postgres/public-api-isolation.test.js",
           "apps/server/tests/unit/identity/api-rate-limit.test.js"
         ]
       },
@@ -3350,6 +3351,7 @@
           "apps/server/src/modules/project-manager/api-docs/openapi.js",
           "apps/server/tests/integration/fr318-public-api.test.js",
           "apps/server/tests/integration/openapi-docs.test.js",
+          "apps/server/tests/postgres/public-api-isolation.test.js",
           "apps/server/tests/unit/identity/api-rate-limit.test.js"
         ]
       },
@@ -8257,7 +8259,7 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 7,
-          "testCount": 3,
+          "testCount": 4,
           "evidence": [
             "apps/server/src/app/api/v1/[...path]/route.js",
             "apps/server/src/app/api/v1/businesses/route.js",
@@ -8268,6 +8270,7 @@
             "apps/server/src/modules/integration/public-api/pagination.js",
             "apps/server/tests/integration/fr318-public-api.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/postgres/public-api-isolation.test.js",
             "apps/server/tests/unit/identity/api-rate-limit.test.js"
           ]
         }
@@ -8437,6 +8440,7 @@
             "apps/server/src/modules/integration/public-api/pagination.js",
             "apps/server/tests/integration/fr318-public-api.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/postgres/public-api-isolation.test.js",
             "apps/server/tests/unit/identity/api-rate-limit.test.js"
           ]
         }
@@ -14355,12 +14359,13 @@
           "declared": "planned",
           "status": "partial",
           "codeCount": 2,
-          "testCount": 3,
+          "testCount": 4,
           "evidence": [
             "apps/server/src/modules/business/application/business-public-read.js",
             "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/tests/integration/fr318-public-api.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/postgres/public-api-isolation.test.js",
             "apps/server/tests/unit/identity/api-rate-limit.test.js"
           ]
         }
@@ -15913,6 +15918,7 @@
             "apps/server/src/modules/project-manager/api-docs/openapi.js",
             "apps/server/tests/integration/fr318-public-api.test.js",
             "apps/server/tests/integration/openapi-docs.test.js",
+            "apps/server/tests/postgres/public-api-isolation.test.js",
             "apps/server/tests/unit/identity/api-rate-limit.test.js"
           ]
         }
@@ -31022,7 +31028,7 @@
           "status": "partial",
           "progressPercent": 80,
           "codeCount": 9,
-          "testCount": 3
+          "testCount": 4
         }
       ],
       "evidence": [
@@ -31037,6 +31043,7 @@
         "apps/server/src/modules/project-manager/api-docs/openapi.js",
         "apps/server/tests/integration/fr318-public-api.test.js",
         "apps/server/tests/integration/openapi-docs.test.js",
+        "apps/server/tests/postgres/public-api-isolation.test.js",
         "apps/server/tests/unit/identity/api-rate-limit.test.js"
       ]
     },
