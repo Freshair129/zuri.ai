@@ -150,12 +150,13 @@ export async function dryRunLegacyBundle(rawBundle, { viewer, db = prisma } = {}
   for (const dependency of bundle.dependencies) {
     const source = entryByRef.get(dependency.sourceProjectRef)
     const target = entryByRef.get(dependency.targetProjectRef)
-    const sourceProject = source
-      ? await db.project.findUnique({ where: { code: source.projectCode }, select: { id: true } })
+    // Only an accepted entry is looked up, and only inside its own Workspace: a
+    // refused code can name another Tenant's Project.
+    const storedId = async (entry) => entry?.valid
+      ? db.project.findFirst({ where: { code: entry.projectCode, workspaceId: entry.workspaceId }, select: { id: true } })
       : null
-    const targetProject = target
-      ? await db.project.findUnique({ where: { code: target.projectCode }, select: { id: true } })
-      : null
+    const sourceProject = await storedId(source)
+    const targetProject = await storedId(target)
     dependencies.push({
       sourceProjectRef: dependency.sourceProjectRef,
       targetProjectRef: dependency.targetProjectRef,

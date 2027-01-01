@@ -91,6 +91,24 @@ describe('ExecutionPlanBundle import (FR-108)', () => {
     expect(commit.committed).toBe(false)
   })
 
+  it('never returns the id of a Project that a bundle entry was refused for', async () => {
+    const portfolio = await createPortfolio({ name: 'Elsewhere', code: 'PF-FR108-X' })
+    const tenant = await createTenant({ portfolioId: portfolio.id, name: 'Elsewhere', code: 'TNT-FR108-X' })
+    const foreignBusiness = await createBusiness({ tenantId: tenant.id, name: 'Elsewhere', code: 'BUS-FR108-X' })
+    const foreignWorkspace = await createWorkspace({ name: 'X', scopeType: 'BUSINESS', businessId: foreignBusiness.id, code: 'WS-FR108-X' })
+    const foreign = await prisma.project.create({
+      data: { code: 'PRJ-FR108-X', name: 'x', workspaceId: foreignWorkspace.id, businessId: foreignBusiness.id },
+    })
+    const bundle = JSON.parse(readFileSync(samplePath, 'utf8'))
+    expect(bundle.dependencies.length).toBeGreaterThan(0)
+    const refused = bundle.projects.find((entry) => entry.bundleProjectRef === bundle.dependencies[0].targetProjectRef)
+    refused.plan.project.code = foreign.code
+
+    const dry = await dryRunBundle(bundle, { viewer })
+    expect(dry.valid).toBe(false)
+    expect(JSON.stringify(dry)).not.toContain(foreign.id)
+  })
+
   it('refuses a non-owner viewer before any preview, indistinguishably from a missing Business', async () => {
     const dry = await dryRunBundle(sampleBundle(), { viewer: nonOwnerViewer })
     expect(dry.valid).toBe(false)

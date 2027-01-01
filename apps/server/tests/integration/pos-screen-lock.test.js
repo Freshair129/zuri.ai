@@ -598,7 +598,12 @@ describe('authority removed after the counter was armed or the PIN was set', () 
     for (const [who, pin] of [[people.somchai, '1470'], [people.somchai, '2581'], [nobody, '9630']]) await unlock(counter.cookie, who, pin)
     const events = await prisma.auditEvent.findMany({ where: { action: 'PIN_ATTEMPT_FAILED', entityId: { in: [people.somchai.id, nobody.id] }, payloadJson: { contains: counter.sessionId } } })
     expect(events.map((event) => event.entityId).sort()).toEqual([people.somchai.id, people.somchai.id, nobody.id].sort())
-    expect(JSON.stringify(events)).not.toMatch(/1470|2581|9630/)
+    // Random UUIDs and timestamps can contain any four digits, so they are removed
+    // before looking for the PINs.
+    const written = JSON.stringify(events)
+      .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '')
+      .replace(/\d{4}-\d{2}-\d{2}T[\d:.]+Z/g, '')
+    expect(written).not.toMatch(/1470|2581|9630/)
   })
 
   it('cannot be turned on without the pepper, and can still be turned off', async () => {

@@ -47,11 +47,19 @@ describe('FR-106 ApiAccessKey Supabase migration', () => {
 describe('FR-317 service credential migration', () => {
   const sql = fs.readFileSync(path.join(process.cwd(), 'supabase', 'migrations', '20270101120000_service_credential.sql'), 'utf8')
 
+  const statements = sql.replace(/--.*$/gm, '').split(';').map((statement) => statement.trim()).filter(Boolean)
+
   it('only adds nullable columns, so existing keys need no backfill', () => {
-    const statements = sql.replace(/--.*$/gm, '').split(';').map((statement) => statement.trim()).filter(Boolean)
-    expect(statements).toHaveLength(5)
-    for (const statement of statements) {
-      expect(statement).toMatch(/^ALTER TABLE "ApiAccessKey" ADD COLUMN IF NOT EXISTS "\w+" (text|timestamp\(3\))$/)
+    const columns = statements.slice(0, 5)
+    for (const statement of columns) {
+      expect(statement).toMatch(/^ALTER TABLE "ApiAccessKey" ADD COLUMN IF NOT EXISTS "\w+" (text|timestamptz\(3\))$/)
     }
+  })
+
+  it('adds nothing else but the re-runnable rule that a grant is whole or absent', () => {
+    const rule = statements.slice(5)
+    expect(rule).toHaveLength(2)
+    expect(rule[0]).toBe('ALTER TABLE "ApiAccessKey" DROP CONSTRAINT IF EXISTS "ApiAccessKey_grant_whole"')
+    expect(rule[1]).toMatch(/ADD CONSTRAINT "ApiAccessKey_grant_whole"\s+CHECK \(num_nonnulls\("scopesJson", "businessIdsJson", "expiresAt"\) IN \(0, 3\)\)$/)
   })
 })
