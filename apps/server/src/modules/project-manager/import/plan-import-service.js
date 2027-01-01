@@ -11,6 +11,7 @@ import { normalizePlanEnvelope, zFullPlanEnvelope, validatePlanSemantics } from 
 import { LEGACY_PLAN_REPLAY_KEY_PREFIX } from './reserved-keys'
 import { resolveEntityIdentity, syncExternalRefs } from './external-ref'
 import { authorizeImportTarget } from './import-authorization'
+import { canImportRepository } from './repository-scope'
 import { recordAudit } from '../application/audit'
 import {
   PLAN_EXECUTION_STEP_KEYS,
@@ -415,8 +416,14 @@ export async function dryRunPlan(rawPlan, { workspaceId, viewer, db = prisma,req
   }
   // Repositories keep code-only identity (they are our own registry, not a
   // customer record), so they are classified without external refs.
+  // @req FR-073 — a code alone does not entitle a plan to a Repository.
+  const repositoryBusinessId = existingProject?.businessId || targetBusinessId
   for (const r of plan.repositories || []) {
     const existing = await db.repository.findUnique({ where: { code: r.code } })
+    if (existing && !(await canImportRepository(db, existing, repositoryBusinessId, viewer))) {
+      conflicts.push({ kind: 'repository', code: r.code, reason: 'Repository is not available to this Business' })
+      continue
+    }
     if (existing) updates.push({ kind: 'repository', code: r.code, title: r.fullName || r.code })
     else inserts.push({ kind: 'repository', code: r.code, title: r.fullName || r.code })
   }
@@ -821,6 +828,7 @@ export async function commitPlan(rawPlan, {
         update: { provider: r.provider, fullName: r.fullName ?? undefined, url: r.url ?? undefined },
         create: {
           code: r.code,
+          businessId: project.businessId || workspace.businessId || null,
           provider: r.provider,
           fullName: r.fullName ?? null,
           ownerName: ownerName || null,
